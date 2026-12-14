@@ -1,0 +1,221 @@
+design,inquiry,estimator,share_missing
+Sharp null,ate_democrat_lottery,Democrats IPW,0
+Sharp null,ate_democrat_accuracy,Democrats IPW,0
+Sharp null,ate_democrat_google,Democrats IPW,0
+Sharp null,ate_democrat_direction,Democrats IPW,0
+Sharp null,ate_democrat_extratime,Democrats IPW,0
+Sharp null,ate_republican_lottery,Republicans IPW,0
+Sharp null,ate_republican_accuracy,Republicans IPW,0
+Sharp null,ate_republican_google,Republicans IPW,0
+Sharp null,ate_republican_direction,Republicans IPW,0
+Sharp null,ate_republican_extratime,Republicans IPW,0
+Sharp null,ate_democrat_lottery,Democrats IPW adjusted,0
+Sharp null,ate_democrat_accuracy,Democrats IPW adjusted,0
+Sharp null,ate_democrat_google,Democrats IPW adjusted,0
+Sharp null,ate_democrat_direction,Democrats IPW adjusted,0
+Sharp null,ate_democrat_extratime,Democrats IPW adjusted,0
+Sharp null,ate_republican_lottery,Republicans IPW adjusted,0
+Sharp null,ate_republican_accuracy,Republicans IPW adjusted,0
+Sharp null,ate_republican_google,Republicans IPW adjusted,0
+Sharp null,ate_republican_direction,Republicans IPW adjusted,0
+Sharp null,ate_republican_extratime,Republicans IPW adjusted,0
+"Constant, observed DIM",ate_democrat_lottery,Democrats IPW,0
+"Constant, observed DIM",ate_democrat_accuracy,Democrats IPW,0
+"Constant, observed DIM",ate_democrat_google,Democrats IPW,0
+"Constant, observed DIM",ate_democrat_direction,Democrats IPW,0
+"Constant, observed DIM",ate_democrat_extratime,Democrats IPW,0
+"Constant, observed DIM",ate_republican_lottery,Republicans IPW,0
+"Constant, observed DIM",ate_republican_accuracy,Republicans IPW,0
+"Constant, observed DIM",ate_republican_google,Republicans IPW,0
+"Constant, observed DIM",ate_republican_direction,Republicans IPW,0
+"Constant, observed DIM",ate_republican_extratime,Republicans IPW,0
+"Constant, observed DIM",ate_democrat_lottery,Democrats IPW adjusted,0
+"Constant, observed DIM",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Constant, observed DIM",ate_democrat_google,Democrats IPW adjusted,0
+"Constant, observed DIM",ate_democrat_direction,Democrats IPW adjusted,0
+"Constant, observed DIM",ate_democrat_extratime,Democrats IPW adjusted,0
+"Constant, observed DIM",ate_republican_lottery,Republicans IPW adjusted,0
+"Constant, observed DIM",ate_republican_accuracy,Republicans IPW adjusted,0
+"Constant, observed DIM",ate_republican_google,Republicans IPW adjusted,0
+"Constant, observed DIM",ate_republican_direction,Republicans IPW adjusted,0
+"Constant, observed DIM",ate_republican_extratime,Republicans IPW adjusted,0
+"Copula OLS, rho = 0",ate_democrat_lottery,Democrats IPW,0
+"Copula OLS, rho = 0",ate_democrat_accuracy,Democrats IPW,0
+"Copula OLS, rho = 0",ate_democrat_google,Democrats IPW,0
+"Copula OLS, rho = 0",ate_democrat_direction,Democrats IPW,0
+"Copula OLS, rho = 0",ate_democrat_extratime,Democrats IPW,0
+"Copula OLS, rho = 0",ate_republican_lottery,Republicans IPW,0
+"Copula OLS, rho = 0",ate_republican_accuracy,Republicans IPW,0
+"Copula OLS, rho = 0",ate_republican_google,Republicans IPW,0
+"Copula OLS, rho = 0",ate_republican_direction,Republicans IPW,0
+"Copula OLS, rho = 0",ate_republican_extratime,Republicans IPW,0
+"Copula OLS, rho = 0",ate_democrat_lottery,Democrats IPW adjusted,0
+"Copula OLS, rho = 0",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Copula OLS, rho = 0",ate_democrat_google,Democrats IPW adjusted,0
+"Copula OLS, rho = 0",ate_democrat_direction,Democrats IPW adjusted,0
+"Copula OLS, rho = 0",ate_democrat_extratime,Democrats IPW adjusted,0
+"Copula OLS, rho = 0",ate_republican_lottery,Republicans IPW adjusted,0
+"Copula OLS, rho = 0",ate_republican_accuracy,Republicans IPW adjusted,0
+"Copula OLS, rho = 0",ate_republican_google,Republicans IPW adjusted,0
+"Copula OLS, rho = 0",ate_republican_direction,Republicans IPW adjusted,0
+"Copula OLS, rho = 0",ate_republican_extratime,Republicans IPW adjusted,0
+"Copula OLS, rho = 1",ate_democrat_lottery,Democrats IPW,0
+"Copula OLS, rho = 1",ate_democrat_accuracy,Democrats IPW,0
+"Copula OLS, rho = 1",ate_democrat_google,Democrats IPW,0
+"Copula OLS, rho = 1",ate_democrat_direction,Democrats IPW,0
+"Copula OLS, rho = 1",ate_democrat_extratime,Democrats IPW,0
+"Copula OLS, rho = 1",ate_republican_lottery,Republicans IPW,0
+"Copula OLS, rho = 1",ate_republican_accuracy,Republicans IPW,0
+"Copula OLS, rho = 1",ate_republican_google,Republicans IPW,0
+"Copula OLS, rho = 1",ate_republican_direction,Republicans IPW,0
+"Copula OLS, rho = 1",ate_republican_extratime,Republicans IPW,0
+"Copula OLS, rho = 1",ate_democrat_lottery,Democrats IPW adjusted,0
+"Copula OLS, rho = 1",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Copula OLS, rho = 1",ate_democrat_google,Democrats IPW adjusted,0
+"Copula OLS, rho = 1",ate_democrat_direction,Democrats IPW adjusted,0
+"Copula OLS, rho = 1",ate_democrat_extratime,Democrats IPW adjusted,0
+"Copula OLS, rho = 1",ate_republican_lottery,Republicans IPW adjusted,0
+"Copula OLS, rho = 1",ate_republican_accuracy,Republicans IPW adjusted,0
+"Copula OLS, rho = 1",ate_republican_google,Republicans IPW adjusted,0
+"Copula OLS, rho = 1",ate_republican_direction,Republicans IPW adjusted,0
+"Copula OLS, rho = 1",ate_republican_extratime,Republicans IPW adjusted,0
+"Forest, rho = 0",ate_democrat_lottery,Democrats IPW,0
+"Forest, rho = 0",ate_democrat_accuracy,Democrats IPW,0
+"Forest, rho = 0",ate_democrat_google,Democrats IPW,0
+"Forest, rho = 0",ate_democrat_direction,Democrats IPW,0
+"Forest, rho = 0",ate_democrat_extratime,Democrats IPW,0
+"Forest, rho = 0",ate_republican_lottery,Republicans IPW,0
+"Forest, rho = 0",ate_republican_accuracy,Republicans IPW,0
+"Forest, rho = 0",ate_republican_google,Republicans IPW,0
+"Forest, rho = 0",ate_republican_direction,Republicans IPW,0
+"Forest, rho = 0",ate_republican_extratime,Republicans IPW,0
+"Forest, rho = 0",ate_democrat_lottery,Democrats IPW adjusted,0
+"Forest, rho = 0",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Forest, rho = 0",ate_democrat_google,Democrats IPW adjusted,0
+"Forest, rho = 0",ate_democrat_direction,Democrats IPW adjusted,0
+"Forest, rho = 0",ate_democrat_extratime,Democrats IPW adjusted,0
+"Forest, rho = 0",ate_republican_lottery,Republicans IPW adjusted,0
+"Forest, rho = 0",ate_republican_accuracy,Republicans IPW adjusted,0
+"Forest, rho = 0",ate_republican_google,Republicans IPW adjusted,0
+"Forest, rho = 0",ate_republican_direction,Republicans IPW adjusted,0
+"Forest, rho = 0",ate_republican_extratime,Republicans IPW adjusted,0
+"Forest, rho = 1",ate_democrat_lottery,Democrats IPW,0
+"Forest, rho = 1",ate_democrat_accuracy,Democrats IPW,0
+"Forest, rho = 1",ate_democrat_google,Democrats IPW,0
+"Forest, rho = 1",ate_democrat_direction,Democrats IPW,0
+"Forest, rho = 1",ate_democrat_extratime,Democrats IPW,0
+"Forest, rho = 1",ate_republican_lottery,Republicans IPW,0
+"Forest, rho = 1",ate_republican_accuracy,Republicans IPW,0
+"Forest, rho = 1",ate_republican_google,Republicans IPW,0
+"Forest, rho = 1",ate_republican_direction,Republicans IPW,0
+"Forest, rho = 1",ate_republican_extratime,Republicans IPW,0
+"Forest, rho = 1",ate_democrat_lottery,Democrats IPW adjusted,0
+"Forest, rho = 1",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Forest, rho = 1",ate_democrat_google,Democrats IPW adjusted,0
+"Forest, rho = 1",ate_democrat_direction,Democrats IPW adjusted,0
+"Forest, rho = 1",ate_democrat_extratime,Democrats IPW adjusted,0
+"Forest, rho = 1",ate_republican_lottery,Republicans IPW adjusted,0
+"Forest, rho = 1",ate_republican_accuracy,Republicans IPW adjusted,0
+"Forest, rho = 1",ate_republican_google,Republicans IPW adjusted,0
+"Forest, rho = 1",ate_republican_direction,Republicans IPW adjusted,0
+"Forest, rho = 1",ate_republican_extratime,Republicans IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_lottery,Democrats IPW,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_accuracy,Democrats IPW,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_google,Democrats IPW,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_direction,Democrats IPW,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_extratime,Democrats IPW,0
+"Ex ante, effect = 0, slope = 0",ate_republican_lottery,Republicans IPW,0
+"Ex ante, effect = 0, slope = 0",ate_republican_accuracy,Republicans IPW,0
+"Ex ante, effect = 0, slope = 0",ate_republican_google,Republicans IPW,0
+"Ex ante, effect = 0, slope = 0",ate_republican_direction,Republicans IPW,0
+"Ex ante, effect = 0, slope = 0",ate_republican_extratime,Republicans IPW,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_lottery,Democrats IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_google,Democrats IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_direction,Democrats IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_democrat_extratime,Democrats IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_republican_lottery,Republicans IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_republican_accuracy,Republicans IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_republican_google,Republicans IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_republican_direction,Republicans IPW adjusted,0
+"Ex ante, effect = 0, slope = 0",ate_republican_extratime,Republicans IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_lottery,Democrats IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_accuracy,Democrats IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_google,Democrats IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_direction,Democrats IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_extratime,Democrats IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_lottery,Republicans IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_accuracy,Republicans IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_google,Republicans IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_direction,Republicans IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_extratime,Republicans IPW,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_lottery,Democrats IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_google,Democrats IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_direction,Democrats IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_democrat_extratime,Democrats IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_lottery,Republicans IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_accuracy,Republicans IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_google,Republicans IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_direction,Republicans IPW adjusted,0
+"Ex ante, effect = 0.05, slope = 0",ate_republican_extratime,Republicans IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_lottery,Democrats IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_accuracy,Democrats IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_google,Democrats IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_direction,Democrats IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_extratime,Democrats IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_lottery,Republicans IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_accuracy,Republicans IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_google,Republicans IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_direction,Republicans IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_extratime,Republicans IPW,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_lottery,Democrats IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_google,Democrats IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_direction,Democrats IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_democrat_extratime,Democrats IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_lottery,Republicans IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_accuracy,Republicans IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_google,Republicans IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_direction,Republicans IPW adjusted,0
+"Ex ante, effect = 0.1, slope = 0",ate_republican_extratime,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_lottery,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_accuracy,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_google,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_direction,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_extratime,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_lottery,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_accuracy,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_google,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_direction,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_extratime,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_lottery,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_google,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_direction,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_democrat_extratime,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_lottery,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_accuracy,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_google,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_direction,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.05, slope = 0",ate_republican_extratime,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_lottery,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_accuracy,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_google,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_direction,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_extratime,Democrats IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_lottery,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_accuracy,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_google,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_direction,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_extratime,Republicans IPW,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_lottery,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_accuracy,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_google,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_direction,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_extratime,Democrats IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_lottery,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_accuracy,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_google,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_direction,Republicans IPW adjusted,0
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_extratime,Republicans IPW adjusted,0

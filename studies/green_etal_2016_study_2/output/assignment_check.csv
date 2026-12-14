@@ -1,0 +1,2 @@
+columns,units,analysed_units,musttreat_units,untreatable_units,other_outside_units,condition_mismatches,treated_per_column_min,treated_per_column_max,max_probability_difference,musttreat_untreated_draws,untreatable_treated_draws,observed_column,observed_matches_a_column,duplicate_columns,adjacency_symmetric,in_study_matches_probabilities,min_probability,observed_weight_min,observed_weight_max,weight_mismatches
+10000,128,69,16,28,15,0,34,34,0,0,0,7210,TRUE,888,TRUE,TRUE,0.0473,1.1944577161968466,7.2727272727272725,0

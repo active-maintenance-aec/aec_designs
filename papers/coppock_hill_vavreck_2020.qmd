@@ -1,0 +1,641 @@
+---
+title: "Coppock, Hill, and Vavreck (2020)"
+subtitle: "The small effects of political advertising are small regardless of context, message, sender, or receiver: Evidence from 59 real-time randomized experiments. *Science Advances* 6 (36)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_hill_vavreck_2020.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_hill_vavreck_2020_study_1"
+```
+
+```{r}
+mde <-
+  read_csv(file.path("studies", study, "output", "meta_variations.csv"), show_col_types = FALSE) |>
+  filter(estimator == "DL", inquiry == "mu", tau > 0, n_multiplier == 1) |>
+  transmute(n = k_experiments, inquiry = "mu", estimand = "mu", mu, tau, sd_estimate, power, mde = 2.8 * sd_estimate) |>
+  arrange(n)
+mde_run <- mde |> filter(n == 59)
+# The SD of the pooled estimate falls roughly with the square root of K, so mde * sqrt(K) is nearly constant.
+k_for <- function(effect) round(mean(mde$mde * sqrt(mde$n))^2 / effect^2)
+first_pass <- mde |> filter(power > 0.8) |> slice_min(n)
+published <-
+  read_csv(file.path("studies", study, "output", "meta_diagnosands.csv"), show_col_types = FALSE) |>
+  filter(estimator == "DL", mu == 0.049, tau == 0.068)
+```
+
+```{r}
+mde_vote <-
+  read_csv(file.path("studies", study, "output", "meta_vote_choice_variations.csv"), show_col_types = FALSE) |>
+  filter(estimator == "DL", inquiry == "mu", tau > 0, n_multiplier == 1) |>
+  summarize(sd_estimate = mean(sd_estimate), power_meaningful = power[mu == 0.02], .by = c(k_experiments, tau)) |>
+  transmute(n = k_experiments, inquiry = "mu", estimand = "mu", tau, sd_estimate, power_meaningful, mde = 2.8 * sd_estimate) |>
+  arrange(n)
+mde_vote_run <- mde_vote |> filter(n == 34)
+grid_vote <-
+  read_csv(file.path("studies", study, "output", "meta_vote_choice_variations.csv"), show_col_types = FALSE) |>
+  filter(estimator == "DL", inquiry == "mu", tau > 0, mu == 0.0072)
+grid_vote_max <- grid_vote |> filter(n_multiplier == 1) |> slice_max(k_experiments)
+grid_vote_4x <- grid_vote |> filter(n_multiplier == 4, power > 0.8) |> slice_min(k_experiments)
+```
+
+**Abstract.** Coppock, Hill, and Vavreck (2020) ran 59 advertisement-by-week experiments in 29 weekly YouGov waves of the 2016 presidential campaign (34,000 respondents), each comparing a campaign advertisement with a placebo, and pooled them in a random-effects meta-analysis. The declaration formalizes the meta-analysis at the level of the experiment, with each week's estimates correlated through their shared placebo group, in two cells: favorability toward the target candidate (59 experiments) and vote choice (the 34 in the general-election weeks). The declared estimators reproduce the published weekly estimates and the pooled results in both cells. The diagnosis finds the published DerSimonian-Laird estimator unbiased for the average effect, with power `r sprintf("%.2f", published$power[published$inquiry == "mu"])` at the published values, while the Q test detects the published heterogeneity only `r sprintf("%.0f", 100 * published$power[published$inquiry == "tau"])` percent of the time; a respondent-level declaration confirms the normal approximation the meta design rests on. The redesign varies the number of experiments and the respondents in each: more experiments buy power for the average effect, and larger ones buy power for heterogeneity. The lesson for the next experiment is that the paper's average favorability effect first passes power 0.8 at `r first_pass$n` experiments of the as-run size, while no simulated program of the as-run size detects the published vote-choice effect.
+
+## Study 1: 59 advertisement-by-week experiments
+
+### Declaration
+
+The study is a family of 59 experiments, and the paper's headline is a meta-analysis of them, so the main design is declared at the level of the experiment. The respondent-level declaration of the 59 weekly experiments is kept below as a check of the normal approximation this design rests on. The design has two cells, the outcome being the cell: favorability (59 experiments, below) and vote choice (the 34 experiments in the general-election weeks, in [its own section](#vote-choice-the-second-cell)).
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** K = 59 advertisement-by-week experiments. Each has a true effect drawn from a normal distribution with mean mu and standard deviation tau, and an estimate drawn around its true effect. The sampling errors of a week's estimates are drawn jointly, because the week's two or three advertisements share one placebo group: each week's covariance block is the cross-fit analogue of the published HC2 variance (`shared_control_cov.R`), whose diagonal is the 59 published SEs (weighted HC2, from 190 to 680 respondents per arm). The models cross mu at 0 and at the published 0.049 with tau at 0, the published 0.068, and twice it (0.136).
+- **Inquiries.** mu and tau: the mean and standard deviation of the distribution that advertisements like these draw their effects from (a superpopulation), which is what the paper's random-effects model estimates. They are not the mean and SD of the 59 realized effects.
+- **Data strategy.** Each experiment yields one estimate with a known standard error, correlated with the other estimates of its week through the shared placebo group ([below](#the-shared-placebo-groups)). Underneath, respondents within a week were assigned by complete random assignment (see the respondent-level declaration); at this level the data strategy is the number of experiments and the precision of each, which Stage 5 varies.
+- **Answer strategy.** The published DerSimonian-Laird random-effects model (`rma(method = "DL")`, which reproduces the archive's `rmeta` result), REML, and the plain mean of the 59 estimates, with SE sd(estimates) / sqrt(K) and a moment estimate of tau, sqrt(max(0, var(estimates) - mean(se^2))). For tau, DL and REML report Q-profile intervals and the Q test of homogeneity, whose rejection rate is the power read for tau. A meta-regression (Table 1) fits moderators to 354 subgroup effects (party by battleground state within each experiment); it is not declared.
+
+#### The real data
+
+Applied to the 59 published estimates and standard errors, the declared pooled estimators return the published estimates in Table S2 for favorability. The respondent-level declaration returns all 59 weekly estimates and standard errors in Figure 1. Differences are zero to machine precision.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_pooled.csv"), show_col_types = FALSE) |>
+  transmute(
+    Estimator = str_remove(estimator, "Pooled, "),
+    `Published mean` = mean_published, `Declared mean` = mean_declared, `Published SE` = se_published, `Declared SE` = se_declared,
+    `Published SD of effects` = sd_published, `Declared SD of effects` = sd_declared,
+    `Published Q p-value` = q_p_published, `Declared Q p-value` = q_p_declared, Reproduces = if_else(reproduces, "yes", "no")
+  ) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  summarize(
+    Experiments = n(), Reproduced = sum(reproduces),
+    `Largest estimate gap` = max(abs(declared_estimate - published_estimate)), `Largest SE gap` = max(abs(declared_se - published_se))
+  ) |>
+  gt() |>
+  fmt_scientific(c(`Largest estimate gap`, `Largest SE gap`), decimals = 1) |>
+  tab_options(table.font.size = "small")
+```
+
+#### The shared placebo groups
+
+Each week's two or three advertisements are compared with one placebo group, so the week's estimates are correlated, though the paper's DerSimonian-Laird model treats them as independent. `shared_control_cov.R` computes each week's covariance block as the cross-fit analogue of the published HC2 variance: the covariance of two estimates is the sum, over the respondents in both fits, of the product of each estimate's HC2 influence. The diagonal reproduces every published SE (largest gap 1e-15 in favorability, 2e-16 in vote choice). The sign of a correlation depends on the pair. Two advertisements on one candidate in one direction share the placebo mean with the same sign; in opposite directions, with opposite signs; on two candidates, the correlation runs through the two items' correlation in the placebo group.
+
+```{r}
+read_csv(file.path("studies", study, "output", "shared_control_corr.csv"), show_col_types = FALSE) |>
+  summarize(Pairs = n(), `Mean correlation` = mean(corr), Lowest = min(corr), Highest = max(corr), .by = c(cell, pair)) |>
+  arrange(cell, desc(`Mean correlation`)) |>
+  mutate(cell = str_replace(cell, "_", " ")) |>
+  rename(Cell = cell, `The two advertisements` = pair) |>
+  gt() |>
+  fmt_number(where(is.double), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The correlations do not cancel, and their net differs by cell. The SE of the sum of all the estimates is 1.04 times what independence gives in favorability (nine pairs on one candidate in one direction, at about 0.5, outweigh the rest) and 0.90 times in vote choice, where most weeks pair an attack on Trump with one on Clinton. The model declares these blocks; the estimators keep the paper's independence, so the diagnosis below reports how the paper's DL behaves when its assumption is wrong. Hewitt et al. (2024) and Murphy et al. (2026) are declared the same way.
+
+### Diagnosis
+
+The paper's argument is that average effects of advertising are small and vary little with context, message, sender, or receiver. On the real data the pooled effect is 0.049 scale points (SE 0.020) and the estimated tau is 0.068 (Q test p = 0.09). The diagnosis asks how well 59 experiments of these sizes recover mu and tau, at 2,000 simulations per model. In the power figure each line is an estimator at one value of mu: DL and the plain mean for mu, and DL's Q test for tau.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.6
+#| fig-cap: "Power for mu (left; rejection of mu = 0) and for tau (right; the Q test's rejection of homogeneity), by the true tau, at mu = 0 and mu = 0.049. Each line is an estimator (DL or the plain mean) at one value of mu. At mu = 0 the left panel is the test's size; at tau = 0 the right panel is. REML is indistinguishable from DL and is in the table. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "meta_diagnosands.csv"), show_col_types = FALSE) |>
+  filter(!is.na(power), estimator != "REML") |>
+  mutate(panel = if_else(inquiry == "mu", "Power for mu", "Power for tau (Q test)"), series = str_c(estimator, ", mu = ", mu))
+label_df <- filter(gg_df, tau == max(tau))
+ggplot(gg_df, aes(tau, power, color = series, group = series)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 1.8) +
+  ggrepel::geom_text_repel(data = label_df, aes(label = series), hjust = 0, nudge_x = 0.006, direction = "y", size = 3, segment.color = NA) +
+  facet_wrap(~panel) +
+  scale_x_continuous(breaks = c(0, 0.068, 0.136), expand = expansion(mult = c(0.05, 0.6))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  labs(x = "True tau", y = "Power") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), legend.position = "none")
+```
+
+```{r}
+read_csv(file.path("studies", study, "output", "meta_diagnosands.csv"), show_col_types = FALSE) |>
+  arrange(inquiry, mu, tau, estimator) |>
+  select(Inquiry = inquiry, mu, tau, Estimator = estimator, Estimand = mean_estimand, Bias = bias,
+    `SD of estimates` = sd_estimate, RMSE = rmse, `Power or Q test rejection` = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(mu, tau, Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(`Power or Q test rejection`, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+All three estimators are unbiased for mu and cover at 0.94 to 0.96, and DL's rejection rate under mu = 0 is 0.04 to 0.06. At the published values (mu = 0.049, tau = 0.068) DL detects the average effect with power 0.684; REML matches it and the plain mean trails at 0.624, because it ignores the experiments' precision. With no heterogeneity the power is 0.785, and at twice the published tau it falls to 0.485. Declaring the shared placebo groups moved none of these by more than 0.016 from the independent draws: their net effect on the pooled SE in this cell is a factor of 1.04.
+
+Heterogeneity is the weak point. With tau at the published 0.068, the Q test rejects homogeneity only 35 to 37 percent of the time, so a nonsignificant Q test (the paper's p = 0.09) is what a true tau of 0.068 produces most of the time. DL's tau is biased up by 0.023 when tau is 0 (it is truncated at zero) and down by 0.008 at the published value; the SD of its estimates, 0.034, is half the published estimate. At twice the published tau the test rejects 97 to 98 percent of the time. Under homogeneity it rejects 0.058 to 0.061 of the time, slightly above 0.05, because the correlated estimates within a week spread more than independent ones would. Fifty-nine experiments of these sizes can tell small heterogeneity from large, but cannot tell a tau of 0.068 from none.
+
+### Checking the normal approximation
+
+The meta design treats each weekly estimate as normal around its true effect with the published standard error. The respondent-level declaration of the 59 experiments checks that: under 11 respondent-level models it compares the SD of each experiment's simulated estimates with its published SE, and the middle 95 percent of those estimates with the width a normal distribution would give.
+
+```{r}
+read_csv(file.path("studies", study, "output", "normal_approx_check.csv"), show_col_types = FALSE) |>
+  select(Model = design, `SD / published SE, mean` = sd_to_se_mean, `lowest` = sd_to_se_min, `highest` = sd_to_se_max,
+    `95% width / normal, mean` = width_to_normal_mean, `lowest ` = width_to_normal_min, `highest ` = width_to_normal_max, `Coverage, mean` = coverage_mean) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The approximation holds. Averaged over the 59 experiments, the SD of the estimates is within 4 percent of the published SE under every model except Copula OLS and the forest at rho = 0 (0.86 and 0.89), where respondents' effects are independent of their control outcomes and HC2 is conservative; in those models the meta design overstates each experiment's noise and is conservative too. Per experiment the ratio runs from 0.71 to 1.32, which is mostly simulation noise at 500 draws and a few small weeks. The middle 95 percent of the estimates is within 2 percent of the normal width on average and within 9 percent in every experiment.
+
+<details><summary>The respondent-level declaration (`design.R`)</summary>
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`, and diagnosis swaps it with `redesign(design, model = names(schedules))`. Respondents in 29 weekly YouGov waves (34,000 in all) are assigned within each week by complete random assignment with equal shares over the arms fielded (the "Two Ads" arm takes a double share from April 25 to June 6; the deposit carries no ad id for it, so the paper never analyses it). The outcome for an advertisement is its target candidate's five-point favorability, signed so that a positive value means the advertisement worked. The 59 inquiries are weighted sample average effects among that week's respondents, and the estimators are the published weekly weighted lm_robust (HC2) fits with three covariates. Its pooled inquiries are the finite-population mean and SD of the 59 realized effects, which the meta design replaces.
+
+##### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, week by week, for both signed outcomes of the week. The figures plot each respondent's outcome under the placebo against their outcome under the week's first advertisement under each ex post model (400 respondents); the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The "Constant" model holds each experiment's observed difference as a constant effect for every respondent of that week, so effects differ across experiments (between-experiment SD 0.21, the noise in the weekly estimates included) while being constant within one. The outcomes are discrete (the integers 1 to 5, or -5 to -1 for attack advertisements), so copula and forest draws are drawn as categories from an ordered logit or a probability forest, and the ex ante shifts are rounded onto the categories, balanced within each week so every experiment's weighted effect is the hypothesis. A week's second outcome is the first one's signed copy when two advertisements target the same candidate. The pooled standard deviation of true effects is 0.12 to 0.15 under the copula and forest models at rho = 1 and 0 and 0.21 under the constant model, all inflated by the sampling noise in the observed weekly effects the models treat as true; the paper's DL estimate of 0.07 removes that noise. The heterogeneous model puts the true standard deviation at the paper's estimate: each advertisement's arm is shifted from the week's zero-effect ex ante schedule by the advertisement's own effect (mean 0.05 and standard deviation 0.07 across the 59, drawn once under a separate seed, so the other models' schedules and simulations are unchanged).
+
+The table counts potential outcomes off their support (not an integer from 1 to 5 once the sign is removed) in every model.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each arm's observed distribution. Within each week the imputed outcomes of the respondents outside an arm are compared with the arm's observed outcomes (`output/fidelity_check.csv`), then averaged over the weeks the arm was fielded: the standard deviation ratios run from 0.96 to 1.01, and the mean absolute difference in means is 0.05 to 0.08 observed standard deviations under the copula and forest models, which is the sampling noise of 190 to 680 respondents per arm and week. The constant model, built from the observed outcomes, differs by 0.01.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "T1_arm_Control", treated = "T1_arm_A1", axis_label = "First advertisement's signed outcome", jitter = 0.08, ncol = 3)
+```
+
+</details>
+
+#### The respondent-level diagnosis
+
+The paper's argument is that average effects of advertising are small and do not vary much with context, message, sender, or receiver. On the real data the pooled effect is 0.049 scale points (SE 0.020) and the estimated standard deviation of true effects is 0.068 (Q test p = 0.09); the weekly estimates run from -0.52 to 0.43. The diagnosis asks what a single experiment can detect, what the 59 together can, and how the pooled estimators behave.
+
+The ex ante models give every campaign advertisement the same effect on its own signed outcome, in scale points (the paper's pooled estimate is 0.05). The pooled average is the inquiry a hypothesized effect sets exactly; the weekly inquiries are read against the same effect. In the first figure below, the lines are the pooled estimators of that one inquiry. Because the outcome is a five-point item, the effects are rounded onto it, so the 59 true effects under an ex ante model differ slightly (their standard deviation is 0.016 to 0.028, from rounding alone).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.2
+#| fig-cap: "Power of the pooled estimators for the average effect across the 59 experiments, by the hypothesized effect of every advertisement (scale points). The lines are the three estimators of that one inquiry (DL, REML, and the plain mean). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "size", x_label = "Hypothesized effect of every advertisement", keep = TRUE, inquiries = "pooled_mean")
+```
+
+```{r}
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-cap: "Power of the weekly estimators across the 59 experiments, by the hypothesized effect: the average over experiments (line) and the range (band). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_study(study) |>
+  filter(family == "Ex ante", !str_starts(inquiry, "pooled")) |>
+  summarize(mean = mean(power), low = min(power), high = max(power), .by = size)
+ggplot(gg_df, aes(size, mean)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_ribbon(aes(ymin = low, ymax = high), alpha = 0.2, fill = "#0072B2") +
+  geom_line(color = "#0072B2", linewidth = 0.8) +
+  geom_point(color = "#0072B2", size = 2) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  labs(x = "Hypothesized effect of the advertisement", y = "Power") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank())
+```
+
+A single experiment cannot see an effect of this size: the standard deviation of a weekly estimate is 0.14 (the experiments have 190 to 680 respondents per arm), and with the paper's pooled effect of 0.05 the weekly power is 0.07 (at most 0.13), against 0.12 at an effect of 0.1 and 0.31 at 0.2 (0.11 to 0.60). The 59 together can: the pooled estimators have a standard deviation of 0.018 to 0.021 and detect an average effect of 0.05 with power 0.77 and of 0.1 with power 1.00. The pooled test's size is right (0.05 under the sharp null for DL and REML), and the weekly size under the sharp null averages 0.052 (0.03 to 0.08 across the 59, from 500 simulations each).
+
+##### Under the ex post and heterogeneous models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+ex_post_plot(study, inquiries = c("pooled_mean", "pooled_sd"))
+```
+
+The weekly estimators are unbiased under every model (the largest bias, averaged over the experiments, is 0.002) and their coverage averages 0.95 (0.91 or more in every experiment) under the sharp null, constant, and ex ante models and the rho = 1 models, and 0.98 at rho = 0, where respondents' outcomes across arms are independent and Neyman standard errors are conservative. The pooled estimators of the average are nearly unbiased under the ex ante models (a bias of at most 0.0011 for DL and 0.0015 for the mean). Under the constant, ex post, and heterogeneous models DL is biased upward by 0.003 to 0.008, because its inverse-variance weights favor the more precise experiments and the larger observed effects sit in them, while the mean stays within 0.002. Coverage is 0.93 to 1.00. DL and REML are indistinguishable except in the heterogeneity estimate. The between-experiment standard deviation is the weak spot. Under the sharp null DL's estimate averages 0.026 where the truth is 0, because a standard deviation estimated from noisy variances is positive; under the ex post models it averages 0.01 to 0.04 below the true value because the true value includes the weekly estimates' own noise; and the plain standard deviation of the 59 estimates overstates it by 0.04 to 0.07 under the ex post models and by 0.12 where effects are nearly constant. The Q test of homogeneity rejects at 0.09 under the sharp null and at 0.05 to 0.10 under the ex ante models, so it over-rejects slightly; its power is 0.79 to 0.93 at rho = 0, 0.86 to 0.90 at rho = 1, and 1.00 under the constant model (the models' true heterogeneity is larger than the paper's estimate).
+
+<details><summary>The pooled and weekly estimators under every model</summary>
+
+The pooled estimators under every model:
+
+```{r}
+read_study(study) |>
+  filter(str_starts(inquiry, "pooled")) |>
+  arrange(inquiry, design, method) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), Model = as.character(design)) |>
+  select(Inquiry = inquiry, Model, Estimator = method, Estimand = mean_estimand, Bias = bias,
+    `SD of estimates` = sd_estimate, RMSE = rmse, `Power or Q test rejection` = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(`Power or Q test rejection`, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The 59 weekly estimators under every model, averaged over the experiments (the range is across experiments):
+
+```{r}
+read_study(study) |>
+  filter(!str_starts(inquiry, "pooled")) |>
+  summarize(
+    `Mean absolute bias` = mean(abs(bias)), `SD of estimates` = mean(sd_estimate), `Mean power` = mean(power), `Lowest power` = min(power),
+    `Highest power` = max(power), `Mean coverage` = mean(coverage), `Lowest coverage` = min(coverage), .by = design
+  ) |>
+  rename(Model = design) |>
+  gt() |>
+  fmt_number(c(`Mean absolute bias`, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(`Mean power`, `Lowest power`, `Highest power`, `Mean coverage`, `Lowest coverage`), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+##### Is the heterogeneity real?
+
+The paper reads its DL estimate of 0.068 (Q test p = 0.09) as evidence that advertising effects vary only modestly. The table shows how DL and the Q test behave when the true standard deviation of the 59 effects is 0 (the sharp null), about 0.03 (a common effect of 0.05, which varies only through rounding onto the scale), and 0.07 (the heterogeneous model), from 500 simulations each.
+
+```{r}
+read_csv(file.path("studies", study, "output", "heterogeneity_check.csv"), show_col_types = FALSE) |>
+  select(Model = model, `True SD` = true_sd, `Mean DL estimate` = mean_dl_sd, `5th percentile` = q05, Median = median,
+    `95th percentile` = q95, `Share at least 0.068` = share_at_least_published, `Share exactly 0` = share_zero, `Q test rejects` = q_test_rejects) |>
+  gt() |>
+  fmt_number(c(`True SD`, `Mean DL estimate`, `5th percentile`, Median, `95th percentile`), decimals = 3) |>
+  fmt_number(c(`Share at least 0.068`, `Share exactly 0`, `Q test rejects`), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+DL is nearly unbiased when effects do vary: under the heterogeneous model it averages 0.063 against a true 0.070. Its trouble is noise, not bias. The middle 90 percent of its estimates runs from 0 to 0.109, and one simulation in ten returns exactly 0. Under the sharp null it reaches the paper's 0.068 or more in 14 percent of simulations, and the Q test detects a true standard deviation of 0.07 only 38 percent of the time. In short, the paper's estimate is what heterogeneity of about 0.07 would produce, and it is also what no heterogeneity at all produces about one time in seven. Fifty-nine experiments of this size cannot tell the two apart.
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+A follow-up ad-testing program wants to know how many experiments, and how many respondents in each, pin down the average effect and tell real heterogeneity from none. The variations hold mu at the published 0.049 and tau at 0 and 0.068 and vary the number of experiments K (15 to 240; for K other than 59 whole weeks are drawn from the 29 with replacement, with their covariance blocks) and the respondents per experiment (half to four times the weekly samples, which scales each SE by one over the square root of the multiplier). The estimator is the published DL, 1,000 simulations per design.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power of DL for mu (left) and of the Q test for tau (right), by the number of experiments (log scale) and the respondents per experiment relative to the weekly samples as run, at mu = 0.049 and tau = 0.068. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "meta_variations.csv"), show_col_types = FALSE) |>
+  filter(estimator == "DL", tau > 0) |>
+  mutate(inquiry = if_else(inquiry == "mu", "Power for mu", "Power for tau (Q test)"), respondents = str_c(n_multiplier, "x respondents"))
+label_df <- filter(gg_df, k_experiments == min(k_experiments))
+ggplot(gg_df, aes(k_experiments, power, color = respondents, group = respondents)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.6) +
+  ggrepel::geom_text_repel(data = label_df, aes(label = respondents), direction = "y", nudge_x = -0.12, hjust = 1, size = 3, segment.color = NA, seed = 343) +
+  scale_x_log10(breaks = c(15, 30, 59, 120, 240), expand = expansion(mult = c(0.45, 0.05))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_viridis_d(end = 0.85) +
+  facet_wrap(~inquiry) +
+  labs(x = "Experiments (K)", y = "Power") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), panel.spacing = unit(1.2, "lines"))
+```
+
+The two inquiries want different designs. For mu, more experiments buy more than larger ones: doubling K to 120 at the as-run sample sizes lifts power from 0.69 to 0.93, while doubling every experiment's sample at K = 59 lifts it to 0.89, for the same number of respondents. For tau the order reverses: doubling the samples lifts the Q test's power from 0.365 to 0.71, doubling K lifts it to 0.52. Heterogeneity is detected by making each experiment's noise small relative to tau, which only larger experiments do. With tau = 0 the Q test's rejection rate stays between 0.045 and 0.072 in every design, and coverage for mu is 0.92 to 0.97 throughout (the lowest cells are DL and REML at 15 and 30 experiments of four times the size under heterogeneity, where normal-theory intervals ignore the uncertainty in tau).
+
+<details><summary>All meta-analysis variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "meta_variations.csv"), show_col_types = FALSE) |>
+  arrange(inquiry, tau, estimator, k_experiments, n_multiplier) |>
+  select(Inquiry = inquiry, tau, Estimator = estimator, K = k_experiments, `Respondents (x as run)` = n_multiplier,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(tau, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+#### Respondent-level variations: the weekly covariates
+
+
+A follow-up ad-testing program wants to know how many respondents per experiment pin down the average effect and its heterogeneity, and whether the weekly covariates pay for themselves. The variations hold three models fixed: ex ante effects of 0.05 and 0.1 for every advertisement (which trace out power for the pooled average) and Copula OLS at rho = 0, whose experiments' effects differ (a check on the standard errors and on the heterogeneity estimate). Only the two pooled inquiries are kept, because a follow-up targets those.
+
+The variation changes the number of respondents in every experiment from the design as run (34,000 in all): half, as run, and double, resampled within each week from the completed schedule with replacement, so the realized weeks are the finite population. The as-run assignment (complete random assignment within a week, with the week's shares) is defined for any N, so the baseline is the design as run. The estimators compared are the published DL meta-analysis of the covariate-adjusted weekly fits, the same without covariates, and the plain mean of the adjusted estimates. In the power figure below, each line is one of these estimators. The number of experiments is not varied (the weeks and advertisements are the as-run list), and neither is blocking of respondents.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect the average effect across the 59 experiments, by total respondents (log scale), under the ex ante models with an effect of 0.05 and 0.1 for every advertisement. The lines are the three estimators of the pooled average. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(inquiry == "pooled_mean", str_starts(model, "Ex ante"), !is.na(power)) |>
+  mutate(n = 34000 * multiplier, effect = str_c("Effect of ", effect))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "effect", x_label = "Respondents", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Standard deviation of the pooled estimates of the average effect (left) and of the between-experiment standard deviation (right), by total respondents (log scale), under Copula OLS at rho = 0."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(model == "Copula OLS, rho = 0") |>
+  mutate(n = 34000 * multiplier, inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "sd_estimate", y_label = "SD of estimates", cols = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+Doubling every week's sample (68,000 respondents) cuts the standard deviation of the pooled average by about a third (0.0187 to 0.0139 for the published DL estimator under Copula OLS, 0.0187 to 0.0125 under the 0.05 ex ante model) and lifts the power to detect an average effect of 0.05 from 0.77 to 0.98; halving it leaves power at 0.49. The weekly covariate adjustment is worth about a fifth of the standard deviation (0.0187 against 0.0235 at the as-run size under the 0.05 model): without covariates the as-run design has power 0.58 for an effect of 0.05 and first passes 0.8 only at double the respondents (0.89). The plain mean of the estimates is slightly less precise than DL (0.0206 against 0.0187) and is unbiased for the finite-population average, where DL is biased upward by 0.004 to 0.008 under Copula OLS (the larger observed effects sit in the more precise experiments). The between-experiment standard deviation is the hard quantity: its estimator's standard deviation falls from 0.047 to 0.015 over the three sizes, but DL stays 0.02 to 0.05 below the ex post truth at every size (the truth includes noise), the plain standard deviation of the estimates overstates it, and the Q test of homogeneity has power 0.66, 0.93, and 1.00 at half, as-run, and double size under the ex post model. Coverage is 0.92 to 1.00 across the variations and the largest bias of an average estimate is 0.008. Untested: more or fewer experiments (the number of weeks), a pre-treatment measure of favorability (the deposit has none), and a larger share of respondents in the placebo arm.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  mutate(respondents = 34000 * multiplier, inquiry = str_replace_all(inquiry, "_", " ")) |>
+  arrange(inquiry, model, method, respondents) |>
+  select(Inquiry = inquiry, Model = model, Respondents = respondents, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The 59 experiments say how many a follow-up needs, and the answer depends on the estimand. The average effect mu is within reach: at the published tau of `r mde_run$tau` and the weekly samples as run, 59 experiments detect an average effect of `r sprintf("%.3f", mde_run$mde)` scale points with power 0.8, a little above the paper's 0.049. For an average effect of 0.049, simulated power is `r sprintf("%.2f", mde_run$power)` at 59 experiments and first passes 0.8 at `r first_pass$n`, the next size simulated (`r sprintf("%.2f", first_pass$power)`); the normal approximation puts the crossing near `r k_for(0.049)`. No simulated design has an average effect of 0.02; the approximation puts the number needed near `r scales::label_comma()(round(k_for(0.02), -1))`, beyond the largest simulated (`r max(mde$n)`). Heterogeneity is the costlier estimand: the Q test of tau has no such closed form, and the variations above report its power.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest average effect (mu, in scale points on the five-point favorability item) detected with power 0.8, by number of experiments K (log scale), at the published tau and the weekly samples as run. The dotted line marks the 59 experiments as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 59, x_label = "Experiments (K)", y_label = "Minimum detectable average effect (scale points)")
+```
+
+The minimum detectable effect is 2.8 times the SD of the published DL estimate of mu (the normal approximation for a two-sided test at 0.05), at the published tau of `r mde_run$tau`. The simulated power agrees: at K = 59 and a true mu of `r mde_run$mu`, `r sprintf("%.2f", mde_run$mu / mde_run$sd_estimate)` SDs of the estimate from zero, the normal approximation gives power `r sprintf("%.2f", pnorm(mde_run$mu / mde_run$sd_estimate - qnorm(0.975)))` against a simulated `r sprintf("%.2f", mde_run$power)`, and an effect equal to the minimum detectable effect (`r sprintf("%.3f", mde_run$mde)`) has normal power 0.80.
+
+A program that wants power 0.8 for both needs about four times the respondents of the study as run (no simulated program of twice the respondents passes for both), and the respondents are best spent on larger experiments rather than more of them: 59 experiments at four times the weekly samples reach power 0.967 for mu and 0.975 for tau, 120 experiments at twice the samples reach 0.995 and 0.918, and 240 experiments at the as-run sizes reach 0.996 for mu but only 0.777 for tau.
+
+A follow-up that wants a defensible heterogeneity estimate should field the as-run size or more, adjust for covariates, and report DL with the plain mean beside it. These recommendations depend on the ex ante effects of 0.05 and 0.1 and, for the heterogeneity claims, on the Copula OLS model.
+
+### Vote choice: the second cell
+
+Vote intention was asked only in the 17 general-election weeks (June 20 to November 7, 22,000 respondents). Every one of those weeks fielded two advertisements, each targeting Trump or Clinton, so 34 of the 59 experiments have a vote-choice estimate. The design is `meta_design.R` with `outcome = "vote_choice"`, and only the cell's values change.
+
+#### Declaration
+
+- **Model.** K = 34 experiments. Each has a true effect drawn from a normal distribution with mean mu and standard deviation tau, and an estimate drawn around it, jointly with the other estimate of its week, from the week's covariance block, whose diagonal is the published SEs (0.025 to 0.048, on the probability of voting for the target candidate). The models cross mu at 0, the published 0.0072, and 0.02 with tau at 0, the published 0.022, and twice it (0.044). The value 0.02 (a two-point shift in the probability of voting for the target candidate) is named in advance as a meaningful effect. Respondents who did not answer the vote item (98 in all) drop out of their week's fit.
+- **Inquiries.** mu and tau of the distribution the vote-choice effects are drawn from, as in the favorability cell.
+- **Data strategy.** One estimate per experiment, correlated with the other estimate of its week because the two share a placebo group. The paper's model treats them as independent; the declared model does not, and the answer strategy keeps the paper's assumption, so the diagnosis shows what it costs.
+- **Answer strategy.** As in the favorability cell: the published DL, REML, and the plain mean, with the Q test for tau. The outcome is the target candidate's vote item (`general_vote_DT` or `general_vote_HC`, 0 or 1), negated for an attack advertisement, and the weekly fit is the published weighted lm_robust (HC2) with three covariates. The 204 vote-choice subgroup effects are not declared.
+
+#### The real data
+
+The declared weekly fits reproduce all 34 published estimates and SEs to machine precision, and DL on them returns the published pooled effect of 0.0072 (SE 0.0073; 95 percent interval -0.0072 to 0.0215), tau of 0.022, and a Q test p-value of 0.07.
+
+```{r}
+read_csv(file.path("studies", study, "output", "vote_choice_real_data_check.csv"), show_col_types = FALSE) |>
+  summarize(
+    Experiments = n(), Reproduced = sum(reproduces),
+    `Largest estimate gap` = max(abs(declared_estimate - published_estimate)), `Largest SE gap` = max(abs(declared_se - published_se))
+  ) |>
+  gt() |>
+  fmt_scientific(c(`Largest estimate gap`, `Largest SE gap`), decimals = 1) |>
+  tab_options(table.font.size = "small")
+```
+
+#### Diagnosis
+
+In the power figure each line is an estimator: DL and the plain mean at one value of mu in the left panel, and DL's Q test at the published mu in the right.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.6
+#| fig-cap: "Vote choice: power for mu (left; rejection of mu = 0) and for tau (right; the Q test's rejection of homogeneity), by the true tau, at mu = 0, the published 0.0072, and 0.02. Each line is an estimator (DL or the plain mean) at one value of mu. At mu = 0 the left panel is the test's size; at tau = 0 the right panel is. REML is indistinguishable from DL and is in the table. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "meta_vote_choice_diagnosands.csv"), show_col_types = FALSE) |>
+  filter(!is.na(power), estimator != "REML", inquiry == "mu" | mu == 0.0072) |>
+  mutate(panel = if_else(inquiry == "mu", "Power for mu", "Power for tau (Q test)"), series = if_else(inquiry == "mu", str_c(estimator, ", mu = ", mu), estimator))
+label_df <- filter(gg_df, tau == max(tau))
+ggplot(gg_df, aes(tau, power, color = series, group = series)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 1.8) +
+  ggrepel::geom_text_repel(data = label_df, aes(label = series), hjust = 0, nudge_x = 0.002, direction = "y", size = 3, segment.color = NA, seed = 343) +
+  facet_wrap(~panel) +
+  scale_x_continuous(breaks = c(0, 0.0222, 0.0444), expand = expansion(mult = c(0.05, 0.6))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  labs(x = "True tau", y = "Power") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), legend.position = "none")
+```
+
+```{r}
+read_csv(file.path("studies", study, "output", "meta_vote_choice_diagnosands.csv"), show_col_types = FALSE) |>
+  arrange(inquiry, mu, tau, estimator) |>
+  select(Inquiry = inquiry, mu, tau, Estimator = estimator, Estimand = mean_estimand, Bias = bias,
+    `SD of estimates` = sd_estimate, RMSE = rmse, `Power or Q test rejection` = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(mu, tau, Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(`Power or Q test rejection`, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The paper reads its vote-choice estimate as a null, and the cell was not built to detect an effect the size of the published one. At the published values (mu = 0.0072, tau = 0.022) DL rejects mu = 0 only 16 percent of the time. Against a meaningful two points it does better: power 0.90 with no heterogeneity, 0.79 at the published tau, and 0.52 at twice it. The plain mean trails DL by 0.04 to 0.05. Ex post the paper's own interval runs to 0.0215, so the 34 experiments do not quite exclude a two-point average effect. All three estimators are unbiased for mu and cover at 0.94 to 0.97, at 2,000 simulations per model. The shared placebo groups make DL conservative here, as the analytic blocks predict (a factor of 0.90 on the pooled SE): with no heterogeneity its rejection rate under mu = 0 is 0.03 and its coverage 0.97.
+
+For tau the cell repeats the favorability result. The Q test detects the published tau of 0.022 39 to 42 percent of the time, so the paper's p = 0.07 is what that much heterogeneity usually produces. At twice the published tau it rejects 97 to 98 percent of the time, and its size under homogeneity is 0.06 to 0.07, slightly above 0.05. DL's tau is biased up by 0.007 under homogeneity (it is truncated at zero), and the SD of its estimates, 0.011, is half the published value.
+
+#### Checking the normal approximation, and the shared placebo groups
+
+`meta_normal_check_vote_choice.R` refits the published weekly regressions after re-randomizing the labels within a week, in the three weeks whose mean SE sits at the quartiles of the 17, under the sharp null and under an average effect of 0.02 drawn on the vote item's support (in the advertisement's own arm, a share of the respondents who could switch do). It runs 500 simulations per week and model.
+
+```{r}
+read_csv(file.path("studies", study, "output", "normal_check_vote_choice.csv"), show_col_types = FALSE) |>
+  select(Week = week, Experiment = inquiry, Model = model, `Mean error` = mean_error, `SD / published SE` = sd_ratio,
+    `Mean SE / published SE` = se_ratio, `Rejection at 1.96 SE` = tail_two_sided) |>
+  gt() |>
+  fmt_number(`Mean error`, n_sigfig = 2) |>
+  fmt_number(c(`SD / published SE`, `Mean SE / published SE`, `Rejection at 1.96 SE`), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+Each estimate is normal at its published SE. The SD of the re-randomized estimates is 0.95 to 1.08 times the published SE, the mean HC2 SE is 0.96 to 1.02 times it, the rejection rate at 1.96 published SEs runs from 0.03 to 0.08 around 0.05, and the mean error is within 0.0023 of zero, against SEs of 0.03 to 0.04.
+
+The two estimates in a week are not independent. They share a placebo group, and when they are on different items, those items are two votes no respondent can cast together. Across all 17 weeks (200 relabellings each, sharp null), the correlation of a week's two signed estimates depends on the pair:
+
+```{r}
+read_csv(file.path("studies", study, "output", "normal_check_vote_choice_weeks.csv"), show_col_types = FALSE) |>
+  summarize(Weeks = n(), `Mean correlation` = mean(simulated_corr), Lowest = min(simulated_corr), Highest = max(simulated_corr), .by = pair) |>
+  rename(`The two advertisements` = pair) |>
+  gt() |>
+  fmt_number(where(is.double), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+Ten weeks pair two advertisements that both work against their own target, one on Trump's vote and one on Clinton's, and their estimates are negatively correlated (about -0.3). With the re-randomized correlations the SE of the sum of the 34 estimates is 0.89 times what independence gives (0.90 with the analytic blocks), so the paper's DL overstates the noise in the pooled vote-choice effect by about a tenth. The re-randomized correlations agree with the analytic blocks the meta design draws from ([above](#the-shared-placebo-groups)): across the 17 weeks the two correlate at 0.96 and their median difference is 0.00, with the largest gap 0.28 in one week (200 relabellings, and a sharp-null variance against an HC2 one). The direction is conservative here, but not in every program: favorability, on the same weeks, nets to 1.04, because its pairs on one candidate in one direction correlate at about 0.5.
+
+#### Redesign
+
+A follow-up that wants to settle whether advertising moves vote choice needs to know how many experiments, and how large, detect a meaningful average effect and the heterogeneity the paper estimated. The variations hold tau at 0 and the published 0.022, set mu to the published 0.0072 or the meaningful 0.02, and vary the number of experiments K (17 to 272; for K other than 34 whole weeks are drawn from the 17 with replacement, with their covariance blocks) and the respondents per experiment (half to four times the weekly samples, through the SEs). The estimator is the published DL, 1,000 simulations per design.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Vote choice: power of DL for mu at a true mu of 0.02 (left) and of the Q test for tau (right), by the number of experiments (log scale) and the respondents per experiment relative to the weekly samples as run, at the published tau of 0.022. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "meta_vote_choice_variations.csv"), show_col_types = FALSE) |>
+  filter(estimator == "DL", tau > 0, (inquiry == "mu" & mu == 0.02) | (inquiry == "tau" & mu == 0.0072)) |>
+  mutate(inquiry = if_else(inquiry == "mu", "Power for mu = 0.02", "Power for tau (Q test)"), respondents = str_c(n_multiplier, "x respondents"))
+label_df <- filter(gg_df, k_experiments == min(k_experiments))
+ggplot(gg_df, aes(k_experiments, power, color = respondents, group = respondents)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.6) +
+  ggrepel::geom_text_repel(data = label_df, aes(label = respondents), direction = "y", nudge_x = -0.12, hjust = 1, size = 3, segment.color = NA, seed = 343) +
+  scale_x_log10(breaks = c(17, 34, 68, 136, 272), expand = expansion(mult = c(0.45, 0.05))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_viridis_d(end = 0.85) +
+  facet_wrap(~inquiry) +
+  labs(x = "Experiments (K)", y = "Power") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), panel.spacing = unit(1.2, "lines"))
+```
+
+The pattern is the favorability cell's. For a two-point average effect at the published tau, doubling K to 68 at the as-run sizes lifts power from 0.79 to 0.98, while doubling every experiment's sample at K = 34 lifts it to 0.93, for the same number of respondents. For tau the order reverses: doubling the samples lifts the Q test's power from 0.39 to 0.78, doubling K lifts it to 0.59. An effect the size of the published one (0.0072) is out of reach of any program near this one: at the published tau, no simulated program of the as-run size passes 0.8 (power `r sprintf("%.2f", grid_vote_max$power)` at `r grid_vote_max$k_experiments` experiments, the largest simulated), and at four times the size power first passes 0.8 at `r grid_vote_4x$k_experiments` experiments (`r sprintf("%.2f", grid_vote_4x$power)`). With tau = 0 the Q test's rejection rate stays between 0.05 and 0.08 in every design. Coverage for mu is 0.93 to 0.98; the cells below 0.935 are DL and REML at 17 experiments of four times the size under heterogeneity, where their normal-theory intervals ignore the uncertainty in tau.
+
+<details><summary>All vote-choice variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "meta_vote_choice_variations.csv"), show_col_types = FALSE) |>
+  arrange(inquiry, mu, tau, estimator, k_experiments, n_multiplier) |>
+  select(Inquiry = inquiry, mu, tau, Estimator = estimator, K = k_experiments, `Respondents (x as run)` = n_multiplier,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(mu, tau, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+#### Lessons for the next experiment
+
+A follow-up on vote choice has to be larger than the 34 experiments to rule out a small average effect. At the published tau of `r mde_vote_run$tau` and the weekly samples as run, the 34 experiments detect an average effect of `r sprintf("%.3f", mde_vote_run$mde)` on the probability of voting for the target candidate with power 0.8: the meaningful two points, and `r sprintf("%.1f", mde_vote_run$mde / 0.0072)` times the published 0.0072. An average effect of 0.0072 is beyond every simulated program at the weekly samples as run: at `r grid_vote_max$k_experiments` experiments, the largest simulated, power is `r sprintf("%.2f", grid_vote_max$power)`: no simulated size up to that passes. At four times the weekly samples, power first passes 0.8 at `r grid_vote_4x$k_experiments` experiments (`r sprintf("%.2f", grid_vote_4x$power)`). The variations above report the cost of detecting heterogeneity.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest average effect (mu, on the probability of voting for the target candidate) detected with power 0.8, by number of experiments K (log scale), at the published tau and the weekly samples as run. The dotted vertical line marks the 34 experiments as run; the dotted horizontal line is the meaningful two points."
+gg_df <- mde_vote
+mde_plot(gg_df, as_run = 34, x_label = "Experiments (K)", y_label = "Minimum detectable average effect") +
+  geom_hline(yintercept = 0.02, linetype = "dotted", color = "grey60")
+```
+
+The minimum detectable effect is 2.8 times the SD of the published DL estimate of mu, averaged over the two values of mu the variations hold (they agree on it to within simulation error), at the published tau. The simulated power agrees: at K = 34 the minimum detectable effect is `r sprintf("%.4f", mde_vote_run$mde)` against the meaningful 0.02, which DL detects with simulated power `r sprintf("%.2f", mde_vote_run$power_meaningful)`.
+
+A program that wants 0.8 for a two-point effect and for the published tau needs about 68 experiments at twice the weekly samples (power 1.00 and 0.95), four times the respondents of the 34 as run.
+
+<details><summary>`vote_choice_check.R`, `meta_diagnose_vote_choice.R`, and `meta_normal_check_vote_choice.R`</summary>
+
+```{r}
+design_source(study, "vote_choice_check.R")
+```
+
+```{r}
+design_source(study, "meta_diagnose_vote_choice.R")
+```
+
+```{r}
+design_source(study, "meta_normal_check_vote_choice.R")
+```
+
+</details>
+
+<details><summary>`shared_control_cov.R` and `meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "shared_control_cov.R")
+```
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`meta_normal_check.R`</summary>
+
+```{r}
+design_source(study, "meta_normal_check.R")
+```
+
+</details>
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The data are the deposited `exps.rds` (read from the maintained replication's `original/` folder), which holds 34,000 completes; the maintained reproduction's `exps_with_incompletes.rds` (not read) carries the attrition analysis. The assignment procedure is not documented (see Data strategy). The inventory row's "ad 1, ad 2, both" holds in 17 weeks; 11 weeks have no "both" arm and the first week has three advertisements. Murphy et al. (2026) uses the same 29 weekly experiments (its deposit's `exps_clean.rds` has 28,679 respondents) to meta-regress effects on emotion ratings; it is not declared here. Not declared: the conditional effects by party and battleground state (354 favorability and 204 vote-choice estimates) and Table 1's meta-regression on them, the attrition analysis, and the paper's other subgroup figures.

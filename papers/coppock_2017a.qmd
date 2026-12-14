@@ -1,0 +1,227 @@
+---
+title: "Coppock (2017)"
+subtitle: "Did Shy Trump Supporters Bias the 2016 Polls? Evidence from a Nationally-representative List Experiment. *Statistics, Politics and Policy* 8 (1)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_2017a.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_2017a_study_1"
+```
+
+```{r}
+#| message: false
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+diff_rows <-
+  variations |>
+  filter(estimator == "Difference", !blocked)
+mde <-
+  diff_rows |>
+  summarize(sd_estimate = mean(sd_estimate), .by = n) |>
+  mutate(estimand = "Shy share", inquiry = "Shy share", mde = 100 * 2.8 * sd_estimate)
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant.
+n_for <- function(effect) signif(mean(mde$mde * sqrt(mde$n))^2 / effect^2, 2)
+n_label <- scales::label_comma()
+model_spread <-
+  diff_rows |>
+  summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = n) |>
+  pull(ratio)
+check <-
+  diff_rows |>
+  filter(shy == 0.1, n == 5290)
+first_pass <- function(share) min(diff_rows$n[diff_rows$shy == share & diff_rows$power > 0.8])
+power_at <- function(share, size) sprintf("%.2f", diff_rows$power[diff_rows$shy == share & diff_rows$n == size])
+diagnosands <- read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE)
+published <- "Published adjusted difference"
+diag_power <- function(model) str_flatten(sprintf("%.2f", range(diagnosands$power[diagnosands$design == model & diagnosands$inquiry == "direct_minus_list" & diagnosands$estimator != published])), " to ")
+# The paper's own adjustment has no standard error (power and coverage are NA), so power quotes leave it out.
+pub_rows <- diagnosands |> filter(estimator == published, !is.na(bias))
+pub_ex_ante <- pub_rows |> filter(str_starts(design, "Ex ante"))
+pub_range <- function(data, column, digits = 3) str_flatten(sprintf(paste0("%.", digits, "f"), range(data[[column]])), " to ")
+pub_design <- function(model, column = "bias") sprintf("%.4f", pub_rows[[column]][pub_rows$design == model])
+ate_rows <- diagnosands |> filter(inquiry == "ATE")
+ate_sharp <- ate_rows |> filter(design == "Sharp null")
+sd_gap <- variations |> summarize(gap = max(sd_estimate) - min(sd_estimate), .by = c(n, shy)) |> pull(gap) |> max()
+no_shy <- variations |> filter(shy == 0)
+real <- read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE)
+real_value <- function(estimator, column = "declared_estimate", digits = 4) sprintf(paste0("%.", digits, "f"), real[[column]][real$estimator == estimator])
+```
+
+**Abstract.** Coppock (2017) fielded a list experiment on the 5,290 respondents to a Reuters/Ipsos online poll in September 2016, with support for Trump as the sensitive item, and measured shy Trump support as the direct question's share minus the list estimate. The declaration formalizes the design as run (complete random assignment, half the sample to each list, with survey weights in the inquiries and the estimators), and the declared estimators reproduce all three published entire-sample estimates (the list estimate, the difference, and the paper's adjusted difference). The diagnosis finds the weighted difference and its Lin-adjusted version unbiased with standard errors that cover, but the paper's own adjustment biased for the weighted inquiry; the first two have power of `r diag_power("Ex ante, effect = 0.375, slope = 0")` to detect a shy share of 5 points and `r diag_power("Ex ante, effect = 0.425, slope = 0")` for 10 points (the paper's adjustment has no standard error, so no power). The redesign varies the sample size and blocks on the direct answer: blocking and covariate adjustment barely move the standard deviation of the estimates, so sample size is the only lever. The lesson for the next experiment is that a shy share of 5 points needs `r n_label(first_pass(0.05))` respondents, the first simulated size at which power passes 0.8, unless the list itself is made less noisy.
+
+## Study 1: the Shy Trump list experiment
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 5,290 respondents to a Reuters/Ipsos online poll fielded September 2-13, 2016. The outcome is the list count (three items in control, four in treatment, where the fourth is support for Trump). The direct vote-choice question came before the list, so the direct answer is a pre-treatment covariate.
+- **Inquiries.** The survey-weighted average effect of adding the Trump item (the weighted share who would add Trump to their count), and the paper's quantity: the weighted direct-question share (0.325) minus that average effect.
+- **Data strategy.** Complete random assignment, 2,645 to each list.
+- **Answer strategy.** Weighted difference in means and Lin's covariate adjustment for the average effect. For the paper's quantity, three estimators: the difference, and a Lin-adjusted difference (a Lin adjustment of the list arm means, with the direct answer among ten covariates), each with a standard error from the influence functions of the direct mean and both arm means; and the paper's own adjusted difference (a weighted logit of the direct answer and Imai's nonlinear least squares list regression with three control items, `list::ictreg`, on the paper's twelve covariates, with predictions averaged without the survey weights). The paper's standard error is a bootstrap, so the declared version of its adjustment has no standard error: it is diagnosed for bias, SD, and RMSE only.
+
+On the real data all three published entire-sample estimates reproduce to four decimals: the list estimate is `r real_value("DIM", digits = 3)`, the difference is `r real_value("Difference")` (declared SE `r real_value("Difference", "declared_se")`, against the paper's bootstrap SE `r real_value("Difference", "published_se")`), and the paper's adjusted difference is `r real_value("Published adjusted difference")` (the paper's bootstrap SE is `r real_value("Published adjusted difference", "published_se")`; the declared estimator has none). The Lin-adjusted difference is not the paper's adjustment, and has no published counterpart: it gives `r real_value("Adjusted difference")` (SE `r real_value("Adjusted difference", "declared_se")`) on the real data.
+
+### Diagnosis
+
+The ex ante models are indexed by the shy share: list prevalence minus the direct share, so zero means no shy Trump supporters. The list ATE itself (`r pub_range(filter(ate_rows, design != "Sharp null"), "mean_estimand", 2)` under every model but the sharp null) is detected with power 1; under the sharp null the ATE is 0 and its rejection rate is the size of the test, 0.05 (`r sprintf("%.3f", ate_sharp$power[ate_sharp$estimator == "DIM"])` and `r sprintf("%.3f", ate_sharp$power[ate_sharp$estimator == "Lin"])` for the two estimators). The figure shows only the paper's quantity, and only the estimators with a standard error. Its two lines are two estimators of that quantity, the difference and the Lin-adjusted difference.
+
+```{r}
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-cap: "Power by shy share, for the paper's quantity. The lines are its two estimators (Difference and Adjusted difference). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "shy", x_label = "Shy share (list prevalence minus direct share)", inquiries = "direct_minus_list", keep = slope == 0 & estimator != published)
+```
+
+The standard error is about 0.03 under every model, so the design has power `r diag_power("Ex ante, effect = 0.375, slope = 0")` (across the two estimators) to detect a 5-point shy share and `r diag_power("Ex ante, effect = 0.425, slope = 0")` to detect a 10-point one.
+
+The weighted difference in means and Lin's adjustment rely only on random assignment, so the ex post models cannot catch them out: they confirm unbiasedness and check the standard errors. The paper's own adjusted estimator is a different case, and it is the third estimator of the paper's quantity, left out of the figure above. It is biased for the weighted inquiry under every ex ante model (bias `r pub_range(pub_ex_ante, "bias")` against an SD of estimates of `r pub_range(pub_ex_ante, "sd_estimate")`) and under the Forest models (`r pub_design("Forest, rho = 0")` and `r pub_design("Forest, rho = 1")`), though not detectably under the Copula OLS models (`r pub_design("Copula OLS, rho = 0")` and `r pub_design("Copula OLS, rho = 1")`). The reason is the unweighted averaging: the weighted mean of the logit's fitted values equals the weighted direct share exactly, so the adjustment moves the direct share only by dropping the survey weights, which changes the target population from the weighted to the unweighted sample. It is undefined where a control (three-item) count of 4 appears, because the nonlinear least squares fit fails, and it returns NA: under the sharp null and the constant model every treated respondent's count is also their control count, and 141 treated respondents reported 4, so both models' rows are blank. It has no standard error to diagnose (the paper's is a bootstrap), so its power and coverage are blank in every table. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each unit's control outcome against its treated outcome under each ex post model (List counts (jittered), for 400 respondents); the dashed line is no effect.
+
+```{r}
+#| results: asis
+descriptions <- model_descriptions
+descriptions[["Copula OLS"]] <- "No design effect: adding the Trump item raises a respondent's count by zero or one, so Y(1) = Y(0) + S with S the respondent's answer to the Trump item. S is 1 with probability equal to the respondent's fitted effect (an OLS fit of the covariates in each arm, differenced), clipped to [0, 1]. rho sets how S is tied to the respondent's residual: at rho = 1 respondents who count more items than predicted carry the item; at rho = 0 S is drawn independently. A treated respondent counting 0 must have S = 0, and one counting 4 must have S = 1."
+descriptions[["Forest"]] <- "The same as the copula, with the cross-fitted generalized random forest effect in place of the OLS one."
+iwalk(descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "list_Y_Z_control", treated = "list_Y_Z_treatment", axis_label = "List count", jitter = 0.15, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+ex_post_plot(study)
+```
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+
+How should a future list experiment on shy voting be designed? The variations hold the ex ante models fixed (no shy supporters, and shy shares of 5 and 10 points) and vary two things: the sample size, and whether assignment is blocked on the direct answer. The realized sample is a finite population, so each variation resamples respondents from the completed schedule with replacement; `variations.R` has the code.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.5
+#| fig-cap: "Power to detect a shy share by sample size (log scale). Colors are the two estimators (Difference and Adjusted difference); solid lines are complete random assignment and dashed lines block on the direct answer. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  mutate(
+    method = estimator,
+    panel = fct_relevel(factor(if_else(shy == 0, "No shy supporters (size)", str_glue("Shy share {shy}"))), "No shy supporters (size)"),
+    assignment = fct_relevel(if_else(blocked, "Blocked", "Complete"), "Complete")
+  )
+variations_plot(gg_df, cols = "panel", linetype = "assignment")
+```
+
+Sample size is the only lever that moves. To detect a 5-point shy share with power 0.8 takes `r n_label(first_pass(0.05))` respondents, the first simulated size at which power passes 0.8 (`r power_at(0.05, first_pass(0.05))`, against `r power_at(0.05, 10000)` at 10,000), about four times the original sample; a 10-point share is detected with power `r power_at(0.1, 5290)` at the original size. Blocking on the direct answer and adjusting for covariates each change the standard deviation of the estimates by at most `r sprintf("%.4f", sd_gap)` at any size (the largest gap among the four lines), so the four lines nearly coincide. The direct answer explains little of the variance in the list count, which comes from the control items. A future design that wants a smaller sample needs a list with less noise in it (control items chosen to be negatively correlated, or a double list design), which these variations do not test. Size holds throughout: under no shy supporters, power stays between `r sprintf("%.2f", min(no_shy$power))` and `r sprintf("%.2f", max(no_shy$power))` and coverage between `r sprintf("%.2f", min(no_shy$coverage))` and `r sprintf("%.2f", max(no_shy$coverage))`. These conclusions rest on the ex ante models, which hold the list's noise at what this poll observed.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  select(`Shy share` = shy, Respondents = n, Blocked = blocked, Estimator = estimator, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The Shy Trump experiment says how large a follow-up has to be to detect shy voting. With 5,290 respondents the weighted difference in means detects a shy share of `r sprintf("%.0f", mde$mde[mde$n == 5290])` percentage points with power 0.8, in the difference between the direct-question share and the list estimate. A shy share of 5 points is detected with power `r power_at(0.05, 5290)` at 5,290 respondents and `r power_at(0.05, 10000)` at 10,000, and simulated power first passes 0.8 at `r n_label(first_pass(0.05))` (`r power_at(0.05, first_pass(0.05))`); the normal approximation puts the crossing near `r n_label(n_for(5))`. A shy share of 10 points is detected with power `r power_at(0.1, 5290)` at 5,290, the smallest size simulated, and the approximation puts the crossing near `r n_label(n_for(10))`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| message: false
+#| fig-cap: "The smallest shy share detected with power 0.8, in percentage points, by number of respondents (log scale), for the weighted difference in means under complete random assignment. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 5290, y_label = "Minimum detectable shy share (percentage points)")
+```
+
+The minimum detectable shy share is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the three ex ante models, which agree on it to within `r round(100 * (max(model_spread) - 1))` percent. The simulated power agrees: at 5,290 respondents a shy share of 10 points, which exceeds the minimum detectable shy share of `r sprintf("%.1f", 100 * 2.8 * check$sd_estimate)` points for that model, is detected with power `r sprintf("%.2f", check$power)`, and a shy share of 5 points, which falls short of it, with power `r sprintf("%.2f", diff_rows$power[diff_rows$shy == 0.05 & diff_rows$n == 5290])`. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`direct_minus_list.R`</summary>
+
+```{r}
+design_source(study, "direct_minus_list.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+

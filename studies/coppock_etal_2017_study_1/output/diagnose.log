@@ -1,0 +1,322 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 36 × 12
+   design                                  inquiry estimator           term     
+   <chr>                                   <chr>   <chr>               <chr>    
+ 1 Constant, observed DIM                  ATE     Bounds + DS         polarized
+ 2 Constant, observed DIM                  ATE     Bounds + DS + party polarized
+ 3 Constant, observed DIM                  ATE     Bounds, no DS       polarized
+ 4 Copula OLS, rho = 0                     ATE     Bounds + DS         polarized
+ 5 Copula OLS, rho = 0                     ATE     Bounds + DS + party polarized
+ 6 Copula OLS, rho = 0                     ATE     Bounds, no DS       polarized
+ 7 Copula OLS, rho = 1                     ATE     Bounds + DS         polarized
+ 8 Copula OLS, rho = 1                     ATE     Bounds + DS + party polarized
+ 9 Copula OLS, rho = 1                     ATE     Bounds, no DS       polarized
+10 Ex ante, effect = 0, slope = 0          ATE     Bounds + DS         polarized
+11 Ex ante, effect = 0, slope = 0          ATE     Bounds + DS + party polarized
+12 Ex ante, effect = 0, slope = 0          ATE     Bounds, no DS       polarized
+13 Ex ante, effect = 0.125, slope = 0      ATE     Bounds + DS         polarized
+14 Ex ante, effect = 0.125, slope = 0      ATE     Bounds + DS + party polarized
+15 Ex ante, effect = 0.125, slope = 0      ATE     Bounds, no DS       polarized
+16 Ex ante, effect = 0.25, slope = 0       ATE     Bounds + DS         polarized
+17 Ex ante, effect = 0.25, slope = 0       ATE     Bounds + DS + party polarized
+18 Ex ante, effect = 0.25, slope = 0       ATE     Bounds, no DS       polarized
+19 Ex ante, effect = 0.5, slope = 0        ATE     Bounds + DS         polarized
+20 Ex ante, effect = 0.5, slope = 0        ATE     Bounds + DS + party polarized
+21 Ex ante, effect = 0.5, slope = 0        ATE     Bounds, no DS       polarized
+22 Ex ante, effect = 1, slope = 0          ATE     Bounds + DS         polarized
+23 Ex ante, effect = 1, slope = 0          ATE     Bounds + DS + party polarized
+24 Ex ante, effect = 1, slope = 0          ATE     Bounds, no DS       polarized
+25 Forest, rho = 0                         ATE     Bounds + DS         polarized
+26 Forest, rho = 0                         ATE     Bounds + DS + party polarized
+27 Forest, rho = 0                         ATE     Bounds, no DS       polarized
+28 Forest, rho = 1                         ATE     Bounds + DS         polarized
+29 Forest, rho = 1                         ATE     Bounds + DS + party polarized
+30 Forest, rho = 1                         ATE     Bounds, no DS       polarized
+31 Hard-to-reach attriters, Polarized +1.5 ATE     Bounds + DS         polarized
+32 Hard-to-reach attriters, Polarized +1.5 ATE     Bounds + DS + party polarized
+33 Hard-to-reach attriters, Polarized +1.5 ATE     Bounds, no DS       polarized
+34 Sharp null                              ATE     Bounds + DS         polarized
+35 Sharp null                              ATE     Bounds + DS + party polarized
+36 Sharp null                              ATE     Bounds, no DS       polarized
+   n_sims mean_estimand mean_estimate     bias sd_estimate   rmse  power
+    <int>         <dbl>         <dbl>    <dbl>       <dbl>  <dbl>  <dbl>
+ 1    500        0.110        0.0996  -0.0104       0.0801 0.0807 0     
+ 2    500        0.110        0.100   -0.00980      0.0811 0.0816 0     
+ 3    500        0.110        0.0638  -0.0463       0.0440 0.0638 0     
+ 4    500        0.0984       0.0954  -0.00301      0.0652 0.0652 0     
+ 5    500        0.0984       0.0955  -0.00285      0.0664 0.0664 0     
+ 6    500        0.0984       0.0929  -0.00551      0.0351 0.0355 0     
+ 7    500        0.112        0.0969  -0.0154       0.0744 0.0759 0     
+ 8    500        0.112        0.0964  -0.0160       0.0758 0.0774 0     
+ 9    500        0.112        0.0646  -0.0477       0.0434 0.0645 0     
+10    500        0           -0.0197  -0.0197       0.0765 0.0789 0     
+11    500        0           -0.0194  -0.0194       0.0767 0.0791 0     
+12    500        0           -0.0137  -0.0137       0.0428 0.0449 0     
+13    500        0.125        0.0763  -0.0487       0.0706 0.0857 0     
+14    500        0.125        0.0762  -0.0488       0.0722 0.0871 0     
+15    500        0.125        0.0560  -0.0690       0.0457 0.0827 0     
+16    500        0.250        0.234   -0.0163       0.0723 0.0741 0     
+17    500        0.250        0.233   -0.0166       0.0732 0.0750 0     
+18    500        0.250        0.185   -0.0648       0.0434 0.0779 0     
+19    500        0.500        0.436   -0.0639       0.0754 0.0988 0.024 
+20    500        0.500        0.437   -0.0634       0.0759 0.0989 0.0162
+21    500        0.500        0.372   -0.128        0.0428 0.135  0     
+22    500        1.00         0.896   -0.104        0.0820 0.132  0.97  
+23    500        1.00         0.896   -0.104        0.0832 0.133  0.964 
+24    500        1.00         0.699   -0.301        0.0462 0.304  0     
+25    500        0.112        0.103   -0.00914      0.0693 0.0699 0     
+26    500        0.112        0.103   -0.00922      0.0705 0.0711 0     
+27    500        0.112        0.0865  -0.0257       0.0348 0.0432 0     
+28    500        0.106        0.0860  -0.0199       0.0803 0.0827 0     
+29    500        0.106        0.0853  -0.0207       0.0817 0.0842 0     
+30    500        0.106        0.0589  -0.0470       0.0455 0.0654 0     
+31    500        0.237        0.0894  -0.147        0.0680 0.162  0     
+32    500        0.237        0.0885  -0.148        0.0694 0.163  0     
+33    500        0.237        0.0932  -0.143        0.0365 0.148  0     
+34    500        0           -0.00185 -0.00185      0.0749 0.0749 0     
+35    500        0           -0.00179 -0.00179      0.0761 0.0760 0     
+36    500        0           -0.0153  -0.0153       0.0449 0.0474 0     
+   coverage
+      <dbl>
+ 1        1
+ 2        1
+ 3        1
+ 4        1
+ 5        1
+ 6        1
+ 7        1
+ 8        1
+ 9        1
+10        1
+11        1
+12        1
+13        1
+14        1
+15        1
+16        1
+17        1
+18        1
+19        1
+20        1
+21        1
+22        1
+23        1
+24        1
+25        1
+26        1
+27        1
+28        1
+29        1
+30        1
+31        1
+32        1
+33        1
+34        1
+35        1
+36        1
+# A tibble: 18 × 5
+   estimator           quantity                    declared published reproduces
+   <chr>               <chr>                          <dbl>     <dbl> <lgl>     
+ 1 Bounds, no DS       95% CI Lower Bound          -1.67     -1.67    TRUE      
+ 2 Bounds, no DS       95% CI Upper Bound           1.84      1.84    TRUE      
+ 3 Bounds, no DS       Worst-Case Bound: Low Esti… -1.54     -1.54    TRUE      
+ 4 Bounds, no DS       Worst-Case Bound: High Est…  1.71      1.71    TRUE      
+ 5 Bounds, no DS       Variance of Low Estimate     0.00624   0.00624 TRUE      
+ 6 Bounds, no DS       Variance of High Estimate    0.00589   0.00589 TRUE      
+ 7 Bounds + DS         95% CI Lower Bound          -0.528    -0.528   TRUE      
+ 8 Bounds + DS         95% CI Upper Bound           0.745     0.745   TRUE      
+ 9 Bounds + DS         Worst-Case Bound: Low Esti… -0.342    -0.342   TRUE      
+10 Bounds + DS         Worst-Case Bound: High Est…  0.572     0.572   TRUE      
+11 Bounds + DS         Variance of Low Estimate     0.0129    0.0129  TRUE      
+12 Bounds + DS         Variance of High Estimate    0.0111    0.0111  TRUE      
+13 Bounds + DS + party 95% CI Lower Bound          -0.529    -0.529   TRUE      
+14 Bounds + DS + party 95% CI Upper Bound           0.697     0.697   TRUE      
+15 Bounds + DS + party Worst-Case Bound: Low Esti… -0.344    -0.344   TRUE      
+16 Bounds + DS + party Worst-Case Bound: High Est…  0.526     0.526   TRUE      
+17 Bounds + DS + party Variance of Low Estimate     0.0126    0.0126  TRUE      
+18 Bounds + DS + party Variance of High Estimate    0.0108    0.0108  TRUE      
+# A tibble: 2 × 10
+  Z             n responded did_not_respond invited responded_to_invitation
+  <chr>     <int>     <dbl>           <dbl>   <dbl>                   <dbl>
+1 polarized   985       713             272      50                      33
+2 moderate    995       731             264      50                      39
+# ℹ 4 more variables: published_n <dbl>, published_responded <dbl>,
+#   published_invited <dbl>, published_responded_to_invitation <dbl>
+# A tibble: 12 × 2
+   design                                  off_support
+   <chr>                                         <int>
+ 1 Sharp null                                        0
+ 2 Constant, observed DIM                            0
+ 3 Copula OLS, rho = 0                               0
+ 4 Copula OLS, rho = 1                               0
+ 5 Forest, rho = 0                                   0
+ 6 Forest, rho = 1                                   0
+ 7 Hard-to-reach attriters, Polarized +1.5           0
+ 8 Ex ante, effect = 0, slope = 0                    0
+ 9 Ex ante, effect = 0.125, slope = 0                0
+10 Ex ante, effect = 0.25, slope = 0                 0
+11 Ex ante, effect = 0.5, slope = 0                  0
+12 Ex ante, effect = 1, slope = 0                    0
+# A tibble: 36 × 11
+   design                                  estimator           estimand
+   <chr>                                   <chr>                  <dbl>
+ 1 Sharp null                              Bounds, no DS         0     
+ 2 Sharp null                              Bounds + DS           0     
+ 3 Sharp null                              Bounds + DS + party   0     
+ 4 Constant, observed DIM                  Bounds, no DS         0.110 
+ 5 Constant, observed DIM                  Bounds + DS           0.110 
+ 6 Constant, observed DIM                  Bounds + DS + party   0.110 
+ 7 Copula OLS, rho = 0                     Bounds, no DS         0.0984
+ 8 Copula OLS, rho = 0                     Bounds + DS           0.0984
+ 9 Copula OLS, rho = 0                     Bounds + DS + party   0.0984
+10 Copula OLS, rho = 1                     Bounds, no DS         0.112 
+11 Copula OLS, rho = 1                     Bounds + DS           0.112 
+12 Copula OLS, rho = 1                     Bounds + DS + party   0.112 
+13 Forest, rho = 0                         Bounds, no DS         0.112 
+14 Forest, rho = 0                         Bounds + DS           0.112 
+15 Forest, rho = 0                         Bounds + DS + party   0.112 
+16 Forest, rho = 1                         Bounds, no DS         0.106 
+17 Forest, rho = 1                         Bounds + DS           0.106 
+18 Forest, rho = 1                         Bounds + DS + party   0.106 
+19 Hard-to-reach attriters, Polarized +1.5 Bounds, no DS         0.237 
+20 Hard-to-reach attriters, Polarized +1.5 Bounds + DS           0.237 
+21 Hard-to-reach attriters, Polarized +1.5 Bounds + DS + party   0.237 
+22 Ex ante, effect = 0, slope = 0          Bounds, no DS         0     
+23 Ex ante, effect = 0, slope = 0          Bounds + DS           0     
+24 Ex ante, effect = 0, slope = 0          Bounds + DS + party   0     
+25 Ex ante, effect = 0.125, slope = 0      Bounds, no DS         0.125 
+26 Ex ante, effect = 0.125, slope = 0      Bounds + DS           0.125 
+27 Ex ante, effect = 0.125, slope = 0      Bounds + DS + party   0.125 
+28 Ex ante, effect = 0.25, slope = 0       Bounds, no DS         0.250 
+29 Ex ante, effect = 0.25, slope = 0       Bounds + DS           0.250 
+30 Ex ante, effect = 0.25, slope = 0       Bounds + DS + party   0.250 
+31 Ex ante, effect = 0.5, slope = 0        Bounds, no DS         0.500 
+32 Ex ante, effect = 0.5, slope = 0        Bounds + DS           0.500 
+33 Ex ante, effect = 0.5, slope = 0        Bounds + DS + party   0.500 
+34 Ex ante, effect = 1, slope = 0          Bounds, no DS         1.00  
+35 Ex ante, effect = 1, slope = 0          Bounds + DS           1.00  
+36 Ex ante, effect = 1, slope = 0          Bounds + DS + party   1.00  
+   region_low region_high ci_low ci_high region_width ci_width region_covers
+        <dbl>       <dbl>  <dbl>   <dbl>        <dbl>    <dbl>         <dbl>
+ 1    -1.64         1.61  -1.77    1.74         3.25      3.51             1
+ 2    -0.470        0.466 -0.652   0.638        0.936     1.29             1
+ 3    -0.471        0.467 -0.653   0.640        0.938     1.29             1
+ 4    -1.56         1.69  -1.69    1.82         3.25      3.51             1
+ 5    -0.367        0.566 -0.551   0.736        0.933     1.29             1
+ 6    -0.368        0.568 -0.551   0.739        0.936     1.29             1
+ 7    -1.53         1.72  -1.66    1.84         3.25      3.51             1
+ 8    -0.373        0.563 -0.553   0.735        0.936     1.29             1
+ 9    -0.372        0.563 -0.554   0.735        0.935     1.29             1
+10    -1.56         1.69  -1.69    1.81         3.25      3.50             1
+11    -0.377        0.571 -0.562   0.741        0.948     1.30             1
+12    -0.377        0.570 -0.563   0.740        0.947     1.30             1
+13    -1.54         1.71  -1.67    1.84         3.25      3.51             1
+14    -0.375        0.581 -0.560   0.754        0.957     1.31             1
+15    -0.374        0.580 -0.560   0.754        0.955     1.31             1
+16    -1.56         1.68  -1.69    1.81         3.25      3.50             1
+17    -0.385        0.557 -0.569   0.727        0.942     1.30             1
+18    -0.385        0.556 -0.570   0.727        0.941     1.30             1
+19    -1.53         1.72  -1.66    1.84         3.25      3.51             1
+20    -0.378        0.557 -0.559   0.728        0.935     1.29             1
+21    -0.380        0.557 -0.561   0.729        0.937     1.29             1
+22    -1.64         1.61  -1.77    1.74         3.25      3.50             1
+23    -0.487        0.447 -0.668   0.621        0.934     1.29             1
+24    -0.486        0.447 -0.667   0.622        0.933     1.29             1
+25    -1.57         1.68  -1.70    1.81         3.25      3.51             1
+26    -0.392        0.545 -0.575   0.716        0.937     1.29             1
+27    -0.390        0.543 -0.575   0.715        0.933     1.29             1
+28    -1.44         1.81  -1.57    1.93         3.25      3.50             1
+29    -0.237        0.705 -0.423   0.872        0.942     1.30             1
+30    -0.238        0.705 -0.424   0.873        0.942     1.30             1
+31    -1.25         2.00  -1.39    2.12         3.25      3.51             1
+32    -0.0337       0.906 -0.223   1.07         0.939     1.30             1
+33    -0.0326       0.906 -0.222   1.07         0.938     1.30             1
+34    -0.928        2.33  -1.07    2.45         3.26      3.52             1
+35     0.426        1.37   0.225   1.52         0.940     1.30             1
+36     0.426        1.37   0.225   1.53         0.940     1.30             1
+   ci_missing
+        <dbl>
+ 1      0    
+ 2      0    
+ 3      0.014
+ 4      0    
+ 5      0    
+ 6      0.016
+ 7      0    
+ 8      0    
+ 9      0.014
+10      0    
+11      0    
+12      0.012
+13      0    
+14      0    
+15      0.006
+16      0    
+17      0    
+18      0.012
+19      0    
+20      0    
+21      0.006
+22      0    
+23      0    
+24      0.008
+25      0    
+26      0    
+27      0.008
+28      0    
+29      0    
+30      0.008
+31      0    
+32      0    
+33      0.01 
+34      0    
+35      0    
+36      0.006
+# A tibble: 6 × 14
+  model                  outcome arm       n_observed n_imputed observed_mean
+  <chr>                  <chr>   <chr>          <int>     <int>         <dbl>
+1 Copula OLS, rho = 0    Y       polarized        746       995          3.67
+2 Copula OLS, rho = 0    Y       moderate         770       985          3.54
+3 Forest, rho = 0        Y       polarized        746       995          3.67
+4 Forest, rho = 0        Y       moderate         770       985          3.54
+5 Constant, observed DIM Y       polarized        746       995          3.67
+6 Constant, observed DIM Y       moderate         770       985          3.54
+  imputed_mean observed_sd imputed_sd sd_ratio observed_at_lo imputed_at_lo
+         <dbl>       <dbl>      <dbl>    <dbl>          <dbl>         <dbl>
+1         3.64        1.27       1.24    0.979        0.00938       0.00905
+2         3.55        1.25       1.24    0.996        0.00779       0.00812
+3         3.64        1.27       1.32    1.04         0.00938       0.0131 
+4         3.53        1.25       1.27    1.02         0.00779       0.00914
+5         3.65        1.27       1.25    0.983        0.00938       0      
+6         3.54        1.25       1.28    1.03         0.00779       0.00914
+  observed_at_hi imputed_at_hi
+           <dbl>         <dbl>
+1         0.0416        0.0302
+2         0.0247        0.0203
+3         0.0416        0.0432
+4         0.0247        0.0234
+5         0.0416        0.0241
+6         0.0247        0     

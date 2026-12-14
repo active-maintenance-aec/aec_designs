@@ -1,0 +1,14 @@
+design,family,rho,effect,slope,arm,size
+Sharp null,Sharp null,NA,NA,NA,NA,NA
+"Constant, observed DIM",Constant,NA,NA,NA,NA,NA
+"Copula OLS, rho = 0",Copula OLS,0,NA,NA,NA,NA
+"Copula OLS, rho = 1",Copula OLS,1,NA,NA,NA,NA
+"Forest, rho = 0",Forest,0,NA,NA,NA,NA
+"Forest, rho = 1",Forest,1,NA,NA,NA,NA
+"Ex ante, effect = 0, slope = 0",Ex ante,0,0,0,NA,0
+"Ex ante, persuasion, effect = 0.1, slope = 0",Ex ante,0,0.1,0,persuasion,0.1
+"Ex ante, persuasion, effect = 0.2, slope = 0",Ex ante,0,0.2,0,persuasion,0.2
+"Ex ante, persuasion, effect = 0.3, slope = 0",Ex ante,0,0.3,0,persuasion,0.3
+"Ex ante, backlash, effect = 0.1, slope = 0",Ex ante,0,0.1,0,backlash,0.1
+"Ex ante, backlash, effect = 0.2, slope = 0",Ex ante,0,0.2,0,backlash,0.2
+"Ex ante, backlash, effect = 0.3, slope = 0",Ex ante,0,0.3,0,backlash,0.3

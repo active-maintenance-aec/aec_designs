@@ -1,0 +1,538 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+There were 18 warnings (use warnings() to see them)
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_org_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: Zexposed:days_missing_c. A dropped treatment interaction is not a dropped covariate: with days_missing_c no longer interacted with the treatment, Zexposed is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: Zexposed:days_missing_c. A dropped treatment interaction is not a dropped covariate: with days_missing_c no longer interacted with the treatment, Zexposed is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_org_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept): every observation that identifies that coefficient is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+The standard error is NA for (Intercept), prob_1_c, arm_fol_c, arm_org_c, account_male_c, account_org_c, account_unknown_c, centrality_centered_c, num_followers_centered_c, days_on_twitter_centered_c, days_missing_c: every observation that identifies those coefficients is fitted exactly, so the variance is built from residuals that are all numerically zero. Reported as a number it would be zero or rounding error, and its t statistic would put p at 0.
+There were 50 or more warnings (use warnings() to see the first 50)
+# A tibble: 90 × 13
+   design                            inquiry      estimator               
+   <chr>                             <chr>        <chr>                   
+ 1 Constant, observed DIM            CACE_signed  CACE_signed IV          
+ 2 Constant, observed DIM            CACE_signed  CACE_signed IV adjusted 
+ 3 Constant, observed DIM            CACE_tweeted CACE_tweeted IV         
+ 4 Constant, observed DIM            CACE_tweeted CACE_tweeted IV adjusted
+ 5 Constant, observed DIM            ITT_signed   ITT_signed DIM          
+ 6 Constant, observed DIM            ITT_signed   ITT_signed Lin          
+ 7 Constant, observed DIM            ITT_tweeted  ITT_tweeted DIM         
+ 8 Constant, observed DIM            ITT_tweeted  ITT_tweeted Lin         
+ 9 Constant, observed DIM            first_stage  first_stage OLS         
+10 Copula OLS, rho = 0               CACE_signed  CACE_signed IV          
+11 Copula OLS, rho = 0               CACE_signed  CACE_signed IV adjusted 
+12 Copula OLS, rho = 0               CACE_tweeted CACE_tweeted IV         
+13 Copula OLS, rho = 0               CACE_tweeted CACE_tweeted IV adjusted
+14 Copula OLS, rho = 0               ITT_signed   ITT_signed DIM          
+15 Copula OLS, rho = 0               ITT_signed   ITT_signed Lin          
+16 Copula OLS, rho = 0               ITT_tweeted  ITT_tweeted DIM         
+17 Copula OLS, rho = 0               ITT_tweeted  ITT_tweeted Lin         
+18 Copula OLS, rho = 0               first_stage  first_stage OLS         
+19 Copula OLS, rho = 1               CACE_signed  CACE_signed IV          
+20 Copula OLS, rho = 1               CACE_signed  CACE_signed IV adjusted 
+21 Copula OLS, rho = 1               CACE_tweeted CACE_tweeted IV         
+22 Copula OLS, rho = 1               CACE_tweeted CACE_tweeted IV adjusted
+23 Copula OLS, rho = 1               ITT_signed   ITT_signed DIM          
+24 Copula OLS, rho = 1               ITT_signed   ITT_signed Lin          
+25 Copula OLS, rho = 1               ITT_tweeted  ITT_tweeted DIM         
+26 Copula OLS, rho = 1               ITT_tweeted  ITT_tweeted Lin         
+27 Copula OLS, rho = 1               first_stage  first_stage OLS         
+28 Ex ante, effect = 0, slope = 0    CACE_signed  CACE_signed IV          
+29 Ex ante, effect = 0, slope = 0    CACE_signed  CACE_signed IV adjusted 
+30 Ex ante, effect = 0, slope = 0    CACE_tweeted CACE_tweeted IV         
+31 Ex ante, effect = 0, slope = 0    CACE_tweeted CACE_tweeted IV adjusted
+32 Ex ante, effect = 0, slope = 0    ITT_signed   ITT_signed DIM          
+33 Ex ante, effect = 0, slope = 0    ITT_signed   ITT_signed Lin          
+34 Ex ante, effect = 0, slope = 0    ITT_tweeted  ITT_tweeted DIM         
+35 Ex ante, effect = 0, slope = 0    ITT_tweeted  ITT_tweeted Lin         
+36 Ex ante, effect = 0, slope = 0    first_stage  first_stage OLS         
+37 Ex ante, effect = 0.01, slope = 0 CACE_signed  CACE_signed IV          
+38 Ex ante, effect = 0.01, slope = 0 CACE_signed  CACE_signed IV adjusted 
+39 Ex ante, effect = 0.01, slope = 0 CACE_tweeted CACE_tweeted IV         
+40 Ex ante, effect = 0.01, slope = 0 CACE_tweeted CACE_tweeted IV adjusted
+41 Ex ante, effect = 0.01, slope = 0 ITT_signed   ITT_signed DIM          
+42 Ex ante, effect = 0.01, slope = 0 ITT_signed   ITT_signed Lin          
+43 Ex ante, effect = 0.01, slope = 0 ITT_tweeted  ITT_tweeted DIM         
+44 Ex ante, effect = 0.01, slope = 0 ITT_tweeted  ITT_tweeted Lin         
+45 Ex ante, effect = 0.01, slope = 0 first_stage  first_stage OLS         
+46 Ex ante, effect = 0.02, slope = 0 CACE_signed  CACE_signed IV          
+47 Ex ante, effect = 0.02, slope = 0 CACE_signed  CACE_signed IV adjusted 
+48 Ex ante, effect = 0.02, slope = 0 CACE_tweeted CACE_tweeted IV         
+49 Ex ante, effect = 0.02, slope = 0 CACE_tweeted CACE_tweeted IV adjusted
+50 Ex ante, effect = 0.02, slope = 0 ITT_signed   ITT_signed DIM          
+51 Ex ante, effect = 0.02, slope = 0 ITT_signed   ITT_signed Lin          
+52 Ex ante, effect = 0.02, slope = 0 ITT_tweeted  ITT_tweeted DIM         
+53 Ex ante, effect = 0.02, slope = 0 ITT_tweeted  ITT_tweeted Lin         
+54 Ex ante, effect = 0.02, slope = 0 first_stage  first_stage OLS         
+55 Ex ante, effect = 0.04, slope = 0 CACE_signed  CACE_signed IV          
+56 Ex ante, effect = 0.04, slope = 0 CACE_signed  CACE_signed IV adjusted 
+57 Ex ante, effect = 0.04, slope = 0 CACE_tweeted CACE_tweeted IV         
+58 Ex ante, effect = 0.04, slope = 0 CACE_tweeted CACE_tweeted IV adjusted
+59 Ex ante, effect = 0.04, slope = 0 ITT_signed   ITT_signed DIM          
+60 Ex ante, effect = 0.04, slope = 0 ITT_signed   ITT_signed Lin          
+61 Ex ante, effect = 0.04, slope = 0 ITT_tweeted  ITT_tweeted DIM         
+62 Ex ante, effect = 0.04, slope = 0 ITT_tweeted  ITT_tweeted Lin         
+63 Ex ante, effect = 0.04, slope = 0 first_stage  first_stage OLS         
+64 Forest, rho = 0                   CACE_signed  CACE_signed IV          
+65 Forest, rho = 0                   CACE_signed  CACE_signed IV adjusted 
+66 Forest, rho = 0                   CACE_tweeted CACE_tweeted IV         
+67 Forest, rho = 0                   CACE_tweeted CACE_tweeted IV adjusted
+68 Forest, rho = 0                   ITT_signed   ITT_signed DIM          
+69 Forest, rho = 0                   ITT_signed   ITT_signed Lin          
+70 Forest, rho = 0                   ITT_tweeted  ITT_tweeted DIM         
+71 Forest, rho = 0                   ITT_tweeted  ITT_tweeted Lin         
+72 Forest, rho = 0                   first_stage  first_stage OLS         
+73 Forest, rho = 1                   CACE_signed  CACE_signed IV          
+74 Forest, rho = 1                   CACE_signed  CACE_signed IV adjusted 
+75 Forest, rho = 1                   CACE_tweeted CACE_tweeted IV         
+76 Forest, rho = 1                   CACE_tweeted CACE_tweeted IV adjusted
+77 Forest, rho = 1                   ITT_signed   ITT_signed DIM          
+78 Forest, rho = 1                   ITT_signed   ITT_signed Lin          
+79 Forest, rho = 1                   ITT_tweeted  ITT_tweeted DIM         
+80 Forest, rho = 1                   ITT_tweeted  ITT_tweeted Lin         
+81 Forest, rho = 1                   first_stage  first_stage OLS         
+82 Sharp null                        CACE_signed  CACE_signed IV          
+83 Sharp null                        CACE_signed  CACE_signed IV adjusted 
+84 Sharp null                        CACE_tweeted CACE_tweeted IV         
+85 Sharp null                        CACE_tweeted CACE_tweeted IV adjusted
+86 Sharp null                        ITT_signed   ITT_signed DIM          
+87 Sharp null                        ITT_signed   ITT_signed Lin          
+88 Sharp null                        ITT_tweeted  ITT_tweeted DIM         
+89 Sharp null                        ITT_tweeted  ITT_tweeted Lin         
+90 Sharp null                        first_stage  first_stage OLS         
+   outcome         term            n_sims mean_estimand mean_estimate       bias
+   <chr>           <chr>            <int>         <dbl>         <dbl>      <dbl>
+ 1 signed          actual_exposure    500      0.00665      0.00620   -0.000447 
+ 2 signed          actual_exposure    500      0.00665      0.00765    0.000999 
+ 3 tweeted         actual_exposure    500     -0.00665     -0.00697   -0.000316 
+ 4 tweeted         actual_exposure    500     -0.00665     -0.00668   -0.0000312
+ 5 signed          Zexposed           500      0.00425      0.00391   -0.000337 
+ 6 signed          Zexposed           500      0.00425      0.00459    0.000335 
+ 7 tweeted         Zexposed           500     -0.00425     -0.00446   -0.000211 
+ 8 tweeted         Zexposed           500     -0.00425     -0.00419    0.0000619
+ 9 actual_exposure Zexposed           500      0.639        0.641      0.00112  
+10 signed          actual_exposure    500      0.0120       0.0119    -0.0000683
+11 signed          actual_exposure    500      0.0120       0.0119    -0.0000877
+12 tweeted         actual_exposure    500      0           -0.000409  -0.000409 
+13 tweeted         actual_exposure    500      0           -0.000341  -0.000341 
+14 signed          Zexposed           500      0.00765      0.00762   -0.0000354
+15 signed          Zexposed           500      0.00765      0.00787    0.000215 
+16 tweeted         Zexposed           500      0           -0.000260  -0.000260 
+17 tweeted         Zexposed           500      0           -0.000164  -0.000164 
+18 actual_exposure Zexposed           500      0.639        0.641      0.00176  
+19 signed          actual_exposure    500      0.00931      0.00963    0.000324 
+20 signed          actual_exposure    500      0.00931      0.00943    0.000123 
+21 tweeted         actual_exposure    500     -0.00399     -0.00379    0.000195 
+22 tweeted         actual_exposure    500     -0.00399     -0.00350    0.000494 
+23 signed          Zexposed           500      0.00595      0.00613    0.000180 
+24 signed          Zexposed           500      0.00595      0.00643    0.000481 
+25 tweeted         Zexposed           500     -0.00255     -0.00240    0.000151 
+26 tweeted         Zexposed           500     -0.00255     -0.00222    0.000330 
+27 actual_exposure Zexposed           500      0.639        0.638     -0.00150  
+28 signed          actual_exposure    500      0           -0.000553  -0.000553 
+29 signed          actual_exposure    500      0           -0.0000920 -0.0000920
+30 tweeted         actual_exposure    500      0            0.000285   0.000285 
+31 tweeted         actual_exposure    500      0            0.000743   0.000743 
+32 signed          Zexposed           500      0           -0.000351  -0.000351 
+33 signed          Zexposed           500      0           -0.0000676 -0.0000676
+34 tweeted         Zexposed           500      0            0.000215   0.000215 
+35 tweeted         Zexposed           500      0            0.000445   0.000445 
+36 actual_exposure Zexposed           500      0.639        0.639     -0.0000157
+37 signed          actual_exposure    500      0.0160       0.0164     0.000435 
+38 signed          actual_exposure    500      0.0160       0.0168     0.000802 
+39 tweeted         actual_exposure    500      0.0160       0.0163     0.000343 
+40 tweeted         actual_exposure    500      0.0160       0.0162     0.000206 
+41 signed          Zexposed           500      0.0102       0.0104     0.000244 
+42 signed          Zexposed           500      0.0102       0.0107     0.000538 
+43 tweeted         Zexposed           500      0.0102       0.0104     0.000199 
+44 tweeted         Zexposed           500      0.0102       0.0103     0.000142 
+45 actual_exposure Zexposed           500      0.639        0.640      0.000399 
+46 signed          actual_exposure    500      0.0319       0.0319     0.0000115
+47 signed          actual_exposure    500      0.0319       0.0323     0.000382 
+48 tweeted         actual_exposure    500      0.0306       0.0321     0.00150  
+49 tweeted         actual_exposure    500      0.0306       0.0326     0.00202  
+50 signed          Zexposed           500      0.0204       0.0205     0.0000873
+51 signed          Zexposed           500      0.0204       0.0207     0.000280 
+52 tweeted         Zexposed           500      0.0196       0.0206     0.00105  
+53 tweeted         Zexposed           500      0.0196       0.0207     0.00114  
+54 actual_exposure Zexposed           500      0.639        0.643      0.00366  
+55 signed          actual_exposure    500      0.0625       0.0627     0.000152 
+56 signed          actual_exposure    500      0.0625       0.0628     0.000273 
+57 tweeted         actual_exposure    500      0.0625       0.0615    -0.00104  
+58 tweeted         actual_exposure    500      0.0625       0.0619    -0.000583 
+59 signed          Zexposed           500      0.0400       0.0400     0.0000732
+60 signed          Zexposed           500      0.0400       0.0403     0.000370 
+61 tweeted         Zexposed           500      0.0400       0.0393    -0.000670 
+62 tweeted         Zexposed           500      0.0400       0.0394    -0.000517 
+63 actual_exposure Zexposed           500      0.639        0.640      0.000986 
+64 signed          actual_exposure    500      0.00133      0.00163    0.000300 
+65 signed          actual_exposure    500      0.00133      0.00141    0.0000759
+66 tweeted         actual_exposure    500     -0.00266     -0.00257    0.0000933
+67 tweeted         actual_exposure    500     -0.00266     -0.00146    0.00120  
+68 signed          Zexposed           500      0.000850     0.00104    0.000190 
+69 signed          Zexposed           500      0.000850     0.00114    0.000288 
+70 tweeted         Zexposed           500     -0.00170     -0.00171   -0.0000125
+71 tweeted         Zexposed           500     -0.00170     -0.00151    0.000189 
+72 actual_exposure Zexposed           500      0.639        0.640      0.000507 
+73 signed          actual_exposure    500     -0.00665     -0.00659    0.0000626
+74 signed          actual_exposure    500     -0.00665     -0.00590    0.000749 
+75 tweeted         actual_exposure    500     -0.00266     -0.00233    0.000332 
+76 tweeted         actual_exposure    500     -0.00266     -0.00136    0.00130  
+77 signed          Zexposed           500     -0.00425     -0.00424    0.0000124
+78 signed          Zexposed           500     -0.00425     -0.00409    0.000161 
+79 tweeted         Zexposed           500     -0.00170     -0.00151    0.000191 
+80 tweeted         Zexposed           500     -0.00170     -0.00112    0.000582 
+81 actual_exposure Zexposed           500      0.639        0.639     -0.0000544
+82 signed          actual_exposure    500      0           -0.000700  -0.000700 
+83 signed          actual_exposure    500      0            0.000801   0.000801 
+84 tweeted         actual_exposure    500      0           -0.000289  -0.000289 
+85 tweeted         actual_exposure    500      0            0.0000532  0.0000532
+86 signed          Zexposed           500      0           -0.000459  -0.000459 
+87 signed          Zexposed           500      0            0.000284   0.000284 
+88 tweeted         Zexposed           500      0           -0.000185  -0.000185 
+89 tweeted         Zexposed           500      0            0.0000480  0.0000480
+90 actual_exposure Zexposed           500      0.639        0.639     -0.000459 
+   sd_estimate    rmse  power coverage
+         <dbl>   <dbl>  <dbl>    <dbl>
+ 1     0.0228  0.0228  0.114     0.966
+ 2     0.0103  0.0103  0.108     0.97 
+ 3     0.00890 0.00890 0.056     0.95 
+ 4     0.00905 0.00904 0.058     0.954
+ 5     0.0151  0.0151  0.114     0.968
+ 6     0.0101  0.0101  0.127     0.962
+ 7     0.00569 0.00569 0.056     0.948
+ 8     0.00580 0.00579 0.0622    0.944
+ 9     0.0264  0.0264  1         0.976
+10     0.00678 0.00678 0.146     0.998
+11     0.00687 0.00686 0.136     0.998
+12     0.00940 0.00940 0.046     0.954
+13     0.00932 0.00931 0.04      0.96 
+14     0.00432 0.00432 0.152     0.998
+15     0.00436 0.00436 0.179     1    
+16     0.00597 0.00597 0.048     0.952
+17     0.00592 0.00592 0.0542    0.946
+18     0.0271  0.0271  1         0.96 
+19     0.00921 0.00920 0.106     0.972
+20     0.00956 0.00955 0.128     0.976
+21     0.0116  0.0116  0.02      0.942
+22     0.0113  0.0113  0.014     0.942
+23     0.00585 0.00584 0.11      0.972
+24     0.00602 0.00603 0.138     0.970
+25     0.00733 0.00732 0.02      0.942
+26     0.00722 0.00722 0.0160    0.940
+27     0.0312  0.0312  1         0.964
+28     0.00779 0.00781 0.032     0.968
+29     0.00807 0.00806 0.038     0.962
+30     0.0129  0.0129  0.128     0.872
+31     0.0124  0.0124  0.11      0.89 
+32     0.00497 0.00498 0.034     0.966
+33     0.00505 0.00504 0.0341    0.966
+34     0.00823 0.00823 0.13      0.87 
+35     0.00788 0.00789 0.118     0.882
+36     0.0268  0.0268  1         0.974
+37     0.0101  0.0101  0.306     0.982
+38     0.0103  0.0103  0.31      0.982
+39     0.0125  0.0124  0.33      0.94 
+40     0.0124  0.0124  0.338     0.936
+41     0.00640 0.00640 0.314     0.976
+42     0.00642 0.00644 0.324     0.984
+43     0.00790 0.00790 0.332     0.944
+44     0.00792 0.00792 0.344     0.930
+45     0.0254  0.0254  1         0.976
+46     0.00886 0.00885 0.898     0.974
+47     0.00911 0.00911 0.896     0.978
+48     0.0146  0.0147  0.572     0.968
+49     0.0142  0.0144  0.596     0.97 
+50     0.00563 0.00562 0.9       0.976
+51     0.00567 0.00567 0.900     0.976
+52     0.00933 0.00938 0.576     0.964
+53     0.00906 0.00912 0.595     0.960
+54     0.0261  0.0264  1         0.962
+55     0.0102  0.0102  1         0.994
+56     0.0105  0.0105  1         0.994
+57     0.0154  0.0155  0.898     0.994
+58     0.0155  0.0155  0.914     0.986
+59     0.00624 0.00624 1         0.992
+60     0.00640 0.00640 1         0.994
+61     0.00975 0.00976 0.9       0.994
+62     0.00973 0.00974 0.913     0.984
+63     0.0268  0.0268  1         0.958
+64     0.00686 0.00686 0.016     0.99 
+65     0.00703 0.00702 0.012     0.994
+66     0.0316  0.0315  0.03      0.93 
+67     0.0120  0.0121  0.026     0.926
+68     0.00438 0.00438 0.016     0.99 
+69     0.00445 0.00445 0.0140    0.992
+70     0.0218  0.0218  0.03      0.934
+71     0.0157  0.0157  0.0301    0.922
+72     0.0261  0.0260  1         0.98 
+73     0.0205  0.0205  0.04      0.94 
+74     0.0135  0.0135  0.04      0.94 
+75     0.0131  0.0131  0.036     0.916
+76     0.0107  0.0108  0.04      0.922
+77     0.0133  0.0133  0.04      0.942
+78     0.0104  0.0104  0.0525    0.935
+79     0.00853 0.00852 0.036     0.918
+80     0.00744 0.00745 0.0384    0.921
+81     0.0258  0.0258  1         0.966
+82     0.0240  0.0240  0.04      0.96 
+83     0.0114  0.0114  0.048     0.952
+84     0.00816 0.00815 0.058     0.942
+85     0.00808 0.00807 0.05      0.95 
+86     0.0155  0.0155  0.042     0.958
+87     0.0106  0.0106  0.0503    0.950
+88     0.00518 0.00518 0.062     0.938
+89     0.00513 0.00512 0.0563    0.944
+90     0.0281  0.0280  1         0.97 
+# A tibble: 9 × 6
+  estimator                declared_estimate declared_se published_estimate
+  <chr>                                <dbl>       <dbl>              <dbl>
+1 first_stage OLS                    0.628       0.0294             0.628  
+2 ITT_signed DIM                     0.00480     0.00649            0.00480
+3 ITT_tweeted DIM                   -0.00351     0.0103            -0.00351
+4 ITT_signed Lin                     0.00410     0.00633           NA      
+5 ITT_tweeted Lin                   -0.00229     0.00991           NA      
+6 CACE_signed IV                     0.00765     0.0104             0.00765
+7 CACE_tweeted IV                   -0.00560     0.0164            -0.00560
+8 CACE_signed IV adjusted            0.00444     0.0108            NA      
+9 CACE_tweeted IV adjusted          -0.00330     0.0163            NA      
+  published_se reproduces
+         <dbl> <lgl>     
+1      0.0294  TRUE      
+2      0.00649 TRUE      
+3      0.0103  TRUE      
+4     NA       NA        
+5     NA       NA        
+6      0.0104  TRUE      
+7      0.0164  TRUE      
+8     NA       NA        
+9     NA       NA        
+# A tibble: 10 × 2
+   design                            off_support
+   <chr>                                   <int>
+ 1 Sharp null                                  0
+ 2 Constant, observed DIM                      0
+ 3 Copula OLS, rho = 0                         0
+ 4 Copula OLS, rho = 1                         0
+ 5 Forest, rho = 0                             0
+ 6 Forest, rho = 1                             0
+ 7 Ex ante, effect = 0, slope = 0              0
+ 8 Ex ante, effect = 0.01, slope = 0           0
+ 9 Ex ante, effect = 0.02, slope = 0           0
+10 Ex ante, effect = 0.04, slope = 0           0
+# A tibble: 18 × 14
+   model                  outcome         arm       n_observed n_imputed
+   <chr>                  <chr>           <chr>          <int>     <int>
+ 1 Copula OLS, rho = 0    actual_exposure exposed          830       346
+ 2 Copula OLS, rho = 0    actual_exposure unexposed        346       830
+ 3 Copula OLS, rho = 0    signed          exposed          830       346
+ 4 Copula OLS, rho = 0    signed          unexposed        346       830
+ 5 Copula OLS, rho = 0    tweeted         exposed          830       346
+ 6 Copula OLS, rho = 0    tweeted         unexposed        346       830
+ 7 Forest, rho = 0        actual_exposure exposed          830       346
+ 8 Forest, rho = 0        actual_exposure unexposed        346       830
+ 9 Forest, rho = 0        signed          exposed          830       346
+10 Forest, rho = 0        signed          unexposed        346       830
+11 Forest, rho = 0        tweeted         exposed          830       346
+12 Forest, rho = 0        tweeted         unexposed        346       830
+13 Constant, observed DIM actual_exposure exposed          830       346
+14 Constant, observed DIM actual_exposure unexposed        346       830
+15 Constant, observed DIM signed          exposed          830       346
+16 Constant, observed DIM signed          unexposed        346       830
+17 Constant, observed DIM tweeted         exposed          830       346
+18 Constant, observed DIM tweeted         unexposed        346       830
+   observed_mean imputed_mean observed_sd imputed_sd sd_ratio observed_at_lo
+           <dbl>        <dbl>       <dbl>      <dbl>    <dbl>          <dbl>
+ 1       0.778        0.742        0.416      0.438     1.05           0.222
+ 2       0.150        0.126        0.357      0.332     0.929          0.850
+ 3       0.0144       0.0166       0.119      0.128     1.08           0.986
+ 4       0.00956      0.00735      0.0973     0.0854    0.878          0.990
+ 5       0.00836      0.00711      0.0910     0.0840    0.923          0.992
+ 6       0.0119       0.00700      0.108      0.0834    0.770          0.988
+ 7       0.778        0.742        0.416      0.438     1.05           0.222
+ 8       0.150        0.126        0.357      0.332     0.929          0.850
+ 9       0.0144       0.00716      0.119      0.0843    0.709          0.986
+10       0.00956      0.0126       0.0973     0.112     1.15           0.990
+11       0.00836      0.0119       0.0910     0.108     1.19           0.992
+12       0.0119       0.0104       0.108      0.102     0.939          0.988
+13       0.778        0.742        0.416      0.438     1.05           0.222
+14       0.150        0.126        0.357      0.332     0.929          0.850
+15       0.0144       0.0144       0.119      0.119     1.00           0.986
+16       0.00956      0.00847      0.0973     0.0917    0.942          0.990
+17       0.00836      0            0.0910     0         0              0.992
+18       0.0119       0.0121       0.108      0.110     1.01           0.988
+   imputed_at_lo observed_at_hi imputed_at_hi
+           <dbl>          <dbl>         <dbl>
+ 1         0.258        0.778         0.742  
+ 2         0.874        0.150         0.126  
+ 3         0.983        0.0144        0.0166 
+ 4         0.993        0.00956       0.00735
+ 5         0.993        0.00836       0.00711
+ 6         0.993        0.0119        0.00700
+ 7         0.258        0.778         0.742  
+ 8         0.874        0.150         0.126  
+ 9         0.993        0.0144        0.00716
+10         0.987        0.00956       0.0126 
+11         0.988        0.00836       0.0119 
+12         0.990        0.0119        0.0104 
+13         0.258        0.778         0.742  
+14         0.874        0.150         0.126  
+15         0.986        0.0144        0.0144 
+16         0.992        0.00956       0.00847
+17         1            0.00836       0      
+18         0.988        0.0119        0.0121 

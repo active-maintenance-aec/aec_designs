@@ -1,0 +1,151 @@
+order,item,method,quantity,declared,published_maintained,printed,digits,reproduces,matches_printed
+Study A,Nuclear Power,DIM,estimate,0.5745937499999985,0.57459375,0.575,3,TRUE,TRUE
+Study A,Nuclear Power,DIM,std.error,0.08615002643512298,0.086150026435123,0.086,3,TRUE,TRUE
+Study A,Nuclear Power,Combined,estimate,0.6471809189200496,0.6471809189200495,0.647,3,TRUE,TRUE
+Study A,Nuclear Power,Combined,std.error,0.04907050676614137,0.04907050676614141,0.049,3,TRUE,TRUE
+Study A,Nuclear Power,Placebo I,estimate,0.9375327690809678,0.9375327690809678,0.938,3,TRUE,TRUE
+Study A,Nuclear Power,Placebo I,std.error,0.10435652992669729,0.10435652992669728,0.104,3,TRUE,TRUE
+Study A,Nuclear Power,Placebo I,p.value,0.5494434136809274,0.5494434136809274,0.549,3,TRUE,TRUE
+Study A,Nuclear Power,Placebo II,estimate,-0.058812499999999934,-0.05881250000000004,-0.059,3,TRUE,TRUE
+Study A,Nuclear Power,Placebo II,std.error,0.04249884780863732,0.04249884780863732,0.042,3,TRUE,TRUE
+Study A,Nuclear Power,Placebo II,p.value,0.16640100630836904,0.1664010063083682,0.166,3,TRUE,TRUE
+Study A,Public Transportation,DIM,estimate,0.6345312500000005,0.6345312500000002,0.635,3,TRUE,TRUE
+Study A,Public Transportation,DIM,std.error,0.07276097735182177,0.0727609773518217,0.073,3,TRUE,TRUE
+Study A,Public Transportation,Combined,estimate,0.6532436450665411,0.6532436450665408,0.653,3,TRUE,TRUE
+Study A,Public Transportation,Combined,std.error,0.04789121041596932,0.04789121041596932,0.048,3,TRUE,TRUE
+Study A,Public Transportation,Placebo I,estimate,0.9489868287740628,0.9489868287740628,0.949,3,TRUE,TRUE
+Study A,Public Transportation,Placebo I,std.error,0.08891058610221694,0.08891058610221694,0.089,3,TRUE,TRUE
+Study A,Public Transportation,Placebo I,p.value,0.5661314887105505,0.5661314887105505,0.566,3,TRUE,TRUE
+Study A,Public Transportation,Placebo II,estimate,0.017124999999999946,0.01712499999999994,0.017,3,TRUE,TRUE
+Study A,Public Transportation,Placebo II,std.error,0.04426445180934476,0.04426445180934476,0.044,3,TRUE,TRUE
+Study A,Public Transportation,Placebo II,p.value,0.6988455685756572,0.6988455685756572,0.699,3,TRUE,TRUE
+Study A,Spanish-speaking,DIM,estimate,0.11767464399043401,0.11767464399043348,0.118,3,TRUE,TRUE
+Study A,Spanish-speaking,DIM,std.error,0.07794901557006513,0.07794901557006517,0.078,3,TRUE,TRUE
+Study A,Spanish-speaking,Combined,estimate,0.10370426674774529,0.1037042667477453,0.104,3,TRUE,TRUE
+Study A,Spanish-speaking,Combined,std.error,0.07308984591240482,0.07308984591240482,0.073,3,TRUE,TRUE
+Study A,Spanish-speaking,Placebo I,estimate,0.8157894736842106,0.8157894736842106,0.816,3,TRUE,TRUE
+Study A,Spanish-speaking,Placebo I,std.error,0.31091173514989545,0.31091173514989545,0.311,3,TRUE,TRUE
+Study A,Spanish-speaking,Placebo I,p.value,0.553525890504579,0.553525890504579,0.554,3,TRUE,TRUE
+Study A,Spanish-speaking,Placebo II,estimate,0.030591030591030584,0.03059103059103059,0.031,3,TRUE,TRUE
+Study A,Spanish-speaking,Placebo II,std.error,0.021445352241317713,0.02144535224131771,0.021,3,TRUE,TRUE
+Study A,Spanish-speaking,Placebo II,p.value,0.1537343483621688,0.1537343483621686,0.154,3,TRUE,TRUE
+Study A,Muslim Teachers,DIM,estimate,0.033740601503758794,0.03374060150375957,0.034,3,TRUE,TRUE
+Study A,Muslim Teachers,DIM,std.error,0.07830743386480088,0.07830743386480103,0.078,3,TRUE,TRUE
+Study A,Muslim Teachers,Combined,estimate,0.036158622851380585,0.03615862285138208,0.036,3,TRUE,TRUE
+Study A,Muslim Teachers,Combined,std.error,0.07233547990952503,0.07233547990952506,0.072,3,TRUE,TRUE
+Study A,Muslim Teachers,Placebo I,estimate,1.0476190476190477,1.0476190476190477,1.048,3,TRUE,TRUE
+Study A,Muslim Teachers,Placebo I,std.error,0.29661736195042737,0.29661736195042737,0.297,3,TRUE,TRUE
+Study A,Muslim Teachers,Placebo I,p.value,0.8724554589743724,0.8724554589743724,0.872,3,TRUE,TRUE
+Study A,Muslim Teachers,Placebo II,estimate,-0.008552631578947367,-0.00855263157894736,-0.009,3,TRUE,TRUE
+Study A,Muslim Teachers,Placebo II,std.error,0.02466717032993423,0.02466717032993423,0.025,3,TRUE,TRUE
+Study A,Muslim Teachers,Placebo II,p.value,0.7288007610272695,0.7288007610272695,0.729,3,TRUE,TRUE
+Study A,CNN,DIM,estimate,0.255639097744361,0.255639097744361,0.256,3,TRUE,TRUE
+Study A,CNN,DIM,std.error,0.09956686053843966,0.09956686053843972,0.1,3,TRUE,TRUE
+Study A,CNN,Combined,estimate,0.29849906447072094,0.2984990644707202,0.298,3,TRUE,TRUE
+Study A,CNN,Combined,std.error,0.07360553060260634,0.0736055306026064,0.074,3,TRUE,TRUE
+Study A,CNN,Placebo I,estimate,0.710984848484848,0.710984848484848,0.711,3,TRUE,TRUE
+Study A,CNN,Placebo I,std.error,0.13263672247568542,0.13263672247568542,0.133,3,TRUE,TRUE
+Study A,CNN,Placebo I,p.value,0.029331817623662954,0.02933181762366295,0.029,3,TRUE,TRUE
+Study A,CNN,Placebo II,estimate,0.07468775889828527,0.07468775889828522,0.075,3,TRUE,TRUE
+Study A,CNN,Placebo II,std.error,0.043683692304335414,0.04368369230433541,0.044,3,TRUE,TRUE
+Study A,CNN,Placebo II,p.value,0.08731395055269224,0.08731395055269249,0.087,3,TRUE,TRUE
+Study B,Nuclear Power,DIM,estimate,0.3643623267830593,0.36436232678305824,0.364,3,TRUE,TRUE
+Study B,Nuclear Power,DIM,std.error,0.0872708159540752,0.08727081595407517,0.087,3,TRUE,TRUE
+Study B,Nuclear Power,Combined,estimate,0.5206611570247928,0.5206611570247932,0.521,3,TRUE,TRUE
+Study B,Nuclear Power,Combined,std.error,0.054463425877843655,0.05446342587784365,0.054,3,TRUE,TRUE
+Study B,Nuclear Power,Placebo I,estimate,0.7388086480667444,0.7388086480667444,0.739,3,TRUE,TRUE
+Study B,Nuclear Power,Placebo I,std.error,0.1101299515754412,0.1101299515754412,0.11,3,TRUE,TRUE
+Study B,Nuclear Power,Placebo I,p.value,0.01770813793341259,0.01770813793341259,0.018,3,TRUE,TRUE
+Study B,Nuclear Power,Placebo II,estimate,-0.003241211931417687,-0.00324121193141779,-0.003,3,TRUE,TRUE
+Study B,Nuclear Power,Placebo II,std.error,0.04385314205920956,0.04385314205920956,0.044,3,TRUE,TRUE
+Study B,Nuclear Power,Placebo II,p.value,0.9410815233374059,0.941081523337404,0.941,3,TRUE,TRUE
+Study B,Public Transportation,DIM,estimate,0.6022812971342382,0.6022812971342386,0.602,3,TRUE,TRUE
+Study B,Public Transportation,DIM,std.error,0.07286213495330914,0.07286213495330925,0.073,3,TRUE,TRUE
+Study B,Public Transportation,Combined,estimate,0.6721265754085513,0.672126575408551,0.672,3,TRUE,TRUE
+Study B,Public Transportation,Combined,std.error,0.04888266823853892,0.04888266823853893,0.049,3,TRUE,TRUE
+Study B,Public Transportation,Placebo I,estimate,0.7953967152440438,0.7953967152440438,0.795,3,TRUE,TRUE
+Study B,Public Transportation,Placebo I,std.error,0.0965729672785022,0.0965729672785022,0.097,3,TRUE,TRUE
+Study B,Public Transportation,Placebo I,p.value,0.034120960929902994,0.03412096092990299,0.034,3,TRUE,TRUE
+Study B,Public Transportation,Placebo II,estimate,0.07453494218200107,0.07453494218200102,0.075,3,TRUE,TRUE
+Study B,Public Transportation,Placebo II,std.error,0.04448943524918471,0.04448943524918471,0.044,3,TRUE,TRUE
+Study B,Public Transportation,Placebo II,p.value,0.09386748982028797,0.09386748982028816,0.094,3,TRUE,TRUE
+Study B,Spanish-speaking,DIM,estimate,0.024527593542736207,0.02452759354273537,0.025,3,TRUE,TRUE
+Study B,Spanish-speaking,DIM,std.error,0.07860225455074246,0.07860225455074264,0.079,3,TRUE,TRUE
+Study B,Spanish-speaking,Combined,estimate,0.09409307112797402,0.09409307112797448,0.094,3,TRUE,TRUE
+Study B,Spanish-speaking,Combined,std.error,0.07381001482508831,0.07381001482508834,0.074,3,TRUE,TRUE
+Study B,Spanish-speaking,Placebo I,estimate,0.3012820512820511,0.3012820512820511,0.301,3,TRUE,TRUE
+Study B,Spanish-speaking,Placebo I,std.error,0.26186764755732356,0.26186764755732356,0.262,3,TRUE,TRUE
+Study B,Spanish-speaking,Placebo I,p.value,0.007625651510578907,0.0076256515105789,0.008,3,TRUE,TRUE
+Study B,Spanish-speaking,Placebo II,estimate,-8.759854836691561e-4,-8.759854836691283e-4,-0.001,3,TRUE,TRUE
+Study B,Spanish-speaking,Placebo II,std.error,0.026597891820838406,0.0265978918208384,0.027,3,TRUE,TRUE
+Study B,Spanish-speaking,Placebo II,p.value,0.9737269041734581,0.973726904173459,0.974,3,TRUE,TRUE
+Study B,Muslim Teachers,DIM,estimate,0.1952239462969074,0.19522394629690745,0.195,3,TRUE,TRUE
+Study B,Muslim Teachers,DIM,std.error,0.08213321816448688,0.08213321816448688,0.082,3,TRUE,TRUE
+Study B,Muslim Teachers,Combined,estimate,0.16432929457106574,0.16432929457106646,0.164,3,TRUE,TRUE
+Study B,Muslim Teachers,Combined,std.error,0.07411128213393829,0.07411128213393832,0.074,3,TRUE,TRUE
+Study B,Muslim Teachers,Placebo I,estimate,1.0047846889952152,1.0047846889952152,1.005,3,TRUE,TRUE
+Study B,Muslim Teachers,Placebo I,std.error,0.2965494116262284,0.2965494116262284,0.297,3,TRUE,TRUE
+Study B,Muslim Teachers,Placebo I,p.value,0.9871270564097734,0.9871270564097734,0.987,3,TRUE,TRUE
+Study B,Muslim Teachers,Placebo II,estimate,0.039334056501438494,0.03933405650143848,0.039,3,TRUE,TRUE
+Study B,Muslim Teachers,Placebo II,std.error,0.026711684860141836,0.02671168486014183,0.027,3,TRUE,TRUE
+Study B,Muslim Teachers,Placebo II,p.value,0.14087478962833574,0.14087478962833583,0.141,3,TRUE,TRUE
+Study B,CNN,DIM,estimate,0.5858465773995757,0.5858465773995749,0.586,3,TRUE,TRUE
+Study B,CNN,DIM,std.error,0.10651105054771243,0.1065110505477123,0.107,3,TRUE,TRUE
+Study B,CNN,Combined,estimate,0.6044222575843133,0.604422257584313,0.604,3,TRUE,TRUE
+Study B,CNN,Combined,std.error,0.07431348166303826,0.07431348166303826,0.074,3,TRUE,TRUE
+Study B,CNN,Placebo I,estimate,0.7585817524841911,0.7585817524841911,0.759,3,TRUE,TRUE
+Study B,CNN,Placebo I,std.error,0.14101540724324443,0.14101540724324443,0.141,3,TRUE,TRUE
+Study B,CNN,Placebo I,p.value,0.0868968379395459,0.0868968379395459,0.087,3,TRUE,TRUE
+Study B,CNN,Placebo II,estimate,0.0918846201977227,0.09188462019772237,0.092,3,TRUE,TRUE
+Study B,CNN,Placebo II,std.error,0.044238731076061646,0.04423873107606164,0.044,3,TRUE,TRUE
+Study B,CNN,Placebo II,p.value,0.037799940786533745,0.03779994078653444,0.038,3,TRUE,TRUE
+"Pooled, declared sample",Nuclear Power,DIM,estimate,0.4699380750522536,NA,NA,NA,NA,NA
+"Pooled, declared sample",Nuclear Power,DIM,std.error,0.0612601853115862,NA,NA,NA,NA,NA
+"Pooled, declared sample",Nuclear Power,Combined,estimate,0.5842179718807393,NA,NA,NA,NA,NA
+"Pooled, declared sample",Nuclear Power,Combined,std.error,0.03661779616093013,NA,NA,NA,NA,NA
+"Pooled, declared sample",Nuclear Power,Placebo I,estimate,0.842515337423313,NA,NA,NA,NA,NA
+"Pooled, declared sample",Nuclear Power,Placebo I,std.error,0.07570178854213488,NA,NA,NA,NA,NA
+"Pooled, declared sample",Nuclear Power,Placebo I,p.value,0.037495322386116234,NA,NA,NA,NA,NA
+"Pooled, declared sample",Nuclear Power,Placebo II,estimate,-0.029387978355570166,NA,NA,NA,NA,NA
+"Pooled, declared sample",Nuclear Power,Placebo II,std.error,0.03056707458496525,NA,NA,NA,NA,NA
+"Pooled, declared sample",Nuclear Power,Placebo II,p.value,0.33633804768393966,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,DIM,estimate,0.6198347107438015,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,DIM,std.error,0.051424187603978336,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,Combined,estimate,0.6621942934782595,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,Combined,std.error,0.03411989487362333,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,Placebo I,estimate,0.875,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,Placebo I,std.error,0.06551063266464435,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,Placebo I,p.value,0.0563799461135879,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,Placebo II,estimate,0.046831955922865154,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,Placebo II,std.error,0.03136226526356107,NA,NA,NA,NA,NA
+"Pooled, declared sample",Public Transportation,Placebo II,p.value,0.13536964486921416,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,DIM,estimate,0.07059899691569292,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,DIM,std.error,0.05539230289648879,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,Combined,estimate,0.09908632640201642,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,Combined,std.error,0.05194578740975561,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,Placebo I,estimate,0.514075887392901,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,Placebo I,std.error,0.2001817244557335,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,Placebo I,p.value,0.015206851471585958,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,Placebo II,estimate,0.014639714476703453,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,Placebo II,std.error,0.017120383004422344,NA,NA,NA,NA,NA
+"Pooled, declared sample",Spanish-speaking,Placebo II,p.value,0.39249336560916226,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,DIM,estimate,0.11351771152435491,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,DIM,std.error,0.056783467087466843,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,Combined,estimate,0.10018963410714855,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,Combined,std.error,0.051850801804346175,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,Placebo I,estimate,1.016666666666667,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,Placebo I,std.error,0.19963648897956063,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,Placebo I,p.value,0.9334658467300122,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,Placebo II,estimate,0.015618932562454224,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,Placebo II,std.error,0.018209257958583237,NA,NA,NA,NA,NA
+"Pooled, declared sample",Muslim Teachers,Placebo II,p.value,0.39103229720344784,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,DIM,estimate,0.42064649291859973,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,DIM,std.error,0.07300075648696934,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,Combined,estimate,0.4515412173232583,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,Combined,std.error,0.05237157004917258,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,Placebo I,estimate,0.7361987713540357,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,Placebo I,std.error,0.09708529195632104,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,Placebo I,p.value,0.0065834611274020296,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,Placebo II,estimate,0.08298704903229354,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,Placebo II,std.error,0.03109717822094103,NA,NA,NA,NA,NA
+"Pooled, declared sample",CNN,Placebo II,p.value,0.007615994020080791,NA,NA,NA,NA,NA

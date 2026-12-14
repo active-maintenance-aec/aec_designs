@@ -1,0 +1,317 @@
+---
+title: "Galos and Coppock (2023)"
+subtitle: "Gender composition predicts gender bias: A meta-reanalysis of hiring discrimination audit experiments. *Science Advances*."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/galos_coppock_2023.html)
+
+```{r}
+source("R/site.R")
+study <- "galos_coppock_2023_study_meta"
+output <- file.path("studies", study, "output")
+est_colors <- c("rma.uni, REML (paper)" = "#0072B2", "rma.uni, CR2 by study" = "#D55E00", "rma.mv nested, CR2 by study" = "#009E73", "rma.uni, study fixed effects" = "#CC79A7", "rma.uni, country and year fixed effects" = "#E69F00")
+paper_est <- "rma.uni, REML (paper)"
+parameters <- read_csv(file.path(output, "parameters.csv"), show_col_types = FALSE)
+pf <- parameters |> filter(cell == "field")
+ps <- parameters |> filter(cell == "survey")
+pe <- parameters |> filter(cell == "ethnicity")
+check <- read_csv(file.path(output, "real_data_check.csv"), show_col_types = FALSE)
+moved <- read_csv(file.path(output, "real_data_check_moved.csv"), show_col_types = FALSE)
+real_all <- read_csv(file.path(output, "real_data_all_estimators.csv"), show_col_types = FALSE)
+models <- read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE)
+gate <- read_csv(file.path(output, "gate_diagnosands.csv"), show_col_types = FALSE)
+curve <- read_csv(file.path(output, "meta_power_curve.csv"), show_col_types = FALSE)
+variations <- read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE)
+new_experiment <- read_csv(file.path(output, "new_experiment.csv"), show_col_types = FALSE)
+f2 <- \(x) sprintf("%.2f", x)
+f1 <- \(x) sprintf("%.1f", x)
+f3 <- \(x) sprintf("%.3f", x)
+meaningful_points <- 3
+meaningful_slope <- meaningful_points / (pf$x_p95 - pf$x_p5)
+field <- models |> filter(cell == "field", inquiry == "slope")
+paper_f <- field |> filter(estimator == paper_est)
+icc_hat <- pf$icc_estimated
+gate_f <- gate |> filter(inquiry == "slope")
+variations <- variations |> mutate(k_multiple = round(2 * k_multiple) / 2)
+vc <- variations |> filter(estimator == "rma.uni, CR2 by study")
+vp <- variations |> filter(estimator == paper_est)
+at <- \(d, km, nm) d |> filter(k_multiple == km, n_multiplier == nm)
+nx <- new_experiment |> filter(occupation == "average fraction female", tau_label == "published")
+```
+
+```{r}
+# The paper's own 95 percent interval for the slope, in points across the 5th to 95th percentile of the fraction female
+slope_range <- pf$x_p95 - pf$x_p5
+paper_row <- \(cell_name, est, inq = "slope") real_all |> filter(cell == cell_name, estimator == est, inquiry == inq)
+slope_se <- \(cell_name, est) paper_row(cell_name, est)$std.error
+ethn_diff <- \(est) paper_row("ethnicity", est, "difference")
+```
+
+**Abstract.** Galos and Coppock (2023) gathered 57 hiring audit studies and regressed 298 occupation-level effects of a female applicant on callbacks on the fraction of the occupation that is female, finding a slope of `r f2(pf$b)` points per unit of the fraction (SE `r f2(pf$se_slope)`, tau `r f2(pf$tau)`). The declaration formalizes the literature as a meta-regression: occupation effects drawn around a line in the fraction female, estimates drawn at their published SEs, the slope as the inquiry, and the paper's `rma.uni` as the answer strategy, which gives each occupation its own effect and no study effect though `r sum(table(read_csv(file.path(output, "estimates.csv"), show_col_types = FALSE) |> filter(cell == "field") |> pull(study_id)) > 1)` of the 57 studies contribute several occupations. The declared estimator reproduces every published slope, SE, p value, and tau, and the check fails when one estimate moves by one SE. The diagnosis finds the paper's test sound under its own model (rejection `r f3(gate_f$power[gate_f$estimator == paper_est & gate_f$b == 0])` at a true zero, coverage `r f3(gate_f$coverage[gate_f$estimator == paper_est & gate_f$b == 0])`) and, when `r f2(icc_hat)` of the variance of effects is between studies, a SE about `r round(100 * (1 - paper_f$mean_se[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & abs(paper_f$icc - icc_hat) < 1e-6 & paper_f$model == "grid"] / paper_f$sd_estimate[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & abs(paper_f$icc - icc_hat) < 1e-6 & paper_f$model == "grid"]))` percent too small, a rejection rate of `r f3(paper_f$power[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & abs(paper_f$icc - icc_hat) < 1e-6 & paper_f$model == "grid"])` at a true zero, and a slope that no clustering reverses (`r f1(pf$b / slope_se("field", "rma.uni, CR2 by study"))` clustered SEs from zero); in the ethnicity and survey cells the clustered SEs are far larger than the paper's, which the declared nesting does not explain. The redesign finds that a gradient of `r meaningful_points` points across the 5th to 95th percentile occupations is detected with power `r f2(at(vc, 1, 1)$power)` by the 57 studies as run, that doubling the studies helps more than doubling the respondents per estimate because tau is large, and the lesson for the next experiment is that a single audit study of typical size has power `r f2(nx$power_over_effects[nx$se_label == "median"])` against the distribution of occupation effects, so the next experiment should add occupations and studies to the literature and not expect to settle one occupation.
+
+## The literature of hiring audit studies
+
+### Declaration
+
+A literature is declared as a meta-analysis. The unit is a published estimate: one occupation's effect of a female applicant on callbacks, in percentage points, in one study. The paper regresses `r pf$estimates` of these occupation effects on the occupation's fraction female and finds that women are favored in women-dominated occupations and disfavored in men-dominated ones, so the inquiry is the slope, and the questions the page answers are what the paper's standard error does when occupations from one study are not independent, and how large a literature, and how large a new experiment, a given slope needs. No respondents are drawn: the data are the published estimates and their SEs, and the inclusion rule is the paper's (a literature search that found more than 70 audit studies, of which the 57 whose data could be obtained or reconstructed are analyzed).
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** The field cell is `r pf$estimates` occupation CATEs from `r pf$studies` audit studies (the paper's Table 1; the `r f1(pf$estimates_per_study)` occupations per study on average, with `r sum(table(read_csv(file.path(output, "estimates.csv"), show_col_types = FALSE) |> filter(cell == "field") |> pull(study_id)) == 1)` studies contributing one), in `r n_distinct(read_csv(file.path(output, "estimates.csv"), show_col_types = FALSE) |> filter(cell == "field") |> pull(country))` countries; the 57 studies are reported in 51 papers. Two secondary cells are declared the same way: the survey cell (`r ps$estimates` occupation CATEs from `r ps$studies` survey experiments, the paper's Figure S3.3) and the ethnicity cell (`r pe$estimates` CATEs from `r pe$studies` studies that sent both majority-status and minority-status applicants, the paper's Table 2, with the minority and majority groups as two sets of estimates for each occupation). In a cell, estimate `i` in study `s` has true effect `a + b * x_i + u_i`, where `x_i` is the occupation's fraction female (measured outside the studies and treated as fixed) and `u_i = tau * (sqrt(icc) * z_s + sqrt(1 - icc) * z_i)` with independent standard normal `z`: `tau` is the total SD of true effects around the line and `icc` is the share of `tau^2` that sits between studies. The published model has no study effect, which is `icc = 0`. The nested model has `icc` estimated from the cell's own data with `rma.mv(yi, V = se^2, mods = ~ x, random = ~ 1 | study / estimate)`, at the published `tau`: `r f2(pf$icc_estimated)` in the field cell (the two variance components are `r f1(pf$sigma2_study)` between studies and `r f1(pf$sigma2_estimate)` within, in squared points) and `r f2(pe$icc_estimated)` in the ethnicity cell; in the survey cell the estimate is zero, so 0.5 is hypothesized there and labelled as such. The estimates' sampling errors are normal at the published SE. Occupations in one study hold different applications, so the errors are independent in every cell, with one exception the deposit cannot rule out: a study that sent several applications to one employer would correlate the errors of its occupations, and the deposit holds estimates and not employers; the diagnosis therefore adds a model with a within-study correlation of 0.5 and does not call it the truth. In the ethnicity cell the majority and minority estimates of an occupation come from the same employers, which makes the same exception more likely there. The effect distribution is a superpopulation: the slope and `tau` describe the process the occupations' effects come from, not the 298 realized effects. The mean effect at the average fraction female is held at its published value (`r f2(pf$a + pf$b * pf$x_mean)` points) whenever a model changes the slope.
+- **Inquiry.** The slope `b` of the occupation effect on the fraction female, in percentage points per unit of the fraction (the paper's Table 1, Model 1: `r f2(pf$b)`), with `tau` as a secondary inquiry. In the survey cell it is the slope of Figure S3.3, and in the ethnicity cell it is the slope among minority-status applicants, with the majority group's slope and the difference between the two slopes (the interaction in Table 2, Model 3) as inquiries; the difference is declared as its own inquiry with the paper's own test, not read off two intervals. The meaningful slope is named in advance on this literature's scale: `r meaningful_points` points of callbacks between the occupations at the 5th and 95th percentiles of the fraction female (`r f2(pf$x_p5)` and `r f2(pf$x_p95)`), a slope of `r f2(meaningful_slope)`. The average effect in the corpus is `r f2(pf$mean_estimate)` points, so a gradient of that size is about `r f1(meaningful_points / pf$mean_estimate)` times the average effect and moves a typical occupation's bias from disfavoring women to favoring them. The paper's own slope is `r f1(pf$b * slope_range)` points across the same range.
+- **Data strategy.** Each estimate is its true effect plus a normal error with the published SE times `se_scale` (an n multiplier `m` gives `se_scale = 1 / sqrt(m)`), and errors within a study share a common factor at correlation `error_cor` (0 as published). A number of studies `k` other than the published one resamples whole studies with all their estimates, each copy its own study; `k` counts studies, and a study contributes `r f1(pf$estimates_per_study)` estimates on average, so `k` studies carry about `r f1(pf$estimates_per_study)` times as many estimates. `selection` is the probability that an estimate that is not significant at 0.05 (two-sided) enters the corpus relative to a significant one; it is an ex ante hypothetical, not an estimate, and acts on the study: each estimate has entry probability 1 if significant and `selection` if not, a study is accepted with probability equal to the mean of its estimates' entry probabilities, and a rejected study is redrawn whole (shared effect included), so the number of studies is held fixed. `mu`-type parameters (`a`, `b`, `tau`, `icc`) describe the distribution before selection. No microdata are in the deposit, so the published SEs are taken as known and the sampling distributions as normal, and neither can be checked from the deposit. The correlation between the estimates and their SEs is `r f2(pf$cor_estimate_se)` in the field cell and `r f2(pe$cor_estimate_se)` in the ethnicity cell, below 0.3, so no precision-dependent effect model is added there; in the survey cell it is `r f2(ps$cor_estimate_se)`, and a funnel model (the true effect rising with the published SE at the fitted slope of `r f2(ps$funnel_slope)`) is added.
+- **Answer strategy.** The paper's estimator, labelled "rma.uni, REML (paper)": `rma.uni(yi = estimate, sei = std.error, mods = ~ fraction_female)` with REML, normal-quantile tests, and no study effect. Four alternatives, each returning the slope, its SE, test, and `tau`: the same fit with `robust(clubSandwich = TRUE)` clustered on the study (CR2 with Satterthwaite degrees of freedom); the nested multilevel model `rma.mv(yi, V = se^2, random = ~ 1 | study / estimate)` with the same CR2 step; and the paper's own Model 5 (study fixed effects) and Model 4 (country and year fixed effects) as alternative estimators, not new inquiries. In the ethnicity cell every estimator fits the interaction model `x * majority`; the survey cell has no countries or years, so the Model 4 estimator is not defined there. No estimator reads an object outside its data: the study label and the SE are columns.
+
+#### The real data
+
+The declared estimators applied to the real estimates reproduce every published slope, SE, p value, and tau in the maintained reproduction's output files (`table_1_meta_regression.csv`, `table_2_ethnicity_meta_regression.csv`, and `figure_s3_3_survey_field_comparison.csv`), to better than `r format(max(abs(check$estimate_gap), abs(check$se_gap), abs(check$p_gap), na.rm = TRUE), digits = 1)` (the paper reports `tau^2`; the table gives its square root). Moving one field estimate by one SE makes `r sum(!moved$reproduces)` of the `r nrow(moved)` field rows fail, so the check can fail. The survey cell's `tau` and the ethnicity cell's slope among the majority group are not in the published tables, and are reported from the declared fit.
+
+```{r}
+check |>
+  left_join(real_all |> select(cell, method, inquiry, estimator_label = estimator), by = c("cell", "method", "inquiry"), suffix = c("", "_all")) |>
+  transmute(Cell = cell, Estimate = inquiry, Estimator = estimator, `Published` = published_estimate, `Declared` = declared_estimate, `Published SE` = published_se, `Declared SE` = declared_se, `Published p` = published_p, `Declared p` = declared_p, Reproduces = if_else(reproduces, "yes", "no")) |>
+  gt() |>
+  fmt_number(where(is.numeric), n_sigfig = 4) |>
+  tab_options(table.font.size = "x-small")
+```
+
+Applied to the real data, the estimators that allow for the study change the SE of the slope in every cell, and by very different amounts.
+
+```{r}
+real_all |>
+  filter(inquiry == "slope") |>
+  transmute(Cell = cell, Estimator = estimator, Slope = estimate, `SE of slope` = std.error, `p value` = p.value) |>
+  gt() |>
+  fmt_number(where(is.numeric), n_sigfig = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+### Diagnosis
+
+The paper's slope is `r f2(pf$b)` with a SE of `r f2(pf$se_slope)`, from a model in which every occupation has its own effect and no study does. The diagnosis leads with what that omission does to the SE of the slope, then reports size, coverage, and power, then the two hypotheticals (selection and correlated errors). Models cross the slope (0, with the average effect held, and the published slope) with `tau` (0, the published value, and at the null slope twice it) and `icc` (0, the published model, and the nested share of `r f2(pf$icc_estimated)`); the field cell runs 200 simulations per model (the gate model runs 500), the ethnicity cell 150, and the survey cell 200. With that many simulations a rejection rate has a standard error of about 0.015 at 0.05, so differences of two or three points between estimators are not resolved.
+
+```{r}
+sel_icc <- \(x) x |> filter(abs(icc - icc_hat) < 1e-6)
+n_estimates_failed <- models |> filter(inquiry == "slope") |> summarize(worst = max(failed), models_with_failures = sum(failed > 0), .by = estimator)
+```
+
+**The gate.** Under the estimator's own model (independent effects, `tau` as published, no selection) and a true slope of zero, the paper's test rejects `r f3(gate_f$power[gate_f$estimator == paper_est & gate_f$b == 0])` of the time and its 95 percent interval covers `r f3(gate_f$coverage[gate_f$estimator == paper_est & gate_f$b == 0])` (500 simulations); at the published slope coverage is `r f3(gate_f$coverage[gate_f$estimator == paper_est & gate_f$b > 0])`. The gate passes. The same holds for the four alternatives (rejection `r f3(min(gate_f$power[gate_f$b == 0]))` to `r f3(max(gate_f$power[gate_f$b == 0]))`).
+
+```{r}
+gate_f |>
+  transmute(`True slope` = b, Estimator = estimator, `Rejection rate` = power, Coverage = coverage, `SD of estimates` = sd_estimate, `Mean SE` = mean_se, Bias = bias) |>
+  arrange(`True slope`, Estimator) |>
+  gt() |>
+  fmt_number(c(`Rejection rate`, Coverage), decimals = 3) |>
+  fmt_number(c(`SD of estimates`, `Mean SE`, Bias), n_sigfig = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+**What nesting does to the SE of the slope.** In the field cell the study effect changes the SE of the slope less than one might expect, because most of the fraction female varies within studies: occupations from one study differ in their composition, so a shared study effect cancels in the slope. At the null slope and the published `tau`, the SD of the paper's slope estimates is `r f2(paper_f$sd_estimate[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & paper_f$icc == 0 & paper_f$model == "grid"])` when effects are independent and `r f2(paper_f$sd_estimate[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & abs(paper_f$icc - icc_hat) < 1e-6 & paper_f$model == "grid"])` when `r f2(icc_hat)` of the variance is between studies, against a mean reported SE of `r f2(paper_f$mean_se[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & abs(paper_f$icc - icc_hat) < 1e-6 & paper_f$model == "grid"])`: the paper's SE is `r round(100 * (1 - paper_f$mean_se[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & abs(paper_f$icc - icc_hat) < 1e-6 & paper_f$model == "grid"] / paper_f$sd_estimate[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & abs(paper_f$icc - icc_hat) < 1e-6 & paper_f$model == "grid"]))` percent too small, and its test rejects a true zero `r f3(paper_f$power[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & abs(paper_f$icc - icc_hat) < 1e-6 & paper_f$model == "grid"])` of the time (coverage `r f3(paper_f$coverage[paper_f$b == 0 & paper_f$tau > 3 & paper_f$tau < 4 & abs(paper_f$icc - icc_hat) < 1e-6 & paper_f$model == "grid"])`). On the real data the clustered SE is `r f2(slope_se("field", "rma.uni, CR2 by study"))` against the paper's `r f2(slope_se("field", paper_est))`, a ratio of `r f2(slope_se("field", "rma.uni, CR2 by study") / slope_se("field", paper_est))`, and the nested multilevel model gives `r f2(slope_se("field", "rma.mv nested, CR2 by study"))`. The paper's slope is `r f1(pf$b / slope_se("field", "rma.uni, CR2 by study"))` clustered SEs from zero. The conclusion survives: the slope is not in doubt, and the SE is about `r round(100 * (slope_se("field", "rma.uni, CR2 by study") / slope_se("field", paper_est) - 1))` percent larger than published.
+
+The secondary cells do not look the same, and the nested model does not explain why. In the ethnicity cell the clustered SE of the minority slope is `r f2(slope_se("ethnicity", "rma.uni, CR2 by study"))` against the paper's `r f2(slope_se("ethnicity", paper_est))` on the real data, and the nested model gives `r f2(slope_se("ethnicity", "rma.mv nested, CR2 by study"))`; in the survey cell the clustered SE is `r f2(slope_se("survey", "rma.uni, CR2 by study"))` against `r f2(slope_se("survey", paper_est))`. Simulated at the nested share, the clustered and model-based SEs in these two cells nearly agree (table below), so a study-level intercept alone does not generate the real gap. The real corpora have more study-level structure than the declared model: studies whose occupations sit at one end of the fraction female, or study-specific slopes, which the declaration does not include. The difference in slopes between majority and minority applicants has a clustered SE of `r f2(ethn_diff("rma.uni, CR2 by study")$std.error)` against `r f2(ethn_diff(paper_est)$std.error)` in the paper, and a p value of `r f2(ethn_diff("rma.uni, CR2 by study")$p.value)` against `r f2(ethn_diff(paper_est)$p.value)`: the paper's test of the interaction is not significant either way, with 14 studies.
+
+```{r}
+models |>
+  filter(inquiry %in% c("slope", "difference"), model == "grid", estimator %in% c(paper_est, "rma.uni, CR2 by study", "rma.mv nested, CR2 by study"), b == 0 | cell != "field") |>
+  filter(cell != "field" | tau > 3 & tau < 4) |>
+  filter(cell != "ethnicity" | (b == 0 & gap == 0) | (b > 0 & gap < 0)) |>
+  transmute(Cell = cell, Inquiry = inquiry, `True slope` = b, `True difference` = gap, tau, `icc` = icc, `icc source` = icc_source, Estimator = estimator, `SD of estimates` = sd_estimate, `Mean SE` = mean_se, Power = power, Coverage = coverage) |>
+  arrange(Cell, Inquiry, `True slope`, icc, Estimator) |>
+  gt() |>
+  fmt_number(c(`SD of estimates`, `Mean SE`, tau, `True slope`, `True difference`, icc), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+**Power.** At the published slope the paper's test rejects at least `r f2(min(paper_f$power[paper_f$b > 0 & paper_f$model == "grid"]))` of the time in every grid model, so the slope's existence is not at stake. The question is how small a slope the literature could detect, which the power curve answers in Redesign.
+
+**Selection.** The ex ante model: an estimate that is not significant at 0.05 enters the corpus with probability 0.5 relative to a significant one, acting on whole studies (a study is accepted with probability equal to the mean of its estimates' entry probabilities, a rejected study is redrawn whole), with `a`, `b`, `tau`, and `icc` the parameters before selection. It is a hypothetical and the paper estimates no selection. In the field cell, at the published `tau` and nested share, the paper's slope estimator has bias `r f2(paper_f$bias[paper_f$model == "selection" & paper_f$b == 0])` at a true slope of zero and `r f2(paper_f$bias[paper_f$model == "selection" & paper_f$b > 0])` at the published slope (points per unit of the fraction female); the paper's estimate of `tau` is biased by `r f2(models$bias[models$cell == "field" & models$inquiry == "tau" & models$estimator == paper_est & models$model == "selection" & models$b == 0])` and `r f2(models$bias[models$cell == "field" & models$inquiry == "tau" & models$estimator == paper_est & models$model == "selection" & models$b > 0])` at the same two slopes. The test's rejection rate under selection at a true slope of zero is `r f3(paper_f$power[paper_f$model == "selection" & paper_f$b == 0])` and its coverage `r f3(paper_f$coverage[paper_f$model == "selection" & paper_f$b > 0])` at the published slope. Because occupations are selected on their own significance, and significance does not depend on the fraction female where the slope is zero, selection leaves the slope nearly unbiased there and mostly inflates `tau`; at the published slope, estimates from women-dominated occupations are significant more often and so are kept more often, and the fitted slope rises.
+
+**Correlated errors.** If a study sent several applications to one employer, the errors of its occupations would be correlated. At a within-study correlation of 0.5 (a hypothetical; the deposit cannot say which studies did this) the paper's slope has bias `r f2(paper_f$bias[paper_f$model == "error correlation" & paper_f$b == 0])` at a true slope of zero, SD `r f2(paper_f$sd_estimate[paper_f$model == "error correlation" & paper_f$b == 0])` against a mean SE of `r f2(paper_f$mean_se[paper_f$model == "error correlation" & paper_f$b == 0])`, and coverage `r f3(paper_f$coverage[paper_f$model == "error correlation" & paper_f$b == 0])`: the slope is a within-study contrast, and a shared error cancels in it, so correlated errors make the paper's SE conservative if anything.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Rejection rate of a true zero slope (left) and SD of the slope estimates relative to the SE each estimator reports (right), field cell, by estimator and model, at the published tau. The dotted line marks 0.05 on the left and 1 on the right."
+gg_df <-
+  field |>
+  filter(b == 0, tau > 3, tau < 4) |>
+  mutate(model_label = case_when(model == "selection" ~ "Selection (0.5)", model == "error correlation" ~ "Error correlation 0.5", icc == 0 ~ "Independent effects (paper)", .default = "Nested effects")) |>
+  mutate(model_label = factor(model_label, levels = c("Independent effects (paper)", "Nested effects", "Selection (0.5)", "Error correlation 0.5")))
+g1 <- ggplot(gg_df, aes(power, model_label, color = estimator)) +
+  geom_vline(xintercept = 0.05, linetype = "dotted", color = "grey60") +
+  geom_point(size = 2.2, alpha = 0.85) +
+  scale_color_manual(values = est_colors) +
+  scale_y_discrete(limits = rev) +
+  labs(x = "Rejection rate at a true slope of zero", y = NULL, color = NULL) +
+  theme_minimal(base_size = 10) + theme(legend.position = "none", panel.grid.minor = element_blank())
+g2 <- ggplot(gg_df, aes(sd_estimate / mean_se, model_label, color = estimator)) +
+  geom_vline(xintercept = 1, linetype = "dotted", color = "grey60") +
+  geom_point(size = 2.2, alpha = 0.85) +
+  scale_color_manual(values = est_colors) +
+  scale_y_discrete(limits = rev) +
+  labs(x = "SD of estimates over mean reported SE", y = NULL, color = NULL) +
+  theme_minimal(base_size = 10) + theme(legend.position = "bottom", legend.text = element_text(size = 7), axis.text.y = element_blank(), panel.grid.minor = element_blank()) + guides(color = guide_legend(nrow = 2))
+gridExtra::grid.arrange(g1, g2, ncol = 2, widths = c(1.35, 1))
+```
+
+**The alternative estimators.** The fixed-effects estimators (study; country and year) give slopes of `r f2(real_all$estimate[real_all$cell == "field" & real_all$method == "study_fe" & real_all$inquiry == "slope"])` and `r f2(real_all$estimate[real_all$cell == "field" & real_all$method == "country_year_fe" & real_all$inquiry == "slope"])` on the real data against the paper's `r f2(pf$b)`, with larger SDs in the simulations when effects are independent (`r f2(field$sd_estimate[field$estimator == "rma.uni, study fixed effects" & field$b == 0 & field$icc == 0 & field$tau > 3 & field$tau < 4 & field$model == "grid"])` and `r f2(field$sd_estimate[field$estimator == "rma.uni, country and year fixed effects" & field$b == 0 & field$icc == 0 & field$tau > 3 & field$tau < 4 & field$model == "grid"])` against `r f2(paper_f$sd_estimate[paper_f$b == 0 & paper_f$icc == 0 & paper_f$tau > 3 & paper_f$tau < 4 & paper_f$model == "grid"])`) and no worse once effects are nested. Every declared estimator returned a slope in every model; the share of simulations in which an estimator returned nothing is at most `r f3(max(models$failed[!(models$cell == "survey" & models$estimator == "rma.uni, country and year fixed effects")]))` (the survey cell has no countries or years, so that estimator is undefined there by construction), and the nonzero shares sit mostly at `tau = 0` (REML fits occasionally fail to converge) and, for the fixed-effects estimators, in a few ethnicity-cell and survey-cell models.
+
+All diagnosands under every model, in all three cells:
+
+<details><summary>All models</summary>
+
+```{r}
+models |>
+  mutate(Cell = cell, a = round(a, 3), b = round(b, 3), gap = round(gap, 3), tau = round(tau, 3), icc = round(icc, 3)) |>
+  select(Cell, Model = model, Slope = b, Gap = gap, tau, icc, `icc source` = icc_source, Selection = selection, `Error correlation` = error_cor, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, `Mean SE` = mean_se, Power = power, Coverage = coverage, `Share failed` = failed, Sims = sims) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, `Mean SE`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Share failed`), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+```{r}
+sd_ref <- curve$sd_reference[1]
+mds <- curve |>
+  filter(estimator == "rma.uni, CR2 by study") |>
+  arrange(b) |>
+  summarize(mds = approx(power, b, xout = 0.8, ties = "ordered")$y)
+mds_paper <- curve |>
+  filter(estimator == paper_est) |>
+  arrange(b) |>
+  summarize(mds = approx(power, b, xout = 0.8, ties = "ordered")$y)
+```
+
+**How large a literature?** The power curve holds the nested model at the published `tau` and varies the true slope in multiples of the design's own SD of the paper's slope estimate (`r f2(sd_ref)` points per unit of the fraction at the published SEs). The clustered test reaches power 0.8 at a slope of about `r f2(mds$mds)` (`r f1(mds$mds / sd_ref)` SDs), which is `r f1(mds$mds * slope_range)` points between the 5th and 95th percentiles of the fraction female; against a meaningful change of `r meaningful_points` points the literature as run is `r if_else(mds$mds * slope_range < meaningful_points, "well powered", "underpowered")`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "Power of the slope test across true slopes in multiples of the SD of the paper's estimator, field cell, nested model at the published tau. Slopes are shown as the change in callback points between the 5th and 95th percentiles of the fraction female. The dotted horizontal lines mark 0.05 and 0.8; the dotted vertical line is the meaningful change of 3 points."
+gg_df <- curve |> mutate(points = b * slope_range)
+label_df <- gg_df |> slice_max(points, by = estimator)
+ggplot(gg_df, aes(points, power, color = estimator)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_vline(xintercept = meaningful_points, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = estimator), direction = "y", hjust = 0, nudge_x = 0.2, size = 2.6, segment.color = NA, seed = 343, max.overlaps = Inf) +
+  scale_color_manual(values = est_colors) +
+  scale_x_continuous(expand = expansion(mult = c(0.02, 0.6))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  labs(x = "True change in callback points between the 5th and 95th percentiles of the fraction female", y = "Power") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+The variations hold the true slope at the meaningful one (`r meaningful_points` points across the range), `tau` at its published value, and the nested share, and vary the number of studies (half, as run, and double; four times, about 1,200 estimates, is not simulated because one nested fit takes about 40 seconds) by the respondents per estimate (0.5, 1, 2, and 4 times, through `se_scale`), with 200 simulations per model. `k` counts studies: the studies carry on average `r f1(pf$estimates_per_study)` estimates each, so 28, 57, and 114 studies mean about `r round(28 * pf$estimates_per_study)`, `r pf$estimates`, and `r round(114 * pf$estimates_per_study)` estimates.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "Power of the clustered slope test at the meaningful slope (3 points across the 5th to 95th percentiles of the fraction female), field cell, nested model at the published tau, by respondents per estimate (a multiple of the published sizes, log scale) and number of studies. Dotted lines mark 0.05 and 0.8."
+gg_df <- variations |> filter(estimator == "rma.uni, CR2 by study") |> mutate(k_multiple = round(2 * k_multiple) / 2, k_group = factor(k_multiple, labels = c("half the studies", "studies as run", "double the studies")))
+ggplot(gg_df, aes(n_multiplier, power, color = k_group, group = k_group)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4)) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = method_colors[c(2, 1, 3)], name = NULL) +
+  labs(x = "Respondents per estimate (multiple of published)", y = "Power") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+```{r}
+equal_total <- tibble(
+  `Design` = c("Studies as run, respondents as published", "Double the studies, respondents as published", "Studies as run, double the respondents", "Half the studies, quadruple the respondents", "Double the studies, half the respondents"),
+  Power = c(at(vc, 1, 1)$power, at(vc, 2, 1)$power, at(vc, 1, 2)$power, at(vc, 0.5, 4)$power, at(vc, 2, 0.5)$power),
+  `SD of the slope estimate` = c(at(vc, 1, 1)$sd_estimate, at(vc, 2, 1)$sd_estimate, at(vc, 1, 2)$sd_estimate, at(vc, 0.5, 4)$sd_estimate, at(vc, 2, 0.5)$sd_estimate),
+  `Relative total respondents` = c(1, 2, 2, 2, 1))
+first_k <- vc |> filter(n_multiplier == 1, power > 0.8) |> slice_min(k_studies, n = 1, with_ties = FALSE)
+first_n <- vc |> filter(k_multiple == 1, power > 0.8) |> slice_min(n_multiplier, n = 1, with_ties = FALSE)
+```
+
+At the studies and respondents as run, power at the meaningful slope is `r f2(at(vc, 1, 1)$power)` for the clustered test and `r f2(at(vp, 1, 1)$power)` for the paper's. At equal total respondents the two routes differ once `tau` is large: double the studies at the published size has an SD of `r f2(at(vc, 2, 1)$sd_estimate)`, against `r f2(at(vc, 1, 2)$sd_estimate)` for the published studies with twice the respondents each (half the studies at four times the respondents: `r f2(at(vc, 0.5, 4)$sd_estimate)`).
+
+```{r}
+equal_total |>
+  gt() |>
+  fmt_number(c(Power, `SD of the slope estimate`), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+<details><summary>All variations</summary>
+
+```{r}
+variations |>
+  arrange(estimator, k_studies, n_multiplier) |>
+  select(Estimator = estimator, Studies = k_studies, `Respondent multiple` = n_multiplier, `Slope` = b, `SD of estimates` = sd_estimate, Bias = bias, Power = power, Coverage = coverage, `Share failed` = failed, Sims = sims) |>
+  gt() |>
+  fmt_number(c(Slope, `SD of estimates`, Bias), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Share failed`), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+```{r}
+nx_check <- new_experiment |> filter(!is.na(simulated_power_over_effects))
+```
+
+**A synthesis.** The recommended size is the first simulated grid size whose power at the meaningful slope is strictly above 0.8, read from the variations (clustered test, which is the valid test under nesting). Varying the number of studies at the published respondents per estimate: `r if (nrow(first_k) == 0) paste0("no simulated size up to ", max(vc$k_studies), " studies passes") else paste0(first_k$k_studies, " studies (power ", f2(first_k$power), "; the grid is 28, 57, and 114)")`. Varying the respondents per estimate at the 57 studies as run: `r if (nrow(first_n) == 0) paste0("no simulated size up to ", max(vc$n_multiplier), " times the respondents passes") else paste0(first_n$n_multiplier, " times the published respondents (power ", f2(first_n$power), ")")`. The published literature had power `r f2(at(vc, 1, 1)$power)` at that slope, and at equal total respondents the extra studies are the better buy: the studies' `tau` is not reduced by more respondents.
+
+**A new audit study.** A new experiment in one occupation has a true effect drawn from `N(a + b x, tau)`, with `x` the occupation's fraction female, and its estimate has the SE of an audit study of typical size: the corpus's 25th, 50th, and 75th percentile SEs are `r f2(pf$se_p25)`, `r f2(pf$se_p50)`, and `r f2(pf$se_p75)` points. At an occupation of average fraction female (`r f2(pf$x_mean)`; mean effect `r f2(nx$mu[1])` points) and the published `tau` of `r f2(pf$tau)`, the power to detect the average effect is `r f2(nx$power_at_mean[nx$se_label == "25th percentile"])`, `r f2(nx$power_at_mean[nx$se_label == "median"])`, and `r f2(nx$power_at_mean[nx$se_label == "75th percentile"])` at the three SEs, the power averaged over the distribution of effects is `r f2(nx$power_over_effects[nx$se_label == "25th percentile"])`, `r f2(nx$power_over_effects[nx$se_label == "median"])`, and `r f2(nx$power_over_effects[nx$se_label == "75th percentile"])`, and the share of true effects at least 2.8 SEs from zero is `r f2(nx$share_beyond[nx$se_label == "25th percentile"])`, `r f2(nx$share_beyond[nx$se_label == "median"])`, and `r f2(nx$share_beyond[nx$se_label == "75th percentile"])`. One row was checked by simulation (average fraction female, median SE, published `tau`): power `r f3(nx_check$power_over_effects)` by integration against `r f3(nx_check$simulated_power_over_effects)` simulated, share `r f3(nx_check$share_beyond)` against `r f3(nx_check$simulated_share_beyond)`. The mean effect at a typical occupation is small next to the heterogeneity (`tau` is `r f1(pf$tau / abs(nx$mu[1]))` times the mean), so a single new study of typical size rarely detects its occupation's bias; the gradient is a property of the literature and not of any one study.
+
+```{r}
+new_experiment |>
+  transmute(Occupation = occupation, `SE of the new experiment` = str_c(se_label, " (", f2(se), ")"), `tau` = str_c(tau_label, " (", f2(tau), ")"), `Mean effect` = mu, `Power at the mean effect` = power_at_mean, `Power over the distribution of effects` = power_over_effects, `Share of effects at least 2.8 SEs from zero` = share_beyond) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The data are the deposit's analysis-ready estimates (`original/replication_archive/data/`: `occupation_cates.rds`, `studies.rds`, `survey_occupation_cates.rds`, and `occupation_cates_ethnicity.rds`) as the maintained reproduction holds them, and the published values are that repository's output files, which are its own rerun of the deposit's code, so an error in the deposit that its errata do not list would pass here too; none of the 16 errata entries touches a number quoted on this page (the Table 2 Model 2 significance marker is a typography entry). The inventory row ("meta-reanalysis of 57 hiring audit studies + 12 vignette experiments") gave no unit or cells; the declared cells are the 298 field CATEs, the 31 survey CATEs of the 12 survey experiments, and the 187 ethnicity CATEs of 14 studies. The 57 field studies are reported in 51 papers; the cluster is the study, as the brief and the paper's study identifiers define it. The deposit holds estimates and not employers or applications, so which studies sent several applications to one employer is not known, and the correlated-errors model is a hypothetical. The paper's survey `tau` is not published and is the declared fit's own; the ethnicity cell's majority slope is likewise unpublished. Not declared: the study-level gender gradients and their forest plots (appendix Figure S5.62), the bootstrapped difference in the magnitude of bias between men- and women-dominated occupations, the evidence map, the survey-field comparison as a contrast, study-specific slopes (the real data suggest the nested intercept model understates the clustering in the ethnicity and survey cells), the sampling error of the fraction female (measured outside the studies and treated as fixed), the microdata-level normal check (no respondent-level data are in the deposit), and the profile-likelihood interval for `tau` in the simulations (only the new-experiment integrals use one, from `rma.mv`).

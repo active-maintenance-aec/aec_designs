@@ -1,0 +1,3 @@
+n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason,sizes
+1,10.018819503849441,12,0.38569044471878033,FALSE,0.01,simple,sizes consistent with independent draws,"13 conditions, equal thirteenths"
+1,6.816082121471343,6,0.6618086444042199,FALSE,0.01,simple,sizes consistent with independent draws,"7 types, shares of thirteen"

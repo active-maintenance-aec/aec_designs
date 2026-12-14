@@ -1,0 +1,57 @@
+---
+title: "AEC Designs"
+subtitle: "Every experiment Alex Coppock has run, declared and diagnosed in DeclareDesign"
+toc: false
+---
+
+Each page covers one paper and declares each of its experiments as a design: the model (a full schedule of potential outcomes for the realized sample), the inquiry, the data strategy (the assignment procedure actually used, re-run on the realized sample), and the answer strategy (the published estimators). The data and answer strategies are held fixed. Only the model changes, so the diagnosis says how the design performs under each account of the potential outcomes.
+
+## How the models are built
+
+An experiment reveals one potential outcome per unit, so every model fills in the rest. Every study is diagnosed under the same set:
+
+- **Sharp null.** Every unit's potential outcomes equal its observed outcome.
+- **Constant, observed DIM.** Every unit's effect equals the observed difference in means.
+- **Copula OLS, rho = 0 and 1.** Missing potential outcomes are an OLS fit on pre-treatment covariates plus a residual drawn from the same arm. At rho = 1 a unit keeps its rank across conditions; at rho = 0 its residuals are independent.
+- **Forest, rho = 0 and 1.** The same, with cross-fitted generalized random forest means in place of OLS.
+- **Ex ante.** Hypothesized effects layered on control outcomes alone (the rho = 0 copula's control column), so no treated outcome enters. These models trace out power. Rate and count outcomes take proportional (multiplicative) effects, so a unit at zero stays at zero.
+
+The imputation functions are in [DeclareDesignTools](https://github.com/DeclareDesign/DeclareDesignTools).
+
+## Papers
+
+| Paper | Studies | Experiment |
+|---|---|---|
+| [Coppock (2017)](papers/coppock_2017a.qmd) | 1 | Shy Trump list experiment |
+| [Yokum, Ravishankar, and Coppock (2019)](papers/yokum_ravishankar_coppock_2019.qmd) | 1 | DC police body-worn cameras |
+| [Aronow, Coppock, Crawford, and Green (2015)](papers/aronow_etal_2015.qmd) | 2 of 2 | Combining list experiments and direct questions, in a main experiment and a replication |
+| [Barari, Coppock, Graham, and Padgett (2024)](papers/barari_etal_2024.qmd) | 1 | Question format experiment on the Trump indictment |
+| [Coppock, Green, and Porter (2022)](papers/coppock_green_porter_2022.qmd) | 1 | Facebook and Instagram ads in Florida, ZIP codes assigned in pairs |
+| [Flores and Coppock (2018)](papers/flores_coppock_2018.qmd) | 1 of 3 | Spanish-language campaign ads, ad language by survey language |
+| [Kirkland and Coppock (2018)](papers/kirkland_coppock_2018.qmd) | 2 of 2 | Candidate conjoint, partisan and nonpartisan elections, on MTurk and on weighted YouGov, and the correlation between the two |
+| [Peyton, Huber, and Coppock (2022)](papers/peyton_huber_coppock_2022.qmd) | 2 of 12 | "Welfare" versus "assistance to the poor"; gain versus loss framing |
+| [Coppock, Guess, and Ternovski (2016)](papers/coppock_guess_ternovski_2016.qmd) | 2 of 2 | Two experiments with Twitter direct messages from an advocacy group; a second-stage network exposure with noncompliance |
+| [Coppock et al. (2017)](papers/coppock_etal_2017.qmd) | 1 | Polarization replication with double sampling for attrition |
+| [Graham and Coppock (2021)](papers/graham_coppock_2021.qmd) | 1 of 4 | Asking about attitude change: level question first |
+| [Green, Krasno, Coppock, et al. (2016)](papers/green_etal_2016.qmd) | 4 of 4 | Lawn-sign field experiments with spillover to adjacent precincts, under restricted randomization, and their fixed-effects pooling |
+| [Offer-Westort, Coppock, and Green (2021)](papers/offer-westort_coppock_green_2021.qmd) | 3 of 3 | Adaptive (Thompson sampling) choice of ballot wording, a control-augmented bandit, and an adaptive conjoint against a static one |
+| [Guess and Coppock (2020)](papers/guess_coppock_2020.qmd) | 3 of 3 | Gun control, minimum wage, and capital punishment information in panels |
+| [Coppock, Green, and Porter (2026)](papers/coppock_green_porter_2026.qmd) | 8 of 8 | Field experiment: messages from two partner organizations, households assigned within blocks; two single-video and three dosage survey experiments; two hypothetical-scenario experiments |
+| [Aggarwal et al. (2023)](papers/aggarwal_etal_2023.qmd) | 1 | Acronym's 2020 digital ad holdout, 2.0 million voters in 18 strata of unequal probability, declared on counts |
+| [Coppock, Hill, and Vavreck (2020)](papers/coppock_hill_vavreck_2020.qmd) | 1 | 59 weekly campaign-ad experiments in 2016, pooled by random-effects meta-analysis |
+| [Baxter-King et al. (2025)](papers/baxter-king_etal_2025.qmd) | 10 of 10 | Two vaccine endorsement experiments; two CDC mask guidance experiments with equivalence tests between parties; a 2 x 4 x 2 vaccine mandate vignette factorial with a joint test across activities; two vaccine information conversations; three bivalent booster and holiday surge experiments sharing one randomization; survey weights |
+| [Coppock et al. (2023)](papers/coppock_etal_2023.qmd) | 1 | 24 fact-check experiments, three topics per respondent, pooled across experiments |
+| [Coppock (2019)](papers/coppock_2019a.qmd) | 2 of 15, and the 40 pairs | Free-trade experiment replicated on MTurk, GfK, and the original sample; the 40 MTurk-original coefficient pairs as a paired meta-analysis: the correlation corrected for sampling error, and the replication rate as a measure of power |
+| [Coppock (2022)](papers/coppock_2022.qmd) | the 38 persistence pairs | *Persuasion in Parallel*: 38 effects measured immediately and about ten days later on the same respondents, as a paired meta-analysis of persistence: the book's pooled ratios against a moment estimator net of the two waves' error covariance; the book's single experiments linked to their own pages |
+| [Coppock, Ekins, and Kirby (2018)](papers/coppock_ekins_kirby_2018.qmd) | 1 | Op-ed persuasion on MTurk and an elite sample, with effects measured at three waves |
+| [Coppock and Green (2022)](papers/coppock_green_2022.qmd) | 4 of 5 | Religious exemption wording prime, inequality information, a consistency correction analysed within a screened subgroup, and the welfare wording, each in an original and a replication |
+| [Coppock and McClellan (2019)](papers/coppock_mcclellan_2019.qmd) | 4 of 5 | Welfare wording on Lucid against MTurk and GSS benchmarks; two risk framing experiments; a five-arm rumor correction |
+| [Hewitt et al. (2024)](papers/hewitt_etal_2024.qmd) | 1 | 617 campaign ads in 146 Swayable experiments, pooled by a multilevel meta-analysis with a shared placebo in each study |
+| [Murphy et al. (2026)](papers/murphy_etal_2026.qmd) | 1 | 480 party-by-week ad effects from 29 weekly YouGov experiments, meta-regressed on the ads' emotion ratings; the power of the family to detect a slope |
+| [Schwarz and Coppock (2022)](papers/schwarz_coppock_2022.qmd) | 1 | Meta-analysis of 67 candidate choice conjoints: the effect of a female candidate, and its difference by respondent subgroup |
+| [Blair, Coppock, and Moor (2020)](papers/blair_coppock_moor_2020.qmd) | 1 | Bayesian meta-analysis of 264 list experiments in 92 papers, in ten cells of sensitivity bias |
+| [Sarkar and Coppock (2026)](papers/sarkar_coppock_2026.qmd) | 1 | Meta-analysis of religious message, gloss, and endorsement experiments, and the difference by religiosity |
+| [Coppock, Blyth, Aviña, and Sevi (2026)](papers/coppock_etal_2026.qmd) | 1 | Meta-analysis of a decade of candidate choice conjoints: 26 attribute matchups, 1,552 estimates in 140 papers |
+| [Galos and Coppock (2023)](papers/galos_coppock_2023.qmd) | 1 | Meta-regression of gender discrimination in 57 hiring audit studies and 12 survey experiments on the occupation's share of women |
+| [Coppock, Leeper, and Mullinix (2018)](papers/coppock_leeper_mullinix_2018.qmd) | 1 | 27 experiments each run on a national sample and on MTurk: 393 paired subgroup CATEs, the slope of one on the other by Deming regression, and the share of significant differences |
+| [Coppock and Green (2015)](papers/coppock_green_2015.qmd) | 1 | 21 lab-field pairs of standardized effects from 12 studies: the rank, Pearson, and disattenuated correlations of lab and field results |

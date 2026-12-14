@@ -1,0 +1,342 @@
+---
+title: "Hewitt, Broockman, Coppock, Tappin, Slezak, Coffman, Lubin, and Kalla (2024)"
+subtitle: "How experiments help campaigns persuade voters: Evidence from a large archive of campaigns' own experiments. *American Political Science Review* 118 (4)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/hewitt_etal_2024.html)
+
+```{r}
+source("R/site.R")
+study <- "hewitt_etal_2024_study_family"
+output <- file.path("studies", study, "output")
+cell_order <- c("favorability | 2018", "favorability | 2020 Downballot", "favorability | 2020 Presidential", "votechoice | 2018", "votechoice | 2020 Downballot", "votechoice | 2020 Presidential")
+cell_label <- function(x) str_replace_all(x, c("favorability" = "Favorability", "votechoice" = "Vote choice", "2020 Downballot" = "2020 downballot", "2020 Presidential" = "2020 presidential", " \\| " = ", "))
+estimator_colors <- c("Multilevel REML" = "#0072B2", "Plain mean" = "#009E73", "DL, SEs only" = "#D55E00", "REML, SEs only" = "#CC79A7")
+```
+
+```{r}
+variations <- read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(inquiry == "mu", estimator == "Multilevel REML", tau > 0, n_multiplier == 1) |>
+  transmute(
+    n = k_multiple, k_studies, sd_estimate, power, mu,
+    mde = 2.8 * sd_estimate, inquiry = cell, estimand = str_c("mu, ", str_remove(str_to_lower(cell_label(cell)), "vote choice, "))
+  )
+mde_as_run <- mde |> filter(n == 1) |> arrange(desc(k_studies))
+# The SD of the estimate of mu falls roughly with the square root of K, so mde * sqrt(K) is nearly constant within a cell.
+k_for <- function(cell_name, effect) round(mean((mde$mde * sqrt(mde$k_studies))[mde$inquiry == cell_name])^2 / effect^2)
+check <-
+  variations |>
+  filter(inquiry == "mu", estimator == "Multilevel REML", tau > 0) |>
+  mutate(normal_power = pnorm(mu / sd_estimate - qnorm(0.975))) |>
+  slice_min(power, n = 1, with_ties = FALSE)
+fmt_range <- function(x) str_flatten(unique(sprintf("%.2f", floor(range(x) * 100 + 0.5 + 1e-9) / 100)), " to ")
+np <- variations |> filter(inquiry == "mu", estimator == "Multilevel REML", tau > 0, n_multiplier == 1) |> mutate(p5 = pnorm(0.5 / sd_estimate - qnorm(0.975))) |> arrange(cell, k_studies)
+k_range <- function(cell_name) range(variations$k_studies[variations$cell == cell_name])
+diagnosands <- read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE)
+mu_coverage <- function(estimators) fmt_range(diagnosands$coverage[diagnosands$inquiry == "mu" & diagnosands$mu_multiple == 1 & diagnosands$estimator %in% estimators])
+q_power <- fmt_range(diagnosands$power[diagnosands$inquiry == "tau" & diagnosands$mu_multiple == 1 & diagnosands$tau_multiple == 1 & diagnosands$estimator == "Multilevel REML"])
+tau_power <- function(k, mult) {
+  x <- filter(variations, cell == "votechoice | 2020 Presidential", inquiry == "tau", estimator == "Multilevel REML", tau > 0, k_multiple == k, n_multiplier == mult)
+  sprintf("%.2f", x$power)
+}
+```
+
+**Abstract.** Hewitt et al. (2024) gather 146 experiments that campaigns ran on the Swayable platform, testing 617 advertisements, and meta-analyze the advertisements' effects on favorability and vote choice in six cells (two outcomes in three electoral contexts). The declaration formalizes the family as a meta-analysis: each advertisement's true effect is drawn around a mean mu with standard deviation tau, and its estimate carries its study's published sampling covariance. The paper's multilevel model reproduces the published mu, its standard error, tau, and the Q test's p-value in each of the six cells. The diagnosis finds that the multilevel model and the plain mean cover mu at `r mu_coverage(c("Multilevel REML", "Plain mean"))`, while the alternatives that use the standard errors alone cover at `r mu_coverage(c("DL, SEs only", "REML, SEs only"))`, because they ignore the placebo group a study's advertisements share; the Q test of homogeneity has power `r q_power` at the published tau, depending on the cell. The redesign varies the number of studies and the respondents per study in the largest and smallest vote-choice cells, and finds that respondents per study buy more power to detect heterogeneity than studies do. The lesson for the next family is that mu is cheap and tau is what costs: in 2020 presidential vote choice the Q test's power at the published tau is `r tau_power(1, 1)` as published, `r tau_power(1, 2)` with twice the respondents per study, and `r tau_power(2, 1)` with twice the studies.
+
+## The family of 146 Swayable experiments
+
+### Declaration
+
+A family of experiments is declared as a meta-analysis: the unit is an advertisement's estimated effect, not a respondent, and the inquiries are the mean and SD of the distribution the true effects come from. A respondent-level check of the normal approximation the design rests on follows the diagnosis.
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** Each of 617 advertisements, fielded in one of 146 studies (2018, 2020 downballot races, and the 2020 presidential race; 498,340 responses), has a true effect on a 0 to 100 outcome (favorability of the sponsored candidate or vote choice for the candidate; effects in percentage points). The paper's meta-analysis is run separately in each context for each outcome, so a cell is an outcome by context (six cells; the dichotomized vote choice is not declared). The unit is the advertisement, not the study: the paper's random effect is `~ 1 | content_id`, so each advertisement has its own true effect, drawn from N(mu, tau), and tau is the SD of advertisement effects. One advertisement appears in two 2018 studies and shares one true effect across them. Each estimate is its true effect plus a sampling error drawn from the study's published covariance block (the advertisements of a study share a placebo group, so their errors are correlated, and the paper's model takes the block-diagonal V rather than the SEs alone). The number of studies and each study's covariance are the published ones; `se_scale` rescales the blocks, and a number of studies other than the cell's own resamples whole studies with replacement. The model is a normal approximation to each study's regression, checked at the respondent level below. Effects are not tied to the SEs.
+- **Inquiries.** `mu` and `tau`, the parameters of the distribution the effects come from (a superpopulation), not the mean and SD of the realized advertisements. The paper headlines both: the average advertisement moves vote choice by 0.8 to 2.3 points and favorability by 1.0 to 2.6 points depending on the context, and the SD of true effects is about half the mean. Table 2 of the paper is these six cells.
+- **Data strategy.** Each study's estimates are what its own regression returned in the paper's data; the study's assignment (individual random assignment of advertisements and a placebo in 2020, assignment of time-based clusters in 2018) enters through the sampling covariance only. The design draws no respondents and no assignment (see the respondent-level check).
+- **Answer strategy.** The paper's model, labelled "Multilevel REML": `rma.mv` with the block-diagonal V from each study's regression, one random effect per advertisement, REML, t tests, and a profile-likelihood interval for tau (Q test of homogeneity as tau's p-value). Three alternatives: REML and DerSimonian-Laird on the published SEs alone (they ignore the correlation among a study's advertisements), and the plain mean of the estimates with an SE clustered on the study, whose tau is the moment estimate. The paper's meta-regressions (the hand-coded advertisement features, 40 hypotheses) and its other specifications (race fixed effects, study fixed or random effects) are not declared.
+
+#### The real data
+
+On the real data the declared multilevel model reproduces the paper's pooled mean, its SE, tau, and the Q test's p-value in all six cells, and the dichotomized vote choice cells too (Table 2 and the maintained reproduction). The published mean and tau are the model parameters below.
+
+```{r}
+read_csv(file.path(output, "real_data_check.csv"), show_col_types = FALSE) |>
+  filter(!str_starts(cell, "votechoice_dichotomized")) |>
+  transmute(
+    Cell = cell_label(cell), Studies = k_studies, Advertisements = k_distinct_ads,
+    `Published mu` = published_mu, `Declared mu` = declared_mu, `Published SE` = published_mu_se, `Declared SE` = declared_mu_se,
+    `Published tau` = published_tau, `Declared tau` = declared_tau, `Published Q p-value` = published_q_p, `Declared Q p-value` = declared_q_p,
+    Reproduces = if_else(reproduces, "yes", "no")) |>
+  gt() |>
+  fmt_number(where(is.numeric) & !c(Studies, Advertisements), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The 617 advertisement-by-outcome estimates and SEs are the maintained reproduction's (`ate_fits.rds`); the largest gap from its `ate_estimates.csv` is `r format(max(read_csv(file.path(output, "real_data_ads_check.csv"), show_col_types = FALSE)$largest_se_gap), digits = 2)`. Applied to the real data, the three alternatives disagree with the paper's model in the way the diagnosis predicts: their SEs for mu are smaller (the plain mean's is larger) and their tau is larger, because they treat the shared placebo noise within a study as variation in true effects.
+
+```{r}
+read_csv(file.path(output, "real_data_pooled_all.csv"), show_col_types = FALSE) |>
+  filter(!str_starts(cell, "votechoice_dichotomized"), term == "mu") |>
+  mutate(method = recode(method, MV = "Multilevel REML", REML = "REML, SEs only", DL = "DL, SEs only", mean = "Plain mean")) |>
+  select(Cell = cell, Estimator = method, `mu` = estimate, `SE of mu` = std.error) |>
+  mutate(Cell = cell_label(Cell)) |>
+  pivot_wider(names_from = Estimator, values_from = c(mu, `SE of mu`), names_vary = "slowest") |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_spanner_delim(delim = "_") |>
+  tab_options(table.font.size = "x-small")
+```
+
+### Diagnosis
+
+The paper's argument has two parts: the average advertisement has a small effect that is measured precisely, and the effects vary (the SD of true effects is about half the mean) but only modestly. The first needs precision on mu, the second needs tau, and the diagnosis leads with mu because that is what the paper establishes most firmly. The models cross mu (0 and the published value) with tau (0, the published value, and twice it) in each of the six cells: 2,000 simulations each.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Coverage of the 95 percent interval for mu, by estimator, in each cell, as the SD of true effects (tau, as a multiple of the published value) varies, at mu equal to the published value. The dotted line marks 0.95."
+gg_df <-
+  read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE) |>
+  filter(inquiry == "mu", mu_multiple == 1) |>
+  mutate(cell = factor(cell_label(cell), levels = cell_label(cell_order)))
+label_df <- gg_df |> filter(cell == "Favorability, 2020 presidential", tau_multiple == 2)
+ggplot(gg_df, aes(tau_multiple, coverage, color = estimator)) +
+  geom_hline(yintercept = 0.95, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = estimator), direction = "y", hjust = 0, nudge_x = 0.1, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = estimator_colors) +
+  scale_x_continuous(breaks = 0:2, labels = c("0", "published", "twice"), expand = expansion(mult = c(0.05, 0.6))) +
+  facet_wrap(~cell) +
+  labs(x = "tau", y = "Coverage") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+The multilevel model and the plain mean (with its study-clustered SE) cover mu at `r mu_coverage(c("Multilevel REML", "Plain mean"))` in every cell under every tau. The SE-only alternatives (DL and REML, which are nearly identical) cover at only `r mu_coverage(c("DL, SEs only", "REML, SEs only"))`, because they treat a study's advertisements as independent when they share a placebo group: their SEs for mu are too small. All four estimators are unbiased for mu (the largest bias is 0.01 points for the first three and 0.02 for the plain mean). The size of the test of mu = 0 is 0.04 to 0.06 for the multilevel model and the plain mean and 0.09 to 0.21 for the SE-only estimators. At the published mu every cell rejects mu = 0 with power at least 0.98.
+
+```{r}
+read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE) |>
+  filter(inquiry == "mu", mu_multiple == 1, tau_multiple == 1) |>
+  mutate(Cell = cell_label(cell)) |>
+  select(Cell, Estimator = estimator, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage) |>
+  arrange(Cell, Estimator) |>
+  gt() |>
+  fmt_number(c(Bias, `SD of estimates`), n_sigfig = 2) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The heterogeneity inquiry is harder. The multilevel model's tau is nearly unbiased at the published value and above it (bias of -0.05 to 0 in every cell), the SE-only estimators are biased downward (as much as -0.07 in 2020 downballot vote choice), and the plain mean's moment estimate is biased downward by up to 0.20 and has an SD 1.4 to 4.3 times larger. When true tau is 0 every estimator reports a positive tau on average (a standard deviation estimated from noisy variances cannot go below 0), by 0.08 in the largest cell and by 0.23 in the smallest. The Q test of homogeneity has size 0.04 to 0.06 for the multilevel model. Its power at the published tau is 0.72 in the 2020 presidential vote-choice cell and 0.99 in 2020 presidential favorability, but only 0.29 in 2020 downballot vote choice, and 0.95 to 1.00 in the other three cells; the paper's p-value for downballot vote choice is 0.054.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Mean estimate of tau against the true tau (both as multiples of the published tau; the diagonal is no bias), by estimator and cell, at mu equal to the published value."
+gg_df <-
+  read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE) |>
+  filter(inquiry == "tau", mu_multiple == 1) |>
+  mutate(cell = factor(cell_label(cell), levels = cell_label(cell_order)), estimate_multiple = mean_estimate / published_tau)
+label_df <- gg_df |> filter(cell == "Favorability, 2020 presidential", tau_multiple == 2)
+ggplot(gg_df, aes(tau_multiple, estimate_multiple, color = estimator)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = estimator), direction = "y", hjust = 0, nudge_x = 0.1, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = estimator_colors) +
+  scale_x_continuous(breaks = 0:2, labels = c("0", "published", "twice"), expand = expansion(mult = c(0.05, 0.6))) +
+  facet_wrap(~cell) +
+  labs(x = "True tau", y = "Mean estimate of tau (multiple of the published value)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.6
+#| fig-cap: "Power of the Q test of homogeneity (the multilevel model's p-value for tau), by true tau as a multiple of the published value. The dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE) |>
+  filter(inquiry == "tau", mu_multiple == 1, estimator == "Multilevel REML") |>
+  mutate(cell = cell_label(cell), cell = factor(cell, levels = cell_label(cell_order)))
+ggplot(gg_df, aes(tau_multiple, power, color = cell)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = filter(gg_df, tau_multiple == 1), aes(label = cell), direction = "y", hjust = 0, nudge_x = 0.08, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = method_colors[1:6]) +
+  scale_x_continuous(breaks = 0:2, labels = c("0", "published", "twice"), expand = expansion(mult = c(0.05, 0.75))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  labs(x = "True tau", y = "Rejection rate") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+Coverage of the interval for tau (profile likelihood, 500 simulations per model at the published mu):
+
+```{r}
+read_csv(file.path(output, "meta_tau_coverage.csv"), show_col_types = FALSE) |>
+  mutate(Cell = cell_label(cell), `True tau` = c("0", "published", "twice")[tau_multiple + 1]) |>
+  select(Cell, `True tau`, Estimator = estimator, Coverage = coverage) |>
+  pivot_wider(names_from = Estimator, values_from = Coverage) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+All diagnosands under every model (2,000 simulations each; tau coverage is in the table above):
+
+<details><summary>All models</summary>
+
+```{r}
+read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE) |>
+  mutate(Cell = cell_label(cell), mu = round(mu, 3), tau = round(tau, 3)) |>
+  select(Cell, mu, tau, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### The normal-approximation check
+
+The design draws each advertisement's estimate from a normal distribution at the published SE. The check re-randomizes advertisements within four real studies (775, 1,585, 1,642, and 4,860 respondents; 3 to 5 advertisements each; one is a 2018 study whose treatments were assigned to clusters, re-randomized by cluster), refits the paper's regression for each outcome, and compares the SD of an advertisement's estimates across 500 simulations with the published SE. Two models: the sharp null, and a constant effect of 2 points (each respondent's treated outcome is the observed outcome plus 2, capped at the top of the scale, so the true effect is slightly under 2 and the same for every advertisement). Refitting on the real labels reproduces the published estimates and SEs to machine precision (largest gap `r format(max(read_csv(file.path(output, "normal_check_reproduction.csv"), show_col_types = FALSE)$largest_se_gap), digits = 2)`).
+
+```{r}
+read_csv(file.path(output, "normal_check.csv"), show_col_types = FALSE) |>
+  summarize(
+    Advertisements = n(), `SD of estimates over published SE` = mean(sd_ratio), `Range of the ratio` = str_c(round(min(sd_ratio), 2), " to ", round(max(sd_ratio), 2)),
+    `Mean estimated SE over published SE` = mean(se_ratio), `Mean skewness` = mean(skewness), `Mean excess kurtosis` = mean(excess_kurtosis),
+    `Smallest KS p-value` = min(ks_p), `Share beyond 1.96 published SEs` = mean(tail_two_sided), `Largest absolute bias` = max(abs(mean_error)),
+    .by = c(model)) |>
+  rename(Model = model) |>
+  gt() |>
+  fmt_number(where(is.numeric) & !Advertisements, decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The approximation holds for the 2020 studies. In the three 2020 studies the SD of an advertisement's estimates is within 10 percent of the published SE (0.90 to 1.09 over 48 advertisement-by-outcome-by-model cells, which is the sampling noise of an SD from 500 simulations plus the difference between the realized sample and re-randomized ones), the mean estimated SE matches the SD, skewness and excess kurtosis average zero (-0.01 and -0.06), none of the 48 Kolmogorov-Smirnov tests of normality rejects at 0.05 (the smallest p-value is 0.22), and 5 percent of estimates fall outside 1.96 published SEs. The estimates are unbiased for the average effect. The clustered 2018 study is the exception to read with care: the SD of its estimates runs from 0.87 to 1.34 times the published SE, but the mean estimated SE moves with it (the ratio of the two is 1.0 to 1.1 in each cell), so the gap is the published SE belonging to one realized assignment of clusters: re-randomizing 284 clusters of unequal size changes the arm sizes, and the advertisement with the smallest published SE (1.7 against 2.1 to 2.3) is the one whose SD runs 22 to 34 percent above it. A design that draws estimates at the published SE therefore understates the sampling variation of an advertisement that happened to get a lucky split by 10 to 30 percent, and overstates it for an unlucky one; the average ratio is 1.05. The check is respondent-level but small: it does not test the covariance between a study's advertisements, which the experiment-level design takes from the published covariance blocks.
+
+### Redesign
+
+
+What a follow-up family needs depends on the question. Precision on mu is nearly free: the paper's mu is measured with an SE of 0.08 to 0.34 points in each cell. Detecting that effects vary, and pinning down tau, is what costs studies and respondents. The variations therefore lead with tau and the Q test, and report mu's SD as well. They are run in two cells, the largest (2020 presidential vote choice, 58 studies) and the smallest (2018 vote choice, 22 studies), with mu at the published value and tau at 0 and at the published value, and vary the number of studies K (half, as published, and double, resampling whole studies with their advertisements and covariance blocks with replacement, so the realized studies are treated as the population) and the respondents per study (half to four times, through the covariance blocks: se_scale = 1 / sqrt(multiplier)), 500 simulations each. Profile intervals for tau are left out of the variations (they are the slow step); the diagnosis reports tau's coverage. Four times as many studies is untested (it costs an hour per cell). Untested: a design that adds advertisements within a study, an unequal split of respondents between advertisements and the placebo (the covariance blocks fix the as-run shares), and a meta-regression.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.6
+#| fig-cap: "Power of the Q test of homogeneity (the multilevel model's test of tau = 0) at the published tau, by respondents per study (a multiple of the published sizes, log scale) and number of studies K (half, as published, double), in the two cells. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE) |>
+  filter(inquiry == "tau", estimator == "Multilevel REML", tau > 0) |>
+  mutate(cell = cell_label(cell), k_label = str_c(k_studies, " studies"), k_label = fct_reorder(k_label, k_studies))
+label_df <- gg_df |> filter(n_multiplier == 4)
+ggplot(gg_df, aes(n_multiplier, power, color = k_label, group = k_label)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = k_label), direction = "y", hjust = 0, nudge_x = 0.05, size = 2.8, segment.color = NA, seed = 343) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4), expand = expansion(mult = c(0.05, 0.4))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = method_colors[1:6]) +
+  facet_wrap(~cell) +
+  labs(x = "Respondents per study (multiple of published)", y = "Power") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.6
+#| fig-cap: "SD of the estimates of mu (the multilevel model) at the published tau, by respondents per study and number of studies, in the two cells."
+gg_df <-
+  read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE) |>
+  filter(inquiry == "mu", estimator == "Multilevel REML", tau > 0) |>
+  mutate(cell = cell_label(cell), k_label = str_c(k_studies, " studies"), k_label = fct_reorder(k_label, k_studies))
+label_df <- gg_df |> filter(n_multiplier == 4)
+ggplot(gg_df, aes(n_multiplier, sd_estimate, color = k_label, group = k_label)) +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = k_label), direction = "y", hjust = 0, nudge_x = 0.05, size = 2.8, segment.color = NA, seed = 343) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4), expand = expansion(mult = c(0.05, 0.4))) +
+  scale_y_continuous(limits = c(0, NA)) +
+  scale_color_manual(values = method_colors[1:6]) +
+  facet_wrap(~cell, scales = "free_y") +
+  labs(x = "Respondents per study (multiple of published)", y = "SD of the estimate of mu (points)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+The paper's argument needs two things from a follow-up family: a precise mu, and enough power to say whether tau is zero. Precision on mu is cheap: in the 2020 presidential vote-choice cell the SD of the multilevel estimate is 0.08 points as published and 0.06 at double the respondents or double the studies, and its interval covers at 0.93 to 0.97 in every variation. Detecting heterogeneity is what costs. At the published tau of 0.34 in the 2020 presidential cell, the Q test has power 0.75 as published (0.72 in the 2,000-simulation diagnosis); doubling the respondents per study lifts it to 0.998 (the SD of the tau estimate falls from 0.087 to 0.048), while doubling the number of studies lifts it only to 0.94 (SD 0.057), and halving the respondents drops it to 0.35. Respondents per study buy more than studies here because each study's sampling noise is large against tau, so a more precise study sheds noise that more studies only average. In the 2018 cell (tau 1.42, 22 studies) the test already has power 0.98 as published and 0.73 at half the respondents. When tau is truly 0 the estimate of tau is positive on average at every size (0.03 to 0.39, the bias shrinking with respondents and with K), so a point estimate of tau near zero is not evidence of homogeneity; the test is. The plain mean of the estimates is a less precise estimator of mu (SD 0.084 against 0.079 as published in the largest cell and 0.43 against 0.34 in the smallest) and covers at 0.92 to 0.97 throughout. These results hold for the two cells with mu at the published value; the number of studies and the shares of respondents per arm within a study are those of the paper.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE) |>
+  mutate(Cell = cell_label(cell), tau = round(tau, 3)) |>
+  arrange(Cell, tau, inquiry, estimator, k_studies, n_multiplier) |>
+  select(Cell, tau, Studies = k_studies, `Respondent multiple` = n_multiplier, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+A follow-up family has two estimands, and they cost differently. The mean effect mu is cheap: with the number of studies as published, the test of mu detects an average advertisement effect of `r sprintf("%.2f", mde_as_run$mde[1])` points in 2020 presidential vote choice (`r mde_as_run$k_studies[1]` studies) and `r sprintf("%.2f", mde_as_run$mde[2])` points in 2018 vote choice (`r mde_as_run$k_studies[2]` studies) with power 0.8. No simulated design puts mu at 0.5 points (the variations hold mu at its published value, where every variation rejects mu = 0 with power `r sprintf("%.2f", min(variations$power[variations$inquiry == "mu" & variations$estimator == "Multilevel REML" & variations$tau > 0]))` or more), so the sizes for an average effect of 0.5 points rest on the simulated SD of the estimate of mu through the normal approximation. In 2020 presidential vote choice the smallest simulated size, `r np$k_studies[np$cell == "votechoice | 2020 Presidential"][1]` studies, already passes (normal-approximation power `r sprintf("%.2f", np$p5[np$cell == "votechoice | 2020 Presidential"][1])`). In 2018 vote choice no simulated size up to `r max(np$k_studies[np$cell == "votechoice | 2018"])` studies passes (power `r sprintf("%.2f", np$p5[np$cell == "votechoice | 2018" & np$k_studies == max(np$k_studies[np$cell == "votechoice | 2018"])])` there). Extrapolating beyond the grid with the same approximation, about `r k_for("votechoice | 2018", 0.5)` studies of the 2018 kind would be needed, since their estimates are noisier (more than the largest number simulated, `r k_range("votechoice | 2018")[2]`); the 2020 presidential kind would need about `r k_for("votechoice | 2020 Presidential", 0.5)`, fewer than the smallest number simulated. Heterogeneity, the SD of true effects tau, is what costs, and it is treated in the redesign above.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest average advertisement effect (mu, in percentage points) detected with power 0.8, by number of studies as a multiple of the published number (log scale), at the published tau and the published respondents per study. One line per cell (both are vote choice). The dotted line marks the number of studies as published."
+gg_df <- mde
+mde_plot(gg_df, as_run = 1, x_label = "Number of studies (multiple of the published number)", y_label = "Minimum detectable effect on mu (points)")
+```
+
+The minimum detectable effect is 2.8 times the SD of the multilevel estimate of mu (the normal approximation for a two-sided test at 0.05), at the published tau and the published respondents per study. The simulated power agrees where it is below 1: in `r str_to_lower(cell_label(check$cell))` with `r check$k_studies` studies and `r check$n_multiplier` times the published respondents per study, the published mu is `r sprintf("%.2f", check$mu / check$sd_estimate)` SDs of the estimate away from 0, which the normal approximation puts at power `r sprintf("%.2f", check$normal_power)` against a simulated `r sprintf("%.2f", check$power)` (the two agree within the simulation error of 500 runs).
+
+The recommendation, for tau: field at least the published respondents per study and double them when tau is as small as the 2020 presidential estimate; add studies for mu.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`normal_check.R`</summary>
+
+```{r}
+design_source(study, "normal_check.R")
+```
+
+</details>
+
+**Known issues.** The data are the maintained reproduction's `ate_fits.rds` (the paper's per-study regressions, refit from the deposit `responses.RDS` with `drop == 0`); the 2018 studies are CR2-clustered on the assignment cluster and the rest HC2. The inventory row says 617 ads and 146 studies, and the outcome-by-context cells hold 102 to 292 advertisement rows each (favorability 433, vote choice 575, dichotomized vote choice 575; not every study asked every outcome); one advertisement appears in two 2018 studies and shares one random effect, so the 2018 cells have one more row than distinct advertisements. Not declared: the dichotomized vote choice (reproduces too), the paper's meta-regressions on advertisement features (Figures 3 and OA2 to OA10), the race and study fixed-effect and study random-effect specifications (Table 2's other columns), the inverse-probability-weighted 2018 estimates, and the returns-to-experimentation calculation (Figure 4), which uses the estimated distribution of effects. Each cell is meta-analysed on its own, as in the paper; a model with common parameters across contexts is not declared.

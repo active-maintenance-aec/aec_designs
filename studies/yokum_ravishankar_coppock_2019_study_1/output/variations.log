@@ -1,0 +1,395 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1 31200   31200           0       7.28e-12
+# A tibble: 120 × 10
+    model                                                 n
+    <chr>                                             <dbl>
+  1 Copula OLS, rho = 0                               16000
+  2 Copula OLS, rho = 0                               16000
+  3 Copula OLS, rho = 0                               16000
+  4 Copula OLS, rho = 0                               16000
+  5 Copula OLS, rho = 0                               16000
+  6 Copula OLS, rho = 0                               16000
+  7 Copula OLS, rho = 0                                1922
+  8 Copula OLS, rho = 0                                1922
+  9 Copula OLS, rho = 0                                1922
+ 10 Copula OLS, rho = 0                                1922
+ 11 Copula OLS, rho = 0                                1922
+ 12 Copula OLS, rho = 0                                1922
+ 13 Copula OLS, rho = 0                                4000
+ 14 Copula OLS, rho = 0                                4000
+ 15 Copula OLS, rho = 0                                4000
+ 16 Copula OLS, rho = 0                                4000
+ 17 Copula OLS, rho = 0                                4000
+ 18 Copula OLS, rho = 0                                4000
+ 19 Copula OLS, rho = 0                                8000
+ 20 Copula OLS, rho = 0                                8000
+ 21 Copula OLS, rho = 0                                8000
+ 22 Copula OLS, rho = 0                                8000
+ 23 Copula OLS, rho = 0                                8000
+ 24 Copula OLS, rho = 0                                8000
+ 25 Ex ante, effect = -0.1, slope = 0, multiplicative 16000
+ 26 Ex ante, effect = -0.1, slope = 0, multiplicative 16000
+ 27 Ex ante, effect = -0.1, slope = 0, multiplicative 16000
+ 28 Ex ante, effect = -0.1, slope = 0, multiplicative 16000
+ 29 Ex ante, effect = -0.1, slope = 0, multiplicative 16000
+ 30 Ex ante, effect = -0.1, slope = 0, multiplicative 16000
+ 31 Ex ante, effect = -0.1, slope = 0, multiplicative  1922
+ 32 Ex ante, effect = -0.1, slope = 0, multiplicative  1922
+ 33 Ex ante, effect = -0.1, slope = 0, multiplicative  1922
+ 34 Ex ante, effect = -0.1, slope = 0, multiplicative  1922
+ 35 Ex ante, effect = -0.1, slope = 0, multiplicative  1922
+ 36 Ex ante, effect = -0.1, slope = 0, multiplicative  1922
+ 37 Ex ante, effect = -0.1, slope = 0, multiplicative  4000
+ 38 Ex ante, effect = -0.1, slope = 0, multiplicative  4000
+ 39 Ex ante, effect = -0.1, slope = 0, multiplicative  4000
+ 40 Ex ante, effect = -0.1, slope = 0, multiplicative  4000
+ 41 Ex ante, effect = -0.1, slope = 0, multiplicative  4000
+ 42 Ex ante, effect = -0.1, slope = 0, multiplicative  4000
+ 43 Ex ante, effect = -0.1, slope = 0, multiplicative  8000
+ 44 Ex ante, effect = -0.1, slope = 0, multiplicative  8000
+ 45 Ex ante, effect = -0.1, slope = 0, multiplicative  8000
+ 46 Ex ante, effect = -0.1, slope = 0, multiplicative  8000
+ 47 Ex ante, effect = -0.1, slope = 0, multiplicative  8000
+ 48 Ex ante, effect = -0.1, slope = 0, multiplicative  8000
+ 49 Ex ante, effect = -0.2, slope = 0, multiplicative 16000
+ 50 Ex ante, effect = -0.2, slope = 0, multiplicative 16000
+ 51 Ex ante, effect = -0.2, slope = 0, multiplicative 16000
+ 52 Ex ante, effect = -0.2, slope = 0, multiplicative 16000
+ 53 Ex ante, effect = -0.2, slope = 0, multiplicative 16000
+ 54 Ex ante, effect = -0.2, slope = 0, multiplicative 16000
+ 55 Ex ante, effect = -0.2, slope = 0, multiplicative  1922
+ 56 Ex ante, effect = -0.2, slope = 0, multiplicative  1922
+ 57 Ex ante, effect = -0.2, slope = 0, multiplicative  1922
+ 58 Ex ante, effect = -0.2, slope = 0, multiplicative  1922
+ 59 Ex ante, effect = -0.2, slope = 0, multiplicative  1922
+ 60 Ex ante, effect = -0.2, slope = 0, multiplicative  1922
+ 61 Ex ante, effect = -0.2, slope = 0, multiplicative  4000
+ 62 Ex ante, effect = -0.2, slope = 0, multiplicative  4000
+ 63 Ex ante, effect = -0.2, slope = 0, multiplicative  4000
+ 64 Ex ante, effect = -0.2, slope = 0, multiplicative  4000
+ 65 Ex ante, effect = -0.2, slope = 0, multiplicative  4000
+ 66 Ex ante, effect = -0.2, slope = 0, multiplicative  4000
+ 67 Ex ante, effect = -0.2, slope = 0, multiplicative  8000
+ 68 Ex ante, effect = -0.2, slope = 0, multiplicative  8000
+ 69 Ex ante, effect = -0.2, slope = 0, multiplicative  8000
+ 70 Ex ante, effect = -0.2, slope = 0, multiplicative  8000
+ 71 Ex ante, effect = -0.2, slope = 0, multiplicative  8000
+ 72 Ex ante, effect = -0.2, slope = 0, multiplicative  8000
+ 73 Ex ante, effect = -0.3, slope = 0, multiplicative 16000
+ 74 Ex ante, effect = -0.3, slope = 0, multiplicative 16000
+ 75 Ex ante, effect = -0.3, slope = 0, multiplicative 16000
+ 76 Ex ante, effect = -0.3, slope = 0, multiplicative 16000
+ 77 Ex ante, effect = -0.3, slope = 0, multiplicative 16000
+ 78 Ex ante, effect = -0.3, slope = 0, multiplicative 16000
+ 79 Ex ante, effect = -0.3, slope = 0, multiplicative  1922
+ 80 Ex ante, effect = -0.3, slope = 0, multiplicative  1922
+ 81 Ex ante, effect = -0.3, slope = 0, multiplicative  1922
+ 82 Ex ante, effect = -0.3, slope = 0, multiplicative  1922
+ 83 Ex ante, effect = -0.3, slope = 0, multiplicative  1922
+ 84 Ex ante, effect = -0.3, slope = 0, multiplicative  1922
+ 85 Ex ante, effect = -0.3, slope = 0, multiplicative  4000
+ 86 Ex ante, effect = -0.3, slope = 0, multiplicative  4000
+ 87 Ex ante, effect = -0.3, slope = 0, multiplicative  4000
+ 88 Ex ante, effect = -0.3, slope = 0, multiplicative  4000
+ 89 Ex ante, effect = -0.3, slope = 0, multiplicative  4000
+ 90 Ex ante, effect = -0.3, slope = 0, multiplicative  4000
+ 91 Ex ante, effect = -0.3, slope = 0, multiplicative  8000
+ 92 Ex ante, effect = -0.3, slope = 0, multiplicative  8000
+ 93 Ex ante, effect = -0.3, slope = 0, multiplicative  8000
+ 94 Ex ante, effect = -0.3, slope = 0, multiplicative  8000
+ 95 Ex ante, effect = -0.3, slope = 0, multiplicative  8000
+ 96 Ex ante, effect = -0.3, slope = 0, multiplicative  8000
+ 97 Ex ante, effect = 0, slope = 0, multiplicative    16000
+ 98 Ex ante, effect = 0, slope = 0, multiplicative    16000
+ 99 Ex ante, effect = 0, slope = 0, multiplicative    16000
+100 Ex ante, effect = 0, slope = 0, multiplicative    16000
+101 Ex ante, effect = 0, slope = 0, multiplicative    16000
+102 Ex ante, effect = 0, slope = 0, multiplicative    16000
+103 Ex ante, effect = 0, slope = 0, multiplicative     1922
+104 Ex ante, effect = 0, slope = 0, multiplicative     1922
+105 Ex ante, effect = 0, slope = 0, multiplicative     1922
+106 Ex ante, effect = 0, slope = 0, multiplicative     1922
+107 Ex ante, effect = 0, slope = 0, multiplicative     1922
+108 Ex ante, effect = 0, slope = 0, multiplicative     1922
+109 Ex ante, effect = 0, slope = 0, multiplicative     4000
+110 Ex ante, effect = 0, slope = 0, multiplicative     4000
+111 Ex ante, effect = 0, slope = 0, multiplicative     4000
+112 Ex ante, effect = 0, slope = 0, multiplicative     4000
+113 Ex ante, effect = 0, slope = 0, multiplicative     4000
+114 Ex ante, effect = 0, slope = 0, multiplicative     4000
+115 Ex ante, effect = 0, slope = 0, multiplicative     8000
+116 Ex ante, effect = 0, slope = 0, multiplicative     8000
+117 Ex ante, effect = 0, slope = 0, multiplicative     8000
+118 Ex ante, effect = 0, slope = 0, multiplicative     8000
+119 Ex ante, effect = 0, slope = 0, multiplicative     8000
+120 Ex ante, effect = 0, slope = 0, multiplicative     8000
+    inquiry                method  mean_estimand     bias sd_estimate   rmse
+    <chr>                  <chr>           <dbl>    <dbl>       <dbl>  <dbl>
+  1 ATE_complaints         DIM             74.7   -0.0226        13.3   9.73
+  2 ATE_complaints         OLS pre         74.7   -0.0337        13.3   9.70
+  3 ATE_disorderly_conduct DIM            -14.9    2.89          86.3  68.7 
+  4 ATE_disorderly_conduct OLS pre        -14.9    0.0586        75.2  54.1 
+  5 ATE_use_of_force       DIM             91.9    0.215         31.2  23.7 
+  6 ATE_use_of_force       OLS pre         91.9   -0.551         30.0  22.1 
+  7 ATE_complaints         DIM             75.0    0.214         39.8  28.4 
+  8 ATE_complaints         OLS pre         75.0    0.352         39.8  28.4 
+  9 ATE_disorderly_conduct DIM             -8.02  -3.93         249.  198.  
+ 10 ATE_disorderly_conduct OLS pre         -8.02  -2.12         212.  151.  
+ 11 ATE_use_of_force       DIM             90.2    0.830         87.5  64.1 
+ 12 ATE_use_of_force       OLS pre         90.2   -0.528         84.0  58.3 
+ 13 ATE_complaints         DIM             73.4    0.416         27.4  20.0 
+ 14 ATE_complaints         OLS pre         73.4    0.374         27.4  20.0 
+ 15 ATE_disorderly_conduct DIM             -6.70  -3.14         179.  143.  
+ 16 ATE_disorderly_conduct OLS pre         -6.70  -0.625        155.  110.  
+ 17 ATE_use_of_force       DIM             93.7   -5.65          63.6  45.7 
+ 18 ATE_use_of_force       OLS pre         93.7   -6.45          60.8  42.3 
+ 19 ATE_complaints         DIM             74.1   -0.141         21.2  15.0 
+ 20 ATE_complaints         OLS pre         74.1   -0.129         21.1  15.0 
+ 21 ATE_disorderly_conduct DIM            -10.8   -1.92         120.   96.1 
+ 22 ATE_disorderly_conduct OLS pre        -10.8    0.830        102.   72.9 
+ 23 ATE_use_of_force       DIM             90.8    0.341         46.7  32.5 
+ 24 ATE_use_of_force       OLS pre         90.8    0.558         45.0  30.2 
+ 25 ATE_complaints         DIM            -26.4    0.459         11.7  11.7 
+ 26 ATE_complaints         OLS pre        -26.4    0.480         11.7  11.7 
+ 27 ATE_disorderly_conduct DIM           -153.     1.65          79.1  78.8 
+ 28 ATE_disorderly_conduct OLS pre       -153.    -2.81          72.0  71.8 
+ 29 ATE_use_of_force       DIM            -79.1    1.49          27.4  27.4 
+ 30 ATE_use_of_force       OLS pre        -79.1    1.50          26.6  26.5 
+ 31 ATE_complaints         DIM            -26.4   -2.03          33.7  33.6 
+ 32 ATE_complaints         OLS pre        -26.4   -1.95          33.8  33.7 
+ 33 ATE_disorderly_conduct DIM           -153.     8.61         240.  238.  
+ 34 ATE_disorderly_conduct OLS pre       -153.    14.3          210.  210.  
+ 35 ATE_use_of_force       DIM            -79.1    2.70          73.6  73.3 
+ 36 ATE_use_of_force       OLS pre        -79.1    3.52          70.9  70.6 
+ 37 ATE_complaints         DIM            -26.4   -0.613         24.4  24.5 
+ 38 ATE_complaints         OLS pre        -26.4   -0.470         24.3  24.3 
+ 39 ATE_disorderly_conduct DIM           -153.   -10.8          155.  155.  
+ 40 ATE_disorderly_conduct OLS pre       -153.    -4.79         140.  140.  
+ 41 ATE_use_of_force       DIM            -79.1    1.20          53.3  53.2 
+ 42 ATE_use_of_force       OLS pre        -79.1    1.25          52.0  51.8 
+ 43 ATE_complaints         DIM            -26.3    0.554         17.5  17.5 
+ 44 ATE_complaints         OLS pre        -26.3    0.515         17.4  17.4 
+ 45 ATE_disorderly_conduct DIM           -153.     6.31         106.  106.  
+ 46 ATE_disorderly_conduct OLS pre       -153.     8.02          93.1  93.6 
+ 47 ATE_use_of_force       DIM            -79.1   -0.623         35.5  35.5 
+ 48 ATE_use_of_force       OLS pre        -79.1   -0.400         35.0  34.9 
+ 49 ATE_complaints         DIM            -55.9   -1.16          12.3  12.3 
+ 50 ATE_complaints         OLS pre        -55.9   -1.15          12.3  12.3 
+ 51 ATE_disorderly_conduct DIM           -315.     1.15          73.4  72.6 
+ 52 ATE_disorderly_conduct OLS pre       -315.     2.53          68.1  67.2 
+ 53 ATE_use_of_force       DIM           -160.     0.505         24.8  24.6 
+ 54 ATE_use_of_force       OLS pre       -160.     0.221         24.6  24.4 
+ 55 ATE_complaints         DIM            -55.9   -1.03          35.4  35.1 
+ 56 ATE_complaints         OLS pre        -55.9   -0.991         35.5  35.1 
+ 57 ATE_disorderly_conduct DIM           -315.    -0.587        219.  218.  
+ 58 ATE_disorderly_conduct OLS pre       -315.    -5.11         198.  196.  
+ 59 ATE_use_of_force       DIM           -160.    -8.53          74.1  74.6 
+ 60 ATE_use_of_force       OLS pre       -160.    -8.67          72.3  72.9 
+ 61 ATE_complaints         DIM            -55.8    0.0345        23.6  23.4 
+ 62 ATE_complaints         OLS pre        -55.8    0.0591        23.6  23.4 
+ 63 ATE_disorderly_conduct DIM           -315.    10.6          156.  155.  
+ 64 ATE_disorderly_conduct OLS pre       -315.    10.3          141.  141.  
+ 65 ATE_use_of_force       DIM           -160.    -4.05          51.1  51.0 
+ 66 ATE_use_of_force       OLS pre       -160.    -3.89          50.0  50.0 
+ 67 ATE_complaints         DIM            -55.8    0.0924        17.5  17.4 
+ 68 ATE_complaints         OLS pre        -55.8    0.0970        17.5  17.4 
+ 69 ATE_disorderly_conduct DIM           -315.    -7.96         107.  107.  
+ 70 ATE_disorderly_conduct OLS pre       -315.    -2.46          96.2  95.5 
+ 71 ATE_use_of_force       DIM           -160.     2.31          34.9  34.8 
+ 72 ATE_use_of_force       OLS pre       -160.     2.22          33.8  33.8 
+ 73 ATE_complaints         DIM            -82.0    0.344         10.8  10.6 
+ 74 ATE_complaints         OLS pre        -82.0    0.368         10.8  10.6 
+ 75 ATE_disorderly_conduct DIM           -484.    -8.31          78.8  78.3 
+ 76 ATE_disorderly_conduct OLS pre       -484.    -7.01          71.4  71.2 
+ 77 ATE_use_of_force       DIM           -232.    -0.421         25.2  24.6 
+ 78 ATE_use_of_force       OLS pre       -232.    -0.155         24.9  24.3 
+ 79 ATE_complaints         DIM            -82.3   -0.964         33.7  33.0 
+ 80 ATE_complaints         OLS pre        -82.3   -0.988         33.6  32.9 
+ 81 ATE_disorderly_conduct DIM           -484.    -1.01         218.  212.  
+ 82 ATE_disorderly_conduct OLS pre       -484.     8.76         194.  186.  
+ 83 ATE_use_of_force       DIM           -232.     0.326         70.5  68.6 
+ 84 ATE_use_of_force       OLS pre       -232.    -0.357         69.3  67.5 
+ 85 ATE_complaints         DIM            -82.1    0.665         23.4  22.7 
+ 86 ATE_complaints         OLS pre        -82.1    0.646         23.4  22.7 
+ 87 ATE_disorderly_conduct DIM           -484.    -8.94         160.  158.  
+ 88 ATE_disorderly_conduct OLS pre       -484.    -4.86         149.  145.  
+ 89 ATE_use_of_force       DIM           -231.    -1.55          49.5  48.6 
+ 90 ATE_use_of_force       OLS pre       -231.    -1.30          49.0  48.0 
+ 91 ATE_complaints         DIM            -82.1   -0.262         16.4  15.8 
+ 92 ATE_complaints         OLS pre        -82.1   -0.257         16.3  15.8 
+ 93 ATE_disorderly_conduct DIM           -486.     2.94         116.  115.  
+ 94 ATE_disorderly_conduct OLS pre       -486.     3.64         106.  105.  
+ 95 ATE_use_of_force       DIM           -232.    -0.0459        33.6  33.0 
+ 96 ATE_use_of_force       OLS pre       -232.     0.115         32.9  32.3 
+ 97 ATE_complaints         DIM              0     -0.449         14.4  14.4 
+ 98 ATE_complaints         OLS pre          0     -0.448         14.4  14.4 
+ 99 ATE_disorderly_conduct DIM              0      2.03          91.2  91.2 
+100 ATE_disorderly_conduct OLS pre          0      0.411         82.1  82.1 
+101 ATE_use_of_force       DIM              0     -0.546         27.3  27.2 
+102 ATE_use_of_force       OLS pre          0     -0.317         26.5  26.5 
+103 ATE_complaints         DIM              0     -0.445         39.7  39.7 
+104 ATE_complaints         OLS pre          0     -0.427         39.7  39.6 
+105 ATE_disorderly_conduct DIM              0     21.7          256.  257.  
+106 ATE_disorderly_conduct OLS pre          0     14.8          221.  221.  
+107 ATE_use_of_force       DIM              0      0.683         80.5  80.4 
+108 ATE_use_of_force       OLS pre          0      0.986         79.4  79.4 
+109 ATE_complaints         DIM              0     -1.25          27.7  27.7 
+110 ATE_complaints         OLS pre          0     -1.25          27.7  27.7 
+111 ATE_disorderly_conduct DIM              0      9.81         177.  177.  
+112 ATE_disorderly_conduct OLS pre          0     -0.503        154.  154.  
+113 ATE_use_of_force       DIM              0      1.28          53.8  53.7 
+114 ATE_use_of_force       OLS pre          0      1.10          52.7  52.6 
+115 ATE_complaints         DIM              0      0.548         19.1  19.1 
+116 ATE_complaints         OLS pre          0      0.561         19.1  19.1 
+117 ATE_disorderly_conduct DIM              0     11.2          123.  124.  
+118 ATE_disorderly_conduct OLS pre          0      6.64         110.  110.  
+119 ATE_use_of_force       DIM              0      2.79          39.5  39.6 
+120 ATE_use_of_force       OLS pre          0      2.04          39.5  39.5 
+    power coverage
+    <dbl>    <dbl>
+  1 1        0.994
+  2 1        0.994
+  3 0.056    0.98 
+  4 0.056    0.99 
+  5 0.832    0.99 
+  6 0.862    0.992
+  7 0.468    0.996
+  8 0.468    0.998
+  9 0.054    0.976
+ 10 0.064    0.988
+ 11 0.154    0.996
+ 12 0.17     0.996
+ 13 0.73     0.994
+ 14 0.732    0.994
+ 15 0.07     0.98 
+ 16 0.08     0.98 
+ 17 0.304    0.992
+ 18 0.312    0.994
+ 19 0.952    0.994
+ 20 0.952    0.992
+ 21 0.058    0.978
+ 22 0.04     0.99 
+ 23 0.56     0.99 
+ 24 0.6      0.984
+ 25 0.552    0.962
+ 26 0.554    0.964
+ 27 0.482    0.948
+ 28 0.592    0.944
+ 29 0.824    0.938
+ 30 0.854    0.938
+ 31 0.114    0.956
+ 32 0.11     0.954
+ 33 0.12     0.944
+ 34 0.118    0.932
+ 35 0.184    0.958
+ 36 0.174    0.954
+ 37 0.192    0.952
+ 38 0.194    0.948
+ 39 0.158    0.952
+ 40 0.2      0.954
+ 41 0.326    0.944
+ 42 0.34     0.94 
+ 43 0.332    0.95 
+ 44 0.332    0.952
+ 45 0.234    0.962
+ 46 0.286    0.96 
+ 47 0.608    0.954
+ 48 0.624    0.946
+ 49 0.994    0.936
+ 50 0.994    0.938
+ 51 0.992    0.966
+ 52 0.994    0.96 
+ 53 1        0.962
+ 54 1        0.958
+ 55 0.362    0.96 
+ 56 0.362    0.96 
+ 57 0.278    0.94 
+ 58 0.376    0.944
+ 59 0.618    0.95 
+ 60 0.636    0.946
+ 61 0.628    0.964
+ 62 0.63     0.964
+ 63 0.502    0.948
+ 64 0.594    0.952
+ 65 0.894    0.944
+ 66 0.886    0.95 
+ 67 0.906    0.948
+ 68 0.9      0.948
+ 69 0.866    0.956
+ 70 0.92     0.952
+ 71 0.996    0.958
+ 72 0.996    0.96 
+ 73 1        0.96 
+ 74 1        0.96 
+ 75 1        0.954
+ 76 1        0.956
+ 77 1        0.954
+ 78 1        0.954
+ 79 0.716    0.944
+ 80 0.72     0.944
+ 81 0.568    0.96 
+ 82 0.624    0.97 
+ 83 0.926    0.958
+ 84 0.93     0.956
+ 85 0.94     0.942
+ 86 0.938    0.94 
+ 87 0.888    0.96 
+ 88 0.934    0.944
+ 89 0.998    0.944
+ 90 0.998    0.948
+ 91 0.998    0.96 
+ 92 0.998    0.96 
+ 93 0.988    0.94 
+ 94 0.998    0.94 
+ 95 1        0.954
+ 96 1        0.966
+ 97 0.062    0.938
+ 98 0.064    0.936
+ 99 0.064    0.936
+100 0.06     0.94 
+101 0.036    0.964
+102 0.034    0.966
+103 0.052    0.948
+104 0.052    0.948
+105 0.044    0.956
+106 0.054    0.946
+107 0.046    0.954
+108 0.048    0.952
+109 0.05     0.95 
+110 0.052    0.948
+111 0.044    0.956
+112 0.048    0.952
+113 0.036    0.964
+114 0.03     0.97 
+115 0.054    0.946
+116 0.054    0.946
+117 0.05     0.95 
+118 0.04     0.96 
+119 0.038    0.962
+120 0.042    0.958

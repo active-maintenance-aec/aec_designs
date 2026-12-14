@@ -1,0 +1,27 @@
+term,inquiry,estimate,std.error,p.value,conf.low,conf.high,estimator,panel
+ratio_of_means,ratio_of_means,0.4832737941695378,NA,NA,NA,NA,"Mean ratio, pairs signed alike (the paper's)",nonconjoint
+mean_true_ratio,mean_true_ratio,0.4832737941695378,NA,NA,NA,NA,"Mean ratio, pairs signed alike (the paper's)",nonconjoint
+same_sign,same_sign,24,NA,NA,NA,NA,Pairs signed alike (the paper's),nonconjoint
+significant_differences,significant_differences,14,NA,NA,NA,NA,Significant differences (the paper's),nonconjoint
+significant_differences,significant_differences,13,NA,NA,NA,NA,"Significant differences, BH (the paper's)",nonconjoint
+ratio_of_means,ratio_of_means,0.39776543666101777,NA,NA,NA,NA,Ratio of mean estimates,nonconjoint
+b,b,0.3914675956284,0.09229650149130997,NA,0.2649468585905501,0.6748626164517588,"Moments net of error covariance, group bootstrap",nonconjoint
+correlation,correlation,0.8093758980445211,0.10314525557122634,NA,0.6060452163911624,0.9745786543937793,"Moments net of error covariance, group bootstrap",nonconjoint
+ratio_of_means,ratio_of_means,0.39776543666101777,0.069677319341097,NA,0.26720575269105995,0.5319174335377944,"Moments net of error covariance, group bootstrap",nonconjoint
+b,b,0.39152734024428315,0.08896380102869451,NA,0.2686598659463124,0.6650183217133617,"Moments net of error variance only, group bootstrap",nonconjoint
+correlation,correlation,0.809998727307443,0.10208802342580878,NA,0.6116283604509013,0.9765056658120786,"Moments net of error variance only, group bootstrap",nonconjoint
+ratio_of_means,ratio_of_means,0.39776543666101777,0.06898315448033332,NA,0.27278778619712407,0.5349158315187057,"Moments net of error variance only, group bootstrap",nonconjoint
+b,b,0.43999961913680474,0.03143531335710104,NA,0.2549157334090287,0.6250835048645809,Deming,nonconjoint
+ratio_of_means,ratio_of_means,0.874051915189143,NA,NA,NA,NA,"Mean ratio, pairs signed alike (the paper's)",conjoint
+mean_true_ratio,mean_true_ratio,0.874051915189143,NA,NA,NA,NA,"Mean ratio, pairs signed alike (the paper's)",conjoint
+same_sign,same_sign,41,NA,NA,NA,NA,Pairs signed alike (the paper's),conjoint
+significant_differences,significant_differences,12,NA,NA,NA,NA,Significant differences (the paper's),conjoint
+significant_differences,significant_differences,7,NA,NA,NA,NA,"Significant differences, BH (the paper's)",conjoint
+ratio_of_means,ratio_of_means,0.6762409660994,NA,NA,NA,NA,Ratio of mean estimates,conjoint
+b,b,0.5547873887790924,0.0642291401445739,NA,0.4658887604633007,0.7025336092555445,"Moments net of error covariance, group bootstrap",conjoint
+correlation,correlation,0.9766669849303925,0.10261232744500032,NA,0.8985432602490142,1.1418338795239382,"Moments net of error covariance, group bootstrap",conjoint
+ratio_of_means,ratio_of_means,0.6762409660994,0.08298382365548004,NA,0.5494139839402252,0.872511583764508,"Moments net of error covariance, group bootstrap",conjoint
+b,b,0.5599319799808367,0.06543306373354307,NA,0.4720788420175656,0.7105471792533954,"Moments net of error variance only, group bootstrap",conjoint
+correlation,correlation,0.9947762840519804,0.08185773848746593,NA,0.92650436620675,1.166673044485326,"Moments net of error variance only, group bootstrap",conjoint
+ratio_of_means,ratio_of_means,0.6762409660994,0.08013201850071976,NA,0.5532029864137283,0.8593425384310137,"Moments net of error variance only, group bootstrap",conjoint
+b,b,0.5479427383784433,0.0519699384341927,NA,0.46187302061123475,0.6340124561456519,Deming,conjoint

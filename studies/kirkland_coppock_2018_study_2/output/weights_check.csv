@@ -1,0 +1,17 @@
+quantity,value
+respondents,1200
+mean weight,1
+minimum weight,0.133869873886454
+maximum weight,7.05058286453127
+Kish effective sample size,585.4252315221223
+Kish design effect,2.0497920748649077
+"Democratic share, unweighted",0.43916666666666665
+"Democratic share, weighted",0.3846914462173909
+"Republican share, unweighted",0.3491666666666667
+"Republican share, weighted",0.34557397428562514
+candidate rows,11432
+elections judged,5716
+elections designed,6000
+respondents judging fewer than five elections,156
+elections not judged,284
+Independent respondents,254

@@ -1,0 +1,1062 @@
+---
+title: "Coppock and McClellan (2019)"
+subtitle: "Validating the demographic, political, psychological, and experimental results obtained from a new source of online survey respondents. *Research & Politics* 6 (1)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_mcclellan_2019.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_mcclellan_2019_study_welfare"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+as_run <- filter(variations, method == "DIM", abs(share - 1 / 3) < 1e-9, n == 3504)
+mde <-
+  variations |>
+  filter(method == "DIM", abs(share - 1 / 3) < 1e-9, model == "Ex ante, effect = 0.613, slope = 0") |>
+  mutate(
+    estimand = if_else(str_starts(inquiry, "diff_"), "Difference from a benchmark", "Lucid wording effect"),
+    mde = 2.8 * sd_estimate
+  )
+mde_at <- function(kind) str_flatten(unique(sprintf("%.2f", range(mde$mde[mde$estimand == kind & mde$n == 3504]))), " to ")
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+n_for <- function(effect) signif(mean(mde$mde * sqrt(mde$n))^2 / effect^2, 2)
+gaps <-
+  mde |>
+  filter(n == 3504, inquiry %in% c("diff_assistance_gss14", "diff_assistance_gss84", "diff_assistance_mturk")) |>
+  transmute(inquiry, gap = abs(mean_estimand), needed = n_for(gap), normal = pnorm(gap / sd_estimate - 1.96), simulated = power)
+gap_of <- function(name) filter(gaps, inquiry == name)
+sd_by_model <- as_run$sd_estimate[as_run$inquiry == "lucid_assistance"]
+# The first simulated size at which power passes 0.8, and the size simulated before it.
+plan <- function(name) {
+  grid <- arrange(filter(mde, inquiry == name), n)
+  k <- which(grid$power > 0.8)[1]
+  list(n = grid$n[k], power = grid$power[k], prev_n = grid$n[k - 1], prev_power = grid$power[k - 1])
+}
+comma <- scales::label_comma()
+diagnosed <-
+  read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE) |>
+  filter(design == "Ex ante, effect = 0.613, slope = 0", str_ends(estimator, "DIM"))
+diagnosed_power <- function(name) sprintf("%.2f", diagnosed$power[diagnosed$inquiry == name])
+```
+
+```{r}
+ad_study <- "coppock_mcclellan_2019_study_asian_disease"
+ad_out <- file.path("studies", ad_study, "output")
+comma <- scales::label_comma()
+ad_variations <- read_csv(file.path(ad_out, "variations.csv"), show_col_types = FALSE)
+ad_recheck <- read_csv(file.path(ad_out, "variations_size_recheck.csv"), show_col_types = FALSE)
+ad_split <- read_csv(file.path(ad_out, "split_check.csv"), show_col_types = FALSE) |> deframe()
+ad_assign <- read_csv(file.path(ad_out, "assignment_check.csv"), show_col_types = FALSE)
+ad_real <- read_csv(file.path(ad_out, "real_data_check.csv"), show_col_types = FALSE)
+ad_diagnosands <- read_csv(file.path(ad_out, "diagnosands.csv"), show_col_types = FALSE)
+ad_fidelity <- read_csv(file.path(ad_out, "fidelity_check.csv"), show_col_types = FALSE)
+ad_n <- ad_real$declared_n
+ad_arms <- filter(ad_fidelity, model == "Copula OLS, rho = 0") |> select(arm, n_observed) |> deframe()
+ad_observed <- ad_real$declared_estimate
+# One diagnosand row: a model and an estimator of the ATE
+ad_diag <- function(model, method) {
+  row <- filter(ad_diagnosands, design == model, estimator == str_c("ATE ", method))
+  list(power = sprintf("%.2f", row$power), coverage = sprintf("%.2f", row$coverage), sd = row$sd_estimate)
+}
+ad_ex_ante <- function(effect, method = "DIM") ad_diag(str_c("Ex ante, effect = ", effect, ", slope = 0"), method)$power
+ad_max_bias <- max(abs(ad_diagnosands$bias))
+ad_dim_sd <- ad_diag("Ex ante, effect = 0.05, slope = 0", "DIM")$sd
+ad_lin_sd <- ad_diag("Ex ante, effect = 0.05, slope = 0", "Lin")$sd
+ad_lin_diff <- 100 * abs(1 - ad_lin_sd / ad_dim_sd)
+ad_cov_range <- filter(ad_diagnosands, str_starts(design, "Constant|Copula|Forest"), estimator == "ATE DIM") |>
+  summarize(str_flatten(sprintf("%.2f", range(coverage)), " to ")) |> pull()
+ad_fid_gap <- ad_fidelity |> filter(str_starts(model, "Copula|Forest|Constant")) |> summarize(max(abs(observed_mean - imputed_mean))) |> pull()
+ad_fid_ratio <- range(ad_fidelity$sd_ratio)
+ad_lin_dev <- ad_variations |> filter(abs(share - 0.5) < 1e-9 | n == 1813) |>
+  summarize(dev = 100 * (max(sd_estimate) / min(sd_estimate) - 1), .by = c(model, n, share)) |> summarize(max(dev)) |> pull()
+ad_zero <- filter(ad_variations, str_starts(model, "Ex ante, effect = 0, slope"), abs(share - 0.5) < 1e-9)
+ad_size_range <- str_flatten(sprintf("%.2f", range(ad_zero$power)), " to ")
+ad_cov_zero <- str_flatten(sprintf("%.2f", range(ad_zero$coverage)), " to ")
+ad_recheck_text <- str_c("a rerun of the zero-effect model at ", comma(unique(ad_recheck$sims)), " simulations gives rejection of ",
+  str_flatten(sprintf("%.3f", range(filter(ad_recheck, abs(share - 0.5) < 1e-9)$power)), " to "), " and coverage of ",
+  str_flatten(sprintf("%.3f", range(filter(ad_recheck, abs(share - 0.5) < 1e-9)$coverage)), " to "))
+# The first simulated size at which power passes 0.8, and the size simulated before it
+ad_plan <- function(at_effect) {
+  grid <- ad_variations |> filter(method == "DIM", abs(share - 0.5) < 1e-9, model == str_c("Ex ante, effect = ", at_effect, ", slope = 0")) |> arrange(n)
+  k <- which(grid$power > 0.8)[1]
+  list(n = grid$n[k], power = grid$power[k], prev_n = grid$n[k - 1], prev_power = grid$power[k - 1])
+}
+ad_mde <-
+  ad_variations |>
+  filter(method == "DIM", abs(share - 0.5) < 1e-9, model == "Ex ante, effect = 0.05, slope = 0") |>
+  mutate(estimand = "Framing effect", mde = 2.8 * sd_estimate)
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant
+ad_n_for <- function(effect) signif(mean(ad_mde$mde * sqrt(ad_mde$n))^2 / effect^2, 2)
+ad_share <- function(model, share_value, method = "DIM") filter(ad_variations, model == !!model, method == !!method, abs(share - share_value) < 1e-9, n == 1813)
+```
+
+```{r}
+ks_study <- "coppock_mcclellan_2019_study_kam_simas"
+ks_out <- file.path("studies", ks_study, "output")
+comma <- scales::label_comma()
+ks_variations <- read_csv(file.path(ks_out, "variations.csv"), show_col_types = FALSE)
+ks_recheck <- read_csv(file.path(ks_out, "variations_size_recheck.csv"), show_col_types = FALSE)
+ks_split <- read_csv(file.path(ks_out, "split_check.csv"), show_col_types = FALSE) |> deframe()
+ks_assign <- read_csv(file.path(ks_out, "assignment_check.csv"), show_col_types = FALSE)
+ks_real <- read_csv(file.path(ks_out, "real_data_check.csv"), show_col_types = FALSE)
+ks_diagnosands <- read_csv(file.path(ks_out, "diagnosands.csv"), show_col_types = FALSE)
+ks_fidelity <- read_csv(file.path(ks_out, "fidelity_check.csv"), show_col_types = FALSE)
+ks_n <- ks_real$declared_n[1]
+ks_observed_int <- ks_real$declared_estimate[ks_real$estimator == "interaction Published"]
+# One diagnosand row: a model and an estimator
+ks_diag <- function(model, estimator) {
+  row <- filter(ks_diagnosands, design == model, estimator == !!estimator)
+  list(power = row$power, coverage = row$coverage, sd = row$sd_estimate, estimand = row$mean_estimand)
+}
+ks_slope0_range <- filter(ks_diagnosands, str_starts(design, "Ex ante, effect = 0.[0-9]+, slope"), estimator == "interaction Published") |>
+  summarize(str_flatten(sprintf("%.2f", round(range(mean_estimand), 2) + 0), " to ")) |> pull()
+ks_fid_gap <- ks_fidelity |> filter(str_starts(model, "Copula|Forest|Constant")) |> summarize(max(abs(observed_mean - imputed_mean))) |> pull()
+ks_fid_ratio <- range(ks_fidelity$sd_ratio)
+ks_pw <- function(model, estimator) sprintf("%.2f", ks_diag(model, estimator)$power)
+ks_ex <- function(b) str_c("Ex ante, effect = 0.35, interaction = ", b)
+ks_int_ci <- ks_observed_int + c(-1, 1) * qt(0.975, ks_n - 4) * ks_real$declared_se[ks_real$estimator == "interaction Published"]
+# The first simulated size at which power passes 0.8 (NA when none does), the size simulated before it, and the power at the last size
+ks_plan <- function(model, estimator) {
+  grid <- ks_variations |> filter(estimator == !!estimator, abs(share - 0.5) < 1e-9, model == !!model) |> arrange(n)
+  k <- which(grid$power > 0.8)[1]
+  list(n = grid$n[k], power = grid$power[k], prev_n = grid$n[k - 1], prev_power = grid$power[k - 1], last_n = max(grid$n), last_power = grid$power[nrow(grid)])
+}
+ks_at <- function(model, estimator, n_value) filter(ks_variations, estimator == !!estimator, abs(share - 0.5) < 1e-9, model == !!model, n == n_value)
+ks_mde <-
+  bind_rows(
+    ks_variations |> filter(estimator == "ATE DIM", abs(share - 0.5) < 1e-9, model == "Ex ante, effect = 0.05, slope = 0") |> mutate(estimand = "Average effect"),
+    ks_variations |> filter(estimator == "interaction Published", abs(share - 0.5) < 1e-9, model == ks_ex(-0.2)) |> mutate(estimand = "Interaction")
+  ) |>
+  mutate(mde = 2.8 * sd_estimate)
+ks_n_for <- function(inquiry_name, effect) signif(mean((ks_mde$mde * sqrt(ks_mde$n))[ks_mde$inquiry == inquiry_name])^2 / effect^2, 2)
+ks_sd_ratio <- ks_at(ks_ex(-0.2), "interaction Published", 1629)$sd_estimate / ks_at(ks_ex(-0.2), "ATE DIM", 1629)$sd_estimate
+ks_dev <- function(prefix) ks_variations |> filter(str_starts(estimator, prefix)) |>
+  summarize(dev = 100 * (max(sd_estimate) / min(sd_estimate) - 1), .by = c(model, n, share, inquiry)) |> summarize(max(dev)) |> pull()
+ks_int_dev <- ks_dev("interaction")
+ks_ate_dev <- ks_dev("ATE")
+ks_recheck_text <- str_c("a rerun of the zero-effect model at ", comma(unique(ks_recheck$sims)), " simulations gives rejection of ",
+  str_flatten(sprintf("%.3f", range(filter(ks_recheck, str_starts(estimator, "ATE"), share == 0.5)$power)), " to "), " and coverage of ",
+  str_flatten(sprintf("%.3f", range(filter(ks_recheck, str_starts(estimator, "ATE"), share == 0.5)$coverage)), " to "), " for the average effect, and ",
+  str_flatten(sprintf("%.3f", range(filter(ks_recheck, str_starts(estimator, "interaction"), share == 0.5)$power)), " to "), " and ",
+  str_flatten(sprintf("%.3f", range(filter(ks_recheck, str_starts(estimator, "interaction"), share == 0.5)$coverage)), " to "), " for the interaction")
+ks_sizes <- function(estimators) filter(ks_variations, str_starts(model, "Ex ante, effect = 0, slope"), estimator %in% estimators)
+```
+
+```{r}
+bz_study <- "coppock_mcclellan_2019_study_berinsky"
+bz_out <- file.path("studies", bz_study, "output")
+comma <- scales::label_comma()
+bz_variations <- read_csv(file.path(bz_out, "variations.csv"), show_col_types = FALSE)
+bz_recheck <- read_csv(file.path(bz_out, "variations_size_recheck.csv"), show_col_types = FALSE)
+bz_assign <- read_csv(file.path(bz_out, "assignment_check.csv"), show_col_types = FALSE)
+bz_real <- read_csv(file.path(bz_out, "real_data_check.csv"), show_col_types = FALSE)
+bz_extra <- read_csv(file.path(bz_out, "real_data_extra.csv"), show_col_types = FALSE)
+bz_diagnosands <- read_csv(file.path(bz_out, "diagnosands.csv"), show_col_types = FALSE)
+bz_fidelity <- read_csv(file.path(bz_out, "fidelity_check.csv"), show_col_types = FALSE)
+bz_n <- 3504
+bz_answered <- bz_real$declared_n[1]
+bz_arms <- bz_assign |> select(starts_with("n_") & !n_blocks) |> pivot_longer(everything()) |> deframe()
+bz_est <- function(name) bz_real$declared_estimate[bz_real$inquiry == name]
+bz_se <- function(name) bz_real$declared_se[bz_real$inquiry == name]
+# One diagnosand row: a model, an inquiry, and a method
+bz_diag <- function(model_name, inquiry_name, method_name = "DIM") {
+  row <- filter(bz_diagnosands, design == model_name, estimator == str_c(inquiry_name, " ", method_name))
+  list(power = row$power, coverage = row$coverage, sd = row$sd_estimate, estimand = row$mean_estimand)
+}
+bz_max_bias <- max(abs(bz_diagnosands$bias))
+bz_null <- filter(bz_diagnosands, design == "Sharp null")
+bz_post <- filter(bz_diagnosands, str_starts(design, "Constant|Copula|Forest"))
+bz_post_cov <- str_flatten(sprintf("%.2f", range(bz_post$coverage)), " to ")
+bz_ante_cov <- str_flatten(sprintf("%.2f", range(filter(bz_diagnosands, str_starts(design, "Ex ante"))$coverage)), " to ")
+bz_fid_gap <- bz_fidelity |> filter(str_starts(model, "Copula|Forest|Constant")) |> summarize(max(abs(observed_mean - imputed_mean))) |> pull()
+bz_fid_ratio <- range(bz_fidelity$sd_ratio)
+bz_lin_dev <- bz_variations |>
+  summarize(dev = 100 * (max(sd_estimate) / min(sd_estimate) - 1), .by = c(model, n, share, inquiry)) |> summarize(max(dev)) |> pull()
+bz_zero <- filter(bz_variations, str_starts(model, "Ex ante, effect = 0,"), abs(share - 0.2) < 1e-9)
+bz_size_range <- str_flatten(sprintf("%.2f", range(bz_zero$power)), " to ")
+bz_recheck_text <- str_c("a rerun of the zero-effect model at ", comma(unique(bz_recheck$sims)), " simulations gives rejection of ",
+  str_flatten(sprintf("%.3f", range(filter(bz_recheck, abs(share - 0.2) < 1e-9)$power)), " to "), " and coverage of ",
+  str_flatten(sprintf("%.3f", range(filter(bz_recheck, abs(share - 0.2) < 1e-9)$coverage)), " to "))
+# The first simulated size at which power passes 0.8 (NA when none does), the size simulated before it, and the power at the last size
+bz_plan <- function(effect_value, inquiry_name, method_name = "DIM") {
+  grid <- bz_variations |> filter(method == method_name, abs(share - 0.2) < 1e-9, model == str_c("Ex ante, effect = ", effect_value, ", slope = 0"), inquiry == inquiry_name) |> arrange(n)
+  k <- which(grid$power > 0.8)[1]
+  list(n = grid$n[k], power = grid$power[k], prev_n = grid$n[k - 1], prev_power = grid$power[k - 1], last_n = max(grid$n), last_power = grid$power[nrow(grid)])
+}
+bz_mde <-
+  bz_variations |>
+  filter(method == "DIM", abs(share - 0.2) < 1e-9, model == "Ex ante, effect = -0.05, slope = 0") |>
+  mutate(estimand = "Correction effect", mde = 2.8 * sd_estimate)
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant
+bz_n_for <- function(effect) signif(mean(bz_mde$mde * sqrt(bz_mde$n))^2 / effect^2, 2)
+bz_share_sd <- function(share_value) mean(filter(bz_variations, model == "Ex ante, effect = -0.05, slope = 0", n == 3504, abs(share - share_value) < 1e-9, method == "DIM")$sd_estimate)
+bz_at <- function(model_name, inquiry_name, n_value, share_value = 0.2, method_name = "DIM") filter(bz_variations, model == model_name, inquiry == inquiry_name, method == method_name, abs(share - share_value) < 1e-9, n == n_value)
+```
+
+**Abstract.** Coppock and McClellan (2019) replicated five survey experiments on a sample of 3,504 Lucid respondents. Four of the five are declared here: the welfare wording experiment, the Asian disease framing experiment, the Kam and Simas risk framing experiment, and the Berinsky death-panel rumor correction experiment.
+
+The welfare wording experiment replicated the General Social Survey's on all 3,504 respondents, who read the spending question with "welfare", "assistance to the poor", or "caring for the poor", and compared the Lucid effects with the GSS's and MTurk's. The declaration formalizes the Lucid experiment as run, with the benchmarks held fixed at their published effects and the published regression as the answer strategy, and the declared estimator reproduces both published Lucid estimates and their standard errors. The diagnosis finds the estimator unbiased with standard errors that cover under every model. With the Lucid effect at its observed 0.613, the design detects the wording effect with power `r diagnosed_power("lucid_assistance")`, but it separates that effect from the 1984 GSS's (a gap of `r sprintf("%.3f", gap_of("diff_assistance_gss84")$gap)`) with power `r diagnosed_power("diff_assistance_gss84")` and from MTurk's (`r sprintf("%.3f", gap_of("diff_assistance_mturk")$gap)`) with `r diagnosed_power("diff_assistance_mturk")`. The redesign varies the number of respondents and the share given the control wording, and finds the allocation not worth changing. The lesson for the next experiment is that telling a convenience sample's effect from a benchmark's takes `r comma(plan("diff_assistance_gss84")$n)` respondents for the 1984 GSS and `r comma(plan("diff_assistance_mturk")$n)` for MTurk in the simulated grid, and that only if the benchmark is treated as known: with the benchmark's own sampling error, no Lucid sample separates gaps this small.
+
+The Asian disease and Kam and Simas experiments split the same Lucid sample at random, so no respondent answered both. The Asian disease experiment (`r comma(ad_n)` respondents) asks whether describing programs in deaths rather than lives saved moves people toward the risky one, and the declared difference in means reproduces the published effect of `r sprintf("%.3f", ad_observed)` (SE `r sprintf("%.3f", ad_real$declared_se)`). The diagnosis finds the estimator unbiased with standard errors that cover, at a sample size far beyond what an effect this large needs. The redesign finds that neither covariate adjustment nor allocation is worth changing. The lesson is that the sample should follow the smallest effect worth detecting: `r comma(ad_plan("0.1")$n)` respondents for an effect of 0.1 (power `r sprintf("%.2f", ad_plan("0.1")$power)`) and `r comma(ad_plan("0.05")$n)` for 0.05 (`r sprintf("%.2f", ad_plan("0.05")$power)`).
+
+The Kam and Simas experiment (`r comma(ks_n)` respondents) asks whether that framing effect depends on risk acceptance, so the interaction is declared as an inquiry beside the average effect. The declared estimators reproduce the published average effect (`r sprintf("%.3f", ks_real$declared_estimate[ks_real$estimator == "ATE Base"])`, SE `r sprintf("%.3f", ks_real$declared_se[ks_real$estimator == "ATE Base"])`) and interaction (`r sprintf("%.3f", ks_observed_int)`, SE `r sprintf("%.3f", ks_real$declared_se[ks_real$estimator == "interaction Published"])`). The diagnosis finds the average effect easy to detect and the interaction, the experiment's purpose, hard: the standard deviation of its estimates is `r sprintf("%.1f", ks_sd_ratio)` times the average effect's. The redesign finds that a change of 0.2 in the framing effect across the risk acceptance scale first reaches power 0.8 at `r comma(ks_plan(ks_ex(-0.2), "interaction Published")$n)` respondents (`r sprintf("%.2f", ks_plan(ks_ex(-0.2), "interaction Published")$power)`), and a change of 0.1 at no simulated size up to `r comma(ks_plan(ks_ex(-0.1), "interaction Published")$last_n)`. The lesson is that an experiment built to test moderation should be sized for the interaction, which here costs about `r sprintf("%.0f", ks_sd_ratio^2)` times the respondents of an average effect of the same size.
+
+## The welfare wording experiment
+
+The Berinsky experiment (3,503 respondents, five conditions) asks whether a correction from a nonpartisan, Republican, or Democratic source reduces belief in the death-panel rumor. The declared estimator reproduces the four published effects against the control, all indistinguishable from zero (the largest, the Republican correction, is -0.077 with SE 0.043), where the original sample's corrections were about -0.18. The diagnosis finds the estimator unbiased with standard errors that cover, and a design that detects an effect of -0.15 with power 0.94 or more but an effect of -0.1 with only 0.62 to 0.68. The redesign finds covariate adjustment and allocation not worth changing. The lesson is that a null correction effect at this size is informative about large effects only: an effect of -0.1 first passes 0.8 at 7,000 respondents (power 0.89 to 0.92) and -0.05 at 28,000 (0.90 to 0.93).
+
+The paper asks whether the Lucid Fulcrum Exchange, a source of quota-sampled online respondents, reproduces the results of probability samples, and replicates five experiments on it. The welfare wording experiment is the first: since the 1980s the General Social Survey (GSS) has randomly varied whether it asks about spending on "welfare" or on "assistance to the poor", and the answer moves by about 0.7 on a three-point scale. The Lucid sample (3,504 respondents, March 2016) read one of three wordings, the two GSS wordings and a third, "caring for the poor". The deposit also holds MTurk (551) and the 1984 (1,473 rows) and 2014 (2,538 rows) GSS in the same file, so the page can ask what the paper asks: does the convenience sample's effect match the probability samples'?
+
+The page declares the Lucid experiment alone and holds the other samples fixed at their published effects. Nothing in the deposit says how the GSS wordings were assigned (the arms are close to even, 1,224 and 1,233 in 2014 and 471 and 472 in 1984, which is what a random split ballot gives, but the deposit documents no procedure), and no sample carries survey weights (the stacked file has three columns: the answer, the wording, and the sample). A declaration that simulated the GSS as a randomized experiment would assert an assignment the deposit cannot establish, so the GSS assignment is recorded as unknown. The consequence is the one stated under Inquiry and Answer strategy below: the comparison with a benchmark treats the benchmark as a known number and carries none of its sampling error.
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 3,504 Lucid respondents, each with three potential outcomes: the answer to the spending question (1 = too much, 2 = about right, 3 = too little) under each of the three wordings. 3,294 gave a scored answer and 210 did not, and the models hold that fixed across wordings (their potential outcomes are NA), so the declared sample is 3,504 and the answered are 3,294. The deposit has no pre-treatment covariate and no respondent identifier, so every model conditions on `position`, the respondent's place in the file, which is a stand-in for arrival order if the file is in arrival order (the deposit does not say). The outcome is a three-category answer, so every model draws a category: the copula from an ordered logit, the forest from a probability forest, and the constant and ex ante models by rounding onto 1, 2, and 3 at random with the rounding balanced so the average effect lands on the hypothesis. The comparison samples are not units in the model. The 1984 and 2014 GSS effects and MTurk's two effects are fixed numbers, the published estimates from the deposit's regressions (0.693, 0.808, 0.668, and 0.781).
+- **Inquiry.** The two wording effects in Lucid, assistance minus welfare and caring minus welfare, and four differences from the benchmarks: the Lucid assistance effect minus the 1984 GSS effect, minus the 2014 GSS effect, and minus MTurk's, and the Lucid caring effect minus MTurk's (the GSS has no "caring" wording). Each difference subtracts a constant from the Lucid effect, so a difference of zero means the convenience sample's effect equals the benchmark's published estimate, not the benchmark's population effect. The inquiries are unweighted, as the paper's are.
+- **Data strategy.** Each respondent is independently assigned to one of the three wordings with probability one third. The procedure is not documented: 3,504 is divisible by 3, so complete random assignment would have returned 1,168 in every arm, and the realized arms (1,140, 1,172, and 1,192) are what independent draws give (a chi-square test against equal arms has p = 0.55). The answer is measured after assignment. The difference estimators' outcome is the answer with the benchmark taken off the wordings it is compared with, built in `declare_measurement()`.
+- **Answer strategy.** The published estimator is the regression of the answer on the wording with HC2 standard errors (`lm_robust`), fit on the respondents who answered (the paper's regression drops the rest), whose two coefficients are the two Lucid effects. A difference from a benchmark is the same regression on the answer minus the benchmark for the wording compared (an outcome shifted by an arm-specific constant has the same residuals, so the estimate is the Lucid estimate minus the constant and the standard error is the Lucid regression's), so it treats the benchmark as known: the benchmark's own sampling error (SE 0.030 for the 2014 GSS, 0.048 for 1984, and 0.085 and 0.080 for MTurk) is not carried. The alternative is Lin's estimator adjusting for `position`, which the deposit's lack of covariates makes close to the same regression. Pairwise contrasts between the GSS wordings and the Lucid effect as two independent samples are not declared (see Known issues).
+
+#### The real data
+
+On the real data the declared estimator returns both Lucid estimates and standard errors in the maintained rewrite's welfare table (the deposit's script 04, which fits `lm()` and takes HC2 standard errors from `starprep()`) on the same 3,294 respondents. The paper prints these effects only in standardized form in its Figure 2.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, `Published N` = published_n, `Declared N` = declared_n, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(`Published estimate`, `Declared estimate`, `Published SE`, `Declared SE`), decimals = 4) |>
+  fmt_integer(c(`Published N`, `Declared N`)) |>
+  tab_options(table.font.size = "small")
+```
+
+The differences are not in the paper. The 2014 GSS effect (0.808, SE 0.030) is 0.195 above Lucid's assistance effect, and the 1984 effect (0.693, SE 0.048) is 0.080 above it. With the benchmark held fixed, the standard error of a difference is Lucid's, 0.034, so the differences are 5.8 and 2.4 standard errors from zero; with the benchmark's own sampling error added (the two samples are independent), the standard errors are 0.045 and 0.059 and the differences are 4.3 and 1.4. The fixed-benchmark standard error is the declared one and it overstates the evidence of a difference from the 1984 GSS in particular.
+
+```{r}
+benchmarks <- read_csv(file.path("studies", study, "output", "benchmarks.csv"), show_col_types = FALSE)
+read_csv(file.path("studies", study, "output", "real_data_extra.csv"), show_col_types = FALSE) |>
+  filter(str_detect(estimator, "DIM"), str_starts(inquiry, "diff")) |>
+  mutate(survey = c(diff_assistance_gss84 = "GSS84", diff_assistance_gss14 = "GSS14", diff_assistance_mturk = "mturk", diff_caring_mturk = "mturk")[inquiry],
+    term = if_else(inquiry == "diff_caring_mturk", "Zcaring", "Zassistance")) |>
+  left_join(benchmarks, by = c("survey", "term")) |>
+  transmute(Inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")), Difference = estimate, `SE, benchmark fixed` = std.error,
+    `SE, benchmark sampled` = sqrt(std.error^2 + benchmark_se^2)) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's finding is that Lucid's effects are close to the probability samples'. The diagnosis asks how well a sample of this size can say so. The ex ante models hypothesize the same average effect for both new wordings, on the three-point scale, and trace out power; the effects 0.693 and 0.808 are the two GSS values, and 0.613 is Lucid's observed assistance effect, so a difference inquiry has a true value of zero at one of them (its size) and of the paper's reported gap at another. The two lines in each panel of the figure are two estimators of that panel's inquiry, the published regression (labelled DIM) and Lin's, not two inquiries.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect the Lucid assistance effect and its differences from the three assistance benchmarks, by the hypothesized Lucid effect (the same for both new wordings). One panel per inquiry; the lines are the two estimators of that inquiry (DIM, the published regression, and Lin). A difference's power is the rate at which its estimate rejects zero, so it is the size where the hypothesized effect equals the benchmark (0.693 for the 1984 GSS, 0.808 for the 2014 GSS, 0.668 for MTurk, which has no grid point). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Hypothesized Lucid wording effect",
+  inquiries = c("lucid_assistance", "diff_assistance_gss84", "diff_assistance_gss14", "diff_assistance_mturk"))
+```
+
+At N = 3,504 the Lucid design detects both wording effects at any hypothesized size from 0.3 up (power 1.00), and its size is right: under the sharp null the effect estimates reject at 0.03 to 0.04 and the difference estimates cover their estimands at 0.96 to 0.97. The differences are another matter, because a difference is as precise as one Lucid effect (SE 0.034 at this N) and the gaps the paper's samples show are small. With the Lucid effect at its observed 0.613, the difference from the 2014 GSS (0.195) is detected with power 1.00, from the 1984 GSS (0.080) with power 0.72, from MTurk's assistance effect (0.055) with 0.42, and from MTurk's caring effect (0.168) with 1.00. At the 1984 GSS value (0.693) the difference from the 2014 GSS (0.115) is detected with power 0.98 and the difference from MTurk's assistance effect (0.025) with 0.11. A difference of a tenth of a point on this scale is the smallest the design reliably separates from zero, and the paper's gaps from the 1984 GSS and MTurk are smaller than that.
+
+The published estimator relies only on random assignment, so the ex post models cannot catch it out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, for the three-category answer under each of the three wordings. The figures plot each respondent's answer under the "welfare" wording against the answer under "assistance to the poor" and "caring for the poor" in each model (400 respondents); the dashed line is no effect. Points sit on 1, 2, and 3, so they are jittered.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The outcome has three categories, so every model draws 1, 2, or 3. The deposit has one covariate, `position`, so the copula and forest models' heterogeneity is mostly the residual: rho = 0 draws each respondent's answers under the three wordings independently given `position`, and rho = 1 keeps a respondent's rank. The ex ante models move both new wordings by the same amount, which is not the data (caring moves the answer 0.12 more than assistance), so they trace out power and size rather than describe the Lucid effects. A convenience sample has no model of its own to fit the GSS: the GSS enters only as the constants the differences subtract, so no model has effects "differ by sample"; a sample difference is a value of the Lucid effect relative to a constant, and the ex ante grid is the set of such values.
+
+The table counts potential outcomes off their support (anything other than 1, 2, or 3) in every model.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  summarize(`Models checked` = n(), `Off the support` = sum(off_support)) |>
+  gt() |>
+  fmt_integer(everything()) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each wording's observed distribution (`output/fidelity_check.csv`). For each ex post model, the imputed answers of the respondents outside a wording are compared with that wording's observed answers: the copula and forest models' standard deviation ratios run from 0.98 to 1.02 and the mean gaps are at most 0.025. The constant model is less exact (ratios 0.80 to 0.91): one shift for every respondent cannot reproduce the observed pile at 1.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "Y_Z_welfare", treated = "Y_Z_assistance", axis_label = "Answer", jitter = 0.08, ncol = 4)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "Y_Z_welfare", treated = "Y_Z_caring", axis_label = "Answer", jitter = 0.08, ncol = 4)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+ex_post_plot(study, inquiries = c("lucid_assistance", "lucid_caring", "diff_assistance_gss84", "diff_assistance_gss14"))
+```
+
+Coverage is 0.96 to 0.99 under every model and the largest bias is 0.002, so the published estimator is sound and the benchmark-fixed standard errors are right for the inquiries as defined, which hold the benchmark constant. The ex post models disagree about how large the gaps are, because they fill in the effect from a single noisy sample: the 1984 GSS difference is 0.062 under Forest, rho = 0 and 0.101 under Forest, rho = 1 (0.080 observed), and its power runs from 0.46 to 0.88 across them. Lin's estimator adjusting for `position` has the same standard deviation as the unadjusted regression (0.030 on average for both), as it must when the covariate predicts nothing, so the published estimator is enough.
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+The experiment a follow-up would run is the paper's own, on a new convenience sample, and the question is how many respondents it needs to tell its wording effect from a benchmark's. The variations keep the Lucid assistance effect and the four differences from the fixed benchmarks. They hold five models fixed: the ex ante effects of 0.613 (the observed Lucid effect, 0.195 below the 2014 GSS, 0.080 below the 1984 GSS, and 0.055 below MTurk), 0.693 and 0.808 (the 1984 and 2014 GSS values, where the matching difference is zero), and zero, which trace out power and size, and Copula OLS at rho = 0, a heterogeneous-effects ex post model that checks the standard errors. Both compared estimators rely only on random assignment, so no ex post model is chosen to break an assumption. The variations change one thing at a time from the design as run (3,504 respondents, one third to each wording): the number of respondents (500, 1,000, 2,000, 3,504, 7,000, and 14,000) and the share assigned to the "welfare" wording, the control (0.2 and 0.5; the other two wordings split the rest). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement. The as-run assignment (independent draws) is defined for any N, so the baseline is the design as run. Untested: blocking and covariate adjustment (the deposit has no pre-treatment covariate), a fourth sample (the GSS wordings cannot be simulated while their assignment is unknown), and a design that carries the benchmark's sampling error.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Power to separate the Lucid assistance effect from each benchmark's, by the number of respondents (log scale), when the Lucid effect is 0.613 (solid) or under Copula OLS, rho = 0 (dashed; observed effects, heterogeneous). The true difference is 0.195 for the 2014 GSS, 0.080 for the 1984 GSS, 0.055 for MTurk's assistance effect, and 0.168 for MTurk's caring effect (the Lucid caring effect, at 0.613 in the ex ante model). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(abs(share - 1 / 3) < 1e-9, method == "DIM", str_starts(inquiry, "diff"), model %in% c("Ex ante, effect = 0.613, slope = 0", "Copula OLS, rho = 0")) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), Model = if_else(family == "Ex ante", "a, ex ante 0.613", "b, copula"))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", linetype = "Model", base_size = 10)
+```
+
+A convenience sample of the paper's size (3,504) separates its effect from the 2014 GSS's (a gap of 0.195) with power 1.00 and could do so with 1,000 respondents (0.92 under the ex ante model, 0.90 under the copula). The gap from the 1984 GSS (0.080) needs more: power is 0.74 at 3,504 (0.68 under the copula) and 0.95 at 7,000 (0.92), so 7,000 is the first simulated size at which power passes 0.8. The gap from MTurk's assistance effect (0.055) needs 14,000, the first simulated size at which power passes 0.8 (0.95 and 0.90, against 0.72 and 0.63 at 7,000). The caring effect's gap from MTurk's is large under the ex ante model (0.168, power 0.83 at 1,000) and small under the copula, which makes the Lucid caring effect only 0.044 below MTurk's: no simulated size up to 14,000 passes 0.8 (power 0.25 at 3,504 and 0.73 at 14,000). The size is right: where the Lucid effect equals the benchmark, the difference estimators reject at 0.04 to 0.06 at every N. The recommendation depends on the ex ante effects and on the benchmarks being held fixed: with the benchmark's own sampling error in the difference, nothing a convenience sample does can separate a gap smaller than about twice the benchmark's standard error. The 1984 GSS's is 0.048 and MTurk's 0.085, so no Lucid sample, however large, tells its effect from either at a gap of 0.08 or 0.055 with power above 0.38 or 0.10. The only benchmark of the three that a larger Lucid sample can be separated from is the 2014 GSS (SE 0.030).
+
+The estimators do not differ: Lin's estimator adjusting for `position` has the same standard deviation as the unadjusted regression at every N, within one percent in every model and inquiry (under the ex ante model with an effect of 0.613, 0.082 to 0.084 at 500 respondents and 0.015 at 14,000), as it must when the covariate predicts nothing, so the published estimator is enough. Allocation is not worth changing: moving the control share from one third to one half leaves the standard error of a difference at 0.031 (power for the 1984 GSS gap, 0.75 against 0.74), and a share of 0.2 raises it to 0.036 (power 0.61).
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(model %in% c("Ex ante, effect = 0.613, slope = 0", "Copula OLS, rho = 0")) |>
+  arrange(inquiry, model, method, n, share) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Control share` = share, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Control share`, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The welfare experiment says how large the next one has to be to tell its wording effect from a benchmark's. The benchmarks are held fixed, so a difference from a benchmark is as precise as the Lucid effect itself, and the two kinds of estimand share a minimum detectable effect: `r mde_at("Lucid wording effect")` points on the three-point scale with its 3,504 respondents, with power 0.8. The gaps the paper's samples show are smaller than that except the 2014 GSS's (`r sprintf("%.3f", gap_of("diff_assistance_gss14")$gap)`). Separating the Lucid effect from the 1984 GSS's (a gap of `r sprintf("%.3f", gap_of("diff_assistance_gss84")$gap)`) takes `r comma(plan("diff_assistance_gss84")$n)` respondents, the first size simulated at which power passes 0.8 (`r sprintf("%.2f", plan("diff_assistance_gss84")$power)`, against `r sprintf("%.2f", plan("diff_assistance_gss84")$prev_power)` at `r comma(plan("diff_assistance_gss84")$prev_n)`); the normal approximation puts the crossing between the two near `r comma(gap_of("diff_assistance_gss84")$needed)`. Separating it from MTurk's assistance effect (`r sprintf("%.3f", gap_of("diff_assistance_mturk")$gap)`) takes `r comma(plan("diff_assistance_mturk")$n)` (`r sprintf("%.2f", plan("diff_assistance_mturk")$power)`, against `r sprintf("%.2f", plan("diff_assistance_mturk")$prev_power)` at `r comma(plan("diff_assistance_mturk")$prev_n)`), and the approximation puts the crossing near `r comma(gap_of("diff_assistance_mturk")$needed)`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in points on the three-point scale, by number of respondents (log scale), when the Lucid effect is 0.613. One line per inquiry: the two Lucid wording effects and the four differences from a benchmark, which have the benchmark held fixed and so the same precision as the effects. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 3504, y_label = "Minimum detectable effect (scale points)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05) under the ex ante model with a Lucid effect of 0.613, the model the page's power claims rest on. The models do not agree on it: at 3,504 respondents the standard deviation of the assistance effect runs from `r sprintf("%.4f", min(sd_by_model))` to `r sprintf("%.4f", max(sd_by_model))` across the five models (it falls as the hypothesized effect rises). The simulated power agrees with the figure for the gaps above: the normal approximation puts power for the 1984 GSS gap at `r sprintf("%.2f", gap_of("diff_assistance_gss84")$normal)` against `r sprintf("%.2f", gap_of("diff_assistance_gss84")$simulated)` simulated, and for MTurk's assistance gap at `r sprintf("%.2f", gap_of("diff_assistance_mturk")$normal)` against `r sprintf("%.2f", gap_of("diff_assistance_mturk")$simulated)`. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+A follow-up that wants to compare with a probability sample should size its Lucid arm for the benchmark's standard error, not its own.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The data are the maintained reproduction's `WelfareReplicationStacked.RData` (`~/git_projects/active_maintenance/coppock_mcclellan_2019/`; the Dataverse deposit is doi:10.7910/DVN/DDWWJW). The paper's appendix section 2.1.3 gives the Lucid welfare sample as 1,811, which is the Hiscox experiment's Lucid sample; the welfare data have 3,504 respondents and 3,294 scored answers, and the estimates are the maintained rewrite's. The inventory row gave the assignment as unknown; it is still unknown for the GSS and recorded here as independent draws for Lucid (decided from the arm sizes). The GSS wording assignment, the GSS weights, the MTurk and GSS standard errors in the differences, the paper's standardized scale (Figure 2), the conditional effects by race (Figure 3), and the paper's Hiscox and Berinsky experiments are not declared. The paper's text places Figure 3's comparison sample in 2016, a GSS the deposit does not hold.
+
+## The Asian disease framing experiment
+
+The paper's second experiment replicates Tversky and Kahneman's (1981) framing result. Every respondent reads the same scenario, a disease expected to kill 600 people, and chooses between a sure program and a probabilistic one with the same expected outcome. In the control frame the programs are described in lives saved (Program A saves 200; Program B saves all 600 with probability one third), and in the mortality frame in deaths (Program A kills 400; Program B kills nobody with probability one third). The outcome is whether the respondent chose Program B, the probabilistic program, and the frame effect is the increase in that choice from the mortality frame. The Lucid replication has `r comma(ad_n)` respondents. The deposit also holds the experiment on MTurk (379) and the original classroom sample (307), which this page does not declare.
+
+### Declaration
+
+```{r}
+design_source(ad_study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`, as the welfare declaration above does, and diagnosis swaps the model with `redesign(design, model = names(schedules))`.
+
+- **Model.** The `r comma(ad_n)` Lucid respondents who answered, each with two potential outcomes: choosing Program B under the control frame and under the mortality frame (0 or 1). The other `r comma(3504 - ad_n)` Lucid respondents did not answer this experiment (see Data strategy), so they are not units. The deposit has no covariate for this experiment, but it holds five demographics (female, age, education, income, and ideology, with the deposit's imputed values for the 12 respondents missing one) for every Lucid respondent in the Kam and Simas file, in the same row order; the models condition on them. The outcome is binary, so every model draws 0 or 1: the copula from a probit, the forest from a probability forest, and the constant and ex ante models by rounding onto 0 and 1 at random, with the rounding balanced so the average effect lands on the hypothesis. An effect on a binary outcome cannot move a respondent already at 1 upward, so a constant effect is heterogeneous in every model.
+- **Inquiry.** The average effect of the mortality frame on the probability of choosing Program B among the `r comma(ad_n)` respondents (the sample average treatment effect). The inquiry is unweighted, as the paper's is.
+- **Data strategy.** The Lucid respondents were split at random between the two framing experiments (confirmed by Coppock, December 2026; the deposit does not document the split). `r comma(ad_split[["Answered this experiment"]])` answered this one, `r comma(ad_split[["Answered Kam and Simas"]])` answered the Kam and Simas experiment, and `r ad_split[["Answered neither"]]` answered neither; no respondent answered both, where unrelated row orders in the two files would have given about `r comma(round(ad_split[["Expected to answer both if the rows were unrelated"]]))` overlaps. The files are consistent with a random split: it does not depend on the five demographics or on the respondent's place in the file (a likelihood-ratio test of a logit on all six has chi-square `r sprintf("%.2f", ad_split[["LR chi-square, split on demographics and row order"]])` on `r ad_split[["df"]]` df, p = `r sprintf("%.2f", ad_split[["p, demographics and row order"]])`), which is what a random split gives. One departure is noted: `r sprintf("%.3f", ad_split[["Share of answerers in this experiment"]])` of the answerers went to this experiment, which an even random split would produce with probability `r sprintf("%.3f", ad_split[["p, share equals one half (exact binomial)"]])` (exact binomial), so either chance, uneven split probabilities, or uneven nonresponse moved the share off one half. The row alignment of the two files is an inference from the empty overlap and from age predicting the answer here (coefficient `r sprintf("%.3f", ad_split[["Age coefficient on the answer"]])`, p = `r sprintf("%.3f", ad_split[["p, age coefficient"]])`). Assignment to the frame is independent draws at one half. The deposit documents no procedure, and `assignment_procedure()` on the realized arms (`r ad_arms[["control"]]` control, `r ad_arms[["mortality"]]` mortality) returns simple: chi-square `r sprintf("%.2f", ad_assign$chi2)` on `r ad_assign$df` df, lower tail `r sprintf("%.2f", ad_assign$p_lower)`. The arm column holds a value for all 3,504 respondents, including those who did not answer this experiment, and the deposit does not say why. The choice is measured after assignment.
+- **Answer strategy.** The published estimator is the regression of the choice on the frame with HC2 standard errors (`lm_robust`), whose coefficient is the difference in means; the alternative is Lin's estimator adjusting for the five demographics. The paper reports no other specification of this experiment.
+
+#### The real data
+
+On the real data the declared estimator returns the estimate, standard error, and N in the maintained rewrite's Table 5 (the deposit's script 05: `lm()` with HC2 standard errors from `starprep()`), to machine precision. The paper prints the Asian disease estimates only in standardized form in its Figure 2.
+
+```{r}
+read_csv(file.path(ad_out, "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, `Published N` = published_n, `Declared N` = declared_n, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(`Published estimate`, `Declared estimate`, `Published SE`, `Declared SE`), decimals = 4) |>
+  fmt_integer(c(`Published N`, `Declared N`)) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The ex ante models give the mortality frame the same expected effect for every respondent, from zero to 0.20 in probability points (the observed effect is `r sprintf("%.3f", ad_observed)`), and trace out power. The two lines in the figure are two estimators of the one inquiry, the published regression (DIM) and Lin's.
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: "Power to detect the mortality-frame effect, by the hypothesized effect (probability points). The two lines are estimators of the one inquiry: the published regression (DIM) and Lin's adjustment for five demographics; they sit on each other. Dotted lines mark 0.05 and 0.8."
+power_plot(ad_study, x = "effect", x_label = "Hypothesized effect of the mortality frame")
+```
+
+The design is sound. Under the sharp null the published estimator rejects at `r ad_diag("Sharp null", "DIM")$power` and covers at `r ad_diag("Sharp null", "DIM")$coverage`, and under every ex ante and ex post model the largest bias is `r sprintf("%.4f", ad_max_bias)`. At 1,813 respondents power reaches `r ad_ex_ante(0.05)` for an effect of 0.05 and `r ad_ex_ante(0.075)` for 0.075, and exceeds 0.99 from 0.10 up; the effect the paper found, `r sprintf("%.3f", ad_observed)`, is `r sprintf("%.0f", ad_observed / ad_real$declared_se)` standard errors from zero. Adjusting for the five demographics buys almost nothing: Lin's estimator has a standard deviation of `r sprintf("%.4f", ad_lin_sd)` against `r sprintf("%.4f", ad_dim_sd)` for the published regression under the same ex ante model, a difference of `r sprintf("%.1f", ad_lin_diff)` percent. Coverage under the models with an observed effect is `r ad_cov_range` (above nominal, because an effect on a binary outcome varies across respondents and the Neyman standard error is then conservative).
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcome the experiment did not reveal, the choice under the other frame. The figure plots each respondent's choice under the control frame against the choice under the mortality frame in each ex post model (400 respondents); the dashed line is no effect. Points sit on 0 and 1, so they are jittered.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The outcome is binary, so every model draws 0 or 1, and the ex ante effects are probability points. The table counts potential outcomes off 0 and 1 in every model.
+
+```{r}
+read_csv(file.path(ad_out, "support_check.csv"), show_col_types = FALSE) |>
+  summarize(`Models checked` = n(), `Off the support` = sum(off_support)) |>
+  gt() |>
+  fmt_integer(everything()) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each frame's observed distribution (`output/fidelity_check.csv`): the imputed mean of each frame under the ex post models differs from its observed mean by at most `r sprintf("%.3f", ad_fid_gap)`, and the standard deviation ratios run from `r sprintf("%.2f", ad_fid_ratio[1])` to `r sprintf("%.2f", ad_fid_ratio[2])`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+po_plot(ad_study, control = "Y_Z_control", treated = "Y_Z_mortality", axis_label = "Chose Program B", jitter = 0.08, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 6
+#| fig-height: 6
+ex_post_plot(ad_study, fig_width = 6)
+```
+
+```{r}
+diagnosand_table(ad_study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(ad_study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(ad_study)
+```
+
+</details>
+
+### Redesign
+
+The experiment a follow-up would run is the paper's own, and the question is how many respondents it needs to detect a framing effect smaller than the one found. The variations hold four models fixed: the ex ante effects of 0.05 and 0.1, which trace out power, the zero-effect ex ante model, which traces out size, and Copula OLS at rho = 0, a heterogeneous-effects ex post model that checks the standard errors. Both compared estimators rely only on random assignment, so no ex post model is chosen to break an assumption. The variations change one thing at a time from the design as run (`r comma(ad_n)` respondents, one half to each frame): the number of respondents (500, 1,000, 1,813, 3,000, 5,000, and 8,000) and the share given the mortality frame (0.3 and 0.7). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement. The as-run assignment (independent draws) is defined for any N, so the baseline is the design as run. Untested: blocking (the demographics predict the answer weakly, as the adjustment gain above shows, so blocking on them would gain no more), a measure of the choice before the frame (the question is asked once), and the Kam and Simas design, which has its own section.
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: "Power to detect a mortality-frame effect, by the number of respondents (log scale): under the ex ante models with effects of 0.05 and 0.1, and under Copula OLS at rho = 0 (the observed effect, heterogeneous). The two lines in each panel are estimators of the one inquiry (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  ad_variations |>
+  filter(abs(share - 0.5) < 1e-9, effect %in% c(0.05, 0.1) | model == "Copula OLS, rho = 0") |>
+  mutate(panel = if_else(family == "Ex ante", str_c("effect ", effect), "observed effect, copula"))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "panel", base_size = 10)
+```
+
+The published regression and Lin's estimator do not differ: Lin's standard deviation is within `r sprintf("%.1f", ad_lin_dev)` percent of the regression's in every cell, so the published estimator is enough. Size holds: with no effect, the estimators reject at `r ad_size_range` across the six sample sizes and cover at `r ad_cov_zero` (`r ad_recheck_text`). Power for an effect of 0.05 passes 0.8 first at `r comma(ad_plan(0.05)$n)` respondents (power `r sprintf("%.2f", ad_plan(0.05)$power)`, against `r sprintf("%.2f", ad_plan(0.05)$prev_power)` at `r comma(ad_plan(0.05)$prev_n)`), and for an effect of 0.1 at `r comma(ad_plan(0.1)$n)` (`r sprintf("%.2f", ad_plan(0.1)$power)`, against `r sprintf("%.2f", ad_plan(0.1)$prev_power)` at `r comma(ad_plan(0.1)$prev_n)`). Allocation is not worth changing: at 1,813 respondents with an effect of 0.1, moving the mortality share from one half to 0.3 or 0.7 raises the standard deviation of the estimates from `r sprintf("%.4f", ad_share("Ex ante, effect = 0.1, slope = 0", 0.5)$sd_estimate)` to `r sprintf("%.4f", ad_share("Ex ante, effect = 0.1, slope = 0", 0.3)$sd_estimate)` and `r sprintf("%.4f", ad_share("Ex ante, effect = 0.1, slope = 0", 0.7)$sd_estimate)`, and power for an effect of 0.05 falls from `r sprintf("%.2f", ad_share("Ex ante, effect = 0.05, slope = 0", 0.5)$power)` to `r sprintf("%.2f", ad_share("Ex ante, effect = 0.05, slope = 0", 0.3)$power)` and `r sprintf("%.2f", ad_share("Ex ante, effect = 0.05, slope = 0", 0.7)$power)`. The recommendation depends on the ex ante models: the Copula OLS model, whose effect is the observed 0.237, has power 1.00 at every size, so only the ex ante effects say how small an effect a sample can find.
+
+<details><summary>All variations</summary>
+
+```{r}
+ad_variations |>
+  arrange(model, method, n, share) |>
+  select(Model = model, Respondents = n, `Mortality share` = share, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Mortality share`, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The Asian disease experiment is a large-effect design: the effect it found, `r sprintf("%.3f", ad_observed)`, is `r sprintf("%.0f", ad_observed / ad_real$declared_se)` standard errors from zero, and 500 respondents would have found it. What the sample can say about a smaller effect, the situation a follow-up in a new population or with a new frame faces, is in the figure: the smallest effect detected with power 0.8 is `r sprintf("%.3f", filter(ad_mde, n == 1813)$mde)` at 1,813 respondents. Detecting an effect of 0.05 takes `r comma(ad_plan(0.05)$n)` respondents, the first size simulated at which power passes 0.8 (`r sprintf("%.2f", ad_plan(0.05)$power)`, against `r sprintf("%.2f", ad_plan(0.05)$prev_power)` at `r comma(ad_plan(0.05)$prev_n)`); the normal approximation puts the crossing between the two near `r comma(ad_n_for(0.05))`. Detecting an effect of 0.1 takes `r comma(ad_plan(0.1)$n)` (`r sprintf("%.2f", ad_plan(0.1)$power)`, against `r sprintf("%.2f", ad_plan(0.1)$prev_power)` at `r comma(ad_plan(0.1)$prev_n)`), with a normal-approximation crossing near `r comma(ad_n_for(0.1))`. Where the two give different sizes, the simulated power is the one to plan on.
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: "The smallest effect detected with power 0.8, in probability points, by number of respondents (log scale), under the ex ante model with an effect of 0.05. The dotted line marks the design as run."
+gg_df <- ad_mde
+mde_plot(gg_df, as_run = 1813, y_label = "Minimum detectable effect (probability points)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05) under the ex ante model with an effect of 0.05. The recommendation is the published regression with equal arms: Lin's adjustment and a different allocation buy nothing. A follow-up that expects a framing effect near 0.05 should field about `r comma(ad_plan(0.05)$n)` respondents who answer the experiment, and one that expects 0.1 about `r comma(ad_plan(0.1)$n)`; if the experiment shares a sample with another, as this one did with Kam and Simas, the sample is the sum of the answerers of both.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(ad_study, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(ad_study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(ad_study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(ad_study, "variations.R")
+```
+
+</details>
+
+<details><summary>`split_check.R`</summary>
+
+```{r}
+design_source(ad_study, "split_check.R")
+```
+
+</details>
+
+**Known issues.** The data are the maintained reproduction's `AsianDiseaseStacked.RData` and, for the demographics, `KamSimasReplicationStacked.RData` (`~/git_projects/active_maintenance/coppock_mcclellan_2019/`; the Dataverse deposit is doi:10.7910/DVN/DDWWJW). The archive's README calls this experiment's regressions Table 5, but the published article prints no such table (the estimates reach print in standardized form in Figure 2), so the published numbers checked here are the maintained rewrite's. The inventory row gave the assignment as unknown and the Lucid N as possibly a split sample; the sample was split at random between this experiment and Kam and Simas (see Data strategy), and the assignment is recorded as independent draws. The row alignment of the two files is an inference. The random split between the two experiments, the MTurk and original samples, the paper's standardized scale (Figure 2), and the Kam and Simas experiment (the next section) are not declared. The paper's appendix dates the Lucid fielding to May 2016 and its text to March 2016.
+
+## The Kam and Simas risk framing experiment
+
+The paper's third experiment replicates Kam and Simas's (2010) version of the Asian disease experiment, whose interest is in who is moved by the frame. Respondents first answer a seven-item risk acceptance battery, then read a smallpox vignette in which two programs are described in lives saved (the control, shown first) or in deaths (the mortality frame, shown first), and choose the probabilistic or the sure program. The paper asks whether the framing effect depends on risk acceptance; it finds that risk acceptance predicts choosing the probabilistic program but does not condition the effect (its Figure 3 and appendix Table 2). The Lucid replication has `r comma(ks_n)` respondents with an outcome and a risk acceptance score. The deposit also holds an MTurk sample (766) and Kam and Simas's own sample (760), which this page does not declare.
+
+### Declaration
+
+```{r}
+design_source(ks_study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`, and diagnosis swaps the model with `redesign(design, model = names(schedules))`.
+
+- **Model.** The `r comma(ks_n)` Lucid respondents with an outcome and a risk acceptance score, each with two potential outcomes: choosing the probabilistic program under the control frame and under the mortality frame (0 or 1). Risk acceptance (`ramean`, the battery's mean rescaled to 0 to 1) is a pre-treatment covariate: the appendix questionnaire puts the battery (questions 59 to 65) before the vignettes (questions 66 to 77), and the models condition on it and on five demographics (female, age, education, income, and ideology, with the deposit's imputed values for the 12 respondents missing one). The outcome is binary, so every model draws 0 or 1: the copula from a probit, the forest from a probability forest, and the constant and ex ante models by rounding onto 0 and 1 at random, with the rounding balanced so the average effect lands on the hypothesis. An effect on a binary outcome cannot move a respondent already at 1 upward, so a constant effect is heterogeneous in every model. Two kinds of ex ante model trace out power. The standard grid gives every respondent the same expected effect, from zero to 0.20 and 0.35. The study-specific models give an average effect of 0.35 and an effect that changes by `b` per unit of risk acceptance, set within eight bins of risk acceptance (`b` = -0.1, -0.2, -0.4, and -0.6): `b` is on the scale of the paper's interaction coefficient, so the effect on a respondent at the top of the scale is `b` above the effect on one at the bottom. The standard grid cannot set the interaction: a unit-by-unit draw leaves its realized value to the rounding of 1,629 binary effects (in a first build it realized -0.25, -0.16, -0.26, and -0.43 for designs of -0.1, -0.2, -0.4, and -0.6, out of order), so its realized interaction under every nonzero effect is a random draw near zero (`r ks_slope0_range`) rather than zero.
+- **Inquiry.** The average effect of the mortality frame on the probability of choosing the probabilistic program among the `r comma(ks_n)` respondents, and the interaction: the least squares slope, across the `r comma(ks_n)`, of each respondent's effect on risk acceptance (the parameter the paper's interacted regression estimates, so a negative value means the frame matters less to the risk accepting, and the value is the difference in the average effect between a respondent at the top of the scale and one at the bottom). The interaction is declared because the published specification estimates it: the interacted regression is in the archive's script 06 and the maintained rewrite's Table 6 (`lucid_int`), and its probit version is the paper's appendix Table 2. The inquiries are unweighted, as the paper's are.
+- **Data strategy.** The Lucid respondents were split at random between the two framing experiments (confirmed by Coppock, December 2026; the deposit does not document the split). `r comma(ks_split[["Answered this experiment's outcome"]])` answered this one's outcome, `r comma(ks_split[["Answered the Asian disease experiment"]])` answered the Asian disease experiment, and `r ks_split[["Answered neither"]]` answered neither; no respondent answered both, where unrelated row orders in the two files would have given about `r comma(round(ks_split[["Expected to answer both if the rows were unrelated"]]))` overlaps. The files are consistent with a random split: it does not depend on the five demographics or on the respondent's place in the file (a likelihood-ratio test of a logit on all six has chi-square `r sprintf("%.2f", ks_split[["LR chi-square, split on demographics and row order"]])` on `r ks_split[["df"]]` df, p = `r sprintf("%.2f", ks_split[["p, demographics and row order"]])`), which is what a random split gives. One departure is noted: `r sprintf("%.3f", ks_split[["Share of answerers in this experiment"]])` of the answerers went to this experiment, which an even random split would produce with probability `r sprintf("%.3f", ks_split[["p, share equals one half (exact binomial)"]])` (exact binomial), so either chance, uneven split probabilities, or uneven nonresponse moved the share off one half. 60 of the `r comma(ks_split[["Answered this experiment's outcome"]])` who answered the outcome have no risk acceptance score and are dropped, as the published regressions drop them. Assignment to the frame is independent draws at one half. The deposit documents no procedure, and `assignment_procedure()` on the declared arms (`r ks_split[["Control arm, declared"]]` control, `r ks_split[["Mortality arm, declared"]]` mortality) returns simple: chi-square `r sprintf("%.2f", ks_assign$chi2[1])` on `r ks_assign$df[1]` df, lower tail `r sprintf("%.2f", ks_assign$p_lower[1])` (on all `r comma(ks_split[["Answered this experiment's outcome"]])` answerers, `r ks_split[["Control arm, all answerers"]]` and `r ks_split[["Mortality arm, all answerers"]]`: chi-square `r sprintf("%.2f", ks_assign$chi2[2])`, lower tail `r sprintf("%.2f", ks_assign$p_lower[2])`, also simple). The battery is measured before assignment, and the choice after.
+- **Answer strategy.** The published estimators are regressions with HC2 standard errors (`lm_robust`): the choice on the frame and risk acceptance (Base), the same with the five demographics added (Controls), and the choice on the frame interacted with risk acceptance (the interaction coefficient is the Published interaction estimator). The alternatives are the unadjusted difference in means (DIM), Lin's adjustment for risk acceptance and the demographics, and the interacted regression with the demographics added (Adjusted). The probit specifications of the appendix, the main effect of the frame in the interacted regression (the effect at zero risk acceptance), and the MTurk and original samples are not declared.
+
+#### The real data
+
+On the real data the declared estimators return the estimates, standard errors, and N of the maintained rewrite's Table 6 (the deposit's script 06: `lm()` with HC2 standard errors from `starprep()`), to machine precision. The paper prints the Kam and Simas estimates only in standardized form in its Figure 2, and the interaction in probit form in appendix Table 2. The rewrite's covariate-adjusted Lucid model also carries a `missing_covs` indicator that is constant at 0 among the 1,629, so `lm()` drops it and the fit is the one declared.
+
+```{r}
+ks_real |>
+  mutate(reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Estimator = estimator, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, `Published N` = published_n, `Declared N` = declared_n, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(`Published estimate`, `Declared estimate`, `Published SE`, `Declared SE`), decimals = 4) |>
+  fmt_integer(c(`Published N`, `Declared N`)) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's finding is that the effect does not vary with risk acceptance. The diagnosis asks how well a sample of this size can say so: the interaction estimated at `r sprintf("%.3f", ks_observed_int)` has a standard error of `r sprintf("%.3f", ks_real$declared_se[ks_real$estimator == "interaction Published"])`, `r sprintf("%.1f", ks_real$declared_se[ks_real$estimator == "interaction Published"] / ks_real$declared_se[ks_real$estimator == "ATE Base"])` times the average effect's `r sprintf("%.4f", ks_real$declared_se[ks_real$estimator == "ATE Base"])`, and is `r sprintf("%.1f", abs(ks_observed_int) / ks_real$declared_se[ks_real$estimator == "interaction Published"])` standard errors from zero. The first figure is power for the average effect under the ex ante grid; the second is power for the interaction against its realized value in each study-specific ex ante model (and in the zero-effect model, where it is zero). The lines in each panel are estimators of the one inquiry.
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: "Power to detect the mortality-frame effect, by the hypothesized effect (probability points). The lines are the four estimators of the average effect (DIM, Base, Controls, and Lin), which sit on each other. Dotted lines mark 0.05 and 0.8."
+power_plot(ks_study, x = "effect", x_label = "Hypothesized effect of the mortality frame", inquiries = "ATE")
+```
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: "Power to detect the interaction of the frame with risk acceptance, by the interaction's realized value in each ex ante model (the change in the effect between the lowest and highest risk acceptance). The lines are the two interaction estimators (Published, the paper's interacted regression, and Adjusted, with the demographics added). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  ks_diagnosands |>
+  filter(inquiry == "interaction", str_detect(design, "interaction = |^Ex ante, effect = 0, slope")) |>
+  mutate(method = str_remove(estimator, "^interaction "), x = abs(mean_estimand))
+label_df <- filter(gg_df, abs(x - 0.386) < 0.01)
+ggplot(gg_df, aes(x, power, color = method)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 2) +
+  geom_text_repel(data = label_df, aes(label = method), nudge_x = 0.03, hjust = 0, size = 3.2, segment.color = NA, seed = 343) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = method_colors) +
+  labs(x = "Size of the interaction (absolute value, realized)", y = "Power") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+At the as-run size the design finds the average effect easily and the interaction only if it is large. The average-effect estimators are sound: under the sharp null they reject at `r str_flatten(sprintf("%.2f", range(filter(ks_diagnosands, design == "Sharp null", inquiry == "ATE")$power)), " to ")` and cover at `r str_flatten(sprintf("%.2f", range(filter(ks_diagnosands, design == "Sharp null", inquiry == "ATE")$coverage)), " to ")`, and the largest bias in any model is `r sprintf("%.4f", max(abs(filter(ks_diagnosands, inquiry == "ATE")$bias)))`. Power for an effect of 0.05 is `r ks_pw("Ex ante, effect = 0.05, slope = 0", "ATE DIM")` and for 0.1 it is `r ks_pw("Ex ante, effect = 0.1, slope = 0", "ATE DIM")`; the effect the paper found, `r sprintf("%.3f", ks_real$declared_estimate[ks_real$estimator == "ATE Base"])`, is `r sprintf("%.0f", ks_real$declared_estimate[ks_real$estimator == "ATE Base"] / ks_real$declared_se[ks_real$estimator == "ATE Base"])` standard errors from zero. The four estimators sit on each other (standard deviations of `r str_flatten(sprintf("%.4f", ks_diagnosands |> filter(design == "Ex ante, effect = 0.05, slope = 0", str_starts(estimator, "ATE")) |> arrange(estimator) |> pull(sd_estimate)), ", ")` for Base, Controls, DIM, and Lin), so adjusting for risk acceptance and the demographics buys almost nothing. The interaction is another matter. Its estimators are sound too (under the sharp null the published one rejects at `r ks_pw("Sharp null", "interaction Published")` and covers at `r sprintf("%.2f", ks_diag("Sharp null", "interaction Published")$coverage)`), but they are imprecise: the standard deviation is `r sprintf("%.3f", ks_diag("Ex ante, effect = 0, slope = 0", "interaction Published")$sd)`, `r sprintf("%.1f", ks_diag("Ex ante, effect = 0, slope = 0", "interaction Published")$sd / ks_diag("Ex ante, effect = 0, slope = 0", "ATE DIM")$sd)` times the average effect's, and the adjusted version is no better (`r sprintf("%.3f", ks_diag("Ex ante, effect = 0, slope = 0", "interaction Adjusted")$sd)`). At 1,629 respondents power is `r ks_pw(ks_ex(-0.1), "interaction Published")` for a designed interaction of -0.1, `r ks_pw(ks_ex(-0.2), "interaction Published")` for -0.2, and `r ks_pw(ks_ex(-0.4), "interaction Published")` for -0.4, where the interaction is the difference in the average effect between the most and least risk-accepting respondent. The paper reports no moderation. Its interaction, `r sprintf("%.3f", ks_observed_int)`, has a 95 percent interval from `r sprintf("%.2f", ks_int_ci[1])` to `r sprintf("%.2f", ks_int_ci[2])`, which includes an interaction of -0.4 that the design itself detects with power `r ks_pw(ks_ex(-0.4), "interaction Published")`: the null says the effect does not differ by more than about 0.4 between the lowest and highest risk acceptance, not that it does not differ. The ex post models disagree about the true interaction (`r str_flatten(sprintf("%.2f", filter(ks_diagnosands, str_starts(design, "Copula|Forest"), estimator == "interaction Published")$mean_estimand), ", ")` under Copula rho = 0 and 1 and Forest rho = 0 and 1, `r sprintf("%.2f", filter(ks_diagnosands, design == "Constant, observed DIM", estimator == "interaction Published")$mean_estimand)` under the constant model, against `r sprintf("%.2f", ks_observed_int)` observed), because they fill in each respondent's missing outcome from covariate fits, and a binary effect is mostly the residual draw.
+
+The study-specific models set the interaction by bin, so the realized interaction is the designed one (`r str_flatten(sprintf("%.2f", filter(ks_diagnosands, str_detect(design, "interaction = "), estimator == "interaction Published") |> arrange(desc(mean_estimand)) |> pull(mean_estimand)), ", ")` for designs of -0.1, -0.2, -0.4, and -0.6) up to the rounding within bins. The standard ex ante models do not: a nonzero effect with no designed interaction realizes an interaction of `r ks_slope0_range` by chance, so their interaction power is power against that random value, and the figure and the redesign read the interaction from the study-specific models.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcome the experiment did not reveal, the choice under the other frame. The figure plots each respondent's choice under the control frame against the choice under the mortality frame in each ex post model (400 respondents); the dashed line is no effect. Points sit on 0 and 1, so they are jittered.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The outcome is binary, so every model draws 0 or 1, and the ex ante effects are probability points. The study-specific ex ante models are the "Study-specific" family in the model table below. The table counts potential outcomes off 0 and 1 in every model.
+
+```{r}
+read_csv(file.path(ks_out, "support_check.csv"), show_col_types = FALSE) |>
+  summarize(`Models checked` = n(), `Off the support` = sum(off_support)) |>
+  gt() |>
+  fmt_integer(everything()) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each frame's observed distribution (`output/fidelity_check.csv`): the imputed mean of each frame under the ex post models differs from its observed mean by at most `r sprintf("%.3f", ks_fid_gap)`, and the standard deviation ratios run from `r sprintf("%.2f", ks_fid_ratio[1])` to `r sprintf("%.2f", ks_fid_ratio[2])`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+po_plot(ks_study, control = "Y_Z_control", treated = "Y_Z_mortality", axis_label = "Chose the probabilistic program", jitter = 0.08, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+ex_post_plot(ks_study, fig_width = 9)
+```
+
+```{r}
+diagnosand_table(ks_study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(ks_study, c("Ex ante", "Study-specific"))
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(ks_study)
+```
+
+</details>
+
+### Redesign
+
+The experiment a follow-up would run is the paper's own, and there are two questions: how many respondents detect an average framing effect smaller than the one found, and how many detect that the effect depends on risk acceptance. The variations hold seven models fixed: the ex ante effects of 0.05 and 0.1 with no designed interaction, and the zero-effect model, which trace out power for the average effect and size for both inquiries; three study-specific models with an average effect of 0.35 and interactions of -0.1, -0.2, and -0.4, which trace out power for the interaction; and Copula OLS at rho = 0, a heterogeneous-effects ex post model that checks the standard errors. Every compared estimator relies only on random assignment, so no ex post model is chosen to break an assumption. The variations change one thing at a time from the design as run (`r comma(ks_n)` respondents, one half to each frame): the number of respondents (500, 1,000, 1,629, 3,000, 6,000, 12,000, and 25,000) and the share given the mortality frame (0.3 and 0.7). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, risk acceptance with them. The as-run assignment (independent draws) is defined for any N, so the baseline is the design as run. Untested: blocking (risk acceptance is the moderator, and the published estimators already adjust for it), a second pair of programs in the other frame (the deposit does not hold it), and the probit specifications.
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: "Power to detect an average effect of 0.05 or 0.1, by the number of respondents (log scale). The lines in each panel are the three estimators of the average effect (DIM, Base, and Lin), which sit on each other. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  ks_variations |>
+  filter(abs(share - 0.5) < 1e-9, inquiry == "ATE", model %in% c("Ex ante, effect = 0.05, slope = 0", "Ex ante, effect = 0.1, slope = 0")) |>
+  mutate(panel = str_c("effect ", effect))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "panel", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect the interaction with risk acceptance, by the number of respondents (log scale), for designed interactions of -0.1, -0.2, and -0.4 at an average effect of 0.35. The lines in each panel are the two interaction estimators (Published and Adjusted), which sit on each other. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  ks_variations |>
+  filter(abs(share - 0.5) < 1e-9, inquiry == "interaction", str_detect(model, "interaction = -0.[124]$")) |>
+  mutate(panel = str_c("interaction ", interaction))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "panel", base_size = 10)
+```
+
+Size holds for both inquiries: with no effect, the average-effect estimators reject at `r str_flatten(sprintf("%.2f", range(ks_sizes(c("ATE DIM", "ATE Base", "ATE Lin"))$power)), " to ")` and cover at `r str_flatten(sprintf("%.2f", range(ks_sizes(c("ATE DIM", "ATE Base", "ATE Lin"))$coverage)), " to ")` across the seven sample sizes, and the interaction estimators reject at `r str_flatten(sprintf("%.2f", range(ks_sizes(c("interaction Published", "interaction Adjusted"))$power)), " to ")` and cover at `r str_flatten(sprintf("%.2f", range(ks_sizes(c("interaction Published", "interaction Adjusted"))$coverage)), " to ")` (`r ks_recheck_text`). Power for an average effect of 0.05 passes 0.8 first at `r comma(ks_plan("Ex ante, effect = 0.05, slope = 0", "ATE DIM")$n)` respondents (power `r sprintf("%.2f", ks_plan("Ex ante, effect = 0.05, slope = 0", "ATE DIM")$power)`, against `r sprintf("%.2f", ks_plan("Ex ante, effect = 0.05, slope = 0", "ATE DIM")$prev_power)` at `r comma(ks_plan("Ex ante, effect = 0.05, slope = 0", "ATE DIM")$prev_n)`), and for 0.1 at `r comma(ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$n)` (`r sprintf("%.2f", ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$power)`, against `r sprintf("%.2f", ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$prev_power)` at `r comma(ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$prev_n)`). For the interaction, a designed -0.4 passes first at `r comma(ks_plan(ks_ex(-0.4), "interaction Published")$n)` (`r sprintf("%.2f", ks_plan(ks_ex(-0.4), "interaction Published")$power)`, against `r sprintf("%.2f", ks_plan(ks_ex(-0.4), "interaction Published")$prev_power)` at `r comma(ks_plan(ks_ex(-0.4), "interaction Published")$prev_n)`), a designed -0.2 at `r comma(ks_plan(ks_ex(-0.2), "interaction Published")$n)` (`r sprintf("%.2f", ks_plan(ks_ex(-0.2), "interaction Published")$power)`, against `r sprintf("%.2f", ks_plan(ks_ex(-0.2), "interaction Published")$prev_power)` at `r comma(ks_plan(ks_ex(-0.2), "interaction Published")$prev_n)`), and for a designed -0.1 no simulated size up to `r comma(ks_plan(ks_ex(-0.1), "interaction Published")$last_n)` passes (power `r sprintf("%.2f", ks_plan(ks_ex(-0.1), "interaction Published")$last_power)` at `r comma(ks_plan(ks_ex(-0.1), "interaction Published")$last_n)`). The interaction needs a much larger sample than the average effect of the same size: an average effect of 0.1 passes at `r comma(ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$n)`, and an interaction of 0.1 does not pass at `r comma(ks_plan(ks_ex(-0.1), "interaction Published")$last_n)`, at least `r comma(ks_plan(ks_ex(-0.1), "interaction Published")$last_n / ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$n)` times as many. The adjusted interaction estimator and the published one have the same standard deviation to within `r sprintf("%.0f", ks_int_dev)` percent in every cell, and the three average-effect estimators within `r sprintf("%.0f", ks_ate_dev)` percent, so the published estimators are enough. Allocation is not worth changing: at 1,629 respondents under the ex ante model with an effect of 0.05, moving the mortality share from one half to 0.3 or 0.7 raises the standard deviation of the average-effect estimates from `r sprintf("%.4f", ks_at("Ex ante, effect = 0.05, slope = 0", "ATE DIM", 1629)$sd_estimate)` to `r sprintf("%.4f", filter(ks_variations, estimator == "ATE DIM", abs(share - 0.3) < 1e-9, model == "Ex ante, effect = 0.05, slope = 0")$sd_estimate)` and `r sprintf("%.4f", filter(ks_variations, estimator == "ATE DIM", abs(share - 0.7) < 1e-9, model == "Ex ante, effect = 0.05, slope = 0")$sd_estimate)`, and the interaction's from `r sprintf("%.3f", ks_at(ks_ex(-0.2), "interaction Published", 1629)$sd_estimate)` to `r sprintf("%.3f", filter(ks_variations, estimator == "interaction Published", abs(share - 0.3) < 1e-9, model == ks_ex(-0.2))$sd_estimate)` and `r sprintf("%.3f", filter(ks_variations, estimator == "interaction Published", abs(share - 0.7) < 1e-9, model == ks_ex(-0.2))$sd_estimate)`. The recommendation depends on the ex ante models, whose interaction is linear in risk acceptance within bins: under Copula OLS at rho = 0, whose interaction is `r sprintf("%.2f", ks_at("Copula OLS, rho = 0", "interaction Published", 1629)$mean_estimand)`, power is `r sprintf("%.2f", ks_at("Copula OLS, rho = 0", "interaction Published", 1629)$power)` at 1,629 and `r sprintf("%.2f", ks_at("Copula OLS, rho = 0", "interaction Published", 12000)$power)` at 12,000.
+
+<details><summary>All variations</summary>
+
+```{r}
+ks_variations |>
+  arrange(inquiry, model, method, n, share) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Mortality share` = share, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Mortality share`, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The experiment asks two questions of very different cost. The average effect is a large-effect design: the paper's `r sprintf("%.3f", ks_real$declared_estimate[ks_real$estimator == "ATE Base"])` is `r sprintf("%.0f", ks_real$declared_estimate[ks_real$estimator == "ATE Base"] / ks_real$declared_se[ks_real$estimator == "ATE Base"])` standard errors from zero, and the smallest average effect detected with power 0.8 at 1,629 respondents is `r sprintf("%.3f", filter(ks_mde, inquiry == "ATE", n == 1629)$mde)`. Detecting an average effect of 0.05 takes `r comma(ks_plan("Ex ante, effect = 0.05, slope = 0", "ATE DIM")$n)` respondents, the first size simulated at which power passes 0.8 (`r sprintf("%.2f", ks_plan("Ex ante, effect = 0.05, slope = 0", "ATE DIM")$power)`, against `r sprintf("%.2f", ks_plan("Ex ante, effect = 0.05, slope = 0", "ATE DIM")$prev_power)` at `r comma(ks_plan("Ex ante, effect = 0.05, slope = 0", "ATE DIM")$prev_n)`; the normal approximation puts the crossing near `r comma(ks_n_for("ATE", 0.05))`), and 0.1 takes `r comma(ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$n)` (`r sprintf("%.2f", ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$power)`, against `r sprintf("%.2f", ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$prev_power)` at `r comma(ks_plan("Ex ante, effect = 0.1, slope = 0", "ATE DIM")$prev_n)`; near `r comma(ks_n_for("ATE", 0.1))`). The interaction with risk acceptance is the question the experiment was built for, and the one it cannot answer at this size: its standard deviation is `r sprintf("%.1f", ks_sd_ratio)` times the average effect's at 1,629, so detecting a difference in effects of a given size takes about `r sprintf("%.0f", ks_sd_ratio^2)` times the respondents needed to detect an average effect of that size. The smallest interaction detected with power 0.8 is `r sprintf("%.2f", filter(ks_mde, inquiry == "interaction", n == 1629)$mde)` at 1,629 respondents (a change of that much in the effect between the lowest and highest risk acceptance), against `r sprintf("%.3f", filter(ks_mde, inquiry == "ATE", n == 1629)$mde)` for the average effect. The designed interactions are realized in the schedules as `r str_flatten(sprintf("%.2f", abs(c(ks_at(ks_ex(-0.1), "interaction Published", 1629)$mean_estimand, ks_at(ks_ex(-0.2), "interaction Published", 1629)$mean_estimand, ks_at(ks_ex(-0.4), "interaction Published", 1629)$mean_estimand))), ", ")` (the table of all variations has the exact values). A follow-up that wants to tell whether the effect differs by 0.2 across the risk acceptance scale needs `r comma(ks_plan(ks_ex(-0.2), "interaction Published")$n)` respondents who answer both the battery and the vignette (the first simulated size at which power passes 0.8, `r sprintf("%.2f", ks_plan(ks_ex(-0.2), "interaction Published")$power)`, against `r sprintf("%.2f", ks_plan(ks_ex(-0.2), "interaction Published")$prev_power)` at `r comma(ks_plan(ks_ex(-0.2), "interaction Published")$prev_n)`; the normal approximation puts the crossing near `r comma(ks_n_for("interaction", abs(ks_at(ks_ex(-0.2), "interaction Published", 1629)$mean_estimand)))`), `r comma(ks_plan(ks_ex(-0.4), "interaction Published")$n)` for a difference of 0.4, and for a difference of 0.1 more than `r comma(ks_plan(ks_ex(-0.1), "interaction Published")$last_n)` (power `r sprintf("%.2f", ks_plan(ks_ex(-0.1), "interaction Published")$last_power)` at that size). A follow-up built to answer the paper's interest in the interaction should be sized for the interaction, not for the average effect, and should treat a result like the paper's, an interaction near -0.18 with an interval from `r sprintf("%.2f", ks_int_ci[1])` to `r sprintf("%.2f", ks_int_ci[2])`, as uninformative about moderation of ordinary size. Adjustment, a different allocation, and the choice among the published estimators change none of these sizes. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in probability points, by number of respondents (log scale): the average effect (under the ex ante model with an effect of 0.05) and the interaction with risk acceptance (under the model with an interaction of -0.2). The dotted line marks the design as run."
+gg_df <- ks_mde
+mde_plot(gg_df, as_run = 1629, y_label = "Minimum detectable effect (probability points)", facet = "inquiry")
+```
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(ks_study, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(ks_study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(ks_study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(ks_study, "variations.R")
+```
+
+</details>
+
+<details><summary>`split_check.R`</summary>
+
+```{r}
+design_source(ks_study, "split_check.R")
+```
+
+</details>
+
+**Known issues.** The data are the maintained reproduction's `KamSimasReplicationStacked.RData` and `AsianDiseaseStacked.RData` (`~/git_projects/active_maintenance/coppock_mcclellan_2019/`; the Dataverse deposit is doi:10.7910/DVN/DDWWJW). The archive's README calls the OLS regressions Table 6, but the published article prints no such table (the estimates reach print in standardized form in Figure 2); its appendix Table 2 is the probit version, which is not declared, so the published numbers checked here are the maintained rewrite's. The paper's appendix gives the Lucid N as 1,629, the declared sample (1,689 answered the outcome). The inventory row gave the assignment as unknown; the sample was split at random between this experiment and the Asian disease experiment, and the assignment is recorded as independent draws. The row alignment of the two files is an inference (see the Asian disease section). `pfp1` is read as the choice in the first pair of programs, which the questionnaire's order and the variable's name suggest and the deposit does not document. The random split between the two experiments, the second pair of programs each respondent answered, the probit specifications, the MTurk and original samples, and the paper's standardized scale (Figure 2) are not declared.
+
+## The Berinsky death-panel rumor correction experiment
+
+The paper's fifth experiment replicates Berinsky's (2017) test of whether a correction undoes a political rumor. Every respondent was assigned to one of five conditions: a control that mentions nothing, the death-panel rumor alone (that the Affordable Care Act would set up panels that decide whether the old and the sick get care), or the rumor followed by a correction attributed to a nonpartisan source, a Republican, or a Democrat. The outcome is belief in the rumor on a three-point scale (-1 = false, 0 = unsure, 1 = true), so a correction that works has a negative effect. The Lucid replication has `r comma(bz_n)` respondents. The deposit also holds the original sample (1,593 respondents with an arm), which another investigator ran and this page does not declare; its published estimates are used below as a point of comparison.
+
+### Declaration
+
+```{r}
+design_source(bz_study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`, as the welfare declaration above does, and diagnosis swaps the model with `redesign(design, model = names(schedules))`.
+
+- **Model.** The `r comma(bz_n)` Lucid respondents, each with five potential outcomes: belief in the rumor under each of the five conditions. `r comma(bz_answered)` gave a scored answer and one did not, and the models hold that fixed across conditions (its potential outcomes are NA), so the declared sample is `r comma(bz_n)` and the answered are `r comma(bz_answered)`. The deposit has no pre-treatment covariate and no respondent identifier, so every model conditions on `position`, the respondent's place in the file, which is a stand-in for arrival order if the file is in arrival order (the deposit does not say). The outcome is a three-category answer, so every model draws a category: the copula from an ordered logit, the forest from a probability forest, and the constant and ex ante models by rounding onto -1, 0, and 1 at random with the rounding balanced so the average effect lands on the hypothesis.
+- **Inquiry.** The four effects against the control: the rumor alone, and the rumor with a nonpartisan, a Republican, or a Democratic correction. These are the four coefficients of the published regression, so the declared inquiries are the paper's own comparisons, each against the control. The contrast of a correction with the rumor alone (its coefficient minus the rumor's) is not declared as an inquiry. The inquiries are unweighted, as the paper's are.
+- **Data strategy.** Each respondent is independently assigned to one of the five conditions with probability one fifth. The deposit documents no procedure, and `assignment_procedure()` on the realized arms (`r str_flatten_comma(str_c(bz_arms, " (", str_replace_all(str_remove(names(bz_arms), "^n_"), "_", " "), ")"))`) returns `r bz_assign$procedure`: chi-square `r sprintf("%.2f", bz_assign$chi2)` on `r bz_assign$df` df, lower tail `r sprintf("%.2f", bz_assign$p_lower)`. Complete assignment of `r comma(bz_n)` respondents to five conditions would have returned 700 or 701 in each, and the realized arms depart from that by up to `r max(abs(bz_arms - bz_n / 5)) |> round()`. The answer is measured after assignment.
+- **Answer strategy.** The published estimator is the regression of the belief score on the condition with HC2 standard errors (`lm_robust`), fit on the respondents who answered, whose four coefficients are the four effects against the control. The alternative is Lin's estimator adjusting for `position`, which the deposit's lack of covariates makes close to the same regression. The paper reports no other specification of this experiment.
+
+#### The real data
+
+On the real data the declared estimator returns all four estimates, standard errors, and the N in the maintained rewrite's Table 8 (the deposit's script 08: `lm()` with HC2 standard errors from `starprep()`) to machine precision. The paper prints these estimates only in standardized form, as the Berinsky panel of its Figure 2.
+
+```{r}
+bz_real |>
+  mutate(inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, `Published N` = published_n, `Declared N` = declared_n, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(`Published estimate`, `Declared estimate`, `Published SE`, `Declared SE`), decimals = 4) |>
+  fmt_integer(c(`Published N`, `Declared N`)) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+bz_orig <- read_csv(file.path(bz_out, "original_sample.csv"), show_col_types = FALSE)
+bz_orig_est <- function(name) bz_orig$estimate[bz_orig$inquiry == name]
+bz_orig_se <- function(name) bz_orig$std.error[bz_orig$inquiry == name]
+bz_gap <- bz_est("rumor_republican") - bz_orig_est("rumor_republican")
+bz_gap_se <- sqrt(bz_se("rumor_republican")^2 + bz_orig_se("rumor_republican")^2)
+```
+
+None of the Lucid effects is distinguishable from zero. The Republican correction's is the largest, `r sprintf("%.3f", bz_est("rumor_republican"))` (SE `r sprintf("%.3f", bz_se("rumor_republican"))`, `r sprintf("%.1f", abs(bz_est("rumor_republican")) / bz_se("rumor_republican"))` standard errors from zero), and the rumor alone, the nonpartisan correction, and the Democratic correction are `r sprintf("%.3f", bz_est("rumor"))`, `r sprintf("%.3f", bz_est("rumor_nonpartisan"))`, and `r sprintf("%.3f", bz_est("rumor_democrat"))`. In the original sample the rumor alone moved belief by `r sprintf("%.3f", bz_orig_est("rumor"))` (SE `r sprintf("%.3f", bz_orig_se("rumor"))`) and the three corrections by `r sprintf("%.3f", bz_orig_est("rumor_nonpartisan"))`, `r sprintf("%.3f", bz_orig_est("rumor_republican"))`, and `r sprintf("%.3f", bz_orig_est("rumor_democrat"))` (SEs near `r sprintf("%.2f", mean(bz_orig$std.error[bz_orig$inquiry != "rumor"]))`), each about three standard errors from zero. The Lucid Republican effect is `r sprintf("%.3f", abs(bz_gap))` smaller in magnitude than the original's, a gap of `r sprintf("%.1f", abs(bz_gap) / bz_gap_se)` standard errors of the difference between two independent samples.
+
+### Diagnosis
+
+The Lucid corrections are smaller than the original sample's. The diagnosis asks what a sample of this size could have detected. The ex ante models hypothesize one effect for all four arms, in the direction a correction is meant to move belief, from zero to -0.2 on the three-point scale. The original sample's corrections (-0.17 to -0.19) sit between the last two grid points, and the largest Lucid effect (-0.077) between the third and fourth. The two lines in each panel of the figure are two estimators of that panel's inquiry, the published regression (labelled DIM) and Lin's, not two inquiries.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect each of the four effects against the control, by the hypothesized effect (the same for all four arms, negative as a correction is meant to move belief). One panel per inquiry; the lines are the two estimators of that inquiry (DIM, the published regression, and Lin), which sit on each other. Dotted lines mark 0.05 and 0.8."
+power_plot(bz_study, x = "effect", x_label = "Hypothesized effect on belief in the rumor")
+```
+
+At N = `r comma(bz_n)` the design's size is right: under the sharp null the four effect estimates reject at `r str_flatten(sprintf("%.3f", range(filter(bz_null, str_ends(estimator, "DIM"))$power)), " to ")` and cover their estimands at `r str_flatten(sprintf("%.3f", range(filter(bz_null, str_ends(estimator, "DIM"))$coverage)), " to ")` (the nonpartisan correction's cell is the lowest in 500 simulations, and the redesign below reruns the zero-effect model at 2,000 simulations, which puts every rejection rate and coverage within `r sprintf("%.3f", max(abs(filter(bz_recheck, abs(share - 0.2) < 1e-9)$power - 0.05), abs(filter(bz_recheck, abs(share - 0.2) < 1e-9)$coverage - 0.95)))` of nominal). Power is poor for an effect of the size the Lucid sample found: `r sprintf("%.2f", bz_diag("Ex ante, effect = -0.05, slope = 0", "rumor_republican")$power)` at -0.05 and `r sprintf("%.2f", bz_diag("Ex ante, effect = -0.1, slope = 0", "rumor_republican")$power)` at -0.1 for the Republican correction, against `r sprintf("%.2f", bz_diag("Ex ante, effect = -0.15, slope = 0", "rumor_republican")$power)` at -0.15 and `r sprintf("%.2f", bz_diag("Ex ante, effect = -0.2, slope = 0", "rumor_republican")$power)` at -0.2. The experiment would have detected an effect like the original sample's almost surely, so the null results are informative about large effects and uninformative about small ones: the standard errors, near `r sprintf("%.3f", mean(bz_real$declared_se))`, leave a 95 percent interval for the Republican correction that runs from `r sprintf("%.2f", bz_est("rumor_republican") - 1.96 * bz_se("rumor_republican"))` to `r sprintf("%.2f", bz_est("rumor_republican") + 1.96 * bz_se("rumor_republican"))`.
+
+The published estimator relies only on random assignment, so the ex post models cannot catch it out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, for the three-category answer under each of the five conditions. The figures plot each respondent's belief under the control against the belief under each condition in each model (400 respondents per panel); the dashed line is no effect. Points sit on -1, 0, and 1, so they are jittered.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The outcome has three categories, so every model draws -1, 0, or 1. The deposit has one covariate, `position`, so the copula and forest models' heterogeneity is mostly the residual: rho = 0 draws each respondent's beliefs under the five conditions independently given `position`, and rho = 1 keeps a respondent's rank. The ex ante models move all four non-control arms by the same amount, which is not the data (the rumor alone and the nonpartisan correction barely move belief), so they trace out power and size rather than describe the Lucid effects.
+
+The table counts potential outcomes off their support (anything other than -1, 0, or 1) in every model.
+
+```{r}
+read_csv(file.path(bz_out, "support_check.csv"), show_col_types = FALSE) |>
+  summarize(`Models checked` = n(), `Off the support` = sum(off_support)) |>
+  gt() |>
+  fmt_integer(everything()) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each condition's observed distribution (`output/fidelity_check.csv`). For each ex post model, the imputed beliefs of the respondents outside a condition are compared with that condition's observed beliefs: the standard deviation ratios run from `r sprintf("%.2f", bz_fid_ratio[1])` to `r sprintf("%.2f", bz_fid_ratio[2])` and the mean gaps are at most `r sprintf("%.3f", bz_fid_gap)`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(bz_study, control = "Y_Z_control", treated = "Y_Z_rumor_republican", axis_label = "Belief", jitter = 0.08, ncol = 4)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(bz_study, control = "Y_Z_control", treated = "Y_Z_rumor_democrat", axis_label = "Belief", jitter = 0.08, ncol = 4)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+ex_post_plot(bz_study)
+```
+
+Coverage is `r bz_post_cov` under the ex post models and `r bz_ante_cov` under the ex ante models, and the largest bias is `r sprintf("%.3f", bz_max_bias)`, so the published estimator is sound and its standard errors are right. The ex post models fill in effects from a single noisy sample, so the estimands move with them: the Republican correction's effect is `r sprintf("%.3f", bz_diag("Copula OLS, rho = 0", "rumor_republican")$estimand)` under Copula OLS, rho = 0, against `r sprintf("%.3f", bz_est("rumor_republican"))` observed, and its power there is `r sprintf("%.2f", bz_diag("Copula OLS, rho = 0", "rumor_republican")$power)`. Lin's estimator adjusting for `position` has the same standard deviation as the unadjusted regression (`r sprintf("%.3f", bz_diag("Sharp null", "rumor_republican", "Lin")$sd)` against `r sprintf("%.3f", bz_diag("Sharp null", "rumor_republican", "DIM")$sd)` for the Republican correction under the sharp null), as it must when the covariate predicts nothing, so the published estimator is enough.
+
+```{r}
+diagnosand_table(bz_study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(bz_study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(bz_study)
+```
+
+</details>
+
+### Redesign
+
+The experiment a follow-up would run is the paper's own, on a new convenience sample, and the question is how many respondents it needs to detect a correction effect as small as the Lucid sample found. The variations keep all four inquiries and hold four models fixed: the ex ante effects of -0.05 (near the Republican correction's observed effect, and the Lucid sample's order of magnitude) and -0.1, the zero-effect model, which traces out size, and Copula OLS at rho = 0, a heterogeneous-effects ex post model that checks the standard errors. Both compared estimators rely only on random assignment, so no ex post model is chosen to break an assumption. The variations change one thing at a time from the design as run (`r comma(bz_n)` respondents, one fifth to each condition): the number of respondents (1,000, 2,000, 3,504, 7,000, 14,000, and 28,000) and the share assigned to the control (0.1 and 0.35; the four other conditions split the rest). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement. The as-run assignment (independent draws) is defined for any N, so the baseline is the design as run. Untested: blocking and covariate adjustment (the deposit has no pre-treatment covariate), dropping a condition (each correction arm answers its own inquiry, so none is a nuisance arm), and the correction-against-rumor contrasts.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Power to detect each correction's effect against the control, by the number of respondents (log scale), when the effect is -0.05 (left panel) or -0.1 (right panel), under the ex ante models. The lines are the four inquiries. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  bz_variations |>
+  filter(abs(share - 0.2) < 1e-9, method == "DIM", model %in% c("Ex ante, effect = -0.05, slope = 0", "Ex ante, effect = -0.1, slope = 0")) |>
+  mutate(Effect = str_c(if_else(effect == -0.05, "a, ", "b, "), effect), method = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "Effect", base_size = 10)
+```
+
+A sample of the paper's size detects an effect of -0.1 with power `r sprintf("%.2f", min(filter(bz_variations, model == "Ex ante, effect = -0.1, slope = 0", n == 3504, abs(share - 0.2) < 1e-9, method == "DIM")$power))` to `r sprintf("%.2f", max(filter(bz_variations, model == "Ex ante, effect = -0.1, slope = 0", n == 3504, abs(share - 0.2) < 1e-9, method == "DIM")$power))` across the four inquiries, and it takes `r comma(bz_plan("-0.1", "rumor_republican")$n)` respondents to pass 0.8 (`r sprintf("%.2f", bz_plan("-0.1", "rumor_republican")$power)` for the Republican correction, against `r sprintf("%.2f", bz_plan("-0.1", "rumor_republican")$prev_power)` at `r comma(bz_plan("-0.1", "rumor_republican")$prev_n)`; the other three inquiries first pass at the same size). An effect of -0.05 needs `r comma(bz_plan("-0.05", "rumor_republican")$n)` (`r sprintf("%.2f", bz_plan("-0.05", "rumor_republican")$power)`, against `r sprintf("%.2f", bz_plan("-0.05", "rumor_republican")$prev_power)` at `r comma(bz_plan("-0.05", "rumor_republican")$prev_n)`; again the same grid size for all four inquiries). Under the heterogeneous Copula OLS model, at rho = 0, the Republican correction's realized effect is `r sprintf("%.3f", bz_at("Copula OLS, rho = 0", "rumor_republican", 3504)$mean_estimand)` and power is `r sprintf("%.2f", bz_at("Copula OLS, rho = 0", "rumor_republican", 3504)$power)` at 3,504, `r sprintf("%.2f", bz_at("Copula OLS, rho = 0", "rumor_republican", 14000)$power)` at 14,000, and `r sprintf("%.2f", bz_at("Copula OLS, rho = 0", "rumor_republican", 28000)$power)` at 28,000. The size is right: `r bz_recheck_text` (a cell below nominal coverage in the first 500 simulations was rerun with 2,000, as the guide requires).
+
+The estimators do not differ: Lin's estimator adjusting for `position` has the same standard deviation as the unadjusted regression at every N, within `r sprintf("%.0f", bz_lin_dev)` percent in every model and inquiry, as it must when the covariate predicts nothing. Allocation is worth a small change: with four effects each estimated against the control, the variance-minimizing control share is one third (twice each correction arm's share), and moving the control from 0.2 to 0.35 lowers the average standard deviation of the four estimates by `r sprintf("%.0f", 100 * (1 - bz_share_sd(0.35) / bz_share_sd(0.2)))` percent, while a control share of 0.1 raises it by `r sprintf("%.0f", 100 * (bz_share_sd(0.1) / bz_share_sd(0.2) - 1))` percent (both under the ex ante model with an effect of -0.05, at 3,504 respondents).
+
+<details><summary>All variations</summary>
+
+```{r}
+bz_variations |>
+  filter(model %in% c("Ex ante, effect = -0.05, slope = 0", "Copula OLS, rho = 0")) |>
+  arrange(inquiry, model, method, n, share) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Control share` = share, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Control share`, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The Berinsky experiment is a large-effect design that met a small effect. Its minimum detectable effect at `r comma(bz_n)` respondents is `r sprintf("%.2f", mean(filter(bz_mde, n == 3504)$mde))` on the three-point scale (2.8 times the standard deviation of the estimates, under the ex ante model with an effect of -0.05), below the original sample's corrections (-0.17 to -0.19), and an effect of -0.15 was detectable here with power `r sprintf("%.2f", min(filter(bz_diagnosands, design == "Ex ante, effect = -0.15, slope = 0", str_ends(estimator, "DIM"))$power))` or more, which is why the null Lucid corrections are informative about large effects. A follow-up that wants to tell whether corrections have any effect of the size the Lucid sample hints at (-0.05 to -0.1) needs `r comma(bz_plan("-0.1", "rumor_republican")$n)` respondents for -0.1 and `r comma(bz_plan("-0.05", "rumor_republican")$n)` for -0.05, the first simulated sizes at which power passes 0.8 (the normal approximation puts the crossings near `r comma(bz_n_for(0.1))` and `r comma(bz_n_for(0.05))`); where the approximation and the simulated power give different sizes, the simulated power is the one to plan on. It should give about a third of the sample to the control, and it need not collect a pre-treatment covariate for adjustment unless one predicts belief in the rumor, which the deposit cannot say.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in points on the three-point scale, by number of respondents (log scale), under the ex ante model with an effect of -0.05. One line per inquiry (the four effects against the control, which share a minimum detectable effect to within sampling error). The dotted line marks the design as run."
+gg_df <- bz_mde
+mde_plot(gg_df, as_run = 3504, y_label = "Minimum detectable effect (scale points)")
+```
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(bz_study, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(bz_study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(bz_study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(bz_study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The data are the maintained reproduction's `HealthRumorsReplicationStacked.RData` (`~/git_projects/active_maintenance/coppock_mcclellan_2019/`; the Dataverse deposit is doi:10.7910/DVN/DDWWJW). The archive's README calls the regressions Table 8, but the published article prints no such table (the estimates reach print in standardized form as the Berinsky panel of Figure 2), so the published numbers checked here are the maintained rewrite's. The original sample is stacked under `survey == "ssi"` (1,593 respondents with an arm and 105 with none): the article calls it a Survey Sampling International sample, the online appendix section 2.5.1 calls it MTurk, and the data object agrees with the article. The inventory row gave the assignment as unknown; it is recorded here as independent draws, decided from the arm sizes. The original sample, the second outcome in the file (`Y_euthanasia`, not part of the published regression), the correction-against-rumor contrasts, and the paper's standardized scale (Figure 2) are not declared.

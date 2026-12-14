@@ -1,0 +1,10 @@
+term,inquiry,estimate,std.error,p.value,conf.low,conf.high,estimator
+correlation,correlation,0.949412223600586,NA,NA,NA,NA,Pearson correlation of estimates (the paper's)
+b,b,0.8050782535418769,0.09397789108924544,NA,0.5639635170609847,0.938817101285225,"Moments net of error covariance, group bootstrap"
+reverse_slope,reverse_slope,0.8226261456489581,0.2545051463194615,NA,0.670992024565489,1.0679083582975162,"Moments net of error covariance, group bootstrap"
+sd_ratio,sd_ratio,0.8138049033134102,0.07069449989639429,NA,0.6578495844587968,0.9724617741072301,"Moments net of error covariance, group bootstrap"
+correlation,correlation,0.9892767299189245,0.08669037050150101,NA,0.760133825527621,1.0197443523096628,"Moments net of error covariance, group bootstrap"
+sigma_delta,sigma_delta,0.012913378467574451,0.007547241176515269,NA,0,0.021562437108404383,"Moments net of error covariance, group bootstrap"
+b,b,0.802306954482699,0.041837537315236706,NA,0.7250568724228267,0.8795570365425712,Deming
+b,b,0.7824574101239179,0.03263209834618546,NA,0.7158137744801901,0.8491010457676457,OLS
+share_different,share_different,0.1875,NA,NA,NA,NA,Share significantly different

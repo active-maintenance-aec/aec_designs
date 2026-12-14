@@ -1,0 +1,11 @@
+design,off_support
+Sharp null,0
+"Additive probit, rho = 1",0
+"Additive probit, rho = 0",0
+"Additive probit with profile deviations, rho = 1",0
+"Ex ante, one best profile, effect = 0",0
+"Ex ante, one best profile, effect = 0.05",0
+"Ex ante, one best profile, effect = 0.1",0
+"Ex ante, one best profile, effect = 0.2",0
+"Ex ante, additive at half the fitted effects",0
+"Ex ante, additive at twice the fitted effects",0

@@ -1,0 +1,545 @@
+cell,wave_a,effect_a,wave_b,effect_b,covariance
+Chong and Druckman (2010): Original Study,w1,Six anti-Patriot Act statements,w1,Six anti-Patriot Act statements,0.012615567707871651
+Chong and Druckman (2010): Original Study,w1,Six anti-Patriot Act statements,w1,Six pro-Patriot Act statements,0.010217984436331415
+Chong and Druckman (2010): Original Study,w1,Six anti-Patriot Act statements,w2,Six anti-Patriot Act statements,0.0090204856676702
+Chong and Druckman (2010): Original Study,w1,Six anti-Patriot Act statements,w2,Six pro-Patriot Act statements,0.007895532264194568
+Chong and Druckman (2010): Original Study,w1,Six pro-Patriot Act statements,w1,Six anti-Patriot Act statements,0.010217984436331415
+Chong and Druckman (2010): Original Study,w1,Six pro-Patriot Act statements,w1,Six pro-Patriot Act statements,0.012251283649460246
+Chong and Druckman (2010): Original Study,w1,Six pro-Patriot Act statements,w2,Six anti-Patriot Act statements,0.007734901644598818
+Chong and Druckman (2010): Original Study,w1,Six pro-Patriot Act statements,w2,Six pro-Patriot Act statements,0.00912331853863315
+Chong and Druckman (2010): Original Study,w2,Six anti-Patriot Act statements,w1,Six anti-Patriot Act statements,0.0090204856676702
+Chong and Druckman (2010): Original Study,w2,Six anti-Patriot Act statements,w1,Six pro-Patriot Act statements,0.007734901644598818
+Chong and Druckman (2010): Original Study,w2,Six anti-Patriot Act statements,w2,Six anti-Patriot Act statements,0.014187503681429391
+Chong and Druckman (2010): Original Study,w2,Six anti-Patriot Act statements,w2,Six pro-Patriot Act statements,0.011888156829912797
+Chong and Druckman (2010): Original Study,w2,Six pro-Patriot Act statements,w1,Six anti-Patriot Act statements,0.007895532264194568
+Chong and Druckman (2010): Original Study,w2,Six pro-Patriot Act statements,w1,Six pro-Patriot Act statements,0.00912331853863315
+Chong and Druckman (2010): Original Study,w2,Six pro-Patriot Act statements,w2,Six anti-Patriot Act statements,0.011888156829912797
+Chong and Druckman (2010): Original Study,w2,Six pro-Patriot Act statements,w2,Six pro-Patriot Act statements,0.014482566741864707
+Chong and Druckman (2010): MTurk,w1,Six anti-Patriot Act statements,w1,Six anti-Patriot Act statements,0.01407806488022328
+Chong and Druckman (2010): MTurk,w1,Six anti-Patriot Act statements,w1,Six pro-Patriot Act statements,0.012425181585284169
+Chong and Druckman (2010): MTurk,w1,Six anti-Patriot Act statements,w2,Six anti-Patriot Act statements,0.012309125206780132
+Chong and Druckman (2010): MTurk,w1,Six anti-Patriot Act statements,w2,Six pro-Patriot Act statements,0.011082471770704988
+Chong and Druckman (2010): MTurk,w1,Six pro-Patriot Act statements,w1,Six anti-Patriot Act statements,0.012425181585284169
+Chong and Druckman (2010): MTurk,w1,Six pro-Patriot Act statements,w1,Six pro-Patriot Act statements,0.014789903003454284
+Chong and Druckman (2010): MTurk,w1,Six pro-Patriot Act statements,w2,Six anti-Patriot Act statements,0.01123217698041904
+Chong and Druckman (2010): MTurk,w1,Six pro-Patriot Act statements,w2,Six pro-Patriot Act statements,0.012718562107435055
+Chong and Druckman (2010): MTurk,w2,Six anti-Patriot Act statements,w1,Six anti-Patriot Act statements,0.012309125206780132
+Chong and Druckman (2010): MTurk,w2,Six anti-Patriot Act statements,w1,Six pro-Patriot Act statements,0.01123217698041904
+Chong and Druckman (2010): MTurk,w2,Six anti-Patriot Act statements,w2,Six anti-Patriot Act statements,0.01539273748768836
+Chong and Druckman (2010): MTurk,w2,Six anti-Patriot Act statements,w2,Six pro-Patriot Act statements,0.013451227673518957
+Chong and Druckman (2010): MTurk,w2,Six pro-Patriot Act statements,w1,Six anti-Patriot Act statements,0.011082471770704988
+Chong and Druckman (2010): MTurk,w2,Six pro-Patriot Act statements,w1,Six pro-Patriot Act statements,0.012718562107435055
+Chong and Druckman (2010): MTurk,w2,Six pro-Patriot Act statements,w2,Six anti-Patriot Act statements,0.013451227673518957
+Chong and Druckman (2010): MTurk,w2,Six pro-Patriot Act statements,w2,Six pro-Patriot Act statements,0.015398540456762493
+Hiscox (2006): MTurk,w1,Expert cue,w1,Expert cue,0.0020509925592991727
+Hiscox (2006): MTurk,w1,Expert cue,w1,Negative frame,9.142674655759904e-5
+Hiscox (2006): MTurk,w1,Expert cue,w1,Positive frame,-1.2183961986358242e-4
+Hiscox (2006): MTurk,w1,Expert cue,w2,Expert cue,0.0011425755019462886
+Hiscox (2006): MTurk,w1,Expert cue,w2,Negative frame,9.240073462601045e-5
+Hiscox (2006): MTurk,w1,Expert cue,w2,Positive frame,-9.712064634595262e-5
+Hiscox (2006): MTurk,w1,Negative frame,w1,Expert cue,9.142674655759904e-5
+Hiscox (2006): MTurk,w1,Negative frame,w1,Negative frame,0.0029202602412921916
+Hiscox (2006): MTurk,w1,Negative frame,w1,Positive frame,0.001141552214494811
+Hiscox (2006): MTurk,w1,Negative frame,w2,Expert cue,1.2200415331819845e-4
+Hiscox (2006): MTurk,w1,Negative frame,w2,Negative frame,0.0016582422340199532
+Hiscox (2006): MTurk,w1,Negative frame,w2,Positive frame,7.359379716395396e-4
+Hiscox (2006): MTurk,w1,Positive frame,w1,Expert cue,-1.2183961986358242e-4
+Hiscox (2006): MTurk,w1,Positive frame,w1,Negative frame,0.001141552214494811
+Hiscox (2006): MTurk,w1,Positive frame,w1,Positive frame,0.002903490246456575
+Hiscox (2006): MTurk,w1,Positive frame,w2,Expert cue,-2.521965530060197e-5
+Hiscox (2006): MTurk,w1,Positive frame,w2,Negative frame,6.974596346068211e-4
+Hiscox (2006): MTurk,w1,Positive frame,w2,Positive frame,0.0017945375732543872
+Hiscox (2006): MTurk,w2,Expert cue,w1,Expert cue,0.0011425755019462886
+Hiscox (2006): MTurk,w2,Expert cue,w1,Negative frame,1.2200415331819845e-4
+Hiscox (2006): MTurk,w2,Expert cue,w1,Positive frame,-2.521965530060197e-5
+Hiscox (2006): MTurk,w2,Expert cue,w2,Expert cue,0.0022358326847026046
+Hiscox (2006): MTurk,w2,Expert cue,w2,Negative frame,1.7222262308965407e-4
+Hiscox (2006): MTurk,w2,Expert cue,w2,Positive frame,-8.97894960535e-5
+Hiscox (2006): MTurk,w2,Negative frame,w1,Expert cue,9.240073462601045e-5
+Hiscox (2006): MTurk,w2,Negative frame,w1,Negative frame,0.0016582422340199532
+Hiscox (2006): MTurk,w2,Negative frame,w1,Positive frame,6.974596346068211e-4
+Hiscox (2006): MTurk,w2,Negative frame,w2,Expert cue,1.7222262308965407e-4
+Hiscox (2006): MTurk,w2,Negative frame,w2,Negative frame,0.0033379073353344535
+Hiscox (2006): MTurk,w2,Negative frame,w2,Positive frame,0.0013558540742317573
+Hiscox (2006): MTurk,w2,Positive frame,w1,Expert cue,-9.712064634595262e-5
+Hiscox (2006): MTurk,w2,Positive frame,w1,Negative frame,7.359379716395396e-4
+Hiscox (2006): MTurk,w2,Positive frame,w1,Positive frame,0.0017945375732543872
+Hiscox (2006): MTurk,w2,Positive frame,w2,Expert cue,-8.97894960535e-5
+Hiscox (2006): MTurk,w2,Positive frame,w2,Negative frame,0.0013558540742317573
+Hiscox (2006): MTurk,w2,Positive frame,w2,Positive frame,0.0033046885075470565
+Hiscox (2006): GfK,w1,Expert cue,w1,Expert cue,0.0034066368892157997
+Hiscox (2006): GfK,w1,Expert cue,w1,Negative frame,-1.0688943206202185e-4
+Hiscox (2006): GfK,w1,Expert cue,w1,Positive frame,2.7884826236868907e-5
+Hiscox (2006): GfK,w1,Expert cue,w2,Expert cue,0.0019154871234468485
+Hiscox (2006): GfK,w1,Expert cue,w2,Negative frame,-1.1103682850278889e-4
+Hiscox (2006): GfK,w1,Expert cue,w2,Positive frame,7.680146518724887e-5
+Hiscox (2006): GfK,w1,Negative frame,w1,Expert cue,-1.0688943206202185e-4
+Hiscox (2006): GfK,w1,Negative frame,w1,Negative frame,0.005388597626379614
+Hiscox (2006): GfK,w1,Negative frame,w1,Positive frame,0.002326179438020485
+Hiscox (2006): GfK,w1,Negative frame,w2,Expert cue,-6.084041645177721e-5
+Hiscox (2006): GfK,w1,Negative frame,w2,Negative frame,0.0028174769839614806
+Hiscox (2006): GfK,w1,Negative frame,w2,Positive frame,0.0014530526971190732
+Hiscox (2006): GfK,w1,Positive frame,w1,Expert cue,2.7884826236868907e-5
+Hiscox (2006): GfK,w1,Positive frame,w1,Negative frame,0.002326179438020485
+Hiscox (2006): GfK,w1,Positive frame,w1,Positive frame,0.004599154352914412
+Hiscox (2006): GfK,w1,Positive frame,w2,Expert cue,1.9937462802551266e-4
+Hiscox (2006): GfK,w1,Positive frame,w2,Negative frame,0.001257576725816862
+Hiscox (2006): GfK,w1,Positive frame,w2,Positive frame,0.002872469198052878
+Hiscox (2006): GfK,w2,Expert cue,w1,Expert cue,0.0019154871234468485
+Hiscox (2006): GfK,w2,Expert cue,w1,Negative frame,-6.084041645177721e-5
+Hiscox (2006): GfK,w2,Expert cue,w1,Positive frame,1.9937462802551266e-4
+Hiscox (2006): GfK,w2,Expert cue,w2,Expert cue,0.003656284201359099
+Hiscox (2006): GfK,w2,Expert cue,w2,Negative frame,-4.4879175018125435e-5
+Hiscox (2006): GfK,w2,Expert cue,w2,Positive frame,2.4036715146393732e-05
+Hiscox (2006): GfK,w2,Negative frame,w1,Expert cue,-1.1103682850278889e-4
+Hiscox (2006): GfK,w2,Negative frame,w1,Negative frame,0.0028174769839614806
+Hiscox (2006): GfK,w2,Negative frame,w1,Positive frame,0.001257576725816862
+Hiscox (2006): GfK,w2,Negative frame,w2,Expert cue,-4.4879175018125435e-5
+Hiscox (2006): GfK,w2,Negative frame,w2,Negative frame,0.005070634761654787
+Hiscox (2006): GfK,w2,Negative frame,w2,Positive frame,0.0024545385641252596
+Hiscox (2006): GfK,w2,Positive frame,w1,Expert cue,7.680146518724887e-5
+Hiscox (2006): GfK,w2,Positive frame,w1,Negative frame,0.0014530526971190732
+Hiscox (2006): GfK,w2,Positive frame,w1,Positive frame,0.002872469198052878
+Hiscox (2006): GfK,w2,Positive frame,w2,Expert cue,2.4036715146393732e-05
+Hiscox (2006): GfK,w2,Positive frame,w2,Negative frame,0.0024545385641252596
+Hiscox (2006): GfK,w2,Positive frame,w2,Positive frame,0.005389260176893683
+"Brader, Valentino, and Suhay (2008): MTurk",w1,Negative article,w1,Negative article,0.004032205544641447
+"Brader, Valentino, and Suhay (2008): MTurk",w1,Negative article,w1,Positive article,0.0024438664319655083
+"Brader, Valentino, and Suhay (2008): MTurk",w1,Negative article,w2,Negative article,0.0026676899144245977
+"Brader, Valentino, and Suhay (2008): MTurk",w1,Negative article,w2,Positive article,0.0016916794037576093
+"Brader, Valentino, and Suhay (2008): MTurk",w1,Positive article,w1,Negative article,0.0024438664319655083
+"Brader, Valentino, and Suhay (2008): MTurk",w1,Positive article,w1,Positive article,0.0036868329858043376
+"Brader, Valentino, and Suhay (2008): MTurk",w1,Positive article,w2,Negative article,0.0017564395356165158
+"Brader, Valentino, and Suhay (2008): MTurk",w1,Positive article,w2,Positive article,0.0025638903280201224
+"Brader, Valentino, and Suhay (2008): MTurk",w2,Negative article,w1,Negative article,0.0026676899144245977
+"Brader, Valentino, and Suhay (2008): MTurk",w2,Negative article,w1,Positive article,0.0017564395356165158
+"Brader, Valentino, and Suhay (2008): MTurk",w2,Negative article,w2,Negative article,0.004202527239904782
+"Brader, Valentino, and Suhay (2008): MTurk",w2,Negative article,w2,Positive article,0.0028028901747157073
+"Brader, Valentino, and Suhay (2008): MTurk",w2,Positive article,w1,Negative article,0.0016916794037576093
+"Brader, Valentino, and Suhay (2008): MTurk",w2,Positive article,w1,Positive article,0.0025638903280201224
+"Brader, Valentino, and Suhay (2008): MTurk",w2,Positive article,w2,Negative article,0.0028028901747157073
+"Brader, Valentino, and Suhay (2008): MTurk",w2,Positive article,w2,Positive article,0.003933729197287633
+Johnston and Ballard (2016): MTurk,w1,Immigration,w1,Immigration,0.0018388805823336732
+Johnston and Ballard (2016): MTurk,w1,Immigration,w1,Health Care,5.511767518002618e-5
+Johnston and Ballard (2016): MTurk,w1,Immigration,w1,Trade with China,4.173717164750268e-5
+Johnston and Ballard (2016): MTurk,w1,Immigration,w1,Tax Cut,-2.7755653845287325e-7
+Johnston and Ballard (2016): MTurk,w1,Immigration,w1,Gold Standard,4.1143081797744124e-5
+Johnston and Ballard (2016): MTurk,w1,Immigration,w2,Immigration,8.547507019079841e-4
+Johnston and Ballard (2016): MTurk,w1,Immigration,w2,Health Care,6.811869986021271e-5
+Johnston and Ballard (2016): MTurk,w1,Immigration,w2,Trade with China,3.3044095328845878e-6
+Johnston and Ballard (2016): MTurk,w1,Immigration,w2,Tax Cut,1.8288215837494228e-5
+Johnston and Ballard (2016): MTurk,w1,Immigration,w2,Gold Standard,-1.892422217299532e-6
+Johnston and Ballard (2016): MTurk,w1,Health Care,w1,Immigration,5.511767518002618e-5
+Johnston and Ballard (2016): MTurk,w1,Health Care,w1,Health Care,0.0016540945548326165
+Johnston and Ballard (2016): MTurk,w1,Health Care,w1,Trade with China,1.5437599238916284e-4
+Johnston and Ballard (2016): MTurk,w1,Health Care,w1,Tax Cut,1.6297126933933077e-5
+Johnston and Ballard (2016): MTurk,w1,Health Care,w1,Gold Standard,-5.081774488278843e-5
+Johnston and Ballard (2016): MTurk,w1,Health Care,w2,Immigration,8.342513881692574e-5
+Johnston and Ballard (2016): MTurk,w1,Health Care,w2,Health Care,4.334685159871087e-4
+Johnston and Ballard (2016): MTurk,w1,Health Care,w2,Trade with China,1.1393749693049616e-4
+Johnston and Ballard (2016): MTurk,w1,Health Care,w2,Tax Cut,4.666327553457341e-5
+Johnston and Ballard (2016): MTurk,w1,Health Care,w2,Gold Standard,-7.495567815212513e-6
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w1,Immigration,4.173717164750268e-5
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w1,Health Care,1.5437599238916284e-4
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w1,Trade with China,0.0017883385166444438
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w1,Tax Cut,9.576297331386524e-5
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w1,Gold Standard,1.7213296987545483e-5
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w2,Immigration,6.953196572456844e-7
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w2,Health Care,1.2992102168959854e-4
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w2,Trade with China,9.554297321695682e-4
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w2,Tax Cut,3.553064734007599e-5
+Johnston and Ballard (2016): MTurk,w1,Trade with China,w2,Gold Standard,-1.2851897669805858e-4
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w1,Immigration,-2.7755653845287325e-7
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w1,Health Care,1.6297126933933077e-5
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w1,Trade with China,9.576297331386524e-5
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w1,Tax Cut,0.0017576797492170684
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w1,Gold Standard,9.747589505671279e-5
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w2,Immigration,-6.49175383087274e-6
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w2,Health Care,4.127294370277523e-5
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w2,Trade with China,1.0285363785924101e-4
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w2,Tax Cut,5.726325832757667e-4
+Johnston and Ballard (2016): MTurk,w1,Tax Cut,w2,Gold Standard,6.631358963121726e-5
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w1,Immigration,4.1143081797744124e-5
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w1,Health Care,-5.081774488278843e-5
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w1,Trade with China,1.7213296987545483e-5
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w1,Tax Cut,9.747589505671279e-5
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w1,Gold Standard,0.0018357562405639945
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w2,Immigration,-7.121869583891276e-5
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w2,Health Care,-6.586125942900334e-5
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w2,Trade with China,3.93956718157502e-6
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w2,Tax Cut,3.973571490505504e-6
+Johnston and Ballard (2016): MTurk,w1,Gold Standard,w2,Gold Standard,7.882275402632227e-4
+Johnston and Ballard (2016): MTurk,w2,Immigration,w1,Immigration,8.547507019079841e-4
+Johnston and Ballard (2016): MTurk,w2,Immigration,w1,Health Care,8.342513881692574e-5
+Johnston and Ballard (2016): MTurk,w2,Immigration,w1,Trade with China,6.953196572456844e-7
+Johnston and Ballard (2016): MTurk,w2,Immigration,w1,Tax Cut,-6.49175383087274e-6
+Johnston and Ballard (2016): MTurk,w2,Immigration,w1,Gold Standard,-7.121869583891276e-5
+Johnston and Ballard (2016): MTurk,w2,Immigration,w2,Immigration,0.0016492520999491658
+Johnston and Ballard (2016): MTurk,w2,Immigration,w2,Health Care,1.914303444361924e-6
+Johnston and Ballard (2016): MTurk,w2,Immigration,w2,Trade with China,-2.005431917452552e-5
+Johnston and Ballard (2016): MTurk,w2,Immigration,w2,Tax Cut,-6.43369438048508e-6
+Johnston and Ballard (2016): MTurk,w2,Immigration,w2,Gold Standard,5.457927573531071e-6
+Johnston and Ballard (2016): MTurk,w2,Health Care,w1,Immigration,6.811869986021271e-5
+Johnston and Ballard (2016): MTurk,w2,Health Care,w1,Health Care,4.334685159871087e-4
+Johnston and Ballard (2016): MTurk,w2,Health Care,w1,Trade with China,1.2992102168959854e-4
+Johnston and Ballard (2016): MTurk,w2,Health Care,w1,Tax Cut,4.127294370277523e-5
+Johnston and Ballard (2016): MTurk,w2,Health Care,w1,Gold Standard,-6.586125942900334e-5
+Johnston and Ballard (2016): MTurk,w2,Health Care,w2,Immigration,1.914303444361924e-6
+Johnston and Ballard (2016): MTurk,w2,Health Care,w2,Health Care,0.00171579383048962
+Johnston and Ballard (2016): MTurk,w2,Health Care,w2,Trade with China,6.621967744559247e-5
+Johnston and Ballard (2016): MTurk,w2,Health Care,w2,Tax Cut,1.2155028250611866e-4
+Johnston and Ballard (2016): MTurk,w2,Health Care,w2,Gold Standard,-7.299084120939385e-5
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w1,Immigration,3.3044095328845878e-6
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w1,Health Care,1.1393749693049616e-4
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w1,Trade with China,9.554297321695682e-4
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w1,Tax Cut,1.0285363785924101e-4
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w1,Gold Standard,3.93956718157502e-6
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w2,Immigration,-2.005431917452552e-5
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w2,Health Care,6.621967744559247e-5
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w2,Trade with China,0.001710787303962266
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w2,Tax Cut,2.677574949665911e-5
+Johnston and Ballard (2016): MTurk,w2,Trade with China,w2,Gold Standard,-9.617248582307543e-5
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w1,Immigration,1.8288215837494228e-5
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w1,Health Care,4.666327553457341e-5
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w1,Trade with China,3.553064734007599e-5
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w1,Tax Cut,5.726325832757667e-4
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w1,Gold Standard,3.973571490505504e-6
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w2,Immigration,-6.43369438048508e-6
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w2,Health Care,1.2155028250611866e-4
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w2,Trade with China,2.677574949665911e-5
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w2,Tax Cut,0.0017162185376396412
+Johnston and Ballard (2016): MTurk,w2,Tax Cut,w2,Gold Standard,1.1476458766442816e-4
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w1,Immigration,-1.892422217299532e-6
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w1,Health Care,-7.495567815212513e-6
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w1,Trade with China,-1.2851897669805858e-4
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w1,Tax Cut,6.631358963121726e-5
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w1,Gold Standard,7.882275402632227e-4
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w2,Immigration,5.457927573531071e-6
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w2,Health Care,-7.299084120939385e-5
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w2,Trade with China,-9.617248582307543e-5
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w2,Tax Cut,1.1476458766442816e-4
+Johnston and Ballard (2016): MTurk,w2,Gold Standard,w2,Gold Standard,0.0017834970363664949
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w1,Amtrak op-ed,0.004638344670410948
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w1,Climate op-ed,5.420007032660606e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w1,Flat tax op-ed,-2.1607915870497542e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w1,Veterans op-ed,-5.293286553365945e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w1,Wallstreet op-ed,6.672407741346446e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w2,Amtrak op-ed,0.002767009189697672
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w2,Climate op-ed,5.320276581678463e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w2,Flat tax op-ed,-1.244125984109555e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w2,Veterans op-ed,-6.283476729721204e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Amtrak op-ed,w2,Wallstreet op-ed,4.0577885306310803e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w1,Amtrak op-ed,5.420007032660606e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w1,Climate op-ed,0.0036850846857222974
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w1,Flat tax op-ed,2.508225854899732e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w1,Veterans op-ed,3.778629538194296e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w1,Wallstreet op-ed,4.999607020742227e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w2,Amtrak op-ed,4.881085807400266e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w2,Climate op-ed,0.0026761193705093574
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w2,Flat tax op-ed,6.335940338489278e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w2,Veterans op-ed,-6.422666371303938e-6
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Climate op-ed,w2,Wallstreet op-ed,3.1672595047693876e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w1,Amtrak op-ed,-2.1607915870497542e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w1,Climate op-ed,2.508225854899732e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w1,Flat tax op-ed,0.004062662925486751
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w1,Veterans op-ed,-9.227029421820065e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w1,Wallstreet op-ed,3.59529350721436e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w2,Amtrak op-ed,-2.780971690503891e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w2,Climate op-ed,1.7553072753020217e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w2,Flat tax op-ed,0.0025695993714335017
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w2,Veterans op-ed,8.186910390599153e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Flat tax op-ed,w2,Wallstreet op-ed,-4.145497614127707e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w1,Amtrak op-ed,-5.293286553365945e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w1,Climate op-ed,3.778629538194296e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w1,Flat tax op-ed,-9.227029421820065e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w1,Veterans op-ed,0.004285355839204364
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w1,Wallstreet op-ed,-3.1267509796564547e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w2,Amtrak op-ed,-2.7547838421841154e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w2,Climate op-ed,1.5125366843172872e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w2,Flat tax op-ed,1.8262873035051986e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w2,Veterans op-ed,0.0026564202659084823
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Veterans op-ed,w2,Wallstreet op-ed,-1.555526726797134e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w1,Amtrak op-ed,6.672407741346446e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w1,Climate op-ed,4.999607020742227e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w1,Flat tax op-ed,3.59529350721436e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w1,Veterans op-ed,-3.1267509796564547e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w1,Wallstreet op-ed,0.004666734418989533
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w2,Amtrak op-ed,5.1544646960134e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w2,Climate op-ed,5.009493317094909e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w2,Flat tax op-ed,2.4725096336936954e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w2,Veterans op-ed,-5.5894046707697e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w1,Wallstreet op-ed,w2,Wallstreet op-ed,0.003334472616157768
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w1,Amtrak op-ed,0.002767009189697672
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w1,Climate op-ed,4.881085807400266e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w1,Flat tax op-ed,-2.780971690503891e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w1,Veterans op-ed,-2.7547838421841154e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w1,Wallstreet op-ed,5.1544646960134e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w2,Amtrak op-ed,0.004299018074705471
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w2,Climate op-ed,5.773495758567935e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w2,Flat tax op-ed,-1.0758116180168656e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w2,Veterans op-ed,-3.21132169040504e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Amtrak op-ed,w2,Wallstreet op-ed,2.104062133273092e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w1,Amtrak op-ed,5.320276581678463e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w1,Climate op-ed,0.0026761193705093574
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w1,Flat tax op-ed,1.7553072753020217e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w1,Veterans op-ed,1.5125366843172872e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w1,Wallstreet op-ed,5.009493317094909e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w2,Amtrak op-ed,5.773495758567935e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w2,Climate op-ed,0.0036270699183401844
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w2,Flat tax op-ed,1.1493162726450778e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w2,Veterans op-ed,-2.557284604275377e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Climate op-ed,w2,Wallstreet op-ed,3.566957133514009e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w1,Amtrak op-ed,-1.244125984109555e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w1,Climate op-ed,6.335940338489278e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w1,Flat tax op-ed,0.0025695993714335017
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w1,Veterans op-ed,1.8262873035051986e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w1,Wallstreet op-ed,2.4725096336936954e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w2,Amtrak op-ed,-1.0758116180168656e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w2,Climate op-ed,1.1493162726450778e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w2,Flat tax op-ed,0.004315738294982812
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w2,Veterans op-ed,1.1652638488008737e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Flat tax op-ed,w2,Wallstreet op-ed,1.89083117043833e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w1,Amtrak op-ed,-6.283476729721204e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w1,Climate op-ed,-6.422666371303938e-6
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w1,Flat tax op-ed,8.186910390599153e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w1,Veterans op-ed,0.0026564202659084823
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w1,Wallstreet op-ed,-5.5894046707697e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w2,Amtrak op-ed,-3.21132169040504e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w2,Climate op-ed,-2.557284604275377e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w2,Flat tax op-ed,1.1652638488008737e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w2,Veterans op-ed,0.004260807294101193
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Veterans op-ed,w2,Wallstreet op-ed,-4.385369319813733e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w1,Amtrak op-ed,4.0577885306310803e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w1,Climate op-ed,3.1672595047693876e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w1,Flat tax op-ed,-4.145497614127707e-5
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w1,Veterans op-ed,-1.555526726797134e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w1,Wallstreet op-ed,0.003334472616157768
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w2,Amtrak op-ed,2.104062133273092e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w2,Climate op-ed,3.566957133514009e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w2,Flat tax op-ed,1.89083117043833e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w2,Veterans op-ed,-4.385369319813733e-4
+"Coppock, Ekins, and Kirby (2018): MTurk",w2,Wallstreet op-ed,w2,Wallstreet op-ed,0.004682509512237683
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Amtrak op-ed,w1,Amtrak op-ed,0.007169013846062772
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Amtrak op-ed,w1,Flat tax op-ed,9.210319636003146e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Amtrak op-ed,w1,Veterans op-ed,1.537223535837256e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Amtrak op-ed,w1,Wallstreet op-ed,1.9698920612217586e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Amtrak op-ed,w2,Amtrak op-ed,0.0037237708787676675
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Amtrak op-ed,w2,Flat tax op-ed,2.115469349737649e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Amtrak op-ed,w2,Veterans op-ed,9.87893765520295e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Amtrak op-ed,w2,Wallstreet op-ed,2.702560185413577e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Flat tax op-ed,w1,Amtrak op-ed,9.210319636003146e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Flat tax op-ed,w1,Flat tax op-ed,0.006544552813693011
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Flat tax op-ed,w1,Veterans op-ed,3.3169674483642017e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Flat tax op-ed,w1,Wallstreet op-ed,7.358187736730875e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Flat tax op-ed,w2,Amtrak op-ed,-1.0500388011543822e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Flat tax op-ed,w2,Flat tax op-ed,0.0049312053828381615
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Flat tax op-ed,w2,Veterans op-ed,7.385020502649723e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Flat tax op-ed,w2,Wallstreet op-ed,5.869816215993302e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Veterans op-ed,w1,Amtrak op-ed,1.537223535837256e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Veterans op-ed,w1,Flat tax op-ed,3.3169674483642017e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Veterans op-ed,w1,Veterans op-ed,0.005988339150823811
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Veterans op-ed,w1,Wallstreet op-ed,-9.656240721830941e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Veterans op-ed,w2,Amtrak op-ed,1.5198890765418676e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Veterans op-ed,w2,Flat tax op-ed,1.2407113345787844e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Veterans op-ed,w2,Veterans op-ed,0.0038799331975752386
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Veterans op-ed,w2,Wallstreet op-ed,-8.623025503618376e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Wallstreet op-ed,w1,Amtrak op-ed,1.9698920612217586e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Wallstreet op-ed,w1,Flat tax op-ed,7.358187736730875e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Wallstreet op-ed,w1,Veterans op-ed,-9.656240721830941e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Wallstreet op-ed,w1,Wallstreet op-ed,0.006412401686686399
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Wallstreet op-ed,w2,Amtrak op-ed,1.851667549373429e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Wallstreet op-ed,w2,Flat tax op-ed,7.167206261529304e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Wallstreet op-ed,w2,Veterans op-ed,1.4430454696241446e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w1,Wallstreet op-ed,w2,Wallstreet op-ed,0.0045431758729493465
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Amtrak op-ed,w1,Amtrak op-ed,0.0037237708787676675
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Amtrak op-ed,w1,Flat tax op-ed,-1.0500388011543822e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Amtrak op-ed,w1,Veterans op-ed,1.5198890765418676e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Amtrak op-ed,w1,Wallstreet op-ed,1.851667549373429e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Amtrak op-ed,w2,Amtrak op-ed,0.0048278854862806135
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Amtrak op-ed,w2,Flat tax op-ed,-6.462728163075512e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Amtrak op-ed,w2,Veterans op-ed,4.648606081847329e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Amtrak op-ed,w2,Wallstreet op-ed,3.3453786796311445e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Flat tax op-ed,w1,Amtrak op-ed,2.115469349737649e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Flat tax op-ed,w1,Flat tax op-ed,0.0049312053828381615
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Flat tax op-ed,w1,Veterans op-ed,1.2407113345787844e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Flat tax op-ed,w1,Wallstreet op-ed,7.167206261529304e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Flat tax op-ed,w2,Amtrak op-ed,-6.462728163075512e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Flat tax op-ed,w2,Flat tax op-ed,0.006106168811230845
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Flat tax op-ed,w2,Veterans op-ed,5.646342782822748e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Flat tax op-ed,w2,Wallstreet op-ed,6.402067519083636e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Veterans op-ed,w1,Amtrak op-ed,9.87893765520295e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Veterans op-ed,w1,Flat tax op-ed,7.385020502649723e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Veterans op-ed,w1,Veterans op-ed,0.0038799331975752386
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Veterans op-ed,w1,Wallstreet op-ed,1.4430454696241446e-5
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Veterans op-ed,w2,Amtrak op-ed,4.648606081847329e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Veterans op-ed,w2,Flat tax op-ed,5.646342782822748e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Veterans op-ed,w2,Veterans op-ed,0.005917341231533648
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Veterans op-ed,w2,Wallstreet op-ed,-3.1926475048144705e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Wallstreet op-ed,w1,Amtrak op-ed,2.702560185413577e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Wallstreet op-ed,w1,Flat tax op-ed,5.869816215993302e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Wallstreet op-ed,w1,Veterans op-ed,-8.623025503618376e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Wallstreet op-ed,w1,Wallstreet op-ed,0.0045431758729493465
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Wallstreet op-ed,w2,Amtrak op-ed,3.3453786796311445e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Wallstreet op-ed,w2,Flat tax op-ed,6.402067519083636e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Wallstreet op-ed,w2,Veterans op-ed,-3.1926475048144705e-4
+"Coppock, Ekins, and Kirby (2018): Policy Professionals",w2,Wallstreet op-ed,w2,Wallstreet op-ed,0.007395476377025827
+Hopkins and Mummolo (2017): MTurk,w1,Crime statement,w1,Crime statement,0.0035015469085731446
+Hopkins and Mummolo (2017): MTurk,w1,Crime statement,w1,Health statement,-6.31962195084728e-5
+Hopkins and Mummolo (2017): MTurk,w1,Crime statement,w1,Stimulus statement,-1.83499734133513e-4
+Hopkins and Mummolo (2017): MTurk,w1,Crime statement,w1,Terror statement,-1.9599790305819775e-4
+Hopkins and Mummolo (2017): MTurk,w1,Crime statement,w2,Crime statement,0.002013497620623804
+Hopkins and Mummolo (2017): MTurk,w1,Crime statement,w2,Health statement,-1.3415863408143637e-5
+Hopkins and Mummolo (2017): MTurk,w1,Crime statement,w2,Stimulus statement,-1.730332192595013e-4
+Hopkins and Mummolo (2017): MTurk,w1,Crime statement,w2,Terror statement,-1.1500653741818835e-4
+Hopkins and Mummolo (2017): MTurk,w1,Health statement,w1,Crime statement,-6.31962195084728e-5
+Hopkins and Mummolo (2017): MTurk,w1,Health statement,w1,Health statement,0.0019746752565659755
+Hopkins and Mummolo (2017): MTurk,w1,Health statement,w1,Stimulus statement,-1.8147296165215942e-4
+Hopkins and Mummolo (2017): MTurk,w1,Health statement,w1,Terror statement,2.158335387226622e-5
+Hopkins and Mummolo (2017): MTurk,w1,Health statement,w2,Crime statement,8.163568622847004e-5
+Hopkins and Mummolo (2017): MTurk,w1,Health statement,w2,Health statement,0.0013642518324344208
+Hopkins and Mummolo (2017): MTurk,w1,Health statement,w2,Stimulus statement,-2.3030478622419132e-4
+Hopkins and Mummolo (2017): MTurk,w1,Health statement,w2,Terror statement,1.5508160717148594e-4
+Hopkins and Mummolo (2017): MTurk,w1,Stimulus statement,w1,Crime statement,-1.83499734133513e-4
+Hopkins and Mummolo (2017): MTurk,w1,Stimulus statement,w1,Health statement,-1.8147296165215942e-4
+Hopkins and Mummolo (2017): MTurk,w1,Stimulus statement,w1,Stimulus statement,0.002151320001157578
+Hopkins and Mummolo (2017): MTurk,w1,Stimulus statement,w1,Terror statement,-1.4235296739062404e-4
+Hopkins and Mummolo (2017): MTurk,w1,Stimulus statement,w2,Crime statement,-1.675903625635053e-4
+Hopkins and Mummolo (2017): MTurk,w1,Stimulus statement,w2,Health statement,-1.2542336133055328e-4
+Hopkins and Mummolo (2017): MTurk,w1,Stimulus statement,w2,Stimulus statement,0.0012187425484724618
+Hopkins and Mummolo (2017): MTurk,w1,Stimulus statement,w2,Terror statement,-3.7402025464893823e-5
+Hopkins and Mummolo (2017): MTurk,w1,Terror statement,w1,Crime statement,-1.9599790305819775e-4
+Hopkins and Mummolo (2017): MTurk,w1,Terror statement,w1,Health statement,2.158335387226622e-5
+Hopkins and Mummolo (2017): MTurk,w1,Terror statement,w1,Stimulus statement,-1.4235296739062404e-4
+Hopkins and Mummolo (2017): MTurk,w1,Terror statement,w1,Terror statement,0.0027064132797457855
+Hopkins and Mummolo (2017): MTurk,w1,Terror statement,w2,Crime statement,-1.1732052007681702e-4
+Hopkins and Mummolo (2017): MTurk,w1,Terror statement,w2,Health statement,1.3079064027666414e-4
+Hopkins and Mummolo (2017): MTurk,w1,Terror statement,w2,Stimulus statement,-2.1773137293866332e-5
+Hopkins and Mummolo (2017): MTurk,w1,Terror statement,w2,Terror statement,0.001961386540833214
+Hopkins and Mummolo (2017): MTurk,w2,Crime statement,w1,Crime statement,0.002013497620623804
+Hopkins and Mummolo (2017): MTurk,w2,Crime statement,w1,Health statement,8.163568622847004e-5
+Hopkins and Mummolo (2017): MTurk,w2,Crime statement,w1,Stimulus statement,-1.675903625635053e-4
+Hopkins and Mummolo (2017): MTurk,w2,Crime statement,w1,Terror statement,-1.1732052007681702e-4
+Hopkins and Mummolo (2017): MTurk,w2,Crime statement,w2,Crime statement,0.003302645224670901
+Hopkins and Mummolo (2017): MTurk,w2,Crime statement,w2,Health statement,-7.08413429516995e-5
+Hopkins and Mummolo (2017): MTurk,w2,Crime statement,w2,Stimulus statement,-2.4371809587441607e-4
+Hopkins and Mummolo (2017): MTurk,w2,Crime statement,w2,Terror statement,-1.7077051237299674e-5
+Hopkins and Mummolo (2017): MTurk,w2,Health statement,w1,Crime statement,-1.3415863408143637e-5
+Hopkins and Mummolo (2017): MTurk,w2,Health statement,w1,Health statement,0.0013642518324344208
+Hopkins and Mummolo (2017): MTurk,w2,Health statement,w1,Stimulus statement,-1.2542336133055328e-4
+Hopkins and Mummolo (2017): MTurk,w2,Health statement,w1,Terror statement,1.3079064027666414e-4
+Hopkins and Mummolo (2017): MTurk,w2,Health statement,w2,Crime statement,-7.08413429516995e-5
+Hopkins and Mummolo (2017): MTurk,w2,Health statement,w2,Health statement,0.0020997307601789356
+Hopkins and Mummolo (2017): MTurk,w2,Health statement,w2,Stimulus statement,-2.7451628101937686e-4
+Hopkins and Mummolo (2017): MTurk,w2,Health statement,w2,Terror statement,2.3621534310977308e-4
+Hopkins and Mummolo (2017): MTurk,w2,Stimulus statement,w1,Crime statement,-1.730332192595013e-4
+Hopkins and Mummolo (2017): MTurk,w2,Stimulus statement,w1,Health statement,-2.3030478622419132e-4
+Hopkins and Mummolo (2017): MTurk,w2,Stimulus statement,w1,Stimulus statement,0.0012187425484724618
+Hopkins and Mummolo (2017): MTurk,w2,Stimulus statement,w1,Terror statement,-2.1773137293866332e-5
+Hopkins and Mummolo (2017): MTurk,w2,Stimulus statement,w2,Crime statement,-2.4371809587441607e-4
+Hopkins and Mummolo (2017): MTurk,w2,Stimulus statement,w2,Health statement,-2.7451628101937686e-4
+Hopkins and Mummolo (2017): MTurk,w2,Stimulus statement,w2,Stimulus statement,0.0021539969525733744
+Hopkins and Mummolo (2017): MTurk,w2,Stimulus statement,w2,Terror statement,-7.031928515857045e-5
+Hopkins and Mummolo (2017): MTurk,w2,Terror statement,w1,Crime statement,-1.1500653741818835e-4
+Hopkins and Mummolo (2017): MTurk,w2,Terror statement,w1,Health statement,1.5508160717148594e-4
+Hopkins and Mummolo (2017): MTurk,w2,Terror statement,w1,Stimulus statement,-3.7402025464893823e-5
+Hopkins and Mummolo (2017): MTurk,w2,Terror statement,w1,Terror statement,0.001961386540833214
+Hopkins and Mummolo (2017): MTurk,w2,Terror statement,w2,Crime statement,-1.7077051237299674e-5
+Hopkins and Mummolo (2017): MTurk,w2,Terror statement,w2,Health statement,2.3621534310977308e-4
+Hopkins and Mummolo (2017): MTurk,w2,Terror statement,w2,Stimulus statement,-7.031928515857045e-5
+Hopkins and Mummolo (2017): MTurk,w2,Terror statement,w2,Terror statement,0.002592263707235803
+Hopkins and Mummolo (2017): GfK,w1,Crime statement,w1,Crime statement,0.0032300842629916773
+Hopkins and Mummolo (2017): GfK,w1,Crime statement,w1,Health statement,-2.488717041439071e-4
+Hopkins and Mummolo (2017): GfK,w1,Crime statement,w1,Stimulus statement,-6.579043070700205e-5
+Hopkins and Mummolo (2017): GfK,w1,Crime statement,w1,Terror statement,-2.0031858481670236e-4
+Hopkins and Mummolo (2017): GfK,w1,Crime statement,w2,Crime statement,0.0018559178826796916
+Hopkins and Mummolo (2017): GfK,w1,Crime statement,w2,Health statement,-1.6668060257919777e-4
+Hopkins and Mummolo (2017): GfK,w1,Crime statement,w2,Stimulus statement,6.476978647316835e-5
+Hopkins and Mummolo (2017): GfK,w1,Crime statement,w2,Terror statement,-1.6371613555025928e-4
+Hopkins and Mummolo (2017): GfK,w1,Health statement,w1,Crime statement,-2.488717041439071e-4
+Hopkins and Mummolo (2017): GfK,w1,Health statement,w1,Health statement,0.002807060331952324
+Hopkins and Mummolo (2017): GfK,w1,Health statement,w1,Stimulus statement,-3.6814514377414255e-4
+Hopkins and Mummolo (2017): GfK,w1,Health statement,w1,Terror statement,-1.2417983112005302e-4
+Hopkins and Mummolo (2017): GfK,w1,Health statement,w2,Crime statement,-1.4632338182839636e-4
+Hopkins and Mummolo (2017): GfK,w1,Health statement,w2,Health statement,0.0015717163944097006
+Hopkins and Mummolo (2017): GfK,w1,Health statement,w2,Stimulus statement,-4.2055061098545494e-4
+Hopkins and Mummolo (2017): GfK,w1,Health statement,w2,Terror statement,-1.5621529214258185e-4
+Hopkins and Mummolo (2017): GfK,w1,Stimulus statement,w1,Crime statement,-6.579043070700205e-5
+Hopkins and Mummolo (2017): GfK,w1,Stimulus statement,w1,Health statement,-3.6814514377414255e-4
+Hopkins and Mummolo (2017): GfK,w1,Stimulus statement,w1,Stimulus statement,0.002590415345442633
+Hopkins and Mummolo (2017): GfK,w1,Stimulus statement,w1,Terror statement,-1.2617675761928803e-4
+Hopkins and Mummolo (2017): GfK,w1,Stimulus statement,w2,Crime statement,-7.051487488510484e-5
+Hopkins and Mummolo (2017): GfK,w1,Stimulus statement,w2,Health statement,-3.39865904280654e-4
+Hopkins and Mummolo (2017): GfK,w1,Stimulus statement,w2,Stimulus statement,0.0015327622192083952
+Hopkins and Mummolo (2017): GfK,w1,Stimulus statement,w2,Terror statement,-8.74473473121137e-6
+Hopkins and Mummolo (2017): GfK,w1,Terror statement,w1,Crime statement,-2.0031858481670236e-4
+Hopkins and Mummolo (2017): GfK,w1,Terror statement,w1,Health statement,-1.2417983112005302e-4
+Hopkins and Mummolo (2017): GfK,w1,Terror statement,w1,Stimulus statement,-1.2617675761928803e-4
+Hopkins and Mummolo (2017): GfK,w1,Terror statement,w1,Terror statement,0.0027951401672192027
+Hopkins and Mummolo (2017): GfK,w1,Terror statement,w2,Crime statement,-9.059456933779443e-5
+Hopkins and Mummolo (2017): GfK,w1,Terror statement,w2,Health statement,-1.578957661332625e-4
+Hopkins and Mummolo (2017): GfK,w1,Terror statement,w2,Stimulus statement,-1.2575386168424077e-4
+Hopkins and Mummolo (2017): GfK,w1,Terror statement,w2,Terror statement,0.0019526459925136223
+Hopkins and Mummolo (2017): GfK,w2,Crime statement,w1,Crime statement,0.0018559178826796916
+Hopkins and Mummolo (2017): GfK,w2,Crime statement,w1,Health statement,-1.4632338182839636e-4
+Hopkins and Mummolo (2017): GfK,w2,Crime statement,w1,Stimulus statement,-7.051487488510484e-5
+Hopkins and Mummolo (2017): GfK,w2,Crime statement,w1,Terror statement,-9.059456933779443e-5
+Hopkins and Mummolo (2017): GfK,w2,Crime statement,w2,Crime statement,0.0029139188363706465
+Hopkins and Mummolo (2017): GfK,w2,Crime statement,w2,Health statement,-1.534339804691511e-4
+Hopkins and Mummolo (2017): GfK,w2,Crime statement,w2,Stimulus statement,-3.189207807395486e-4
+Hopkins and Mummolo (2017): GfK,w2,Crime statement,w2,Terror statement,-1.7228864207495973e-4
+Hopkins and Mummolo (2017): GfK,w2,Health statement,w1,Crime statement,-1.6668060257919777e-4
+Hopkins and Mummolo (2017): GfK,w2,Health statement,w1,Health statement,0.0015717163944097006
+Hopkins and Mummolo (2017): GfK,w2,Health statement,w1,Stimulus statement,-3.39865904280654e-4
+Hopkins and Mummolo (2017): GfK,w2,Health statement,w1,Terror statement,-1.578957661332625e-4
+Hopkins and Mummolo (2017): GfK,w2,Health statement,w2,Crime statement,-1.534339804691511e-4
+Hopkins and Mummolo (2017): GfK,w2,Health statement,w2,Health statement,0.002305376185080612
+Hopkins and Mummolo (2017): GfK,w2,Health statement,w2,Stimulus statement,-2.613171466400669e-4
+Hopkins and Mummolo (2017): GfK,w2,Health statement,w2,Terror statement,-1.8573856109212775e-4
+Hopkins and Mummolo (2017): GfK,w2,Stimulus statement,w1,Crime statement,6.476978647316835e-5
+Hopkins and Mummolo (2017): GfK,w2,Stimulus statement,w1,Health statement,-4.2055061098545494e-4
+Hopkins and Mummolo (2017): GfK,w2,Stimulus statement,w1,Stimulus statement,0.0015327622192083952
+Hopkins and Mummolo (2017): GfK,w2,Stimulus statement,w1,Terror statement,-1.2575386168424077e-4
+Hopkins and Mummolo (2017): GfK,w2,Stimulus statement,w2,Crime statement,-3.189207807395486e-4
+Hopkins and Mummolo (2017): GfK,w2,Stimulus statement,w2,Health statement,-2.613171466400669e-4
+Hopkins and Mummolo (2017): GfK,w2,Stimulus statement,w2,Stimulus statement,0.00259968625977558
+Hopkins and Mummolo (2017): GfK,w2,Stimulus statement,w2,Terror statement,-1.0245735365469215e-4
+Hopkins and Mummolo (2017): GfK,w2,Terror statement,w1,Crime statement,-1.6371613555025928e-4
+Hopkins and Mummolo (2017): GfK,w2,Terror statement,w1,Health statement,-1.5621529214258185e-4
+Hopkins and Mummolo (2017): GfK,w2,Terror statement,w1,Stimulus statement,-8.74473473121137e-6
+Hopkins and Mummolo (2017): GfK,w2,Terror statement,w1,Terror statement,0.0019526459925136223
+Hopkins and Mummolo (2017): GfK,w2,Terror statement,w2,Crime statement,-1.7228864207495973e-4
+Hopkins and Mummolo (2017): GfK,w2,Terror statement,w2,Health statement,-1.8573856109212775e-4
+Hopkins and Mummolo (2017): GfK,w2,Terror statement,w2,Stimulus statement,-1.0245735365469215e-4
+Hopkins and Mummolo (2017): GfK,w2,Terror statement,w2,Terror statement,0.002674742406070824
+Guess and Coppock (2018): MTurk,w1,Two anti-minimum wage videos,w1,Two anti-minimum wage videos,0.0063216523046829174
+Guess and Coppock (2018): MTurk,w1,Two anti-minimum wage videos,w1,Two pro-minimum wage videos,0.001755030449193803
+Guess and Coppock (2018): MTurk,w1,Two anti-minimum wage videos,w2,Two anti-minimum wage videos,0.004780253000685116
+Guess and Coppock (2018): MTurk,w1,Two anti-minimum wage videos,w2,Two pro-minimum wage videos,0.0014248304469859489
+Guess and Coppock (2018): MTurk,w1,Two pro-minimum wage videos,w1,Two anti-minimum wage videos,0.001755030449193803
+Guess and Coppock (2018): MTurk,w1,Two pro-minimum wage videos,w1,Two pro-minimum wage videos,0.006542804547414481
+Guess and Coppock (2018): MTurk,w1,Two pro-minimum wage videos,w2,Two anti-minimum wage videos,0.001316664075794668
+Guess and Coppock (2018): MTurk,w1,Two pro-minimum wage videos,w2,Two pro-minimum wage videos,0.004801954627403917
+Guess and Coppock (2018): MTurk,w2,Two anti-minimum wage videos,w1,Two anti-minimum wage videos,0.004780253000685116
+Guess and Coppock (2018): MTurk,w2,Two anti-minimum wage videos,w1,Two pro-minimum wage videos,0.001316664075794668
+Guess and Coppock (2018): MTurk,w2,Two anti-minimum wage videos,w2,Two anti-minimum wage videos,0.00710741148580996
+Guess and Coppock (2018): MTurk,w2,Two anti-minimum wage videos,w2,Two pro-minimum wage videos,0.002500766484391212
+Guess and Coppock (2018): MTurk,w2,Two pro-minimum wage videos,w1,Two anti-minimum wage videos,0.0014248304469859489
+Guess and Coppock (2018): MTurk,w2,Two pro-minimum wage videos,w1,Two pro-minimum wage videos,0.004801954627403917
+Guess and Coppock (2018): MTurk,w2,Two pro-minimum wage videos,w2,Two anti-minimum wage videos,0.002500766484391212
+Guess and Coppock (2018): MTurk,w2,Two pro-minimum wage videos,w2,Two pro-minimum wage videos,0.0065800609643702
+"Lord, Ross, and Lepper (1979): MTurk",w1,Two con studies,w1,Two con studies,0.002126022121964965
+"Lord, Ross, and Lepper (1979): MTurk",w1,Two con studies,w1,Two pro studies,0.0011205394085699015
+"Lord, Ross, and Lepper (1979): MTurk",w1,Two con studies,w2,Two con studies,0.0013242438682402058
+"Lord, Ross, and Lepper (1979): MTurk",w1,Two con studies,w2,Two pro studies,8.126105111938903e-4
+"Lord, Ross, and Lepper (1979): MTurk",w1,Two pro studies,w1,Two con studies,0.0011205394085699015
+"Lord, Ross, and Lepper (1979): MTurk",w1,Two pro studies,w1,Two pro studies,0.0027712292362224856
+"Lord, Ross, and Lepper (1979): MTurk",w1,Two pro studies,w2,Two con studies,8.354895518542932e-4
+"Lord, Ross, and Lepper (1979): MTurk",w1,Two pro studies,w2,Two pro studies,0.0021775149930355676
+"Lord, Ross, and Lepper (1979): MTurk",w2,Two con studies,w1,Two con studies,0.0013242438682402058
+"Lord, Ross, and Lepper (1979): MTurk",w2,Two con studies,w1,Two pro studies,8.354895518542932e-4
+"Lord, Ross, and Lepper (1979): MTurk",w2,Two con studies,w2,Two con studies,0.0019297363985203402
+"Lord, Ross, and Lepper (1979): MTurk",w2,Two con studies,w2,Two pro studies,0.0010046304080666608
+"Lord, Ross, and Lepper (1979): MTurk",w2,Two pro studies,w1,Two con studies,8.126105111938903e-4
+"Lord, Ross, and Lepper (1979): MTurk",w2,Two pro studies,w1,Two pro studies,0.0021775149930355676
+"Lord, Ross, and Lepper (1979): MTurk",w2,Two pro studies,w2,Two con studies,0.0010046304080666608
+"Lord, Ross, and Lepper (1979): MTurk",w2,Two pro studies,w2,Two pro studies,0.0025491616174956

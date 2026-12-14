@@ -1,0 +1,14 @@
+design,off_support
+Sharp null,0
+"Constant, observed DIM",0
+"Copula OLS, rho = 0",0
+"Copula OLS, rho = 1",0
+"Forest, rho = 0",0
+"Forest, rho = 1",0
+"Ex ante, effect = 0, slope = 0",0
+"Ex ante, misinformation arm, effect = 2, slope = 0",0
+"Ex ante, misinformation arm, effect = 4, slope = 0",0
+"Ex ante, misinformation arm, effect = 6, slope = 0",0
+"Ex ante, factcheck arm, effect = -4, slope = 0",0
+"Ex ante, factcheck arm, effect = -8, slope = 0",0
+"Ex ante, factcheck arm, effect = -12, slope = 0",0

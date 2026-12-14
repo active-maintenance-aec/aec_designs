@@ -1,0 +1,13 @@
+sample,Z,outcome,sd
+original,control,gov_reduce_ineq,2.127993502693391
+original,welfare,gov_reduce_ineq,2.157681127524665
+replication,control,gov_reduce_ineq,2.0165012208098663
+replication,welfare,gov_reduce_ineq,2.0215332162116737
+original,control,medicaid_good,0.39049615648803665
+original,welfare,medicaid_good,0.3918914532883411
+replication,control,medicaid_good,0.38448000840292385
+replication,welfare,medicaid_good,0.398112428587405
+original,control,welfare_good,0.743955689487576
+original,welfare,welfare_good,0.7675847527693642
+replication,control,welfare_good,0.6699014437486361
+replication,welfare,welfare_good,0.762844247155681

@@ -1,0 +1,26 @@
+design,family,rho,effect,slope,arm,pattern,differs,size
+Sharp null,Sharp null,NA,NA,NA,NA,NA,NA,NA
+"Constant, observed DIM",Constant,NA,NA,NA,NA,NA,NA,NA
+"Copula OLS, rho = 0",Copula OLS,0,NA,NA,NA,NA,NA,NA
+"Copula OLS, rho = 1",Copula OLS,1,NA,NA,NA,NA,NA,NA
+"Forest, rho = 0",Forest,0,NA,NA,NA,NA,NA,NA
+"Forest, rho = 1",Forest,1,NA,NA,NA,NA,NA,NA
+"Constant, sample-specific DIM",Constant,NA,NA,NA,NA,NA,NA,NA
+"Ex ante, expert, same, effect = 0.1",Ex ante,0,0.1,0,expert,same,FALSE,0.1
+"Ex ante, expert, same, effect = 0.2",Ex ante,0,0.2,0,expert,same,FALSE,0.2
+"Ex ante, expert, same, effect = 0.3",Ex ante,0,0.3,0,expert,same,FALSE,0.3
+"Ex ante, valence, same, effect = 0.1",Ex ante,0,0.1,0,valence,same,FALSE,0.1
+"Ex ante, valence, same, effect = 0.2",Ex ante,0,0.2,0,valence,same,FALSE,0.2
+"Ex ante, valence, same, effect = 0.3",Ex ante,0,0.3,0,valence,same,FALSE,0.3
+"Ex ante, both factors, same, effect = 0.1",Ex ante,0,0.1,0,both factors,same,FALSE,0.1
+"Ex ante, both factors, same, effect = 0.2",Ex ante,0,0.2,0,both factors,same,FALSE,0.2
+"Ex ante, both factors, same, effect = 0.3",Ex ante,0,0.3,0,both factors,same,FALSE,0.3
+"Ex ante, expert, differs, effect = 0.1",Ex ante,0,0.1,0,expert,differs,TRUE,0.1
+"Ex ante, expert, differs, effect = 0.2",Ex ante,0,0.2,0,expert,differs,TRUE,0.2
+"Ex ante, expert, differs, effect = 0.3",Ex ante,0,0.3,0,expert,differs,TRUE,0.3
+"Ex ante, valence, differs, effect = 0.1",Ex ante,0,0.1,0,valence,differs,TRUE,0.1
+"Ex ante, valence, differs, effect = 0.2",Ex ante,0,0.2,0,valence,differs,TRUE,0.2
+"Ex ante, valence, differs, effect = 0.3",Ex ante,0,0.3,0,valence,differs,TRUE,0.3
+"Ex ante, both factors, differs, effect = 0.1",Ex ante,0,0.1,0,both factors,differs,TRUE,0.1
+"Ex ante, both factors, differs, effect = 0.2",Ex ante,0,0.2,0,both factors,differs,TRUE,0.2
+"Ex ante, both factors, differs, effect = 0.3",Ex ante,0,0.3,0,both factors,differs,TRUE,0.3

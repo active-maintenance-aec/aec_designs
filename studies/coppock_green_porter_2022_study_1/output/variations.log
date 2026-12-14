@@ -1,0 +1,206 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1 20400   20400           0       1.11e-16
+Warning messages:
+1: With `fixed_effects` and `clusters`, `se_type` defaults to "CR0"; estimatr 1.0.6 defaulted to "CR2" here.
+CR2 is available by asking for it, `se_type = "CR2"`, at the cost of expanding the fixed effects into dummies.
+Write `se_type = "CR0"` to accept this default and remove this warning.
+This warning is displayed once per session. 
+2: With `fixed_effects` and `clusters`, `se_type` defaults to "CR0"; estimatr 1.0.6 defaulted to "CR2" here.
+CR2 is available by asking for it, `se_type = "CR2"`, at the cost of expanding the fixed effects into dummies.
+Write `se_type = "CR0"` to accept this default and remove this warning.
+This warning is displayed once per session. 
+3: With `fixed_effects` and `clusters`, `se_type` defaults to "CR0"; estimatr 1.0.6 defaulted to "CR2" here.
+CR2 is available by asking for it, `se_type = "CR2"`, at the cost of expanding the fixed effects into dummies.
+Write `se_type = "CR0"` to accept this default and remove this warning.
+This warning is displayed once per session. 
+# A tibble: 80 × 12
+   model                      family     effect k_zips inquiry method 
+   <chr>                      <chr>       <dbl>  <dbl> <chr>   <chr>  
+ 1 Copula OLS, ZIP effects    Copula ZIP  NA      1000 ATE_any DIM    
+ 2 Copula OLS, ZIP effects    Copula ZIP  NA      1000 ATE_any Lin    
+ 3 Copula OLS, ZIP effects    Copula ZIP  NA      1000 ATE_any OLS    
+ 4 Copula OLS, ZIP effects    Copula ZIP  NA      1000 ATE_any Pair FE
+ 5 Copula OLS, ZIP effects    Copula ZIP  NA       154 ATE_any DIM    
+ 6 Copula OLS, ZIP effects    Copula ZIP  NA       154 ATE_any Lin    
+ 7 Copula OLS, ZIP effects    Copula ZIP  NA       154 ATE_any OLS    
+ 8 Copula OLS, ZIP effects    Copula ZIP  NA       154 ATE_any Pair FE
+ 9 Copula OLS, ZIP effects    Copula ZIP  NA       300 ATE_any DIM    
+10 Copula OLS, ZIP effects    Copula ZIP  NA       300 ATE_any Lin    
+11 Copula OLS, ZIP effects    Copula ZIP  NA       300 ATE_any OLS    
+12 Copula OLS, ZIP effects    Copula ZIP  NA       300 ATE_any Pair FE
+13 Copula OLS, ZIP effects    Copula ZIP  NA       600 ATE_any DIM    
+14 Copula OLS, ZIP effects    Copula ZIP  NA       600 ATE_any Lin    
+15 Copula OLS, ZIP effects    Copula ZIP  NA       600 ATE_any OLS    
+16 Copula OLS, ZIP effects    Copula ZIP  NA       600 ATE_any Pair FE
+17 Ex ante ZIP, effect = 0    Ex ante      0      1000 ATE_any DIM    
+18 Ex ante ZIP, effect = 0    Ex ante      0      1000 ATE_any Lin    
+19 Ex ante ZIP, effect = 0    Ex ante      0      1000 ATE_any OLS    
+20 Ex ante ZIP, effect = 0    Ex ante      0      1000 ATE_any Pair FE
+21 Ex ante ZIP, effect = 0    Ex ante      0       154 ATE_any DIM    
+22 Ex ante ZIP, effect = 0    Ex ante      0       154 ATE_any Lin    
+23 Ex ante ZIP, effect = 0    Ex ante      0       154 ATE_any OLS    
+24 Ex ante ZIP, effect = 0    Ex ante      0       154 ATE_any Pair FE
+25 Ex ante ZIP, effect = 0    Ex ante      0       300 ATE_any DIM    
+26 Ex ante ZIP, effect = 0    Ex ante      0       300 ATE_any Lin    
+27 Ex ante ZIP, effect = 0    Ex ante      0       300 ATE_any OLS    
+28 Ex ante ZIP, effect = 0    Ex ante      0       300 ATE_any Pair FE
+29 Ex ante ZIP, effect = 0    Ex ante      0       600 ATE_any DIM    
+30 Ex ante ZIP, effect = 0    Ex ante      0       600 ATE_any Lin    
+31 Ex ante ZIP, effect = 0    Ex ante      0       600 ATE_any OLS    
+32 Ex ante ZIP, effect = 0    Ex ante      0       600 ATE_any Pair FE
+33 Ex ante ZIP, effect = 0.01 Ex ante      0.01   1000 ATE_any DIM    
+34 Ex ante ZIP, effect = 0.01 Ex ante      0.01   1000 ATE_any Lin    
+35 Ex ante ZIP, effect = 0.01 Ex ante      0.01   1000 ATE_any OLS    
+36 Ex ante ZIP, effect = 0.01 Ex ante      0.01   1000 ATE_any Pair FE
+37 Ex ante ZIP, effect = 0.01 Ex ante      0.01    154 ATE_any DIM    
+38 Ex ante ZIP, effect = 0.01 Ex ante      0.01    154 ATE_any Lin    
+39 Ex ante ZIP, effect = 0.01 Ex ante      0.01    154 ATE_any OLS    
+40 Ex ante ZIP, effect = 0.01 Ex ante      0.01    154 ATE_any Pair FE
+41 Ex ante ZIP, effect = 0.01 Ex ante      0.01    300 ATE_any DIM    
+42 Ex ante ZIP, effect = 0.01 Ex ante      0.01    300 ATE_any Lin    
+43 Ex ante ZIP, effect = 0.01 Ex ante      0.01    300 ATE_any OLS    
+44 Ex ante ZIP, effect = 0.01 Ex ante      0.01    300 ATE_any Pair FE
+45 Ex ante ZIP, effect = 0.01 Ex ante      0.01    600 ATE_any DIM    
+46 Ex ante ZIP, effect = 0.01 Ex ante      0.01    600 ATE_any Lin    
+47 Ex ante ZIP, effect = 0.01 Ex ante      0.01    600 ATE_any OLS    
+48 Ex ante ZIP, effect = 0.01 Ex ante      0.01    600 ATE_any Pair FE
+49 Ex ante ZIP, effect = 0.02 Ex ante      0.02   1000 ATE_any DIM    
+50 Ex ante ZIP, effect = 0.02 Ex ante      0.02   1000 ATE_any Lin    
+51 Ex ante ZIP, effect = 0.02 Ex ante      0.02   1000 ATE_any OLS    
+52 Ex ante ZIP, effect = 0.02 Ex ante      0.02   1000 ATE_any Pair FE
+53 Ex ante ZIP, effect = 0.02 Ex ante      0.02    154 ATE_any DIM    
+54 Ex ante ZIP, effect = 0.02 Ex ante      0.02    154 ATE_any Lin    
+55 Ex ante ZIP, effect = 0.02 Ex ante      0.02    154 ATE_any OLS    
+56 Ex ante ZIP, effect = 0.02 Ex ante      0.02    154 ATE_any Pair FE
+57 Ex ante ZIP, effect = 0.02 Ex ante      0.02    300 ATE_any DIM    
+58 Ex ante ZIP, effect = 0.02 Ex ante      0.02    300 ATE_any Lin    
+59 Ex ante ZIP, effect = 0.02 Ex ante      0.02    300 ATE_any OLS    
+60 Ex ante ZIP, effect = 0.02 Ex ante      0.02    300 ATE_any Pair FE
+61 Ex ante ZIP, effect = 0.02 Ex ante      0.02    600 ATE_any DIM    
+62 Ex ante ZIP, effect = 0.02 Ex ante      0.02    600 ATE_any Lin    
+63 Ex ante ZIP, effect = 0.02 Ex ante      0.02    600 ATE_any OLS    
+64 Ex ante ZIP, effect = 0.02 Ex ante      0.02    600 ATE_any Pair FE
+65 Ex ante ZIP, effect = 0.03 Ex ante      0.03   1000 ATE_any DIM    
+66 Ex ante ZIP, effect = 0.03 Ex ante      0.03   1000 ATE_any Lin    
+67 Ex ante ZIP, effect = 0.03 Ex ante      0.03   1000 ATE_any OLS    
+68 Ex ante ZIP, effect = 0.03 Ex ante      0.03   1000 ATE_any Pair FE
+69 Ex ante ZIP, effect = 0.03 Ex ante      0.03    154 ATE_any DIM    
+70 Ex ante ZIP, effect = 0.03 Ex ante      0.03    154 ATE_any Lin    
+71 Ex ante ZIP, effect = 0.03 Ex ante      0.03    154 ATE_any OLS    
+72 Ex ante ZIP, effect = 0.03 Ex ante      0.03    154 ATE_any Pair FE
+73 Ex ante ZIP, effect = 0.03 Ex ante      0.03    300 ATE_any DIM    
+74 Ex ante ZIP, effect = 0.03 Ex ante      0.03    300 ATE_any Lin    
+75 Ex ante ZIP, effect = 0.03 Ex ante      0.03    300 ATE_any OLS    
+76 Ex ante ZIP, effect = 0.03 Ex ante      0.03    300 ATE_any Pair FE
+77 Ex ante ZIP, effect = 0.03 Ex ante      0.03    600 ATE_any DIM    
+78 Ex ante ZIP, effect = 0.03 Ex ante      0.03    600 ATE_any Lin    
+79 Ex ante ZIP, effect = 0.03 Ex ante      0.03    600 ATE_any OLS    
+80 Ex ante ZIP, effect = 0.03 Ex ante      0.03    600 ATE_any Pair FE
+   mean_estimand        bias sd_estimate    rmse power coverage
+           <dbl>       <dbl>       <dbl>   <dbl> <dbl>    <dbl>
+ 1       0.00524  0.0000581      0.00264 0.00240 0        1    
+ 2       0.00524  0.0000726      0.00185 0.00149 0.344    1    
+ 3       0.00524  0.0000731      0.00185 0.00149 0.318    1    
+ 4       0.00524  0.000243       0.00193 0.00151 0.78     0.998
+ 5       0.00516 -0.000152       0.0123  0.0118  0        1    
+ 6       0.00516 -0.000263       0.00641 0.00581 0.05     0.99 
+ 7       0.00516 -0.000278       0.00643 0.00582 0.044    0.99 
+ 8       0.00516  0.000794       0.00737 0.00687 0.096    0.976
+ 9       0.00528 -0.0000351      0.00783 0.00753 0        1    
+10       0.00528 -0.000119       0.00455 0.00399 0.088    0.998
+11       0.00528 -0.000109       0.00455 0.00399 0.08     0.998
+12       0.00528  0.000484       0.00476 0.00417 0.224    0.978
+13       0.00520  0.000164       0.00416 0.00392 0        1    
+14       0.00520  0.0000222      0.00260 0.00226 0.148    0.998
+15       0.00520  0.0000240      0.00260 0.00226 0.144    0.998
+16       0.00520  0.000336       0.00268 0.00231 0.468    0.988
+17       0        0.000107       0.00236 0.00236 0        1    
+18       0       -0.0000423      0.00126 0.00126 0        1    
+19       0       -0.0000423      0.00126 0.00126 0        1    
+20       0       -0.00000833     0.00116 0.00115 0.046    0.954
+21       0        0.000608       0.0124  0.0124  0        1    
+22       0       -0.000212       0.00625 0.00624 0.016    0.984
+23       0       -0.000208       0.00624 0.00623 0.018    0.982
+24       0        0.000153       0.00730 0.00729 0.052    0.948
+25       0       -0.000700       0.00717 0.00720 0        1    
+26       0       -0.000365       0.00349 0.00351 0        1    
+27       0       -0.000365       0.00349 0.00350 0        1    
+28       0       -0.000276       0.00352 0.00353 0.032    0.968
+29       0       -0.000468       0.00380 0.00382 0        1    
+30       0       -0.000172       0.00206 0.00206 0        1    
+31       0       -0.000172       0.00206 0.00206 0        1    
+32       0       -0.0000546      0.00192 0.00192 0.05     0.95 
+33       0.00994 -0.0000955      0.00244 0.00244 0.002    1    
+34       0.00994  0.0000458      0.00127 0.00127 0.998    1    
+35       0.00994  0.0000458      0.00127 0.00127 0.998    1    
+36       0.00994  0.00000656     0.00120 0.00120 1        0.952
+37       0.00994  0.000808       0.0114  0.0114  0.002    1    
+38       0.00994  0.000615       0.00592 0.00595 0.226    0.984
+39       0.00994  0.000617       0.00591 0.00594 0.232    0.988
+40       0.00994  0.000281       0.00672 0.00672 0.33     0.95 
+41       0.00994  0.000502       0.00733 0.00734 0.002    1    
+42       0.00994  0.000154       0.00384 0.00384 0.426    0.998
+43       0.00994  0.000154       0.00384 0.00383 0.428    0.998
+44       0.00994  0.000204       0.00391 0.00391 0.742    0.96 
+45       0.00994  0.0000356      0.00406 0.00406 0        1    
+46       0.00994  0.000136       0.00204 0.00204 0.87     1    
+47       0.00994  0.000136       0.00204 0.00204 0.872    1    
+48       0.00994  0.000132       0.00196 0.00196 0.998    0.952
+49       0.0199   0.0000264      0.00233 0.00233 0.804    1    
+50       0.0199  -0.00000136     0.00119 0.00118 1        1    
+51       0.0199  -0.00000132     0.00119 0.00118 1        1    
+52       0.0199   0.00000182     0.00115 0.00115 1        0.962
+53       0.0199  -0.000262       0.0123  0.0123  0.016    1    
+54       0.0199  -0.000172       0.00608 0.00607 0.756    0.974
+55       0.0199  -0.000166       0.00606 0.00606 0.758    0.976
+56       0.0199   0.0000472      0.00687 0.00687 0.806    0.958
+57       0.0199  -0.000313       0.00745 0.00745 0.038    1    
+58       0.0199  -0.000215       0.00391 0.00391 0.98     0.994
+59       0.0199  -0.000214       0.00390 0.00391 0.98     0.994
+60       0.0199  -0.000390       0.00395 0.00397 0.998    0.946
+61       0.0199  -0.0000256      0.00380 0.00380 0.206    1    
+62       0.0199   0.0000315      0.00199 0.00199 1        1    
+63       0.0199   0.0000317      0.00199 0.00199 1        1    
+64       0.0199   0.0000323      0.00192 0.00192 1        0.952
+65       0.0298   0.0000196      0.00231 0.00231 1        1    
+66       0.0298   0.0000640      0.00118 0.00118 1        1    
+67       0.0298   0.0000641      0.00118 0.00118 1        1    
+68       0.0298   0.0000452      0.00114 0.00114 1        0.95 
+69       0.0298  -0.000442       0.0120  0.0120  0.088    0.998
+70       0.0298  -0.000347       0.00630 0.00631 0.99     0.982
+71       0.0298  -0.000340       0.00628 0.00629 0.988    0.984
+72       0.0298  -0.000394       0.00681 0.00682 0.972    0.948
+73       0.0298  -0.000101       0.00712 0.00710 0.354    1    
+74       0.0298  -0.0000520      0.00390 0.00389 1        0.99 
+75       0.0298  -0.0000527      0.00389 0.00388 1        0.99 
+76       0.0298  -0.000206       0.00381 0.00381 1        0.934
+77       0.0298  -0.000134       0.00388 0.00387 0.958    1    
+78       0.0298  -0.0000635      0.00201 0.00201 1        1    
+79       0.0298  -0.0000632      0.00201 0.00201 1        1    
+80       0.0298  -0.0000831      0.00197 0.00197 1        0.946

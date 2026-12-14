@@ -1,0 +1,7 @@
+model,estimator,inquiry,sims,power,coverage
+"Ex ante, effect = 0, slope = 0",Lin,ATE_pro_dem,2000,0.05,0.95
+"Ex ante, effect = 0, slope = 0",Published,ATE_pro_dem,2000,0.056,0.944
+"Ex ante, effect = 0, slope = 0",Unadjusted,ATE_pro_dem,2000,0.0485,0.9515
+"Ex ante, effect = 0, slope = 0",Lin,ATE_pro_rep,2000,0.056,0.944
+"Ex ante, effect = 0, slope = 0",Published,ATE_pro_rep,2000,0.055,0.945
+"Ex ante, effect = 0, slope = 0",Unadjusted,ATE_pro_rep,2000,0.048,0.952

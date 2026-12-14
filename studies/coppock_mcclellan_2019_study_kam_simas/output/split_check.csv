@@ -1,0 +1,16 @@
+quantity,value
+Lucid respondents,3504
+Answered this experiment's outcome,1689
+Answered the Asian disease experiment,1813
+Answered both,0
+Expected to answer both if the rows were unrelated,873.9032534246576
+Answered neither,2
+Share of answerers in this experiment,0.48229583095374073
+"p, share equals one half (exact binomial)",0.03764953459315909
+"LR chi-square, split on demographics and row order",4.115517972880298
+df,6
+"p, demographics and row order",0.6610470421465269
+"Control arm, all answerers",853
+"Mortality arm, all answerers",836
+"Control arm, declared",825
+"Mortality arm, declared",804

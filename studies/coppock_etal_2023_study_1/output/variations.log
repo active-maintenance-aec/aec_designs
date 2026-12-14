@@ -1,0 +1,1062 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1 15600   15600           0       1.42e-14
+There were 50 or more warnings (use warnings() to see the first 50)
+# A tibble: 256 × 17
+    model                                              family       rho effect
+    <chr>                                              <chr>      <dbl>  <dbl>
+  1 Copula OLS, rho = 0                                Copula OLS     0     NA
+  2 Copula OLS, rho = 0                                Copula OLS     0     NA
+  3 Copula OLS, rho = 0                                Copula OLS     0     NA
+  4 Copula OLS, rho = 0                                Copula OLS     0     NA
+  5 Copula OLS, rho = 0                                Copula OLS     0     NA
+  6 Copula OLS, rho = 0                                Copula OLS     0     NA
+  7 Copula OLS, rho = 0                                Copula OLS     0     NA
+  8 Copula OLS, rho = 0                                Copula OLS     0     NA
+  9 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 10 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 11 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 12 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 13 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 14 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 15 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 16 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 17 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 18 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 19 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 20 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 21 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 22 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 23 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 24 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 25 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 26 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 27 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 28 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 29 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 30 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 31 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 32 Copula OLS, rho = 0                                Copula OLS     0     NA
+ 33 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 34 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 35 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 36 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 37 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 38 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 39 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 40 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 41 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 42 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 43 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 44 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 45 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 46 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 47 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 48 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 49 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 50 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 51 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 52 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 53 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 54 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 55 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 56 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 57 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 58 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 59 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 60 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 61 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 62 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 63 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 64 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+ 65 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 66 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 67 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 68 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 69 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 70 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 71 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 72 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 73 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 74 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 75 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 76 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 77 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 78 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 79 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 80 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 81 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 82 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 83 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 84 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 85 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 86 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 87 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 88 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 89 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 90 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 91 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 92 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 93 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 94 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 95 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 96 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+ 97 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+ 98 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+ 99 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+100 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+101 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+102 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+103 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+104 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+105 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+106 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+107 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+108 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+109 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+110 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+111 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+112 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+113 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+114 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+115 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+116 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+117 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+118 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+119 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+120 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+121 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+122 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+123 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+124 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+125 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+126 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+127 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+128 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+129 Copula OLS, rho = 0                                Copula OLS     0     NA
+130 Copula OLS, rho = 0                                Copula OLS     0     NA
+131 Copula OLS, rho = 0                                Copula OLS     0     NA
+132 Copula OLS, rho = 0                                Copula OLS     0     NA
+133 Copula OLS, rho = 0                                Copula OLS     0     NA
+134 Copula OLS, rho = 0                                Copula OLS     0     NA
+135 Copula OLS, rho = 0                                Copula OLS     0     NA
+136 Copula OLS, rho = 0                                Copula OLS     0     NA
+137 Copula OLS, rho = 0                                Copula OLS     0     NA
+138 Copula OLS, rho = 0                                Copula OLS     0     NA
+139 Copula OLS, rho = 0                                Copula OLS     0     NA
+140 Copula OLS, rho = 0                                Copula OLS     0     NA
+141 Copula OLS, rho = 0                                Copula OLS     0     NA
+142 Copula OLS, rho = 0                                Copula OLS     0     NA
+143 Copula OLS, rho = 0                                Copula OLS     0     NA
+144 Copula OLS, rho = 0                                Copula OLS     0     NA
+145 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+146 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+147 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+148 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+149 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+150 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+151 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+152 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+153 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+154 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+155 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+156 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+157 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+158 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+159 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+160 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+161 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+162 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+163 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+164 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+165 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+166 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+167 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+168 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+169 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+170 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+171 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+172 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+173 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+174 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+175 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+176 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+177 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+178 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+179 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+180 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+181 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+182 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+183 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+184 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+185 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+186 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+187 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+188 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+189 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+190 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+191 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+192 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+193 Copula OLS, rho = 0                                Copula OLS     0     NA
+194 Copula OLS, rho = 0                                Copula OLS     0     NA
+195 Copula OLS, rho = 0                                Copula OLS     0     NA
+196 Copula OLS, rho = 0                                Copula OLS     0     NA
+197 Copula OLS, rho = 0                                Copula OLS     0     NA
+198 Copula OLS, rho = 0                                Copula OLS     0     NA
+199 Copula OLS, rho = 0                                Copula OLS     0     NA
+200 Copula OLS, rho = 0                                Copula OLS     0     NA
+201 Copula OLS, rho = 0                                Copula OLS     0     NA
+202 Copula OLS, rho = 0                                Copula OLS     0     NA
+203 Copula OLS, rho = 0                                Copula OLS     0     NA
+204 Copula OLS, rho = 0                                Copula OLS     0     NA
+205 Copula OLS, rho = 0                                Copula OLS     0     NA
+206 Copula OLS, rho = 0                                Copula OLS     0     NA
+207 Copula OLS, rho = 0                                Copula OLS     0     NA
+208 Copula OLS, rho = 0                                Copula OLS     0     NA
+209 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+210 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+211 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+212 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+213 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+214 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+215 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+216 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+217 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+218 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+219 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+220 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+221 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+222 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+223 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+224 Ex ante, effect = 0, slope = 0                     Ex ante        0      0
+225 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+226 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+227 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+228 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+229 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+230 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+231 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+232 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+233 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+234 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+235 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+236 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+237 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+238 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+239 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+240 Ex ante, factcheck arm, effect = -4, slope = 0     Ex ante        0     -4
+241 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+242 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+243 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+244 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+245 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+246 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+247 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+248 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+249 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+250 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+251 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+252 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+253 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+254 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+255 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+256 Ex ante, misinformation arm, effect = 2, slope = 0 Ex ante        0      2
+    slope      n scale n_experiments share inquiry         
+    <dbl>  <dbl> <dbl>         <dbl> <dbl> <chr>           
+  1    NA  13222  0.25            24 0.333 control_pooled  
+  2    NA  13222  0.25            24 0.333 control_pooled  
+  3    NA  13222  0.25            24 0.333 control_pooled  
+  4    NA  13222  0.25            24 0.333 control_pooled  
+  5    NA  13222  0.25            24 0.333 factcheck_pooled
+  6    NA  13222  0.25            24 0.333 factcheck_pooled
+  7    NA  13222  0.25            24 0.333 factcheck_pooled
+  8    NA  13222  0.25            24 0.333 factcheck_pooled
+  9    NA  26444  0.5             24 0.333 control_pooled  
+ 10    NA  26444  0.5             24 0.333 control_pooled  
+ 11    NA  26444  0.5             24 0.333 control_pooled  
+ 12    NA  26444  0.5             24 0.333 control_pooled  
+ 13    NA  26444  0.5             24 0.333 factcheck_pooled
+ 14    NA  26444  0.5             24 0.333 factcheck_pooled
+ 15    NA  26444  0.5             24 0.333 factcheck_pooled
+ 16    NA  26444  0.5             24 0.333 factcheck_pooled
+ 17    NA  52887  1               24 0.333 control_pooled  
+ 18    NA  52887  1               24 0.333 control_pooled  
+ 19    NA  52887  1               24 0.333 control_pooled  
+ 20    NA  52887  1               24 0.333 control_pooled  
+ 21    NA  52887  1               24 0.333 factcheck_pooled
+ 22    NA  52887  1               24 0.333 factcheck_pooled
+ 23    NA  52887  1               24 0.333 factcheck_pooled
+ 24    NA  52887  1               24 0.333 factcheck_pooled
+ 25    NA 105774  2               24 0.333 control_pooled  
+ 26    NA 105774  2               24 0.333 control_pooled  
+ 27    NA 105774  2               24 0.333 control_pooled  
+ 28    NA 105774  2               24 0.333 control_pooled  
+ 29    NA 105774  2               24 0.333 factcheck_pooled
+ 30    NA 105774  2               24 0.333 factcheck_pooled
+ 31    NA 105774  2               24 0.333 factcheck_pooled
+ 32    NA 105774  2               24 0.333 factcheck_pooled
+ 33     0  13222  0.25            24 0.333 control_pooled  
+ 34     0  13222  0.25            24 0.333 control_pooled  
+ 35     0  13222  0.25            24 0.333 control_pooled  
+ 36     0  13222  0.25            24 0.333 control_pooled  
+ 37     0  13222  0.25            24 0.333 factcheck_pooled
+ 38     0  13222  0.25            24 0.333 factcheck_pooled
+ 39     0  13222  0.25            24 0.333 factcheck_pooled
+ 40     0  13222  0.25            24 0.333 factcheck_pooled
+ 41     0  26444  0.5             24 0.333 control_pooled  
+ 42     0  26444  0.5             24 0.333 control_pooled  
+ 43     0  26444  0.5             24 0.333 control_pooled  
+ 44     0  26444  0.5             24 0.333 control_pooled  
+ 45     0  26444  0.5             24 0.333 factcheck_pooled
+ 46     0  26444  0.5             24 0.333 factcheck_pooled
+ 47     0  26444  0.5             24 0.333 factcheck_pooled
+ 48     0  26444  0.5             24 0.333 factcheck_pooled
+ 49     0  52887  1               24 0.333 control_pooled  
+ 50     0  52887  1               24 0.333 control_pooled  
+ 51     0  52887  1               24 0.333 control_pooled  
+ 52     0  52887  1               24 0.333 control_pooled  
+ 53     0  52887  1               24 0.333 factcheck_pooled
+ 54     0  52887  1               24 0.333 factcheck_pooled
+ 55     0  52887  1               24 0.333 factcheck_pooled
+ 56     0  52887  1               24 0.333 factcheck_pooled
+ 57     0 105774  2               24 0.333 control_pooled  
+ 58     0 105774  2               24 0.333 control_pooled  
+ 59     0 105774  2               24 0.333 control_pooled  
+ 60     0 105774  2               24 0.333 control_pooled  
+ 61     0 105774  2               24 0.333 factcheck_pooled
+ 62     0 105774  2               24 0.333 factcheck_pooled
+ 63     0 105774  2               24 0.333 factcheck_pooled
+ 64     0 105774  2               24 0.333 factcheck_pooled
+ 65     0  13222  0.25            24 0.333 control_pooled  
+ 66     0  13222  0.25            24 0.333 control_pooled  
+ 67     0  13222  0.25            24 0.333 control_pooled  
+ 68     0  13222  0.25            24 0.333 control_pooled  
+ 69     0  13222  0.25            24 0.333 factcheck_pooled
+ 70     0  13222  0.25            24 0.333 factcheck_pooled
+ 71     0  13222  0.25            24 0.333 factcheck_pooled
+ 72     0  13222  0.25            24 0.333 factcheck_pooled
+ 73     0  26444  0.5             24 0.333 control_pooled  
+ 74     0  26444  0.5             24 0.333 control_pooled  
+ 75     0  26444  0.5             24 0.333 control_pooled  
+ 76     0  26444  0.5             24 0.333 control_pooled  
+ 77     0  26444  0.5             24 0.333 factcheck_pooled
+ 78     0  26444  0.5             24 0.333 factcheck_pooled
+ 79     0  26444  0.5             24 0.333 factcheck_pooled
+ 80     0  26444  0.5             24 0.333 factcheck_pooled
+ 81     0  52887  1               24 0.333 control_pooled  
+ 82     0  52887  1               24 0.333 control_pooled  
+ 83     0  52887  1               24 0.333 control_pooled  
+ 84     0  52887  1               24 0.333 control_pooled  
+ 85     0  52887  1               24 0.333 factcheck_pooled
+ 86     0  52887  1               24 0.333 factcheck_pooled
+ 87     0  52887  1               24 0.333 factcheck_pooled
+ 88     0  52887  1               24 0.333 factcheck_pooled
+ 89     0 105774  2               24 0.333 control_pooled  
+ 90     0 105774  2               24 0.333 control_pooled  
+ 91     0 105774  2               24 0.333 control_pooled  
+ 92     0 105774  2               24 0.333 control_pooled  
+ 93     0 105774  2               24 0.333 factcheck_pooled
+ 94     0 105774  2               24 0.333 factcheck_pooled
+ 95     0 105774  2               24 0.333 factcheck_pooled
+ 96     0 105774  2               24 0.333 factcheck_pooled
+ 97     0  13222  0.25            24 0.333 control_pooled  
+ 98     0  13222  0.25            24 0.333 control_pooled  
+ 99     0  13222  0.25            24 0.333 control_pooled  
+100     0  13222  0.25            24 0.333 control_pooled  
+101     0  13222  0.25            24 0.333 factcheck_pooled
+102     0  13222  0.25            24 0.333 factcheck_pooled
+103     0  13222  0.25            24 0.333 factcheck_pooled
+104     0  13222  0.25            24 0.333 factcheck_pooled
+105     0  26444  0.5             24 0.333 control_pooled  
+106     0  26444  0.5             24 0.333 control_pooled  
+107     0  26444  0.5             24 0.333 control_pooled  
+108     0  26444  0.5             24 0.333 control_pooled  
+109     0  26444  0.5             24 0.333 factcheck_pooled
+110     0  26444  0.5             24 0.333 factcheck_pooled
+111     0  26444  0.5             24 0.333 factcheck_pooled
+112     0  26444  0.5             24 0.333 factcheck_pooled
+113     0  52887  1               24 0.333 control_pooled  
+114     0  52887  1               24 0.333 control_pooled  
+115     0  52887  1               24 0.333 control_pooled  
+116     0  52887  1               24 0.333 control_pooled  
+117     0  52887  1               24 0.333 factcheck_pooled
+118     0  52887  1               24 0.333 factcheck_pooled
+119     0  52887  1               24 0.333 factcheck_pooled
+120     0  52887  1               24 0.333 factcheck_pooled
+121     0 105774  2               24 0.333 control_pooled  
+122     0 105774  2               24 0.333 control_pooled  
+123     0 105774  2               24 0.333 control_pooled  
+124     0 105774  2               24 0.333 control_pooled  
+125     0 105774  2               24 0.333 factcheck_pooled
+126     0 105774  2               24 0.333 factcheck_pooled
+127     0 105774  2               24 0.333 factcheck_pooled
+128     0 105774  2               24 0.333 factcheck_pooled
+129    NA  26580  1               12 0.333 control_pooled  
+130    NA  26580  1               12 0.333 control_pooled  
+131    NA  26580  1               12 0.333 control_pooled  
+132    NA  26580  1               12 0.333 control_pooled  
+133    NA  26580  1               12 0.333 factcheck_pooled
+134    NA  26580  1               12 0.333 factcheck_pooled
+135    NA  26580  1               12 0.333 factcheck_pooled
+136    NA  26580  1               12 0.333 factcheck_pooled
+137    NA  13233  1                6 0.333 control_pooled  
+138    NA  13233  1                6 0.333 control_pooled  
+139    NA  13233  1                6 0.333 control_pooled  
+140    NA  13233  1                6 0.333 control_pooled  
+141    NA  13233  1                6 0.333 factcheck_pooled
+142    NA  13233  1                6 0.333 factcheck_pooled
+143    NA  13233  1                6 0.333 factcheck_pooled
+144    NA  13233  1                6 0.333 factcheck_pooled
+145     0  26580  1               12 0.333 control_pooled  
+146     0  26580  1               12 0.333 control_pooled  
+147     0  26580  1               12 0.333 control_pooled  
+148     0  26580  1               12 0.333 control_pooled  
+149     0  26580  1               12 0.333 factcheck_pooled
+150     0  26580  1               12 0.333 factcheck_pooled
+151     0  26580  1               12 0.333 factcheck_pooled
+152     0  26580  1               12 0.333 factcheck_pooled
+153     0  13233  1                6 0.333 control_pooled  
+154     0  13233  1                6 0.333 control_pooled  
+155     0  13233  1                6 0.333 control_pooled  
+156     0  13233  1                6 0.333 control_pooled  
+157     0  13233  1                6 0.333 factcheck_pooled
+158     0  13233  1                6 0.333 factcheck_pooled
+159     0  13233  1                6 0.333 factcheck_pooled
+160     0  13233  1                6 0.333 factcheck_pooled
+161     0  26580  1               12 0.333 control_pooled  
+162     0  26580  1               12 0.333 control_pooled  
+163     0  26580  1               12 0.333 control_pooled  
+164     0  26580  1               12 0.333 control_pooled  
+165     0  26580  1               12 0.333 factcheck_pooled
+166     0  26580  1               12 0.333 factcheck_pooled
+167     0  26580  1               12 0.333 factcheck_pooled
+168     0  26580  1               12 0.333 factcheck_pooled
+169     0  13233  1                6 0.333 control_pooled  
+170     0  13233  1                6 0.333 control_pooled  
+171     0  13233  1                6 0.333 control_pooled  
+172     0  13233  1                6 0.333 control_pooled  
+173     0  13233  1                6 0.333 factcheck_pooled
+174     0  13233  1                6 0.333 factcheck_pooled
+175     0  13233  1                6 0.333 factcheck_pooled
+176     0  13233  1                6 0.333 factcheck_pooled
+177     0  26580  1               12 0.333 control_pooled  
+178     0  26580  1               12 0.333 control_pooled  
+179     0  26580  1               12 0.333 control_pooled  
+180     0  26580  1               12 0.333 control_pooled  
+181     0  26580  1               12 0.333 factcheck_pooled
+182     0  26580  1               12 0.333 factcheck_pooled
+183     0  26580  1               12 0.333 factcheck_pooled
+184     0  26580  1               12 0.333 factcheck_pooled
+185     0  13233  1                6 0.333 control_pooled  
+186     0  13233  1                6 0.333 control_pooled  
+187     0  13233  1                6 0.333 control_pooled  
+188     0  13233  1                6 0.333 control_pooled  
+189     0  13233  1                6 0.333 factcheck_pooled
+190     0  13233  1                6 0.333 factcheck_pooled
+191     0  13233  1                6 0.333 factcheck_pooled
+192     0  13233  1                6 0.333 factcheck_pooled
+193    NA  52887  1               24 0.2   control_pooled  
+194    NA  52887  1               24 0.2   control_pooled  
+195    NA  52887  1               24 0.2   control_pooled  
+196    NA  52887  1               24 0.2   control_pooled  
+197    NA  52887  1               24 0.2   factcheck_pooled
+198    NA  52887  1               24 0.2   factcheck_pooled
+199    NA  52887  1               24 0.2   factcheck_pooled
+200    NA  52887  1               24 0.2   factcheck_pooled
+201    NA  52887  1               24 0.5   control_pooled  
+202    NA  52887  1               24 0.5   control_pooled  
+203    NA  52887  1               24 0.5   control_pooled  
+204    NA  52887  1               24 0.5   control_pooled  
+205    NA  52887  1               24 0.5   factcheck_pooled
+206    NA  52887  1               24 0.5   factcheck_pooled
+207    NA  52887  1               24 0.5   factcheck_pooled
+208    NA  52887  1               24 0.5   factcheck_pooled
+209     0  52887  1               24 0.2   control_pooled  
+210     0  52887  1               24 0.2   control_pooled  
+211     0  52887  1               24 0.2   control_pooled  
+212     0  52887  1               24 0.2   control_pooled  
+213     0  52887  1               24 0.2   factcheck_pooled
+214     0  52887  1               24 0.2   factcheck_pooled
+215     0  52887  1               24 0.2   factcheck_pooled
+216     0  52887  1               24 0.2   factcheck_pooled
+217     0  52887  1               24 0.5   control_pooled  
+218     0  52887  1               24 0.5   control_pooled  
+219     0  52887  1               24 0.5   control_pooled  
+220     0  52887  1               24 0.5   control_pooled  
+221     0  52887  1               24 0.5   factcheck_pooled
+222     0  52887  1               24 0.5   factcheck_pooled
+223     0  52887  1               24 0.5   factcheck_pooled
+224     0  52887  1               24 0.5   factcheck_pooled
+225     0  52887  1               24 0.2   control_pooled  
+226     0  52887  1               24 0.2   control_pooled  
+227     0  52887  1               24 0.2   control_pooled  
+228     0  52887  1               24 0.2   control_pooled  
+229     0  52887  1               24 0.2   factcheck_pooled
+230     0  52887  1               24 0.2   factcheck_pooled
+231     0  52887  1               24 0.2   factcheck_pooled
+232     0  52887  1               24 0.2   factcheck_pooled
+233     0  52887  1               24 0.5   control_pooled  
+234     0  52887  1               24 0.5   control_pooled  
+235     0  52887  1               24 0.5   control_pooled  
+236     0  52887  1               24 0.5   control_pooled  
+237     0  52887  1               24 0.5   factcheck_pooled
+238     0  52887  1               24 0.5   factcheck_pooled
+239     0  52887  1               24 0.5   factcheck_pooled
+240     0  52887  1               24 0.5   factcheck_pooled
+241     0  52887  1               24 0.2   control_pooled  
+242     0  52887  1               24 0.2   control_pooled  
+243     0  52887  1               24 0.2   control_pooled  
+244     0  52887  1               24 0.2   control_pooled  
+245     0  52887  1               24 0.2   factcheck_pooled
+246     0  52887  1               24 0.2   factcheck_pooled
+247     0  52887  1               24 0.2   factcheck_pooled
+248     0  52887  1               24 0.2   factcheck_pooled
+249     0  52887  1               24 0.5   control_pooled  
+250     0  52887  1               24 0.5   control_pooled  
+251     0  52887  1               24 0.5   control_pooled  
+252     0  52887  1               24 0.5   control_pooled  
+253     0  52887  1               24 0.5   factcheck_pooled
+254     0  52887  1               24 0.5   factcheck_pooled
+255     0  52887  1               24 0.5   factcheck_pooled
+256     0  52887  1               24 0.5   factcheck_pooled
+    method                   mean_estimand       bias sd_estimate  rmse power
+    <chr>                            <dbl>      <dbl>       <dbl> <dbl> <dbl>
+  1 Fixed effects, HC2               -3.68 -0.375           0.793 0.756 0.996
+  2 Fixed effects, clustered         -3.68 -0.375           0.793 0.756 0.996
+  3 REML, covariates                 -3.68 -0.251           0.742 0.647 0.988
+  4 REML, no covariates              -3.68 -0.317           0.803 0.732 0.978
+  5 Fixed effects, HC2               -9.77  0.00676         0.786 0.672 1    
+  6 Fixed effects, clustered         -9.77  0.00676         0.786 0.672 1    
+  7 REML, covariates                 -9.77  0.0361          0.741 0.605 1    
+  8 REML, no covariates              -9.77 -0.0994          0.800 0.679 1    
+  9 Fixed effects, HC2               -3.70 -0.363           0.519 0.578 1    
+ 10 Fixed effects, clustered         -3.70 -0.363           0.519 0.578 1    
+ 11 REML, covariates                 -3.70 -0.149           0.491 0.441 1    
+ 12 REML, no covariates              -3.70 -0.217           0.527 0.498 1    
+ 13 Fixed effects, HC2               -9.79  0.0478          0.544 0.467 1    
+ 14 Fixed effects, clustered         -9.79  0.0478          0.544 0.467 1    
+ 15 REML, covariates                 -9.79  0.0610          0.522 0.427 1    
+ 16 REML, no covariates              -9.79 -0.0234          0.562 0.464 1    
+ 17 Fixed effects, HC2               -3.71 -0.308           0.377 0.462 1    
+ 18 Fixed effects, clustered         -3.71 -0.308           0.377 0.462 1    
+ 19 REML, covariates                 -3.71 -0.0716          0.366 0.320 1    
+ 20 REML, no covariates              -3.71 -0.105           0.390 0.363 1    
+ 21 Fixed effects, HC2               -9.81  0.0833          0.385 0.355 1    
+ 22 Fixed effects, clustered         -9.81  0.0833          0.385 0.355 1    
+ 23 REML, covariates                 -9.81  0.0584          0.367 0.310 1    
+ 24 REML, no covariates              -9.81  0.0116          0.395 0.343 1    
+ 25 Fixed effects, HC2               -3.69 -0.342           0.275 0.408 1    
+ 26 Fixed effects, clustered         -3.69 -0.342           0.275 0.408 1    
+ 27 REML, covariates                 -3.69 -0.0634          0.268 0.219 1    
+ 28 REML, no covariates              -3.69 -0.0832          0.287 0.242 1    
+ 29 Fixed effects, HC2               -9.81  0.0583          0.267 0.235 1    
+ 30 Fixed effects, clustered         -9.81  0.0583          0.267 0.235 1    
+ 31 REML, covariates                 -9.81  0.0232          0.261 0.210 1    
+ 32 REML, no covariates              -9.81 -0.0154          0.285 0.238 1    
+ 33 Fixed effects, HC2                0    -0.0340          0.708 0.708 0.036
+ 34 Fixed effects, clustered          0    -0.0340          0.708 0.708 0.036
+ 35 REML, covariates                  0    -0.0335          0.680 0.680 0.042
+ 36 REML, no covariates               0    -0.0357          0.712 0.712 0.032
+ 37 Fixed effects, HC2                0    -0.00999         0.691 0.691 0.028
+ 38 Fixed effects, clustered          0    -0.00999         0.691 0.691 0.03 
+ 39 REML, covariates                  0    -0.0124          0.686 0.686 0.034
+ 40 REML, no covariates               0    -0.0127          0.698 0.697 0.026
+ 41 Fixed effects, HC2                0    -0.00500         0.561 0.560 0.068
+ 42 Fixed effects, clustered          0    -0.00500         0.561 0.560 0.066
+ 43 REML, covariates                  0    -0.0117          0.520 0.520 0.054
+ 44 REML, no covariates               0    -0.00997         0.563 0.562 0.056
+ 45 Fixed effects, HC2                0     0.0198          0.543 0.543 0.056
+ 46 Fixed effects, clustered          0     0.0198          0.543 0.543 0.054
+ 47 REML, covariates                  0     0.0126          0.510 0.510 0.046
+ 48 REML, no covariates               0     0.0209          0.544 0.544 0.038
+ 49 Fixed effects, HC2                0     0.0193          0.393 0.393 0.058
+ 50 Fixed effects, clustered          0     0.0193          0.393 0.393 0.058
+ 51 REML, covariates                  0     0.0223          0.365 0.365 0.048
+ 52 REML, no covariates               0     0.0195          0.395 0.395 0.05 
+ 53 Fixed effects, HC2                0     0.0194          0.399 0.399 0.062
+ 54 Fixed effects, clustered          0     0.0194          0.399 0.399 0.062
+ 55 REML, covariates                  0     0.0184          0.374 0.374 0.068
+ 56 REML, no covariates               0     0.0203          0.400 0.400 0.042
+ 57 Fixed effects, HC2                0    -0.0123          0.272 0.272 0.052
+ 58 Fixed effects, clustered          0    -0.0123          0.272 0.272 0.054
+ 59 REML, covariates                  0    -0.0167          0.253 0.254 0.054
+ 60 REML, no covariates               0    -0.0114          0.272 0.272 0.04 
+ 61 Fixed effects, HC2                0    -0.0116          0.274 0.274 0.046
+ 62 Fixed effects, clustered          0    -0.0116          0.274 0.274 0.046
+ 63 REML, covariates                  0    -0.0103          0.251 0.251 0.046
+ 64 REML, no covariates               0    -0.0120          0.273 0.273 0.04 
+ 65 Fixed effects, HC2                0     0.0494          0.765 0.766 0.056
+ 66 Fixed effects, clustered          0     0.0494          0.765 0.766 0.056
+ 67 REML, covariates                  0     0.0253          0.710 0.709 0.036
+ 68 REML, no covariates               0     0.0437          0.771 0.772 0.044
+ 69 Fixed effects, HC2               -4.02  0.0211          0.744 0.744 1    
+ 70 Fixed effects, clustered         -4.02  0.0211          0.744 0.744 1    
+ 71 REML, covariates                 -4.02  0.0424          0.706 0.708 1    
+ 72 REML, no covariates              -4.02  0.0274          0.743 0.743 0.998
+ 73 Fixed effects, HC2                0    -0.00406         0.515 0.514 0.048
+ 74 Fixed effects, clustered          0    -0.00406         0.515 0.514 0.046
+ 75 REML, covariates                  0    -0.00286         0.486 0.486 0.05 
+ 76 REML, no covariates               0    -0.00993         0.512 0.511 0.04 
+ 77 Fixed effects, HC2               -4.01  0.00361         0.521 0.520 1    
+ 78 Fixed effects, clustered         -4.01  0.00361         0.521 0.520 1    
+ 79 REML, covariates                 -4.01  0.00794         0.495 0.495 1    
+ 80 REML, no covariates              -4.01  0.00783         0.515 0.515 1    
+ 81 Fixed effects, HC2                0    -0.0175          0.377 0.377 0.056
+ 82 Fixed effects, clustered          0    -0.0175          0.377 0.377 0.054
+ 83 REML, covariates                  0    -0.0179          0.346 0.346 0.044
+ 84 REML, no covariates               0    -0.0235          0.378 0.378 0.046
+ 85 Fixed effects, HC2               -4.01  0.0141          0.366 0.365 1    
+ 86 Fixed effects, clustered         -4.01  0.0141          0.366 0.365 1    
+ 87 REML, covariates                 -4.01  0.0242          0.336 0.336 1    
+ 88 REML, no covariates              -4.01  0.0186          0.365 0.364 1    
+ 89 Fixed effects, HC2                0     0.0122          0.276 0.276 0.06 
+ 90 Fixed effects, clustered          0     0.0122          0.276 0.276 0.06 
+ 91 REML, covariates                  0     0.00148         0.258 0.258 0.046
+ 92 REML, no covariates               0     0.00706         0.275 0.274 0.042
+ 93 Fixed effects, HC2               -4.01  0.0255          0.256 0.257 1    
+ 94 Fixed effects, clustered         -4.01  0.0255          0.256 0.257 1    
+ 95 REML, covariates                 -4.01  0.0313          0.244 0.245 1    
+ 96 REML, no covariates              -4.01  0.0315          0.257 0.258 1    
+ 97 Fixed effects, HC2               -2.00  0.00461         0.703 0.702 0.76 
+ 98 Fixed effects, clustered         -2.00  0.00461         0.703 0.702 0.758
+ 99 REML, covariates                 -2.00 -0.00941         0.677 0.676 0.78 
+100 REML, no covariates              -2.00 -0.00340         0.704 0.704 0.724
+101 Fixed effects, HC2               -2.00 -0.00162         0.732 0.731 0.736
+102 Fixed effects, clustered         -2.00 -0.00162         0.732 0.731 0.74 
+103 REML, covariates                 -2.00 -0.0174          0.678 0.678 0.804
+104 REML, no covariates              -2.00 -0.00933         0.733 0.733 0.722
+105 Fixed effects, HC2               -2.00 -0.000759        0.539 0.538 0.97 
+106 Fixed effects, clustered         -2.00 -0.000759        0.539 0.538 0.97 
+107 REML, covariates                 -2.00  0.0151          0.503 0.502 0.968
+108 REML, no covariates              -2.00  0.00125         0.537 0.537 0.958
+109 Fixed effects, HC2               -2.00  0.0146          0.522 0.521 0.968
+110 Fixed effects, clustered         -2.00  0.0146          0.522 0.521 0.966
+111 REML, covariates                 -2.00  0.00876         0.493 0.493 0.978
+112 REML, no covariates              -2.00  0.0173          0.525 0.525 0.96 
+113 Fixed effects, HC2               -2.00 -0.00516         0.371 0.371 1    
+114 Fixed effects, clustered         -2.00 -0.00516         0.371 0.371 1    
+115 REML, covariates                 -2.00 -0.0173          0.342 0.343 1    
+116 REML, no covariates              -2.00 -0.00932         0.371 0.371 1    
+117 Fixed effects, HC2               -2.00 -0.0173          0.361 0.361 1    
+118 Fixed effects, clustered         -2.00 -0.0173          0.361 0.361 1    
+119 REML, covariates                 -2.00 -0.0167          0.347 0.347 1    
+120 REML, no covariates              -2.00 -0.0181          0.359 0.359 1    
+121 Fixed effects, HC2               -2.00  0.00927         0.264 0.264 1    
+122 Fixed effects, clustered         -2.00  0.00927         0.264 0.264 1    
+123 REML, covariates                 -2.00  0.00679         0.240 0.240 1    
+124 REML, no covariates              -2.00  0.00825         0.265 0.265 1    
+125 Fixed effects, HC2               -2.00  0.00373         0.267 0.267 1    
+126 Fixed effects, clustered         -2.00  0.00373         0.267 0.267 1    
+127 REML, covariates                 -2.00  0.00311         0.251 0.251 1    
+128 REML, no covariates              -2.00  0.00195         0.267 0.267 1    
+129 Fixed effects, HC2               -3.43  0.0196          0.540 0.457 1    
+130 Fixed effects, clustered         -3.43  0.0196          0.540 0.457 1    
+131 REML, covariates                 -3.43  0.0122          0.505 0.405 1    
+132 REML, no covariates              -3.43  0.00538         0.539 0.455 0.996
+133 Fixed effects, HC2               -8.71  0.00775         0.522 0.465 1    
+134 Fixed effects, clustered         -8.71  0.00775         0.522 0.465 1    
+135 REML, covariates                 -8.71  0.0198          0.479 0.408 1    
+136 REML, no covariates              -8.71 -0.0202          0.521 0.464 1    
+137 Fixed effects, HC2               -4.85  0.0215          0.765 0.650 1    
+138 Fixed effects, clustered         -4.85  0.0215          0.765 0.650 1    
+139 REML, covariates                 -4.85  0.0382          0.695 0.581 0.998
+140 REML, no covariates              -4.85 -0.0171          0.763 0.650 0.996
+141 Fixed effects, HC2               -5.82 -0.00412         0.760 0.643 1    
+142 Fixed effects, clustered         -5.82 -0.00412         0.760 0.643 1    
+143 REML, covariates                 -5.82  0.0175          0.679 0.551 1    
+144 REML, no covariates              -5.82 -0.0341          0.763 0.647 0.998
+145 Fixed effects, HC2                0     0.0325          0.539 0.539 0.05 
+146 Fixed effects, clustered          0     0.0325          0.539 0.539 0.052
+147 REML, covariates                  0     0.0328          0.489 0.490 0.038
+148 REML, no covariates               0     0.0337          0.538 0.538 0.038
+149 Fixed effects, HC2                0    -0.00963         0.539 0.538 0.058
+150 Fixed effects, clustered          0    -0.00963         0.539 0.538 0.06 
+151 REML, covariates                  0    -0.00375         0.491 0.491 0.046
+152 REML, no covariates               0    -0.00862         0.535 0.534 0.054
+153 Fixed effects, HC2                0    -0.0255          0.787 0.786 0.064
+154 Fixed effects, clustered          0    -0.0255          0.787 0.786 0.064
+155 REML, covariates                  0    -0.00939         0.708 0.707 0.052
+156 REML, no covariates               0    -0.0270          0.781 0.781 0.046
+157 Fixed effects, HC2                0     0.00659         0.788 0.787 0.066
+158 Fixed effects, clustered          0     0.00659         0.788 0.787 0.068
+159 REML, covariates                  0     0.00930         0.675 0.674 0.032
+160 REML, no covariates               0     0.00471         0.785 0.784 0.05 
+161 Fixed effects, HC2                0    -0.0382          0.508 0.509 0.034
+162 Fixed effects, clustered          0    -0.0382          0.508 0.509 0.034
+163 REML, covariates                  0    -0.0337          0.467 0.467 0.03 
+164 REML, no covariates               0    -0.0363          0.504 0.504 0.024
+165 Fixed effects, HC2               -4.02  0.0296          0.523 0.523 1    
+166 Fixed effects, clustered         -4.02  0.0296          0.523 0.523 1    
+167 REML, covariates                 -4.02  0.00431         0.495 0.494 1    
+168 REML, no covariates              -4.02  0.0252          0.520 0.520 1    
+169 Fixed effects, HC2                0    -0.0141          0.767 0.766 0.046
+170 Fixed effects, clustered          0    -0.0141          0.767 0.766 0.04 
+171 REML, covariates                  0     0.000349        0.701 0.701 0.042
+172 REML, no covariates               0    -0.0105          0.768 0.767 0.042
+173 Fixed effects, HC2               -3.88  0.00696         0.774 0.774 1    
+174 Fixed effects, clustered         -3.88  0.00696         0.774 0.774 1    
+175 REML, covariates                 -3.88  0.0267          0.679 0.678 1    
+176 REML, no covariates              -3.88  0.0204          0.772 0.771 0.998
+177 Fixed effects, HC2               -1.99 -0.0109          0.542 0.541 0.964
+178 Fixed effects, clustered         -1.99 -0.0109          0.542 0.541 0.966
+179 REML, covariates                 -1.99 -0.0224          0.492 0.492 0.968
+180 REML, no covariates              -1.99 -0.0117          0.541 0.541 0.934
+181 Fixed effects, HC2               -1.99 -0.00174         0.524 0.524 0.968
+182 Fixed effects, clustered         -1.99 -0.00174         0.524 0.524 0.968
+183 REML, covariates                 -1.99 -0.0138          0.465 0.465 0.984
+184 REML, no covariates              -1.99 -0.00330         0.521 0.521 0.952
+185 Fixed effects, HC2               -2.00 -0.0561          0.781 0.782 0.764
+186 Fixed effects, clustered         -2.00 -0.0561          0.781 0.782 0.766
+187 REML, covariates                 -2.00 -0.0657          0.703 0.705 0.806
+188 REML, no covariates              -2.00 -0.0575          0.779 0.780 0.708
+189 Fixed effects, HC2               -2.00 -0.0502          0.763 0.764 0.778
+190 Fixed effects, clustered         -2.00 -0.0502          0.763 0.764 0.776
+191 REML, covariates                 -2.00 -0.0471          0.684 0.685 0.812
+192 REML, no covariates              -2.00 -0.0513          0.764 0.765 0.712
+193 Fixed effects, HC2               -3.71 -0.367           0.440 0.531 1    
+194 Fixed effects, clustered         -3.71 -0.367           0.440 0.531 1    
+195 REML, covariates                 -3.71 -0.116           0.424 0.371 1    
+196 REML, no covariates              -3.71 -0.158           0.446 0.413 1    
+197 Fixed effects, HC2               -9.81  0.0572          0.358 0.295 1    
+198 Fixed effects, clustered         -9.81  0.0572          0.358 0.295 1    
+199 REML, covariates                 -9.81  0.0437          0.339 0.256 1    
+200 REML, no covariates              -9.81  0.00289         0.371 0.293 1    
+201 Fixed effects, HC2               -3.70 -0.351           0.390 0.499 1    
+202 Fixed effects, clustered         -3.70 -0.351           0.390 0.499 1    
+203 REML, covariates                 -3.70 -0.0856          0.373 0.338 1    
+204 REML, no covariates              -3.70 -0.113           0.403 0.375 1    
+205 Fixed effects, HC2               -9.81  0.0591          0.451 0.424 1    
+206 Fixed effects, clustered         -9.81  0.0591          0.451 0.424 1    
+207 REML, covariates                 -9.81  0.0469          0.416 0.371 1    
+208 REML, no covariates              -9.81 -0.00654         0.457 0.416 1    
+209 Fixed effects, HC2                0    -0.0101          0.377 0.376 0.036
+210 Fixed effects, clustered          0    -0.0101          0.377 0.376 0.036
+211 REML, covariates                  0    -0.0110          0.348 0.348 0.03 
+212 REML, no covariates               0    -0.0198          0.374 0.374 0.034
+213 Fixed effects, HC2                0    -0.00218         0.352 0.352 0.044
+214 Fixed effects, clustered          0    -0.00218         0.352 0.352 0.044
+215 REML, covariates                  0     0.0000554       0.317 0.317 0.036
+216 REML, no covariates               0    -0.00205         0.351 0.350 0.038
+217 Fixed effects, HC2                0     0.00633         0.370 0.370 0.052
+218 Fixed effects, clustered          0     0.00633         0.370 0.370 0.054
+219 REML, covariates                  0     0.0120          0.345 0.345 0.048
+220 REML, no covariates               0     0.0123          0.368 0.368 0.034
+221 Fixed effects, HC2                0     0.00715         0.421 0.420 0.044
+222 Fixed effects, clustered          0     0.00715         0.421 0.420 0.044
+223 REML, covariates                  0     0.00341         0.403 0.403 0.034
+224 REML, no covariates               0     0.00608         0.421 0.421 0.03 
+225 Fixed effects, HC2                0     0.00977         0.428 0.428 0.044
+226 Fixed effects, clustered          0     0.00977         0.428 0.428 0.048
+227 REML, covariates                  0    -0.00934         0.410 0.410 0.05 
+228 REML, no covariates               0     0.00183         0.428 0.427 0.036
+229 Fixed effects, HC2               -4.01  0.0221          0.348 0.349 1    
+230 Fixed effects, clustered         -4.01  0.0221          0.348 0.349 1    
+231 REML, covariates                 -4.01  0.0277          0.328 0.329 1    
+232 REML, no covariates              -4.01  0.0252          0.350 0.351 1    
+233 Fixed effects, HC2                0    -0.0417          0.390 0.391 0.06 
+234 Fixed effects, clustered          0    -0.0417          0.390 0.391 0.06 
+235 REML, covariates                  0    -0.0428          0.372 0.374 0.052
+236 REML, no covariates               0    -0.0374          0.390 0.392 0.062
+237 Fixed effects, HC2               -4.01 -0.0170          0.444 0.444 1    
+238 Fixed effects, clustered         -4.01 -0.0170          0.444 0.444 1    
+239 REML, covariates                 -4.01 -0.00331         0.406 0.406 1    
+240 REML, no covariates              -4.01 -0.0147          0.445 0.445 1    
+241 Fixed effects, HC2               -2.00 -0.00730         0.413 0.412 0.996
+242 Fixed effects, clustered         -2.00 -0.00730         0.413 0.412 0.996
+243 REML, covariates                 -2.00 -0.0136          0.380 0.380 1    
+244 REML, no covariates              -2.00 -0.0143          0.412 0.411 0.994
+245 Fixed effects, HC2               -2.00 -0.0112          0.353 0.353 1    
+246 Fixed effects, clustered         -2.00 -0.0112          0.353 0.353 1    
+247 REML, covariates                 -2.00 -0.00630         0.333 0.333 1    
+248 REML, no covariates              -2.00 -0.00992         0.353 0.353 1    
+249 Fixed effects, HC2               -2.00  0.0178          0.376 0.376 1    
+250 Fixed effects, clustered         -2.00  0.0178          0.376 0.376 1    
+251 REML, covariates                 -2.00  0.0121          0.342 0.342 1    
+252 REML, no covariates              -2.00  0.0214          0.377 0.378 1    
+253 Fixed effects, HC2               -2.00  0.0183          0.432 0.432 1    
+254 Fixed effects, clustered         -2.00  0.0183          0.432 0.432 1    
+255 REML, covariates                 -2.00  0.0102          0.396 0.396 1    
+256 REML, no covariates              -2.00  0.0158          0.432 0.432 0.996
+    coverage
+       <dbl>
+  1    0.956
+  2    0.964
+  3    0.998
+  4    0.994
+  5    0.976
+  6    0.98 
+  7    1    
+  8    1    
+  9    0.942
+ 10    0.958
+ 11    1    
+ 12    1    
+ 13    0.982
+ 14    0.988
+ 15    1    
+ 16    1    
+ 17    0.898
+ 18    0.95 
+ 19    1    
+ 20    1    
+ 21    0.964
+ 22    0.986
+ 23    1    
+ 24    1    
+ 25    0.808
+ 26    0.93 
+ 27    1    
+ 28    1    
+ 29    0.98 
+ 30    1    
+ 31    1    
+ 32    1    
+ 33    0.964
+ 34    0.964
+ 35    0.958
+ 36    0.968
+ 37    0.972
+ 38    0.97 
+ 39    0.966
+ 40    0.974
+ 41    0.932
+ 42    0.934
+ 43    0.946
+ 44    0.944
+ 45    0.944
+ 46    0.946
+ 47    0.954
+ 48    0.962
+ 49    0.942
+ 50    0.942
+ 51    0.952
+ 52    0.95 
+ 53    0.938
+ 54    0.938
+ 55    0.932
+ 56    0.958
+ 57    0.948
+ 58    0.946
+ 59    0.946
+ 60    0.96 
+ 61    0.954
+ 62    0.954
+ 63    0.954
+ 64    0.96 
+ 65    0.944
+ 66    0.944
+ 67    0.964
+ 68    0.956
+ 69    0.942
+ 70    0.942
+ 71    0.958
+ 72    0.956
+ 73    0.952
+ 74    0.954
+ 75    0.95 
+ 76    0.96 
+ 77    0.964
+ 78    0.964
+ 79    0.958
+ 80    0.968
+ 81    0.944
+ 82    0.946
+ 83    0.956
+ 84    0.954
+ 85    0.958
+ 86    0.958
+ 87    0.968
+ 88    0.966
+ 89    0.94 
+ 90    0.94 
+ 91    0.954
+ 92    0.958
+ 93    0.968
+ 94    0.966
+ 95    0.97 
+ 96    0.968
+ 97    0.976
+ 98    0.976
+ 99    0.964
+100    0.972
+101    0.964
+102    0.964
+103    0.964
+104    0.968
+105    0.956
+106    0.956
+107    0.954
+108    0.958
+109    0.96 
+110    0.958
+111    0.95 
+112    0.962
+113    0.95 
+114    0.958
+115    0.97 
+116    0.964
+117    0.95 
+118    0.946
+119    0.948
+120    0.96 
+121    0.966
+122    0.966
+123    0.962
+124    0.974
+125    0.958
+126    0.96 
+127    0.958
+128    0.96 
+129    0.976
+130    0.994
+131    1    
+132    1    
+133    0.974
+134    0.99 
+135    1    
+136    1    
+137    0.976
+138    0.99 
+139    1    
+140    0.998
+141    0.982
+142    0.988
+143    1    
+144    1    
+145    0.95 
+146    0.948
+147    0.962
+148    0.962
+149    0.942
+150    0.94 
+151    0.954
+152    0.946
+153    0.936
+154    0.936
+155    0.948
+156    0.954
+157    0.934
+158    0.932
+159    0.968
+160    0.95 
+161    0.966
+162    0.966
+163    0.97 
+164    0.976
+165    0.944
+166    0.946
+167    0.956
+168    0.962
+169    0.954
+170    0.96 
+171    0.958
+172    0.958
+173    0.93 
+174    0.938
+175    0.956
+176    0.95 
+177    0.95 
+178    0.95 
+179    0.96 
+180    0.964
+181    0.954
+182    0.954
+183    0.974
+184    0.962
+185    0.932
+186    0.93 
+187    0.954
+188    0.95 
+189    0.938
+190    0.94 
+191    0.956
+192    0.948
+193    0.898
+194    0.926
+195    1    
+196    1    
+197    0.972
+198    0.988
+199    1    
+200    1    
+201    0.882
+202    0.934
+203    1    
+204    1    
+205    0.964
+206    0.972
+207    1    
+208    1    
+209    0.964
+210    0.964
+211    0.97 
+212    0.966
+213    0.956
+214    0.956
+215    0.964
+216    0.962
+217    0.948
+218    0.946
+219    0.952
+220    0.966
+221    0.956
+222    0.956
+223    0.966
+224    0.97 
+225    0.956
+226    0.952
+227    0.95 
+228    0.964
+229    0.946
+230    0.946
+231    0.956
+232    0.956
+233    0.94 
+234    0.94 
+235    0.948
+236    0.938
+237    0.94 
+238    0.942
+239    0.946
+240    0.948
+241    0.956
+242    0.958
+243    0.972
+244    0.968
+245    0.942
+246    0.944
+247    0.95 
+248    0.954
+249    0.95 
+250    0.95 
+251    0.962
+252    0.96 
+253    0.95 
+254    0.954
+255    0.968
+256    0.968

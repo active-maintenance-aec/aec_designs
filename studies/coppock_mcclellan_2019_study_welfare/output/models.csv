@@ -1,0 +1,13 @@
+design,family,rho,effect,slope,type
+Sharp null,Sharp null,NA,NA,NA,NA
+"Constant, observed DIM",Constant,NA,NA,NA,NA
+"Copula OLS, rho = 0",Copula OLS,0,NA,NA,NA
+"Copula OLS, rho = 1",Copula OLS,1,NA,NA,NA
+"Forest, rho = 0",Forest,0,NA,NA,NA
+"Forest, rho = 1",Forest,1,NA,NA,NA
+"Ex ante, effect = 0, slope = 0",Ex ante,0,0,0,additive
+"Ex ante, effect = 0.3, slope = 0",Ex ante,0,0.3,0,additive
+"Ex ante, effect = 0.5, slope = 0",Ex ante,0,0.5,0,additive
+"Ex ante, effect = 0.613, slope = 0",Ex ante,0,0.613,0,additive
+"Ex ante, effect = 0.693, slope = 0",Ex ante,0,0.693,0,additive
+"Ex ante, effect = 0.808, slope = 0",Ex ante,0,0.808,0,additive

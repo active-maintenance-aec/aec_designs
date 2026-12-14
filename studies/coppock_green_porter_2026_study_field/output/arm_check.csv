@@ -1,0 +1,5 @@
+org,Z,people,households,blocks,answered
+org1,control,5598,5501,2788,2322
+org1,treatment,5601,5504,2780,2280
+org2,control,9514,9215,4638,766
+org2,treatment,9512,9209,4636,725

@@ -1,0 +1,79 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+17:04:48 models: all done
+17:09:48 models: gender done
+17:19:57 models: party done
+17:24:27 models: race done
+# A tibble: 216 × 14
+   cell  model         estimator inquiry     mu effect_mult tau_mult   icc   rho
+   <chr> <chr>         <chr>     <chr>    <dbl>       <dbl>    <dbl> <dbl> <dbl>
+ 1 all   published mo… DL (the … mu      0               NA        0 0        NA
+ 2 all   published mo… Nested m… mu      0               NA        0 0        NA
+ 3 all   published mo… Plain me… mu      0               NA        0 0        NA
+ 4 all   published mo… REML      mu      0               NA        0 0        NA
+ 5 all   published mo… DL (the … mu      0.0186          NA        0 0        NA
+ 6 all   published mo… Nested m… mu      0.0186          NA        0 0        NA
+ 7 all   published mo… Plain me… mu      0.0186          NA        0 0        NA
+ 8 all   published mo… REML      mu      0.0186          NA        0 0        NA
+ 9 all   independent … DL (the … mu      0               NA        1 0        NA
+10 all   independent … Nested m… mu      0               NA        1 0        NA
+11 all   independent … Plain me… mu      0               NA        1 0        NA
+12 all   independent … REML      mu      0               NA        1 0        NA
+13 all   independent … DL (the … mu      0               NA        1 0.808    NA
+14 all   independent … Nested m… mu      0               NA        1 0.808    NA
+15 all   independent … Plain me… mu      0               NA        1 0.808    NA
+16 all   independent … REML      mu      0               NA        1 0.808    NA
+17 all   independent … DL (the … mu      0               NA        2 0        NA
+18 all   independent … Nested m… mu      0               NA        2 0        NA
+19 all   independent … Plain me… mu      0               NA        2 0        NA
+20 all   independent … REML      mu      0               NA        2 0        NA
+21 all   independent … DL (the … mu      0               NA        2 0.808    NA
+22 all   independent … Nested m… mu      0               NA        2 0.808    NA
+23 all   independent … Plain me… mu      0               NA        2 0.808    NA
+24 all   independent … REML      mu      0               NA        2 0.808    NA
+25 all   independent … DL (the … mu      0.0186          NA        1 0        NA
+26 all   independent … Nested m… mu      0.0186          NA        1 0        NA
+27 all   independent … Plain me… mu      0.0186          NA        1 0        NA
+28 all   independent … REML      mu      0.0186          NA        1 0        NA
+29 all   independent … DL (the … mu      0.0186          NA        1 0.808    NA
+30 all   independent … Nested m… mu      0.0186          NA        1 0.808    NA
+31 all   independent … Plain me… mu      0.0186          NA        1 0.808    NA
+32 all   independent … REML      mu      0.0186          NA        1 0.808    NA
+33 all   independent … DL (the … mu      0.0186          NA        2 0        NA
+34 all   independent … Nested m… mu      0.0186          NA        2 0        NA
+35 all   independent … Plain me… mu      0.0186          NA        2 0        NA
+36 all   independent … REML      mu      0.0186          NA        2 0        NA
+37 all   independent … DL (the … mu      0.0186          NA        2 0.808    NA
+38 all   independent … Nested m… mu      0.0186          NA        2 0.808    NA
+39 all   independent … Plain me… mu      0.0186          NA        2 0.808    NA
+40 all   independent … REML      mu      0.0186          NA        2 0.808    NA
+# ℹ 176 more rows
+# ℹ 5 more variables: mean_estimand <dbl>, bias <dbl>, power <dbl>,
+#   coverage <dbl>, failed <dbl>
+There were 50 or more warnings (use warnings() to see the first 50)
+17:34:31 variations: all meaningful 0.01 done
+17:44:17 variations: all published mu done
+17:49:33 variations: gender meaningful 0.01 done
+17:54:39 variations: gender published contrast done

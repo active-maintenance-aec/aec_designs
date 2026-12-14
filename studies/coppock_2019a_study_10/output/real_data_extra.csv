@@ -1,0 +1,23 @@
+estimator,inquiry,estimate,std.error
+"Additive, differences",diff_original_expert,-0.03057701533137555,0.06962326011626606
+"Additive, differences",diff_original_positive,-0.09703949290428408,0.09308426327298248
+"Additive, differences",diff_original_negative,0.03619065535454182,0.09653132227035201
+"Additive, differences",diff_original_both,-0.0758600543935575,0.09783060998330394
+"Additive, differences",diff_gfk_expert,-0.10176264942252362,0.058833496476835334
+"Additive, differences",diff_gfk_positive,0.04348362261711252,0.0778606088207912
+"Additive, differences",diff_gfk_negative,-0.0028126152321367136,0.08156353606770049
+"Additive, differences",diff_gfk_both,0.09924161450271303,0.08296011739481052
+"Additive, correlations",cor_original_mt,0.9785200965544517,NA
+"Additive, correlations",cor_gfk_mt,0.9745599375546382,NA
+"Saturated, expert, mt",mt_expert,0.2759372236825933,0.033302405103112206
+"Saturated, valence, mt",mt_positive,-0.07775850455118213,0.04211533728057855
+"Saturated, valence, mt",mt_negative,-0.3222655470774576,0.04653295707894264
+"Saturated, valence, mt",mt_both,-0.32953119912104123,0.04647104642639294
+"Saturated, expert, gfk",gfk_expert,0.1742430772368436,0.04808676995122404
+"Saturated, valence, gfk",gfk_positive,-0.03352163567124967,0.06472935868743057
+"Saturated, valence, gfk",gfk_negative,-0.3291364052898868,0.06660066035231858
+"Saturated, valence, gfk",gfk_both,-0.2349977020298066,0.06888946808295816
+"Saturated, expert, original",original_expert,0.24562122862607502,0.06106632916790994
+"Saturated, valence, original",original_positive,-0.17493130471645635,0.08283670510455907
+"Saturated, valence, original",original_negative,-0.28196777103480974,0.08432968655498904
+"Saturated, valence, original",original_both,-0.4074720261796327,0.086281529734259

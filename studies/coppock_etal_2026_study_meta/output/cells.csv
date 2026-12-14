@@ -1,0 +1,27 @@
+cell,estimand,label,group,bucket,order
+middle_vs_old,ate_middle_vs_old,Middle vs Old,age,Demographics,4
+young_vs_middle,ate_young_vs_middle,Young vs Middle,age,Demographics,3
+young_vs_old,ate_young_vs_old,Young vs Old,age,Demographics,2
+ba_vs_no_ba,ate_ba_vs_no_ba,College Degree vs None,education,Experience,15
+biz_vs_prof,ate_biz_vs_prof,Business/Managerial vs Professional,occupation,Experience,17
+farmer_vs_prof,ate_farmer_vs_prof,Farmer vs Professional,occupation,Experience,19
+military_vs_prof,ate_military_vs_prof,Military vs Professional,occupation,Experience,20
+teacher_vs_prof,ate_teacher_vs_prof,Educator vs Professional,occupation,Experience,18
+wc_vs_prof,ate_wc_vs_prof,Working Class vs Professional,occupation,Experience,21
+d_vs_i,ate_d_vs_i,Democrat vs Independent,party,Politics,28
+inparty_vs_outparty,ate_inparty_vs_outparty,In-party vs Out-party,party,Politics,25
+r_vs_d,ate_r_vs_d,Republican vs Democrat,party,Politics,26
+r_vs_i,ate_r_vs_i,Republican vs Independent,party,Politics,27
+c_vs_l,ate_c_vs_l,Conservative vs Liberal Issue Positions,policy,Politics,22
+c_vs_m,ate_c_vs_m,Conservative vs Mixed Issue Positions,policy,Politics,23
+l_vs_m,ate_l_vs_m,Liberal vs Mixed Issue Positions,policy,Politics,24
+no_experience_vs_some,ate_no_experience_vs_some,No vs Any Political Experience,political_experience,Experience,16
+a_vs_h,ate_a_vs_h,Asian vs Hispanic,race,Demographics,10
+b_vs_h,ate_b_vs_h,Black vs Hispanic,race,Demographics,11
+majority_vs_minority,ate_majority_vs_minority,Majority vs Minority,race,Demographics,6
+w_vs_a,ate_w_vs_a,White vs Asian,race,Demographics,9
+w_vs_b,ate_w_vs_b,White vs Black,race,Demographics,7
+w_vs_h,ate_w_vs_h,White vs Hispanic,race,Demographics,8
+christian_vs_muslim,ate_christian_vs_muslim,Christian vs Muslim,religion,Demographics,13
+christian_vs_none,ate_christian_vs_none,Christian vs None,religion,Demographics,12
+muslim_vs_none,ate_muslim_vs_none,Muslim vs None,religion,Demographics,14

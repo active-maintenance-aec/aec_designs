@@ -1,0 +1,73 @@
+design,sample,comparison,n_sims,rejection_rate
+Sharp null,gfk,both,200,0.145
+Sharp null,gfk,expert,200,0.2
+Sharp null,gfk,negative,200,0.16
+Sharp null,gfk,positive,200,0.18
+Sharp null,mt,both,200,0.19
+Sharp null,mt,expert,200,0.155
+Sharp null,mt,negative,200,0.125
+Sharp null,mt,positive,200,0.18
+Sharp null,original,both,200,0.225
+Sharp null,original,expert,200,0.17
+Sharp null,original,negative,200,0.17
+Sharp null,original,positive,200,0.185
+"Constant, observed DIM",gfk,both,200,0.25
+"Constant, observed DIM",gfk,expert,200,0.49
+"Constant, observed DIM",gfk,negative,200,0.16
+"Constant, observed DIM",gfk,positive,200,0.05
+"Constant, observed DIM",mt,both,200,0.76
+"Constant, observed DIM",mt,expert,200,0.96
+"Constant, observed DIM",mt,negative,200,0.78
+"Constant, observed DIM",mt,positive,200,0.03
+"Constant, observed DIM",original,both,200,0.2
+"Constant, observed DIM",original,expert,200,0.305
+"Constant, observed DIM",original,negative,200,0.3
+"Constant, observed DIM",original,positive,200,0.06
+"Constant, sample-specific DIM",gfk,both,200,0.025
+"Constant, sample-specific DIM",gfk,expert,200,0.035
+"Constant, sample-specific DIM",gfk,negative,200,0.415
+"Constant, sample-specific DIM",gfk,positive,200,0.115
+"Constant, sample-specific DIM",mt,both,200,0.925
+"Constant, sample-specific DIM",mt,expert,200,0.99
+"Constant, sample-specific DIM",mt,negative,200,0.885
+"Constant, sample-specific DIM",mt,positive,200,0.03
+"Constant, sample-specific DIM",original,both,200,0.47
+"Constant, sample-specific DIM",original,expert,200,0.17
+"Constant, sample-specific DIM",original,negative,200,0.015
+"Constant, sample-specific DIM",original,positive,200,0.005
+"Copula OLS, rho = 1",gfk,both,200,0.02
+"Copula OLS, rho = 1",gfk,expert,200,0.065
+"Copula OLS, rho = 1",gfk,negative,200,0.665
+"Copula OLS, rho = 1",gfk,positive,200,0.105
+"Copula OLS, rho = 1",mt,both,200,0.88
+"Copula OLS, rho = 1",mt,expert,200,1
+"Copula OLS, rho = 1",mt,negative,200,0.88
+"Copula OLS, rho = 1",mt,positive,200,0.055
+"Copula OLS, rho = 1",original,both,200,0.48
+"Copula OLS, rho = 1",original,expert,200,0.155
+"Copula OLS, rho = 1",original,negative,200,0.12
+"Copula OLS, rho = 1",original,positive,200,0.03
+"Forest, rho = 1",gfk,both,200,0.04
+"Forest, rho = 1",gfk,expert,200,0.08
+"Forest, rho = 1",gfk,negative,200,0.585
+"Forest, rho = 1",gfk,positive,200,0.135
+"Forest, rho = 1",mt,both,200,0.845
+"Forest, rho = 1",mt,expert,200,0.99
+"Forest, rho = 1",mt,negative,200,0.9
+"Forest, rho = 1",mt,positive,200,0.03
+"Forest, rho = 1",original,both,200,0.315
+"Forest, rho = 1",original,expert,200,0.105
+"Forest, rho = 1",original,negative,200,0.05
+"Forest, rho = 1",original,positive,200,0.04
+"Ex ante, both factors, same, effect = 0.2",gfk,both,200,0.035
+"Ex ante, both factors, same, effect = 0.2",gfk,expert,200,0.16
+"Ex ante, both factors, same, effect = 0.2",gfk,negative,200,0.01
+"Ex ante, both factors, same, effect = 0.2",gfk,positive,200,0.04
+"Ex ante, both factors, same, effect = 0.2",mt,both,200,0.08
+"Ex ante, both factors, same, effect = 0.2",mt,expert,200,0.65
+"Ex ante, both factors, same, effect = 0.2",mt,negative,200,0.085
+"Ex ante, both factors, same, effect = 0.2",mt,positive,200,0.02
+"Ex ante, both factors, same, effect = 0.2",original,both,200,0.015
+"Ex ante, both factors, same, effect = 0.2",original,expert,200,0.05
+"Ex ante, both factors, same, effect = 0.2",original,negative,200,0.01
+"Ex ante, both factors, same, effect = 0.2",original,positive,200,0.05

@@ -1,0 +1,193 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 24 × 13
+   design                             inquiry        estimator          outcome
+   <chr>                              <chr>          <chr>              <chr>  
+ 1 Constant, observed DIM             wording_effect wording_effect DIM Y_glass
+ 2 Constant, observed DIM             wording_effect wording_effect Lin Y_glass
+ 3 Copula OLS, rho = 0                wording_effect wording_effect DIM Y_glass
+ 4 Copula OLS, rho = 0                wording_effect wording_effect Lin Y_glass
+ 5 Copula OLS, rho = 1                wording_effect wording_effect DIM Y_glass
+ 6 Copula OLS, rho = 1                wording_effect wording_effect Lin Y_glass
+ 7 Ex ante, effect = 0, slope = 0     wording_effect wording_effect DIM Y_glass
+ 8 Ex ante, effect = 0, slope = 0     wording_effect wording_effect Lin Y_glass
+ 9 Ex ante, effect = 0.05, slope = 0  wording_effect wording_effect DIM Y_glass
+10 Ex ante, effect = 0.05, slope = 0  wording_effect wording_effect Lin Y_glass
+11 Ex ante, effect = 0.1, slope = 0   wording_effect wording_effect DIM Y_glass
+12 Ex ante, effect = 0.1, slope = 0   wording_effect wording_effect Lin Y_glass
+13 Ex ante, effect = 0.2, slope = 0   wording_effect wording_effect DIM Y_glass
+14 Ex ante, effect = 0.2, slope = 0   wording_effect wording_effect Lin Y_glass
+15 Ex ante, effect = 0.2, slope = 0.1 wording_effect wording_effect DIM Y_glass
+16 Ex ante, effect = 0.2, slope = 0.1 wording_effect wording_effect Lin Y_glass
+17 Ex ante, effect = 0.3, slope = 0   wording_effect wording_effect DIM Y_glass
+18 Ex ante, effect = 0.3, slope = 0   wording_effect wording_effect Lin Y_glass
+19 Forest, rho = 0                    wording_effect wording_effect DIM Y_glass
+20 Forest, rho = 0                    wording_effect wording_effect Lin Y_glass
+21 Forest, rho = 1                    wording_effect wording_effect DIM Y_glass
+22 Forest, rho = 1                    wording_effect wording_effect Lin Y_glass
+23 Sharp null                         wording_effect wording_effect DIM Y_glass
+24 Sharp null                         wording_effect wording_effect Lin Y_glass
+   term  n_sims mean_estimand mean_estimate       bias sd_estimate   rmse power
+   <chr>  <int>         <dbl>         <dbl>      <dbl>       <dbl>  <dbl> <dbl>
+ 1 Zpoor    500        0.428       0.427    -0.000367       0.0164 0.0164 1    
+ 2 Zpoor    500        0.428       0.427    -0.000323       0.0156 0.0156 1    
+ 3 Zpoor    500        0.428       0.429     0.000827       0.0124 0.0124 1    
+ 4 Zpoor    500        0.428       0.429     0.000905       0.0118 0.0118 1    
+ 5 Zpoor    500        0.434       0.435     0.000384       0.0165 0.0165 1    
+ 6 Zpoor    500        0.434       0.435     0.000611       0.0158 0.0158 1    
+ 7 Zpoor    500        0           0.000876  0.000876       0.0186 0.0186 0.036
+ 8 Zpoor    500        0           0.00104   0.00104        0.0179 0.0179 0.042
+ 9 Zpoor    500        0.0681      0.0671   -0.00108        0.0198 0.0198 0.928
+10 Zpoor    500        0.0681      0.0673   -0.000860       0.0195 0.0195 0.942
+11 Zpoor    500        0.136       0.134    -0.00219        0.0195 0.0196 1    
+12 Zpoor    500        0.136       0.134    -0.00207        0.0187 0.0188 1    
+13 Zpoor    500        0.273       0.272    -0.000801       0.0181 0.0181 1    
+14 Zpoor    500        0.273       0.272    -0.00103        0.0175 0.0176 1    
+15 Zpoor    500        0.274       0.274     0.000353       0.0178 0.0178 1    
+16 Zpoor    500        0.274       0.275     0.000626       0.0175 0.0175 1    
+17 Zpoor    500        0.409       0.407    -0.00137        0.0160 0.0160 1    
+18 Zpoor    500        0.409       0.407    -0.00127        0.0157 0.0158 1    
+19 Zpoor    500        0.407       0.406    -0.000576       0.0135 0.0135 1    
+20 Zpoor    500        0.407       0.407    -0.000194       0.0131 0.0131 1    
+21 Zpoor    500        0.416       0.416    -0.000137       0.0172 0.0172 1    
+22 Zpoor    500        0.416       0.416    -0.0000792      0.0167 0.0167 1    
+23 Zpoor    500        0          -0.000678 -0.000678       0.0198 0.0197 0.054
+24 Zpoor    500        0          -0.000333 -0.000333       0.0193 0.0193 0.066
+   coverage
+      <dbl>
+ 1    0.972
+ 2    0.974
+ 3    0.998
+ 4    0.998
+ 5    0.964
+ 6    0.97 
+ 7    0.964
+ 8    0.958
+ 9    0.936
+10    0.94 
+11    0.944
+12    0.95 
+13    0.962
+14    0.962
+15    0.972
+16    0.962
+17    0.972
+18    0.972
+19    0.99 
+20    0.992
+21    0.958
+22    0.956
+23    0.946
+24    0.934
+# A tibble: 11 × 9
+   summary               n published_estimate declared_estimate published_se
+   <chr>             <int>              <dbl>             <dbl>        <dbl>
+ 1 Week 1             1026              0.339             0.339       0.0601
+ 2 Week 11            1157              0.397             0.397       0.0577
+ 3 Week 12            1124              0.472             0.472       0.0566
+ 4 Week 13            1005              0.476             0.476       0.0606
+ 5 Week 2             1073              0.419             0.419       0.0563
+ 6 Week 3             1043              0.422             0.422       0.0596
+ 7 Week 4             1299              0.528             0.528       0.0521
+ 8 Week 6             1153              0.428             0.428       0.0566
+ 9 Week 7             1046              0.319             0.319       0.0602
+10 Week 8             1229              0.502             0.502       0.0552
+11 Pooled, ten weeks    NA              0.434             0.434       0.0181
+   declared_se reproduces lin_estimate  lin_se
+         <dbl> <lgl>             <dbl>   <dbl>
+ 1      0.0601 TRUE             NA     NA     
+ 2      0.0577 TRUE             NA     NA     
+ 3      0.0566 TRUE             NA     NA     
+ 4      0.0606 TRUE             NA     NA     
+ 5      0.0563 TRUE             NA     NA     
+ 6      0.0596 TRUE             NA     NA     
+ 7      0.0521 TRUE             NA     NA     
+ 8      0.0566 TRUE             NA     NA     
+ 9      0.0602 TRUE             NA     NA     
+10      0.0552 TRUE             NA     NA     
+11      0.0181 TRUE              0.430  0.0176
+# A tibble: 20 × 5
+    week Z       assigned answered mean_raw
+   <int> <fct>      <int>    <int>    <dbl>
+ 1     1 welfare      540      534   0.219 
+ 2     1 poor         493      492   0.467 
+ 3     2 welfare      616      553   0.230 
+ 4     2 poor         571      520   0.529 
+ 5     3 welfare      555      533   0.195 
+ 6     3 poor         542      510   0.5   
+ 7     4 welfare      637      617   0.125 
+ 8     4 poor         703      682   0.509 
+ 9     6 welfare      641      582   0.0893
+10     6 poor         626      571   0.403 
+11     7 welfare      628      528   0.174 
+12     7 poor         606      518   0.403 
+13     8 welfare      668      610   0.0443
+14     8 poor         688      619   0.407 
+15    11 welfare      619      566   0.0742
+16    11 poor         648      591   0.355 
+17    12 welfare      655      592   0.0456
+18    12 poor         594      532   0.400 
+19    13 welfare      628      525  -0.0762
+20    13 poor         572      480   0.304 
+# A tibble: 12 × 2
+   design                             off_support
+   <chr>                                    <int>
+ 1 Sharp null                                   0
+ 2 Constant, observed DIM                       0
+ 3 Copula OLS, rho = 0                          0
+ 4 Copula OLS, rho = 1                          0
+ 5 Forest, rho = 0                              0
+ 6 Forest, rho = 1                              0
+ 7 Ex ante, effect = 0, slope = 0               0
+ 8 Ex ante, effect = 0.05, slope = 0            0
+ 9 Ex ante, effect = 0.1, slope = 0             0
+10 Ex ante, effect = 0.2, slope = 0             0
+11 Ex ante, effect = 0.3, slope = 0             0
+12 Ex ante, effect = 0.2, slope = 0.1           0
+# A tibble: 6 × 14
+  model                  outcome arm     n_observed n_imputed observed_mean
+  <chr>                  <chr>   <chr>        <int>     <int>         <dbl>
+1 Copula OLS, rho = 0    Y       welfare       5640      5515         0.111
+2 Copula OLS, rho = 0    Y       poor          5515      5640         0.429
+3 Forest, rho = 0        Y       welfare       5640      5515         0.111
+4 Forest, rho = 0        Y       poor          5515      5640         0.429
+5 Constant, observed DIM Y       welfare       5640      5515         0.111
+6 Constant, observed DIM Y       poor          5515      5640         0.429
+  imputed_mean observed_sd imputed_sd sd_ratio observed_at_lo imputed_at_lo
+         <dbl>       <dbl>      <dbl>    <dbl>          <dbl>         <dbl>
+1        0.114       0.738      0.738    1.00           0.223         0.221
+2        0.424       0.672      0.674    1.00           0.103         0.105
+3        0.129       0.738      0.731    0.992          0.223         0.211
+4        0.406       0.672      0.682    1.01           0.103         0.112
+5        0.111       0.738      0.758    1.03           0.223         0.238
+6        0.429       0.672      0.687    1.02           0.103         0.113
+  observed_at_hi imputed_at_hi
+           <dbl>         <dbl>
+1          0.334         0.336
+2          0.532         0.529
+3          0.334         0.340
+4          0.532         0.518
+5          0.334         0.349
+6          0.532         0.543

@@ -1,0 +1,3 @@
+model,estimator,inquiry,sims,power,coverage
+"Ex ante, effect = 0, slope = 0",Lin,ATE_any_video,2000,0.0475,0.9525
+"Ex ante, effect = 0, slope = 0",Published,ATE_any_video,2000,0.0595,0.9405

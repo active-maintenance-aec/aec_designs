@@ -1,0 +1,6 @@
+quantity,value,published,n_estimates,difference,reproduces,n_pairs
+"Pearson, YouGov unweighted",0.949412223600586,0.9494122236005854,32,5.551115123125783e-16,TRUE,32
+"Spearman, YouGov unweighted",0.8020527859237536,0.8020527859237536,32,0,TRUE,32
+"Pearson, YouGov weighted",0.9183653272344972,0.9183653272345068,32,-9.658940314238862e-15,TRUE,32
+"Spearman, YouGov weighted",0.7100439882697948,0.7100439882697948,32,0,TRUE,32
+"Pearson, printed 0.95",0.95,0.95,NA,0,TRUE,32

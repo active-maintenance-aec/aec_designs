@@ -1,0 +1,31 @@
+term,inquiry,estimate,std.error,p.value,conf.low,conf.high,estimator,facet
+correlation,correlation,0.8581720839226513,NA,NA,NA,NA,Pearson (the book's),Partisanship
+correlation,correlation,1.0367488369198141,0.07782232694225436,NA,0.9429132344463971,1.2414704462786976,"Moments net of error covariance, cluster bootstrap",Partisanship
+b,b,1.0456238555480877,0.17955105045624192,NA,0.7858086767851148,1.449620450932764,"Moments net of error covariance, cluster bootstrap",Partisanship
+correlation,correlation,1.0390821679637863,0.07873400889866163,NA,0.9382760856690148,1.2491148131787495,"Moments net of error variance only, cluster bootstrap",Partisanship
+b,b,1.0475868609455015,0.18073990355722083,NA,0.7979264864744764,1.4442660488231374,"Moments net of error variance only, cluster bootstrap",Partisanship
+correlation,correlation,0.8011319476834664,NA,NA,NA,NA,Pearson (the book's),Ideology
+correlation,correlation,0.9970173529145908,0.07856171329208012,NA,0.8580414719110178,1.1662693383420901,"Moments net of error covariance, cluster bootstrap",Ideology
+b,b,1.0351479519447713,0.16849890486868924,NA,0.7744380816202905,1.4481376156091978,"Moments net of error covariance, cluster bootstrap",Ideology
+correlation,correlation,1.0005182994851956,0.07621578601945203,NA,0.8775713510125418,1.1743910245499158,"Moments net of error variance only, cluster bootstrap",Ideology
+b,b,1.0394131620663662,0.16790474842058276,NA,0.787267120082626,1.4362197405371413,"Moments net of error variance only, cluster bootstrap",Ideology
+correlation,correlation,0.6203633281945153,NA,NA,NA,NA,Pearson (the book's),Race
+correlation,correlation,0.8728063216592566,0.4262770803664751,NA,0.628530609399764,1.3162389632539213,"Moments net of error covariance, cluster bootstrap",Race
+b,b,0.8693565663202112,0.23459936815720675,NA,0.4002142461548966,1.311232800196277,"Moments net of error covariance, cluster bootstrap",Race
+correlation,correlation,0.879160559337978,0.30234713231451166,NA,0.6700444509519841,1.3397921506093482,"Moments net of error variance only, cluster bootstrap",Race
+b,b,0.8704525461236021,0.23287595620080756,NA,0.4093268958918708,1.3159117083637344,"Moments net of error variance only, cluster bootstrap",Race
+correlation,correlation,0.922545555553104,NA,NA,NA,NA,Pearson (the book's),Gender
+correlation,correlation,1.0511396010789347,0.02909824093981097,NA,1.003906000155992,1.1165769910927685,"Moments net of error covariance, cluster bootstrap",Gender
+b,b,1.0173668848718629,0.0839183825239981,NA,0.8492114048680898,1.178857811957309,"Moments net of error covariance, cluster bootstrap",Gender
+correlation,correlation,1.0531133456784798,0.03118158411545075,NA,1.005413878892728,1.1243630226193717,"Moments net of error variance only, cluster bootstrap",Gender
+b,b,1.0191935512460475,0.08843100574971068,NA,0.8519367165013166,1.1969441020558274,"Moments net of error variance only, cluster bootstrap",Gender
+correlation,correlation,0.6180562038724612,NA,NA,NA,NA,Pearson (the book's),Age
+correlation,correlation,1.0213180229288128,1.1178527249145915,NA,0.5810069576925613,2.452373709733532,"Moments net of error covariance, cluster bootstrap",Age
+b,b,1.1583121690475997,40.479640461140804,NA,0.5439596173892296,6.2974903259147155,"Moments net of error covariance, cluster bootstrap",Age
+correlation,correlation,1.0297605844389148,0.7021929562659228,NA,0.5795800646577223,2.549189805357302,"Moments net of error variance only, cluster bootstrap",Age
+b,b,1.1741155921296071,6.6751445746699325,NA,0.5570411169753533,6.972067429221993,"Moments net of error variance only, cluster bootstrap",Age
+correlation,correlation,0.7036355475140714,NA,NA,NA,NA,Pearson (the book's),Education
+correlation,correlation,0.9682658045207778,0.3422172913547621,NA,0.7643161591335087,1.6176906011646013,"Moments net of error covariance, cluster bootstrap",Education
+b,b,1.2615850625805,0.2379878738163631,NA,0.9057826944496654,1.8324991654032365,"Moments net of error covariance, cluster bootstrap",Education
+correlation,correlation,0.9716938965850003,0.25306579854460187,NA,0.769826616423835,1.5709192696767058,"Moments net of error variance only, cluster bootstrap",Education
+b,b,1.2660714719317216,0.2586208298374007,NA,0.9229654445858729,1.8942175624318023,"Moments net of error variance only, cluster bootstrap",Education

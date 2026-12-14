@@ -1,0 +1,39 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+12:29:19 curve: NA done
+12:30:45 curve: NA done
+12:32:11 curve: NA done
+12:33:37 curve: NA done
+12:35:01 curve: NA done
+12:36:27 curve: NA done
+12:37:49 curve: NA done
+Warning message:
+Estimators `rma.uni, REML (paper)`, `rma.uni, CR2 by study`, `rma.mv nested, CR2 by study` name inquiry `tau`, which no inquiry step produced.
+ℹ Declared: `slope`. The estimand is `NA` and diagnosands that need it are `NaN`.
+This warning is displayed once per session. 
+Error: unexpected symbol in:
+"      mu = p$a + p$b * x) |>
+    mutate(power_at_me mu"
+Execution halted

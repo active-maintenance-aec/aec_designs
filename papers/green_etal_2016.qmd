@@ -1,0 +1,1394 @@
+---
+title: "Green, Krasno, Coppock, Farrer, Lenoir, and Zingher (2016)"
+subtitle: "The effects of lawn signs on vote outcomes: results from four randomized field experiments. *Electoral Studies* 41."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/green_etal_2016.html)
+
+```{r}
+#| label: e1-setup
+source("R/site.R")
+e1 <- "green_etal_2016_study_1"
+e1_out <- file.path("studies", e1, "output")
+e1_read <- \(file) read_csv(file.path(e1_out, file), show_col_types = FALSE)
+e1_d <- read_study(e1)
+e1_v <- e1_read("variations.csv")
+e1_rv <- e1_read("ri_variations.csv")
+e1_real <- e1_read("real_data_check.csv")
+e1_recheck <- e1_read("size_recheck.csv")
+e1_ri <- e1_read("ri_diagnosands.csv")
+e1_ri_real <- e1_read("ri_real_data_check.csv")
+e1_assign <- e1_read("assignment_check.csv")
+e1_pool <- e1_read("pool_check.csv")
+e1_fit <- e1_read("fit_check.csv")
+e1_arms <- e1_read("arm_check.csv")
+e1_support <- e1_read("support_check.csv")
+# One diagnosand from the diagnosis (500 simulations): model label, estimator, inquiry.
+e1_dg <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e1_d, as.character(design) == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e1_rc <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e1_recheck, design == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e1_vr <- function(model_label, method_label, inquiry_label, regions, cap, column) {
+  out <- filter(e1_v, model == model_label, method == method_label, inquiry == inquiry_label, copies == regions, max_treated == cap)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+# One row of the diagnosis with the randomization tests (500 simulations; the sharp null at 2,000).
+e1_ri_dg <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e1_ri, design == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e1_rv_dg <- function(model_label, method_label, inquiry_label, regions, cap, column) {
+  out <- filter(e1_rv, model == model_label, method == method_label, inquiry == inquiry_label, copies == regions, max_treated == cap)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+# The first simulated size (88 districts per region copy) at which power is strictly above 0.8, with that power, from the variations with the randomization tests.
+e1_first_pass <- function(model_label, method_label, inquiry_label) {
+  out <- e1_rv |>
+    filter(model == model_label, method == method_label, inquiry == inquiry_label, max_treated == 25) |>
+    arrange(districts)
+  hit <- filter(out, power > 0.8)
+  if (nrow(hit) == 0) return(str_glue("no simulated size up to {scales::label_comma()(max(out$districts))} passes (power {sprintf('%.3f', out$power[which.max(out$districts)])} at {scales::label_comma()(max(out$districts))})"))
+  str_glue("{scales::label_comma()(hit$districts[1])} districts (power {sprintf('%.3f', hit$power[1])})")
+}
+# Sharp-null rejection rates of the three weighted HC2 tests, both inquiries (2,000 simulations).
+e1_hc2_size <- e1_ri$power[e1_ri$design == "Sharp null" & e1_ri$estimator %in% c("IPW", "IPW covariates", "IPW Lin")]
+e1_pct <- \(x, digits = 1) sprintf(str_c("%.", digits, "f"), 100 * x)
+e1_3 <- \(x) sprintf("%.3f", x)
+e1_2 <- \(x) sprintf("%.2f", x)
+```
+
+```{r}
+#| label: e2-setup
+e2 <- "green_etal_2016_study_2"
+e2_out <- file.path("studies", e2, "output")
+e2_read <- \(file) read_csv(file.path(e2_out, file), show_col_types = FALSE)
+e2_d <- read_study(e2)
+e2_v <- e2_read("variations.csv")
+e2_rv <- e2_read("ri_variations.csv")
+e2_real <- e2_read("real_data_check.csv")
+e2_recheck <- e2_read("size_recheck.csv")
+e2_ri <- e2_read("ri_diagnosands.csv")
+e2_ri_real <- e2_read("ri_real_data_check.csv")
+e2_assign <- e2_read("assignment_check.csv")
+e2_pool <- e2_read("pool_check.csv")
+e2_arms <- e2_read("arm_check.csv")
+e2_support <- e2_read("support_check.csv")
+e2_fit <- e2_read("fit_check.csv")
+e2_dg <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e2_d, as.character(design) == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e2_rc <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e2_recheck, design == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e2_vr <- function(model_label, method_label, inquiry_label, regions, drawn, column) {
+  out <- filter(e2_v, model == model_label, method == method_label, inquiry == inquiry_label, copies == regions, n_drawn == drawn)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+# One row of the diagnosis with the randomization tests (500 simulations; the sharp null at 2,000).
+e2_ri_dg <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e2_ri, design == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e2_rv_dg <- function(model_label, method_label, inquiry_label, regions, drawn, column) {
+  out <- filter(e2_rv, model == model_label, method == method_label, inquiry == inquiry_label, copies == regions, n_drawn == drawn)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+# The first simulated size at which power is strictly above 0.8, from the variations with the randomization tests.
+e2_first_pass <- function(model_label, method_label, inquiry_label) {
+  out <- e2_rv |>
+    filter(model == model_label, method == method_label, inquiry == inquiry_label, n_drawn == 18) |>
+    arrange(districts)
+  hit <- filter(out, power > 0.8)
+  if (nrow(hit) == 0) return(str_glue("no simulated size up to {scales::label_comma()(max(out$districts))} passes (power {sprintf('%.3f', out$power[which.max(out$districts)])} at {scales::label_comma()(max(out$districts))})"))
+  str_glue("{scales::label_comma()(hit$districts[1])} districts (power {sprintf('%.3f', hit$power[1])})")
+}
+e2_pct <- \(x, digits = 1) sprintf(str_c("%.", digits, "f"), 100 * x)
+e2_3 <- \(x) sprintf("%.3f", x)
+e2_2 <- \(x) sprintf("%.2f", x)
+e2_pub <- \(est, inq, col = "published_estimate") e2_real[[col]][e2_real$estimator == est & e2_real$inquiry == inq]
+# The covariate-adjusted direct effects published for Experiments 1 and 3, for comparison with what Albany could detect.
+e2_other <- map_dbl(c("green_etal_2016_study_1", "green_etal_2016_study_3"), \(s) {
+  r <- read_csv(file.path("studies", s, "output", "real_data_check.csv"), show_col_types = FALSE)
+  r$published_estimate[r$estimator == "IPW covariates" & r$inquiry == "ATE_direct"]
+})
+```
+
+```{r}
+#| label: e4-setup
+e4 <- "green_etal_2016_study_4"
+e4_out <- file.path("studies", e4, "output")
+e4_read <- \(file) read_csv(file.path(e4_out, file), show_col_types = FALSE)
+e4_d <- read_study(e4)
+e4_v <- e4_read("variations.csv")
+e4_rv <- e4_read("ri_variations.csv")
+e4_real <- e4_read("real_data_check.csv")
+e4_recheck <- e4_read("size_recheck.csv")
+e4_vrecheck <- e4_read("variations_size_recheck.csv")
+e4_ri <- e4_read("ri_diagnosands.csv")
+e4_ri_real <- e4_read("ri_real_data_check.csv")
+e4_spatial <- e4_read("spatial_check.csv")
+e4_assign <- e4_read("assignment_check.csv")
+e4_pool <- e4_read("pool_check.csv")
+e4_arms <- e4_read("arm_check.csv")
+e4_support <- e4_read("support_check.csv")
+e4_fit <- e4_read("fit_check.csv")
+e4_dg <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e4_d, as.character(design) == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+# One row of the diagnosis with the randomization tests (500 simulations; the sharp null at 2,000).
+e4_ri_dg <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e4_ri, design == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e4_rv_dg <- function(model_label, method_label, inquiry_label, regions, treated, column) {
+  out <- filter(e4_rv, model == model_label, method == method_label, inquiry == inquiry_label, copies == regions, n_treated == treated)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e4_rc <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e4_recheck, design == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e4_vr <- function(model_label, method_label, inquiry_label, regions, treated, column) {
+  out <- filter(e4_v, model == model_label, method == method_label, inquiry == inquiry_label, copies == regions, n_treated == treated)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+# The first simulated size at which power is strictly above 0.8, from the variations with the randomization tests.
+e4_first_pass <- function(model_label, method_label, inquiry_label) {
+  out <- e4_rv |>
+    filter(model == model_label, method == method_label, inquiry == inquiry_label, n_treated == 20) |>
+    arrange(districts)
+  hit <- filter(out, power > 0.8)
+  if (nrow(hit) == 0) return(str_glue("no simulated size up to {scales::label_comma()(max(out$districts))} passes (power {sprintf('%.3f', out$power[which.max(out$districts)])} at {scales::label_comma()(max(out$districts))})"))
+  str_glue("{scales::label_comma()(hit$districts[1])} districts (power {sprintf('%.3f', hit$power[1])})")
+}
+e4_pct <- \(x, digits = 1) sprintf(str_c("%.", digits, "f"), 100 * x)
+e4_3 <- \(x) sprintf("%.3f", x)
+e4_2 <- \(x) sprintf("%.2f", x)
+e4_pub <- \(est, inq, col = "published_estimate") e4_real[[col]][e4_real$estimator == est & e4_real$inquiry == inq]
+```
+
+```{r}
+#| label: em-setup
+em <- "green_etal_2016_study_meta"
+em_out <- file.path("studies", em, "output")
+em_read <- \(file) read_csv(file.path(em_out, file), show_col_types = FALSE)
+em_est <- em_read("estimates.csv")
+em_par <- em_read("parameters.csv")
+em_real <- em_read("real_data_check.csv")
+em_all <- em_read("real_data_pooled_all.csv")
+em_models <- em_read("meta_diagnosands.csv")
+em_v <- em_read("meta_variations.csv")
+em_new <- em_read("new_experiment.csv")
+em_new_check <- em_read("new_experiment_check.csv")
+em_se <- em_read("se_check.csv")
+fe_label <- "Fixed effects (the paper's)"
+# Points of vote share
+em_pts <- \(x, digits = 1) sprintf(paste0("%.", digits, "f"), 100 * x)
+em_pr <- \(x) sprintf("%.2f", x)
+em_p <- \(cell_name) em_par |> filter(cell == cell_name)
+# A diagnosand from the models: cell, mu (0 or the published value), tau in points, estimator, inquiry
+em_m <- function(cell_name, mu_is_published, tau_points, estimator_label, column, inquiry_name = "mu") {
+  mu_value <- if (mu_is_published) em_p(cell_name)$mu_fe else 0
+  out <- em_models |>
+    filter(cell == cell_name, abs(mu - mu_value) < 1e-9, abs(tau - tau_points / 100) < 1e-9, estimator == estimator_label, inquiry == inquiry_name)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+# A diagnosand from the variations at the published mu
+em_vr <- function(cell_name, tau_points, k_value, n_mult, estimator_label, column) {
+  out <- em_v |>
+    filter(cell == cell_name, abs(tau - tau_points / 100) < 1e-9, k == k_value, n_multiplier == n_mult, estimator == estimator_label, inquiry == "mu")
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+# The first number of experiments at which power is strictly above 0.8 (respondents per experiment as run)
+em_first_k <- function(cell_name, tau_points, estimator_label, n_mult = 1) {
+  out <- em_v |>
+    filter(cell == cell_name, abs(tau - tau_points / 100) < 1e-9, n_multiplier == n_mult, estimator == estimator_label, inquiry == "mu") |>
+    arrange(k)
+  hit <- filter(out, power > 0.8)
+  if (nrow(hit) == 0) return(str_glue("no simulated number up to {max(out$k)} passes (power {sprintf('%.3f', out$power[which.max(out$k)])} at {max(out$k)})"))
+  str_glue("{hit$k[1]} experiments (power {sprintf('%.3f', hit$power[1])})")
+}
+em_new_row <- \(cell_name, tau_points, se_name) {
+  out <- em_new |> filter(cell == cell_name, abs(tau - tau_points / 100) < 1e-9, se_which == se_name)
+  stopifnot(nrow(out) == 1)
+  out
+}
+# The share of the fixed-effects weight on each experiment
+em_weight <- \(cell_name, experiment_name) {
+  d <- em_est |> filter(cell == cell_name)
+  (1 / d$se^2 / sum(1 / d$se^2))[d$experiment == experiment_name]
+}
+em_pooled_all <- \(cell_name, method_name, column) em_all |> filter(cell == cell_name, method == method_name, term == "mu") |> pull(all_of(column))
+```
+
+**Abstract.** Green and coauthors (2016) ran four field experiments in which lawn signs were placed in a restricted random set of electoral districts or precincts, and each unit was then Treated, Adjacent to a treated unit, or Control. This page declares all four (New York's 22nd congressional district in 2012, Albany's 2013 mayoral primary, Virginia's 2013 governor's race, and Cumberland County, Pennsylvania's 2015 primary) and the paper's pooling of them. Each declaration draws one of the deposit's 10,000 restricted randomizations, derives each unit's condition from the draw and the adjacency matrix, and applies the paper's inverse probability weighted regressions, which reproduce the published Tables 3 and 5 and the published randomization inference p-values. The diagnosis finds that the New York design is a hard one for the published estimators: with 88 districts, a control group of 16, and probabilities of a condition as small as 0.0002, the HC2 tests of the inverse probability weighted regressions reject a true sharp null `r e1_pct(min(e1_hc2_size), 0)` to `r e1_pct(max(e1_hc2_size), 0)` percent of the time at a nominal 5, so the page declares the paper's randomization tests, which hold their size (`r e1_3(e1_ri_dg("Sharp null", "RI, IPW covariates", "ATE_direct", "power"))` and `r e1_3(e1_ri_dg("Sharp null", "RI, IPW covariates", "ATE_spillover", "power"))` in 2,000 simulations), as the primary tests, and the unweighted difference, which ignores the probabilities, is biased by about 4 points. Adjusting for past votes cuts the standard deviation of the estimates by about two thirds. The Virginia design, with a balance restriction on the 2012 vote and 131 precincts, has standard errors that are conservative (unadjusted) or close to nominal (covariate adjusted). The lesson for the next lawn-sign experiment is to restrict the randomization to draws balanced on the last election's vote, as the Virginia authors did, to plan on a spillover as well as a direct effect, and to make the randomization test the primary test wherever the weights are heavy or neighbouring units are alike.
+
+Experiment 2, Albany's 2013 mayoral primary, is a weak design: 69 analysed districts and 13 control districts leave a minimum detectable effect of about `r e2_pct(2.8 * mean(e2_v$sd_estimate[e2_v$method == "IPW covariates" & e2_v$inquiry == "ATE_direct" & e2_v$copies == 1 & e2_v$n_drawn == 18]), 0)` points (direct) and `r e2_pct(2.8 * mean(e2_v$sd_estimate[e2_v$method == "IPW covariates" & e2_v$inquiry == "ATE_spillover" & e2_v$copies == 1 & e2_v$n_drawn == 18]), 0)` (spillover), so its null says nothing about the few-point effects the other experiments estimate. The HC2 tests of the covariate-adjusted regression over-reject (`r e2_3(e2_ri_dg("Sharp null", "IPW covariates", "ATE_direct", "power"))` and `r e2_3(e2_ri_dg("Sharp null", "IPW covariates", "ATE_spillover", "power"))` under the sharp null), so the randomization tests are primary here too; at an effect of half a control-district standard deviation they have power `r e2_2(e2_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct", "power"))` (direct) and `r e2_2(e2_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover", "power"))` (spillover). Experiment 4, Cumberland County's 2015 primary, fails in a different way: with 88 districts and 24 controls, the published HC2 tests reject a true null `r e4_pct(e4_rc("Sharp null", "IPW", "ATE_direct", "power"), 0)` percent of the time for the direct effect, and the unweighted difference `r e4_pct(e4_rc("Sharp null", "Unweighted DIM", "ATE_direct", "power"), 0)` percent, because the observed vote shares of neighbouring districts are alike; the randomization tests hold their size (`r e4_3(e4_ri_dg("Sharp null", "RI, IPW covariates", "ATE_direct", "power"))` and `r e4_3(e4_ri_dg("Sharp null", "RI, IPW covariates", "ATE_spillover", "power"))`) and are declared as the primary tests. The paper's pooled estimates (`r em_pts(em_p("direct")$mu_fe)` points direct, `r em_pts(em_p("spillover")$mu_fe)` points spillover) are a fixed-effects meta-analysis of the four experiments. Declared as a meta-study, the fixed-effects estimator is correct when the four true effects are equal, and its interval under-covers (`r em_pr(em_m("direct", TRUE, 1, fe_label, "coverage"))` and `r em_pr(em_m("spillover", TRUE, 1, fe_label, "coverage"))`) when they vary by 1 point of vote share; with four experiments at the published sizes the pooled test rejects at a true effect of the published size only `r em_pts(em_m("direct", TRUE, 0, fe_label, "power"), 0)` and `r em_pts(em_m("spillover", TRUE, 0, fe_label, "power"), 0)` percent of the time, and when the true effects are equal the pooled test first passes power 0.8 at `r em_first_k("direct", 0, fe_label)` for the direct effect and `r em_first_k("spillover", 0, fe_label)` for the spillover.
+
+## Experiment 1: New York's 22nd district, 2012
+
+### Declaration
+
+```{r}
+design_source(e1)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign()` and holds everything else fixed. The declared design adds the randomization tests to it (`ri_design.R`, decided by Alex, 2026-12-14):
+
+```{r}
+design_source(e1, "ri_design.R")
+```
+
+- **Model.** The `r e1_assign$units` merged electoral districts of New York's 22nd congressional district, of which `r e1_assign$treatable_districts` could be treated. Five districts (fids 11, 79, 80, 82, and 85) were never eligible for signs: they are always Control or Adjacent, are outside the paper's regressions, and are outside every inquiry here, but they stay in the schedule because the adjacency matrix runs through them. Each treatable district has three potential outcomes, its Democratic share of the 2012 congressional vote (Democratic, Republican, and independent votes) under Treated, Adjacent, and Control. A district is Adjacent when it is untreated and a neighbour within the half-mile adjacency matrix is treated, so the model carries the paper's exposure mapping: a neighbour's treatment matters through whether any neighbour is treated, not through how many. The restriction rules out a treated district with a treated neighbour, so the deposit's fourth condition never occurs. The outcome is observed for every district. Four pre-treatment covariates enter the covariate models: the Democratic shares of the 2006, 2008, and 2010 congressional votes and of the 2008 presidential vote. The paper's weights are the inverse of each district's probability of its condition (below), not survey weights, so the districts stand for themselves. The models fill in the two unrevealed potential outcomes of each district; the five fixed districts keep their observed share under all three conditions.
+- **Inquiry.** Two average effects over the `r e1_assign$treatable_districts` treatable districts, each a difference of means of potential outcomes with every district weighted equally: the direct effect (`ATE_direct`, Treated minus Control) and the spillover effect (`ATE_spillover`, Adjacent minus Control). Both are finite-population quantities, as in the paper's Table 3, whose two condition coefficients are their estimates.
+- **Data strategy.** Assignment is documented, so `assignment_procedure()` is not run. Districts were taken in a random order, each taken district removed its hand-coded neighbours from the pool, and the draw stopped at 25 treated districts or when no district was left; a draw was kept only if no treated district had a treated neighbour under the half-mile adjacency matrix, and the five ineligible districts were then set to untreated. The deposit holds 10,000 accepted draws. The declaration draws one column of that matrix uniformly (`z_matrix[, sample.int(10000, 1)]`), which is the restricted randomization's own distribution, and the columns hold `r e1_assign$treated_per_column_min` to `r e1_assign$treated_per_column_max` treated districts. The condition is then a function of the draw and the adjacency matrix, Treated for a district in the column, Adjacent for an untreated district with a treated neighbour, and Control otherwise; it equals the deposit's condition matrix in all `r scales::label_comma()(e1_assign$columns)` columns (`r e1_assign$condition_mismatches` mismatches). Each district's probability of each condition is the matrix's row mean, which ranges from `r format(e1_assign$min_probability, scientific = FALSE)` to 0.97, and the weight is the inverse of the probability of the condition the district is in, computed once from the matrix and fixed across draws. The observed assignment, `r e1_assign$observed_treated` treated districts, is not one of the 10,000 columns (the deposit does not say how it was drawn), so the realized estimates are one draw from a distribution whose probabilities the matrix defines. The outcome is measured after the election.
+- **Answer strategy.** The primary tests are randomization tests, because the published HC2 tests reject a true sharp null `r e1_pct(min(e1_hc2_size), 0)` to `r e1_pct(max(e1_hc2_size), 0)` percent of the time in this design (see the Diagnosis; the rule Alex set for Experiments 2 and 4 on 2026-12-14, extended here). At each column of the permutation matrix the paper's Model 2, the weighted regression with the four past-vote covariates, is re-fit with the weights re-computed for the column's conditions. *RI, IPW covariates* tests each condition term: its estimate is Model 2's coefficient, and its p-value is the share of columns whose coefficient is at least the observed one in absolute value. *RI F test* is the paper's own test, the F statistic of the two terms jointly. All three test the sharp null of no effect on any district; a simulated test uses 1,000 random columns of the 10,000 (the simulation SD of a p-value near 0.05 is about 0.007), and the real data use all 10,000. Four HC2 estimators stay as the published comparison, each on the 88 treatable districts with a coefficient on each condition and no clustering. *IPW* is the paper's Model 1 (Table 3, column 1): the weighted regression of the share on the conditions. *IPW covariates* is its Model 2: the same plus the four past-vote covariates. *IPW Lin* interacts the conditions with the centered covariates, with the same weights. *Unweighted DIM* is the regression without weights, which ignores that districts' probabilities of a condition differ and is kept to show what that costs.
+
+#### The real data
+
+On the real data the declared estimators reproduce every estimate, standard error, and degrees of freedom the maintained replication reports for Table 3 (`reproduces` compares to eight decimals), and the randomization F test reproduces its p-value over the 10,000 columns: `r e1_ri_real$declared_p` against the published `r e1_ri_real$published_p`. The per-term tests give p = `r e1_ri_real$p_treated` for the direct effect and `r e1_ri_real$p_adjacent` for the spillover; holding the weights at the observed assignment's instead of re-computing them, a deliberate error, moves the F test's p to `r e1_ri_real$seeded_p`.
+
+```{r}
+e1_real |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "), reproduces = if_else(is.na(reproduces), "no published value", if_else(reproduces, "yes", "no"))) |>
+  select(Estimator = estimator, Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 4) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+The IPW and IPW covariates rows are Table 3. The paper reports no Lin or unweighted estimate. The unweighted direct estimate is `r e1_3(e1_real$declared_estimate[e1_real$estimator == "Unweighted DIM" & e1_real$inquiry == "ATE_direct"])`, the opposite sign of the weighted `r e1_3(e1_real$declared_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_direct"])`: the weights matter in the real data. The declared sample matches Table 2:
+
+```{r}
+e1_arms |>
+  select(Control, Treated, Adjacent, Total = total, `Published control` = published_control, `Published treated` = published_treated,
+    `Published adjacent` = published_adjacent, `Published total` = published_total) |>
+  gt() |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The published effects are small next to their standard errors (without covariates the weighted share rises by `r e1_pct(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_direct"])` points for Treated, SE `r e1_pct(e1_real$published_se[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_direct"])`, and `r e1_pct(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_spillover"])` points for Adjacent, SE `r e1_pct(e1_real$published_se[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_spillover"])`; with them, `r e1_pct(e1_real$published_estimate[e1_real$estimator == "IPW covariates" & e1_real$inquiry == "ATE_direct"])` and `r e1_pct(e1_real$published_estimate[e1_real$estimator == "IPW covariates" & e1_real$inquiry == "ATE_spillover"])` points, SEs `r e1_pct(e1_real$published_se[e1_real$estimator == "IPW covariates" & e1_real$inquiry == "ATE_direct"])` and `r e1_pct(e1_real$published_se[e1_real$estimator == "IPW covariates" & e1_real$inquiry == "ATE_spillover"])`), and the randomization tests do not reject (p = `r e1_ri_real$p_treated` and `r e1_ri_real$p_adjacent` by term, `r e1_ri_real$published_p` jointly). The diagnosis asks how well the estimators behave in a design with 88 districts and unequal probabilities, and what the design could detect.
+
+The ex ante models add a hypothesized effect, in standard deviations of the `r e1_fit$control_districts` control districts' vote share (`r e1_3(e1_fit$control_sd)`), to the Treated and Adjacent conditions at once, the same for both. The figure shows power for the two inquiries, one panel each. The lines are the four estimators of that panel's inquiry.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-cap: "Power by ex ante effect, in standard deviations of the control districts' vote share. One panel per inquiry: the direct and spillover panels show the per-term randomization test (RI, IPW covariates) beside the four HC2 estimators, and the any-effect panel the randomization F test. Dotted lines mark 0.05 and 0.8."
+power_plot(e1, x = "effect", x_label = "Effect (control-district SD)", keep = slope == 0, file = "ri_diagnosands.csv")
+```
+
+The randomization tests hold their size and the published standard errors do not. Under the sharp null (2,000 simulations, simulation standard error about 0.005), the per-term randomization tests reject a true null at `r e1_3(e1_ri_dg("Sharp null", "RI, IPW covariates", "ATE_direct", "power"))` (direct) and `r e1_3(e1_ri_dg("Sharp null", "RI, IPW covariates", "ATE_spillover", "power"))` (spillover), and the F test at `r e1_3(e1_ri_dg("Sharp null", "RI F test", "any_effect", "power"))`. On the same draws IPW rejects at `r e1_3(e1_ri_dg("Sharp null", "IPW", "ATE_direct", "power"))` and `r e1_3(e1_ri_dg("Sharp null", "IPW", "ATE_spillover", "power"))`, IPW covariates at `r e1_3(e1_ri_dg("Sharp null", "IPW covariates", "ATE_direct", "power"))` and `r e1_3(e1_ri_dg("Sharp null", "IPW covariates", "ATE_spillover", "power"))`, and IPW Lin at `r e1_3(e1_ri_dg("Sharp null", "IPW Lin", "ATE_direct", "power"))` and `r e1_3(e1_ri_dg("Sharp null", "IPW Lin", "ATE_spillover", "power"))`, and IPW covers the direct effect at `r e1_2(e1_ri_dg("Sharp null", "IPW", "ATE_direct", "coverage"))`. The cause is the weights. A district's probability of a condition runs from `r format(e1_assign$min_probability, scientific = FALSE)` to 0.97, so a draw that puts a district in a rare condition gives it a weight in the thousands, the estimates become heavy tailed (the SD of IPW under the sharp null is `r e1_3(e1_ri_dg("Sharp null", "IPW", "ATE_direct", "sd_estimate"))`, twice the published SE of 0.027), and the HC2 standard error, which treats the weights as fixed and known, understates it. The ratio form of the regression also leaves a small bias (IPW under the sharp null: `r e1_3(e1_ri_dg("Sharp null", "IPW", "ATE_direct", "bias"))`). Unlike Experiment 4's, the failure does not need the observed outcomes: under the ex ante model with no effect, whose outcomes are drawn independently across districts, IPW covariates still rejects at `r e1_3(e1_ri_dg("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", "power"))` and `r e1_3(e1_ri_dg("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_spillover", "power"))` (500 simulations), and the randomization test at `r e1_3(e1_ri_dg("Ex ante, effect = 0, slope = 0", "RI, IPW covariates", "ATE_direct", "power"))` and `r e1_3(e1_ri_dg("Ex ante, effect = 0, slope = 0", "RI, IPW covariates", "ATE_spillover", "power"))`. The randomization test compares the observed coefficient with its distribution over re-drawn assignments, with the weights re-computed for each, so the heavy tails are in its reference distribution and do not inflate its size.
+
+Against an effect the randomization tests have power `r e1_2(e1_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct", "power"))` for the direct effect and `r e1_2(e1_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover", "power"))` for the spillover at 0.5 control-district standard deviations (`r e1_pct(0.5 * e1_fit$control_sd)` points; `r e1_2(e1_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI F test", "any_effect", "power"))` for the F test), and `r e1_2(e1_ri_dg("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_direct", "power"))` and `r e1_2(e1_ri_dg("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_spillover", "power"))` at 1 standard deviation. Against an effect equal to the observed difference (the constant-effect model) they have `r e1_2(e1_ri_dg("Constant, observed DIM", "RI, IPW covariates", "ATE_direct", "power"))` and `r e1_2(e1_ri_dg("Constant, observed DIM", "RI, IPW covariates", "ATE_spillover", "power"))`. The HC2 test of IPW covariates reports more power at 0.5 standard deviations (`r e1_2(e1_ri_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", "power"))` and `r e1_2(e1_ri_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", "power"))`), but part of that margin is the excess rejection it shows at no effect; unadjusted IPW has `r e1_2(e1_ri_dg("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct", "power"))` and `r e1_2(e1_ri_dg("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_spillover", "power"))`.
+
+The unweighted difference is worse: it is biased by `r e1_3(e1_dg("Sharp null", "Unweighted DIM", "ATE_direct", "bias"))` under the sharp null (`r e1_pct(abs(e1_dg("Sharp null", "Unweighted DIM", "ATE_direct", "bias")))` points, against an observed unweighted effect of the wrong sign), because the districts that are likely to be Adjacent or Control differ in their past vote. Adjusting for the past vote is what rescues the weighted regression: the SD of the estimates under the sharp null falls from `r e1_3(e1_dg("Sharp null", "IPW", "ATE_direct", "sd_estimate"))` to `r e1_3(e1_dg("Sharp null", "IPW covariates", "ATE_direct", "sd_estimate"))` (`r e1_pct(1 - e1_dg("Sharp null", "IPW covariates", "ATE_direct", "sd_estimate") / e1_dg("Sharp null", "IPW", "ATE_direct", "sd_estimate"), 0)` percent), a gain far past the 10 percent line, because the 2010 vote share predicts the 2012 share closely (the R-squared of the weighted regression is `r e1_2(e1_fit$r2_with_covariates)` with the covariates and `r e1_2(e1_fit$r2_without_covariates)` without). IPW Lin interacts four covariates with three conditions among 16 control districts and loses the gain (SD `r e1_3(e1_dg("Sharp null", "IPW Lin", "ATE_direct", "sd_estimate"))`), with an occasional dropped interaction; it is reported here and left out of the variations. The published estimates without covariates, `r e1_pct(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_direct"])` and `r e1_pct(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_spillover"])` points, are `r e1_2(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_direct"] / e1_fit$control_sd)` and `r e1_2(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_spillover"] / e1_fit$control_sd)` control-district standard deviations.
+
+The size failure is the reason the randomization tests are declared as primary; the HC2 rows stay as the published comparison. The sharp-null rows at 2,000 simulations (a randomization test reports no interval, so its coverage is blank):
+
+```{r}
+e1_ri |>
+  filter(design == "Sharp null") |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE ")) |>
+  arrange(inquiry, estimator) |>
+  select(Inquiry = inquiry, Estimator = estimator, `Rejection rate` = power, Coverage = coverage, `SD of estimates` = sd_estimate, Bias = bias) |>
+  gt() |>
+  fmt_number(c(`Rejection rate`, Coverage), decimals = 3) |>
+  fmt_number(c(`SD of estimates`, Bias), decimals = 4) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. Here a district has three potential outcomes, one revealed. The figure plots the Control share against the Treated share for a sample of the 88 districts; the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The outcome is a share on 0 to 1, drawn from the continuous copula and forest fits and bounded by the support (no imputed value is outside it: `r sum(e1_support$off_support)` of the potential outcomes are off the support under any model). The conditions' probabilities differ by district, so the observed Control, Treated, and Adjacent districts are not random samples of one population; the imputed and observed standard deviations differ most for the 16 control districts and are noisy for that reason (`fidelity_check.csv`). The observed effects that anchor the constant-effect and copula models are the weighted differences (the paper's Model 1 coefficients, `r e1_3(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_direct"])` and `r e1_3(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_spillover"])`), not the unweighted ones, so the sharp null and constant-effect models are not tied to the unweighted differences, which the unequal probabilities bias.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(e1, control = "share_arm_Control", treated = "share_arm_Treated", axis_label = "Democratic share", jitter = 0, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centered on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 9
+ex_post_plot(e1, fig_width = 10)
+```
+
+Unweighted DIM is biased under every model, by `r e1_3(min(e1_d$bias[e1_d$method == "Unweighted DIM" & e1_d$family %in% c("Sharp null", "Constant")]))` to `r e1_3(max(e1_d$bias[e1_d$method == "Unweighted DIM" & e1_d$family %in% c("Sharp null", "Constant")]))` under the sharp null and the constant effect. The weighted estimators IPW and IPW covariates carry a small bias, at most `r e1_3(max(abs(e1_d$bias[e1_d$method %in% c("IPW", "IPW covariates") & e1_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")])))` in absolute value across the ex post models, and cover at `r e1_2(min(e1_d$coverage[e1_d$method %in% c("IPW", "IPW covariates") & e1_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))` to `r e1_2(max(e1_d$coverage[e1_d$method %in% c("IPW", "IPW covariates") & e1_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))`.
+
+```{r}
+diagnosand_table(e1, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(e1, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(e1)
+```
+
+</details>
+
+### Redesign
+
+A follow-up needs to know how many districts, and how many treated, give power to detect a direct or a spillover effect of a few points. The variations hold five models fixed: ex ante effects of 0, 0.25, 0.5, and 1 control-district standard deviations (`r e1_pct(0 * e1_fit$control_sd)`, `r e1_pct(0.25 * e1_fit$control_sd)`, `r e1_pct(0.5 * e1_fit$control_sd)`, and `r e1_pct(1 * e1_fit$control_sd)` points of vote share), the same for direct and spillover, which trace out power, and the rho = 0 copula, whose effects vary across districts. They compare the randomization tests with IPW, IPW covariates, and the unweighted difference (IPW Lin is left out: it is worse than IPW covariates in the diagnosis); each simulated randomization test draws 1,000 columns for each region independently from that region's pool of accepted draws (`ri_variations.csv`, from `variations.R` run with `RI_VARIATIONS=1`; the standard deviations and coverage quoted below are from the run without the tests, `variations.csv`). Two things vary from the design as run. The number of districts: the 93 districts, with their adjacency matrix and potential outcomes, are copied into 1, 2, 4, 8, or 16 disjoint regions, the restricted randomization is run independently in each, and the estimators pool the regions (88, 176, 352, 704, and 1,408 treatable districts). The realized districts are a finite population, so a copy is an experiment on the same districts again, and the standard deviation of the estimates shrinks as a pooled experiment on independent regions would; the regions are not new draws of districts. And the number of treated districts: the as-run procedure stops at 25 treated, and the variations lower the cap to 17 and 10. The as-run assignment is the deposit's matrix, which is defined only for these districts; the closest assignment defined for any number of treated is the deposit's procedure itself, reimplemented (`variations.R`) with 10,000 accepted draws per cap. At a cap of 25 it reproduces the deposit's treated counts (`r e1_2(e1_pool$mean_treated[e1_pool$max_treated == 25])` on average against 23.65) and its probabilities to within `r e1_2(e1_pool$max_difference_from_deposit[e1_pool$max_treated == 25])`, but the as-run matrix itself is not used, so the as-run assignment is untested. Raising the share treated is not an option: with no two treated districts adjacent, the deposit's columns hold at most 25 of the 93. Blocking on the past vote, or restricting the randomization to draws balanced on it as Experiment 3 did, is untested here; the covariate gain in the diagnosis (about two thirds of the SD) is the reason to try it.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Power to detect an effect of 0.5 control-district standard deviations on direct and spillover, by number of treatable districts (log scale), with the cap on treated districts per region at the as-run 25: the per-term randomization test (RI, IPW covariates) beside the HC2 tests."
+gg_df <-
+  e1_rv |>
+  filter(model == "Ex ante, effect = 0.5, slope = 0", max_treated == 25, inquiry != "any_effect") |>
+  mutate(n = districts, inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Treatable districts", base_size = 10)
+```
+
+Pooling regions raises power fastest for the covariate-adjusted tests. At 0.5 control-district standard deviations, the first simulated size at which the randomization test passes 0.8 is `r e1_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct")` for the direct effect and `r e1_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover")` for the spillover; at 0.25 standard deviations (`r e1_pct(0.25 * e1_fit$control_sd)` points) it is `r e1_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_direct")` and `r e1_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_spillover")`. On the same draws the HC2 test of IPW covariates first passes at 0.5 standard deviations at `r e1_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct")` and `r e1_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover")`, earlier in part because it over-rejects, and unadjusted IPW at `r e1_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct")` and `r e1_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_spillover")`. With no effect the randomization test rejects at `r e1_3(min(e1_rv$power[e1_rv$model == "Ex ante, effect = 0, slope = 0" & e1_rv$method == "RI, IPW covariates" & e1_rv$max_treated == 25]))` to `r e1_3(max(e1_rv$power[e1_rv$model == "Ex ante, effect = 0, slope = 0" & e1_rv$method == "RI, IPW covariates" & e1_rv$max_treated == 25]))` across the sizes at a cap of 25 (500 simulations each), against `r e1_3(min(e1_rv$power[e1_rv$model == "Ex ante, effect = 0, slope = 0" & e1_rv$method == "IPW covariates" & e1_rv$max_treated == 25]))` to `r e1_3(max(e1_rv$power[e1_rv$model == "Ex ante, effect = 0, slope = 0" & e1_rv$method == "IPW covariates" & e1_rv$max_treated == 25]))` for the HC2 test of IPW covariates. The unweighted difference never gains: its bias, about 3 points, does not shrink with more districts, so its coverage falls (`r e1_2(e1_vr("Ex ante, effect = 0.5, slope = 0", "Unweighted DIM", "ATE_direct", 1, 25, "coverage"))` at 88 districts, `r e1_2(e1_vr("Ex ante, effect = 0.5, slope = 0", "Unweighted DIM", "ATE_direct", 16, 25, "coverage"))` at 1,408) and its rejection rate under the sharp null reaches `r e1_2(e1_vr("Ex ante, effect = 0, slope = 0", "Unweighted DIM", "ATE_direct", 16, 25, "power"))`. The size of the weighted estimators approaches nominal as regions are added (IPW covariates, no effect, direct: `r e1_2(e1_vr("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", 1, 25, "power"))` at 88 districts, `r e1_2(e1_vr("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", 16, 25, "power"))` at 1,408; `variations_size_recheck.csv` reruns the zero-effect model at 2,000 simulations).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "SD of the estimates by the cap on treated districts per region (one region of 88 treatable districts), under the ex ante model with an effect of 0.5 control-district standard deviations."
+gg_df <-
+  e1_v |>
+  filter(model == "Ex ante, effect = 0.5, slope = 0", copies == 1, method != "Unweighted DIM") |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "), n = max_treated)
+variations_plot(gg_df, y = "sd_estimate", y_label = "SD of estimates", cols = "inquiry", x_label = "Cap on treated districts", base_size = 10)
+```
+
+Treating fewer districts per region helps IPW covariates: the SD of the direct estimate falls from `r e1_3(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 25, "sd_estimate"))` at a cap of 25 to `r e1_3(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 10, "sd_estimate"))` at 10, and the spillover's from `r e1_3(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 25, "sd_estimate"))` to `r e1_3(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 10, "sd_estimate"))`. Fewer treated districts leave more Control and Adjacent districts and make the probabilities of each condition less extreme (the smallest probability of a condition is `r e1_3(e1_pool$min_probability[e1_pool$max_treated == 10])` at a cap of 10 against `r format(e1_pool$min_probability[e1_pool$max_treated == 25], scientific = FALSE)` at 25), which is the likely reason the weights add less noise. Power for the direct effect at 0.5 standard deviations is `r e1_2(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 10, "power"))` at a cap of 10 against `r e1_2(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 25, "power"))` at 25, and for the spillover `r e1_2(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 10, "power"))` against `r e1_2(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 25, "power"))`. The unadjusted IPW SD falls less, from `r e1_3(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct", 1, 25, "sd_estimate"))` to `r e1_3(e1_vr("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct", 1, 10, "sd_estimate"))` for the direct effect.
+
+<details><summary>All variations</summary>
+
+```{r}
+e1_v |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE ")) |>
+  arrange(inquiry, model, method, districts, max_treated) |>
+  select(Inquiry = inquiry, Model = model, Districts = districts, `Cap on treated` = max_treated, Estimator = method,
+    Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Districts) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The New York experiment says that the published estimators are not reliable at its size, and how large a follow-up must be. With 88 districts, IPW covariates, the paper's Model 2, detects a direct effect of `r e1_pct(2.8 * mean(e1_v$sd_estimate[e1_v$method == "IPW covariates" & e1_v$inquiry == "ATE_direct" & e1_v$copies == 1 & e1_v$max_treated == 25]), 1)` points and a spillover of `r e1_pct(2.8 * mean(e1_v$sd_estimate[e1_v$method == "IPW covariates" & e1_v$inquiry == "ATE_spillover" & e1_v$copies == 1 & e1_v$max_treated == 25]), 1)` points with power 0.8 (2.8 times the SD of the estimates, averaged over the five held models), and unadjusted IPW needs about `r e1_pct(2.8 * mean(e1_v$sd_estimate[e1_v$method == "IPW" & e1_v$inquiry == "ATE_direct" & e1_v$copies == 1 & e1_v$max_treated == 25]), 0)` points. The paper's effects (`r e1_pct(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_direct"])` and `r e1_pct(e1_real$published_estimate[e1_real$estimator == "IPW" & e1_real$inquiry == "ATE_spillover"])` points without covariates) sit below these. For an effect of 0.25 control-district standard deviations (`r e1_pct(0.25 * e1_fit$control_sd)` points), the first simulated size at which the randomization test passes 0.8 is `r e1_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_direct")` for the direct effect (unadjusted IPW's HC2 test: `r e1_first_pass("Ex ante, effect = 0.25, slope = 0", "IPW", "ATE_direct")`). For `r e1_pct(0.5 * e1_fit$control_sd)` points (0.5 standard deviations) the randomization test's first size is `r e1_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct")`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in points of vote share, by number of treatable districts (log scale), for IPW covariates, one line per inquiry. The dotted line marks the design as run."
+gg_df <-
+  e1_v |>
+  filter(method == "IPW covariates", max_treated == 25) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, districts)) |>
+  mutate(
+    n = districts, mde = 100 * 2.8 * sd_estimate,
+    estimand = if_else(inquiry == "ATE_direct", "Direct", "Spillover")
+  )
+mde_plot(gg_df, as_run = 88, x_label = "Treatable districts", y_label = "Minimum detectable effect (points)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates, averaged over the five held models. It is a guide to the order of magnitude: the weighted regressions' sizes are above nominal at 88 districts, so a rejection at 88 is less informative than the nominal 0.05.
+
+The recommendation, from the ex ante models for power and the Copula OLS model for standard errors: plan on a spillover estimate as well as a direct one, since the design delivers both from one randomization; adjust for the last election's vote in the regression, which does most of the work the weights otherwise spoil; treat fewer districts per region (a cap of 10 to 17 rather than 25) if the weights are the problem; and restrict the randomization to draws balanced on the past vote, as Experiment 3's authors did, or block on it, which this page leaves untested. Do not use the unweighted difference in a design whose probabilities differ across units, and make the randomization test the primary test, since it keeps its size where the regression's HC2 test does not; plan the sample from the first size in the grid where its power passes 0.8 for the effect worth finding (`r e1_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_direct")` for a direct effect of `r e1_pct(0.25 * e1_fit$control_sd)` points, `r e1_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_spillover")` for a spillover of the same size).
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(e1, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(e1, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(e1, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`ri_test.R` and `ri_diagnose.R`</summary>
+
+```{r}
+design_source(e1, "ri_test.R")
+```
+
+```{r}
+design_source(e1, "ri_diagnose.R")
+```
+
+</details>
+
+<details><summary>`recheck.R`</summary>
+
+```{r}
+design_source(e1, "recheck.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(e1, "variations.R")
+```
+
+</details>
+
+**Known issues.** The deposit's pre-saved `exp_1.RData` is the analysis-ready data; the maintained `clean_exp1.R` rebuilds it from the raw files. The observed assignment is not one of the permutation matrix's columns. Districts with a vote share above 1 in the 2010 covariate (fid 53: 1.07, from a merged district with very few votes) are kept as published. The randomization tests are the declared primary tests (`ri_design.R`, `ri_diagnose.R`); the HC2 estimators are kept as the published comparison. The margin and turnout outcomes of Appendix C are not declared; Experiments 2 to 4 and the cross-experiment meta-analysis (Table 7) are declared below.
+
+## Experiment 2: Albany, 2013
+
+### Declaration
+
+```{r}
+design_source(e2)
+```
+
+The declared design adds the randomization tests to it (`ri_design.R`, decided by Alex, 2026-12-14):
+
+```{r}
+design_source(e2, "ri_design.R")
+```
+
+The design is Experiment 1's with Albany's election districts as the units, a larger share of units outside the analysis, and a second restriction on the randomization. The sentences that differ are the ones that matter.
+
+- **Model.** The `r e2_assign$units` election districts of Albany, New York, in the 2013 Democratic mayoral primary, of which `r e2_assign$analysed_units` are analysed: the paper analyses the districts whose probability of each of the three conditions lies strictly between 0 and 1. The other `r e2_assign$units - e2_assign$analysed_units` are `r e2_assign$musttreat_units` districts that were always treated, `r e2_assign$untreatable_units` that were never treatable, and `r e2_assign$other_outside_units` whose probability of some condition is 0 or 1 under the restricted randomization; they stay in the schedule because the adjacency matrix runs through them, keep their observed share under all three conditions, and are outside every inquiry and every regression. Each analysed district has three potential outcomes, Kathy Sheehan's share of the vote cast for her, her named opponent, and write-ins, under Treated, Adjacent, and Control, with the exposure mapping of Experiment 1: an untreated district is Adjacent if a neighbour in the adjacency matrix is treated. The outcome is observed for every district. Three pre-treatment covariates enter the covariate models: the number of registered Democrats and Jennings's two-candidate shares in the 2009 and 2005 primaries. The weights are inverse probability weights, not survey weights. The models fill in the two unrevealed potential outcomes of each analysed district.
+- **Inquiry.** The average direct effect (`ATE_direct`, Treated minus Control) and the average spillover effect (`ATE_spillover`, Adjacent minus Control) over the `r e2_assign$analysed_units` analysed districts, each district weighted equally.
+- **Data strategy.** The randomization was restricted twice. `r e2_assign$musttreat_units` districts were always treated and `r e2_assign$untreatable_units` never; 18 more were drawn one at a time from the others, each drawn district removing its neighbours from the pool, so every column of the deposit's matrix has `r e2_assign$treated_per_column_max` treated districts. 100,000 such draws were made, and the 10,000 whose weighted difference in the share of registered Democrats in the universe between treated and control districts had |t| below 1 form the deposit's permutation matrix (`r e2_assign$duplicate_columns` of its columns repeat an earlier one). The declaration draws one column of the matrix uniformly. The observed assignment is column `r e2_assign$observed_column`, so the realized estimates are one draw from the declared distribution. The deposit's `Experiment_2_Analysis.R` selects the observed column with `set.seed(12345); sample(1:10000, 1)`, which returns 7210 on R before 3.6 and 8243 on R 3.6 and later; the maintained reproduction and this declaration use the pre-saved `exp_2.RData`, which encodes column 7210, the assignment that was run. The condition equals the deposit's condition matrix in all `r scales::label_comma()(e2_assign$columns)` columns (`r e2_assign$condition_mismatches` mismatches), the always-treated districts are treated and the never-treated untreated in every column, and the analysed set is exactly the districts with all three probabilities strictly between 0 and 1. The weight is the inverse of the matrix's probability of the district's condition, which is at least `r format(e2_assign$min_probability, scientific = FALSE)` among the analysed districts; the observed weights run from `r e2_3(e2_assign$observed_weight_min)` to `r e2_3(e2_assign$observed_weight_max)`. Assignment is documented, so `assignment_procedure()` is not run.
+- **Answer strategy.** The primary tests are the randomization tests of Experiment 1 (*RI, IPW covariates* for each condition term and the paper's *RI F test* of both, re-fitting Model 2 with the three covariates at each column with the weights re-computed), because the published HC2 tests of the adjusted regression reject a true sharp null `r e2_pct(e2_ri_dg("Sharp null", "IPW covariates", "ATE_direct", "power"), 1)` and `r e2_pct(e2_ri_dg("Sharp null", "IPW covariates", "ATE_spillover", "power"), 1)` percent of the time (see the Diagnosis; decided by Alex, 2026-12-14). The same four HC2 estimators as Experiment 1 stay as the published comparison, with no clustering, on the `r e2_assign$analysed_units` analysed districts: *IPW* and *IPW covariates* are the paper's Models 1 and 2 (Table 4), *IPW Lin* the Lin interaction with the same weights, and *Unweighted DIM* the regression without weights.
+
+#### The real data
+
+The declared estimators reproduce every estimate, standard error, and degrees of freedom in the maintained replication's Table 4, and the randomization F test reproduces its p-value over the 10,000 columns: `r e2_ri_real$declared_p` against the published `r e2_ri_real$published_p`. The per-term tests give p = `r e2_ri_real$p_treated` for the direct effect and `r e2_ri_real$p_adjacent` for the spillover; holding the weights at the observed assignment's, a deliberate error, moves the F test's p to `r e2_ri_real$seeded_p`. These are the numbers of column 7210, not of the column 8243 that the archive's script selects on current R, where the direct estimate would be 0.130 (maintained README).
+
+```{r}
+e2_real |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "), reproduces = if_else(is.na(reproduces), "no published value", if_else(reproduces, "yes", "no"))) |>
+  select(Estimator = estimator, Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 4) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+The paper reports no Lin or unweighted estimate. The declared sample matches Table 2:
+
+```{r}
+e2_arms |>
+  select(Control, Treated, Adjacent, Total = total, `Published control` = published_control, `Published treated` = published_treated,
+    `Published adjacent` = published_adjacent, `Published total` = published_total) |>
+  gt() |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+Albany's estimates are small and imprecise. Without covariates the paper's weighted regression puts Sheehan's share `r e2_pct(e2_pub("IPW", "ATE_direct"))` points higher in Treated districts and `r e2_pct(e2_pub("IPW", "ATE_spillover"))` points higher in Adjacent ones than in Control (SEs `r e2_pct(e2_pub("IPW", "ATE_direct", "published_se"))` and `r e2_pct(e2_pub("IPW", "ATE_spillover", "published_se"))`); with the three covariates the estimates are `r e2_pct(e2_pub("IPW covariates", "ATE_direct"))` and `r e2_pct(e2_pub("IPW covariates", "ATE_spillover"))` points (SEs `r e2_pct(e2_pub("IPW covariates", "ATE_direct", "published_se"))` and `r e2_pct(e2_pub("IPW covariates", "ATE_spillover", "published_se"))`), and the randomization tests do not reject (p = `r e2_ri_real$p_treated` and `r e2_ri_real$p_adjacent` by term, `r e2_ri_real$published_p` jointly). The diagnosis asks how the estimators behave in this design and what it could detect.
+
+The ex ante models add a hypothesized effect, in standard deviations of the `r e2_fit$control_districts` control districts' vote share (`r e2_3(e2_fit$control_sd)`), to the Treated and Adjacent conditions at once. A standard deviation is a large effect here, `r e2_pct(e2_fit$control_sd)` points of vote share.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-cap: "Power by ex ante effect, in standard deviations of the control districts' vote share. One panel per inquiry: the direct and spillover panels show the per-term randomization test (RI, IPW covariates) beside the four HC2 estimators, and the any-effect panel the randomization F test. Dotted lines mark 0.05 and 0.8."
+power_plot(e2, x = "effect", x_label = "Effect (control-district SD)", keep = slope == 0, file = "ri_diagnosands.csv")
+```
+
+The design has little power. At an effect of 0.5 control-district standard deviations (`r e2_pct(0.5 * e2_fit$control_sd)` points), the randomization tests have power `r e2_2(e2_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct", "power"))` for the direct effect and `r e2_2(e2_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover", "power"))` for the spillover (`r e2_2(e2_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI F test", "any_effect", "power"))` for the F test), and at 1 standard deviation (`r e2_pct(e2_fit$control_sd)` points) `r e2_2(e2_ri_dg("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_direct", "power"))` and `r e2_2(e2_ri_dg("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_spillover", "power"))`. The HC2 test of IPW covariates has power `r e2_2(e2_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", "power"))` for the direct effect and `r e2_2(e2_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", "power"))` for the spillover, and at 1 standard deviation `r e2_2(e2_dg("Ex ante, effect = 1, slope = 0", "IPW covariates", "ATE_direct", "power"))` and `r e2_2(e2_dg("Ex ante, effect = 1, slope = 0", "IPW covariates", "ATE_spillover", "power"))`; the unadjusted IPW estimator is at `r e2_2(e2_dg("Ex ante, effect = 1, slope = 0", "IPW", "ATE_direct", "power"))` and `r e2_2(e2_dg("Ex ante, effect = 1, slope = 0", "IPW", "ATE_spillover", "power"))` at 1 standard deviation. Covariate adjustment buys little: the SD of the estimates under the sharp null falls from `r e2_3(e2_dg("Sharp null", "IPW", "ATE_direct", "sd_estimate"))` to `r e2_3(e2_dg("Sharp null", "IPW covariates", "ATE_direct", "sd_estimate"))` for the direct effect (`r e2_pct(1 - e2_dg("Sharp null", "IPW covariates", "ATE_direct", "sd_estimate") / e2_dg("Sharp null", "IPW", "ATE_direct", "sd_estimate"), 0)` percent) although the covariates explain `r e2_pct(e2_fit$r2_with_covariates, 0)` percent of the weighted variance of the outcome (Model 2's R-squared, `r e2_3(e2_fit$r2_with_covariates)`, against `r e2_3(e2_fit$r2_without_covariates)` without them).
+
+The randomization tests hold their size, and the HC2 tests of the adjusted regressions do not. Under the sharp null (2,000 simulations, simulation standard error about 0.005), the per-term randomization tests reject a true null at `r e2_3(e2_ri_dg("Sharp null", "RI, IPW covariates", "ATE_direct", "power"))` (direct) and `r e2_3(e2_ri_dg("Sharp null", "RI, IPW covariates", "ATE_spillover", "power"))` (spillover), and the F test at `r e2_3(e2_ri_dg("Sharp null", "RI F test", "any_effect", "power"))`. On the same draws IPW rejects at `r e2_3(e2_ri_dg("Sharp null", "IPW", "ATE_direct", "power"))` and `r e2_3(e2_ri_dg("Sharp null", "IPW", "ATE_spillover", "power"))` and Unweighted DIM at `r e2_3(e2_ri_dg("Sharp null", "Unweighted DIM", "ATE_direct", "power"))` and `r e2_3(e2_ri_dg("Sharp null", "Unweighted DIM", "ATE_spillover", "power"))`, but IPW covariates rejects at `r e2_3(e2_ri_dg("Sharp null", "IPW covariates", "ATE_direct", "power"))` and `r e2_3(e2_ri_dg("Sharp null", "IPW covariates", "ATE_spillover", "power"))` and IPW Lin at `r e2_3(e2_ri_dg("Sharp null", "IPW Lin", "ATE_direct", "power"))` and `r e2_3(e2_ri_dg("Sharp null", "IPW Lin", "ATE_spillover", "power"))` (`r e2_3(e2_ri_dg("Sharp null", "IPW covariates", "ATE_spillover", "coverage"))` and `r e2_3(e2_ri_dg("Sharp null", "IPW Lin", "ATE_spillover", "coverage"))` coverage for the spillover). The adjusted fits have `r e2_real$declared_df[e2_real$estimator == "IPW covariates"][1]` and `r e2_real$declared_df[e2_real$estimator == "IPW Lin"][1]` residual degrees of freedom on `r e2_fit$control_districts` control districts, and HC2 standard errors are too small at that size. Against an effect equal to the observed difference, which is about zero, the randomization tests have power `r e2_2(e2_ri_dg("Constant, observed DIM", "RI, IPW covariates", "ATE_direct", "power"))` and `r e2_2(e2_ri_dg("Constant, observed DIM", "RI, IPW covariates", "ATE_spillover", "power"))`. Unlike Experiment 1, the unweighted difference is nearly unbiased (at most `r e2_3(max(abs(e2_d$bias[e2_d$method == "Unweighted DIM" & e2_d$family %in% c("Sharp null", "Constant")])))` in absolute value under the sharp null and the constant effect): the smallest probability of a condition among the analysed districts is `r format(e2_assign$min_probability, scientific = FALSE)`, so ignoring the probabilities costs little.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots the Control share against the Treated share for a sample of the `r e2_assign$units` districts (the `r e2_assign$units - e2_assign$analysed_units` districts outside the analysis keep their observed share under every condition, so they lie on the dashed line, which is no effect). The model descriptions are those under Experiment 1.
+
+**In this study.** The outcome is a share on 0 to 1, drawn from the continuous copula and forest fits and bounded by the support (`r sum(e2_support$off_support)` potential outcomes are off the support under any model). The observed effects that anchor the constant-effect and copula models are the weighted differences (the paper's Model 1 coefficients, `r e2_3(e2_pub("IPW", "ATE_direct"))` and `r e2_3(e2_pub("IPW", "ATE_spillover"))`), and the conditions' probabilities differ by district, so the fidelity comparison of imputed with observed outcomes is rough (`fidelity_check.csv`).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(e2, control = "share_arm_Control", treated = "share_arm_Treated", axis_label = "Sheehan share", jitter = 0, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 9
+ex_post_plot(e2, fig_width = 10)
+```
+
+The estimators are close to unbiased under every model (the largest absolute bias is `r e2_3(max(abs(e2_d$bias[e2_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")])))`) and coverage is `r e2_2(min(e2_d$coverage[e2_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))` to `r e2_2(max(e2_d$coverage[e2_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))`, with IPW at `r e2_2(min(e2_d$coverage[e2_d$method == "IPW" & e2_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))` to `r e2_2(max(e2_d$coverage[e2_d$method == "IPW" & e2_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))` across the ex post models. The lowest coverage is for the covariate-adjusted estimators under the rho = 1 copula (IPW Lin `r e2_2(e2_dg("Copula OLS, rho = 1", "IPW Lin", "ATE_spillover", "coverage"))` for the spillover). IPW Lin under the rho = 0 copula has an SD of `r e2_3(e2_dg("Copula OLS, rho = 0", "IPW Lin", "ATE_direct", "sd_estimate"))` for the direct effect against `r e2_3(e2_dg("Copula OLS, rho = 0", "IPW", "ATE_direct", "sd_estimate"))` for IPW: with `r e2_fit$control_districts` control districts and three covariates, the interacted fit is unstable in some draws.
+
+```{r}
+diagnosand_table(e2, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(e2, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(e2)
+```
+
+</details>
+
+### Redesign
+
+The variations hold the same five models fixed as Experiment 1 (ex ante effects of 0, 0.25, 0.5, and 1 control-district standard deviations, the same for direct and spillover, and the rho = 0 copula) and compare the randomization tests with IPW, IPW covariates, and the unweighted difference; each simulated randomization test draws 1,000 columns for each region independently from that region's pool of accepted draws (`ri_variations.csv`, from `variations.R` run with `RI_VARIATIONS=1`; the standard deviations and coverage quoted below are from the run without the tests, `variations.csv`). They vary the number of districts by copying the 128 districts into 1, 2, 4, 8, or 16 disjoint regions, each with the deposit's adjacency matrix and the realized districts' potential outcomes and its own run of the restricted randomization (`r e2_assign$analysed_units` to `r scales::label_comma()(16 * e2_assign$analysed_units)` analysed districts; the realized districts are a finite population, so a region repeats the same districts, and the standard deviation of the estimates shrinks as pooled independent regions would), and the number of districts drawn at random per region, 18 as run, 9, and 24, on top of the `r e2_assign$musttreat_units` always treated. The as-run assignment is the deposit's matrix; the closest assignment defined for any number drawn is the deposit's procedure reimplemented in `variations.R` (the always-treated districts set aside, districts drawn one at a time with their neighbours removed, kept when the weighted t on the universe share is below one in absolute value, with a pool of 10,000 accepted draws per number drawn that supplies both the draws and the probabilities behind the weights). At 18 drawn it reproduces the deposit's probabilities to within `r e2_2(e2_pool$max_difference_from_deposit[e2_pool$n_drawn == 18])`; the as-run matrix itself is not used, so the as-run assignment is untested. Beyond 24 drawn the procedure often runs out of non-adjacent districts (14 percent of draws fail at 27 in a probe, so 27 is not simulated); at 24, `r e2_pool$failed_draws_of_30000[e2_pool$n_drawn == 24]` of 30,000 raw draws failed and the smallest probability of a condition is `r format(e2_pool$min_probability[e2_pool$n_drawn == 24], scientific = FALSE)`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Power to detect an effect of 0.5 control-district standard deviations on direct and spillover, by number of analysed districts (log scale), with 18 districts drawn per region as run: the per-term randomization test (RI, IPW covariates) beside the HC2 tests."
+gg_df <-
+  e2_rv |>
+  filter(model == "Ex ante, effect = 0.5, slope = 0", n_drawn == 18, inquiry != "any_effect") |>
+  mutate(n = districts, inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Analysed districts", base_size = 10)
+```
+
+The first simulated size with power above 0.8 for the randomization test at 0.5 standard deviations (`r e2_pct(0.5 * e2_fit$control_sd)` points) is `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct")` for the direct effect and `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover")` for the spillover; at 1 standard deviation `r e2_first_pass("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_direct")` and `r e2_first_pass("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_spillover")`; and at 0.25 standard deviations (`r e2_pct(0.25 * e2_fit$control_sd)` points), direct: `r e2_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_direct")`; spillover: `r e2_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_spillover")`. On the same draws the HC2 test of IPW covariates first passes at 0.5 standard deviations at `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct")` and `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover")`, and unadjusted IPW at `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct")` and `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_spillover")`. With no effect the randomization test rejects at `r e2_3(min(e2_rv$power[e2_rv$model == "Ex ante, effect = 0, slope = 0" & e2_rv$method == "RI, IPW covariates" & e2_rv$n_drawn == 18]))` to `r e2_3(max(e2_rv$power[e2_rv$model == "Ex ante, effect = 0, slope = 0" & e2_rv$method == "RI, IPW covariates" & e2_rv$n_drawn == 18]))` across the sizes at 18 drawn (500 simulations each). Across the held models and sizes at 18 drawn per region, coverage is `r e2_2(min(e2_v$coverage[e2_v$method == "IPW" & e2_v$n_drawn == 18]))` to `r e2_2(max(e2_v$coverage[e2_v$method == "IPW" & e2_v$n_drawn == 18]))` for IPW and `r e2_2(min(e2_v$coverage[e2_v$method == "IPW covariates" & e2_v$n_drawn == 18]))` to `r e2_2(max(e2_v$coverage[e2_v$method == "IPW covariates" & e2_v$n_drawn == 18]))` for IPW covariates; `variations_size_recheck.csv` reruns the zero-effect model over the sizes at 2,000 simulations.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "SD of the estimates by number of districts drawn at random per region (one region of 128 districts), under the ex ante model with an effect of 0.5 control-district standard deviations."
+gg_df <-
+  e2_v |>
+  filter(model == "Ex ante, effect = 0.5, slope = 0", copies == 1, method != "Unweighted DIM") |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "), n = n_drawn)
+variations_plot(gg_df, y = "sd_estimate", y_label = "SD of estimates", cols = "inquiry", x_label = "Districts drawn per region", base_size = 10)
+```
+
+Treating more districts does not help, and treating fewer helps the spillover. The SD of IPW covariates for the direct effect is `r e2_3(e2_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 9, "sd_estimate"))` with 9 drawn, `r e2_3(e2_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 18, "sd_estimate"))` with 18 as run, and `r e2_3(e2_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 24, "sd_estimate"))` with 24, and the spillover's is `r e2_3(e2_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 9, "sd_estimate"))`, `r e2_3(e2_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 18, "sd_estimate"))`, and `r e2_3(e2_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 24, "sd_estimate"))`. With 24 drawn the neighbour restriction leaves few Control districts, the smallest probability of a condition falls to `r format(e2_pool$min_probability[e2_pool$n_drawn == 24], scientific = FALSE)`, the weights are heavy tailed as in Experiment 1, and size rises: the zero-effect rejection rate of IPW covariates for the direct effect is `r e2_2(e2_vr("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", 1, 24, "power"))` at 24 drawn against `r e2_2(e2_vr("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", 1, 18, "power"))` at 18 (500 simulations).
+
+<details><summary>All variations</summary>
+
+```{r}
+e2_v |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE ")) |>
+  arrange(inquiry, model, method, districts, n_drawn) |>
+  select(Inquiry = inquiry, Model = model, Districts = districts, `Drawn per region` = n_drawn, Estimator = method,
+    Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Districts) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+With 69 analysed districts, IPW covariates detects a direct effect of `r e2_pct(2.8 * mean(e2_v$sd_estimate[e2_v$method == "IPW covariates" & e2_v$inquiry == "ATE_direct" & e2_v$copies == 1 & e2_v$n_drawn == 18]), 1)` points and a spillover of `r e2_pct(2.8 * mean(e2_v$sd_estimate[e2_v$method == "IPW covariates" & e2_v$inquiry == "ATE_spillover" & e2_v$copies == 1 & e2_v$n_drawn == 18]), 1)` points with power 0.8 (2.8 times the SD of the estimates, averaged over the five held models), and unadjusted IPW `r e2_pct(2.8 * mean(e2_v$sd_estimate[e2_v$method == "IPW" & e2_v$inquiry == "ATE_direct" & e2_v$copies == 1 & e2_v$n_drawn == 18]), 1)` and `r e2_pct(2.8 * mean(e2_v$sd_estimate[e2_v$method == "IPW" & e2_v$inquiry == "ATE_spillover" & e2_v$copies == 1 & e2_v$n_drawn == 18]), 1)`. A lawn-sign effect of a few points of vote share, the size Experiments 1 and 3 estimate with covariates (`r e2_pct(e2_other[1])` and `r e2_pct(e2_other[2])` points for the direct effect), is far below that: Albany could only have detected an effect of more than ten points, so its null is uninformative about effects of the plausible size.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in points of vote share, by number of analysed districts (log scale), for IPW covariates, one line per inquiry. The dotted line marks the design as run."
+gg_df <-
+  e2_v |>
+  filter(method == "IPW covariates", n_drawn == 18) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, districts)) |>
+  mutate(
+    n = districts, mde = 100 * 2.8 * sd_estimate,
+    estimand = if_else(inquiry == "ATE_direct", "Direct", "Spillover")
+  )
+mde_plot(gg_df, as_run = 69, x_label = "Analysed districts", y_label = "Minimum detectable effect (points)")
+```
+
+The recommendation, from the ex ante models for power and the Copula OLS model for standard errors: a district-level experiment in a city of this size cannot detect a lawn-sign effect of a few points, so it is worth running only as one of several pooled experiments (the paper's own fixed-effects pooling is the right frame) or with many more districts, and a pooled design should plan on the first size in the grid where the randomization test's power passes 0.8 for the effect worth finding: for a direct effect of `r e2_pct(0.5 * e2_fit$control_sd)` points the first size is `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct")`, and for a spillover of the same size `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover")`. Draw fewer than 18 districts at random rather than more (the weights become heavy tailed above 18 and the spillover's SD is smallest at 9 drawn), make the randomization test, whose size holds, the primary test, and treat the covariate-adjusted HC2 standard errors as optimistic at `r e2_fit$control_districts` control districts (sharp-null rejection `r e2_3(e2_rc("Sharp null", "IPW covariates", "ATE_spillover", "power"))` for the spillover).
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(e2, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(e2, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(e2, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`ri_test.R` and `ri_diagnose.R`</summary>
+
+```{r}
+design_source(e2, "ri_test.R")
+```
+
+```{r}
+design_source(e2, "ri_diagnose.R")
+```
+
+</details>
+
+<details><summary>`recheck.R`</summary>
+
+```{r}
+design_source(e2, "recheck.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(e2, "variations.R")
+```
+
+</details>
+
+**Known issues.** The pre-saved `exp_2.RData` is the analysis-ready data (the deposit's `Experiment_2_Analysis.R` selects a different column on R 3.6 and later; the maintained `clean_exp2.R` rebuilds the frame from the raw files and its seed draw has the same problem, which is why the maintained scripts read the pre-saved object). The deposit's randomization draws the 10,000 kept columns with replacement from the 100,000 raw ones, so `r e2_assign$duplicate_columns` columns repeat an earlier one; the declaration draws a column uniformly as the deposit does. The randomization tests are the declared primary tests (`ri_design.R`, `ri_diagnose.R`); the HC2 estimators are kept as the published comparison. The margin and turnout outcomes of Appendix C are not declared.
+
+## Experiment 3: Virginia, 2013
+
+```{r}
+#| label: e3-setup
+e3 <- "green_etal_2016_study_3"
+e3_out <- file.path("studies", e3, "output")
+e3_read <- \(file) read_csv(file.path(e3_out, file), show_col_types = FALSE)
+e3_d <- read_study(e3)
+e3_v <- e3_read("variations.csv")
+e3_real <- e3_read("real_data_check.csv")
+e3_recheck <- e3_read("size_recheck.csv")
+e3_ri <- e3_read("ri_diagnosands.csv")
+e3_ri_real <- e3_read("ri_real_data_check.csv")
+e3_assign <- e3_read("assignment_check.csv")
+e3_pool <- e3_read("pool_check.csv")
+e3_arms <- e3_read("arm_check.csv")
+e3_support <- e3_read("support_check.csv")
+e3_fit <- e3_read("fit_check.csv")
+e3_dg <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e3_d, as.character(design) == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e3_rc <- function(model_label, estimator_label, inquiry_label, column) {
+  out <- filter(e3_recheck, design == model_label, estimator == estimator_label, inquiry == inquiry_label)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e3_vr <- function(model_label, method_label, inquiry_label, regions, treated, column) {
+  out <- filter(e3_v, model == model_label, method == method_label, inquiry == inquiry_label, copies == regions, n_treated == treated)
+  stopifnot(nrow(out) == 1)
+  out[[column]]
+}
+e3_first_pass <- function(model_label, method_label, inquiry_label) {
+  out <- e3_v |>
+    filter(model == model_label, method == method_label, inquiry == inquiry_label, n_treated == 30) |>
+    arrange(precincts)
+  hit <- filter(out, power > 0.8)
+  if (nrow(hit) == 0) return(str_glue("no simulated size up to {scales::label_comma()(max(out$precincts))} passes"))
+  str_glue("{scales::label_comma()(hit$precincts[1])} precincts (power {sprintf('%.3f', hit$power[1])})")
+}
+e3_pct <- \(x, digits = 1) sprintf(str_c("%.", digits, "f"), 100 * x)
+e3_3 <- \(x) sprintf("%.3f", x)
+e3_2 <- \(x) sprintf("%.2f", x)
+e3_pub <- \(est, inq, col = "published_estimate") e3_real[[col]][e3_real$estimator == est & e3_real$inquiry == inq]
+```
+
+### Declaration
+
+```{r}
+design_source(e3)
+```
+
+The design is Experiment 1's with the precinct as the unit and no ineligible units. The sentences that differ are the ones that matter.
+
+- **Model.** The `r e3_assign$units` precincts of Virginia's 2013 gubernatorial election in the study area. Each has three potential outcomes, Ken Cuccinelli's (R) share of the four-way vote (Cuccinelli, McAuliffe, Sarvis, and write-ins) under Treated, Adjacent, and Control, with the same exposure mapping as Experiment 1: an untreated precinct is Adjacent if a neighbour in the adjacency matrix is treated. Every precinct is analysed and the outcome is observed for every one. Two pre-treatment covariates enter the covariate models, the Obama share in 2012 and the Democratic (Shannon) share in the 2009 attorney general race. The weights are inverse probability weights, not survey weights. The models fill in the two unrevealed potential outcomes of each precinct.
+- **Inquiry.** The average direct effect (`ATE_direct`, Treated minus Control) and the average spillover effect (`ATE_spillover`, Adjacent minus Control) over the `r e3_assign$units` precincts, each precinct weighted equally.
+- **Data strategy.** The randomization was restricted twice, which is the difference from Experiment 1. Precincts were drawn one at a time until 30 were treated, each drawn precinct removing its neighbours from the pool; 100,000 such draws were made, and the 10,000 whose weighted difference in the 2012 Romney margin between treated and control precincts had |t| below 1 form the deposit's permutation matrix (`r e3_assign$duplicate_columns` of its columns repeat an earlier one). The restriction balances a strong prognostic covariate of the outcome, so the randomization is conditioned on it. The declaration draws one column of the matrix uniformly; every column has `r e3_assign$treated_per_column_max` treated precincts, and the observed assignment is column `r e3_assign$observed_column`, so Experiment 3's realized estimates are one draw from the declared distribution, which Experiment 1's are not. The condition equals the deposit's condition matrix in all `r scales::label_comma()(e3_assign$columns)` columns (`r e3_assign$condition_mismatches` mismatches). The weight is the inverse of the matrix's probability of the precinct's condition, which ranges from `r format(e3_assign$min_probability, scientific = FALSE)` to 0.79 across conditions; the observed weights run from `r e3_3(e3_assign$observed_weight_min)` to `r e3_3(e3_assign$observed_weight_max)`. Assignment is documented, so `assignment_procedure()` is not run.
+- **Answer strategy.** The same four estimators as Experiment 1, HC2 standard errors, no clustering, on all `r e3_assign$units` precincts. *IPW* and *IPW covariates* are the paper's Models 1 and 2 (Table 5), *IPW Lin* the Lin interaction with the same weights, and *Unweighted DIM* the regression without weights. The paper's randomization inference test, an F test of the two condition terms in Model 2 against the 10,000 re-assignments, is diagnosed separately.
+
+#### The real data
+
+The declared estimators reproduce every estimate, standard error, and degrees of freedom in the maintained replication's Table 5, and the randomization inference test reproduces its p-value: `r e3_ri_real$declared_p` against the published `r e3_ri_real$published_p`.
+
+```{r}
+e3_real |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "), reproduces = if_else(is.na(reproduces), "no published value", if_else(reproduces, "yes", "no"))) |>
+  select(Estimator = estimator, Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 4) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+The paper reports no Lin or unweighted estimate. The declared sample matches Table 2:
+
+```{r}
+e3_arms |>
+  select(Control, Treated, Adjacent, Total = total, `Published control` = published_control, `Published treated` = published_treated,
+    `Published adjacent` = published_adjacent, `Published total` = published_total) |>
+  gt() |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+Without covariates the paper's weighted regression puts Cuccinelli's share `r e3_pct(e3_pub("IPW", "ATE_direct"))` points higher in Treated precincts and `r e3_pct(e3_pub("IPW", "ATE_spillover"))` points higher in Adjacent ones than in Control (SEs `r e3_pct(e3_pub("IPW", "ATE_direct", "published_se"))` and `r e3_pct(e3_pub("IPW", "ATE_spillover", "published_se"))`); with the two past-vote covariates the estimates fall to `r e3_pct(e3_pub("IPW covariates", "ATE_direct"))` and `r e3_pct(e3_pub("IPW covariates", "ATE_spillover"))` points (SEs `r e3_pct(e3_pub("IPW covariates", "ATE_direct", "published_se"))` and `r e3_pct(e3_pub("IPW covariates", "ATE_spillover", "published_se"))`), and the randomization test rejects (p = `r e3_ri_real$published_p`). The diagnosis asks how the estimators behave in this design and what it could detect.
+
+The ex ante models add a hypothesized effect, in standard deviations of the `r e3_fit$control_precincts` control precincts' vote share (`r e3_3(e3_fit$control_sd)`), to the Treated and Adjacent conditions at once.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Power by ex ante effect, in standard deviations of the control precincts' vote share. One panel per inquiry; the lines are the four estimators of that inquiry (IPW, IPW covariates, IPW Lin, and the unweighted difference). Dotted lines mark 0.05 and 0.8."
+power_plot(e3, x = "effect", x_label = "Effect (control-precinct SD)", keep = slope == 0)
+```
+
+Size holds, and the two unadjusted estimators are conservative. Under the sharp null IPW rejects at `r e3_2(e3_dg("Sharp null", "IPW", "ATE_direct", "power"))` and covers at `r e3_2(e3_dg("Sharp null", "IPW", "ATE_direct", "coverage"))` (`r e3_2(e3_rc("Sharp null", "IPW", "ATE_direct", "coverage"))` in 2,000 simulations), and Unweighted DIM rejects at `r e3_2(e3_dg("Sharp null", "Unweighted DIM", "ATE_direct", "power"))`. The cause is the restriction: it balances the 2012 vote between treated and control precincts, so the HC2 standard error, which does not know about the balance, is larger than the estimator's actual variability (the SD of the estimates under the sharp null is `r e3_3(e3_dg("Sharp null", "IPW", "ATE_direct", "sd_estimate"))`, and coverage is above nominal). The covariate-adjusted estimators capture the same variance in the regression, so their sizes are close to nominal: IPW covariates rejects at `r e3_2(e3_dg("Sharp null", "IPW covariates", "ATE_direct", "power"))` and `r e3_2(e3_dg("Sharp null", "IPW covariates", "ATE_spillover", "power"))` (direct and spillover) in 500 simulations and `r e3_3(e3_rc("Sharp null", "IPW covariates", "ATE_direct", "power"))` and `r e3_3(e3_rc("Sharp null", "IPW covariates", "ATE_spillover", "power"))` in 2,000, and IPW Lin at `r e3_3(e3_rc("Sharp null", "IPW Lin", "ATE_direct", "power"))` and `r e3_3(e3_rc("Sharp null", "IPW Lin", "ATE_spillover", "power"))`. The paper's randomization test rejects at `r e3_2(e3_ri$power[e3_ri$design == "Sharp null"])` under the sharp null (`r e3_ri$sims[1]` simulations, simulation standard error 0.013) and with power `r e3_2(e3_ri$power[e3_ri$design == "Constant, observed DIM"])` against an effect equal to the observed difference. The unweighted difference is nearly unbiased here (bias at most `r e3_3(max(abs(e3_d$bias[e3_d$method == "Unweighted DIM" & e3_d$family %in% c("Sharp null", "Constant")])))` under the sharp null and the constant effect): the probabilities of the conditions run from `r format(e3_assign$min_probability, scientific = FALSE)` and are far less extreme than in Experiment 1, so ignoring them costs little. Adjusting for the past vote still helps, but less than in Experiment 1: the SD of the estimates under the sharp null falls from `r e3_3(e3_dg("Sharp null", "IPW", "ATE_direct", "sd_estimate"))` to `r e3_3(e3_dg("Sharp null", "IPW covariates", "ATE_direct", "sd_estimate"))` (`r e3_pct(1 - e3_dg("Sharp null", "IPW covariates", "ATE_direct", "sd_estimate") / e3_dg("Sharp null", "IPW", "ATE_direct", "sd_estimate"), 0)` percent), probably because the restriction has already balanced much of what the past vote predicts.
+
+With an effect of 0.25 control-precinct standard deviations, `r e3_3(0.25 * e3_fit$control_sd)` of vote share, IPW covariates has power `r e3_2(e3_dg("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_direct", "power"))` for the direct effect and `r e3_2(e3_dg("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_spillover", "power"))` for the spillover, against `r e3_2(e3_dg("Ex ante, effect = 0.25, slope = 0", "IPW", "ATE_direct", "power"))` and `r e3_2(e3_dg("Ex ante, effect = 0.25, slope = 0", "IPW", "ATE_spillover", "power"))` for IPW; at 0.5 standard deviations IPW covariates is at `r e3_2(e3_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", "power"))` and `r e3_2(e3_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", "power"))`. The published covariate-adjusted effects, `r e3_pct(e3_pub("IPW covariates", "ATE_direct"))` and `r e3_pct(e3_pub("IPW covariates", "ATE_spillover"))` points, are `r e3_2(e3_pub("IPW covariates", "ATE_direct") / e3_fit$control_sd)` and `r e3_2(e3_pub("IPW covariates", "ATE_spillover") / e3_fit$control_sd)` control-precinct standard deviations, and the unadjusted ones, `r e3_pct(e3_pub("IPW", "ATE_direct"))` and `r e3_pct(e3_pub("IPW", "ATE_spillover"))` points, are `r e3_2(e3_pub("IPW", "ATE_direct") / e3_fit$control_sd)` and `r e3_2(e3_pub("IPW", "ATE_spillover") / e3_fit$control_sd)`: adjusting for the past vote cuts the point estimates by more than half, so which of the paper's two models is read matters.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots the Control share against the Treated share for a sample of the `r e3_assign$units` precincts; the dashed line is no effect. The model descriptions are those under Experiment 1.
+
+**In this study.** The outcome is a share on 0 to 1, drawn from the continuous copula and forest fits and bounded by the support (`r sum(e3_support$off_support)` potential outcomes are off the support under any model). The observed effects that anchor the constant-effect and copula models are the weighted differences (the paper's Model 1 coefficients, `r e3_3(e3_pub("IPW", "ATE_direct"))` and `r e3_3(e3_pub("IPW", "ATE_spillover"))`), and the conditions' probabilities differ by precinct, so the fidelity comparison of imputed with observed outcomes is rough (`fidelity_check.csv`).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(e3, control = "share_arm_Control", treated = "share_arm_Treated", axis_label = "Cuccinelli share", jitter = 0, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 9
+ex_post_plot(e3, fig_width = 10)
+```
+
+The estimators are close to unbiased under every model (the largest absolute bias is `r e3_3(max(abs(e3_d$bias[e3_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")])))`, for the unweighted difference under the rho = 0 copula) and coverage is `r e3_2(min(e3_d$coverage[e3_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))` to `r e3_2(max(e3_d$coverage[e3_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))`, with IPW at `r e3_2(min(e3_d$coverage[e3_d$method == "IPW" & e3_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))` to `r e3_2(max(e3_d$coverage[e3_d$method == "IPW" & e3_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))` across the ex post models.
+
+```{r}
+diagnosand_table(e3, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(e3, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(e3)
+```
+
+</details>
+
+### Redesign
+
+The variations hold the same five models fixed as Experiment 1 (ex ante effects of 0, 0.25, 0.5, and 1 control-precinct standard deviations, the same for direct and spillover, and the rho = 0 copula) and compare IPW, IPW covariates, and the unweighted difference. They vary the number of precincts by copying the 131 precincts into 1, 2, 4, 8, or 16 disjoint regions, each with the deposit's adjacency matrix and the realized precincts' potential outcomes and its own run of the restricted randomization (131 to 2,096 precincts; the realized precincts are a finite population, so a region repeats the same precincts, and the standard deviation of the estimates shrinks as pooled independent regions would), and the number treated per region, 30 as run, 15, and 40. The as-run assignment is the deposit's matrix; the closest assignment defined for any number treated is the deposit's procedure reimplemented in `variations.R` (precincts drawn one at a time with their neighbours removed, kept when the weighted t on the 2012 Romney margin is below one in absolute value, with a pool of 10,000 accepted draws per number treated that supplies both the draws and the probabilities behind the weights). At 30 treated it reproduces the deposit's probabilities to within `r e3_2(e3_pool$max_difference_from_deposit[e3_pool$n_treated == 30])`; the as-run matrix itself is not used, so the as-run assignment is untested. At 40 treated, `r e3_pool$failed_draws_of_30000[e3_pool$n_treated == 40]` of the 30,000 raw draws ran out of precincts and were dropped, and the smallest probability of a condition is `r format(e3_pool$min_probability[e3_pool$n_treated == 40], scientific = FALSE)`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Power to detect an effect of 0.25 control-precinct standard deviations on direct and spillover, by number of precincts (log scale), with 30 treated per region as run."
+gg_df <-
+  e3_v |>
+  filter(model == "Ex ante, effect = 0.25, slope = 0", n_treated == 30) |>
+  mutate(n = precincts, inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Precincts", base_size = 10)
+```
+
+At 0.25 standard deviations (`r e3_pct(0.25 * e3_fit$control_sd)` points) IPW covariates first passes 0.8 at `r e3_first_pass("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_direct")` for the direct effect and `r e3_first_pass("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_spillover")` for the spillover; unadjusted IPW needs `r e3_first_pass("Ex ante, effect = 0.25, slope = 0", "IPW", "ATE_direct")` and `r e3_first_pass("Ex ante, effect = 0.25, slope = 0", "IPW", "ATE_spillover")`. At 0.5 standard deviations IPW covariates passes at the realized size for both (`r e3_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct")` and `r e3_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover")`), and IPW at `r e3_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct")` and `r e3_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_spillover")`. Across the held models and sizes at 30 treated per region, coverage is `r e3_2(min(e3_v$coverage[e3_v$method == "IPW" & e3_v$n_treated == 30]))` to `r e3_2(max(e3_v$coverage[e3_v$method == "IPW" & e3_v$n_treated == 30]))` for IPW and `r e3_2(min(e3_v$coverage[e3_v$method == "IPW covariates" & e3_v$n_treated == 30]))` to `r e3_2(max(e3_v$coverage[e3_v$method == "IPW covariates" & e3_v$n_treated == 30]))` for IPW covariates.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "SD of the estimates by number of treated precincts per region (one region of 131 precincts), under the ex ante model with an effect of 0.25 control-precinct standard deviations."
+gg_df <-
+  e3_v |>
+  filter(model == "Ex ante, effect = 0.25, slope = 0", copies == 1, method != "Unweighted DIM") |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "), n = n_treated)
+variations_plot(gg_df, y = "sd_estimate", y_label = "SD of estimates", cols = "inquiry", x_label = "Treated precincts per region", base_size = 10)
+```
+
+Treating more precincts does not help. The SD of IPW covariates for the direct effect is `r e3_3(e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_direct", 1, 15, "sd_estimate"))` with 15 treated, `r e3_3(e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_direct", 1, 30, "sd_estimate"))` with 30 as run, and `r e3_3(e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_direct", 1, 40, "sd_estimate"))` with 40, and the spillover's is `r e3_3(e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_spillover", 1, 15, "sd_estimate"))`, `r e3_3(e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_spillover", 1, 30, "sd_estimate"))`, and `r e3_3(e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_spillover", 1, 40, "sd_estimate"))`. With 40 treated the neighbour restriction leaves few Control precincts, the smallest probability of a condition falls to `r format(e3_pool$min_probability[e3_pool$n_treated == 40], scientific = FALSE)`, which makes the weights heavy tailed as in Experiment 1, and size rises: the sharp-null rejection rate of IPW covariates is `r e3_2(e3_vr("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", 1, 40, "power"))` for the direct effect at 40 treated against `r e3_2(e3_vr("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", 1, 30, "power"))` at 30 (500 simulations; `variations_size_recheck.csv` reruns the zero-effect model over the sizes at 2,000). The power gain from 15 treated against 30 is `r e3_2(e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_spillover", 1, 15, "power") - e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_spillover", 1, 30, "power"))` for the spillover and `r e3_2(e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_direct", 1, 15, "power") - e3_vr("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_direct", 1, 30, "power"))` for the direct effect, within simulation error (SE about 0.02) for the direct effect.
+
+<details><summary>All variations</summary>
+
+```{r}
+e3_v |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE ")) |>
+  arrange(inquiry, model, method, precincts, n_treated) |>
+  select(Inquiry = inquiry, Model = model, Precincts = precincts, `Treated per region` = n_treated, Estimator = method,
+    Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Precincts) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+With 131 precincts, IPW covariates detects a direct effect of `r e3_pct(2.8 * mean(e3_v$sd_estimate[e3_v$method == "IPW covariates" & e3_v$inquiry == "ATE_direct" & e3_v$copies == 1 & e3_v$n_treated == 30]), 1)` points and a spillover of `r e3_pct(2.8 * mean(e3_v$sd_estimate[e3_v$method == "IPW covariates" & e3_v$inquiry == "ATE_spillover" & e3_v$copies == 1 & e3_v$n_treated == 30]), 1)` points with power 0.8 (2.8 times the SD of the estimates, averaged over the five held models), and unadjusted IPW `r e3_pct(2.8 * mean(e3_v$sd_estimate[e3_v$method == "IPW" & e3_v$inquiry == "ATE_direct" & e3_v$copies == 1 & e3_v$n_treated == 30]), 1)` and `r e3_pct(2.8 * mean(e3_v$sd_estimate[e3_v$method == "IPW" & e3_v$inquiry == "ATE_spillover" & e3_v$copies == 1 & e3_v$n_treated == 30]), 1)`. The covariate-adjusted effects the paper finds (`r e3_pct(e3_pub("IPW covariates", "ATE_direct"))` and `r e3_pct(e3_pub("IPW covariates", "ATE_spillover"))` points) are close to these, and the unadjusted effects (`r e3_pct(e3_pub("IPW", "ATE_direct"))` and `r e3_pct(e3_pub("IPW", "ATE_spillover"))` points) are only a little above the unadjusted estimator's (`r e3_pct(2.8 * mean(e3_v$sd_estimate[e3_v$method == "IPW" & e3_v$inquiry == "ATE_direct" & e3_v$copies == 1 & e3_v$n_treated == 30]), 1)` and `r e3_pct(2.8 * mean(e3_v$sd_estimate[e3_v$method == "IPW" & e3_v$inquiry == "ATE_spillover" & e3_v$copies == 1 & e3_v$n_treated == 30]), 1)` points), so the design detects effects of the size of either column of Table 5, the unadjusted one with little margin.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in points of vote share, by number of precincts (log scale), for IPW covariates, one line per inquiry. The dotted line marks the design as run."
+gg_df <-
+  e3_v |>
+  filter(method == "IPW covariates", n_treated == 30) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, precincts)) |>
+  mutate(
+    n = precincts, mde = 100 * 2.8 * sd_estimate,
+    estimand = if_else(inquiry == "ATE_direct", "Direct", "Spillover")
+  )
+mde_plot(gg_df, as_run = 131, x_label = "Precincts", y_label = "Minimum detectable effect (points)")
+```
+
+The recommendation, from the ex ante models for power and the Copula OLS model for standard errors: copy Experiment 3's design, with its balance restriction on the last election's vote and about a quarter of the units treated, and do not push the share treated toward the neighbour restriction's limit (at 40 of 131 the weights turn heavy tailed and the covariate-adjusted tests reject too often); report the covariate-adjusted weighted regression and the randomization test, whose sizes hold; plan on the first size in the grid where power passes 0.8 for the effect worth finding (a spillover or direct effect of `r e3_pct(0.25 * e3_fit$control_sd)` points first passes at the sizes above); and read the unadjusted Table 5 column as the conservative one (its coverage is `r e3_2(e3_dg("Sharp null", "IPW", "ATE_direct", "coverage"))` under the sharp null).
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(e3, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(e3, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(e3, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`ri_test.R` and `ri_diagnose.R`</summary>
+
+```{r}
+design_source(e3, "ri_test.R")
+```
+
+```{r}
+design_source(e3, "ri_diagnose.R")
+```
+
+</details>
+
+<details><summary>`recheck.R`</summary>
+
+```{r}
+design_source(e3, "recheck.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(e3, "variations.R")
+```
+
+</details>
+
+**Known issues.** The deposit's `Experiment_3_Data_with_Random_Assignment.RData` and the pre-saved `exp_3.RData` are the analysis-ready data; the maintained `clean_exp3.R` rebuilds the frame from the raw files. The deposit's randomization restricts to draws with |t| below 1 on the 2012 Romney margin, drawn from 100,000 raw draws with replacement, so `r e3_assign$duplicate_columns` of the 10,000 columns repeat an earlier one; the declaration draws a column uniformly as the deposit does. The randomization inference test is declared and diagnosed (`ri_diagnose.R`) but is not one of the four estimators. The margin and turnout outcomes of Appendix C are not declared.
+
+## Experiment 4: Cumberland County, Pennsylvania, 2015
+
+### Declaration
+
+```{r}
+design_source(e4)
+```
+
+The declared design adds the randomization tests to it (`ri_design.R`, decided by Alex, 2026-12-14):
+
+```{r}
+design_source(e4, "ri_design.R")
+```
+
+The design is Experiment 3's with the district as the unit and a different restricted randomization: complete random assignment of 20 districts, with no neighbour removal, restricted to draws balanced on six past-vote shares. The sentences that differ are the ones that matter.
+
+- **Model.** The `r e4_assign$units` usable voting districts of Cumberland County, Pennsylvania, in the 2015 primary for county commissioner; the deposit's adjacency matrix has `r e4_assign$districts_in_adjacency` districts, of which `r e4_assign$unusable_districts` could not be used and are outside the randomization and the matrix. Every usable district is analysed. Each has three potential outcomes, the combined share of the vote that went to Eichelberger and Schin, the two candidates whose signs were planted, under Treated, Adjacent, and Control, with the exposure mapping of Experiment 1: an untreated district is Adjacent if a neighbour in the adjacency matrix is treated. The outcome is observed for every district. Six pre-treatment covariates enter the covariate models, the Democratic shares in the 2010, 2006, and 2002 gubernatorial races and the 2008, 2004, and 2000 presidential races. The weights are inverse probability weights, not survey weights. The models fill in the two unrevealed potential outcomes of each district. They treat the potential outcomes of different districts as independent given the covariates, which the observed outcomes are not (see the Diagnosis).
+- **Inquiry.** The average direct effect (`ATE_direct`, Treated minus Control) and the average spillover effect (`ATE_spillover`, Adjacent minus Control) over the `r e4_assign$units` districts, each district weighted equally.
+- **Data strategy.** Twenty of the `r e4_assign$units` districts were assigned signs by complete random assignment (`complete_ra(N = 88, m = 20)`), with no restriction on neighbours, so a treated district may have treated neighbours. 100,000 such draws were made, and the 10,000 for which the overall F test of each of three weighted regressions of assignment on the six past-vote shares had a p-value above 0.25 form the deposit's permutation matrix. The three regressions are treated against adjacent, adjacent against treated (the same test, since its outcome is the complement), and treated against control; adjacent against control is not tested. The declaration draws one column of the matrix uniformly; every column has `r e4_assign$treated_per_column_max` treated districts, none repeats an earlier one (`r e4_assign$duplicate_columns` duplicates), and the observed assignment is column `r e4_assign$observed_column`, so the realized estimates are one draw from the declared distribution. The condition equals the deposit's condition matrix in all `r scales::label_comma()(e4_assign$columns)` columns (`r e4_assign$condition_mismatches` mismatches). The weight is the inverse of the matrix's probability of the district's condition, which is at least `r e4_assign$min_probability`; the observed weights run from `r e4_2(e4_assign$observed_weight_min)` to `r e4_2(e4_assign$observed_weight_max)`. Assignment is documented, so `assignment_procedure()` is not run.
+- **Answer strategy.** The primary tests are randomization tests, because the published HC2 tests reject a true sharp null about one time in five in this design (see the Diagnosis). At each column of the permutation matrix the paper's Model 2, the weighted regression with the six past-vote shares, is re-fit with the weights re-computed for the column's conditions. *RI, IPW covariates* tests each condition term: its estimate is Model 2's coefficient, and its p-value is the share of columns whose coefficient is at least the observed one in absolute value. *RI F test* is the paper's own test, the F statistic of the two terms jointly. All three test the sharp null of no effect on any district; a simulated test uses 1,000 random columns of the 10,000 (the simulation SD of a p-value near 0.05 is about 0.007), and the real data use all 10,000. The four HC2 estimators of Experiment 1 stay as the published comparison, on all `r e4_assign$units` districts with no clustering: *IPW* and *IPW covariates* are the paper's Models 1 and 2 (Table 6), *IPW Lin* the Lin interaction with the same weights, and *Unweighted DIM* the regression without weights.
+
+#### The real data
+
+The declared estimators reproduce every estimate, standard error, and degrees of freedom in the maintained replication's Table 6, and the randomization F test reproduces its p-value over the 10,000 columns: `r e4_ri_real$declared_p` against the published `r e4_ri_real$published_p`. The per-term tests give p = `r e4_ri_real$p_treated` for the direct effect and `r e4_ri_real$p_adjacent` for the spillover; holding the weights at the observed assignment's instead of re-computing them, a deliberate error, moves the F test's p to `r e4_ri_real$seeded_p`.
+
+```{r}
+e4_real |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "), reproduces = if_else(is.na(reproduces), "no published value", if_else(reproduces, "yes", "no"))) |>
+  select(Estimator = estimator, Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 4) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+The paper reports no Lin or unweighted estimate. The declared sample matches Table 2:
+
+```{r}
+e4_arms |>
+  select(Control, Treated, Adjacent, Total = total, `Published control` = published_control, `Published treated` = published_treated,
+    `Published adjacent` = published_adjacent, `Published total` = published_total) |>
+  gt() |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The Cumberland County estimates are negative and small. Without covariates the paper's weighted regression puts the candidates' share `r e4_pct(abs(e4_pub("IPW", "ATE_direct")))` points lower in Treated districts and `r e4_pct(abs(e4_pub("IPW", "ATE_spillover")))` points lower in Adjacent ones than in Control (SEs `r e4_pct(e4_pub("IPW", "ATE_direct", "published_se"))` and `r e4_pct(e4_pub("IPW", "ATE_spillover", "published_se"))`); with the six covariates the estimates are `r e4_pct(e4_pub("IPW covariates", "ATE_direct"))` and `r e4_pct(e4_pub("IPW covariates", "ATE_spillover"))` points (SEs `r e4_pct(e4_pub("IPW covariates", "ATE_direct", "published_se"))` and `r e4_pct(e4_pub("IPW covariates", "ATE_spillover", "published_se"))`), and the randomization tests do not reject (p = `r e4_ri_real$p_treated` and `r e4_ri_real$p_adjacent` by term, `r e4_ri_real$published_p` jointly). The diagnosis asks how the estimators behave in this design and what it could detect.
+
+The ex ante models add a hypothesized effect, in standard deviations of the `r e4_fit$control_districts` control districts' vote share (`r e4_3(e4_fit$control_sd)`), to the Treated and Adjacent conditions at once, a standard deviation being `r e4_pct(e4_fit$control_sd)` points of vote share.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-cap: "Power by ex ante effect, in standard deviations of the control districts' vote share. One panel per inquiry: the direct and spillover panels show the per-term randomization test (RI, IPW covariates) beside the four HC2 estimators, and the any-effect panel the randomization F test. Dotted lines mark 0.05 and 0.8."
+power_plot(e4, x = "effect", x_label = "Effect (control-district SD)", keep = slope == 0, file = "ri_diagnosands.csv")
+```
+
+The randomization tests hold their size and the published standard errors do not. With the observed outcomes held fixed (the sharp null, 2,000 simulations, simulation standard error about 0.005), the per-term randomization tests reject a true null at `r e4_3(e4_ri_dg("Sharp null", "RI, IPW covariates", "ATE_direct", "power"))` (direct) and `r e4_3(e4_ri_dg("Sharp null", "RI, IPW covariates", "ATE_spillover", "power"))` (spillover), and the F test at `r e4_3(e4_ri_dg("Sharp null", "RI F test", "any_effect", "power"))`. The HC2 tests reject about one time in five: on the same draws IPW covariates rejects at `r e4_3(e4_ri_dg("Sharp null", "IPW covariates", "ATE_direct", "power"))` and `r e4_3(e4_ri_dg("Sharp null", "IPW covariates", "ATE_spillover", "power"))`, and in the 2,000 simulations of `size_recheck.csv` IPW rejects at `r e4_3(e4_rc("Sharp null", "IPW", "ATE_direct", "power"))` (direct) and `r e4_3(e4_rc("Sharp null", "IPW", "ATE_spillover", "power"))` (spillover), IPW covariates at `r e4_3(e4_rc("Sharp null", "IPW covariates", "ATE_direct", "power"))` and `r e4_3(e4_rc("Sharp null", "IPW covariates", "ATE_spillover", "power"))`, IPW Lin at `r e4_3(e4_rc("Sharp null", "IPW Lin", "ATE_direct", "power"))` and `r e4_3(e4_rc("Sharp null", "IPW Lin", "ATE_spillover", "power"))`, and the unweighted difference at `r e4_3(e4_rc("Sharp null", "Unweighted DIM", "ATE_direct", "power"))` and `r e4_3(e4_rc("Sharp null", "Unweighted DIM", "ATE_spillover", "power"))`, so coverage is `r e4_2(e4_rc("Sharp null", "IPW", "ATE_direct", "coverage"))` for the paper's Model 1. The estimators are unbiased (bias at most `r e4_3(max(abs(e4_recheck$bias[e4_recheck$design == "Sharp null" & e4_recheck$estimator != "Unweighted DIM"])))` for the weighted ones); the SD of the IPW estimates is `r e4_3(e4_rc("Sharp null", "IPW", "ATE_direct", "sd_estimate"))`, against a published standard error of `r e4_3(e4_pub("IPW", "ATE_direct", "published_se"))`. The weights are not the cause: the unweighted difference fails as well, and the smallest probability of a condition is `r e4_assign$min_probability`. The check below shows that the cause is the dependence of the observed outcomes across districts, not the weights or the assignment. HC2 standard errors treat districts as independent given their conditions, and a district's condition is a function of its neighbours' assignment; a likely mechanism (not checked directly) is that the Control districts, those with no treated neighbour, are clustered in space and alike in their vote, so that which cluster is drawn moves the Control mean by more than independent districts would. Shuffling the observed vote shares across districts (`spatial_check.R`: five shuffles, 500 simulations each, the assignment unchanged) restores size: the rejection rate of IPW for the direct effect is `r e4_2(min(e4_spatial$power[e4_spatial$estimator == "IPW" & e4_spatial$inquiry == "ATE_direct"]))` to `r e4_2(max(e4_spatial$power[e4_spatial$estimator == "IPW" & e4_spatial$inquiry == "ATE_direct"]))` across the shuffles, and the SD of its estimates falls to about `r e4_3(mean(e4_spatial$sd_estimate[e4_spatial$estimator == "IPW" & e4_spatial$inquiry == "ATE_direct"]))`. The randomization tests compare the observed statistic with its distribution over re-drawn assignments of the same districts, so they carry the outcomes' dependence, which is why they are the valid tests here. Experiment 1's size failure had a different cause (heavy weights); this design's is the dependence, and it also affects the constant-effect model (`r e4_3(e4_rc("Constant, observed DIM", "IPW", "ATE_direct", "power"))` for IPW).
+
+The ex ante and copula models do not carry that dependence, because they fill in the unobserved potential outcomes from the covariates and independent residuals, so under them the same standard errors are close to nominal (IPW covariates rejects at `r e4_2(e4_dg("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", "power"))` and `r e4_2(e4_dg("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_spillover", "power"))` at a zero ex ante effect) and the randomization tests hold as well (`r e4_2(e4_ri_dg("Ex ante, effect = 0, slope = 0", "RI, IPW covariates", "ATE_direct", "power"))` and `r e4_2(e4_ri_dg("Ex ante, effect = 0, slope = 0", "RI, IPW covariates", "ATE_spillover", "power"))`). At an effect of 0.5 control-district standard deviations (`r e4_pct(0.5 * e4_fit$control_sd)` points), the randomization tests have power `r e4_2(e4_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct", "power"))` for the direct effect and `r e4_2(e4_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover", "power"))` for the spillover (`r e4_2(e4_ri_dg("Ex ante, effect = 0.5, slope = 0", "RI F test", "any_effect", "power"))` for the F test), and at 1 standard deviation `r e4_2(e4_ri_dg("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_direct", "power"))` and `r e4_2(e4_ri_dg("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_spillover", "power"))`. The HC2 tests, valid under these models, do a little better: at 0.5 standard deviations IPW covariates has power `r e4_2(e4_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", "power"))` for the direct effect and `r e4_2(e4_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", "power"))` for the spillover, against `r e4_2(e4_dg("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct", "power"))` and `r e4_2(e4_dg("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_spillover", "power"))` for IPW; at 1 standard deviation (`r e4_pct(e4_fit$control_sd)` points) IPW covariates has power `r e4_2(e4_dg("Ex ante, effect = 1, slope = 0", "IPW covariates", "ATE_direct", "power"))` and `r e4_2(e4_dg("Ex ante, effect = 1, slope = 0", "IPW covariates", "ATE_spillover", "power"))`, and IPW is at `r e4_2(e4_dg("Ex ante, effect = 1, slope = 0", "IPW", "ATE_direct", "power"))` and `r e4_2(e4_dg("Ex ante, effect = 1, slope = 0", "IPW", "ATE_spillover", "power"))`. Adjusting for the six past votes cuts the SD of the estimates under the ex ante models by `r e4_pct(1 - e4_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", "sd_estimate") / e4_dg("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct", "sd_estimate"), 0)` percent for the direct effect (`r e4_3(e4_dg("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct", "sd_estimate"))` to `r e4_3(e4_dg("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", "sd_estimate"))`), because the ex ante control outcomes are built from the covariates; under the sharp null, where the observed outcomes are kept, it cuts nothing (`r e4_3(e4_dg("Sharp null", "IPW", "ATE_direct", "sd_estimate"))` to `r e4_3(e4_dg("Sharp null", "IPW covariates", "ATE_direct", "sd_estimate"))`) although the covariates explain `r e4_pct(e4_fit$r2_with_covariates, 0)` percent of the weighted variance of the observed outcome. The power of adjustment in the real districts is therefore less than the ex ante models say.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots the Control share against the Treated share for a sample of the `r e4_assign$units` districts; the dashed line is no effect. The model descriptions are those under Experiment 1.
+
+**In this study.** The outcome is a share on 0 to 1, drawn from the continuous copula and forest fits and bounded by the support (`r sum(e4_support$off_support)` potential outcomes are off the support under any model). The observed effects that anchor the constant-effect and copula models are the weighted differences (the paper's Model 1 coefficients, `r e4_3(e4_pub("IPW", "ATE_direct"))` and `r e4_3(e4_pub("IPW", "ATE_spillover"))`), and the conditions' probabilities differ by district, so the fidelity comparison of imputed with observed outcomes is rough (`fidelity_check.csv`).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(e4, control = "share_arm_Control", treated = "share_arm_Treated", axis_label = "Eichelberger and Schin share", jitter = 0, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 9
+ex_post_plot(e4, fig_width = 10)
+```
+
+The estimators are close to unbiased under every model (the largest absolute bias is `r e4_3(max(abs(e4_d$bias[e4_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")])))`, for the unweighted difference) and coverage is `r e4_2(min(e4_d$coverage[e4_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))` to `r e4_2(max(e4_d$coverage[e4_d$family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")]))` across the ex post models, the low end belonging to the sharp null and the constant effect, which keep the observed outcomes, and the high end to the copulas and forests.
+
+```{r}
+diagnosand_table(e4, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(e4, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(e4)
+```
+
+</details>
+
+### Redesign
+
+The variations hold six models fixed: the five of Experiment 1 (ex ante effects of 0, 0.25, 0.5, and 1 control-district standard deviations, the same for direct and spillover, and the rho = 0 copula) and the sharp null at the observed outcomes, added because it is the one held model that keeps the outcomes' dependence across neighbouring districts. They compare the randomization tests with IPW, IPW covariates, and the unweighted difference; each simulated randomization test draws 1,000 columns for each region independently from that region's pool of accepted draws (`ri_variations.csv`, from `variations.R` run with `RI_VARIATIONS=1`; the standard deviations and coverage quoted below are from the run without the tests, `variations.csv`). They vary the number of districts by copying the `r e4_assign$units` districts into 1, 2, 4, 8, or 16 disjoint regions, each with the deposit's adjacency matrix and the realized districts' potential outcomes and its own run of the restricted randomization (`r e4_assign$units` to `r scales::label_comma()(16 * e4_assign$units)` districts; the realized districts are a finite population, so a region repeats the same districts, and the standard deviation of the estimates shrinks as pooled independent regions would), and the number treated per region, 20 as run, 10, and 30. The as-run assignment is the deposit's matrix; the closest assignment defined for any number treated is the deposit's procedure reimplemented in `variations.R` (complete random assignment of the number treated, kept when the F-test p-values of the deposit's regressions are all above 0.25, with a pool of 10,000 accepted draws per number treated that supplies both the draws and the probabilities behind the weights). At 20 treated it reproduces the deposit's probabilities to within `r e4_2(e4_pool$max_difference_from_deposit[e4_pool$n_treated == 20])`; the as-run matrix itself is not used, so the as-run assignment is untested. The accepted share of raw draws is `r e4_pct(e4_pool$accepted_share[e4_pool$n_treated == 10], 0)`, `r e4_pct(e4_pool$accepted_share[e4_pool$n_treated == 20], 0)`, and `r e4_pct(e4_pool$accepted_share[e4_pool$n_treated == 30], 0)` percent at 10, 20, and 30 treated.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Power to detect an effect of 0.25 control-district standard deviations on direct and spillover, by number of districts (log scale), with 20 treated per region as run: the per-term randomization test (RI, IPW covariates) beside the HC2 tests."
+gg_df <-
+  e4_rv |>
+  filter(model == "Ex ante, effect = 0.25, slope = 0", n_treated == 20, inquiry != "any_effect") |>
+  mutate(n = districts, inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Districts", base_size = 10)
+```
+
+The first simulated size with power above 0.8 for the randomization test at 0.25 standard deviations (`r e4_pct(0.25 * e4_fit$control_sd)` points) is `r e4_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_direct")` for the direct effect and `r e4_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_spillover")` for the spillover, and at 0.5 standard deviations `r e4_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct")` and `r e4_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover")`. The HC2 test of IPW covariates, on the same draws and valid only if outcomes are independent across districts, first passes at 0.25 standard deviations at `r e4_first_pass("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_direct")` and `r e4_first_pass("Ex ante, effect = 0.25, slope = 0", "IPW covariates", "ATE_spillover")`; unadjusted IPW at `r e4_first_pass("Ex ante, effect = 0.25, slope = 0", "IPW", "ATE_direct")` (direct) and `r e4_first_pass("Ex ante, effect = 0.25, slope = 0", "IPW", "ATE_spillover")` (spillover). Under the sharp null at the observed outcomes the randomization test holds at every size (direct effect: `r e4_3(e4_rv_dg("Sharp null", "RI, IPW covariates", "ATE_direct", 1, 20, "power"))` with one region, `r e4_3(e4_rv_dg("Sharp null", "RI, IPW covariates", "ATE_direct", 16, 20, "power"))` with 16, 500 simulations), and adding regions does not repair the HC2 size: IPW covariates rejects at `r e4_3(e4_vrecheck$power[e4_vrecheck$model == "Sharp null" & e4_vrecheck$method == "IPW covariates" & e4_vrecheck$inquiry == "ATE_direct" & e4_vrecheck$copies == 1])` for the direct effect with one region and `r e4_3(e4_vrecheck$power[e4_vrecheck$model == "Sharp null" & e4_vrecheck$method == "IPW covariates" & e4_vrecheck$inquiry == "ATE_direct" & e4_vrecheck$copies == 16])` with 16 (2,000 simulations, `variations_size_recheck.csv`), because each region repeats the same dependent districts. Across the other five held models and sizes at 20 treated per region, coverage is `r e4_2(min(e4_v$coverage[e4_v$method == "IPW" & e4_v$n_treated == 20 & e4_v$model != "Sharp null"]))` to `r e4_2(max(e4_v$coverage[e4_v$method == "IPW" & e4_v$n_treated == 20 & e4_v$model != "Sharp null"]))` for IPW and `r e4_2(min(e4_v$coverage[e4_v$method == "IPW covariates" & e4_v$n_treated == 20 & e4_v$model != "Sharp null"]))` to `r e4_2(max(e4_v$coverage[e4_v$method == "IPW covariates" & e4_v$n_treated == 20 & e4_v$model != "Sharp null"]))` for IPW covariates.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "SD of the estimates by number of treated districts per region (one region of 88 districts), under the ex ante model with an effect of 0.5 control-district standard deviations."
+gg_df <-
+  e4_v |>
+  filter(model == "Ex ante, effect = 0.5, slope = 0", copies == 1, method != "Unweighted DIM") |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE "), n = n_treated)
+variations_plot(gg_df, y = "sd_estimate", y_label = "SD of estimates", cols = "inquiry", x_label = "Treated districts per region", base_size = 10)
+```
+
+Twenty treated is close to the best of the three. The SD of IPW covariates for the direct effect is `r e4_3(e4_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 10, "sd_estimate"))` with 10 treated, `r e4_3(e4_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 20, "sd_estimate"))` with 20 as run, and `r e4_3(e4_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct", 1, 30, "sd_estimate"))` with 30, and the spillover's is `r e4_3(e4_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 10, "sd_estimate"))`, `r e4_3(e4_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 20, "sd_estimate"))`, and `r e4_3(e4_vr("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover", 1, 30, "sd_estimate"))`. With 30 treated the smallest probability of a condition falls to `r e4_pool$min_probability[e4_pool$n_treated == 30]` against `r e4_pool$min_probability[e4_pool$n_treated == 20]` at 20, the weights are heavier tailed, and size rises: the zero-effect rejection rate of IPW covariates for the direct effect is `r e4_2(e4_vr("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", 1, 30, "power"))` at 30 treated against `r e4_2(e4_vr("Ex ante, effect = 0, slope = 0", "IPW covariates", "ATE_direct", 1, 20, "power"))` at 20 (500 simulations).
+
+<details><summary>All variations</summary>
+
+```{r}
+e4_v |>
+  mutate(inquiry = str_remove(str_replace_all(inquiry, "_", " "), "^ATE ")) |>
+  arrange(inquiry, model, method, districts, n_treated) |>
+  select(Inquiry = inquiry, Model = model, Districts = districts, `Treated per region` = n_treated, Estimator = method,
+    Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Districts) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+With 88 districts, IPW covariates detects a direct effect of `r e4_pct(2.8 * mean(e4_v$sd_estimate[e4_v$method == "IPW covariates" & e4_v$inquiry == "ATE_direct" & e4_v$copies == 1 & e4_v$n_treated == 20 & e4_v$model != "Sharp null"]), 1)` points and a spillover of `r e4_pct(2.8 * mean(e4_v$sd_estimate[e4_v$method == "IPW covariates" & e4_v$inquiry == "ATE_spillover" & e4_v$copies == 1 & e4_v$n_treated == 20 & e4_v$model != "Sharp null"]), 1)` points with power 0.8 (2.8 times the SD of the estimates, averaged over the five models that draw independent outcomes), and unadjusted IPW `r e4_pct(2.8 * mean(e4_v$sd_estimate[e4_v$method == "IPW" & e4_v$inquiry == "ATE_direct" & e4_v$copies == 1 & e4_v$n_treated == 20 & e4_v$model != "Sharp null"]), 1)` and `r e4_pct(2.8 * mean(e4_v$sd_estimate[e4_v$method == "IPW" & e4_v$inquiry == "ATE_spillover" & e4_v$copies == 1 & e4_v$n_treated == 20 & e4_v$model != "Sharp null"]), 1)`. The paper's estimates (`r e4_pct(abs(e4_pub("IPW covariates", "ATE_direct")))` and `r e4_pct(abs(e4_pub("IPW covariates", "ATE_spillover")))` points in absolute value with covariates) are below the covariate-adjusted detectable effects and far below the unadjusted ones, so the null is uninformative about a few-point effect for either, and these figures are the optimistic ones: the SD of the IPW estimates under the observed outcomes is `r e4_3(e4_dg("Sharp null", "IPW covariates", "ATE_direct", "sd_estimate"))` for IPW covariates, `r e4_2(e4_dg("Sharp null", "IPW covariates", "ATE_direct", "sd_estimate") / mean(e4_v$sd_estimate[e4_v$method == "IPW covariates" & e4_v$inquiry == "ATE_direct" & e4_v$copies == 1 & e4_v$n_treated == 20 & e4_v$model != "Sharp null"]))` times the SD used here for the direct effect.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in points of vote share, by number of districts (log scale), for IPW covariates, one line per inquiry, averaged over the five models that draw independent outcomes. The dotted line marks the design as run."
+gg_df <-
+  e4_v |>
+  filter(method == "IPW covariates", n_treated == 20, model != "Sharp null") |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, districts)) |>
+  mutate(
+    n = districts, mde = 100 * 2.8 * sd_estimate,
+    estimand = if_else(inquiry == "ATE_direct", "Direct", "Spillover")
+  )
+mde_plot(gg_df, as_run = 88, x_label = "Districts", y_label = "Minimum detectable effect (points)")
+```
+
+The recommendation, from the ex ante models for power and the sharp null for standard errors: treat about a fifth of the districts (20 of 88 balances the spillover's precision against heavier weights at 30), balance the randomization on the past votes and adjust for them, and make the randomization test the primary test, because the weighted regressions' HC2 tests reject a true null about one time in five when the outcomes of neighbouring districts are alike (the diagnosis), and plan the sample from the first size in the grid where the randomization test's power passes 0.8 for the effect worth finding: for a direct effect of `r e4_pct(0.25 * e4_fit$control_sd)` points the first size is `r e4_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_direct")`, and for a spillover of the same size `r e4_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_spillover")`. Those sizes come from models that draw independent outcomes, so treat them as a lower bound. A standard error that allows dependence between neighbouring districts is the obvious repair and is not declared here.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(e4, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(e4, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(e4, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`spatial_check.R`</summary>
+
+```{r}
+design_source(e4, "spatial_check.R")
+```
+
+</details>
+
+<details><summary>`ri_test.R` and `ri_diagnose.R`</summary>
+
+```{r}
+design_source(e4, "ri_test.R")
+```
+
+```{r}
+design_source(e4, "ri_diagnose.R")
+```
+
+</details>
+
+<details><summary>`recheck.R`</summary>
+
+```{r}
+design_source(e4, "recheck.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(e4, "variations.R")
+```
+
+</details>
+
+**Known issues.** The deposit's `Experiment_4_Data_with_Random_Assignment.RData` and the pre-saved `exp_4.RData` are the analysis-ready data; the maintained `clean_exp4.R` rebuilds the frame from the raw files. The deposit's randomization script is `Experiment_4_RA_Function.R`; its balance regressions are as described under Data strategy. The randomization tests are the declared primary tests (`ri_design.R`, diagnosed with the four HC2 estimators on the same draws by `ri_diagnose.R`); the model figures and the ex post and ex ante tables come from `diagnose.R`, which runs the HC2 estimators alone. The margin and turnout outcomes of Appendix C are not declared. A standard error that allows dependence across neighbouring districts is not declared.
+
+## The four experiments pooled
+
+### Declaration
+
+The four experiments are pooled in the paper's Table 7: a fixed-effects (inverse-variance) meta-analysis of each experiment's covariate-adjusted estimate, separately for the direct and the spillover effect. The pooled direct effect is `r em_pts(em_real$declared_estimate[em_real$cell == "direct"])` points (SE `r em_pts(em_real$declared_se[em_real$cell == "direct"])`) and the pooled spillover effect is `r em_pts(em_real$declared_estimate[em_real$cell == "spillover"])` points (SE `r em_pts(em_real$declared_se[em_real$cell == "spillover"])`). The pooling is declared as a meta-study, with the experiment as the unit and the four published estimates and SEs as the inputs; the experiments' own designs are the declarations above.
+
+```{r}
+design_source(em, "meta_design.R")
+```
+
+- **Model.** Four experiments, each with a true effect drawn from a normal distribution with mean mu and SD tau, in each of two cells: the direct effect (Treated against Control) and the spillover effect (Adjacent against Control). Each experiment's estimate is its true effect plus a normal error at the published SE of its covariate-adjusted weighted regression (Model 2 of Tables 3 to 6). The four experiments are in different places and years, so the errors are independent. The model parameters are mu (the published fixed-effects estimate in the cell, or zero) and tau (zero, 0.5, 1, or 2 points of vote share). The published tau is zero for the direct effect and `r em_pts(em_p("spillover")$tau_dl, 2)` points for the spillover effect (DerSimonian-Laird), so the grid's 0.5 is close to it.
+- **Inquiry.** mu and tau, the mean and the SD of the distribution the experiments' true effects come from (a superpopulation), not the average of the four realized effects.
+- **Data strategy.** The four experiments as run, each reduced to its published estimate and SE. Variations change the number of experiments (resampled with their SEs) and the respondents per experiment (through the SEs).
+- **Answer strategy.** The paper's fixed-effects estimator (inverse-variance weights, a normal interval, no tau; `metafor::rma(method = "FE")` reproduces the paper's `rmeta::meta.summaries`), DerSimonian-Laird and REML random-effects estimators, and the plain mean of the four estimates with a t interval. The fixed-effects estimator is unbiased for mu because its weights depend only on the SEs, which the design holds fixed, so each estimator targets mu here; with unequal true means the fixed-effects weights would target a precision-weighted mean and the plain mean an equal-weight mean.
+
+#### The real data
+
+The fixed-effects estimator applied to the four published estimates and SEs reproduces Table 7's pooled estimates and SEs (`r sum(em_real$reproduces)` of `r nrow(em_real)` cells, largest gap `r format(max(abs(c(em_real$estimate_gap, em_real$se_gap))), digits = 2)`). The four inputs are the covariate-adjusted estimates and SEs of the four experiments' own real-data checks (`r nrow(em_est)` of `r nrow(em_est)` match to 1e-8). Experiment 3 carries `r em_pts(em_weight("direct", "Experiment 3"), 0)` percent of the direct weight and `r em_pts(em_weight("spillover", "Experiment 3"), 0)` percent of the spillover weight. The heterogeneity test does not reject (Q p-value `r em_pr(em_p("direct")$q_p)` direct, `r em_pr(em_p("spillover")$q_p)` spillover). The random-effects estimators give a spillover effect of `r em_pts(em_pooled_all("spillover", "DL", "estimate"))` points (DL, SE `r em_pts(em_pooled_all("spillover", "DL", "std.error"))`) and `r em_pts(em_pooled_all("spillover", "REML", "estimate"))` points (REML, SE `r em_pts(em_pooled_all("spillover", "REML", "std.error"))`), and the plain mean of the four estimates is `r em_pts(em_pooled_all("direct", "mean", "estimate"))` points direct and `r em_pts(em_pooled_all("spillover", "mean", "estimate"))` points spillover, `r em_pts(em_pooled_all("direct", "mean", "estimate") / em_real$declared_estimate[em_real$cell == "direct"], 0)` and `r em_pts(em_pooled_all("spillover", "mean", "estimate") / em_real$declared_estimate[em_real$cell == "spillover"], 0)` percent of the weighted values, because it gives the two imprecise experiments the same weight as the other two.
+
+### Diagnosis
+
+The models cross mu (zero and the published value) with tau (zero, 0.5, 1, and 2 points of vote share) in each cell, 2,000 simulations each.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "Coverage of the 95 percent interval for mu, by estimator, as the SD of true effects (tau, in points of vote share) varies, at mu equal to the published value. One panel per cell. The dotted line marks 0.95."
+gg_df <- em_models |>
+  filter(inquiry == "mu", mu != 0) |>
+  mutate(cell = str_to_sentence(cell))
+label_df <- gg_df |> filter(tau == max(tau), cell == "Direct")
+ggplot(gg_df, aes(100 * tau, coverage, color = estimator)) +
+  geom_hline(yintercept = 0.95, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = estimator), direction = "y", hjust = 0, nudge_x = 0.1, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = method_colors) +
+  scale_x_continuous(breaks = c(0, 0.5, 1, 2), expand = expansion(mult = c(0.05, 0.7))) +
+  facet_wrap(~cell) +
+  labs(x = "tau (points of vote share)", y = "Coverage") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+When the true effects do not vary (tau is zero), the fixed-effects estimator is the right model: it covers mu at `r em_pr(em_m("direct", TRUE, 0, fe_label, "coverage"))` (direct) and `r em_pr(em_m("spillover", TRUE, 0, fe_label, "coverage"))` (spillover), and with mu at zero it rejects at `r em_pr(em_m("direct", FALSE, 0, fe_label, "power"))` and `r em_pr(em_m("spillover", FALSE, 0, fe_label, "power"))`, so the size gate passes. Its coverage falls as tau grows, to `r em_pr(em_m("direct", TRUE, 1, fe_label, "coverage"))` (direct) and `r em_pr(em_m("spillover", TRUE, 1, fe_label, "coverage"))` (spillover) at a tau of 1 point, and to `r em_pr(em_m("direct", TRUE, 2, fe_label, "coverage"))` and `r em_pr(em_m("spillover", TRUE, 2, fe_label, "coverage"))` at 2 points, because its interval ignores tau. The random-effects estimators hold up better but are conservative at tau zero and still under-cover at larger tau (DerSimonian-Laird at 1 point: `r em_pr(em_m("direct", TRUE, 1, "DerSimonian-Laird", "coverage"))` direct, `r em_pr(em_m("spillover", TRUE, 1, "DerSimonian-Laird", "coverage"))` spillover), because tau is estimated from four experiments. The plain mean covers at `r em_pr(em_m("direct", TRUE, 1, "Plain mean", "coverage"))` and `r em_pr(em_m("spillover", TRUE, 1, "Plain mean", "coverage"))` at a tau of 1 point, at the price of a much larger SD (`r em_pts(em_m("direct", TRUE, 1, "Plain mean", "sd_estimate"), 2)` against `r em_pts(em_m("direct", TRUE, 1, fe_label, "sd_estimate"), 2)` points for the fixed-effects estimator, direct).
+
+```{r}
+em_models |>
+  filter(inquiry == "mu", mu != 0, tau == 0.01) |>
+  mutate(Cell = str_to_sentence(cell)) |>
+  select(Cell, Estimator = estimator, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage) |>
+  arrange(Cell, Estimator) |>
+  gt() |>
+  fmt_number(c(Bias, `SD of estimates`), n_sigfig = 2) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The table is at a tau of 1 point and the published mu. Every estimator is unbiased for mu (the largest absolute bias is `r em_pts(max(abs(em_models$bias[em_models$inquiry == "mu"])), 3)` points). Power at the published mu and a tau of zero is `r em_pr(em_m("direct", TRUE, 0, fe_label, "power"))` (direct) and `r em_pr(em_m("spillover", TRUE, 0, fe_label, "power"))` (spillover) for the fixed-effects estimator, so the pooled test as run (four experiments) would reject only about two thirds to three quarters of the time even if the true mean effects were exactly the published ones.
+
+The published SEs are inputs, and each is one estimate of its experiment's sampling SD. Across the experiments, the SD of the covariate-adjusted estimate under the sharp null (the diagnosis in each experiment's section, 2,000 simulations) is between `r sprintf("%.2f", min(em_se$sd_over_published_se))` and `r sprintf("%.2f", max(em_se$sd_over_published_se))` times the published SE; in Experiments 1, 2, and 3 the ratio is within `r sprintf("%.2f", ceiling(100 * max(abs(em_se$sd_over_published_se[em_se$experiment != "Experiment 4"] - 1))) / 100)` of one, and in Experiment 4 it is `r sprintf("%.2f", em_se$sd_over_published_se[em_se$experiment == "Experiment 4" & em_se$cell == "direct"])` (direct) and `r sprintf("%.2f", em_se$sd_over_published_se[em_se$experiment == "Experiment 4" & em_se$cell == "spillover"])` (spillover), which is the size failure documented in that section. The meta-design takes the published SE as the experiment's sampling SD, so it is the design the paper's pooling assumes, not a check of it; if Experiment 4's SD is the larger value, the pooled intervals are somewhat too narrow, because Experiment 4 carries a modest share of the weight (`r em_pts(em_weight("direct", "Experiment 4"), 0)` percent direct, `r em_pts(em_weight("spillover", "Experiment 4"), 0)` percent spillover). The fixed-effects SE is a function of the four published SEs alone, so it is the same in every simulation: the paper's pooled SE of `r em_pts(em_real$declared_se[em_real$cell == "direct"], 2)` points (direct) is a fixed function of four SEs that are themselves estimates.
+
+### Redesign
+
+The variations hold mu at the published value and change the number of experiments K (4 as run, then 8, 16, and 32, resampling the four with their SEs) and the respondents per experiment (a multiple of the published sample, 1 to 8, through the SEs), at tau of zero and 1 point. 500 simulations each.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power of the 95 percent test of mu equal to zero, by respondents per experiment (a multiple of the published sample, log scale) and number of experiments K, at the published mu. Solid lines are the fixed-effects estimator, dashed lines DerSimonian-Laird. Rows are tau of zero and 1 point; columns are the cells. Dotted lines mark 0.05 and 0.8."
+gg_df <- em_v |>
+  filter(inquiry == "mu", estimator %in% c(fe_label, "DerSimonian-Laird")) |>
+  mutate(cell = str_to_sentence(cell), tau_label = str_c("tau = ", 100 * tau, " points"), k_label = factor(k), estimator = if_else(estimator == fe_label, "Fixed effects", "DerSimonian-Laird"))
+ggplot(gg_df, aes(n_multiplier, power, color = k_label, linetype = estimator, group = interaction(k_label, estimator))) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.4) +
+  scale_x_log10(breaks = c(1, 2, 4, 8)) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = method_colors, name = "K") +
+  scale_linetype_manual(values = c("Fixed effects" = "solid", "DerSimonian-Laird" = "dashed"), name = NULL) +
+  facet_grid(tau_label ~ cell) +
+  labs(x = "Respondents per experiment (multiple of published)", y = "Power") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), legend.position = "bottom")
+```
+
+At the published sample sizes, the first number of experiments that gives the fixed-effects estimator power above 0.8 at tau zero is, for the direct effect, `r em_first_k("direct", 0, fe_label)`, and for the spillover effect, `r em_first_k("spillover", 0, fe_label)`. At a tau of 1 point the first numbers are `r em_first_k("direct", 1, fe_label)` (direct) and `r em_first_k("spillover", 1, fe_label)` (spillover), but that power is not trustworthy, because the fixed-effects interval covers at only `r em_pr(em_vr("direct", 1, 8, 1, fe_label, "coverage"))` and `r em_pr(em_vr("spillover", 1, 8, 1, fe_label, "coverage"))` there. DerSimonian-Laird, whose coverage is closer to nominal, first passes at tau zero with `r em_first_k("direct", 0, "DerSimonian-Laird")` (direct) and `r em_first_k("spillover", 0, "DerSimonian-Laird")` (spillover), and at a tau of 1 point with `r em_first_k("direct", 1, "DerSimonian-Laird")` (direct) and `r em_first_k("spillover", 1, "DerSimonian-Laird")` (spillover). The simulated numbers of experiments are 4, 8, 16, and 32, so each of these is the first grid size that passes, not a minimum. More respondents per experiment sharpen each experiment's estimate but not the pooled mean's exposure to heterogeneity: at K of 4 and a tau of 1 point, eight times the respondents leaves the fixed-effects coverage at `r em_pr(em_vr("direct", 1, 4, 8, fe_label, "coverage"))` (direct) and `r em_pr(em_vr("spillover", 1, 4, 8, fe_label, "coverage"))` (spillover), because the interval's error is the spread of true effects, which more respondents do not shrink.
+
+### Lessons for the next experiment
+
+A new experiment of the kind the paper ran has a true effect drawn from the same distribution as the first four and is analysed alone with its own SE. The table gives its power at the median, smallest, and largest published SE (at the pooled mean, and averaged over the distribution of true effects at a tau of 1 point).
+
+```{r}
+em_new |>
+  filter(tau %in% c(0, 0.01)) |>
+  mutate(Cell = str_to_sentence(cell), `tau (points)` = 100 * tau, SE = factor(se_which, c("smallest", "median", "largest")), `SE (points)` = 100 * se) |>
+  select(Cell, `tau (points)`, SE, `SE (points)`, `Power at mu` = power_at_mu, `Power averaged over true effects` = power_averaged, `Share of true effects detectable` = share_detectable) |>
+  arrange(Cell, `tau (points)`, SE) |>
+  gt() |>
+  fmt_number(c(`SE (points)`), decimals = 2) |>
+  fmt_number(c(`Power at mu`, `Power averaged over true effects`, `Share of true effects detectable`), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+At the median published SE (`r em_pts(em_new_row("direct", 0, "median")$se, 2)` points direct, `r em_pts(em_new_row("spillover", 0, "median")$se, 2)` points spillover), a new experiment's power at the pooled mean is `r em_pr(em_new_row("direct", 0, "median")$power_at_mu)` (direct) and `r em_pr(em_new_row("spillover", 0, "median")$power_at_mu)` (spillover); at the smallest SE (Experiment 3's, `r em_pts(em_new_row("direct", 0, "smallest")$se, 2)` points direct) it is `r em_pr(em_new_row("direct", 0, "smallest")$power_at_mu)` and `r em_pr(em_new_row("spillover", 0, "smallest")$power_at_mu)`. No published SE reaches power 0.8 at the pooled mean: the largest, `r em_pr(max(em_new$power_at_mu[em_new$tau == 0]))`, is Experiment 3's spillover SE. An experiment would need a direct SE of about `r em_pts(em_p("direct")$mu_fe / 2.8, 2)` points and a spillover SE of about `r em_pts(em_p("spillover")$mu_fe / 2.8, 2)` points (the pooled mean divided by 2.8) to detect a true effect at the pooled mean with power 0.8. Heterogeneity at a tau of 1 point raises the averaged power at the median SE only to `r em_pr(em_new_row("direct", 1, "median")$power_averaged)` (direct) and `r em_pr(em_new_row("spillover", 1, "median")$power_averaged)` (spillover). The averaged power at the median SE and a tau of 1 point, `r em_pr(em_new_row("spillover", 1, "median")$power_averaged)` for the spillover effect, agrees with a simulation of `r format(em_new_check$sims, big.mark = ",", scientific = FALSE)` experiments (`r em_pr(em_new_check$simulated)`).
+
+### Source files
+
+<details><summary>`data.R` and `real_data_check.R`</summary>
+
+```{r}
+design_source(em, "data.R")
+```
+
+```{r}
+design_source(em, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(em, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`se_check.R` and `variations.R`</summary>
+
+```{r}
+design_source(em, "se_check.R")
+```
+
+```{r}
+design_source(em, "variations.R")
+```
+
+</details>
+
+**Known issues.** The pooled estimates are from the covariate-adjusted Model 2 of each experiment (Table 7 uses these); the unadjusted Model 1 would pool differently and is not declared. The declared experiments' published estimators fail size under the sharp null in Experiments 2 and 4 (their sections), which the meta-study does not carry: it takes each published SE as the experiment's sampling SD. The paper's own pooling code is `rmeta::meta.summaries`, which the declaration reproduces with `metafor` rather than runs.

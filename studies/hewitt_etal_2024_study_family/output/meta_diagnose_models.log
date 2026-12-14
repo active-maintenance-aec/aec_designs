@@ -1,0 +1,318 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 288 × 16
+    cell            mu   tau published_mu published_tau mu_multiple tau_multiple
+    <chr>        <dbl> <dbl>        <dbl>         <dbl>       <dbl>        <dbl>
+  1 favorabilit… 0     0            2.62          1.67            0            0
+  2 favorabilit… 0     0            2.62          1.67            0            0
+  3 favorabilit… 0     0            2.62          1.67            0            0
+  4 favorabilit… 0     0            2.62          1.67            0            0
+  5 favorabilit… 0     0            2.62          1.67            0            0
+  6 favorabilit… 0     0            2.62          1.67            0            0
+  7 favorabilit… 0     0            2.62          1.67            0            0
+  8 favorabilit… 0     0            2.62          1.67            0            0
+  9 favorabilit… 0     1.67         2.62          1.67            0            1
+ 10 favorabilit… 0     1.67         2.62          1.67            0            1
+ 11 favorabilit… 0     1.67         2.62          1.67            0            1
+ 12 favorabilit… 0     1.67         2.62          1.67            0            1
+ 13 favorabilit… 0     1.67         2.62          1.67            0            1
+ 14 favorabilit… 0     1.67         2.62          1.67            0            1
+ 15 favorabilit… 0     1.67         2.62          1.67            0            1
+ 16 favorabilit… 0     1.67         2.62          1.67            0            1
+ 17 favorabilit… 0     3.34         2.62          1.67            0            2
+ 18 favorabilit… 0     3.34         2.62          1.67            0            2
+ 19 favorabilit… 0     3.34         2.62          1.67            0            2
+ 20 favorabilit… 0     3.34         2.62          1.67            0            2
+ 21 favorabilit… 0     3.34         2.62          1.67            0            2
+ 22 favorabilit… 0     3.34         2.62          1.67            0            2
+ 23 favorabilit… 0     3.34         2.62          1.67            0            2
+ 24 favorabilit… 0     3.34         2.62          1.67            0            2
+ 25 favorabilit… 2.62  0            2.62          1.67            1            0
+ 26 favorabilit… 2.62  0            2.62          1.67            1            0
+ 27 favorabilit… 2.62  0            2.62          1.67            1            0
+ 28 favorabilit… 2.62  0            2.62          1.67            1            0
+ 29 favorabilit… 2.62  0            2.62          1.67            1            0
+ 30 favorabilit… 2.62  0            2.62          1.67            1            0
+ 31 favorabilit… 2.62  0            2.62          1.67            1            0
+ 32 favorabilit… 2.62  0            2.62          1.67            1            0
+ 33 favorabilit… 2.62  1.67         2.62          1.67            1            1
+ 34 favorabilit… 2.62  1.67         2.62          1.67            1            1
+ 35 favorabilit… 2.62  1.67         2.62          1.67            1            1
+ 36 favorabilit… 2.62  1.67         2.62          1.67            1            1
+ 37 favorabilit… 2.62  1.67         2.62          1.67            1            1
+ 38 favorabilit… 2.62  1.67         2.62          1.67            1            1
+ 39 favorabilit… 2.62  1.67         2.62          1.67            1            1
+ 40 favorabilit… 2.62  1.67         2.62          1.67            1            1
+ 41 favorabilit… 2.62  3.34         2.62          1.67            1            2
+ 42 favorabilit… 2.62  3.34         2.62          1.67            1            2
+ 43 favorabilit… 2.62  3.34         2.62          1.67            1            2
+ 44 favorabilit… 2.62  3.34         2.62          1.67            1            2
+ 45 favorabilit… 2.62  3.34         2.62          1.67            1            2
+ 46 favorabilit… 2.62  3.34         2.62          1.67            1            2
+ 47 favorabilit… 2.62  3.34         2.62          1.67            1            2
+ 48 favorabilit… 2.62  3.34         2.62          1.67            1            2
+ 49 favorabilit… 0     0            1.42          0.849           0            0
+ 50 favorabilit… 0     0            1.42          0.849           0            0
+ 51 favorabilit… 0     0            1.42          0.849           0            0
+ 52 favorabilit… 0     0            1.42          0.849           0            0
+ 53 favorabilit… 0     0            1.42          0.849           0            0
+ 54 favorabilit… 0     0            1.42          0.849           0            0
+ 55 favorabilit… 0     0            1.42          0.849           0            0
+ 56 favorabilit… 0     0            1.42          0.849           0            0
+ 57 favorabilit… 0     0.849        1.42          0.849           0            1
+ 58 favorabilit… 0     0.849        1.42          0.849           0            1
+ 59 favorabilit… 0     0.849        1.42          0.849           0            1
+ 60 favorabilit… 0     0.849        1.42          0.849           0            1
+ 61 favorabilit… 0     0.849        1.42          0.849           0            1
+ 62 favorabilit… 0     0.849        1.42          0.849           0            1
+ 63 favorabilit… 0     0.849        1.42          0.849           0            1
+ 64 favorabilit… 0     0.849        1.42          0.849           0            1
+ 65 favorabilit… 0     1.70         1.42          0.849           0            2
+ 66 favorabilit… 0     1.70         1.42          0.849           0            2
+ 67 favorabilit… 0     1.70         1.42          0.849           0            2
+ 68 favorabilit… 0     1.70         1.42          0.849           0            2
+ 69 favorabilit… 0     1.70         1.42          0.849           0            2
+ 70 favorabilit… 0     1.70         1.42          0.849           0            2
+ 71 favorabilit… 0     1.70         1.42          0.849           0            2
+ 72 favorabilit… 0     1.70         1.42          0.849           0            2
+ 73 favorabilit… 1.42  0            1.42          0.849           1            0
+ 74 favorabilit… 1.42  0            1.42          0.849           1            0
+ 75 favorabilit… 1.42  0            1.42          0.849           1            0
+ 76 favorabilit… 1.42  0            1.42          0.849           1            0
+ 77 favorabilit… 1.42  0            1.42          0.849           1            0
+ 78 favorabilit… 1.42  0            1.42          0.849           1            0
+ 79 favorabilit… 1.42  0            1.42          0.849           1            0
+ 80 favorabilit… 1.42  0            1.42          0.849           1            0
+ 81 favorabilit… 1.42  0.849        1.42          0.849           1            1
+ 82 favorabilit… 1.42  0.849        1.42          0.849           1            1
+ 83 favorabilit… 1.42  0.849        1.42          0.849           1            1
+ 84 favorabilit… 1.42  0.849        1.42          0.849           1            1
+ 85 favorabilit… 1.42  0.849        1.42          0.849           1            1
+ 86 favorabilit… 1.42  0.849        1.42          0.849           1            1
+ 87 favorabilit… 1.42  0.849        1.42          0.849           1            1
+ 88 favorabilit… 1.42  0.849        1.42          0.849           1            1
+ 89 favorabilit… 1.42  1.70         1.42          0.849           1            2
+ 90 favorabilit… 1.42  1.70         1.42          0.849           1            2
+ 91 favorabilit… 1.42  1.70         1.42          0.849           1            2
+ 92 favorabilit… 1.42  1.70         1.42          0.849           1            2
+ 93 favorabilit… 1.42  1.70         1.42          0.849           1            2
+ 94 favorabilit… 1.42  1.70         1.42          0.849           1            2
+ 95 favorabilit… 1.42  1.70         1.42          0.849           1            2
+ 96 favorabilit… 1.42  1.70         1.42          0.849           1            2
+ 97 favorabilit… 0     0            0.956         0.439           0            0
+ 98 favorabilit… 0     0            0.956         0.439           0            0
+ 99 favorabilit… 0     0            0.956         0.439           0            0
+100 favorabilit… 0     0            0.956         0.439           0            0
+101 favorabilit… 0     0            0.956         0.439           0            0
+102 favorabilit… 0     0            0.956         0.439           0            0
+103 favorabilit… 0     0            0.956         0.439           0            0
+104 favorabilit… 0     0            0.956         0.439           0            0
+105 favorabilit… 0     0.439        0.956         0.439           0            1
+106 favorabilit… 0     0.439        0.956         0.439           0            1
+107 favorabilit… 0     0.439        0.956         0.439           0            1
+108 favorabilit… 0     0.439        0.956         0.439           0            1
+109 favorabilit… 0     0.439        0.956         0.439           0            1
+110 favorabilit… 0     0.439        0.956         0.439           0            1
+111 favorabilit… 0     0.439        0.956         0.439           0            1
+112 favorabilit… 0     0.439        0.956         0.439           0            1
+113 favorabilit… 0     0.878        0.956         0.439           0            2
+114 favorabilit… 0     0.878        0.956         0.439           0            2
+115 favorabilit… 0     0.878        0.956         0.439           0            2
+116 favorabilit… 0     0.878        0.956         0.439           0            2
+117 favorabilit… 0     0.878        0.956         0.439           0            2
+118 favorabilit… 0     0.878        0.956         0.439           0            2
+119 favorabilit… 0     0.878        0.956         0.439           0            2
+120 favorabilit… 0     0.878        0.956         0.439           0            2
+121 favorabilit… 0.956 0            0.956         0.439           1            0
+122 favorabilit… 0.956 0            0.956         0.439           1            0
+123 favorabilit… 0.956 0            0.956         0.439           1            0
+124 favorabilit… 0.956 0            0.956         0.439           1            0
+125 favorabilit… 0.956 0            0.956         0.439           1            0
+126 favorabilit… 0.956 0            0.956         0.439           1            0
+127 favorabilit… 0.956 0            0.956         0.439           1            0
+128 favorabilit… 0.956 0            0.956         0.439           1            0
+129 favorabilit… 0.956 0.439        0.956         0.439           1            1
+130 favorabilit… 0.956 0.439        0.956         0.439           1            1
+131 favorabilit… 0.956 0.439        0.956         0.439           1            1
+132 favorabilit… 0.956 0.439        0.956         0.439           1            1
+133 favorabilit… 0.956 0.439        0.956         0.439           1            1
+134 favorabilit… 0.956 0.439        0.956         0.439           1            1
+135 favorabilit… 0.956 0.439        0.956         0.439           1            1
+136 favorabilit… 0.956 0.439        0.956         0.439           1            1
+137 favorabilit… 0.956 0.878        0.956         0.439           1            2
+138 favorabilit… 0.956 0.878        0.956         0.439           1            2
+139 favorabilit… 0.956 0.878        0.956         0.439           1            2
+140 favorabilit… 0.956 0.878        0.956         0.439           1            2
+141 favorabilit… 0.956 0.878        0.956         0.439           1            2
+142 favorabilit… 0.956 0.878        0.956         0.439           1            2
+143 favorabilit… 0.956 0.878        0.956         0.439           1            2
+144 favorabilit… 0.956 0.878        0.956         0.439           1            2
+145 votechoice … 0     0            2.27          1.42            0            0
+146 votechoice … 0     0            2.27          1.42            0            0
+147 votechoice … 0     0            2.27          1.42            0            0
+148 votechoice … 0     0            2.27          1.42            0            0
+149 votechoice … 0     0            2.27          1.42            0            0
+150 votechoice … 0     0            2.27          1.42            0            0
+151 votechoice … 0     0            2.27          1.42            0            0
+152 votechoice … 0     0            2.27          1.42            0            0
+153 votechoice … 0     1.42         2.27          1.42            0            1
+154 votechoice … 0     1.42         2.27          1.42            0            1
+155 votechoice … 0     1.42         2.27          1.42            0            1
+156 votechoice … 0     1.42         2.27          1.42            0            1
+157 votechoice … 0     1.42         2.27          1.42            0            1
+158 votechoice … 0     1.42         2.27          1.42            0            1
+159 votechoice … 0     1.42         2.27          1.42            0            1
+160 votechoice … 0     1.42         2.27          1.42            0            1
+161 votechoice … 0     2.83         2.27          1.42            0            2
+162 votechoice … 0     2.83         2.27          1.42            0            2
+163 votechoice … 0     2.83         2.27          1.42            0            2
+164 votechoice … 0     2.83         2.27          1.42            0            2
+165 votechoice … 0     2.83         2.27          1.42            0            2
+166 votechoice … 0     2.83         2.27          1.42            0            2
+167 votechoice … 0     2.83         2.27          1.42            0            2
+168 votechoice … 0     2.83         2.27          1.42            0            2
+169 votechoice … 2.27  0            2.27          1.42            1            0
+170 votechoice … 2.27  0            2.27          1.42            1            0
+171 votechoice … 2.27  0            2.27          1.42            1            0
+172 votechoice … 2.27  0            2.27          1.42            1            0
+173 votechoice … 2.27  0            2.27          1.42            1            0
+174 votechoice … 2.27  0            2.27          1.42            1            0
+175 votechoice … 2.27  0            2.27          1.42            1            0
+176 votechoice … 2.27  0            2.27          1.42            1            0
+177 votechoice … 2.27  1.42         2.27          1.42            1            1
+178 votechoice … 2.27  1.42         2.27          1.42            1            1
+179 votechoice … 2.27  1.42         2.27          1.42            1            1
+180 votechoice … 2.27  1.42         2.27          1.42            1            1
+181 votechoice … 2.27  1.42         2.27          1.42            1            1
+182 votechoice … 2.27  1.42         2.27          1.42            1            1
+183 votechoice … 2.27  1.42         2.27          1.42            1            1
+184 votechoice … 2.27  1.42         2.27          1.42            1            1
+185 votechoice … 2.27  2.83         2.27          1.42            1            2
+186 votechoice … 2.27  2.83         2.27          1.42            1            2
+187 votechoice … 2.27  2.83         2.27          1.42            1            2
+188 votechoice … 2.27  2.83         2.27          1.42            1            2
+189 votechoice … 2.27  2.83         2.27          1.42            1            2
+190 votechoice … 2.27  2.83         2.27          1.42            1            2
+191 votechoice … 2.27  2.83         2.27          1.42            1            2
+192 votechoice … 2.27  2.83         2.27          1.42            1            2
+193 votechoice … 0     0            1.18          0.471           0            0
+194 votechoice … 0     0            1.18          0.471           0            0
+195 votechoice … 0     0            1.18          0.471           0            0
+196 votechoice … 0     0            1.18          0.471           0            0
+197 votechoice … 0     0            1.18          0.471           0            0
+198 votechoice … 0     0            1.18          0.471           0            0
+199 votechoice … 0     0            1.18          0.471           0            0
+200 votechoice … 0     0            1.18          0.471           0            0
+201 votechoice … 0     0.471        1.18          0.471           0            1
+202 votechoice … 0     0.471        1.18          0.471           0            1
+203 votechoice … 0     0.471        1.18          0.471           0            1
+204 votechoice … 0     0.471        1.18          0.471           0            1
+205 votechoice … 0     0.471        1.18          0.471           0            1
+206 votechoice … 0     0.471        1.18          0.471           0            1
+207 votechoice … 0     0.471        1.18          0.471           0            1
+208 votechoice … 0     0.471        1.18          0.471           0            1
+209 votechoice … 0     0.942        1.18          0.471           0            2
+210 votechoice … 0     0.942        1.18          0.471           0            2
+211 votechoice … 0     0.942        1.18          0.471           0            2
+212 votechoice … 0     0.942        1.18          0.471           0            2
+213 votechoice … 0     0.942        1.18          0.471           0            2
+214 votechoice … 0     0.942        1.18          0.471           0            2
+215 votechoice … 0     0.942        1.18          0.471           0            2
+216 votechoice … 0     0.942        1.18          0.471           0            2
+217 votechoice … 1.18  0            1.18          0.471           1            0
+218 votechoice … 1.18  0            1.18          0.471           1            0
+219 votechoice … 1.18  0            1.18          0.471           1            0
+220 votechoice … 1.18  0            1.18          0.471           1            0
+221 votechoice … 1.18  0            1.18          0.471           1            0
+222 votechoice … 1.18  0            1.18          0.471           1            0
+223 votechoice … 1.18  0            1.18          0.471           1            0
+224 votechoice … 1.18  0            1.18          0.471           1            0
+225 votechoice … 1.18  0.471        1.18          0.471           1            1
+226 votechoice … 1.18  0.471        1.18          0.471           1            1
+227 votechoice … 1.18  0.471        1.18          0.471           1            1
+228 votechoice … 1.18  0.471        1.18          0.471           1            1
+229 votechoice … 1.18  0.471        1.18          0.471           1            1
+230 votechoice … 1.18  0.471        1.18          0.471           1            1
+231 votechoice … 1.18  0.471        1.18          0.471           1            1
+232 votechoice … 1.18  0.471        1.18          0.471           1            1
+233 votechoice … 1.18  0.942        1.18          0.471           1            2
+234 votechoice … 1.18  0.942        1.18          0.471           1            2
+235 votechoice … 1.18  0.942        1.18          0.471           1            2
+236 votechoice … 1.18  0.942        1.18          0.471           1            2
+237 votechoice … 1.18  0.942        1.18          0.471           1            2
+238 votechoice … 1.18  0.942        1.18          0.471           1            2
+239 votechoice … 1.18  0.942        1.18          0.471           1            2
+240 votechoice … 1.18  0.942        1.18          0.471           1            2
+241 votechoice … 0     0            0.847         0.343           0            0
+242 votechoice … 0     0            0.847         0.343           0            0
+243 votechoice … 0     0            0.847         0.343           0            0
+244 votechoice … 0     0            0.847         0.343           0            0
+245 votechoice … 0     0            0.847         0.343           0            0
+246 votechoice … 0     0            0.847         0.343           0            0
+247 votechoice … 0     0            0.847         0.343           0            0
+248 votechoice … 0     0            0.847         0.343           0            0
+249 votechoice … 0     0.343        0.847         0.343           0            1
+250 votechoice … 0     0.343        0.847         0.343           0            1
+251 votechoice … 0     0.343        0.847         0.343           0            1
+252 votechoice … 0     0.343        0.847         0.343           0            1
+253 votechoice … 0     0.343        0.847         0.343           0            1
+254 votechoice … 0     0.343        0.847         0.343           0            1
+255 votechoice … 0     0.343        0.847         0.343           0            1
+256 votechoice … 0     0.343        0.847         0.343           0            1
+257 votechoice … 0     0.686        0.847         0.343           0            2
+258 votechoice … 0     0.686        0.847         0.343           0            2
+259 votechoice … 0     0.686        0.847         0.343           0            2
+260 votechoice … 0     0.686        0.847         0.343           0            2
+261 votechoice … 0     0.686        0.847         0.343           0            2
+262 votechoice … 0     0.686        0.847         0.343           0            2
+263 votechoice … 0     0.686        0.847         0.343           0            2
+264 votechoice … 0     0.686        0.847         0.343           0            2
+265 votechoice … 0.847 0            0.847         0.343           1            0
+266 votechoice … 0.847 0            0.847         0.343           1            0
+267 votechoice … 0.847 0            0.847         0.343           1            0
+268 votechoice … 0.847 0            0.847         0.343           1            0
+269 votechoice … 0.847 0            0.847         0.343           1            0
+270 votechoice … 0.847 0            0.847         0.343           1            0
+271 votechoice … 0.847 0            0.847         0.343           1            0
+272 votechoice … 0.847 0            0.847         0.343           1            0
+273 votechoice … 0.847 0.343        0.847         0.343           1            1
+274 votechoice … 0.847 0.343        0.847         0.343           1            1
+275 votechoice … 0.847 0.343        0.847         0.343           1            1
+276 votechoice … 0.847 0.343        0.847         0.343           1            1
+277 votechoice … 0.847 0.343        0.847         0.343           1            1
+278 votechoice … 0.847 0.343        0.847         0.343           1            1
+279 votechoice … 0.847 0.343        0.847         0.343           1            1
+280 votechoice … 0.847 0.343        0.847         0.343           1            1
+281 votechoice … 0.847 0.686        0.847         0.343           1            2
+282 votechoice … 0.847 0.686        0.847         0.343           1            2
+283 votechoice … 0.847 0.686        0.847         0.343           1            2
+284 votechoice … 0.847 0.686        0.847         0.343           1            2
+285 votechoice … 0.847 0.686        0.847         0.343           1            2
+286 votechoice … 0.847 0.686        0.847         0.343           1            2
+287 votechoice … 0.847 0.686        0.847         0.343           1            2
+288 votechoice … 0.847 0.686        0.847         0.343           1            2
+# ℹ 9 more variables: estimator <chr>, inquiry <chr>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>

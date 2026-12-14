@@ -1,0 +1,5 @@
+sample,Z,rows,answered_welfare_good,answered_gov_reduce_ineq,answered_medicaid_good
+original,control,519,519,518,518
+original,welfare,568,568,568,566
+replication,control,1466,1455,1455,1454
+replication,welfare,1510,1499,1497,1495

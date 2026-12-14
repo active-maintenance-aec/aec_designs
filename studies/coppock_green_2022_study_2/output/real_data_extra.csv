@@ -1,0 +1,16 @@
+estimator,inquiry,estimate,std.error
+diff_employers DIM,diff_employers,-0.03423552493090177,0.15492845501591831
+diff_officials DIM,diff_officials,-0.035103513354899106,0.03440242918783013
+diff_ssm_amend DIM,diff_ssm_amend,-0.16781666992084948,0.1662583105081904
+diff_prayer DIM,diff_prayer,0.061605782354052084,0.13609368505329544
+diff_prayer_amend DIM,diff_prayer_amend,-0.06818684976624027,0.15284888642663633
+original_employers Lin,original_employers,0.532852474688176,0.12391994649027853
+original_officials Lin,original_officials,0.004812424785253307,0.028662240496788272
+original_ssm_amend Lin,original_ssm_amend,0.29199019663573467,0.13502439163201455
+original_prayer Lin,original_prayer,-0.03486902213770163,0.11095425783260313
+original_prayer_amend Lin,original_prayer_amend,0.10911758645232686,0.125932760524796
+replication_employers Lin,replication_employers,0.4097733192241065,0.07318385883237953
+replication_officials Lin,replication_officials,-0.038502730970040866,0.01695995546589519
+replication_ssm_amend Lin,replication_ssm_amend,0.04978625410321066,0.07922031345966023
+replication_prayer Lin,replication_prayer,-0.02448448092234635,0.06746830457804955
+replication_prayer_amend Lin,replication_prayer_amend,0.007224482569170905,0.07504628343275557

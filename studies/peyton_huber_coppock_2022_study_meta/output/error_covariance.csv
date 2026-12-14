@@ -1,0 +1,1855 @@
+cluster,sample,effect_a,effect_b,covariance,correlation
+Druckman (2001),pre,Democrats' Program,Democrats' Program,0.02546838645741521,1
+Druckman (2001),pre,Democrats' Program,Program A,0,0
+Druckman (2001),pre,Program A,Program A,0.0305862258969541,1
+Druckman (2001),pre,Democrats' Program,Republicans' Program,0,0
+Druckman (2001),pre,Program A,Republicans' Program,0,0
+Druckman (2001),pre,Republicans' Program,Republicans' Program,0.026906836867077098,1
+Druckman (2001),ycls,Democrats' Program,Democrats' Program,0.003858216056869245,1
+Druckman (2001),ycls,Democrats' Program,Program A,0,0
+Druckman (2001),ycls,Program A,Program A,0.00353987350257834,1
+Druckman (2001),ycls,Democrats' Program,Republicans' Program,0,0
+Druckman (2001),ycls,Program A,Republicans' Program,0,0
+Druckman (2001),ycls,Republicans' Program,Republicans' Program,0.003776102562395171,1
+Hainmueller & Hopkins (2015),pre,Male,Male,1.070050468690731e-4,1
+Hainmueller & Hopkins (2015),pre,Male,4th grade,-1.5999233580765914e-6,-0.008262480383223825
+Hainmueller & Hopkins (2015),pre,4th grade,4th grade,3.5040735510704295e-4,1
+Hainmueller & Hopkins (2015),pre,Male,8th grade,9.373372011417599e-7,0.0048308731222891105
+Hainmueller & Hopkins (2015),pre,4th grade,8th grade,1.669097762795752e-4,0.47536486233139935
+Hainmueller & Hopkins (2015),pre,8th grade,8th grade,3.518326853813849e-4,1
+Hainmueller & Hopkins (2015),pre,Male,High school,-9.031936748358309e-6,-0.047465204554971184
+Hainmueller & Hopkins (2015),pre,4th grade,High school,1.417980279731178e-4,0.4117941610953949
+Hainmueller & Hopkins (2015),pre,8th grade,High school,1.598986716912986e-4,0.46341849722665107
+Hainmueller & Hopkins (2015),pre,High school,High school,3.3838164688842966e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Two-year college,-1.83168769181997e-5,-0.09290378459156685
+Hainmueller & Hopkins (2015),pre,4th grade,Two-year college,1.5637109674350262e-4,0.4382823535830132
+Hainmueller & Hopkins (2015),pre,8th grade,Two-year college,1.7455618223860726e-4,0.48826011933979674
+Hainmueller & Hopkins (2015),pre,High school,Two-year college,1.8107886344189466e-4,0.5164740075196054
+Hainmueller & Hopkins (2015),pre,Two-year college,Two-year college,3.632718792575499e-4,1
+Hainmueller & Hopkins (2015),pre,Male,College degree,5.119118308729547e-6,0.02467284014929015
+Hainmueller & Hopkins (2015),pre,4th grade,College degree,1.7339758937943514e-4,0.4618304434836277
+Hainmueller & Hopkins (2015),pre,8th grade,College degree,1.9350200493796298e-4,0.51433193048818
+Hainmueller & Hopkins (2015),pre,High school,College degree,1.7406772785541163e-4,0.4717815681859658
+Hainmueller & Hopkins (2015),pre,Two-year college,College degree,2.0310488246816455e-4,0.5312887042005692
+Hainmueller & Hopkins (2015),pre,College degree,College degree,4.022979150297427e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Graduate degree,6.977325486378883e-7,0.0035788984936482773
+Hainmueller & Hopkins (2015),pre,4th grade,Graduate degree,1.6775274610877547e-4,0.475494568370429
+Hainmueller & Hopkins (2015),pre,8th grade,Graduate degree,1.6956553291706052e-4,0.4796583579365866
+Hainmueller & Hopkins (2015),pre,High school,Graduate degree,1.488575751109448e-4,0.42936839031117063
+Hainmueller & Hopkins (2015),pre,Two-year college,Graduate degree,2.0419426091513186e-4,0.5684472503816431
+Hainmueller & Hopkins (2015),pre,College degree,Graduate degree,2.117519702092179e-4,0.5601651648273235
+Hainmueller & Hopkins (2015),pre,Graduate degree,Graduate degree,3.552016237863709e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Broken English,4.363886919575954e-6,0.02973468160236083
+Hainmueller & Hopkins (2015),pre,4th grade,Broken English,-1.6570489533182322e-6,-0.006239368944220825
+Hainmueller & Hopkins (2015),pre,8th grade,Broken English,-2.0998297952795792e-5,-0.07890562010025676
+Hainmueller & Hopkins (2015),pre,High school,Broken English,8.881008563910535e-7,0.003402912827537541
+Hainmueller & Hopkins (2015),pre,Two-year college,Broken English,-3.562247586228287e-5,-0.13173468749230924
+Hainmueller & Hopkins (2015),pre,College degree,Broken English,2.05255992480623e-6,0.007212966071220106
+Hainmueller & Hopkins (2015),pre,Graduate degree,Broken English,-1.5544969009255932e-5,-0.058135889843753445
+Hainmueller & Hopkins (2015),pre,Broken English,Broken English,2.012871867586023e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Tried English but unable,4.479618318460128e-6,0.030620745455125623
+Hainmueller & Hopkins (2015),pre,4th grade,Tried English but unable,3.5267123400983104e-6,0.013321720231524399
+Hainmueller & Hopkins (2015),pre,8th grade,Tried English but unable,-1.34194390656476e-5,-0.05058749205998121
+Hainmueller & Hopkins (2015),pre,High school,Tried English but unable,-1.007614176629298e-6,-0.0038731805958683576
+Hainmueller & Hopkins (2015),pre,Two-year college,Tried English but unable,-1.773888269087867e-5,-0.06580929669941256
+Hainmueller & Hopkins (2015),pre,College degree,Tried English but unable,-7.571502014247467e-7,-0.0026692240514547996
+Hainmueller & Hopkins (2015),pre,Graduate degree,Tried English but unable,-1.395836058747809e-5,-0.05236894443464655
+Hainmueller & Hopkins (2015),pre,Broken English,Tried English but unable,1.0569486685615058e-4,0.5267720323361509
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Tried English but unable,2.0000748264330454e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Used interpreter,1.0203352663681636e-5,0.06971900753487058
+Hainmueller & Hopkins (2015),pre,4th grade,Used interpreter,8.771183643103628e-6,0.033119366915790024
+Hainmueller & Hopkins (2015),pre,8th grade,Used interpreter,9.563426052572445e-7,0.003603759845541841
+Hainmueller & Hopkins (2015),pre,High school,Used interpreter,1.4177162441432831e-5,0.05447488786868737
+Hainmueller & Hopkins (2015),pre,Two-year college,Used interpreter,-2.81708522156737e-7,-0.0010447070473558501
+Hainmueller & Hopkins (2015),pre,College degree,Used interpreter,9.586278035651664e-6,0.0337820934802324
+Hainmueller & Hopkins (2015),pre,Graduate degree,Used interpreter,8.476469409106107e-6,0.031789811821022335
+Hainmueller & Hopkins (2015),pre,Broken English,Used interpreter,9.901079023190634e-5,0.49327021348792416
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Used interpreter,8.90292219802719e-5,0.44495888741993245
+Hainmueller & Hopkins (2015),pre,Used interpreter,Used interpreter,2.0016085216740823e-4,1
+Hainmueller & Hopkins (2015),pre,Male,France,2.2331618196730853e-5,0.09857294288793875
+Hainmueller & Hopkins (2015),pre,4th grade,France,-5.741241104517934e-5,-0.1400421720450691
+Hainmueller & Hopkins (2015),pre,8th grade,France,8.868861848516366e-7,0.002158934455862009
+Hainmueller & Hopkins (2015),pre,High school,France,-1.3923938129672185e-5,-0.034561958485525346
+Hainmueller & Hopkins (2015),pre,Two-year college,France,-1.3045892512425378e-5,-0.031253421198280514
+Hainmueller & Hopkins (2015),pre,College degree,France,-1.1267052575181512e-5,-0.025649333783401902
+Hainmueller & Hopkins (2015),pre,Graduate degree,France,-1.9995343867381463e-5,-0.04844300387968578
+Hainmueller & Hopkins (2015),pre,Broken English,France,3.985492569642629e-6,0.012826660444991487
+Hainmueller & Hopkins (2015),pre,Tried English but unable,France,2.239624238332505e-5,0.07230889026242755
+Hainmueller & Hopkins (2015),pre,Used interpreter,France,7.333088049673879e-6,0.023666660904483282
+Hainmueller & Hopkins (2015),pre,France,France,4.796458392828743e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Mexico,2.305908047040166e-5,0.10204427458938223
+Hainmueller & Hopkins (2015),pre,4th grade,Mexico,-3.701659321423944e-5,-0.09052293536110279
+Hainmueller & Hopkins (2015),pre,8th grade,Mexico,-1.5744162420755848e-5,-0.03842379516709451
+Hainmueller & Hopkins (2015),pre,High school,Mexico,-2.021354859082541e-5,-0.05030231257041057
+Hainmueller & Hopkins (2015),pre,Two-year college,Mexico,-6.857451950172595e-6,-0.01647007859139648
+Hainmueller & Hopkins (2015),pre,College degree,Mexico,-1.1054281188001061e-5,-0.025229311868882248
+Hainmueller & Hopkins (2015),pre,Graduate degree,Mexico,-1.383968407057599e-5,-0.03361533886812065
+Hainmueller & Hopkins (2015),pre,Broken English,Mexico,-1.9506309402675294e-5,-0.06293841940732949
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Mexico,-1.2623895883881057e-6,-0.004086194837523323
+Hainmueller & Hopkins (2015),pre,Used interpreter,Mexico,-7.159805378866254e-6,-0.023166500522155485
+Hainmueller & Hopkins (2015),pre,France,Mexico,2.603126946278556e-4,0.5441063516047273
+Hainmueller & Hopkins (2015),pre,Mexico,Mexico,4.7720218415805716e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Philippines,2.005981090221206e-5,0.08121035167937685
+Hainmueller & Hopkins (2015),pre,4th grade,Philippines,-5.7684312569904244e-5,-0.12904993851166602
+Hainmueller & Hopkins (2015),pre,8th grade,Philippines,-1.734034233116589e-5,-0.03871473248752877
+Hainmueller & Hopkins (2015),pre,High school,Philippines,-4.22284912405857e-6,-0.0096136620745341
+Hainmueller & Hopkins (2015),pre,Two-year college,Philippines,-1.911030135173544e-5,-0.0419892707883192
+Hainmueller & Hopkins (2015),pre,College degree,Philippines,2.396850774981184e-5,0.05004420478340998
+Hainmueller & Hopkins (2015),pre,Graduate degree,Philippines,-6.729376307036578e-6,-0.01495285186135265
+Hainmueller & Hopkins (2015),pre,Broken English,Philippines,3.989820575485541e-6,0.01177692712977996
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Philippines,1.6958597431842305e-5,0.05021731592129662
+Hainmueller & Hopkins (2015),pre,Used interpreter,Philippines,-3.088365700798136e-6,-0.009141676257059077
+Hainmueller & Hopkins (2015),pre,France,Philippines,2.654493023079645e-4,0.5075840126550728
+Hainmueller & Hopkins (2015),pre,Mexico,Philippines,2.7242124853700284e-4,0.5222476024380172
+Hainmueller & Hopkins (2015),pre,Philippines,Philippines,5.701992287127309e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Poland,2.094015361194135e-5,0.09503114414935354
+Hainmueller & Hopkins (2015),pre,4th grade,Poland,-1.6461407267658895e-5,-0.0412827461146838
+Hainmueller & Hopkins (2015),pre,8th grade,Poland,1.3645967514398016e-5,0.034152654694120134
+Hainmueller & Hopkins (2015),pre,High school,Poland,7.724989487694579e-6,0.019714361815274934
+Hainmueller & Hopkins (2015),pre,Two-year college,Poland,-2.1797631579356322e-7,-5.368854609373296e-4
+Hainmueller & Hopkins (2015),pre,College degree,Poland,2.6184563618157688e-5,0.06128577399008265
+Hainmueller & Hopkins (2015),pre,Graduate degree,Poland,1.3620122501985245e-5,0.03392593050477183
+Hainmueller & Hopkins (2015),pre,Broken English,Poland,5.9259549374066275e-6,0.019608235092977183
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Poland,1.3382325874894015e-5,0.04442185651808667
+Hainmueller & Hopkins (2015),pre,Used interpreter,Poland,6.097428032834554e-6,0.020232303822969037
+Hainmueller & Hopkins (2015),pre,France,Poland,2.1124083623424384e-4,0.45279931683229985
+Hainmueller & Hopkins (2015),pre,Mexico,Poland,2.2512929833048558e-4,0.4838035291271255
+Hainmueller & Hopkins (2015),pre,Philippines,Poland,2.5272453346849324e-4,0.49684659331991815
+Hainmueller & Hopkins (2015),pre,Poland,Poland,4.537572203277253e-4,1
+Hainmueller & Hopkins (2015),pre,Male,India,1.5099141089804205e-5,0.06901318569202525
+Hainmueller & Hopkins (2015),pre,4th grade,India,-2.0127660928895372e-5,-0.05083802421087003
+Hainmueller & Hopkins (2015),pre,8th grade,India,2.608235361471542e-6,0.006574468512770465
+Hainmueller & Hopkins (2015),pre,High school,India,3.560507090560939e-5,0.09151460673622497
+Hainmueller & Hopkins (2015),pre,Two-year college,India,-7.986935743366655e-6,-0.019812818579351906
+Hainmueller & Hopkins (2015),pre,College degree,India,2.188619199821611e-5,0.05159151444467448
+Hainmueller & Hopkins (2015),pre,Graduate degree,India,-1.646516403558887e-5,-0.041305753902739245
+Hainmueller & Hopkins (2015),pre,Broken English,India,6.739602056009911e-6,0.022459917244649796
+Hainmueller & Hopkins (2015),pre,Tried English but unable,India,9.732537695902381e-6,0.032537556504952825
+Hainmueller & Hopkins (2015),pre,Used interpreter,India,-6.190412117787021e-6,-0.020687687844092924
+Hainmueller & Hopkins (2015),pre,France,India,2.0837241807249764e-4,0.4498439184089112
+Hainmueller & Hopkins (2015),pre,Mexico,India,2.135950315344518e-4,0.4622978754415685
+Hainmueller & Hopkins (2015),pre,Philippines,India,2.513485210182834e-4,0.497674036148231
+Hainmueller & Hopkins (2015),pre,Poland,India,2.2506681394424168e-4,0.4995530920071136
+Hainmueller & Hopkins (2015),pre,India,India,4.473382914084074e-4,1
+Hainmueller & Hopkins (2015),pre,Male,China,3.2240018700377404e-5,0.13593382640369486
+Hainmueller & Hopkins (2015),pre,4th grade,China,-4.7973714558943946e-5,-0.11177665986849365
+Hainmueller & Hopkins (2015),pre,8th grade,China,-2.7291047592949574e-5,-0.06345801792336611
+Hainmueller & Hopkins (2015),pre,High school,China,-1.3483337173674688e-5,-0.0319689507681612
+Hainmueller & Hopkins (2015),pre,Two-year college,China,-4.165343966723126e-5,-0.09531678119191216
+Hainmueller & Hopkins (2015),pre,College degree,China,2.0524543244217777e-5,0.04463073077409902
+Hainmueller & Hopkins (2015),pre,Graduate degree,China,-2.3793827034582054e-5,-0.05506317083144624
+Hainmueller & Hopkins (2015),pre,Broken English,China,-2.9995474338641623e-6,-0.0092210856684415
+Hainmueller & Hopkins (2015),pre,Tried English but unable,China,8.679837857660713e-6,0.026768428665901345
+Hainmueller & Hopkins (2015),pre,Used interpreter,China,-2.2851265412743417e-5,-0.07044579452589823
+Hainmueller & Hopkins (2015),pre,France,China,2.348266896400355e-4,0.4676506075624634
+Hainmueller & Hopkins (2015),pre,Mexico,China,2.625637611359564e-4,0.5242252811260112
+Hainmueller & Hopkins (2015),pre,Philippines,China,2.7609414392093e-4,0.5042875777253482
+Hainmueller & Hopkins (2015),pre,Poland,China,2.3120170132843323e-4,0.4733840697092465
+Hainmueller & Hopkins (2015),pre,India,China,2.1545965359140887e-4,0.4443061326298076
+Hainmueller & Hopkins (2015),pre,China,China,5.256918262780417e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Sudan,2.6531235395369992e-5,0.10866199405367541
+Hainmueller & Hopkins (2015),pre,4th grade,Sudan,-3.157247127072542e-5,-0.071456920903169
+Hainmueller & Hopkins (2015),pre,8th grade,Sudan,8.138530237373456e-9,1.8382315606391598e-5
+Hainmueller & Hopkins (2015),pre,High school,Sudan,-4.86800281380421e-6,-0.011211655612954285
+Hainmueller & Hopkins (2015),pre,Two-year college,Sudan,-1.0586051037965636e-5,-0.02353100204779999
+Hainmueller & Hopkins (2015),pre,College degree,Sudan,2.1599283795192673e-5,0.04562341482569694
+Hainmueller & Hopkins (2015),pre,Graduate degree,Sudan,-1.0008353691035701e-5,-0.022498185949257808
+Hainmueller & Hopkins (2015),pre,Broken English,Sudan,-5.47279383654464e-6,-0.01634268280961978
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Sudan,-9.028425666614987e-6,-0.027046510018366526
+Hainmueller & Hopkins (2015),pre,Used interpreter,Sudan,-1.4992840571771349e-5,-0.04489693363799515
+Hainmueller & Hopkins (2015),pre,France,Sudan,2.4047627929776161e-4,0.46519413586013597
+Hainmueller & Hopkins (2015),pre,Mexico,Sudan,2.683613690023303e-4,0.5204645040324317
+Hainmueller & Hopkins (2015),pre,Philippines,Sudan,2.7595192543478894e-4,0.48960116702781803
+Hainmueller & Hopkins (2015),pre,Poland,Sudan,2.462686099682502e-4,0.4898009387242385
+Hainmueller & Hopkins (2015),pre,India,Sudan,2.4137639955127408e-4,0.48350291419382946
+Hainmueller & Hopkins (2015),pre,China,Sudan,3.12838405365413e-4,0.5780651393244319
+Hainmueller & Hopkins (2015),pre,Sudan,Sudan,5.571284585849078e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Somalia,2.907052742194265e-5,0.1222028310422722
+Hainmueller & Hopkins (2015),pre,4th grade,Somalia,-2.2819952720796524e-5,-0.05301009961817305
+Hainmueller & Hopkins (2015),pre,8th grade,Somalia,2.834370879446076e-5,0.06570812469573312
+Hainmueller & Hopkins (2015),pre,High school,Somalia,-6.700117456669181e-6,-0.015838334217096146
+Hainmueller & Hopkins (2015),pre,Two-year college,Somalia,1.168488780776271e-6,0.002665871080323196
+Hainmueller & Hopkins (2015),pre,College degree,Somalia,2.37905965476344e-5,0.0515776948023185
+Hainmueller & Hopkins (2015),pre,Graduate degree,Somalia,3.65388108183137e-6,0.008430385308887515
+Hainmueller & Hopkins (2015),pre,Broken English,Somalia,-3.0605569682950847e-5,-0.09380433079371063
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Somalia,-5.983635898035451e-6,-0.018398080890128912
+Hainmueller & Hopkins (2015),pre,Used interpreter,Somalia,-2.473009020848844e-5,-0.07600927965415322
+Hainmueller & Hopkins (2015),pre,France,Somalia,2.4080425355504543e-4,0.47811712579863386
+Hainmueller & Hopkins (2015),pre,Mexico,Somalia,2.4538415893902033e-4,0.4884563932790764
+Hainmueller & Hopkins (2015),pre,Philippines,Somalia,2.6605623733121124e-4,0.4844964719269255
+Hainmueller & Hopkins (2015),pre,Poland,Somalia,2.3196555805650259e-4,0.47352424320975467
+Hainmueller & Hopkins (2015),pre,India,Somalia,2.409168648913952e-4,0.49531291539702116
+Hainmueller & Hopkins (2015),pre,China,Somalia,2.9057103771838494e-4,0.5510832347886632
+Hainmueller & Hopkins (2015),pre,Sudan,Somalia,3.0127659931712697e-4,0.5550322466705342
+Hainmueller & Hopkins (2015),pre,Somalia,Somalia,5.288579367667801e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Iraq,2.647386596985076e-5,0.10812502510827725
+Hainmueller & Hopkins (2015),pre,4th grade,Iraq,-4.106197667377297e-5,-0.09267534927887858
+Hainmueller & Hopkins (2015),pre,8th grade,Iraq,-1.1436928891469368e-6,-0.002576038299525871
+Hainmueller & Hopkins (2015),pre,High school,Iraq,-2.0357636391663266e-5,-0.04675574049736018
+Hainmueller & Hopkins (2015),pre,Two-year college,Iraq,-2.846980289444865e-5,-0.06310729372291791
+Hainmueller & Hopkins (2015),pre,College degree,Iraq,-3.462498653903869e-6,-0.007293344176904804
+Hainmueller & Hopkins (2015),pre,Graduate degree,Iraq,7.966628907990552e-6,0.01785862849414565
+Hainmueller & Hopkins (2015),pre,Broken English,Iraq,-3.804500222311261e-7,-0.0011329233687644488
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Iraq,8.899357895896735e-6,0.02658560434215687
+Hainmueller & Hopkins (2015),pre,Used interpreter,Iraq,-8.072124962645637e-6,-0.02410511968349257
+Hainmueller & Hopkins (2015),pre,France,Iraq,2.4076362174015425e-4,0.4644527227917407
+Hainmueller & Hopkins (2015),pre,Mexico,Iraq,2.695327996423855e-4,0.5212804016562158
+Hainmueller & Hopkins (2015),pre,Philippines,Iraq,2.695228371012517e-4,0.4768625788385727
+Hainmueller & Hopkins (2015),pre,Poland,Iraq,2.321916283178947e-4,0.46051710845679467
+Hainmueller & Hopkins (2015),pre,India,Iraq,2.0268310779197315e-4,0.4048652512732825
+Hainmueller & Hopkins (2015),pre,China,Iraq,2.8377070741353376e-4,0.5228931312094274
+Hainmueller & Hopkins (2015),pre,Sudan,Iraq,2.8697095235661224e-4,0.5136546851077719
+Hainmueller & Hopkins (2015),pre,Somalia,Iraq,2.755463636833689e-4,0.5062163373617671
+Hainmueller & Hopkins (2015),pre,Iraq,Iraq,5.60245049170262e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Waiter,1.1921396600085597e-5,0.05730533455107845
+Hainmueller & Hopkins (2015),pre,4th grade,Waiter,3.487153319514492e-5,0.09263060113321593
+Hainmueller & Hopkins (2015),pre,8th grade,Waiter,2.452413946729855e-5,0.06501233020345731
+Hainmueller & Hopkins (2015),pre,High school,Waiter,8.760314134283989e-6,0.0236802523755147
+Hainmueller & Hopkins (2015),pre,Two-year college,Waiter,2.584289280124211e-5,0.06742101441122499
+Hainmueller & Hopkins (2015),pre,College degree,Waiter,1.8647345840736928e-5,0.04622885973301184
+Hainmueller & Hopkins (2015),pre,Graduate degree,Waiter,1.4849220215327425e-5,0.03917745527450775
+Hainmueller & Hopkins (2015),pre,Broken English,Waiter,1.2578504802977287e-5,0.04408501589166097
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Waiter,9.741429933678157e-6,0.03425071453273001
+Hainmueller & Hopkins (2015),pre,Used interpreter,Waiter,-1.5228225004163393e-5,-0.05352168297261702
+Hainmueller & Hopkins (2015),pre,France,Waiter,-1.4103888051517255e-5,-0.03202200774072246
+Hainmueller & Hopkins (2015),pre,Mexico,Waiter,-1.8608173184308544e-5,-0.04235674464618432
+Hainmueller & Hopkins (2015),pre,Philippines,Waiter,-5.2680331580395924e-6,-0.010969964795976448
+Hainmueller & Hopkins (2015),pre,Poland,Waiter,-2.2294672836451766e-5,-0.05204264682120272
+Hainmueller & Hopkins (2015),pre,India,Waiter,4.31104034106316e-6,0.010135241380894375
+Hainmueller & Hopkins (2015),pre,China,Waiter,-7.270424147000694e-6,-0.01576754874739103
+Hainmueller & Hopkins (2015),pre,Sudan,Waiter,5.729121927943469e-6,0.012069254363427834
+Hainmueller & Hopkins (2015),pre,Somalia,Waiter,1.3049955357906338e-7,2.821691693120487e-4
+Hainmueller & Hopkins (2015),pre,Iraq,Waiter,-1.6059332165819423e-6,-0.0033737159478234428
+Hainmueller & Hopkins (2015),pre,Waiter,Waiter,4.0444540569717054e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Child care provider,-5.836738951304128e-7,-0.0028079900419681896
+Hainmueller & Hopkins (2015),pre,4th grade,Child care provider,-1.8674524771605457e-5,-0.04964669883501772
+Hainmueller & Hopkins (2015),pre,8th grade,Child care provider,1.2252372758468319e-5,0.03250719778774301
+Hainmueller & Hopkins (2015),pre,High school,Child care provider,3.684920514734524e-6,0.00996901268715349
+Hainmueller & Hopkins (2015),pre,Two-year college,Child care provider,1.3984085224102556e-5,0.03651283847889519
+Hainmueller & Hopkins (2015),pre,College degree,Child care provider,1.1995014200102223e-5,0.029761464611747036
+Hainmueller & Hopkins (2015),pre,Graduate degree,Child care provider,3.498248331809034e-5,0.09237205142933298
+Hainmueller & Hopkins (2015),pre,Broken English,Child care provider,5.244755685983651e-6,0.01839689889713659
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Child care provider,8.313110237722865e-6,0.02925282694507365
+Hainmueller & Hopkins (2015),pre,Used interpreter,Child care provider,-7.785237281274393e-7,-0.0027384808434279
+Hainmueller & Hopkins (2015),pre,France,Child care provider,-2.640292392941416e-5,-0.05999555951750732
+Hainmueller & Hopkins (2015),pre,Mexico,Child care provider,-7.14174806493967e-6,-0.016269744716711016
+Hainmueller & Hopkins (2015),pre,Philippines,Child care provider,-1.2690495041700755e-5,-0.02644799019433507
+Hainmueller & Hopkins (2015),pre,Poland,Child care provider,-4.488509013353704e-6,-0.01048619070056997
+Hainmueller & Hopkins (2015),pre,India,Child care provider,3.48824202693031e-7,8.207596491035949e-4
+Hainmueller & Hopkins (2015),pre,China,Child care provider,2.630163777958847e-6,0.005708797056802702
+Hainmueller & Hopkins (2015),pre,Sudan,Child care provider,2.1042281320034826e-5,0.04436521343040519
+Hainmueller & Hopkins (2015),pre,Somalia,Child care provider,-8.547271362710192e-6,-0.018496323107985012
+Hainmueller & Hopkins (2015),pre,Iraq,Child care provider,1.696403807309446e-5,0.035667087647931604
+Hainmueller & Hopkins (2015),pre,Waiter,Child care provider,1.988061641136551e-4,0.49195719527435555
+Hainmueller & Hopkins (2015),pre,Child care provider,Child care provider,4.0378032342828807e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Gardener,8.366990691992334e-6,0.038889203008632224
+Hainmueller & Hopkins (2015),pre,4th grade,Gardener,1.4157491576056475e-5,0.036363157994633515
+Hainmueller & Hopkins (2015),pre,8th grade,Gardener,1.1270733527279091e-5,0.02888989598150755
+Hainmueller & Hopkins (2015),pre,High school,Gardener,1.1286228779067481e-5,0.029499002952389553
+Hainmueller & Hopkins (2015),pre,Two-year college,Gardener,8.786837693578898e-6,0.022165554585440075
+Hainmueller & Hopkins (2015),pre,College degree,Gardener,-1.0998860792433474e-5,-0.026365481212530562
+Hainmueller & Hopkins (2015),pre,Graduate degree,Gardener,3.2710313308263578e-6,0.008344669112948958
+Hainmueller & Hopkins (2015),pre,Broken English,Gardener,2.19500102995335e-6,0.007438554530878241
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Gardener,4.270995387368114e-6,0.014520041857580171
+Hainmueller & Hopkins (2015),pre,Used interpreter,Gardener,-4.6516481000509804e-6,-0.015808081627264225
+Hainmueller & Hopkins (2015),pre,France,Gardener,1.7637930102288368e-5,0.03872123176409277
+Hainmueller & Hopkins (2015),pre,Mexico,Gardener,2.7011836910192186e-5,0.05945177086739308
+Hainmueller & Hopkins (2015),pre,Philippines,Gardener,2.6736596538717007e-5,0.05383375795617241
+Hainmueller & Hopkins (2015),pre,Poland,Gardener,6.758759930458983e-6,0.015255172895305957
+Hainmueller & Hopkins (2015),pre,India,Gardener,-2.9509456760382584e-6,-0.006708185524131048
+Hainmueller & Hopkins (2015),pre,China,Gardener,2.634356464641699e-5,0.055242180960426206
+Hainmueller & Hopkins (2015),pre,Sudan,Gardener,4.4296209365991284e-5,0.09022996302838236
+Hainmueller & Hopkins (2015),pre,Somalia,Gardener,3.150981022424611e-5,0.06587765964840332
+Hainmueller & Hopkins (2015),pre,Iraq,Gardener,3.891972766368717e-5,0.07905742537296495
+Hainmueller & Hopkins (2015),pre,Waiter,Gardener,2.390928601695797e-4,0.5716083205502711
+Hainmueller & Hopkins (2015),pre,Child care provider,Gardener,2.2641696789805715e-4,0.5417492043687531
+Hainmueller & Hopkins (2015),pre,Gardener,Gardener,4.3258974959035435e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Financial analyst,2.7935374387077156e-5,0.08224402987372795
+Hainmueller & Hopkins (2015),pre,4th grade,Financial analyst,-8.499976468272621e-6,-0.01382875662575462
+Hainmueller & Hopkins (2015),pre,8th grade,Financial analyst,-3.86896709804902e-6,-0.006281725603516754
+Hainmueller & Hopkins (2015),pre,High school,Financial analyst,-9.85256434246086e-6,-0.016311650093092853
+Hainmueller & Hopkins (2015),pre,Two-year college,Financial analyst,-1.0806119631269816e-4,-0.17266563005692226
+Hainmueller & Hopkins (2015),pre,College degree,Financial analyst,-8.99886786843449e-5,-0.13663627100686077
+Hainmueller & Hopkins (2015),pre,Graduate degree,Financial analyst,-8.261304139988443e-5,-0.1334944334725699
+Hainmueller & Hopkins (2015),pre,Broken English,Financial analyst,-9.648706272111651e-6,-0.020711570788326333
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Financial analyst,5.548698184879545e-6,0.01194868184688319
+Hainmueller & Hopkins (2015),pre,Used interpreter,Financial analyst,1.1005546933542901e-5,0.023690491793096433
+Hainmueller & Hopkins (2015),pre,France,Financial analyst,-1.5422070242291468e-5,-0.02144540996597614
+Hainmueller & Hopkins (2015),pre,Mexico,Financial analyst,-3.3797482658747166e-5,-0.047117816809614764
+Hainmueller & Hopkins (2015),pre,Philippines,Financial analyst,-4.08252879855187e-5,-0.05206764810634349
+Hainmueller & Hopkins (2015),pre,Poland,Financial analyst,-8.092945526431615e-6,-0.011570359676283915
+Hainmueller & Hopkins (2015),pre,India,Financial analyst,-1.646802709364894e-5,-0.023712402182002577
+Hainmueller & Hopkins (2015),pre,China,Financial analyst,3.1656883409141225e-5,0.04204889247010631
+Hainmueller & Hopkins (2015),pre,Sudan,Financial analyst,3.503823737772412e-5,0.0452081354845473
+Hainmueller & Hopkins (2015),pre,Somalia,Financial analyst,4.6768839635027975e-6,0.0061935421650722335
+Hainmueller & Hopkins (2015),pre,Iraq,Financial analyst,2.2645808668289688e-5,0.029137402737447925
+Hainmueller & Hopkins (2015),pre,Waiter,Financial analyst,1.996178783729821e-4,0.302288411927638
+Hainmueller & Hopkins (2015),pre,Child care provider,Financial analyst,1.5887644397609424e-4,0.24079028003016573
+Hainmueller & Hopkins (2015),pre,Gardener,Financial analyst,2.025306986038092e-4,0.2965546685657817
+Hainmueller & Hopkins (2015),pre,Financial analyst,Financial analyst,0.0010781916554313356,1
+Hainmueller & Hopkins (2015),pre,Male,Construction worker,1.779815359043971e-5,0.08254707580367439
+Hainmueller & Hopkins (2015),pre,4th grade,Construction worker,2.4462516709627322e-5,0.06269651516609188
+Hainmueller & Hopkins (2015),pre,8th grade,Construction worker,2.8613821211806617e-5,0.07318745432647603
+Hainmueller & Hopkins (2015),pre,High school,Construction worker,4.186969135514986e-7,0.001092006524802198
+Hainmueller & Hopkins (2015),pre,Two-year college,Construction worker,2.777562423594195e-5,0.06991603829868144
+Hainmueller & Hopkins (2015),pre,College degree,Construction worker,1.2718232459050306e-5,0.03042157826644405
+Hainmueller & Hopkins (2015),pre,Graduate degree,Construction worker,1.8370344405772112e-5,0.046763682259602035
+Hainmueller & Hopkins (2015),pre,Broken English,Construction worker,5.302074055996215e-6,0.017929434750762786
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Construction worker,3.7319395250282205e-6,0.012660193670364724
+Hainmueller & Hopkins (2015),pre,Used interpreter,Construction worker,4.205178616706645e-6,0.014260138725100988
+Hainmueller & Hopkins (2015),pre,France,Construction worker,-8.864929699148169e-6,-0.019419758681555228
+Hainmueller & Hopkins (2015),pre,Mexico,Construction worker,-9.805718280186084e-6,-0.02153560485975784
+Hainmueller & Hopkins (2015),pre,Philippines,Construction worker,-2.4770333819846225e-5,-0.04976768280987596
+Hainmueller & Hopkins (2015),pre,Poland,Construction worker,1.7762909221233385e-5,0.04000655870012412
+Hainmueller & Hopkins (2015),pre,India,Construction worker,-9.673694825433906e-6,-0.0219433645929854
+Hainmueller & Hopkins (2015),pre,China,Construction worker,7.022902446839821e-6,0.014695348753204693
+Hainmueller & Hopkins (2015),pre,Sudan,Construction worker,3.0133322278487657e-5,0.061248889449228065
+Hainmueller & Hopkins (2015),pre,Somalia,Construction worker,-6.296214635229865e-6,-0.013135266394060588
+Hainmueller & Hopkins (2015),pre,Iraq,Construction worker,1.6379129454951784e-5,0.033199433675483024
+Hainmueller & Hopkins (2015),pre,Waiter,Construction worker,2.320704883102895e-4,0.5536290070012949
+Hainmueller & Hopkins (2015),pre,Child care provider,Construction worker,2.0943333419501514e-4,0.5000369583041401
+Hainmueller & Hopkins (2015),pre,Gardener,Construction worker,2.0583060194940915e-4,0.47478906239119834
+Hainmueller & Hopkins (2015),pre,Financial analyst,Construction worker,2.161640717084432e-4,0.31583801591686317
+Hainmueller & Hopkins (2015),pre,Construction worker,Construction worker,4.344524518727519e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Teacher,1.2360631820344197e-5,0.057410274422409764
+Hainmueller & Hopkins (2015),pre,4th grade,Teacher,1.5399177190422514e-5,0.03952410028274593
+Hainmueller & Hopkins (2015),pre,8th grade,Teacher,3.979942088077823e-8,1.0194354793728334e-4
+Hainmueller & Hopkins (2015),pre,High school,Teacher,5.394800850776385e-6,0.014090392810987633
+Hainmueller & Hopkins (2015),pre,Two-year college,Teacher,-4.4770364833476934e-6,-0.011285630479377492
+Hainmueller & Hopkins (2015),pre,College degree,Teacher,6.337059553941154e-6,0.015179762639773747
+Hainmueller & Hopkins (2015),pre,Graduate degree,Teacher,1.8399381371089366e-5,0.04690475082071533
+Hainmueller & Hopkins (2015),pre,Broken English,Teacher,1.5618073441533415e-5,0.052889623898126154
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Teacher,2.153555880097333e-5,0.07316175360259827
+Hainmueller & Hopkins (2015),pre,Used interpreter,Teacher,1.0870499829699417e-5,0.03691569303034581
+Hainmueller & Hopkins (2015),pre,France,Teacher,1.9153156231066773e-7,4.201758560089603e-4
+Hainmueller & Hopkins (2015),pre,Mexico,Teacher,-1.7325628256255905e-6,-0.003810560519533688
+Hainmueller & Hopkins (2015),pre,Philippines,Teacher,-6.791976584547696e-6,-0.01366576506634541
+Hainmueller & Hopkins (2015),pre,Poland,Teacher,5.051101345843649e-6,0.011392666675135337
+Hainmueller & Hopkins (2015),pre,India,Teacher,-4.1394829681012805e-06,-0.009403275183877659
+Hainmueller & Hopkins (2015),pre,China,Teacher,1.1483247236312865e-5,0.024063023002825226
+Hainmueller & Hopkins (2015),pre,Sudan,Teacher,1.5605051105651023e-7,3.1764250097106154e-4
+Hainmueller & Hopkins (2015),pre,Somalia,Teacher,-1.0178053513848287e-5,-0.021264065426546033
+Hainmueller & Hopkins (2015),pre,Iraq,Teacher,3.520491726062064e-7,7.146039251380628e-4
+Hainmueller & Hopkins (2015),pre,Waiter,Teacher,2.2206971551268662e-4,0.530530634006395
+Hainmueller & Hopkins (2015),pre,Child care provider,Teacher,2.0914746323804414e-4,0.500070353901071
+Hainmueller & Hopkins (2015),pre,Gardener,Teacher,2.2824319404222713e-4,0.5272429813030446
+Hainmueller & Hopkins (2015),pre,Financial analyst,Teacher,2.1604470395303473e-4,0.31611617951556403
+Hainmueller & Hopkins (2015),pre,Construction worker,Teacher,1.9380740185627978e-4,0.4467353468530334
+Hainmueller & Hopkins (2015),pre,Teacher,Teacher,4.332093623362992e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Computer programmer,3.6040539074735196e-5,0.107741244736889
+Hainmueller & Hopkins (2015),pre,4th grade,Computer programmer,1.2012344517522901e-5,0.019844219116078036
+Hainmueller & Hopkins (2015),pre,8th grade,Computer programmer,-3.946095167831963e-6,-0.0065056741130255025
+Hainmueller & Hopkins (2015),pre,High school,Computer programmer,-5.5119360824197776e-5,-0.09266028123572351
+Hainmueller & Hopkins (2015),pre,Two-year college,Computer programmer,-1.379201674731602e-4,-0.22377147609697548
+Hainmueller & Hopkins (2015),pre,College degree,Computer programmer,-9.476861572717106e-5,-0.14611119315159427
+Hainmueller & Hopkins (2015),pre,Graduate degree,Computer programmer,-9.36802619674611e-5,-0.15371047563724705
+Hainmueller & Hopkins (2015),pre,Broken English,Computer programmer,1.7202692442747413e-5,0.03749567714017228
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Computer programmer,2.821999381607362e-5,0.061705891832700754
+Hainmueller & Hopkins (2015),pre,Used interpreter,Computer programmer,-2.1758444033124472e-5,-0.04755882385175622
+Hainmueller & Hopkins (2015),pre,France,Computer programmer,4.920147714241014e-5,0.06947213438744929
+Hainmueller & Hopkins (2015),pre,Mexico,Computer programmer,2.576042126248293e-5,0.036466542670278664
+Hainmueller & Hopkins (2015),pre,Philippines,Computer programmer,3.3549927605060574e-5,0.043448132653932534
+Hainmueller & Hopkins (2015),pre,Poland,Computer programmer,1.1561701377899142e-5,0.01678428381947159
+Hainmueller & Hopkins (2015),pre,India,Computer programmer,3.2124353977163905e-5,0.04696877209385204
+Hainmueller & Hopkins (2015),pre,China,Computer programmer,8.442098795588822e-5,0.1138616988171074
+Hainmueller & Hopkins (2015),pre,Sudan,Computer programmer,7.549665900796853e-5,0.09891061508375919
+Hainmueller & Hopkins (2015),pre,Somalia,Computer programmer,3.6942163812557716e-5,0.04967589011478844
+Hainmueller & Hopkins (2015),pre,Iraq,Computer programmer,3.037032246139558e-5,0.03967831588338511
+Hainmueller & Hopkins (2015),pre,Waiter,Computer programmer,2.408578623619104e-4,0.3703596931164262
+Hainmueller & Hopkins (2015),pre,Child care provider,Computer programmer,1.9970689432157344e-4,0.30733592122842196
+Hainmueller & Hopkins (2015),pre,Gardener,Computer programmer,2.4033203658673606e-4,0.3573274627727902
+Hainmueller & Hopkins (2015),pre,Financial analyst,Computer programmer,2.885161766954599e-4,0.2717158835216402
+Hainmueller & Hopkins (2015),pre,Construction worker,Computer programmer,2.0475972527624498e-4,0.30378494905810255
+Hainmueller & Hopkins (2015),pre,Teacher,Computer programmer,2.1581621186420825e-4,0.32064759694100137
+Hainmueller & Hopkins (2015),pre,Computer programmer,Computer programmer,0.0010457173597495583,1
+Hainmueller & Hopkins (2015),pre,Male,Nurse,5.199815070945093e-6,0.02459030159683267
+Hainmueller & Hopkins (2015),pre,4th grade,Nurse,1.0559092888782834e-5,0.02759421802297262
+Hainmueller & Hopkins (2015),pre,8th grade,Nurse,-7.5218674935243766e-6,-0.019617139241455528
+Hainmueller & Hopkins (2015),pre,High school,Nurse,-2.1549849276763142e-5,-0.05730848462141338
+Hainmueller & Hopkins (2015),pre,Two-year college,Nurse,1.735762103692332e-6,0.00445504812432016
+Hainmueller & Hopkins (2015),pre,College degree,Nurse,-3.169723197117181e-6,-0.007730819527562447
+Hainmueller & Hopkins (2015),pre,Graduate degree,Nurse,-9.930463307939282e-6,-0.025775679769035137
+Hainmueller & Hopkins (2015),pre,Broken English,Nurse,5.041573315140283e-6,0.017383455484515746
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Nurse,1.1228507799952198e-5,0.03883980232082105
+Hainmueller & Hopkins (2015),pre,Used interpreter,Nurse,-1.8940975025171097e-5,-0.0654923913773967
+Hainmueller & Hopkins (2015),pre,France,Nurse,-1.2305415643399095e-5,-0.027486157738683657
+Hainmueller & Hopkins (2015),pre,Mexico,Nurse,-6.346048506590063e-7,-0.0014211184036789868
+Hainmueller & Hopkins (2015),pre,Philippines,Nurse,-7.67205399762333e-6,-0.015717245100641396
+Hainmueller & Hopkins (2015),pre,Poland,Nurse,-8.061774551145708e-6,-0.018513859441104053
+Hainmueller & Hopkins (2015),pre,India,Nurse,1.7783828830984116e-5,0.041132520233377656
+Hainmueller & Hopkins (2015),pre,China,Nurse,1.250019158457901e-6,0.0026670376388764263
+Hainmueller & Hopkins (2015),pre,Sudan,Nurse,9.313525627078235e-6,0.019302543063594024
+Hainmueller & Hopkins (2015),pre,Somalia,Nurse,1.0663291163079655e-5,0.022682966029696792
+Hainmueller & Hopkins (2015),pre,Iraq,Nurse,8.614383623513618e-6,0.017803823583458507
+Hainmueller & Hopkins (2015),pre,Waiter,Nurse,2.3608401735106206e-4,0.5742681382546145
+Hainmueller & Hopkins (2015),pre,Child care provider,Nurse,1.9816384796176556e-4,0.48242514798376157
+Hainmueller & Hopkins (2015),pre,Gardener,Nurse,2.090550843173486e-4,0.4917005677399401
+Hainmueller & Hopkins (2015),pre,Financial analyst,Nurse,2.0086564165512605e-4,0.29925110378158265
+Hainmueller & Hopkins (2015),pre,Construction worker,Nurse,2.0279144341010027e-4,0.4759448017487277
+Hainmueller & Hopkins (2015),pre,Teacher,Nurse,2.202178494612974e-4,0.5175850075427071
+Hainmueller & Hopkins (2015),pre,Computer programmer,Nurse,2.1904187254909204e-4,0.3313584670149938
+Hainmueller & Hopkins (2015),pre,Nurse,Nurse,4.1787253198702823e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Research scientist,-7.656118785225989e-6,-0.024413244673638472
+Hainmueller & Hopkins (2015),pre,4th grade,Research scientist,-1.1564726057309347e-5,-0.020378288885968193
+Hainmueller & Hopkins (2015),pre,8th grade,Research scientist,-1.5568963068584952e-6,-0.0027378557867680626
+Hainmueller & Hopkins (2015),pre,High school,Research scientist,-4.653302430460676e-6,-0.008344049101524968
+Hainmueller & Hopkins (2015),pre,Two-year college,Research scientist,-7.935662616551724e-5,-0.13733659537050913
+Hainmueller & Hopkins (2015),pre,College degree,Research scientist,-1.0946979254012595e-4,-0.18002771768631137
+Hainmueller & Hopkins (2015),pre,Graduate degree,Research scientist,-7.562339074282281e-5,-0.1323541753224087
+Hainmueller & Hopkins (2015),pre,Broken English,Research scientist,-1.8945575665883966e-5,-0.044047241193900515
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Research scientist,-1.832927697228099e-5,-0.04275049853059271
+Hainmueller & Hopkins (2015),pre,Used interpreter,Research scientist,-1.55250121971985e-5,-0.03619606429371305
+Hainmueller & Hopkins (2015),pre,France,Research scientist,-6.301365450102516e-5,-0.09490591884967427
+Hainmueller & Hopkins (2015),pre,Mexico,Research scientist,-4.984924263743144e-5,-0.07527076408096953
+Hainmueller & Hopkins (2015),pre,Philippines,Research scientist,-1.250067351090145e-4,-0.1726788196468706
+Hainmueller & Hopkins (2015),pre,Poland,Research scientist,-6.566006185227508e-5,-0.10167366640214906
+Hainmueller & Hopkins (2015),pre,India,Research scientist,-9.594335472231791e-5,-0.1496290208674593
+Hainmueller & Hopkins (2015),pre,China,Research scientist,-6.441502728692799e-5,-0.09267029690503176
+Hainmueller & Hopkins (2015),pre,Sudan,Research scientist,-4.475747892183856e-5,-0.06254706218072317
+Hainmueller & Hopkins (2015),pre,Somalia,Research scientist,-9.316823647044693e-5,-0.1336341124107281
+Hainmueller & Hopkins (2015),pre,Iraq,Research scientist,-2.358583280806932e-5,-0.032868597526285334
+Hainmueller & Hopkins (2015),pre,Waiter,Research scientist,2.0641800498313678e-4,0.3385607395396976
+Hainmueller & Hopkins (2015),pre,Child care provider,Research scientist,1.9883418130063702e-4,0.326390448614481
+Hainmueller & Hopkins (2015),pre,Gardener,Research scientist,2.4594024387869783e-4,0.39004117736753147
+Hainmueller & Hopkins (2015),pre,Financial analyst,Research scientist,3.8131044005364255e-4,0.38304490019028636
+Hainmueller & Hopkins (2015),pre,Construction worker,Research scientist,2.338260816428257e-4,0.3700332901920411
+Hainmueller & Hopkins (2015),pre,Teacher,Research scientist,2.0547672284802404e-4,0.32563620530345927
+Hainmueller & Hopkins (2015),pre,Computer programmer,Research scientist,2.7949923824949755e-4,0.28509686472985174
+Hainmueller & Hopkins (2015),pre,Nurse,Research scientist,2.0776353447706089e-4,0.3352481455366634
+Hainmueller & Hopkins (2015),pre,Research scientist,Research scientist,9.190984990095959e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Doctor,-1.2292648149335195e-5,-0.039287981406859754
+Hainmueller & Hopkins (2015),pre,4th grade,Doctor,3.788975981684805e-5,0.06691933874190954
+Hainmueller & Hopkins (2015),pre,8th grade,Doctor,-2.486460724998344e-5,-0.04382580554905066
+Hainmueller & Hopkins (2015),pre,High school,Doctor,-2.5131767744008677e-5,-0.04516853792296563
+Hainmueller & Hopkins (2015),pre,Two-year college,Doctor,-6.217710979059422e-5,-0.10785270345619408
+Hainmueller & Hopkins (2015),pre,College degree,Doctor,-6.838474234164905e-5,-0.11272019187602893
+Hainmueller & Hopkins (2015),pre,Graduate degree,Doctor,-6.602409876942332e-5,-0.11581942537010764
+Hainmueller & Hopkins (2015),pre,Broken English,Doctor,1.827115756186732e-5,0.042576934855839896
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Doctor,2.9064871989368043e-5,0.06794565474623325
+Hainmueller & Hopkins (2015),pre,Used interpreter,Doctor,-1.0511807724352545e-5,-0.02456429097196176
+Hainmueller & Hopkins (2015),pre,France,Doctor,-1.2557991764558865e-5,-0.018957289769204057
+Hainmueller & Hopkins (2015),pre,Mexico,Doctor,-4.731681107293295e-5,-0.0716111505625075
+Hainmueller & Hopkins (2015),pre,Philippines,Doctor,-3.566187622518376e-5,-0.04937501844740029
+Hainmueller & Hopkins (2015),pre,Poland,Doctor,-2.022723217094024e-5,-0.031393597102303966
+Hainmueller & Hopkins (2015),pre,India,Doctor,2.3926813569999673e-5,0.03740100082051741
+Hainmueller & Hopkins (2015),pre,China,Doctor,-1.4154083439277098e-5,-0.020409507953774622
+Hainmueller & Hopkins (2015),pre,Sudan,Doctor,4.7653447608386275e-6,0.006674719968170237
+Hainmueller & Hopkins (2015),pre,Somalia,Doctor,8.670674453785473e-6,0.012465214689681745
+Hainmueller & Hopkins (2015),pre,Iraq,Doctor,-5.7942586197057816e-5,-0.08093292883888818
+Hainmueller & Hopkins (2015),pre,Waiter,Doctor,2.621147102176892e-4,0.430901332340739
+Hainmueller & Hopkins (2015),pre,Child care provider,Doctor,2.010739432442757e-4,0.3308259851697339
+Hainmueller & Hopkins (2015),pre,Gardener,Doctor,2.2547289449504674e-4,0.35840381449498854
+Hainmueller & Hopkins (2015),pre,Financial analyst,Doctor,2.7697079619044926e-4,0.2788703820247423
+Hainmueller & Hopkins (2015),pre,Construction worker,Doctor,1.9033933585751257e-4,0.3019074421240177
+Hainmueller & Hopkins (2015),pre,Teacher,Doctor,1.8400765795641272e-4,0.292282878708825
+Hainmueller & Hopkins (2015),pre,Computer programmer,Doctor,2.8192597740300313e-4,0.2882334175980103
+Hainmueller & Hopkins (2015),pre,Nurse,Doctor,2.300482913026516e-4,0.3720604396219551
+Hainmueller & Hopkins (2015),pre,Research scientist,Doctor,2.505311176376888e-4,0.2732102839909695
+Hainmueller & Hopkins (2015),pre,Doctor,Doctor,9.148864791978281e-4,1
+Hainmueller & Hopkins (2015),pre,Male,1-2 years,-1.0574920251691616e-5,-0.0740532653148973
+Hainmueller & Hopkins (2015),pre,4th grade,1-2 years,-7.69499794651287e-6,-0.029777699606463953
+Hainmueller & Hopkins (2015),pre,8th grade,1-2 years,-5.139911647431551e-6,-0.019849830616501227
+Hainmueller & Hopkins (2015),pre,High school,1-2 years,-1.074517403109295e-5,-0.04231353380941265
+Hainmueller & Hopkins (2015),pre,Two-year college,1-2 years,-2.743121989602453e-7,-0.00104255379684001
+Hainmueller & Hopkins (2015),pre,College degree,1-2 years,-1.4622928129307001e-5,-0.05281164527572273
+Hainmueller & Hopkins (2015),pre,Graduate degree,1-2 years,-2.6897748809290046e-6,-0.010338266072201072
+Hainmueller & Hopkins (2015),pre,Broken English,1-2 years,-1.0337931717745373e-5,-0.05278309320601121
+Hainmueller & Hopkins (2015),pre,Tried English but unable,1-2 years,-5.570061255432843e-6,-0.028530283841019348
+Hainmueller & Hopkins (2015),pre,Used interpreter,1-2 years,-3.7107180886535307e-6,-0.018999301456043765
+Hainmueller & Hopkins (2015),pre,France,1-2 years,6.636496983622188e-7,0.0021950671153144466
+Hainmueller & Hopkins (2015),pre,Mexico,1-2 years,3.9036857148683983e-7,0.0012944726441753193
+Hainmueller & Hopkins (2015),pre,Philippines,1-2 years,2.0173477331328258e-6,0.0061197924690743
+Hainmueller & Hopkins (2015),pre,Poland,1-2 years,1.3671516340839505e-5,0.046491563805398074
+Hainmueller & Hopkins (2015),pre,India,1-2 years,5.357947491712192e-6,0.01835057422979828
+Hainmueller & Hopkins (2015),pre,China,1-2 years,-8.076654273364457e-6,-0.025517323751026097
+Hainmueller & Hopkins (2015),pre,Sudan,1-2 years,-5.955920698305585e-6,-0.01827849683968891
+Hainmueller & Hopkins (2015),pre,Somalia,1-2 years,4.171002730092437e-6,0.013138331146987106
+Hainmueller & Hopkins (2015),pre,Iraq,1-2 years,1.0839243372199276e-5,0.03317257592964664
+Hainmueller & Hopkins (2015),pre,Waiter,1-2 years,-2.029206491898327e-6,-0.007309127417050298
+Hainmueller & Hopkins (2015),pre,Child care provider,1-2 years,2.3384720615477147e-6,0.008430024810753604
+Hainmueller & Hopkins (2015),pre,Gardener,1-2 years,-7.542671873347434e-6,-0.026269774566136748
+Hainmueller & Hopkins (2015),pre,Financial analyst,1-2 years,-2.4168508431579136e-5,-0.053317663378353974
+Hainmueller & Hopkins (2015),pre,Construction worker,1-2 years,3.149780523979521e-6,0.010946578857524807
+Hainmueller & Hopkins (2015),pre,Teacher,1-2 years,-1.0697484900642931e-5,-0.03723076913423528
+Hainmueller & Hopkins (2015),pre,Computer programmer,1-2 years,-2.8198290563004992e-5,-0.06316621663432544
+Hainmueller & Hopkins (2015),pre,Nurse,1-2 years,4.476480982684573e-6,0.015862954352664698
+Hainmueller & Hopkins (2015),pre,Research scientist,1-2 years,-1.5655167797398106e-5,-0.03740640239697078
+Hainmueller & Hopkins (2015),pre,Doctor,1-2 years,-5.152733959586863e-6,-0.012340232956970601
+Hainmueller & Hopkins (2015),pre,1-2 years,1-2 years,1.9057306290591415e-4,1
+Hainmueller & Hopkins (2015),pre,Male,3-5 years,3.5292550607745823e-6,0.024397065031279398
+Hainmueller & Hopkins (2015),pre,4th grade,3-5 years,4.106826594134232e-6,0.015688319573192194
+Hainmueller & Hopkins (2015),pre,8th grade,3-5 years,2.02424801607394e-5,0.07717067504325746
+Hainmueller & Hopkins (2015),pre,High school,3-5 years,1.4540516871137785e-5,0.056524029348875564
+Hainmueller & Hopkins (2015),pre,Two-year college,3-5 years,-2.2254592964782927e-6,-0.00834949931931574
+Hainmueller & Hopkins (2015),pre,College degree,3-5 years,5.661711582639392e-6,0.02018508206633978
+Hainmueller & Hopkins (2015),pre,Graduate degree,3-5 years,-2.2065700656684457e-6,-0.008372148432400106
+Hainmueller & Hopkins (2015),pre,Broken English,3-5 years,2.3831040798458045e-6,0.012011344232872449
+Hainmueller & Hopkins (2015),pre,Tried English but unable,3-5 years,4.058290327871849e-6,0.020519967075363778
+Hainmueller & Hopkins (2015),pre,Used interpreter,3-5 years,8.347021587375984e-6,0.042188942006428205
+Hainmueller & Hopkins (2015),pre,France,3-5 years,7.1931975170945376e-6,0.023486500602962083
+Hainmueller & Hopkins (2015),pre,Mexico,3-5 years,1.284365915304064e-5,0.042043051403459986
+Hainmueller & Hopkins (2015),pre,Philippines,3-5 years,5.546446781752708e-6,0.01660956298993584
+Hainmueller & Hopkins (2015),pre,Poland,3-5 years,1.2043531919430573e-5,0.040429536468358375
+Hainmueller & Hopkins (2015),pre,India,3-5 years,2.289615015364538e-5,0.07741071800729077
+Hainmueller & Hopkins (2015),pre,China,3-5 years,1.0430892802564116e-5,0.03253213294899031
+Hainmueller & Hopkins (2015),pre,Sudan,3-5 years,1.3543171781055887e-5,0.041029798485002406
+Hainmueller & Hopkins (2015),pre,Somalia,3-5 years,1.84918141174817e-6,0.005749984506624824
+Hainmueller & Hopkins (2015),pre,Iraq,3-5 years,-5.3145274169147e-6,-0.01605581319540759
+Hainmueller & Hopkins (2015),pre,Waiter,3-5 years,-1.032417834659946e-5,-0.03670981648883036
+Hainmueller & Hopkins (2015),pre,Child care provider,3-5 years,-9.581828484655387e-6,-0.03409828099682649
+Hainmueller & Hopkins (2015),pre,Gardener,3-5 years,-2.200499593032266e-6,-0.00756553855498662
+Hainmueller & Hopkins (2015),pre,Financial analyst,3-5 years,-3.421067211391933e-5,-0.07450240491409607
+Hainmueller & Hopkins (2015),pre,Construction worker,3-5 years,-1.7402273521293905e-5,-0.059702364637610875
+Hainmueller & Hopkins (2015),pre,Teacher,3-5 years,-1.3608108678595219e-5,-0.04675257338427884
+Hainmueller & Hopkins (2015),pre,Computer programmer,3-5 years,-3.435902523267473e-7,-7.597843504365924e-4
+Hainmueller & Hopkins (2015),pre,Nurse,3-5 years,1.659633788505668e-6,0.00580559885228121
+Hainmueller & Hopkins (2015),pre,Research scientist,3-5 years,-2.17833228232991e-5,-0.05138067053988344
+Hainmueller & Hopkins (2015),pre,Doctor,3-5 years,2.463547558451026e-6,0.005824169617716575
+Hainmueller & Hopkins (2015),pre,1-2 years,3-5 years,9.890121424614712e-5,0.5123037502288195
+Hainmueller & Hopkins (2015),pre,3-5 years,3-5 years,1.9556298748492064e-4,1
+Hainmueller & Hopkins (2015),pre,Male,5+ years,-6.119419767637991e-7,-0.004344874170669982
+Hainmueller & Hopkins (2015),pre,4th grade,5+ years,1.889969624763609e-5,0.07415446516227289
+Hainmueller & Hopkins (2015),pre,8th grade,5+ years,6.636378333701166e-6,0.02598556323474573
+Hainmueller & Hopkins (2015),pre,High school,5+ years,-1.021322239731896e-5,-0.04077824007700938
+Hainmueller & Hopkins (2015),pre,Two-year college,5+ years,-9.836310875705932e-6,-0.037904035066045595
+Hainmueller & Hopkins (2015),pre,College degree,5+ years,4.476701216199665e-6,0.01639280633430272
+Hainmueller & Hopkins (2015),pre,Graduate degree,5+ years,-1.300998161427285e-6,-0.005070003987632823
+Hainmueller & Hopkins (2015),pre,Broken English,5+ years,3.566421666583234e-6,0.018462636271684603
+Hainmueller & Hopkins (2015),pre,Tried English but unable,5+ years,-1.5055626885530073e-5,-0.07818884734444224
+Hainmueller & Hopkins (2015),pre,Used interpreter,5+ years,1.5046766509744606e-6,0.007811288900219246
+Hainmueller & Hopkins (2015),pre,France,5+ years,-2.3409051856872372e-5,-0.07850414215964364
+Hainmueller & Hopkins (2015),pre,Mexico,5+ years,-2.0982242543802337e-5,-0.07054557552588318
+Hainmueller & Hopkins (2015),pre,Philippines,5+ years,-1.3318138445679746e-5,-0.04096371177712248
+Hainmueller & Hopkins (2015),pre,Poland,5+ years,-2.811195198618346e-6,-0.009692779148079672
+Hainmueller & Hopkins (2015),pre,India,5+ years,-6.669703254199083e-6,-0.023161013723144587
+Hainmueller & Hopkins (2015),pre,China,5+ years,-1.2165269175829717e-5,-0.03896953287209068
+Hainmueller & Hopkins (2015),pre,Sudan,5+ years,-9.833360014169159e-6,-0.030598022340530932
+Hainmueller & Hopkins (2015),pre,Somalia,5+ years,-1.6536043604997602e-5,-0.052811826152787476
+Hainmueller & Hopkins (2015),pre,Iraq,5+ years,-2.8930979427321346e-5,-0.08977247776601022
+Hainmueller & Hopkins (2015),pre,Waiter,5+ years,1.1810479945455124e-5,0.043132703762003836
+Hainmueller & Hopkins (2015),pre,Child care provider,5+ years,-3.200514600386022e-6,-0.011698126847512053
+Hainmueller & Hopkins (2015),pre,Gardener,5+ years,6.177291584162983e-7,0.002181368707638105
+Hainmueller & Hopkins (2015),pre,Financial analyst,5+ years,1.7619305788430747e-6,0.00394103143636644
+Hainmueller & Hopkins (2015),pre,Construction worker,5+ years,-1.7113231893222223e-6,-0.006030176145543696
+Hainmueller & Hopkins (2015),pre,Teacher,5+ years,-5.891611791214529e-7,-0.0020789990701297065
+Hainmueller & Hopkins (2015),pre,Computer programmer,5+ years,1.579998838217662e-5,0.03588547491059231
+Hainmueller & Hopkins (2015),pre,Nurse,5+ years,5.082740333192168e-6,0.018261863827871615
+Hainmueller & Hopkins (2015),pre,Research scientist,5+ years,-2.416873803349379e-8,-5.8552040600083e-5
+Hainmueller & Hopkins (2015),pre,Doctor,5+ years,8.562141246078907e-6,0.020790640676297576
+Hainmueller & Hopkins (2015),pre,1-2 years,5+ years,8.062062288760481e-5,0.42892808304174695
+Hainmueller & Hopkins (2015),pre,3-5 years,5+ years,8.802495287385494e-5,0.46230815997812313
+Hainmueller & Hopkins (2015),pre,5+ years,5+ years,1.8537954903804254e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Interviews with employer,-4.157720377785936e-6,-0.02729953235434952
+Hainmueller & Hopkins (2015),pre,4th grade,Interviews with employer,5.064673153123489e-6,0.01837667256302426
+Hainmueller & Hopkins (2015),pre,8th grade,Interviews with employer,-5.783762139470027e-6,-0.02094326523144108
+Hainmueller & Hopkins (2015),pre,High school,Interviews with employer,2.4511013780132995e-6,0.009050236629873627
+Hainmueller & Hopkins (2015),pre,Two-year college,Interviews with employer,-6.54688176056653e-6,-0.023330318485847323
+Hainmueller & Hopkins (2015),pre,College degree,Interviews with employer,-1.0089094314947299e-5,-0.03416491553273087
+Hainmueller & Hopkins (2015),pre,Graduate degree,Interviews with employer,1.428637727032797e-5,0.05148570971317363
+Hainmueller & Hopkins (2015),pre,Broken English,Interviews with employer,3.0794913758375407e-6,0.014742562833280149
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Interviews with employer,-4.3779508393044934e-6,-0.02102566879471518
+Hainmueller & Hopkins (2015),pre,Used interpreter,Interviews with employer,-1.0949605478297054e-5,-0.052566729917032866
+Hainmueller & Hopkins (2015),pre,France,Interviews with employer,2.0562472342628512e-5,0.06377009305103067
+Hainmueller & Hopkins (2015),pre,Mexico,Interviews with employer,1.750457449795816e-5,0.054425497462529004
+Hainmueller & Hopkins (2015),pre,Philippines,Interviews with employer,1.4344653776261088e-5,0.04080175258945975
+Hainmueller & Hopkins (2015),pre,Poland,Interviews with employer,1.6315123440636972e-6,0.005202123400424417
+Hainmueller & Hopkins (2015),pre,India,Interviews with employer,2.1662307344476527e-6,0.006956467112307076
+Hainmueller & Hopkins (2015),pre,China,Interviews with employer,-5.622659832416791e-7,-0.0016656289392477284
+Hainmueller & Hopkins (2015),pre,Sudan,Interviews with employer,2.5843354358104525e-5,0.07436580291289177
+Hainmueller & Hopkins (2015),pre,Somalia,Interviews with employer,2.8611841430079598e-5,0.08450421205302636
+Hainmueller & Hopkins (2015),pre,Iraq,Interviews with employer,3.2313738355163645e-5,0.09272572779802842
+Hainmueller & Hopkins (2015),pre,Waiter,Interviews with employer,-9.793209395662592e-6,-0.03307479397831469
+Hainmueller & Hopkins (2015),pre,Child care provider,Interviews with employer,-8.057741192233798e-6,-0.027235966957412268
+Hainmueller & Hopkins (2015),pre,Gardener,Interviews with employer,1.197141836944581e-5,0.039093950308065666
+Hainmueller & Hopkins (2015),pre,Financial analyst,Interviews with employer,4.735987238921911e-6,0.009796356939072968
+Hainmueller & Hopkins (2015),pre,Construction worker,Interviews with employer,-1.9675704902429935e-5,-0.06411523440462742
+Hainmueller & Hopkins (2015),pre,Teacher,Interviews with employer,1.2182638806297865e-5,0.03975525209267046
+Hainmueller & Hopkins (2015),pre,Computer programmer,Interviews with employer,2.1732501739516438e-5,0.045646199548103464
+Hainmueller & Hopkins (2015),pre,Nurse,Interviews with employer,3.570461550060671e-6,0.011863272562137085
+Hainmueller & Hopkins (2015),pre,Research scientist,Interviews with employer,-1.2785301464359238e-6,-0.0028643890482915905
+Hainmueller & Hopkins (2015),pre,Doctor,Interviews with employer,6.088403795342256e-7,0.001367168059567443
+Hainmueller & Hopkins (2015),pre,1-2 years,Interviews with employer,1.2212828006054484e-5,0.06008797167148902
+Hainmueller & Hopkins (2015),pre,3-5 years,Interviews with employer,-3.793181739457426e-6,-0.01842308602231287
+Hainmueller & Hopkins (2015),pre,5+ years,Interviews with employer,1.1192409517013911e-5,0.05583348568731484
+Hainmueller & Hopkins (2015),pre,Interviews with employer,Interviews with employer,2.1676835376879661e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Will look for work,6.618685108330695e-6,0.04244750708154406
+Hainmueller & Hopkins (2015),pre,4th grade,Will look for work,7.746450828998016e-7,0.002745356591404243
+Hainmueller & Hopkins (2015),pre,8th grade,Will look for work,1.4063532437727544e-5,0.04974036048269862
+Hainmueller & Hopkins (2015),pre,High school,Will look for work,-4.0412104745034705e-6,-0.01457439953292183
+Hainmueller & Hopkins (2015),pre,Two-year college,Will look for work,-8.201204294963355e-6,-0.028545939492115518
+Hainmueller & Hopkins (2015),pre,College degree,Will look for work,4.621936489551774e-6,0.015287366705761866
+Hainmueller & Hopkins (2015),pre,Graduate degree,Will look for work,2.1965504538670385e-5,0.07731901500873929
+Hainmueller & Hopkins (2015),pre,Broken English,Will look for work,1.7280894452033338e-5,0.08080546863332465
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Will look for work,1.0594028370597843e-5,0.04969590576255607
+Hainmueller & Hopkins (2015),pre,Used interpreter,Will look for work,-6.090439883240013e-6,-0.028558914143772644
+Hainmueller & Hopkins (2015),pre,France,Will look for work,2.4767474543553424e-5,0.07502465124438008
+Hainmueller & Hopkins (2015),pre,Mexico,Will look for work,1.390808803648845e-5,0.04223755987144171
+Hainmueller & Hopkins (2015),pre,Philippines,Will look for work,1.1802568510672713e-5,0.03279033231287106
+Hainmueller & Hopkins (2015),pre,Poland,Will look for work,2.0341571279500892e-5,0.06335126965345367
+Hainmueller & Hopkins (2015),pre,India,Will look for work,4.695863183021555e-6,0.014729228458897892
+Hainmueller & Hopkins (2015),pre,China,Will look for work,2.287304678471953e-5,0.06618217060418884
+Hainmueller & Hopkins (2015),pre,Sudan,Will look for work,4.6032920889669434e-5,0.12938188132154352
+Hainmueller & Hopkins (2015),pre,Somalia,Will look for work,2.1982123844215902e-5,0.06341364803753587
+Hainmueller & Hopkins (2015),pre,Iraq,Will look for work,5.182027688034912e-5,0.14524236639916557
+Hainmueller & Hopkins (2015),pre,Waiter,Will look for work,-1.7281669036635536e-5,-0.05700833160060243
+Hainmueller & Hopkins (2015),pre,Child care provider,Will look for work,-1.0729850449778771e-5,-0.03542449712482384
+Hainmueller & Hopkins (2015),pre,Gardener,Will look for work,-1.4787016341084216e-5,-0.047165565008274984
+Hainmueller & Hopkins (2015),pre,Financial analyst,Will look for work,3.3355035710041717e-5,0.06739008862481677
+Hainmueller & Hopkins (2015),pre,Construction worker,Will look for work,-5.806460959036928e-6,-0.018480894369883608
+Hainmueller & Hopkins (2015),pre,Teacher,Will look for work,6.147030064160457e-6,0.01959291349389509
+Hainmueller & Hopkins (2015),pre,Computer programmer,Will look for work,4.557050988320659e-6,0.009348874498552397
+Hainmueller & Hopkins (2015),pre,Nurse,Will look for work,-2.1700044776067746e-6,-0.007042410208682689
+Hainmueller & Hopkins (2015),pre,Research scientist,Will look for work,-9.077440532351844e-6,-0.01986392124854229
+Hainmueller & Hopkins (2015),pre,Doctor,Will look for work,1.025008248230065e-5,0.022481555470384357
+Hainmueller & Hopkins (2015),pre,1-2 years,Will look for work,1.5484424388806347e-5,0.07441267371710349
+Hainmueller & Hopkins (2015),pre,3-5 years,Will look for work,-1.8026647513190899e-6,-0.008551735027866205
+Hainmueller & Hopkins (2015),pre,5+ years,Will look for work,4.2078043571570986e-6,0.020502519283901163
+Hainmueller & Hopkins (2015),pre,Interviews with employer,Will look for work,1.0479649165231327e-4,0.47220589525676376
+Hainmueller & Hopkins (2015),pre,Will look for work,Will look for work,2.272138489191899e-4,1
+Hainmueller & Hopkins (2015),pre,Male,No plans to look for work,6.966483733738374e-6,0.04692521697822729
+Hainmueller & Hopkins (2015),pre,4th grade,No plans to look for work,-1.4581161556860895e-5,-0.05427505946777502
+Hainmueller & Hopkins (2015),pre,8th grade,No plans to look for work,-1.0720932888185652e-5,-0.039825320419528236
+Hainmueller & Hopkins (2015),pre,High school,No plans to look for work,-1.1440239925218975e-5,-0.04333377514969644
+Hainmueller & Hopkins (2015),pre,Two-year college,No plans to look for work,-2.884693815547179e-5,-0.10545778030780015
+Hainmueller & Hopkins (2015),pre,College degree,No plans to look for work,-1.1511573109064953e-5,-0.039990384327936286
+Hainmueller & Hopkins (2015),pre,Graduate degree,No plans to look for work,-4.1979011399229424e-06,-0.015519921789954606
+Hainmueller & Hopkins (2015),pre,Broken English,No plans to look for work,1.0616787885629622e-5,0.05214106149945595
+Hainmueller & Hopkins (2015),pre,Tried English but unable,No plans to look for work,-1.0163746581277174e-6,-0.005007552358804557
+Hainmueller & Hopkins (2015),pre,Used interpreter,No plans to look for work,-4.257478594852551e-6,-0.0209680331870965
+Hainmueller & Hopkins (2015),pre,France,No plans to look for work,9.950164613739345e-6,0.031656632733963325
+Hainmueller & Hopkins (2015),pre,Mexico,No plans to look for work,3.347264864392859e-6,0.010676616916932669
+Hainmueller & Hopkins (2015),pre,Philippines,No plans to look for work,2.2350321166070556e-5,0.06521766539172003
+Hainmueller & Hopkins (2015),pre,Poland,No plans to look for work,1.0887355296609856e-5,0.03561274207340023
+Hainmueller & Hopkins (2015),pre,India,No plans to look for work,9.085071515834996e-6,0.02992988897571515
+Hainmueller & Hopkins (2015),pre,China,No plans to look for work,6.258891973862578e-6,0.019020706160241367
+Hainmueller & Hopkins (2015),pre,Sudan,No plans to look for work,4.246636669594065e-5,0.12536093620096908
+Hainmueller & Hopkins (2015),pre,Somalia,No plans to look for work,1.1130531715872055e-5,0.03372416388562921
+Hainmueller & Hopkins (2015),pre,Iraq,No plans to look for work,1.1115308448521046e-5,0.03272105500704414
+Hainmueller & Hopkins (2015),pre,Waiter,No plans to look for work,4.726544574334472e-6,0.01637602895493254
+Hainmueller & Hopkins (2015),pre,Child care provider,No plans to look for work,-1.4528683548947377e-6,-0.005037887689710481
+Hainmueller & Hopkins (2015),pre,Gardener,No plans to look for work,-2.3557565549628123e-6,-0.007892000222830705
+Hainmueller & Hopkins (2015),pre,Financial analyst,No plans to look for work,3.02992018562441e-5,0.06429511805734073
+Hainmueller & Hopkins (2015),pre,Construction worker,No plans to look for work,6.569689038453634e-6,0.021961827712302873
+Hainmueller & Hopkins (2015),pre,Teacher,No plans to look for work,4.104446129893291e-6,0.013740433541542965
+Hainmueller & Hopkins (2015),pre,Computer programmer,No plans to look for work,4.90592400718958e-5,0.10570814473362371
+Hainmueller & Hopkins (2015),pre,Nurse,No plans to look for work,-1.829777422835116e-6,-0.006236933954681475
+Hainmueller & Hopkins (2015),pre,Research scientist,No plans to look for work,-1.7970025137388697e-5,-0.041301178965984627
+Hainmueller & Hopkins (2015),pre,Doctor,No plans to look for work,6.6869979191873496e-6,0.015404314480692287
+Hainmueller & Hopkins (2015),pre,1-2 years,No plans to look for work,1.3687682110227027e-5,0.06908662006855977
+Hainmueller & Hopkins (2015),pre,3-5 years,No plans to look for work,2.6405480873672163e-6,0.01315665668479751
+Hainmueller & Hopkins (2015),pre,5+ years,No plans to look for work,8.275565593174281e-6,0.04235079502215241
+Hainmueller & Hopkins (2015),pre,Interviews with employer,No plans to look for work,9.630149680136351e-5,0.45575337190579296
+Hainmueller & Hopkins (2015),pre,Will look for work,No plans to look for work,1.109626294194258e-4,0.5129253139807121
+Hainmueller & Hopkins (2015),pre,No plans to look for work,No plans to look for work,2.059730568206171e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Seek better job,5.114842514463234e-7,0.004405610538941855
+Hainmueller & Hopkins (2015),pre,4th grade,Seek better job,-8.297935335043384e-6,-0.039496572210296343
+Hainmueller & Hopkins (2015),pre,8th grade,Seek better job,-2.2902395547718892e-5,-0.10878995230357227
+Hainmueller & Hopkins (2015),pre,High school,Seek better job,-1.4066974723592594e-5,-0.06813547281754352
+Hainmueller & Hopkins (2015),pre,Two-year college,Seek better job,1.0298109286187837e-5,0.048141273301585435
+Hainmueller & Hopkins (2015),pre,College degree,Seek better job,-7.225611481391842e-6,-0.0320979045983421
+Hainmueller & Hopkins (2015),pre,Graduate degree,Seek better job,4.0675453887963265e-6,0.01922962891045075
+Hainmueller & Hopkins (2015),pre,Broken English,Seek better job,1.792502135064979e-6,0.011257127457935931
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Seek better job,9.879541327327432e-7,0.0062242872520311635
+Hainmueller & Hopkins (2015),pre,Used interpreter,Seek better job,-6.329427392349656e-6,-0.03986124126764086
+Hainmueller & Hopkins (2015),pre,France,Seek better job,1.90813661905753e-5,0.07762919671081595
+Hainmueller & Hopkins (2015),pre,Mexico,Seek better job,2.6870729323682032e-5,0.10959839887986408
+Hainmueller & Hopkins (2015),pre,Philippines,Seek better job,3.471149374133208e-5,0.12951973796863853
+Hainmueller & Hopkins (2015),pre,Poland,Seek better job,2.2542973993826566e-5,0.09429212048259972
+Hainmueller & Hopkins (2015),pre,India,Seek better job,1.0429928325153587e-5,0.04393789568308757
+Hainmueller & Hopkins (2015),pre,China,Seek better job,1.996461800946146e-5,0.07758385581588394
+Hainmueller & Hopkins (2015),pre,Sudan,Seek better job,5.651149337438491e-6,0.021332172129456324
+Hainmueller & Hopkins (2015),pre,Somalia,Seek better job,2.235329935972297e-6,0.008660602139130422
+Hainmueller & Hopkins (2015),pre,Iraq,Seek better job,1.9324295701941127e-5,0.07274290280256077
+Hainmueller & Hopkins (2015),pre,Waiter,Seek better job,-9.523146337037477e-6,-0.04219164628501231
+Hainmueller & Hopkins (2015),pre,Child care provider,Seek better job,-2.583656102080685e-6,-0.01145613432991572
+Hainmueller & Hopkins (2015),pre,Gardener,Seek better job,5.226287890581273e-6,0.02238881891975741
+Hainmueller & Hopkins (2015),pre,Financial analyst,Seek better job,4.093862177989267e-6,0.011108647896924381
+Hainmueller & Hopkins (2015),pre,Construction worker,Seek better job,9.689716955070128e-7,0.004142055670478237
+Hainmueller & Hopkins (2015),pre,Teacher,Seek better job,5.872005533945981e-6,0.025137003526929182
+Hainmueller & Hopkins (2015),pre,Computer programmer,Seek better job,-1.1499519867252484e-5,-0.031684620942209196
+Hainmueller & Hopkins (2015),pre,Nurse,Seek better job,6.40089152994676e-6,0.02789937807170497
+Hainmueller & Hopkins (2015),pre,Research scientist,Seek better job,-3.2331128430308576e-5,-0.09502016957102546
+Hainmueller & Hopkins (2015),pre,Doctor,Seek better job,2.0167375890887364e-5,0.05940756544562828
+Hainmueller & Hopkins (2015),pre,1-2 years,Seek better job,6.056454052508502e-6,0.03908981693503752
+Hainmueller & Hopkins (2015),pre,3-5 years,Seek better job,-6.042524349484717e-6,-0.03849914143077113
+Hainmueller & Hopkins (2015),pre,5+ years,Seek better job,1.0846096837452702e-6,0.007097714623492275
+Hainmueller & Hopkins (2015),pre,Interviews with employer,Seek better job,1.5102327331215203e-5,0.09139488824222299
+Hainmueller & Hopkins (2015),pre,Will look for work,Seek better job,6.147577483947618e-6,0.03633813037923246
+Hainmueller & Hopkins (2015),pre,No plans to look for work,Seek better job,2.8376299323877313e-6,0.01761677940564549
+Hainmueller & Hopkins (2015),pre,Seek better job,Seek better job,1.2596447078572028e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Escape persecution,4.106779641583567e-6,0.01960557799264303
+Hainmueller & Hopkins (2015),pre,4th grade,Escape persecution,-4.542356766254709e-5,-0.11983260916471945
+Hainmueller & Hopkins (2015),pre,8th grade,Escape persecution,-1.13813476025185e-5,-0.029964426954486468
+Hainmueller & Hopkins (2015),pre,High school,Escape persecution,-1.2969253007548022e-5,-0.03481704777265744
+Hainmueller & Hopkins (2015),pre,Two-year college,Escape persecution,-1.3333168984364712e-5,-0.034546008354269825
+Hainmueller & Hopkins (2015),pre,College degree,Escape persecution,-2.4625744950377896e-5,-0.06063115855034925
+Hainmueller & Hopkins (2015),pre,Graduate degree,Escape persecution,-2.2415102952925676e-5,-0.05873319781869336
+Hainmueller & Hopkins (2015),pre,Broken English,Escape persecution,3.206125995518437e-7,0.0011159709793519732
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Escape persecution,-1.9599014816882243e-6,-0.006843708452985916
+Hainmueller & Hopkins (2015),pre,Used interpreter,Escape persecution,-5.783975189458694e-6,-0.02018911265162254
+Hainmueller & Hopkins (2015),pre,France,Escape persecution,-7.48309711472378e-7,-0.0016873354128740786
+Hainmueller & Hopkins (2015),pre,Mexico,Escape persecution,-2.5786126194683138e-5,-0.05829284785202346
+Hainmueller & Hopkins (2015),pre,Philippines,Escape persecution,-3.3002067891119444e-5,-0.0682508746359622
+Hainmueller & Hopkins (2015),pre,Poland,Escape persecution,-2.01862714765832e-5,-0.04679772228763144
+Hainmueller & Hopkins (2015),pre,India,Escape persecution,-2.713860538632438e-5,-0.06336506277102008
+Hainmueller & Hopkins (2015),pre,China,Escape persecution,7.219805635759118e-5,0.15550353799821634
+Hainmueller & Hopkins (2015),pre,Sudan,Escape persecution,7.88888032573439e-5,0.16505096844153574
+Hainmueller & Hopkins (2015),pre,Somalia,Escape persecution,6.763899461028287e-5,0.14524728093463013
+Hainmueller & Hopkins (2015),pre,Iraq,Escape persecution,8.676442850513284e-5,0.18102271635464642
+Hainmueller & Hopkins (2015),pre,Waiter,Escape persecution,6.7623283294220174e-6,0.01660529825414927
+Hainmueller & Hopkins (2015),pre,Child care provider,Escape persecution,3.587048407951212e-5,0.0881546128430549
+Hainmueller & Hopkins (2015),pre,Gardener,Escape persecution,1.8726720058737835e-5,0.04446353491587988
+Hainmueller & Hopkins (2015),pre,Financial analyst,Escape persecution,1.5199548568929581e-5,0.022859308404334137
+Hainmueller & Hopkins (2015),pre,Construction worker,Escape persecution,2.51637138474529e-5,0.05961890459040977
+Hainmueller & Hopkins (2015),pre,Teacher,Escape persecution,8.354562527991663e-6,0.019822351703295393
+Hainmueller & Hopkins (2015),pre,Computer programmer,Escape persecution,-2.716186050868443e-5,-0.041479425846185976
+Hainmueller & Hopkins (2015),pre,Nurse,Escape persecution,3.4786465534824304e-6,0.00840366580167664
+Hainmueller & Hopkins (2015),pre,Research scientist,Escape persecution,4.7059862829950694e-5,0.07665668055011311
+Hainmueller & Hopkins (2015),pre,Doctor,Escape persecution,1.959806147908046e-5,0.031997046441994664
+Hainmueller & Hopkins (2015),pre,1-2 years,Escape persecution,-3.5301267181598877e-6,-0.012628155434271605
+Hainmueller & Hopkins (2015),pre,3-5 years,Escape persecution,-2.5502801265696056e-6,-0.00900585469778218
+Hainmueller & Hopkins (2015),pre,5+ years,Escape persecution,-1.3102171352294932e-5,-0.04752178497007248
+Hainmueller & Hopkins (2015),pre,Interviews with employer,Escape persecution,3.7105143399160876e-6,0.012445620534141236
+Hainmueller & Hopkins (2015),pre,Will look for work,Escape persecution,2.6743692702656243e-5,0.08761618814570475
+Hainmueller & Hopkins (2015),pre,No plans to look for work,Escape persecution,1.3121757106254941e-5,0.04515097861950832
+Hainmueller & Hopkins (2015),pre,Seek better job,Escape persecution,-6.196767305430683e-5,-0.27266006612304566
+Hainmueller & Hopkins (2015),pre,Escape persecution,Escape persecution,4.100522872990265e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Once as tourist,2.2626336210873944e-6,0.013967368231014323
+Hainmueller & Hopkins (2015),pre,4th grade,Once as tourist,3.7015703154266444e-6,0.012627049253337727
+Hainmueller & Hopkins (2015),pre,8th grade,Once as tourist,1.178169756083437e-5,0.0401090389568699
+Hainmueller & Hopkins (2015),pre,High school,Once as tourist,2.9338784544156073e-5,0.10184534775859443
+Hainmueller & Hopkins (2015),pre,Two-year college,Once as tourist,1.6538467513630148e-6,0.005540919641672628
+Hainmueller & Hopkins (2015),pre,College degree,Once as tourist,2.0595050961998542e-5,0.06556792766365593
+Hainmueller & Hopkins (2015),pre,Graduate degree,Once as tourist,-8.21865917748128e-7,-0.0027846202511078817
+Hainmueller & Hopkins (2015),pre,Broken English,Once as tourist,-7.906854157282952e-6,-0.03558755413206443
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Once as tourist,4.062162837440236e-6,0.018341577465727055
+Hainmueller & Hopkins (2015),pre,Used interpreter,Once as tourist,7.957681639201906e-6,0.03591695142628785
+Hainmueller & Hopkins (2015),pre,France,Once as tourist,-5.278753185733724e-6,-0.015391235853771536
+Hainmueller & Hopkins (2015),pre,Mexico,Once as tourist,-2.4842055151963868e-5,-0.07261708104264417
+Hainmueller & Hopkins (2015),pre,Philippines,Once as tourist,-1.678615567111834e-5,-0.04488904966185155
+Hainmueller & Hopkins (2015),pre,Poland,Once as tourist,-1.658485516435289e-5,-0.049716710553912004
+Hainmueller & Hopkins (2015),pre,India,Once as tourist,-1.275181658879165e-6,-0.003849962486241763
+Hainmueller & Hopkins (2015),pre,China,Once as tourist,-1.305747144500519e-5,-0.03636603480815497
+Hainmueller & Hopkins (2015),pre,Sudan,Once as tourist,-9.445800733683671e-6,-0.02555427626087666
+Hainmueller & Hopkins (2015),pre,Somalia,Once as tourist,3.94864201314093e-6,0.010964295365485027
+Hainmueller & Hopkins (2015),pre,Iraq,Once as tourist,-3.253820882943316e-5,-0.0877823303733171
+Hainmueller & Hopkins (2015),pre,Waiter,Once as tourist,-1.317466848808207e-6,-0.0041832345937064365
+Hainmueller & Hopkins (2015),pre,Child care provider,Once as tourist,3.222852334812684e-7,0.0010241658938913117
+Hainmueller & Hopkins (2015),pre,Gardener,Once as tourist,-1.3546290999696626e-5,-0.04158960217634459
+Hainmueller & Hopkins (2015),pre,Financial analyst,Once as tourist,-1.687523237342369e-6,-0.003281740647177197
+Hainmueller & Hopkins (2015),pre,Construction worker,Once as tourist,-2.2995354836915932e-5,-0.07044845397386482
+Hainmueller & Hopkins (2015),pre,Teacher,Once as tourist,-1.9192264172916437e-5,-0.058881623162329484
+Hainmueller & Hopkins (2015),pre,Computer programmer,Once as tourist,4.887041706141973e-6,0.009650312210006532
+Hainmueller & Hopkins (2015),pre,Nurse,Once as tourist,-2.8136005117280592e-5,-0.08789071540826017
+Hainmueller & Hopkins (2015),pre,Research scientist,Once as tourist,7.59473492970976e-6,0.015996835170009445
+Hainmueller & Hopkins (2015),pre,Doctor,Once as tourist,1.182386277284546e-5,0.024961935320602247
+Hainmueller & Hopkins (2015),pre,1-2 years,Once as tourist,-7.512467250530027e-6,-0.03474996026178972
+Hainmueller & Hopkins (2015),pre,3-5 years,Once as tourist,7.72246260908348e-6,0.03526265110703422
+Hainmueller & Hopkins (2015),pre,5+ years,Once as tourist,1.1684571221505403e-5,0.05480047803885324
+Hainmueller & Hopkins (2015),pre,Interviews with employer,Once as tourist,2.841090476606683e-6,0.0123222382670642
+Hainmueller & Hopkins (2015),pre,Will look for work,Once as tourist,-1.4818393700012796e-5,-0.06277492569865416
+Hainmueller & Hopkins (2015),pre,No plans to look for work,Once as tourist,3.520657971817906e-6,0.0156646648057536
+Hainmueller & Hopkins (2015),pre,Seek better job,Once as tourist,-2.3253776379412212e-5,-0.13230368362914863
+Hainmueller & Hopkins (2015),pre,Escape persecution,Once as tourist,6.386279455129391e-6,0.020138669605039704
+Hainmueller & Hopkins (2015),pre,Once as tourist,Once as tourist,2.452421105033065e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Many times as tourist,2.868386182351095e-6,0.017001021902077595
+Hainmueller & Hopkins (2015),pre,4th grade,Many times as tourist,2.1519150446305568e-6,0.007048197271040046
+Hainmueller & Hopkins (2015),pre,8th grade,Many times as tourist,-2.0083957110771566e-5,-0.06564788360523362
+Hainmueller & Hopkins (2015),pre,High school,Many times as tourist,-1.192287044658889e-5,-0.039739002444992656
+Hainmueller & Hopkins (2015),pre,Two-year college,Many times as tourist,-3.834304013150863e-6,-0.012334177377731455
+Hainmueller & Hopkins (2015),pre,College degree,Many times as tourist,1.3614950950941934e-5,0.04161804985379922
+Hainmueller & Hopkins (2015),pre,Graduate degree,Many times as tourist,-8.053743455883949e-7,-0.0026199913418401516
+Hainmueller & Hopkins (2015),pre,Broken English,Many times as tourist,-5.572920239712339e-6,-0.024083205876615506
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Many times as tourist,5.736535433420109e-6,0.024869445062499822
+Hainmueller & Hopkins (2015),pre,Used interpreter,Many times as tourist,1.921184331940129e-5,0.08325666326214776
+Hainmueller & Hopkins (2015),pre,France,Many times as tourist,4.022765641286086e-6,0.011261699306908334
+Hainmueller & Hopkins (2015),pre,Mexico,Many times as tourist,-5.570817902693011e-7,-0.0015635338467354493
+Hainmueller & Hopkins (2015),pre,Philippines,Many times as tourist,8.11539320279668e-7,0.0020837028705413116
+Hainmueller & Hopkins (2015),pre,Poland,Many times as tourist,-1.5490101721247235e-5,-0.044584308099771756
+Hainmueller & Hopkins (2015),pre,India,Many times as tourist,-3.7323259544094944e-6,-0.01081934734044051
+Hainmueller & Hopkins (2015),pre,China,Many times as tourist,1.977063729109517e-5,0.05286820828982537
+Hainmueller & Hopkins (2015),pre,Sudan,Many times as tourist,6.290241355019428e-6,0.01633913924265574
+Hainmueller & Hopkins (2015),pre,Somalia,Many times as tourist,1.2665759755110993e-5,0.03376768351428006
+Hainmueller & Hopkins (2015),pre,Iraq,Many times as tourist,7.377364159497629e-7,0.0019109606475418584
+Hainmueller & Hopkins (2015),pre,Waiter,Many times as tourist,-4.131955937268233e-8,-1.2596945902786493e-4
+Hainmueller & Hopkins (2015),pre,Child care provider,Many times as tourist,5.483955491147531e-6,0.016732501839706215
+Hainmueller & Hopkins (2015),pre,Gardener,Many times as tourist,1.0990071703716759e-5,0.03239678767875938
+Hainmueller & Hopkins (2015),pre,Financial analyst,Many times as tourist,-9.877311929595356e-6,-0.018442947157444916
+Hainmueller & Hopkins (2015),pre,Construction worker,Many times as tourist,-1.3945925949328056e-5,-0.041021899326305775
+Hainmueller & Hopkins (2015),pre,Teacher,Many times as tourist,2.748344166375186e-6,0.00809583663646691
+Hainmueller & Hopkins (2015),pre,Computer programmer,Many times as tourist,2.434413773060319e-5,0.04615585214635722
+Hainmueller & Hopkins (2015),pre,Nurse,Many times as tourist,-2.5620562989858517e-5,-0.07684335046110179
+Hainmueller & Hopkins (2015),pre,Research scientist,Many times as tourist,4.428914765250896e-6,0.008956860902778455
+Hainmueller & Hopkins (2015),pre,Doctor,Many times as tourist,1.3340056757459746e-5,0.027040430937642763
+Hainmueller & Hopkins (2015),pre,1-2 years,Many times as tourist,-4.600280100957888e-6,-0.020431161399707888
+Hainmueller & Hopkins (2015),pre,3-5 years,Many times as tourist,-2.1583108334113734e-6,-0.009462593743943254
+Hainmueller & Hopkins (2015),pre,5+ years,Many times as tourist,1.5270291870611746e-5,0.06876318167526041
+Hainmueller & Hopkins (2015),pre,Interviews with employer,Many times as tourist,1.5890975276685656e-5,0.06617472545369427
+Hainmueller & Hopkins (2015),pre,Will look for work,Many times as tourist,-6.590212288412786e-6,-0.02680535364231713
+Hainmueller & Hopkins (2015),pre,No plans to look for work,Many times as tourist,3.877700253784987e-6,0.016565653146025833
+Hainmueller & Hopkins (2015),pre,Seek better job,Many times as tourist,-3.3639468451572158e-6,-0.018376577371265006
+Hainmueller & Hopkins (2015),pre,Escape persecution,Many times as tourist,2.2744372740473816e-5,0.06886425929727358
+Hainmueller & Hopkins (2015),pre,Once as tourist,Many times as tourist,1.282212226503346e-4,0.5019979310210451
+Hainmueller & Hopkins (2015),pre,Many times as tourist,Many times as tourist,2.6602406669226625e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Six months with family,-4.2616231102456524e-6,-0.02628156429931814
+Hainmueller & Hopkins (2015),pre,4th grade,Six months with family,9.171526605725788e-6,0.03125599484414066
+Hainmueller & Hopkins (2015),pre,8th grade,Six months with family,-7.109011995912754e-6,-0.02417794907980868
+Hainmueller & Hopkins (2015),pre,High school,Six months with family,1.0705177451099267e-5,0.03712519759607341
+Hainmueller & Hopkins (2015),pre,Two-year college,Six months with family,9.767765489393227e-6,0.032693215490267526
+Hainmueller & Hopkins (2015),pre,College degree,Six months with family,2.3023555368501665e-5,0.07322793742641837
+Hainmueller & Hopkins (2015),pre,Graduate degree,Six months with family,-6.261723076368497e-6,-0.021195061885193447
+Hainmueller & Hopkins (2015),pre,Broken English,Six months with family,-7.126810787808198e-6,-0.03204538301461018
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Six months with family,5.143380694075512e-6,0.023200847615379654
+Hainmueller & Hopkins (2015),pre,Used interpreter,Six months with family,9.754474637182942e-6,0.0439837866878736
+Hainmueller & Hopkins (2015),pre,France,Six months with family,1.8739479234398108e-5,0.0545852721709417
+Hainmueller & Hopkins (2015),pre,Mexico,Six months with family,-3.6962397531718282e-6,-0.010794119587154651
+Hainmueller & Hopkins (2015),pre,Philippines,Six months with family,7.62748254590093e-6,0.02037727999015111
+Hainmueller & Hopkins (2015),pre,Poland,Six months with family,-4.912919626023807e-7,-0.0014713167798524802
+Hainmueller & Hopkins (2015),pre,India,Six months with family,1.4265615069622592e-5,0.04302796106759462
+Hainmueller & Hopkins (2015),pre,China,Six months with family,1.47846899548427e-5,0.04113627024085125
+Hainmueller & Hopkins (2015),pre,Sudan,Six months with family,2.177515160130665e-5,0.05885208029227568
+Hainmueller & Hopkins (2015),pre,Somalia,Six months with family,1.6331680781299996e-5,0.045304325875859856
+Hainmueller & Hopkins (2015),pre,Iraq,Six months with family,-2.3576101512053747e-5,-0.06354205880875428
+Hainmueller & Hopkins (2015),pre,Waiter,Six months with family,4.247197121259836e-5,0.13472579898822562
+Hainmueller & Hopkins (2015),pre,Child care provider,Six months with family,1.1448755010815664e-5,0.036346616560445355
+Hainmueller & Hopkins (2015),pre,Gardener,Six months with family,1.9993329127814622e-5,0.061323270158128704
+Hainmueller & Hopkins (2015),pre,Financial analyst,Six months with family,2.4861008581023272e-6,0.00483002149381866
+Hainmueller & Hopkins (2015),pre,Construction worker,Six months with family,1.536007652118175e-5,0.047011115462263706
+Hainmueller & Hopkins (2015),pre,Teacher,Six months with family,-1.2512449346851517e-6,-0.0038350560757287227
+Hainmueller & Hopkins (2015),pre,Computer programmer,Six months with family,4.4817106072335114e-5,0.08841276118997184
+Hainmueller & Hopkins (2015),pre,Nurse,Six months with family,1.6753075112296425e-5,0.052281847554862364
+Hainmueller & Hopkins (2015),pre,Research scientist,Six months with family,1.980349026813681e-5,0.041671488525267295
+Hainmueller & Hopkins (2015),pre,Doctor,Six months with family,6.945348488149998e-5,0.14648351074700947
+Hainmueller & Hopkins (2015),pre,1-2 years,Six months with family,-6.178748221056751e-6,-0.028552756686564217
+Hainmueller & Hopkins (2015),pre,3-5 years,Six months with family,2.8144767322303995e-6,0.012839042432086991
+Hainmueller & Hopkins (2015),pre,5+ years,Six months with family,-6.169351919910339e-6,-0.02890592935426345
+Hainmueller & Hopkins (2015),pre,Interviews with employer,Six months with family,-8.5242410511087e-6,-0.03693482840761903
+Hainmueller & Hopkins (2015),pre,Will look for work,Six months with family,-2.9261681709852857e-5,-0.12383978399493391
+Hainmueller & Hopkins (2015),pre,No plans to look for work,Six months with family,-6.243372650182549e-6,-0.02775187645670097
+Hainmueller & Hopkins (2015),pre,Seek better job,Six months with family,-4.428108598359952e-6,-0.025169380900179585
+Hainmueller & Hopkins (2015),pre,Escape persecution,Six months with family,-3.5046906809549303e-6,-0.011040999176265819
+Hainmueller & Hopkins (2015),pre,Once as tourist,Six months with family,1.2485304692852993e-4,0.5086041810287875
+Hainmueller & Hopkins (2015),pre,Many times as tourist,Six months with family,1.1146898759819239e-4,0.4359853493733173
+Hainmueller & Hopkins (2015),pre,Six months with family,Six months with family,2.4572163355028587e-4,1
+Hainmueller & Hopkins (2015),pre,Male,Once w/o authorization,-9.993492622673105e-6,-0.05970105160078215
+Hainmueller & Hopkins (2015),pre,4th grade,Once w/o authorization,-9.473101379846879e-6,-0.03127320516275259
+Hainmueller & Hopkins (2015),pre,8th grade,Once w/o authorization,8.947140669983065e-6,0.029476980192606406
+Hainmueller & Hopkins (2015),pre,High school,Once w/o authorization,-6.812971863645344e-6,-0.02288758715717853
+Hainmueller & Hopkins (2015),pre,Two-year college,Once w/o authorization,-3.0385500381032608e-6,-0.009851839272474659
+Hainmueller & Hopkins (2015),pre,College degree,Once w/o authorization,-1.7725256022000628e-5,-0.054611668024701944
+Hainmueller & Hopkins (2015),pre,Graduate degree,Once w/o authorization,-4.035816188030012e-6,-0.013233073430147634
+Hainmueller & Hopkins (2015),pre,Broken English,Once w/o authorization,-1.6767823009468387e-5,-0.07303573964230943
+Hainmueller & Hopkins (2015),pre,Tried English but unable,Once w/o authorization,-2.622294899470216e-6,-0.011458432850448187
+Hainmueller & Hopkins (2015),pre,Used interpreter,Once w/o authorization,-2.8056619149514895e-5,-0.1225497929676704
+Hainmueller & Hopkins (2015),pre,France,Once w/o authorization,-2.64823208944722e-5,-0.07472441412036221
+Hainmueller & Hopkins (2015),pre,Mexico,Once w/o authorization,5.140759118344478e-6,0.014542626785917239
+Hainmueller & Hopkins (2015),pre,Philippines,Once w/o authorization,-4.684195860887074e-6,-0.012122398287385327
+Hainmueller & Hopkins (2015),pre,Poland,Once w/o authorization,-5.531133821135179e-6,-0.01604608939019844
+Hainmueller & Hopkins (2015),pre,India,Once w/o authorization,4.24253802841511e-6,0.012395798905783772
+Hainmueller & Hopkins (2015),pre,China,Once w/o authorization,-3.3652215652539435e-5,-0.09070158298924502
+Hainmueller & Hopkins (2015),pre,Sudan,Once w/o authorization,-2.5339393727851113e-5,-0.06634151175586965
+Hainmueller & Hopkins (2015),pre,Somalia,Once w/o authorization,-1.3089045692562165e-5,-0.035172665858122086
+Hainmueller & Hopkins (2015),pre,Iraq,Once w/o authorization,-2.1233231074931455e-5,-0.055436255537105905
+Hainmueller & Hopkins (2015),pre,Waiter,Once w/o authorization,-1.127188418881203e-5,-0.03463645056348927
+Hainmueller & Hopkins (2015),pre,Child care provider,Once w/o authorization,-5.016486807148618e-6,-0.015427441713722366
+Hainmueller & Hopkins (2015),pre,Gardener,Once w/o authorization,-6.476170160796158e-6,-0.019241855756567894
+Hainmueller & Hopkins (2015),pre,Financial analyst,Once w/o authorization,2.2618898637628753e-5,0.0425686901334524
+Hainmueller & Hopkins (2015),pre,Construction worker,Once w/o authorization,-3.463398579721431e-6,-0.010268290904057764
+Hainmueller & Hopkins (2015),pre,Teacher,Once w/o authorization,3.6947616824881357e-6,0.010969941957896565
+Hainmueller & Hopkins (2015),pre,Computer programmer,Once w/o authorization,-3.6137499946481596e-5,-0.06905859856987068
+Hainmueller & Hopkins (2015),pre,Nurse,Once w/o authorization,3.0694371160610934e-5,0.0927905275147709
+Hainmueller & Hopkins (2015),pre,Research scientist,Once w/o authorization,-2.157542757663684e-5,-0.043978984641251856
+Hainmueller & Hopkins (2015),pre,Doctor,Once w/o authorization,-3.95768524693724e-5,-0.08085827331038527
+Hainmueller & Hopkins (2015),pre,1-2 years,Once w/o authorization,1.4764801409949013e-6,0.0066094248443078095
+Hainmueller & Hopkins (2015),pre,3-5 years,Once w/o authorization,-6.629558207398943e-6,-0.029295982812449644
+Hainmueller & Hopkins (2015),pre,5+ years,Once w/o authorization,-1.760519228625823e-5,-0.07990550081340271
+Hainmueller & Hopkins (2015),pre,Interviews with employer,Once w/o authorization,-6.807099976039802e-7,-0.002857136603527684
+Hainmueller & Hopkins (2015),pre,Will look for work,Once w/o authorization,3.1705965740533705e-6,0.012998415114411896
+Hainmueller & Hopkins (2015),pre,No plans to look for work,Once w/o authorization,-1.0404207114088337e-5,-0.04479923494832901
+Hainmueller & Hopkins (2015),pre,Seek better job,Once w/o authorization,5.947734857671262e-6,0.03274872395016532
+Hainmueller & Hopkins (2015),pre,Escape persecution,Once w/o authorization,-1.4814564189545142e-5,-0.04521016336203402
+Hainmueller & Hopkins (2015),pre,Once as tourist,Once w/o authorization,-1.1594511133863257e-4,-0.4575322748631076
+Hainmueller & Hopkins (2015),pre,Many times as tourist,Once w/o authorization,-1.2428206618350204e-4,-0.47088495668570923
+Hainmueller & Hopkins (2015),pre,Six months with family,Once w/o authorization,-1.24601894332414e-4,-0.4912129002124892
+Hainmueller & Hopkins (2015),pre,Once w/o authorization,Once w/o authorization,2.618583148577504e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Male,9.555567904395517e-5,1
+Hainmueller & Hopkins (2015),ycls,Male,4th grade,6.557043666787164e-6,0.03580216141046621
+Hainmueller & Hopkins (2015),ycls,4th grade,4th grade,3.5102751230570503e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,8th grade,-3.0171397182249205e-6,-0.01602949318867771
+Hainmueller & Hopkins (2015),ycls,4th grade,8th grade,1.6472294107111902e-4,0.45660023483430623
+Hainmueller & Hopkins (2015),ycls,8th grade,8th grade,3.7076160916802055e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,High school,2.518259760490003e-6,0.013546782554727537
+Hainmueller & Hopkins (2015),ycls,4th grade,High school,1.694483890516613e-4,0.4755878506801749
+Hainmueller & Hopkins (2015),ycls,8th grade,High school,1.6271289127103194e-4,0.4443635917031545
+Hainmueller & Hopkins (2015),ycls,High school,High school,3.6163647646657575e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Two-year college,1.3660268771714474e-5,0.07738900851176321
+Hainmueller & Hopkins (2015),ycls,4th grade,Two-year college,1.681904215559521e-4,0.4971403007907405
+Hainmueller & Hopkins (2015),ycls,8th grade,Two-year college,1.77611035017876e-4,0.5108234850556684
+Hainmueller & Hopkins (2015),ycls,High school,Two-year college,1.6190019146201422e-4,0.47147594273236737
+Hainmueller & Hopkins (2015),ycls,Two-year college,Two-year college,3.26064426791098e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,College degree,1.081560170517619e-5,0.060329411679293315
+Hainmueller & Hopkins (2015),ycls,4th grade,College degree,1.6846550475945919e-4,0.4902832604219303
+Hainmueller & Hopkins (2015),ycls,8th grade,College degree,1.8555526894779457e-4,0.5254514173290895
+Hainmueller & Hopkins (2015),ycls,High school,College degree,1.756110218958785e-4,0.5035264765431826
+Hainmueller & Hopkins (2015),ycls,Two-year college,College degree,2.089157141600306e-4,0.6308499220810593
+Hainmueller & Hopkins (2015),ycls,College degree,College degree,3.3634632570818266e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Graduate degree,2.4911416876335682e-6,0.013747642895483851
+Hainmueller & Hopkins (2015),ycls,4th grade,Graduate degree,1.793302115588066e-4,0.5163461549165219
+Hainmueller & Hopkins (2015),ycls,8th grade,Graduate degree,1.7681739056221808e-4,0.4953767989267997
+Hainmueller & Hopkins (2015),ycls,High school,Graduate degree,1.7223272021743265e-4,0.4885821664041517
+Hainmueller & Hopkins (2015),ycls,Two-year college,Graduate degree,2.0105836504055174e-4,0.6006597085809203
+Hainmueller & Hopkins (2015),ycls,College degree,Graduate degree,2.184977109002474e-4,0.6427049017256496
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Graduate degree,3.4362430207955343e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Broken English,9.859756531909585e-7,0.00750220589326636
+Hainmueller & Hopkins (2015),ycls,4th grade,Broken English,1.9120933903760596e-6,0.007590835177865936
+Hainmueller & Hopkins (2015),ycls,8th grade,Broken English,6.938795010404007e-6,0.02680326608485857
+Hainmueller & Hopkins (2015),ycls,High school,Broken English,-7.181544881394911e-6,-0.028088775295273365
+Hainmueller & Hopkins (2015),ycls,Two-year college,Broken English,-1.133924652927124e-5,-0.046707167060787806
+Hainmueller & Hopkins (2015),ycls,College degree,Broken English,-7.376133727597986e-6,-0.02991482574113724
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Broken English,-5.0741187171435436e-6,-0.020359622821471583
+Hainmueller & Hopkins (2015),ycls,Broken English,Broken English,1.8075816385168606e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Tried English but unable,3.573345988697673e-7,0.0026478607893349613
+Hainmueller & Hopkins (2015),ycls,4th grade,Tried English but unable,3.1834381881095615e-6,0.012307622718777654
+Hainmueller & Hopkins (2015),ycls,8th grade,Tried English but unable,1.3749189182358222e-5,0.051722325101015355
+Hainmueller & Hopkins (2015),ycls,High school,Tried English but unable,-1.08523946420484e-5,-0.04133688959734702
+Hainmueller & Hopkins (2015),ycls,Two-year college,Tried English but unable,-5.760816514661158e-7,-0.0023108973998698813
+Hainmueller & Hopkins (2015),ycls,College degree,Tried English but unable,7.312931350044156e-6,0.02888327823504968
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Tried English but unable,4.146767878758085e-6,0.01620377192329447
+Hainmueller & Hopkins (2015),ycls,Broken English,Tried English but unable,8.752602199941183e-5,0.47155956802526444
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Tried English but unable,1.9059141639061854e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Used interpreter,-3.542198266147896e-7,-0.0027032268585856067
+Hainmueller & Hopkins (2015),ycls,4th grade,Used interpreter,-8.959974783238672e-6,-0.035675830220580226
+Hainmueller & Hopkins (2015),ycls,8th grade,Used interpreter,-1.2566726890828836e-5,-0.04868696208861692
+Hainmueller & Hopkins (2015),ycls,High school,Used interpreter,-1.6916422941026943e-5,-0.06636059929086305
+Hainmueller & Hopkins (2015),ycls,Two-year college,Used interpreter,-5.587481741101467e-6,-0.02308353333920695
+Hainmueller & Hopkins (2015),ycls,College degree,Used interpreter,-4.071084729945716e-6,-0.016559784340081846
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Used interpreter,-7.876147382488057e-6,-0.031696388264476405
+Hainmueller & Hopkins (2015),ycls,Broken English,Used interpreter,9.303511605372992e-5,0.51622118376863
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Used interpreter,9.386669654852941e-5,0.5072216055787347
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Used interpreter,1.7969013772960345e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,France,1.147856075778565e-7,4.926898714012667e-4
+Hainmueller & Hopkins (2015),ycls,4th grade,France,-8.938945525176123e-6,-0.020018436784244153
+Hainmueller & Hopkins (2015),ycls,8th grade,France,-1.3916254663861896e-5,-0.03032420590174659
+Hainmueller & Hopkins (2015),ycls,High school,France,-1.3117698043726234e-6,-0.0028942494771744356
+Hainmueller & Hopkins (2015),ycls,Two-year college,France,1.4421834776579377e-5,0.033510681028672766
+Hainmueller & Hopkins (2015),ycls,College degree,France,2.4791742193936756e-6,0.005671894597478728
+Hainmueller & Hopkins (2015),ycls,Graduate degree,France,9.292207670314822e-6,0.021032525312444077
+Hainmueller & Hopkins (2015),ycls,Broken English,France,-1.6187232397877465e-5,-0.050517062588967335
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,France,1.037829512656272e-6,0.0031541968680271564
+Hainmueller & Hopkins (2015),ycls,Used interpreter,France,-1.006788763944807e-5,-0.03151306807918548
+Hainmueller & Hopkins (2015),ycls,France,France,5.68029777609346e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Mexico,-5.652675966617439e-6,-0.024174628285780368
+Hainmueller & Hopkins (2015),ycls,4th grade,Mexico,9.193388340515125e-7,0.002051346351609274
+Hainmueller & Hopkins (2015),ycls,8th grade,Mexico,-1.78713923606129e-5,-0.038801183841924984
+Hainmueller & Hopkins (2015),ycls,High school,Mexico,2.8556825995718943e-6,0.00627780449285579
+Hainmueller & Hopkins (2015),ycls,Two-year college,Mexico,1.2637853512412552e-5,0.029258736830605533
+Hainmueller & Hopkins (2015),ycls,College degree,Mexico,1.7994753262254105e-6,0.0041019136909223805
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Mexico,1.0012625648757222e-5,0.022580835633158245
+Hainmueller & Hopkins (2015),ycls,Broken English,Mexico,-2.7365451155494197e-6,-0.008509178178832434
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Mexico,1.6871769469169725e-5,0.05109082666211165
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Mexico,6.840188299719535e-6,0.02133240903265872
+Hainmueller & Hopkins (2015),ycls,France,Mexico,2.9994968729732293e-4,0.5261345571736533
+Hainmueller & Hopkins (2015),ycls,Mexico,Mexico,5.721792029201765e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Philippines,-3.6469144445061526e-6,-0.015596741360458174
+Hainmueller & Hopkins (2015),ycls,4th grade,Philippines,-1.9344655366781233e-6,-0.0043164524957858205
+Hainmueller & Hopkins (2015),ycls,8th grade,Philippines,-9.886027811187733e-6,-0.02146401659910407
+Hainmueller & Hopkins (2015),ycls,High school,Philippines,-6.173259395544595e-7,-0.0013571097115785957
+Hainmueller & Hopkins (2015),ycls,Two-year college,Philippines,2.2844128087486367e-5,0.052888277545441176
+Hainmueller & Hopkins (2015),ycls,College degree,Philippines,7.602307036031283e-6,0.017329602795164187
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Philippines,1.619840329026967e-5,0.03653144228845164
+Hainmueller & Hopkins (2015),ycls,Broken English,Philippines,-1.3952460677306713e-5,-0.043384879295249174
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Philippines,9.97872942614849e-6,0.030217610919144332
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Philippines,-1.8375874579263092e-5,-0.05730894902068884
+Hainmueller & Hopkins (2015),ycls,France,Philippines,2.975927770376033e-4,0.5220034596757406
+Hainmueller & Hopkins (2015),ycls,Mexico,Philippines,2.9442765912201163e-4,0.5145755166050598
+Hainmueller & Hopkins (2015),ycls,Philippines,Philippines,5.721724019510148e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Poland,-2.3062557836362092e-7,-0.0010041848379251375
+Hainmueller & Hopkins (2015),ycls,4th grade,Poland,-1.632755928458777e-5,-0.037092416680516015
+Hainmueller & Hopkins (2015),ycls,8th grade,Poland,-2.4141322346768183e-5,-0.053363967919816443
+Hainmueller & Hopkins (2015),ycls,High school,Poland,-1.592162719699619e-5,-0.03563573943886642
+Hainmueller & Hopkins (2015),ycls,Two-year college,Poland,-1.0796658212423047e-5,-0.025449079688632782
+Hainmueller & Hopkins (2015),ycls,College degree,Poland,-1.1088605667784161e-5,-0.025734636256610655
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Poland,-1.137269347831655e-5,-0.02611294399151313
+Hainmueller & Hopkins (2015),ycls,Broken English,Poland,-1.4052635691722122e-5,-0.044488039286471645
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Poland,1.840772128126483e-5,0.056752212819747495
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Poland,-3.46313577120025e-6,-0.01099617989289885
+Hainmueller & Hopkins (2015),ycls,France,Poland,2.7953695842728387e-4,0.4992155704354729
+Hainmueller & Hopkins (2015),ycls,Mexico,Poland,2.91247131974931e-4,0.5182389632028016
+Hainmueller & Hopkins (2015),ycls,Philippines,Poland,2.867774895161338e-4,0.5102888089824988
+Hainmueller & Hopkins (2015),ycls,Poland,Poland,5.519898891123148e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,India,-2.888547875677635e-6,-0.012581506866831307
+Hainmueller & Hopkins (2015),ycls,4th grade,India,1.868840381105548e-5,0.04247006951835428
+Hainmueller & Hopkins (2015),ycls,8th grade,India,-1.0357518046802902e-6,-0.002290285691822558
+Hainmueller & Hopkins (2015),ycls,High school,India,8.446478978324209e-6,0.018911280285608525
+Hainmueller & Hopkins (2015),ycls,Two-year college,India,9.103944443189569e-6,0.021466400561350293
+Hainmueller & Hopkins (2015),ycls,College degree,India,1.5580910517872775e-5,0.03617269195458739
+Hainmueller & Hopkins (2015),ycls,Graduate degree,India,1.891331113018975e-5,0.043441715987650356
+Hainmueller & Hopkins (2015),ycls,Broken English,India,-1.5863158477378861e-6,-0.005023680868501277
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,India,6.157628368605341e-6,0.018990795013905624
+Hainmueller & Hopkins (2015),ycls,Used interpreter,India,-7.869854514975517e-6,-0.024996886804390283
+Hainmueller & Hopkins (2015),ycls,France,India,2.98815962766985e-4,0.5338258283706911
+Hainmueller & Hopkins (2015),ycls,Mexico,India,2.886421298434744e-4,0.5137774355635791
+Hainmueller & Hopkins (2015),ycls,Philippines,India,2.952908227949549e-4,0.5256151048098856
+Hainmueller & Hopkins (2015),ycls,Poland,India,2.7420521385906524e-4,0.4969257335118193
+Hainmueller & Hopkins (2015),ycls,India,India,5.51616589899853e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,China,-6.948785877913756e-6,-0.03132855911330741
+Hainmueller & Hopkins (2015),ycls,4th grade,China,9.34325560004468e-6,0.02197796081708615
+Hainmueller & Hopkins (2015),ycls,8th grade,China,-2.5877407659021297e-6,-0.005922882695507398
+Hainmueller & Hopkins (2015),ycls,High school,China,1.2342618613577913e-5,0.028604274561930328
+Hainmueller & Hopkins (2015),ycls,Two-year college,China,1.8678537448022603e-5,0.04558803786286984
+Hainmueller & Hopkins (2015),ycls,College degree,China,1.3668942973198458e-5,0.03284742508614913
+Hainmueller & Hopkins (2015),ycls,Graduate degree,China,2.1431021307695783e-5,0.050951934287620335
+Hainmueller & Hopkins (2015),ycls,Broken English,China,-1.383728272063576e-5,-0.04535880423065736
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,China,5.090619933332551e-6,0.016250949773091095
+Hainmueller & Hopkins (2015),ycls,Used interpreter,China,-1.0039756051305797e-5,-0.033008119477383954
+Hainmueller & Hopkins (2015),ycls,France,China,3.036548927312833e-4,0.5615060949093783
+Hainmueller & Hopkins (2015),ycls,Mexico,China,3.0806672577898293e-4,0.5675949223813226
+Hainmueller & Hopkins (2015),ycls,Philippines,China,2.999941803628084e-4,0.552725014519849
+Hainmueller & Hopkins (2015),ycls,Poland,China,2.878428864747712e-4,0.5399451975859169
+Hainmueller & Hopkins (2015),ycls,India,China,2.9658804900402905e-4,0.556537881712927
+Hainmueller & Hopkins (2015),ycls,China,China,5.148497590888764e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Sudan,-2.2103076040427145e-6,-0.00975703370245213
+Hainmueller & Hopkins (2015),ycls,4th grade,Sudan,4.57740170972359e-6,0.01054245578406102
+Hainmueller & Hopkins (2015),ycls,8th grade,Sudan,-9.19302572634011e-6,-0.02060176529340847
+Hainmueller & Hopkins (2015),ycls,High school,Sudan,1.378569054127998e-5,0.03128136887819372
+Hainmueller & Hopkins (2015),ycls,Two-year college,Sudan,3.7382271231106766e-6,0.008933205258319064
+Hainmueller & Hopkins (2015),ycls,College degree,Sudan,-5.480806963867922e-6,-0.012895687528017365
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Sudan,1.4753753373012868e-6,0.00343442409915844
+Hainmueller & Hopkins (2015),ycls,Broken English,Sudan,-1.924659205467682e-5,-0.06177293261134409
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Sudan,-3.984353982934401e-6,-0.012453734009338123
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Sudan,-1.4146019720618081e-5,-0.04553711131030323
+Hainmueller & Hopkins (2015),ycls,France,Sudan,3.087879361451098e-4,0.559072476370691
+Hainmueller & Hopkins (2015),ycls,Mexico,Sudan,3.2732351108086195e-4,0.5904790664815311
+Hainmueller & Hopkins (2015),ycls,Philippines,Sudan,3.183616012574758e-4,0.5743155378940011
+Hainmueller & Hopkins (2015),ycls,Poland,Sudan,3.0256179010655035e-4,0.5557018703351116
+Hainmueller & Hopkins (2015),ycls,India,Sudan,3.024102017382549e-4,0.5556113606209491
+Hainmueller & Hopkins (2015),ycls,China,Sudan,3.3980104659381267e-4,0.6462161300035132
+Hainmueller & Hopkins (2015),ycls,Sudan,Sudan,5.370482704188627e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Somalia,-4.4525682195513157e-7,-0.0019854052474722285
+Hainmueller & Hopkins (2015),ycls,4th grade,Somalia,-4.503377207628108e-7,-0.0010476943022178161
+Hainmueller & Hopkins (2015),ycls,8th grade,Somalia,-2.7923041336569554e-6,-0.006320947377225473
+Hainmueller & Hopkins (2015),ycls,High school,Somalia,2.4510165446362126e-6,0.005617938271487044
+Hainmueller & Hopkins (2015),ycls,Two-year college,Somalia,2.0994133605297736e-5,0.05067725482568755
+Hainmueller & Hopkins (2015),ycls,College degree,Somalia,6.525089217380736e-6,0.015508148286434592
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Somalia,1.5799594409036653e-5,0.03715102818234619
+Hainmueller & Hopkins (2015),ycls,Broken English,Somalia,-1.1169763681057835e-5,-0.036212779399543336
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Somalia,8.618205540458773e-6,0.02721021752035073
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Somalia,-5.547093092678719e-6,-0.01803724350433677
+Hainmueller & Hopkins (2015),ycls,France,Somalia,2.988883993063202e-4,0.5466260723567049
+Hainmueller & Hopkins (2015),ycls,Mexico,Somalia,3.1985765814440345e-4,0.5828510104988267
+Hainmueller & Hopkins (2015),ycls,Philippines,Somalia,3.0870176642489836e-4,0.5625258650090321
+Hainmueller & Hopkins (2015),ycls,Poland,Somalia,2.9766954758357167e-4,0.5522499443158275
+Hainmueller & Hopkins (2015),ycls,India,Somalia,3.0645626606351793e-4,0.5687438072692512
+Hainmueller & Hopkins (2015),ycls,China,Somalia,3.358903829765344e-4,0.6452442563475057
+Hainmueller & Hopkins (2015),ycls,Sudan,Somalia,3.5233478315045556e-4,0.6626980509091664
+Hainmueller & Hopkins (2015),ycls,Somalia,Somalia,5.263399447231407e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Iraq,-7.024953526962687e-6,-0.03125882171187499
+Hainmueller & Hopkins (2015),ycls,4th grade,Iraq,-3.6841475104838385e-6,-0.00855310555960744
+Hainmueller & Hopkins (2015),ycls,8th grade,Iraq,-1.8113157181216184e-5,-0.04091703692764842
+Hainmueller & Hopkins (2015),ycls,High school,Iraq,-4.275463692842525e-6,-0.009779226557142636
+Hainmueller & Hopkins (2015),ycls,Two-year college,Iraq,2.22734279048891e-6,0.005365284425144574
+Hainmueller & Hopkins (2015),ycls,College degree,Iraq,-2.5229813604541125e-6,-0.005983814165763391
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Iraq,3.3999928408793052e-6,0.007977989614396644
+Hainmueller & Hopkins (2015),ycls,Broken English,Iraq,-1.2599558613168821e-5,-0.04076277766166418
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Iraq,-6.796606315813484e-7,-0.002141400231959065
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Iraq,-3.594360483824235e-6,-0.011663178158321236
+Hainmueller & Hopkins (2015),ycls,France,Iraq,3.212661324411784e-4,0.5863228138210356
+Hainmueller & Hopkins (2015),ycls,Mexico,Iraq,3.36973884952271e-4,0.6127560531255836
+Hainmueller & Hopkins (2015),ycls,Philippines,Iraq,3.063467495220174e-4,0.5570667316382115
+Hainmueller & Hopkins (2015),ycls,Poland,Iraq,2.94840545827935e-4,0.5458572017962923
+Hainmueller & Hopkins (2015),ycls,India,Iraq,2.9887499248833633e-4,0.5535136280042983
+Hainmueller & Hopkins (2015),ycls,China,Iraq,3.3392426617937627e-4,0.6401254921597956
+Hainmueller & Hopkins (2015),ycls,Sudan,Iraq,3.632763503388131e-4,0.6818484601691643
+Hainmueller & Hopkins (2015),ycls,Somalia,Iraq,3.5372067366593713e-4,0.6706326256493177
+Hainmueller & Hopkins (2015),ycls,Iraq,Iraq,5.28548933866608e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Waiter,-6.9881878668422736e-6,-0.035584162402795425
+Hainmueller & Hopkins (2015),ycls,4th grade,Waiter,-9.027675636085118e-6,-0.023984230854776804
+Hainmueller & Hopkins (2015),ycls,8th grade,Waiter,-1.798869240790074e-6,-0.004650210837134946
+Hainmueller & Hopkins (2015),ycls,High school,Waiter,8.74222852351541e-6,0.022882657888226687
+Hainmueller & Hopkins (2015),ycls,Two-year college,Waiter,3.0751271233975107e-6,0.00847679715837479
+Hainmueller & Hopkins (2015),ycls,College degree,Waiter,3.942890619826819e-6,0.010701429947700186
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Waiter,1.135055356408858e-5,0.03047863650505708
+Hainmueller & Hopkins (2015),ycls,Broken English,Waiter,-5.036285447039705e-6,-0.018645833590194102
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Waiter,-1.354309407938914e-5,-0.0488299920929898
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Waiter,7.692720647792513e-7,0.002856526572582312
+Hainmueller & Hopkins (2015),ycls,France,Waiter,1.6210816777410076e-5,0.03385632172435301
+Hainmueller & Hopkins (2015),ycls,Mexico,Waiter,2.456246046192963e-5,0.051112398578658236
+Hainmueller & Hopkins (2015),ycls,Philippines,Waiter,9.927961798979584e-6,0.020659369899236866
+Hainmueller & Hopkins (2015),ycls,Poland,Waiter,5.194905353977909e-6,0.011006075952364146
+Hainmueller & Hopkins (2015),ycls,India,Waiter,6.9493984580916244e-6,0.014728176544657504
+Hainmueller & Hopkins (2015),ycls,China,Waiter,1.3126378186277369e-6,0.0028795530441295234
+Hainmueller & Hopkins (2015),ycls,Sudan,Waiter,1.0353804375790695e-5,0.022238921477669486
+Hainmueller & Hopkins (2015),ycls,Somalia,Waiter,1.5380577171959025e-5,0.033370283420056754
+Hainmueller & Hopkins (2015),ycls,Iraq,Waiter,2.4264790467633335e-5,0.052535681724448766
+Hainmueller & Hopkins (2015),ycls,Waiter,Waiter,4.036074232406812e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Child care provider,8.348342687352473e-8,4.1282177622050737e-4
+Hainmueller & Hopkins (2015),ycls,4th grade,Child care provider,-3.0303396690214103e-6,-0.00781828170405158
+Hainmueller & Hopkins (2015),ycls,8th grade,Child care provider,3.616939646094349e-7,9.079971063991802e-4
+Hainmueller & Hopkins (2015),ycls,High school,Child care provider,9.039930605383331e-6,0.02297838828561178
+Hainmueller & Hopkins (2015),ycls,Two-year college,Child care provider,5.288402588710411e-6,0.014156744064914187
+Hainmueller & Hopkins (2015),ycls,College degree,Child care provider,9.529214904201776e-6,0.025116224665477093
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Child care provider,1.5292320647221982e-5,0.03987695993854162
+Hainmueller & Hopkins (2015),ycls,Broken English,Child care provider,1.547919878872383e-5,0.05565319461044245
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Child care provider,1.5218091273595392e-5,0.0532842794745125
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Child care provider,1.199353667321665e-5,0.043248965960828785
+Hainmueller & Hopkins (2015),ycls,France,Child care provider,7.3570390672445846e-6,0.014921349139030931
+Hainmueller & Hopkins (2015),ycls,Mexico,Child care provider,1.7618155243290248e-5,0.03560286766407001
+Hainmueller & Hopkins (2015),ycls,Philippines,Child care provider,1.229663227948097e-7,2.484925167099739e-4
+Hainmueller & Hopkins (2015),ycls,Poland,Child care provider,1.3745780813114927e-5,0.028280978707482644
+Hainmueller & Hopkins (2015),ycls,India,Child care provider,1.6026019270724873e-5,0.03298356413470401
+Hainmueller & Hopkins (2015),ycls,China,Child care provider,2.5507348594882603e-5,0.054339500537061054
+Hainmueller & Hopkins (2015),ycls,Sudan,Child care provider,1.9432983077796765e-6,0.004053436679351993
+Hainmueller & Hopkins (2015),ycls,Somalia,Child care provider,1.8871711179563776e-5,0.03976204365371779
+Hainmueller & Hopkins (2015),ycls,Iraq,Child care provider,1.8531595929224993e-5,0.0389637549429977
+Hainmueller & Hopkins (2015),ycls,Waiter,Child care provider,2.0774069609495738e-4,0.4998418227725951
+Hainmueller & Hopkins (2015),ycls,Child care provider,Child care provider,4.2797542959162034e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Gardener,-1.4618711511399199e-6,-0.007531869135762013
+Hainmueller & Hopkins (2015),ycls,4th grade,Gardener,3.3282301100450333e-6,0.008946737364022196
+Hainmueller & Hopkins (2015),ycls,8th grade,Gardener,-4.8600161569007e-6,-0.01271195232171769
+Hainmueller & Hopkins (2015),ycls,High school,Gardener,4.168987555990662e-6,0.01104120327811992
+Hainmueller & Hopkins (2015),ycls,Two-year college,Gardener,8.49612573069342e-6,0.023696878508866683
+Hainmueller & Hopkins (2015),ycls,College degree,Gardener,2.340969575374286e-6,0.0064287175766293905
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Gardener,8.772388481474828e-6,0.023834049777877436
+Hainmueller & Hopkins (2015),ycls,Broken English,Gardener,-2.711757396611545e-6,-0.010158364553691464
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Gardener,-9.88178423178136e-6,-0.03605002909300284
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Gardener,-4.658082410101675e-6,-0.01750116536600658
+Hainmueller & Hopkins (2015),ycls,France,Gardener,3.874484639495918e-6,0.008187481153862728
+Hainmueller & Hopkins (2015),ycls,Mexico,Gardener,2.00633076027686e-6,0.004224335655569416
+Hainmueller & Hopkins (2015),ycls,Philippines,Gardener,1.4471413257266609e-5,0.030469786703855962
+Hainmueller & Hopkins (2015),ycls,Poland,Gardener,-4.027023216904544e-6,-0.008632577649996363
+Hainmueller & Hopkins (2015),ycls,India,Gardener,4.830157577889389e-6,0.010357729411510147
+Hainmueller & Hopkins (2015),ycls,China,Gardener,5.654870594863807e-6,0.012551751589218074
+Hainmueller & Hopkins (2015),ycls,Sudan,Gardener,1.0789427176708457e-6,0.0023448423454558304
+Hainmueller & Hopkins (2015),ycls,Somalia,Gardener,3.91737682428825e-6,0.00859971593377229
+Hainmueller & Hopkins (2015),ycls,Iraq,Gardener,-1.258246615795928e-5,-0.027564180925009084
+Hainmueller & Hopkins (2015),ycls,Waiter,Gardener,-2.1029168321769524e-4,-0.5271867009501493
+Hainmueller & Hopkins (2015),ycls,Child care provider,Gardener,-2.123240695052196e-4,-0.5169061897204195
+Hainmueller & Hopkins (2015),ycls,Gardener,Gardener,3.9423588867602464e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Financial analyst,-2.631307467591244e-6,-0.010347736637988375
+Hainmueller & Hopkins (2015),ycls,4th grade,Financial analyst,1.2520160404697907e-5,0.025688653154767604
+Hainmueller & Hopkins (2015),ycls,8th grade,Financial analyst,-8.607289886314483e-6,-0.0171838736541621
+Hainmueller & Hopkins (2015),ycls,High school,Financial analyst,1.0442834981085651e-5,0.021109809827284855
+Hainmueller & Hopkins (2015),ycls,Two-year college,Financial analyst,-4.441089112960533e-5,-0.09454526807206398
+Hainmueller & Hopkins (2015),ycls,College degree,Financial analyst,-5.404991985276905e-5,-0.11329317047996465
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Financial analyst,-4.5595059173467124e-5,-0.09455355640805284
+Hainmueller & Hopkins (2015),ycls,Broken English,Financial analyst,-3.998192033943699e-6,-0.011431855048745245
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Financial analyst,-1.1743776374833863e-6,-0.003270078092908482
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Financial analyst,1.1506411988657477e-5,0.03299740744064057
+Hainmueller & Hopkins (2015),ycls,France,Financial analyst,-2.2367080341423165e-5,-0.03607661371535893
+Hainmueller & Hopkins (2015),ycls,Mexico,Financial analyst,2.370908718626423e-5,0.03810226732232668
+Hainmueller & Hopkins (2015),ycls,Philippines,Financial analyst,-7.1581901554293325e-6,-0.011503812594826539
+Hainmueller & Hopkins (2015),ycls,Poland,Financial analyst,-5.507385499486349e-6,-0.009011185616128554
+Hainmueller & Hopkins (2015),ycls,India,Financial analyst,-4.389318103654918e-6,-0.007184233130420788
+Hainmueller & Hopkins (2015),ycls,China,Financial analyst,-6.262029024593256e-6,-0.010609058384996612
+Hainmueller & Hopkins (2015),ycls,Sudan,Financial analyst,-2.7127193963516756e-5,-0.04499872739441782
+Hainmueller & Hopkins (2015),ycls,Somalia,Financial analyst,-6.673611441742289e-6,-0.011182264792171324
+Hainmueller & Hopkins (2015),ycls,Iraq,Financial analyst,-1.724888907677231e-6,-0.0028841679663026247
+Hainmueller & Hopkins (2015),ycls,Waiter,Financial analyst,1.800416992393733e-4,0.34450501684398155
+Hainmueller & Hopkins (2015),ycls,Child care provider,Financial analyst,1.983796182981511e-4,0.36862913077404946
+Hainmueller & Hopkins (2015),ycls,Gardener,Financial analyst,-2.087770059560498e-4,-0.40420958411014735
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Financial analyst,6.766996621852165e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Construction worker,-7.1705435805662e-6,-0.036845538513997196
+Hainmueller & Hopkins (2015),ycls,4th grade,Construction worker,3.4790808004128753e-6,0.009327280064016816
+Hainmueller & Hopkins (2015),ycls,8th grade,Construction worker,-3.094507174356782e-6,-0.00807244686160381
+Hainmueller & Hopkins (2015),ycls,High school,Construction worker,6.273453579193138e-6,0.016570348956246917
+Hainmueller & Hopkins (2015),ycls,Two-year college,Construction worker,1.0384770227737892e-5,0.028887254111455225
+Hainmueller & Hopkins (2015),ycls,College degree,Construction worker,6.743705004510457e-6,0.018469974703059354
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Construction worker,1.4048783311063572e-5,0.03806780699527107
+Hainmueller & Hopkins (2015),ycls,Broken English,Construction worker,5.714035903057177e-7,0.002134789629911363
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Construction worker,4.095240193453703e-6,0.014900086526482552
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Construction worker,1.266644734014371e-5,0.04746284656523031
+Hainmueller & Hopkins (2015),ycls,France,Construction worker,1.911787781031449e-5,0.04029166460277822
+Hainmueller & Hopkins (2015),ycls,Mexico,Construction worker,2.5972878761909998e-05,0.05454000008309153
+Hainmueller & Hopkins (2015),ycls,Philippines,Construction worker,1.263342150855404e-5,0.0265288615633929
+Hainmueller & Hopkins (2015),ycls,Poland,Construction worker,4.269487015636128e-6,0.009127907195449739
+Hainmueller & Hopkins (2015),ycls,India,Construction worker,-2.346985653115169e-6,-0.005019412124818207
+Hainmueller & Hopkins (2015),ycls,China,Construction worker,1.0693158219858436e-5,0.023671556533419045
+Hainmueller & Hopkins (2015),ycls,Sudan,Construction worker,2.953565496379438e-6,0.006401784121963761
+Hainmueller & Hopkins (2015),ycls,Somalia,Construction worker,3.649851580693054e-6,0.007991036592047201
+Hainmueller & Hopkins (2015),ycls,Iraq,Construction worker,2.16451454321504e-5,0.04729105337697631
+Hainmueller & Hopkins (2015),ycls,Waiter,Construction worker,1.9735772157338175e-4,0.49344145230465924
+Hainmueller & Hopkins (2015),ycls,Child care provider,Construction worker,2.020948510665337e-4,0.4906896647763491
+Hainmueller & Hopkins (2015),ycls,Gardener,Construction worker,-2.105665610513568e-4,-0.5326873775632484
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Construction worker,1.8462150843205028e-4,0.3564883940069671
+Hainmueller & Hopkins (2015),ycls,Construction worker,Construction worker,3.963490665015678e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Teacher,-1.2229776669300986e-6,-0.006237119147084423
+Hainmueller & Hopkins (2015),ycls,4th grade,Teacher,-1.5064207633794418e-5,-0.040083854819615725
+Hainmueller & Hopkins (2015),ycls,8th grade,Teacher,-2.1823223778404838e-5,-0.0565021914539176
+Hainmueller & Hopkins (2015),ycls,High school,Teacher,-8.343370714308654e-6,-0.021872538602782387
+Hainmueller & Hopkins (2015),ycls,Two-year college,Teacher,-6.1991259003756955e-6,-0.017114826940847063
+Hainmueller & Hopkins (2015),ycls,College degree,Teacher,-7.830898697377189e-6,-0.021286880766106384
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Teacher,-8.969546535494531e-6,-0.024122500140071043
+Hainmueller & Hopkins (2015),ycls,Broken English,Teacher,6.07378191412866e-7,0.002252184675418696
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Teacher,5.7514872020935004e-6,0.020769318893383126
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Teacher,9.474391227341372e-6,0.035235704481528574
+Hainmueller & Hopkins (2015),ycls,France,Teacher,1.0982446031718258e-5,0.022972448775471617
+Hainmueller & Hopkins (2015),ycls,Mexico,Teacher,2.5470290621852716e-5,0.0530837544733968
+Hainmueller & Hopkins (2015),ycls,Philippines,Teacher,1.4352828572413853e-5,0.029913539947541572
+Hainmueller & Hopkins (2015),ycls,Poland,Teacher,2.906147026614898e-5,0.061666001105841056
+Hainmueller & Hopkins (2015),ycls,India,Teacher,1.146706785784116e-6,0.0024340387533044587
+Hainmueller & Hopkins (2015),ycls,China,Teacher,2.379459035219992e-5,0.05227953800205869
+Hainmueller & Hopkins (2015),ycls,Sudan,Teacher,1.2174251089250368e-5,0.026189629773445453
+Hainmueller & Hopkins (2015),ycls,Somalia,Teacher,3.250676857518227e-5,0.07063735026847086
+Hainmueller & Hopkins (2015),ycls,Iraq,Teacher,2.587893342480794e-5,0.05611739961394327
+Hainmueller & Hopkins (2015),ycls,Waiter,Teacher,2.0443268243703182e-4,0.5072996003187246
+Hainmueller & Hopkins (2015),ycls,Child care provider,Teacher,2.2175090566138605e-4,0.5343794511083045
+Hainmueller & Hopkins (2015),ycls,Gardener,Teacher,-2.0243276969158754e-4,-0.5082723727950264
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Teacher,1.9299100032889617e-4,0.3698561486029183
+Hainmueller & Hopkins (2015),ycls,Construction worker,Teacher,1.9875601417660506e-4,0.49770857658810064
+Hainmueller & Hopkins (2015),ycls,Teacher,Teacher,4.023578407415739e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Computer programmer,-1.8339370413993984e-5,-0.07435986967963201
+Hainmueller & Hopkins (2015),ycls,4th grade,Computer programmer,1.3391416755609187e-5,0.028329466564678794
+Hainmueller & Hopkins (2015),ycls,8th grade,Computer programmer,1.753452000556466e-6,0.003609349617887428
+Hainmueller & Hopkins (2015),ycls,High school,Computer programmer,7.462926496387307e-6,0.015554480069020417
+Hainmueller & Hopkins (2015),ycls,Two-year college,Computer programmer,-5.43912108207144e-5,-0.11938766706797328
+Hainmueller & Hopkins (2015),ycls,College degree,Computer programmer,-6.577888740291654e-5,-0.14215941535406762
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Computer programmer,-4.570964196235198e-5,-0.09773459851761412
+Hainmueller & Hopkins (2015),ycls,Broken English,Computer programmer,1.6111008866306298e-5,0.04749591134063266
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Computer programmer,-4.657082694682569e-6,-0.01337041015477939
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Computer programmer,4.747518692039364e-6,0.014037410867757366
+Hainmueller & Hopkins (2015),ycls,France,Computer programmer,9.096104276826185e-6,0.015126983318187827
+Hainmueller & Hopkins (2015),ycls,Mexico,Computer programmer,1.9250485544534948e-5,0.03189760699613627
+Hainmueller & Hopkins (2015),ycls,Philippines,Computer programmer,-9.585322770640289e-6,-0.015882751375591395
+Hainmueller & Hopkins (2015),ycls,Poland,Computer programmer,1.0695703204537376e-5,0.018043726305261194
+Hainmueller & Hopkins (2015),ycls,India,Computer programmer,5.62550292377035e-6,0.009493473540596434
+Hainmueller & Hopkins (2015),ycls,China,Computer programmer,-1.4430811707408232e-5,-0.025207684367044417
+Hainmueller & Hopkins (2015),ycls,Sudan,Computer programmer,4.105373345113026e-6,0.007021476493421335
+Hainmueller & Hopkins (2015),ycls,Somalia,Computer programmer,1.2234899207407318e-5,0.021137308198272243
+Hainmueller & Hopkins (2015),ycls,Iraq,Computer programmer,2.0335579728946947e-5,0.0350587482948516
+Hainmueller & Hopkins (2015),ycls,Waiter,Computer programmer,1.907703593717543e-4,0.3763689386197779
+Hainmueller & Hopkins (2015),ycls,Child care provider,Computer programmer,2.0335679210781908e-4,0.3896114515327065
+Hainmueller & Hopkins (2015),ycls,Gardener,Computer programmer,-2.0594887424269545e-4,-0.4111154450498048
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Computer programmer,2.2784842486200894e-4,0.34716065564255966
+Hainmueller & Hopkins (2015),ycls,Construction worker,Computer programmer,1.9042626344808878e-4,0.3791144823964793
+Hainmueller & Hopkins (2015),ycls,Teacher,Computer programmer,2.033678839023719e-4,0.4018450143152551
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Computer programmer,6.365537804670755e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Nurse,7.117373026742335e-6,0.0362905780124917
+Hainmueller & Hopkins (2015),ycls,4th grade,Nurse,8.166114298323062e-6,0.0217243747064507
+Hainmueller & Hopkins (2015),ycls,8th grade,Nurse,-5.915306577591961e-6,-0.015312012949378954
+Hainmueller & Hopkins (2015),ycls,High school,Nurse,4.5540080652264804e-8,1.1936035166823541e-4
+Hainmueller & Hopkins (2015),ycls,Two-year college,Nurse,6.7130344390529625e-6,0.018529750591922266
+Hainmueller & Hopkins (2015),ycls,College degree,Nurse,3.956420329903687e-6,0.010752550470921185
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Nurse,4.199097562963863e-6,0.011290584845621753
+Hainmueller & Hopkins (2015),ycls,Broken English,Nurse,2.5159311633565064e-6,0.009327219618653902
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Nurse,-1.1169695088110912e-5,-0.04032664182244694
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Nurse,1.1189794454899215e-5,0.041606616233198335
+Hainmueller & Hopkins (2015),ycls,France,Nurse,2.6872446512028228e-5,0.0561984146516423
+Hainmueller & Hopkins (2015),ycls,Mexico,Nurse,1.3705129584841218e-5,0.028557456298509774
+Hainmueller & Hopkins (2015),ycls,Philippines,Nurse,1.1033541288882939e-5,0.02299078923940886
+Hainmueller & Hopkins (2015),ycls,Poland,Nurse,6.348705359850655e-6,0.013468586493330124
+Hainmueller & Hopkins (2015),ycls,India,Nurse,1.1609260218012577e-5,0.024637026754991135
+Hainmueller & Hopkins (2015),ycls,China,Nurse,1.1322871588272732e-5,0.02487245958960442
+Hainmueller & Hopkins (2015),ycls,Sudan,Nurse,1.8666265455132086e-5,0.04014700807710347
+Hainmueller & Hopkins (2015),ycls,Somalia,Nurse,1.5300168159665103e-5,0.03324033925580075
+Hainmueller & Hopkins (2015),ycls,Iraq,Nurse,2.113978584999214e-5,0.04583111169389895
+Hainmueller & Hopkins (2015),ycls,Waiter,Nurse,1.986893789952544e-4,0.49294389070644135
+Hainmueller & Hopkins (2015),ycls,Child care provider,Nurse,1.985961165719723e-4,0.478479948244097
+Hainmueller & Hopkins (2015),ycls,Gardener,Nurse,-1.9137011138000118e-4,-0.4803949572343969
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Nurse,1.770720371639546e-4,0.3392769948774369
+Hainmueller & Hopkins (2015),ycls,Construction worker,Nurse,1.9622753180555558e-4,0.4912736039872263
+Hainmueller & Hopkins (2015),ycls,Teacher,Nurse,2.031393903620743e-4,0.5047662616631557
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Nurse,2.0004209725848064e-4,0.3951902825314315
+Hainmueller & Hopkins (2015),ycls,Nurse,Nurse,4.025271537000249e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Research scientist,3.1429862907878925e-6,0.01226603611484288
+Hainmueller & Hopkins (2015),ycls,4th grade,Research scientist,-8.051209417832515e-6,-0.016393834589914735
+Hainmueller & Hopkins (2015),ycls,8th grade,Research scientist,-1.694572198184596e-5,-0.03357397027572386
+Hainmueller & Hopkins (2015),ycls,High school,Research scientist,-4.774861691941226e-6,-0.009578878964393231
+Hainmueller & Hopkins (2015),ycls,Two-year college,Research scientist,-6.840244288224589e-5,-0.14451399459393027
+Hainmueller & Hopkins (2015),ycls,College degree,Research scientist,-8.058389307454595e-5,-0.1676273597732905
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Research scientist,-6.513128665768471e-5,-0.13404102067015936
+Hainmueller & Hopkins (2015),ycls,Broken English,Research scientist,-5.085352443651009e-7,-0.0014429859439854167
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Research scientist,-1.9547721431437434e-6,-0.00540174994896672
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Research scientist,5.964812690278045e-6,0.01697558280548565
+Hainmueller & Hopkins (2015),ycls,France,Research scientist,3.737938846129286e-5,0.05983243038706661
+Hainmueller & Hopkins (2015),ycls,Mexico,Research scientist,2.2843360238578914e-5,0.036432079275933005
+Hainmueller & Hopkins (2015),ycls,Philippines,Research scientist,2.07263257307719e-6,0.003305589115983586
+Hainmueller & Hopkins (2015),ycls,Poland,Research scientist,-1.28050535406148e-5,-0.020792458396431814
+Hainmueller & Hopkins (2015),ycls,India,Research scientist,-1.673867091494399e-5,-0.02718894244993219
+Hainmueller & Hopkins (2015),ycls,China,Research scientist,8.388821605061392e-6,0.01410427301025891
+Hainmueller & Hopkins (2015),ycls,Sudan,Research scientist,9.085307380006555e-6,0.014956258678709174
+Hainmueller & Hopkins (2015),ycls,Somalia,Research scientist,4.628147276684953e-6,0.00769598139647892
+Hainmueller & Hopkins (2015),ycls,Iraq,Research scientist,1.932815909958102e-5,0.03207287525728794
+Hainmueller & Hopkins (2015),ycls,Waiter,Research scientist,1.7420165600917395e-4,0.3307978745470565
+Hainmueller & Hopkins (2015),ycls,Child care provider,Research scientist,1.8640482378691164e-4,0.3437460627237169
+Hainmueller & Hopkins (2015),ycls,Gardener,Research scientist,-1.849612863963329e-4,-0.355379819606543
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Research scientist,2.0624483123342385e-4,0.3024649792932301
+Hainmueller & Hopkins (2015),ycls,Construction worker,Research scientist,1.765534233339373e-4,0.3383196531562506
+Hainmueller & Hopkins (2015),ycls,Teacher,Research scientist,1.8799052559091974e-4,0.3575359625144165
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Research scientist,2.2367266279361509e-4,0.33820915627754927
+Hainmueller & Hopkins (2015),ycls,Nurse,Research scientist,1.8825266231144825e-4,0.3579592088132344
+Hainmueller & Hopkins (2015),ycls,Research scientist,Research scientist,6.871000691580149e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Doctor,-3.937119511244332e-6,-0.014927552432719588
+Hainmueller & Hopkins (2015),ycls,4th grade,Doctor,8.097513798625616e-6,0.01601840896601686
+Hainmueller & Hopkins (2015),ycls,8th grade,Doctor,5.828277653856311e-8,1.1218404949098811e-4
+Hainmueller & Hopkins (2015),ycls,High school,Doctor,2.634123452128387e-6,0.005133792004200269
+Hainmueller & Hopkins (2015),ycls,Two-year college,Doctor,-4.404725994734491e-5,-0.09040770524837066
+Hainmueller & Hopkins (2015),ycls,College degree,Doctor,-6.469698240657949e-5,-0.13074615916042467
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Doctor,-4.6981875156454293e-5,-0.09393483350528571
+Hainmueller & Hopkins (2015),ycls,Broken English,Doctor,3.918344115583739e-6,0.010801694051050888
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Doctor,-5.195055416508374e-7,-0.001394687070149501
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Doctor,2.871951264021261e-6,0.007940597887375746
+Hainmueller & Hopkins (2015),ycls,France,Doctor,-5.3361258829553135e-6,-0.008298102090485978
+Hainmueller & Hopkins (2015),ycls,Mexico,Doctor,-2.551843561334233e-5,-0.039539053739789415
+Hainmueller & Hopkins (2015),ycls,Philippines,Doctor,-3.1642549519422214e-5,-0.0490282366980689
+Hainmueller & Hopkins (2015),ycls,Poland,Doctor,-1.2461831027085548e-5,-0.019658689158918448
+Hainmueller & Hopkins (2015),ycls,India,Doctor,-6.424958122061329e-6,-0.010138878076532
+Hainmueller & Hopkins (2015),ycls,China,Doctor,-2.1951120494005914e-5,-0.03585541021868987
+Hainmueller & Hopkins (2015),ycls,Sudan,Doctor,-1.4001094455869088e-5,-0.02239203597567727
+Hainmueller & Hopkins (2015),ycls,Somalia,Doctor,9.683544176425086e-7,0.0015643698301639748
+Hainmueller & Hopkins (2015),ycls,Iraq,Doctor,-1.1535460964741545e-5,-0.01859647421012118
+Hainmueller & Hopkins (2015),ycls,Waiter,Doctor,1.9279897705808637e-4,0.3556832482318712
+Hainmueller & Hopkins (2015),ycls,Child care provider,Doctor,2.1683405272391527e-4,0.3884689642027395
+Hainmueller & Hopkins (2015),ycls,Gardener,Doctor,-1.9249758619699472e-4,-0.3593233734876503
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Doctor,2.2811106476082626e-4,0.32500244685917784
+Hainmueller & Hopkins (2015),ycls,Construction worker,Doctor,1.9308026662240844e-4,0.35944895790323056
+Hainmueller & Hopkins (2015),ycls,Teacher,Doctor,2.1287944652906434e-4,0.39333786561869677
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Doctor,2.5761351113566983e-4,0.37843329995294084
+Hainmueller & Hopkins (2015),ycls,Nurse,Doctor,2.1506695780483244e-4,0.3972961527637388
+Hainmueller & Hopkins (2015),ycls,Research scientist,Doctor,2.3495922762121267e-4,0.33221617112745633
+Hainmueller & Hopkins (2015),ycls,Doctor,Doctor,7.279867625489953e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,1-2 years,2.7998795381615806e-6,0.020857563957747672
+Hainmueller & Hopkins (2015),ycls,4th grade,1-2 years,-3.34000204882422e-6,-0.012981612576568753
+Hainmueller & Hopkins (2015),ycls,8th grade,1-2 years,-7.128797839532808e-6,-0.02696009440779226
+Hainmueller & Hopkins (2015),ycls,High school,1-2 years,2.8569949620532083e-7,0.0010940214795066652
+Hainmueller & Hopkins (2015),ycls,Two-year college,1-2 years,-7.101690475985324e-7,-0.0028639307892858465
+Hainmueller & Hopkins (2015),ycls,College degree,1-2 years,-1.5132203204599753e-5,-0.060084342016794134
+Hainmueller & Hopkins (2015),ycls,Graduate degree,1-2 years,-2.3513658198952285e-6,-0.009236995973625262
+Hainmueller & Hopkins (2015),ycls,Broken English,1-2 years,3.494918766823878e-6,0.018929564130080706
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,1-2 years,6.5124849035284595e-6,0.03435164584124784
+Hainmueller & Hopkins (2015),ycls,Used interpreter,1-2 years,1.6633363882402061e-6,0.00903588003924997
+Hainmueller & Hopkins (2015),ycls,France,1-2 years,4.476228363397795e-6,0.013676632333893327
+Hainmueller & Hopkins (2015),ycls,Mexico,1-2 years,1.7429076217410664e-5,0.05305921540364577
+Hainmueller & Hopkins (2015),ycls,Philippines,1-2 years,4.148824818073771e-6,0.012630313576099589
+Hainmueller & Hopkins (2015),ycls,Poland,1-2 years,5.817051296068958e-6,0.0180297548204391
+Hainmueller & Hopkins (2015),ycls,India,1-2 years,1.132380148803933e-5,0.03510961576364309
+Hainmueller & Hopkins (2015),ycls,China,1-2 years,9.241579527324777e-6,0.02965913201014421
+Hainmueller & Hopkins (2015),ycls,Sudan,1-2 years,7.743769208491826e-6,0.024333144137973755
+Hainmueller & Hopkins (2015),ycls,Somalia,1-2 years,3.847310514678886e-6,0.012211712270144582
+Hainmueller & Hopkins (2015),ycls,Iraq,1-2 years,1.0650462590814473e-5,0.03373481707172581
+Hainmueller & Hopkins (2015),ycls,Waiter,1-2 years,-1.3821393070190163e-5,-0.05009850132626356
+Hainmueller & Hopkins (2015),ycls,Child care provider,1-2 years,-6.8751098521477016e-6,-0.024200409363084867
+Hainmueller & Hopkins (2015),ycls,Gardener,1-2 years,1.162021450819731e-6,0.004261755746684921
+Hainmueller & Hopkins (2015),ycls,Financial analyst,1-2 years,1.7262359889201918e-6,0.0048323087588491645
+Hainmueller & Hopkins (2015),ycls,Construction worker,1-2 years,-1.6715252552497587e-5,-0.06114015167359903
+Hainmueller & Hopkins (2015),ycls,Teacher,1-2 years,1.2635756264668995e-6,0.0045871980867501294
+Hainmueller & Hopkins (2015),ycls,Computer programmer,1-2 years,-9.060409244653199e-6,-0.02615066591619295
+Hainmueller & Hopkins (2015),ycls,Nurse,1-2 years,-1.0344132495478147e-5,-0.03754472886262266
+Hainmueller & Hopkins (2015),ycls,Research scientist,1-2 years,-3.8318009084528e-6,-0.010644994190189015
+Hainmueller & Hopkins (2015),ycls,Doctor,1-2 years,-1.547183935078786e-6,-0.0041757327430906495
+Hainmueller & Hopkins (2015),ycls,1-2 years,1-2 years,1.8857973554094358e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,3-5 years,9.369580400238852e-7,0.0071767330370428
+Hainmueller & Hopkins (2015),ycls,4th grade,3-5 years,1.5428724399559793e-6,0.006165869717675992
+Hainmueller & Hopkins (2015),ycls,8th grade,3-5 years,5.201905078244285e-6,0.020227860258995332
+Hainmueller & Hopkins (2015),ycls,High school,3-5 years,-1.6676427631171158e-6,-0.0065660140749964945
+Hainmueller & Hopkins (2015),ycls,Two-year college,3-5 years,1.0045922249940824e-5,0.041655562481512455
+Hainmueller & Hopkins (2015),ycls,College degree,3-5 years,-1.937008648253409e-6,-0.007908117557017284
+Hainmueller & Hopkins (2015),ycls,Graduate degree,3-5 years,3.7389296817497765e-6,0.015102201580103091
+Hainmueller & Hopkins (2015),ycls,Broken English,3-5 years,8.747819833470876e-6,0.04871758708245988
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,3-5 years,1.0784557339054935e-5,0.05849052988938528
+Hainmueller & Hopkins (2015),ycls,Used interpreter,3-5 years,8.857281615647892e-6,0.04947356807800967
+Hainmueller & Hopkins (2015),ycls,France,3-5 years,9.185963817957967e-6,0.028858521660258214
+Hainmueller & Hopkins (2015),ycls,Mexico,3-5 years,9.835283890907066e-6,0.030786177338227035
+Hainmueller & Hopkins (2015),ycls,Philippines,3-5 years,1.9167493844847622e-6,0.0059998000887989495
+Hainmueller & Hopkins (2015),ycls,Poland,3-5 years,1.0805065023480216e-6,0.0034434733336585113
+Hainmueller & Hopkins (2015),ycls,India,3-5 years,1.0672913363165178e-5,0.0340250855070059
+Hainmueller & Hopkins (2015),ycls,China,3-5 years,-8.93811162852905e-6,-0.02949445788372249
+Hainmueller & Hopkins (2015),ycls,Sudan,3-5 years,-1.7405397242148321e-6,-0.005623570955719663
+Hainmueller & Hopkins (2015),ycls,Somalia,3-5 years,2.9061661576297213e-6,0.009484668941284413
+Hainmueller & Hopkins (2015),ycls,Iraq,3-5 years,1.1639650240215279e-5,0.037908118591134
+Hainmueller & Hopkins (2015),ycls,Waiter,3-5 years,5.794445802417796e-6,0.02159569738751673
+Hainmueller & Hopkins (2015),ycls,Child care provider,3-5 years,1.7046888792936726e-6,0.006169793242185871
+Hainmueller & Hopkins (2015),ycls,Gardener,3-5 years,-6.944704388532139e-6,-0.026188497725658465
+Hainmueller & Hopkins (2015),ycls,Financial analyst,3-5 years,-9.395836728602067e-6,-0.027044090611280963
+Hainmueller & Hopkins (2015),ycls,Construction worker,3-5 years,-1.1410048602240402e-5,-0.04291246629115073
+Hainmueller & Hopkins (2015),ycls,Teacher,3-5 years,4.38092342431579e-6,0.016352882958717237
+Hainmueller & Hopkins (2015),ycls,Computer programmer,3-5 years,1.1649274794404968e-5,0.034571342112541835
+Hainmueller & Hopkins (2015),ycls,Nurse,3-5 years,-5.823992286726865e-6,-0.021734922737847523
+Hainmueller & Hopkins (2015),ycls,Research scientist,3-5 years,5.555613330182138e-6,0.015869268780960864
+Hainmueller & Hopkins (2015),ycls,Doctor,3-5 years,6.988655711862863e-6,0.019393973845384604
+Hainmueller & Hopkins (2015),ycls,1-2 years,3-5 years,9.169482958930923e-5,0.4999565210092929
+Hainmueller & Hopkins (2015),ycls,3-5 years,3-5 years,1.783734443223345e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,5+ years,-4.3451221847197435e-6,-0.03298862321455437
+Hainmueller & Hopkins (2015),ycls,4th grade,5+ years,6.615467190247712e-7,0.002620477231026426
+Hainmueller & Hopkins (2015),ycls,8th grade,5+ years,1.2868992610714723e-6,0.004960067892827381
+Hainmueller & Hopkins (2015),ycls,High school,5+ years,1.1920929731023498e-5,0.04652265186390646
+Hainmueller & Hopkins (2015),ycls,Two-year college,5+ years,6.036544951521879e-6,0.02481002361028015
+Hainmueller & Hopkins (2015),ycls,College degree,5+ years,-4.586172552704258e-6,-0.018558697618543892
+Hainmueller & Hopkins (2015),ycls,Graduate degree,5+ years,2.539416217739632e-6,0.010166756036121286
+Hainmueller & Hopkins (2015),ycls,Broken English,5+ years,1.07255685414213e-5,0.059205466962600026
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,5+ years,1.181116201674415e-5,0.06349381275343699
+Hainmueller & Hopkins (2015),ycls,Used interpreter,5+ years,1.0971954912108325e-5,0.060745252588623025
+Hainmueller & Hopkins (2015),ycls,France,5+ years,8.254736245299968e-6,0.025704437145716644
+Hainmueller & Hopkins (2015),ycls,Mexico,5+ years,1.3486330330784264e-5,0.04184255614725322
+Hainmueller & Hopkins (2015),ycls,Philippines,5+ years,1.274727593537232e-6,0.003954980827899086
+Hainmueller & Hopkins (2015),ycls,Poland,5+ years,1.4130337773304864e-5,0.04463519442206973
+Hainmueller & Hopkins (2015),ycls,India,5+ years,1.41600924601513e-5,0.04474431650516253
+Hainmueller & Hopkins (2015),ycls,China,5+ years,5.907977066517394e-6,0.019323642433839112
+Hainmueller & Hopkins (2015),ycls,Sudan,5+ years,9.909688507220093e-6,0.03173538644404519
+Hainmueller & Hopkins (2015),ycls,Somalia,5+ years,6.196898048777598e-6,0.02004618041786199
+Hainmueller & Hopkins (2015),ycls,Iraq,5+ years,1.1604958352191739e-5,0.03746204096417633
+Hainmueller & Hopkins (2015),ycls,Waiter,5+ years,3.0490012777808706e-6,0.01126337341478692
+Hainmueller & Hopkins (2015),ycls,Child care provider,5+ years,5.002052557142448e-6,0.017944414029749528
+Hainmueller & Hopkins (2015),ycls,Gardener,5+ years,-9.654854710905543e-6,-0.03608760936357284
+Hainmueller & Hopkins (2015),ycls,Financial analyst,5+ years,1.2403005497627266e-5,0.03538501672020138
+Hainmueller & Hopkins (2015),ycls,Construction worker,5+ years,-9.051003546176283e-7,-0.0033740247500227893
+Hainmueller & Hopkins (2015),ycls,Teacher,5+ years,8.586678662964492e-6,0.03176943016147543
+Hainmueller & Hopkins (2015),ycls,Computer programmer,5+ years,2.2792867028913852e-5,0.06704584285556629
+Hainmueller & Hopkins (2015),ycls,Nurse,5+ years,9.633940226023497e-6,0.03563664452687371
+Hainmueller & Hopkins (2015),ycls,Research scientist,5+ years,-5.406728855592656e-6,-0.015307879791248384
+Hainmueller & Hopkins (2015),ycls,Doctor,5+ years,1.2774078952344725e-5,0.03513648423228069
+Hainmueller & Hopkins (2015),ycls,1-2 years,5+ years,9.179479672256551e-5,0.49609060458974646
+Hainmueller & Hopkins (2015),ycls,3-5 years,5+ years,8.752110346525605e-5,0.4863379212706476
+Hainmueller & Hopkins (2015),ycls,5+ years,5+ years,1.8155955198544962e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Interviews with employer,-4.3851592792285635e-6,-0.032029738477950646
+Hainmueller & Hopkins (2015),ycls,4th grade,Interviews with employer,-5.065134251366731e-6,-0.019302637478802617
+Hainmueller & Hopkins (2015),ycls,8th grade,Interviews with employer,7.1577584943887685e-6,0.026541528721306825
+Hainmueller & Hopkins (2015),ycls,High school,Interviews with employer,-5.351663464595126e-6,-0.02009319284361014
+Hainmueller & Hopkins (2015),ycls,Two-year college,Interviews with employer,6.550103159093385e-6,0.025899578798312915
+Hainmueller & Hopkins (2015),ycls,College degree,Interviews with employer,-1.8951532136656202e-6,-0.007378146155236043
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Interviews with employer,6.6336816225761875e-6,0.025551062268668375
+Hainmueller & Hopkins (2015),ycls,Broken English,Interviews with employer,5.622223868514374e-6,0.02985763781988627
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Interviews with employer,1.3315184386049047e-5,0.06886392743630398
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Interviews with employer,6.247139264532748e-6,0.03327479115911438
+Hainmueller & Hopkins (2015),ycls,France,Interviews with employer,8.317085642306034e-6,0.024916204893014
+Hainmueller & Hopkins (2015),ycls,Mexico,Interviews with employer,1.9527916922929034e-5,0.05828893981234527
+Hainmueller & Hopkins (2015),ycls,Philippines,Interviews with employer,-9.30144267966752e-6,-0.02776407011754627
+Hainmueller & Hopkins (2015),ycls,Poland,Interviews with employer,-2.268083740574617e-8,-6.892706648877889e-5
+Hainmueller & Hopkins (2015),ycls,India,Interviews with employer,1.4416368189945813e-5,0.043826165820145785
+Hainmueller & Hopkins (2015),ycls,China,Interviews with employer,2.1415493664876943e-5,0.06738823858472741
+Hainmueller & Hopkins (2015),ycls,Sudan,Interviews with employer,3.488173999725325e-6,0.010747012427851066
+Hainmueller & Hopkins (2015),ycls,Somalia,Interviews with employer,5.32577345080168e-6,0.01657470451284089
+Hainmueller & Hopkins (2015),ycls,Iraq,Interviews with employer,1.7500747523862073e-5,0.05435134183721019
+Hainmueller & Hopkins (2015),ycls,Waiter,Interviews with employer,8.539322548962597e-6,0.03034870171133008
+Hainmueller & Hopkins (2015),ycls,Child care provider,Interviews with employer,-7.112828429351273e-7,-0.002454873888071753
+Hainmueller & Hopkins (2015),ycls,Gardener,Interviews with employer,-6.618733739090636e-6,-0.023800884869061106
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Interviews with employer,-2.481390989714647e-6,-0.006810727317474394
+Hainmueller & Hopkins (2015),ycls,Construction worker,Interviews with employer,9.70367478011226e-6,0.03480114912363928
+Hainmueller & Hopkins (2015),ycls,Teacher,Interviews with employer,-8.940239140311297e-7,-0.0031822857420577746
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Interviews with employer,1.6676999599935524e-7,4.719507049074906e-4
+Hainmueller & Hopkins (2015),ycls,Nurse,Interviews with employer,-5.681146762924137e-6,-0.02021783691988877
+Hainmueller & Hopkins (2015),ycls,Research scientist,Interviews with employer,-2.89238516425581e-6,-0.007878479344956281
+Hainmueller & Hopkins (2015),ycls,Doctor,Interviews with employer,1.0635339947227036e-5,0.02814400547988586
+Hainmueller & Hopkins (2015),ycls,1-2 years,Interviews with employer,5.392954938454038e-6,0.02803984134263722
+Hainmueller & Hopkins (2015),ycls,3-5 years,Interviews with employer,-7.609814264682156e-6,-0.04068227482576751
+Hainmueller & Hopkins (2015),ycls,5+ years,Interviews with employer,-1.320855272414852e-6,-0.006999096066788101
+Hainmueller & Hopkins (2015),ycls,Interviews with employer,Interviews with employer,1.96158646749483e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Will look for work,-3.816208507946257e-6,-0.028451104915165434
+Hainmueller & Hopkins (2015),ycls,4th grade,Will look for work,-7.786162151561478e-6,-0.030286435226414783
+Hainmueller & Hopkins (2015),ycls,8th grade,Will look for work,2.8719618518489853e-6,0.010869925835013896
+Hainmueller & Hopkins (2015),ycls,High school,Will look for work,-9.919602514131902e-6,-0.03801486466106387
+Hainmueller & Hopkins (2015),ycls,Two-year college,Will look for work,6.348850013850367e-6,0.025623511751645258
+Hainmueller & Hopkins (2015),ycls,College degree,Will look for work,-5.707924927237406e-6,-0.022681940237915674
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Will look for work,1.719479979909312e-6,0.006760058924213339
+Hainmueller & Hopkins (2015),ycls,Broken English,Will look for work,1.3271354955725478e-5,0.0719385363778661
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Will look for work,1.4795307244785318e-5,0.07810298147024641
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Will look for work,1.1286635422156607e-5,0.06136174043831936
+Hainmueller & Hopkins (2015),ycls,France,Will look for work,1.029980351364728e-5,0.03149478743336251
+Hainmueller & Hopkins (2015),ycls,Mexico,Will look for work,1.3842236567426619e-5,0.042173100051006204
+Hainmueller & Hopkins (2015),ycls,Philippines,Will look for work,-5.916563505493723e-7,-0.001802608316796932
+Hainmueller & Hopkins (2015),ycls,Poland,Will look for work,-4.0187321967825005e-6,-0.012465761059094306
+Hainmueller & Hopkins (2015),ycls,India,Will look for work,1.2759121644469316e-5,0.03959108571350277
+Hainmueller & Hopkins (2015),ycls,China,Will look for work,1.10784069146975e-5,0.035582163360895015
+Hainmueller & Hopkins (2015),ycls,Sudan,Will look for work,-2.886154957633829e-6,-0.009076288182001594
+Hainmueller & Hopkins (2015),ycls,Somalia,Will look for work,4.711104430870717e-6,0.014965280427824293
+Hainmueller & Hopkins (2015),ycls,Iraq,Will look for work,1.1496216343753487e-5,0.03644245454167068
+Hainmueller & Hopkins (2015),ycls,Waiter,Will look for work,3.9201204037030665e-6,0.014220508519536717
+Hainmueller & Hopkins (2015),ycls,Child care provider,Will look for work,-4.277493182678808e-6,-0.015068679679362044
+Hainmueller & Hopkins (2015),ycls,Gardener,Will look for work,-5.918901279187509e-7,-0.0021724926267302357
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Will look for work,2.419795301734432e-6,0.006779160911976642
+Hainmueller & Hopkins (2015),ycls,Construction worker,Will look for work,-2.9006057891912795e-6,-0.010618057744034208
+Hainmueller & Hopkins (2015),ycls,Teacher,Will look for work,-1.0164176930438338e-6,-0.0036928466646512607
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Will look for work,-4.313811246353958e-6,-0.012460597871895417
+Hainmueller & Hopkins (2015),ycls,Nurse,Will look for work,-5.093269686700562e-6,-0.01850096470260109
+Hainmueller & Hopkins (2015),ycls,Research scientist,Will look for work,-5.326874345932168e-6,-0.014810091768456357
+Hainmueller & Hopkins (2015),ycls,Doctor,Will look for work,1.307254725290781e-5,0.03530967924313845
+Hainmueller & Hopkins (2015),ycls,1-2 years,Will look for work,4.63473019806965e-6,0.02459643921930145
+Hainmueller & Hopkins (2015),ycls,3-5 years,Will look for work,-5.058975403025997e-6,-0.027605318476179478
+Hainmueller & Hopkins (2015),ycls,5+ years,Will look for work,-6.023458048937963e-6,-0.0325785410820821
+Hainmueller & Hopkins (2015),ycls,Interviews with employer,Will look for work,9.39607778409583e-5,0.48892041105841627
+Hainmueller & Hopkins (2015),ycls,Will look for work,Will look for work,1.8828226473357874e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,No plans to look for work,-3.136515518788425e-6,-0.022338239036794348
+Hainmueller & Hopkins (2015),ycls,4th grade,No plans to look for work,-3.047656279558126e-6,-0.01132465946396583
+Hainmueller & Hopkins (2015),ycls,8th grade,No plans to look for work,5.119032745563576e-6,0.01850845951156788
+Hainmueller & Hopkins (2015),ycls,High school,No plans to look for work,-1.1957327858478362e-5,-0.04377516256360363
+Hainmueller & Hopkins (2015),ycls,Two-year college,No plans to look for work,1.915054493646781e-6,0.007383447158143645
+Hainmueller & Hopkins (2015),ycls,College degree,No plans to look for work,4.247653065638739e-6,0.0161244696318326
+Hainmueller & Hopkins (2015),ycls,Graduate degree,No plans to look for work,9.456477877925152e-6,0.035515441701429416
+Hainmueller & Hopkins (2015),ycls,Broken English,No plans to look for work,1.099070984065293e-5,0.056912351049423715
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,No plans to look for work,1.724477622527154e-5,0.08696322542811759
+Hainmueller & Hopkins (2015),ycls,Used interpreter,No plans to look for work,1.3065446647080953e-5,0.06785656712340365
+Hainmueller & Hopkins (2015),ycls,France,No plans to look for work,1.2284791319333966e-5,0.03588491953515301
+Hainmueller & Hopkins (2015),ycls,Mexico,No plans to look for work,8.902293238770462e-6,0.025909892212523333
+Hainmueller & Hopkins (2015),ycls,Philippines,No plans to look for work,-3.3013742051929628e-6,-0.009608620596668185
+Hainmueller & Hopkins (2015),ycls,Poland,No plans to look for work,-4.65753197850873e-6,-0.013801301034569594
+Hainmueller & Hopkins (2015),ycls,India,No plans to look for work,2.2320197747052052e-6,0.006616207589610075
+Hainmueller & Hopkins (2015),ycls,China,No plans to look for work,5.140684788194233e-6,0.01577286052010591
+Hainmueller & Hopkins (2015),ycls,Sudan,No plans to look for work,-1.454801424507935e-6,-0.004370456492960423
+Hainmueller & Hopkins (2015),ycls,Somalia,No plans to look for work,-9.66336965928702e-7,-0.002932413246910577
+Hainmueller & Hopkins (2015),ycls,Iraq,No plans to look for work,7.045593376018923e-6,0.021335593054749535
+Hainmueller & Hopkins (2015),ycls,Waiter,No plans to look for work,4.903624915866928e-6,0.016992896616707075
+Hainmueller & Hopkins (2015),ycls,Child care provider,No plans to look for work,-3.4575082403874975e-7,-0.0011635459808600002
+Hainmueller & Hopkins (2015),ycls,Gardener,No plans to look for work,-1.1402415177187817e-5,-0.03998052718320806
+Hainmueller & Hopkins (2015),ycls,Financial analyst,No plans to look for work,-8.495467777666e-6,-0.022736261829977886
+Hainmueller & Hopkins (2015),ycls,Construction worker,No plans to look for work,8.807686957624165e-6,0.030800140350820616
+Hainmueller & Hopkins (2015),ycls,Teacher,No plans to look for work,1.9476038526012145e-06,0.006759648842312516
+Hainmueller & Hopkins (2015),ycls,Computer programmer,No plans to look for work,-6.897805531741512e-6,-0.019033696504940766
+Hainmueller & Hopkins (2015),ycls,Nurse,No plans to look for work,-8.067834957045562e-6,-0.027995559982051735
+Hainmueller & Hopkins (2015),ycls,Research scientist,No plans to look for work,-2.748530226611274e-6,-0.007299956397135106
+Hainmueller & Hopkins (2015),ycls,Doctor,No plans to look for work,1.6056103473468136e-5,0.04142935404066325
+Hainmueller & Hopkins (2015),ycls,1-2 years,No plans to look for work,7.717839610425431e-7,0.003912712903325631
+Hainmueller & Hopkins (2015),ycls,3-5 years,No plans to look for work,-5.458144197338378e-7,-0.0028451793668583126
+Hainmueller & Hopkins (2015),ycls,5+ years,No plans to look for work,1.0059357114452683e-6,0.005197451193079409
+Hainmueller & Hopkins (2015),ycls,Interviews with employer,No plans to look for work,1.0698779511085481e-4,0.5318145973065616
+Hainmueller & Hopkins (2015),ycls,Will look for work,No plans to look for work,1.0268595892301857e-4,0.5209980539229583
+Hainmueller & Hopkins (2015),ycls,No plans to look for work,No plans to look for work,2.063196110712769e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Seek better job,2.2041371463237115e-6,0.021700852219301788
+Hainmueller & Hopkins (2015),ycls,4th grade,Seek better job,-4.584845583293718e-6,-0.023551607900697935
+Hainmueller & Hopkins (2015),ycls,8th grade,Seek better job,1.1126048839939701e-5,0.055610911053780035
+Hainmueller & Hopkins (2015),ycls,High school,Seek better job,2.809315765244922e-6,0.014217749853304006
+Hainmueller & Hopkins (2015),ycls,Two-year college,Seek better job,-1.2653164829603074e-6,-0.006743942868752693
+Hainmueller & Hopkins (2015),ycls,College degree,Seek better job,-2.0119323044703003e-6,-0.010558116438450657
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Seek better job,-3.0847781228282916e-6,-0.016015792152274503
+Hainmueller & Hopkins (2015),ycls,Broken English,Seek better job,9.488528884548251e-8,6.792292042615037e-4
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Seek better job,5.749053704326213e-6,0.04007846908461783
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Seek better job,-2.9132691746584e-6,-0.020916302782341863
+Hainmueller & Hopkins (2015),ycls,France,Seek better job,-8.34604392845768e-6,-0.03370245533897335
+Hainmueller & Hopkins (2015),ycls,Mexico,Seek better job,-7.325894009696755e-6,-0.029475489356458943
+Hainmueller & Hopkins (2015),ycls,Philippines,Seek better job,-1.2356572497582697e-8,-4.97165513482506e-5
+Hainmueller & Hopkins (2015),ycls,Poland,Seek better job,6.376549899970918e-6,0.02612080929435816
+Hainmueller & Hopkins (2015),ycls,India,Seek better job,-6.533258078580244e-6,-0.026771800607718232
+Hainmueller & Hopkins (2015),ycls,China,Seek better job,6.08097701314476e-6,0.025792861849485992
+Hainmueller & Hopkins (2015),ycls,Sudan,Seek better job,-7.460791190108202e-6,-0.030984511348395947
+Hainmueller & Hopkins (2015),ycls,Somalia,Seek better job,4.909477550327489e-6,0.020595319819731322
+Hainmueller & Hopkins (2015),ycls,Iraq,Seek better job,-7.902097108041867e-6,-0.03308005241393217
+Hainmueller & Hopkins (2015),ycls,Waiter,Seek better job,-1.4320985669507153e-8,-6.860563125368935e-5
+Hainmueller & Hopkins (2015),ycls,Child care provider,Seek better job,8.11259182473412e-6,0.037741280801908424
+Hainmueller & Hopkins (2015),ycls,Gardener,Seek better job,-4.464186551264155e-6,-0.021638675962811566
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Seek better job,-7.521003819495818e-6,-0.027825581986201667
+Hainmueller & Hopkins (2015),ycls,Construction worker,Seek better job,-1.8918680312924826e-6,-0.009145729367027221
+Hainmueller & Hopkins (2015),ycls,Teacher,Seek better job,3.76186559052601e-6,0.018049428990003974
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Seek better job,2.7760189246092897e-6,0.010589398666075832
+Hainmueller & Hopkins (2015),ycls,Nurse,Seek better job,-4.0975493209902744e-7,-0.001965590415390565
+Hainmueller & Hopkins (2015),ycls,Research scientist,Seek better job,8.830679446675858e-6,0.032422802530146885
+Hainmueller & Hopkins (2015),ycls,Doctor,Seek better job,7.3111486804365e-6,0.026078962022061326
+Hainmueller & Hopkins (2015),ycls,1-2 years,Seek better job,-3.606286210449229e-6,-0.025274298318249396
+Hainmueller & Hopkins (2015),ycls,3-5 years,Seek better job,5.990436090236718e-6,0.04316778521929427
+Hainmueller & Hopkins (2015),ycls,5+ years,Seek better job,1.2721333588215425e-6,0.009086351163791827
+Hainmueller & Hopkins (2015),ycls,Interviews with employer,Seek better job,4.906236921788768e-6,0.033714072410040506
+Hainmueller & Hopkins (2015),ycls,Will look for work,Seek better job,4.039271753887806e-6,0.02833118845874231
+Hainmueller & Hopkins (2015),ycls,No plans to look for work,Seek better job,9.708666171657786e-7,0.006505126409085628
+Hainmueller & Hopkins (2015),ycls,Seek better job,Seek better job,1.0796106140143513e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Escape persecution,-2.270274756504302e-6,-0.014906238052088072
+Hainmueller & Hopkins (2015),ycls,4th grade,Escape persecution,4.803023145280015e-6,0.016453639788374712
+Hainmueller & Hopkins (2015),ycls,8th grade,Escape persecution,-6.697049101249619e-6,-0.02232307343035073
+Hainmueller & Hopkins (2015),ycls,High school,Escape persecution,-4.468166287822535e-6,-0.015080338738679576
+Hainmueller & Hopkins (2015),ycls,Two-year college,Escape persecution,-3.969350791235596e-6,-0.014108656342988817
+Hainmueller & Hopkins (2015),ycls,College degree,Escape persecution,-3.95454580952799e-6,-0.013839523926904658
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Escape persecution,-7.61096881679012e-6,-0.02635214012430253
+Hainmueller & Hopkins (2015),ycls,Broken English,Escape persecution,-3.356872339644393e-6,-0.016025210721689602
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Escape persecution,-1.1303222905763695e-5,-0.05254949022832039
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Escape persecution,1.6824706348112342e-7,8.055699475239274e-4
+Hainmueller & Hopkins (2015),ycls,France,Escape persecution,1.655878960805266e-6,0.004459240754052763
+Hainmueller & Hopkins (2015),ycls,Mexico,Escape persecution,7.530399482756887e-6,0.02020551227107334
+Hainmueller & Hopkins (2015),ycls,Philippines,Escape persecution,5.7172743130620475e-6,0.015340639378181765
+Hainmueller & Hopkins (2015),ycls,Poland,Escape persecution,2.592976484895887e-5,0.07083548973646667
+Hainmueller & Hopkins (2015),ycls,India,Escape persecution,8.525495825899744e-6,0.023298012314699783
+Hainmueller & Hopkins (2015),ycls,China,Escape persecution,6.914679580681429e-5,0.19559136931846077
+Hainmueller & Hopkins (2015),ycls,Sudan,Escape persecution,8.68830514435072e-5,0.2406280703143647
+Hainmueller & Hopkins (2015),ycls,Somalia,Escape persecution,7.027140651791458e-5,0.1965908791953281
+Hainmueller & Hopkins (2015),ycls,Iraq,Escape persecution,7.369589798490538e-5,0.20573993508796345
+Hainmueller & Hopkins (2015),ycls,Waiter,Escape persecution,-2.9187122576818115e-6,-0.009324586741806997
+Hainmueller & Hopkins (2015),ycls,Child care provider,Escape persecution,-6.616320596934084e-7,-0.002052697751890934
+Hainmueller & Hopkins (2015),ycls,Gardener,Escape persecution,5.512786881549403e-6,0.01782013578153173
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Escape persecution,8.991832810205356e-6,0.022185444133776367
+Hainmueller & Hopkins (2015),ycls,Construction worker,Escape persecution,-8.052727644363976e-6,-0.025961033342273412
+Hainmueller & Hopkins (2015),ycls,Teacher,Escape persecution,1.3464432991143935e-5,0.04308238315524919
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Escape persecution,1.5993732955149144e-5,0.04068648516001124
+Hainmueller & Hopkins (2015),ycls,Nurse,Escape persecution,1.0195372968347258e-5,0.032615452678496
+Hainmueller & Hopkins (2015),ycls,Research scientist,Escape persecution,-9.652799402100834e-6,-0.023635302708723764
+Hainmueller & Hopkins (2015),ycls,Doctor,Escape persecution,1.93844061228129e-6,0.004611143554430975
+Hainmueller & Hopkins (2015),ycls,1-2 years,Escape persecution,9.9369629300046e-7,0.004644340391984676
+Hainmueller & Hopkins (2015),ycls,3-5 years,Escape persecution,-7.507633638476703e-6,-0.03607911335898111
+Hainmueller & Hopkins (2015),ycls,5+ years,Escape persecution,-4.3428540423780176e-6,-0.02068633560958476
+Hainmueller & Hopkins (2015),ycls,Interviews with employer,Escape persecution,-4.422564784431491e-6,-0.02026694827088227
+Hainmueller & Hopkins (2015),ycls,Will look for work,Escape persecution,2.1703470760371706e-6,0.010151783979056505
+Hainmueller & Hopkins (2015),ycls,No plans to look for work,Escape persecution,-6.364163747419341e-6,-0.028437340234098666
+Hainmueller & Hopkins (2015),ycls,Seek better job,Escape persecution,-5.117346428186198e-5,-0.31610337259987314
+Hainmueller & Hopkins (2015),ycls,Escape persecution,Escape persecution,2.427527911585213e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Once as tourist,4.01924473810216e-6,0.02732323628346312
+Hainmueller & Hopkins (2015),ycls,4th grade,Once as tourist,1.1703037471883109e-6,0.004150916095964314
+Hainmueller & Hopkins (2015),ycls,8th grade,Once as tourist,1.1206573685342831e-5,0.038675987330282074
+Hainmueller & Hopkins (2015),ycls,High school,Once as tourist,6.380838359252572e-6,0.0222975715404275
+Hainmueller & Hopkins (2015),ycls,Two-year college,Once as tourist,3.203347444526681e-7,0.0011788763991910111
+Hainmueller & Hopkins (2015),ycls,College degree,Once as tourist,3.475085045197164e-6,0.012591806205528721
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Once as tourist,5.002139935930974e-7,0.00179320457870325
+Hainmueller & Hopkins (2015),ycls,Broken English,Once as tourist,-1.533645875553239e-6,-0.007580399039300226
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Once as tourist,-1.0765445390993319e-5,-0.05181986425076963
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Once as tourist,2.935726044998351e-6,0.014553563410617414
+Hainmueller & Hopkins (2015),ycls,France,Once as tourist,-9.281599800039854e-6,-0.025879341686156875
+Hainmueller & Hopkins (2015),ycls,Mexico,Once as tourist,-3.6311211109402434e-6,-0.010087664682160458
+Hainmueller & Hopkins (2015),ycls,Philippines,Once as tourist,-2.0177961017280864e-5,-0.05605698851704306
+Hainmueller & Hopkins (2015),ycls,Poland,Once as tourist,-4.676521665343645e-6,-0.013227364664462846
+Hainmueller & Hopkins (2015),ycls,India,Once as tourist,7.762343324425665e-6,0.02196292230989475
+Hainmueller & Hopkins (2015),ycls,China,Once as tourist,1.7259466953436206e-5,0.05054789320037137
+Hainmueller & Hopkins (2015),ycls,Sudan,Once as tourist,4.692807769730463e-6,0.013456807535428047
+Hainmueller & Hopkins (2015),ycls,Somalia,Once as tourist,-1.6774308328770339e-6,-0.004858781773974755
+Hainmueller & Hopkins (2015),ycls,Iraq,Once as tourist,1.2429338054016603e-5,0.035927031687817766
+Hainmueller & Hopkins (2015),ycls,Waiter,Once as tourist,-9.76591479698706e-7,-0.0032303478890724196
+Hainmueller & Hopkins (2015),ycls,Child care provider,Once as tourist,1.6248453266351764e-5,0.052193755261841196
+Hainmueller & Hopkins (2015),ycls,Gardener,Once as tourist,-1.606986732399017e-5,-0.0537836348911758
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Once as tourist,1.61609108809283e-5,0.04128419236307391
+Hainmueller & Hopkins (2015),ycls,Construction worker,Once as tourist,5.36929640220364e-6,0.01792232698934049
+Hainmueller & Hopkins (2015),ycls,Teacher,Once as tourist,1.1923541666732313e-6,0.003950162635602554
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Once as tourist,1.082482271343152e-5,0.028511441741277593
+Hainmueller & Hopkins (2015),ycls,Nurse,Once as tourist,1.956510094593039e-5,0.06480379496283042
+Hainmueller & Hopkins (2015),ycls,Research scientist,Once as tourist,1.2628656864750875e-5,0.03201570756729781
+Hainmueller & Hopkins (2015),ycls,Doctor,Once as tourist,9.91259137382242e-6,0.0244141382731502
+Hainmueller & Hopkins (2015),ycls,1-2 years,Once as tourist,-6.256791314958338e-7,-0.0030277505821678504
+Hainmueller & Hopkins (2015),ycls,3-5 years,Once as tourist,4.934597956929921e-6,0.024552889699223215
+Hainmueller & Hopkins (2015),ycls,5+ years,Once as tourist,-1.3178332867752458e-6,-0.006499304120893447
+Hainmueller & Hopkins (2015),ycls,Interviews with employer,Once as tourist,4.626104890500013e-6,0.0219496543003828
+Hainmueller & Hopkins (2015),ycls,Will look for work,Once as tourist,4.693419070860105e-6,0.022730059070447145
+Hainmueller & Hopkins (2015),ycls,No plans to look for work,Once as tourist,1.1261070258791089e-5,0.05209851569886291
+Hainmueller & Hopkins (2015),ycls,Seek better job,Once as tourist,-3.5121416337541934e-7,-0.002246230841627493
+Hainmueller & Hopkins (2015),ycls,Escape persecution,Once as tourist,1.0855013791804216e-5,0.04629821005388734
+Hainmueller & Hopkins (2015),ycls,Once as tourist,Once as tourist,2.2644781008760502e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Many times as tourist,-2.2043965008892114e-6,-0.015236308214312426
+Hainmueller & Hopkins (2015),ycls,4th grade,Many times as tourist,-3.658473275135723e-6,-0.013193122553066556
+Hainmueller & Hopkins (2015),ycls,8th grade,Many times as tourist,5.381163294920392e-6,0.01888196028923483
+Hainmueller & Hopkins (2015),ycls,High school,Many times as tourist,1.241495372980989e-5,0.04410900677520093
+Hainmueller & Hopkins (2015),ycls,Two-year college,Many times as tourist,4.656940348137377e-6,0.017424777960859117
+Hainmueller & Hopkins (2015),ycls,College degree,Many times as tourist,-2.899804234023542e-6,-0.010683009723875318
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Many times as tourist,-3.96475671080153e-7,-0.0014450833441012941
+Hainmueller & Hopkins (2015),ycls,Broken English,Many times as tourist,3.471599970688667e-6,0.017446125947194142
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Many times as tourist,-1.8944814210200068e-6,-0.009271648736982828
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Many times as tourist,8.769162175035035e-6,0.044199185783381605
+Hainmueller & Hopkins (2015),ycls,France,Many times as tourist,7.980067207670244e-6,0.02262243168053125
+Hainmueller & Hopkins (2015),ycls,Mexico,Many times as tourist,-1.291316984104419e-5,-0.03647414471498056
+Hainmueller & Hopkins (2015),ycls,Philippines,Many times as tourist,-2.0734306004027342e-5,-0.058565834851201835
+Hainmueller & Hopkins (2015),ycls,Poland,Many times as tourist,-8.60487633511368e-6,-0.024745564177819552
+Hainmueller & Hopkins (2015),ycls,India,Many times as tourist,-8.431532402397484e-6,-0.02425527158243538
+Hainmueller & Hopkins (2015),ycls,China,Many times as tourist,9.59196767847761e-6,0.028561810781495608
+Hainmueller & Hopkins (2015),ycls,Sudan,Many times as tourist,-6.7637701531609125e-6,-0.019719707452001883
+Hainmueller & Hopkins (2015),ycls,Somalia,Many times as tourist,-3.2395526465491406e-6,-0.009540478667873347
+Hainmueller & Hopkins (2015),ycls,Iraq,Many times as tourist,-3.6137920230629286e-6,-0.010620350314354932
+Hainmueller & Hopkins (2015),ycls,Waiter,Many times as tourist,-1.920631344442069e-6,-0.006459259423882157
+Hainmueller & Hopkins (2015),ycls,Child care provider,Many times as tourist,1.4559724478154652e-5,0.047551259680527584
+Hainmueller & Hopkins (2015),ycls,Gardener,Many times as tourist,-1.2490356318092405e-5,-0.042502554924446344
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Many times as tourist,5.867465294734954e-7,0.0015239504186859495
+Hainmueller & Hopkins (2015),ycls,Construction worker,Many times as tourist,9.380579688879914e-6,0.031835307219292536
+Hainmueller & Hopkins (2015),ycls,Teacher,Many times as tourist,1.2494177489729068e-5,0.0420842628707519
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Many times as tourist,-4.037052993427517e-6,-0.010810983073684393
+Hainmueller & Hopkins (2015),ycls,Nurse,Many times as tourist,7.775380255615357e-6,0.02618438236058944
+Hainmueller & Hopkins (2015),ycls,Research scientist,Many times as tourist,2.3046129211063702e-5,0.059402713554933706
+Hainmueller & Hopkins (2015),ycls,Doctor,Many times as tourist,1.1177349588164093e-5,0.02798951551588452
+Hainmueller & Hopkins (2015),ycls,1-2 years,Many times as tourist,-3.624479300318342e-6,-0.017832671137046764
+Hainmueller & Hopkins (2015),ycls,3-5 years,Many times as tourist,2.324710780255418e-6,0.011760400672781024
+Hainmueller & Hopkins (2015),ycls,5+ years,Many times as tourist,-6.497446197105256e-6,-0.03258002616009016
+Hainmueller & Hopkins (2015),ycls,Interviews with employer,Many times as tourist,1.8114495932985263e-6,0.008738578926181198
+Hainmueller & Hopkins (2015),ycls,Will look for work,Many times as tourist,6.681004929972719e-6,0.03289693020337161
+Hainmueller & Hopkins (2015),ycls,No plans to look for work,Many times as tourist,8.328969801294433e-6,0.039177734624206866
+Hainmueller & Hopkins (2015),ycls,Seek better job,Many times as tourist,5.970990045101126e-7,0.0038826752046052463
+Hainmueller & Hopkins (2015),ycls,Escape persecution,Many times as tourist,8.293314311095566e-6,0.03596369427080522
+Hainmueller & Hopkins (2015),ycls,Once as tourist,Many times as tourist,1.1645848450133696e-4,0.522884008185178
+Hainmueller & Hopkins (2015),ycls,Many times as tourist,Many times as tourist,2.1906017189941187e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Six months with family,4.257848557297582e-6,0.029558411104328924
+Hainmueller & Hopkins (2015),ycls,4th grade,Six months with family,1.0934581714360195e-7,3.9605064277320636e-4
+Hainmueller & Hopkins (2015),ycls,8th grade,Six months with family,5.7200238105351555e-6,0.020159027792583932
+Hainmueller & Hopkins (2015),ycls,High school,Six months with family,-2.699190924887566e-6,-0.009632003166773971
+Hainmueller & Hopkins (2015),ycls,Two-year college,Six months with family,5.450781840691675e-6,0.020484540022128187
+Hainmueller & Hopkins (2015),ycls,College degree,Six months with family,3.260933677943257e-6,0.012066123006582375
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Six months with family,2.1409556522933296e-6,0.00783763189185693
+Hainmueller & Hopkins (2015),ycls,Broken English,Six months with family,4.6711140749160476e-6,0.023577113767168673
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Six months with family,-8.516214356506936e-6,-0.041861428243982764
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Six months with family,4.264407411573845e-6,0.021588163316666166
+Hainmueller & Hopkins (2015),ycls,France,Six months with family,-1.9420895543133665e-5,-0.05529715999684508
+Hainmueller & Hopkins (2015),ycls,Mexico,Six months with family,-2.159225876812109e-5,-0.06125635744242946
+Hainmueller & Hopkins (2015),ycls,Philippines,Six months with family,-2.3693562311716926e-5,-0.06721806937075729
+Hainmueller & Hopkins (2015),ycls,Poland,Six months with family,-1.8227261658396796e-5,-0.05264716537141899
+Hainmueller & Hopkins (2015),ycls,India,Six months with family,-1.4154437798155025e-5,-0.040897154377734994
+Hainmueller & Hopkins (2015),ycls,China,Six months with family,-5.295735174770492e-6,-0.015838174674124187
+Hainmueller & Hopkins (2015),ycls,Sudan,Six months with family,-1.4779133766234707e-5,-0.04327742824860798
+Hainmueller & Hopkins (2015),ycls,Somalia,Six months with family,-9.037361379953865e-6,-0.02673176347712701
+Hainmueller & Hopkins (2015),ycls,Iraq,Six months with family,-6.500984414243156e-6,-0.019189146144482697
+Hainmueller & Hopkins (2015),ycls,Waiter,Six months with family,2.4359744755065857e-6,0.008228341103110454
+Hainmueller & Hopkins (2015),ycls,Child care provider,Six months with family,1.369319939606621e-5,0.04491740316217415
+Hainmueller & Hopkins (2015),ycls,Gardener,Six months with family,-1.6875236584995017e-5,-0.057675440192380134
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Six months with family,2.1236609468599264e-5,0.055399561473081206
+Hainmueller & Hopkins (2015),ycls,Construction worker,Six months with family,-1.9850257895977697e-6,-0.0067662238223774
+Hainmueller & Hopkins (2015),ycls,Teacher,Six months with family,1.3936059689134655e-5,0.04714687256039739
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Six months with family,-1.30185360181329e-5,-0.035015773493398246
+Hainmueller & Hopkins (2015),ycls,Nurse,Six months with family,7.332810797214406e-6,0.02480230331902297
+Hainmueller & Hopkins (2015),ycls,Research scientist,Six months with family,6.852097803133759e-6,0.01773914498438457
+Hainmueller & Hopkins (2015),ycls,Doctor,Six months with family,8.931571054701317e-6,0.022463904420021615
+Hainmueller & Hopkins (2015),ycls,1-2 years,Six months with family,-4.677961073444712e-6,-0.023116826773270545
+Hainmueller & Hopkins (2015),ycls,3-5 years,Six months with family,1.4768658317597032e-6,0.007504038782129715
+Hainmueller & Hopkins (2015),ycls,5+ years,Six months with family,-4.245617250110248e-6,-0.021382102847291015
+Hainmueller & Hopkins (2015),ycls,Interviews with employer,Six months with family,5.911171187823212e-6,0.028641049938956196
+Hainmueller & Hopkins (2015),ycls,Will look for work,Six months with family,5.8286493582412825e-6,0.02882586504809988
+Hainmueller & Hopkins (2015),ycls,No plans to look for work,Six months with family,1.058752202665977e-5,0.050019943613171865
+Hainmueller & Hopkins (2015),ycls,Seek better job,Six months with family,-8.965393296178785e-6,-0.05855377498428006
+Hainmueller & Hopkins (2015),ycls,Escape persecution,Six months with family,9.296126974804085e-6,0.040489187068366544
+Hainmueller & Hopkins (2015),ycls,Once as tourist,Six months with family,1.0751985213785507e-4,0.48486822253068806
+Hainmueller & Hopkins (2015),ycls,Many times as tourist,Six months with family,1.144608694189884e-4,0.5248007590425458
+Hainmueller & Hopkins (2015),ycls,Six months with family,Six months with family,2.1715095698069246e-4,1
+Hainmueller & Hopkins (2015),ycls,Male,Once w/o authorization,-1.2647794891487044e-6,-0.008214970293070903
+Hainmueller & Hopkins (2015),ycls,4th grade,Once w/o authorization,8.114509270746817e-6,0.027498633789586443
+Hainmueller & Hopkins (2015),ycls,8th grade,Once w/o authorization,4.440339247664379e-7,0.001464158886061307
+Hainmueller & Hopkins (2015),ycls,High school,Once w/o authorization,3.88734524582508e-7,0.0012978856581065045
+Hainmueller & Hopkins (2015),ycls,Two-year college,Once w/o authorization,1.1589285315347319e-5,0.040749696582852685
+Hainmueller & Hopkins (2015),ycls,College degree,Once w/o authorization,2.4939783941052573e-6,0.008634133862997138
+Hainmueller & Hopkins (2015),ycls,Graduate degree,Once w/o authorization,-6.9863510593388515e-6,-0.023929184829701782
+Hainmueller & Hopkins (2015),ycls,Broken English,Once w/o authorization,7.2687815305622184e-6,0.03432670281893644
+Hainmueller & Hopkins (2015),ycls,Tried English but unable,Once w/o authorization,4.798680885520989e-6,0.022069354768843186
+Hainmueller & Hopkins (2015),ycls,Used interpreter,Once w/o authorization,4.590802407107722e-6,0.0217443242021514
+Hainmueller & Hopkins (2015),ycls,France,Once w/o authorization,-1.0689624954554293e-6,-0.002847713876001703
+Hainmueller & Hopkins (2015),ycls,Mexico,Once w/o authorization,6.835569867813476e-6,0.01814379487151925
+Hainmueller & Hopkins (2015),ycls,Philippines,Once w/o authorization,1.9388614777403963e-5,0.05146390818128633
+Hainmueller & Hopkins (2015),ycls,Poland,Once w/o authorization,8.365947049937999e-6,0.022608356090781507
+Hainmueller & Hopkins (2015),ycls,India,Once w/o authorization,-9.547778022598544e-6,-0.025810896461320437
+Hainmueller & Hopkins (2015),ycls,China,Once w/o authorization,-1.8388995740697193e-5,-0.05145613830371813
+Hainmueller & Hopkins (2015),ycls,Sudan,Once w/o authorization,-8.910023756291001e-6,-0.024411340899534045
+Hainmueller & Hopkins (2015),ycls,Somalia,Once w/o authorization,5.212079019251169e-7,0.0014424383513513158
+Hainmueller & Hopkins (2015),ycls,Iraq,Once w/o authorization,-1.6889468789002084e-5,-0.04664368185184885
+Hainmueller & Hopkins (2015),ycls,Waiter,Once w/o authorization,-2.399854203138143e-6,-0.007584460959933503
+Hainmueller & Hopkins (2015),ycls,Child care provider,Once w/o authorization,-1.2456494996689161e-5,-0.03823013876537969
+Hainmueller & Hopkins (2015),ycls,Gardener,Once w/o authorization,1.749890601647778e-5,0.05595672066994704
+Hainmueller & Hopkins (2015),ycls,Financial analyst,Once w/o authorization,1.0538898614489695e-6,0.0025722707630356227
+Hainmueller & Hopkins (2015),ycls,Construction worker,Once w/o authorization,-4.358112908880365e-9,-1.3898853988859629e-5
+Hainmueller & Hopkins (2015),ycls,Teacher,Once w/o authorization,-1.1781906270688333e-5,-0.03729312387710474
+Hainmueller & Hopkins (2015),ycls,Computer programmer,Once w/o authorization,9.977607407356959e-6,0.025108935176246495
+Hainmueller & Hopkins (2015),ycls,Nurse,Once w/o authorization,-1.2417624192791016e-5,-0.03929708676839852
+Hainmueller & Hopkins (2015),ycls,Research scientist,Once w/o authorization,-2.190680348630954e-5,-0.053062590840279575
+Hainmueller & Hopkins (2015),ycls,Doctor,Once w/o authorization,-3.391821588410356e-6,-0.007981613497885951
+Hainmueller & Hopkins (2015),ycls,1-2 years,Once w/o authorization,-2.6966973197349926e-6,-0.012468210535579526
+Hainmueller & Hopkins (2015),ycls,3-5 years,Once w/o authorization,-1.1445544907186176e-5,-0.0544115138616217
+Hainmueller & Hopkins (2015),ycls,5+ years,Once w/o authorization,5.176581241841763e-6,0.024392309270146167
+Hainmueller & Hopkins (2015),ycls,Interviews with employer,Once w/o authorization,-4.411255178048349e-6,-0.01999760047562048
+Hainmueller & Hopkins (2015),ycls,Will look for work,Once w/o authorization,5.8146048671214876e-6,0.02690512012858825
+Hainmueller & Hopkins (2015),ycls,No plans to look for work,Once w/o authorization,-6.7051764354939286e-6,-0.029638716290970778
+Hainmueller & Hopkins (2015),ycls,Seek better job,Once w/o authorization,1.5237966844701407e-6,0.009311355033912882
+Hainmueller & Hopkins (2015),ycls,Escape persecution,Once w/o authorization,-9.123491255979573e-6,-0.03717905773738901
+Hainmueller & Hopkins (2015),ycls,Once as tourist,Once w/o authorization,-1.2060365664482945e-4,-0.5088571108609328
+Hainmueller & Hopkins (2015),ycls,Many times as tourist,Once w/o authorization,-1.1917958218212028e-4,-0.5112573695634868
+Hainmueller & Hopkins (2015),ycls,Six months with family,Once w/o authorization,-1.0939687963023971e-4,-0.47134998278972584
+Hainmueller & Hopkins (2015),ycls,Once w/o authorization,Once w/o authorization,2.480625081362634e-4,1
+Peyton (2020),pre,Redistribution,Redistribution,0.001442765180180555,1
+Peyton (2020),pre,Redistribution,Trust in Government,-3.633543329117911e-5,-0.023304976714726013
+Peyton (2020),pre,Trust in Government,Trust in Government,0.0016848750052599808,1
+Peyton (2020),ycls,Redistribution,Redistribution,0.0062059861307735215,1
+Peyton (2020),ycls,Redistribution,Trust in Government,-3.452872033859439e-4,-0.057595625173755584
+Peyton (2020),ycls,Trust in Government,Trust in Government,0.005791234790407531,1
+Porter et al. (2018),pre,D.C. Pizzagate,D.C. Pizzagate,0.005477556123848646,1
+Porter et al. (2018),pre,D.C. Pizzagate,Obama Birtherism,1.743011311223486e-4,0.033937438451282304
+Porter et al. (2018),pre,Obama Birtherism,Obama Birtherism,0.004815656001263425,1
+Porter et al. (2018),pre,D.C. Pizzagate,Podesta,4.1664808568506954e-4,0.08154611903270123
+Porter et al. (2018),pre,Obama Birtherism,Podesta,1.422265910262746e-4,0.02968796276811575
+Porter et al. (2018),pre,Podesta,Podesta,0.0047659046780527655,1
+Porter et al. (2018),pre,D.C. Pizzagate,Russian hackers,1.0883496560752622e-4,0.018841977584710852
+Porter et al. (2018),pre,Obama Birtherism,Russian hackers,-1.3771351386292387e-4,-0.025427302408306034
+Porter et al. (2018),pre,Podesta,Russian hackers,-6.813880334577253e-5,-0.012646585449649432
+Porter et al. (2018),pre,Russian hackers,Russian hackers,0.006091119038907287,1
+Porter et al. (2018),pre,D.C. Pizzagate,Scaramucci,1.62503945372961e-4,0.026666823186165412
+Porter et al. (2018),pre,Obama Birtherism,Scaramucci,-7.227422586265895e-5,-0.012649009255647345
+Porter et al. (2018),pre,Podesta,Scaramucci,5.908283390707605e-5,0.010394160820286246
+Porter et al. (2018),pre,Russian hackers,Scaramucci,5.907994917924045e-5,0.009193743000585638
+Porter et al. (2018),pre,Scaramucci,Scaramucci,0.00677951178847083,1
+Porter et al. (2018),pre,D.C. Pizzagate,Sex trafficking,1.5575902065916947e-4,0.0294887342701662
+Porter et al. (2018),pre,Obama Birtherism,Sex trafficking,2.3869069858309302e-4,0.048195235812000366
+Porter et al. (2018),pre,Podesta,Sex trafficking,2.113165269645176e-4,0.04289010708354118
+Porter et al. (2018),pre,Russian hackers,Sex trafficking,9.115377530146558e-5,0.016365243028493775
+Porter et al. (2018),pre,Scaramucci,Sex trafficking,1.0056212965683879e-5,0.001711321450618711
+Porter et al. (2018),pre,Sex trafficking,Sex trafficking,0.005093394508766775,1
+Porter et al. (2018),ycls,D.C. Pizzagate,D.C. Pizzagate,0.010718796201718502,1
+Porter et al. (2018),ycls,D.C. Pizzagate,Obama Birtherism,-4.0667627511814476e-4,-0.0354728143030814
+Porter et al. (2018),ycls,Obama Birtherism,Obama Birtherism,0.012261973397794163,1
+Porter et al. (2018),ycls,D.C. Pizzagate,Podesta,-3.6813396324831116e-5,-0.0033257558962200965
+Porter et al. (2018),ycls,Obama Birtherism,Podesta,-1.4187259398108475e-4,-0.011983282970897022
+Porter et al. (2018),ycls,Podesta,Podesta,0.011431020921852187,1
+Porter et al. (2018),ycls,D.C. Pizzagate,Russian hackers,-3.566737995389648e-4,-0.029492828424909225
+Porter et al. (2018),ycls,Obama Birtherism,Russian hackers,1.8910884061224957e-4,0.014620084078824404
+Porter et al. (2018),ycls,Podesta,Russian hackers,2.1101629432095876e-4,0.01689630362721333
+Porter et al. (2018),ycls,Russian hackers,Russian hackers,0.013644686258763576,1
+Porter et al. (2018),ycls,D.C. Pizzagate,Scaramucci,2.467782585860073e-4,0.022308333848434368
+Porter et al. (2018),ycls,Obama Birtherism,Scaramucci,1.3033010056550043e-4,0.01101533710018298
+Porter et al. (2018),ycls,Podesta,Scaramucci,2.1750313509595858e-4,0.01903953152515818
+Porter et al. (2018),ycls,Russian hackers,Scaramucci,4.13516694797509e-4,0.033131760826782305
+Porter et al. (2018),ycls,Scaramucci,Scaramucci,0.011416513814326694,1
+Porter et al. (2018),ycls,D.C. Pizzagate,Sex trafficking,5.157876128786335e-4,0.04586741559511059
+Porter et al. (2018),ycls,Obama Birtherism,Sex trafficking,-8.637798743667724e-5,-0.007181733173679704
+Porter et al. (2018),ycls,Podesta,Sex trafficking,2.343877701651739e-4,0.020183608190399698
+Porter et al. (2018),ycls,Russian hackers,Sex trafficking,-6.991640314452553e-5,-0.005510660681296413
+Porter et al. (2018),ycls,Scaramucci,Sex trafficking,-1.684186009395239e-4,-0.014512080253725535
+Porter et al. (2018),ycls,Sex trafficking,Sex trafficking,0.011797425983943313,1
+Press et al. (2013),pre,Approve Nukes (90/45),Approve Nukes (90/45),0.002623228958299311,1
+Press et al. (2013),pre,Approve Nukes (90/45),Approve Nukes (90/70),0.0013625789242738265,0.49720157296623885
+Press et al. (2013),pre,Approve Nukes (90/70),Approve Nukes (90/70),0.0028630052776516565,1
+Press et al. (2013),pre,Approve Nukes (90/45),Approve Strike (Nuclear),0,0
+Press et al. (2013),pre,Approve Nukes (90/70),Approve Strike (Nuclear),0,0
+Press et al. (2013),pre,Approve Strike (Nuclear),Approve Strike (Nuclear),0.0030590434346740086,1
+Press et al. (2013),pre,Approve Nukes (90/45),Ethical Strike (Nuclear),0,0
+Press et al. (2013),pre,Approve Nukes (90/70),Ethical Strike (Nuclear),0,0
+Press et al. (2013),pre,Approve Strike (Nuclear),Ethical Strike (Nuclear),0.0014193874409269146,0.4809067082388847
+Press et al. (2013),pre,Ethical Strike (Nuclear),Ethical Strike (Nuclear),0.002847702408483328,1
+Press et al. (2013),pre,Approve Nukes (90/45),Prefer Nukes (90/45),0.0017204160776779745,0.5231392090975509
+Press et al. (2013),pre,Approve Nukes (90/70),Prefer Nukes (90/45),4.940184273527542e-4,0.1437917444384045
+Press et al. (2013),pre,Approve Strike (Nuclear),Prefer Nukes (90/45),0,0
+Press et al. (2013),pre,Ethical Strike (Nuclear),Prefer Nukes (90/45),0,0
+Press et al. (2013),pre,Prefer Nukes (90/45),Prefer Nukes (90/45),0.004122837751538034,1
+Press et al. (2013),pre,Approve Nukes (90/45),Prefer Nukes (90/70),4.927084678068038e-4,0.1433653615414409
+Press et al. (2013),pre,Approve Nukes (90/70),Prefer Nukes (90/70),0.001893520887483991,0.5273893225702756
+Press et al. (2013),pre,Approve Strike (Nuclear),Prefer Nukes (90/70),0,0
+Press et al. (2013),pre,Ethical Strike (Nuclear),Prefer Nukes (90/70),0,0
+Press et al. (2013),pre,Prefer Nukes (90/45),Prefer Nukes (90/70),0.00141733068507228,0.32896172824751707
+Press et al. (2013),pre,Prefer Nukes (90/70),Prefer Nukes (90/70),0.004502517256654808,1
+Press et al. (2013),ycls,Approve Nukes (90/45),Approve Nukes (90/45),0.004203525780312991,1
+Press et al. (2013),ycls,Approve Nukes (90/45),Approve Nukes (90/70),0.0021099430357671453,0.5055969516780993
+Press et al. (2013),ycls,Approve Nukes (90/70),Approve Nukes (90/70),0.00414303738061698,1
+Press et al. (2013),ycls,Approve Nukes (90/45),Approve Strike (Nuclear),0,0
+Press et al. (2013),ycls,Approve Nukes (90/70),Approve Strike (Nuclear),0,0
+Press et al. (2013),ycls,Approve Strike (Nuclear),Approve Strike (Nuclear),0.004124340118725165,1
+Press et al. (2013),ycls,Approve Nukes (90/45),Ethical Strike (Nuclear),0,0
+Press et al. (2013),ycls,Approve Nukes (90/70),Ethical Strike (Nuclear),0,0
+Press et al. (2013),ycls,Approve Strike (Nuclear),Ethical Strike (Nuclear),0.002565732382412687,0.6206150966251996
+Press et al. (2013),ycls,Ethical Strike (Nuclear),Ethical Strike (Nuclear),0.004144036451759673,1
+Press et al. (2013),ycls,Approve Nukes (90/45),Prefer Nukes (90/45),8.325006342887365e-4,0.17267480218712924
+Press et al. (2013),ycls,Approve Nukes (90/70),Prefer Nukes (90/45),1.9976119415252957e-4,0.04173524347063262
+Press et al. (2013),ycls,Approve Strike (Nuclear),Prefer Nukes (90/45),0,0
+Press et al. (2013),ycls,Ethical Strike (Nuclear),Prefer Nukes (90/45),0,0
+Press et al. (2013),ycls,Prefer Nukes (90/45),Prefer Nukes (90/45),0.005529648129372351,1
+Press et al. (2013),ycls,Approve Nukes (90/45),Prefer Nukes (90/70),2.002668396344432e-4,0.04376484631852182
+Press et al. (2013),ycls,Approve Nukes (90/70),Prefer Nukes (90/70),4.59334739578736e-4,0.10110976188367833
+Press et al. (2013),ycls,Approve Strike (Nuclear),Prefer Nukes (90/70),0,0
+Press et al. (2013),ycls,Ethical Strike (Nuclear),Prefer Nukes (90/70),0,0
+Press et al. (2013),ycls,Prefer Nukes (90/45),Prefer Nukes (90/70),0.0021206189974110386,0.4040518694383944
+Press et al. (2013),ycls,Prefer Nukes (90/70),Prefer Nukes (90/70),0.004981424563106681,1
+Trump & White (2018),pre,Economic System Justification,Economic System Justification,0.008529973037101964,1
+Trump & White (2018),pre,Economic System Justification,Inequality increased,-3.241240848448338e-4,-0.05778091726088169
+Trump & White (2018),pre,Inequality increased,Inequality increased,0.0036889781673722795,1
+Trump & White (2018),pre,Economic System Justification,Institutional Trust,0,0
+Trump & White (2018),pre,Inequality increased,Institutional Trust,-1.0330767191048172e-5,-0.0015183267277308946
+Trump & White (2018),pre,Institutional Trust,Institutional Trust,0.012549562620506913,1
+Trump & White (2018),pre,Economic System Justification,Rich's share of income changed,-6.716623335156398e-4,-0.1178475265002753
+Trump & White (2018),pre,Inequality increased,Rich's share of income changed,0.0013603054230431648,0.3629331965119826
+Trump & White (2018),pre,Institutional Trust,Rich's share of income changed,1.5128652824887893e-4,0.021884129119712128
+Trump & White (2018),pre,Rich's share of income changed,Rich's share of income changed,0.0038081442116278375,1
+Trump & White (2018),pre,Economic System Justification,System Justification,0,0
+Trump & White (2018),pre,Inequality increased,System Justification,-4.0396524761903866e-4,-0.06262737799967069
+Trump & White (2018),pre,Institutional Trust,System Justification,0,0
+Trump & White (2018),pre,Rich's share of income changed,System Justification,-3.8877074934279027e-4,-0.0593212310939462
+Trump & White (2018),pre,System Justification,System Justification,0.011278555115536267,1
+Trump & White (2018),ycls,Economic System Justification,Economic System Justification,0.005647561527451372,1
+Trump & White (2018),ycls,Economic System Justification,Inequality increased,7.897558801056782e-4,0.13961659469828128
+Trump & White (2018),ycls,Inequality increased,Inequality increased,0.005665662271705602,1
+Trump & White (2018),ycls,Economic System Justification,Institutional Trust,0.0015924845819111136,0.2839652005103241
+Trump & White (2018),ycls,Inequality increased,Institutional Trust,-5.132905442103073e-4,-0.0913815021567505
+Trump & White (2018),ycls,Institutional Trust,Institutional Trust,0.005568769717704665,1
+Trump & White (2018),ycls,Economic System Justification,Rich's share of income changed,9.790853444937458e-4,0.1622750519169375
+Trump & White (2018),ycls,Inequality increased,Rich's share of income changed,0.001581065523635004,0.26162920386887595
+Trump & White (2018),ycls,Institutional Trust,Rich's share of income changed,6.187833082571975e-4,0.10328105199830909
+Trump & White (2018),ycls,Rich's share of income changed,Rich's share of income changed,0.006445796868952999,1
+Trump & White (2018),ycls,Economic System Justification,System Justification,0.002957169534701638,0.5269154176848329
+Trump & White (2018),ycls,Inequality increased,System Justification,2.0879148940389615e-4,0.03714348245650055
+Trump & White (2018),ycls,Institutional Trust,System Justification,0.0030386756392253504,0.5452552841655498
+Trump & White (2018),ycls,Rich's share of income changed,System Justification,0.0010029363818486671,0.16727469499969275
+Trump & White (2018),ycls,System Justification,System Justification,0.005577115812895587,1

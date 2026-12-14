@@ -1,0 +1,2 @@
+columns,units,condition_mismatches,treated_per_column_min,treated_per_column_max,max_probability_difference,observed_column,observed_matches_a_column,duplicate_columns,adjacency_symmetric,min_probability,observed_weight_min,observed_weight_max,weight_mismatches
+10000,131,0,30,30,0,7210,TRUE,821,TRUE,0.0473,1.260239445494644,9.578544061302681,0

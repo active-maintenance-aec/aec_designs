@@ -1,0 +1,19 @@
+check,outcome,estimator,inquiry,declared_estimate,published_estimate,declared_se,published_se,se_kind,declared_n,reproduces
+"Figure A.3, second wave response",responded_2,Dose OLS,ATE_dose_1,-3.2607809571584515e-5,-3.2607809571584515e-5,0.0016487512648802446,0.00164875126488024,HC2,3426,TRUE
+"Figure A.3, second wave response",responded_2,Dose OLS,ATE_dose_2,0.001149425287355136,0.00114942528735513,0.0011494252873563307,0.00114942528735633,HC2,3426,TRUE
+"Figure A.3, second wave response",responded_2,Dose OLS,ATE_dose_3,0.0011494252873551422,0.00114942528735514,0.0011494252873563316,0.00114942528735633,HC2,3426,TRUE
+"Figure A.3, third wave response",responded_3,Dose OLS,ATE_dose_1,-0.031221977663650965,-0.03122197766365096,0.019301099355046904,0.0193010993550469,HC2,3426,TRUE
+"Figure A.3, third wave response",responded_3,Dose OLS,ATE_dose_2,-0.027607817712766467,-0.02760781771276646,0.019207267935507595,0.01920726793550759,HC2,3426,TRUE
+"Figure A.3, third wave response",responded_3,Dose OLS,ATE_dose_3,-0.01748892724766976,-0.01748892724766976,0.018978035635258128,0.01897803563525812,HC2,3426,TRUE
+"Figure A.4, naive estimate on third wave party identification",Y3,Stratified dose_1,ATE_dose_1,-0.005772983858188064,-0.00577298385818813,0.04172525157850578,0.04290055522572556,"bootstrap SD in the paper, Neyman here",2731,TRUE
+"Figure A.4, naive estimate on third wave party identification",Y3,Stratified dose_2,ATE_dose_2,-0.05483102697606286,-0.05483102697606296,0.03837155747269435,0.03784893985501104,"bootstrap SD in the paper, Neyman here",2731,TRUE
+"Figure A.4, naive estimate on third wave party identification",Y3,Stratified dose_3,ATE_dose_3,-0.06828144265587845,-0.06828144265587864,0.0398100080078903,0.03945484086326498,"bootstrap SD in the paper, Neyman here",2731,TRUE
+No published estimate,Y,Dose OLS,ATE_dose_1,-0.03383199079402262,NA,0.1022980071671764,NA,HC2,3424,NA
+No published estimate,Y,Dose OLS,ATE_dose_2,-0.14241013415477494,NA,0.10065413507861723,NA,HC2,3424,NA
+No published estimate,Y,Dose OLS,ATE_dose_3,-0.11485643782545667,NA,0.10029286362507037,NA,HC2,3424,NA
+No published estimate,Y,Stratified dose_1,ATE_dose_1,-0.04178229210159136,NA,0.0343379781663789,NA,HC2,3424,NA
+No published estimate,Y,Stratified dose_2,ATE_dose_2,-0.12356807397698749,NA,0.03582971006440847,NA,HC2,3424,NA
+No published estimate,Y,Stratified dose_3,ATE_dose_3,-0.18350042168911326,NA,0.03898803657975973,NA,HC2,3424,NA
+No published estimate,Y,Lin,ATE_dose_1,-0.03849343290099331,NA,0.03346359469410976,NA,HC2,3424,NA
+No published estimate,Y,Lin,ATE_dose_2,-0.1334342311165322,NA,0.03735701624360596,NA,HC2,3424,NA
+No published estimate,Y,Lin,ATE_dose_3,-0.17499202742821576,NA,0.03759219156824916,NA,HC2,3424,NA

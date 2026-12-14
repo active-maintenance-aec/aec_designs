@@ -1,0 +1,5 @@
+design,inquiry,estimator,n_sims,mean_estimand,power,sims
+Sharp null,any_effect,RI F test,300,0,0.02666666666666667,300
+"Constant, observed DIM",any_effect,RI F test,300,0.04196356915150898,1,300
+"Ex ante, effect = 0.5, slope = 0",any_effect,RI F test,300,0.02979886749270877,1,300
+"Ex ante, effect = 1, slope = 0",any_effect,RI F test,300,0.05959773498541754,1,300

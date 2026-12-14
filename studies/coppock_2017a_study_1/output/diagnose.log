@@ -1,0 +1,268 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+There were 50 or more warnings (use warnings() to see the first 50)
+# A tibble: 65 × 13
+   design                                inquiry          
+   <chr>                                 <chr>            
+ 1 Constant, observed DIM                ATE              
+ 2 Constant, observed DIM                ATE              
+ 3 Constant, observed DIM                direct_minus_list
+ 4 Constant, observed DIM                direct_minus_list
+ 5 Constant, observed DIM                direct_minus_list
+ 6 Copula OLS, rho = 0                   ATE              
+ 7 Copula OLS, rho = 0                   ATE              
+ 8 Copula OLS, rho = 0                   direct_minus_list
+ 9 Copula OLS, rho = 0                   direct_minus_list
+10 Copula OLS, rho = 0                   direct_minus_list
+11 Copula OLS, rho = 1                   ATE              
+12 Copula OLS, rho = 1                   ATE              
+13 Copula OLS, rho = 1                   direct_minus_list
+14 Copula OLS, rho = 1                   direct_minus_list
+15 Copula OLS, rho = 1                   direct_minus_list
+16 Ex ante, effect = 0.295, slope = 0    ATE              
+17 Ex ante, effect = 0.295, slope = 0    ATE              
+18 Ex ante, effect = 0.295, slope = 0    direct_minus_list
+19 Ex ante, effect = 0.295, slope = 0    direct_minus_list
+20 Ex ante, effect = 0.295, slope = 0    direct_minus_list
+21 Ex ante, effect = 0.325, slope = 0    ATE              
+22 Ex ante, effect = 0.325, slope = 0    ATE              
+23 Ex ante, effect = 0.325, slope = 0    direct_minus_list
+24 Ex ante, effect = 0.325, slope = 0    direct_minus_list
+25 Ex ante, effect = 0.325, slope = 0    direct_minus_list
+26 Ex ante, effect = 0.35, slope = 0     ATE              
+27 Ex ante, effect = 0.35, slope = 0     ATE              
+28 Ex ante, effect = 0.35, slope = 0     direct_minus_list
+29 Ex ante, effect = 0.35, slope = 0     direct_minus_list
+30 Ex ante, effect = 0.35, slope = 0     direct_minus_list
+31 Ex ante, effect = 0.375, slope = 0    ATE              
+32 Ex ante, effect = 0.375, slope = 0    ATE              
+33 Ex ante, effect = 0.375, slope = 0    direct_minus_list
+34 Ex ante, effect = 0.375, slope = 0    direct_minus_list
+35 Ex ante, effect = 0.375, slope = 0    direct_minus_list
+36 Ex ante, effect = 0.375, slope = 0.05 ATE              
+37 Ex ante, effect = 0.375, slope = 0.05 ATE              
+38 Ex ante, effect = 0.375, slope = 0.05 direct_minus_list
+39 Ex ante, effect = 0.375, slope = 0.05 direct_minus_list
+40 Ex ante, effect = 0.375, slope = 0.05 direct_minus_list
+41 Ex ante, effect = 0.375, slope = 0.1  ATE              
+42 Ex ante, effect = 0.375, slope = 0.1  ATE              
+43 Ex ante, effect = 0.375, slope = 0.1  direct_minus_list
+44 Ex ante, effect = 0.375, slope = 0.1  direct_minus_list
+45 Ex ante, effect = 0.375, slope = 0.1  direct_minus_list
+46 Ex ante, effect = 0.425, slope = 0    ATE              
+47 Ex ante, effect = 0.425, slope = 0    ATE              
+48 Ex ante, effect = 0.425, slope = 0    direct_minus_list
+49 Ex ante, effect = 0.425, slope = 0    direct_minus_list
+50 Ex ante, effect = 0.425, slope = 0    direct_minus_list
+51 Forest, rho = 0                       ATE              
+52 Forest, rho = 0                       ATE              
+53 Forest, rho = 0                       direct_minus_list
+54 Forest, rho = 0                       direct_minus_list
+55 Forest, rho = 0                       direct_minus_list
+56 Forest, rho = 1                       ATE              
+57 Forest, rho = 1                       ATE              
+58 Forest, rho = 1                       direct_minus_list
+59 Forest, rho = 1                       direct_minus_list
+60 Forest, rho = 1                       direct_minus_list
+61 Sharp null                            ATE              
+62 Sharp null                            ATE              
+63 Sharp null                            direct_minus_list
+64 Sharp null                            direct_minus_list
+65 Sharp null                            direct_minus_list
+   estimator                     outcome term              n_sims mean_estimand
+   <chr>                         <chr>   <chr>              <int>         <dbl>
+ 1 DIM                           list_Y  Ztreatment           500      0.293   
+ 2 Lin                           list_Y  Ztreatment           500      0.293   
+ 3 Adjusted difference           <NA>    direct_minus_list    500      0.0321  
+ 4 Difference                    <NA>    direct_minus_list    500      0.0321  
+ 5 Published adjusted difference <NA>    direct_minus_list    500      0.0321  
+ 6 DIM                           list_Y  Ztreatment           500      0.347   
+ 7 Lin                           list_Y  Ztreatment           500      0.347   
+ 8 Adjusted difference           <NA>    direct_minus_list    500     -0.0220  
+ 9 Difference                    <NA>    direct_minus_list    500     -0.0220  
+10 Published adjusted difference <NA>    direct_minus_list    500     -0.0220  
+11 DIM                           list_Y  Ztreatment           500      0.368   
+12 Lin                           list_Y  Ztreatment           500      0.368   
+13 Adjusted difference           <NA>    direct_minus_list    500     -0.0428  
+14 Difference                    <NA>    direct_minus_list    500     -0.0428  
+15 Published adjusted difference <NA>    direct_minus_list    500     -0.0428  
+16 DIM                           list_Y  Ztreatment           500      0.295   
+17 Lin                           list_Y  Ztreatment           500      0.295   
+18 Adjusted difference           <NA>    direct_minus_list    500      0.0305  
+19 Difference                    <NA>    direct_minus_list    500      0.0305  
+20 Published adjusted difference <NA>    direct_minus_list    500      0.0305  
+21 DIM                           list_Y  Ztreatment           500      0.325   
+22 Lin                           list_Y  Ztreatment           500      0.325   
+23 Adjusted difference           <NA>    direct_minus_list    500      0.000150
+24 Difference                    <NA>    direct_minus_list    500      0.000150
+25 Published adjusted difference <NA>    direct_minus_list    500      0.000150
+26 DIM                           list_Y  Ztreatment           500      0.350   
+27 Lin                           list_Y  Ztreatment           500      0.350   
+28 Adjusted difference           <NA>    direct_minus_list    500     -0.0248  
+29 Difference                    <NA>    direct_minus_list    500     -0.0248  
+30 Published adjusted difference <NA>    direct_minus_list    500     -0.0248  
+31 DIM                           list_Y  Ztreatment           500      0.374   
+32 Lin                           list_Y  Ztreatment           500      0.374   
+33 Adjusted difference           <NA>    direct_minus_list    500     -0.0485  
+34 Difference                    <NA>    direct_minus_list    500     -0.0485  
+35 Published adjusted difference <NA>    direct_minus_list    500     -0.0485  
+36 DIM                           list_Y  Ztreatment           500      0.375   
+37 Lin                           list_Y  Ztreatment           500      0.375   
+38 Adjusted difference           <NA>    direct_minus_list    500     -0.0494  
+39 Difference                    <NA>    direct_minus_list    500     -0.0494  
+40 Published adjusted difference <NA>    direct_minus_list    500     -0.0494  
+41 DIM                           list_Y  Ztreatment           500      0.375   
+42 Lin                           list_Y  Ztreatment           500      0.375   
+43 Adjusted difference           <NA>    direct_minus_list    500     -0.0493  
+44 Difference                    <NA>    direct_minus_list    500     -0.0493  
+45 Published adjusted difference <NA>    direct_minus_list    500     -0.0493  
+46 DIM                           list_Y  Ztreatment           500      0.425   
+47 Lin                           list_Y  Ztreatment           500      0.425   
+48 Adjusted difference           <NA>    direct_minus_list    500     -0.0996  
+49 Difference                    <NA>    direct_minus_list    500     -0.0996  
+50 Published adjusted difference <NA>    direct_minus_list    500     -0.0996  
+51 DIM                           list_Y  Ztreatment           500      0.357   
+52 Lin                           list_Y  Ztreatment           500      0.357   
+53 Adjusted difference           <NA>    direct_minus_list    500     -0.0311  
+54 Difference                    <NA>    direct_minus_list    500     -0.0311  
+55 Published adjusted difference <NA>    direct_minus_list    500     -0.0311  
+56 DIM                           list_Y  Ztreatment           500      0.368   
+57 Lin                           list_Y  Ztreatment           500      0.368   
+58 Adjusted difference           <NA>    direct_minus_list    500     -0.0422  
+59 Difference                    <NA>    direct_minus_list    500     -0.0422  
+60 Published adjusted difference <NA>    direct_minus_list    500     -0.0422  
+61 DIM                           list_Y  Ztreatment           500      0       
+62 Lin                           list_Y  Ztreatment           500      0       
+63 Adjusted difference           <NA>    direct_minus_list    500      0.325   
+64 Difference                    <NA>    direct_minus_list    500      0.325   
+65 Published adjusted difference <NA>    direct_minus_list    500      0.325   
+   mean_estimate        bias sd_estimate     rmse   power coverage
+           <dbl>       <dbl>       <dbl>    <dbl>   <dbl>    <dbl>
+ 1      0.291     -0.00191        0.0331   0.0331   1        0.954
+ 2      0.291     -0.00209        0.0324   0.0325   1        0.956
+ 3      0.0342     0.00209        0.0324   0.0325   0.14     0.962
+ 4      0.0340     0.00191        0.0331   0.0331   0.138    0.962
+ 5    NaN        NaN             NA      NaN      NaN      NaN    
+ 6      0.350      0.00215        0.0344   0.0345   1        0.958
+ 7      0.349      0.00199        0.0335   0.0335   1        0.946
+ 8     -0.0240    -0.00199        0.0335   0.0335   0.1      0.946
+ 9     -0.0242    -0.00215        0.0344   0.0345   0.102    0.952
+10     -0.0212     0.000851       0.0281   0.0281 NaN      NaN    
+11      0.369      0.000699       0.0325   0.0325   1        0.96 
+12      0.369      0.000903       0.0317   0.0317   1        0.962
+13     -0.0437    -0.000903       0.0317   0.0317   0.228    0.964
+14     -0.0435    -0.000699       0.0325   0.0325   0.218    0.958
+15     -0.0430    -0.000137       0.0293   0.0292 NaN      NaN    
+16      0.295      0.000319       0.0307   0.0307   1        0.958
+17      0.295     -0.000105       0.0302   0.0302   1        0.952
+18      0.0306     0.000105       0.0302   0.0302   0.148    0.96 
+19      0.0302    -0.000319       0.0307   0.0307   0.144    0.966
+20      0.0396     0.00911        0.0279   0.0293 NaN      NaN    
+21      0.326      0.00117        0.0304   0.0304   1        0.964
+22      0.326      0.00114        0.0294   0.0294   1        0.966
+23     -0.000992  -0.00114        0.0294   0.0294   0.034    0.968
+24     -0.00102   -0.00117        0.0304   0.0304   0.034    0.966
+25      0.0127     0.0126         0.0277   0.0304 NaN      NaN    
+26      0.351      0.000210       0.0308   0.0307   1        0.97 
+27      0.351      0.000349       0.0303   0.0303   1        0.968
+28     -0.0252    -0.000349       0.0303   0.0303   0.1      0.972
+29     -0.0250    -0.000210       0.0308   0.0307   0.108    0.97 
+30     -0.0120     0.0128         0.0279   0.0306 NaN      NaN    
+31      0.372     -0.00218        0.0297   0.0297   1        0.966
+32      0.372     -0.00182        0.0289   0.0289   1        0.968
+33     -0.0467     0.00182        0.0289   0.0289   0.262    0.976
+34     -0.0464     0.00218        0.0297   0.0297   0.248    0.972
+35     -0.0374     0.0112         0.0268   0.0290 NaN      NaN    
+36      0.373     -0.00138        0.0322   0.0322   1        0.958
+37      0.373     -0.00182        0.0315   0.0315   1        0.942
+38     -0.0476     0.00182        0.0315   0.0315   0.274    0.958
+39     -0.0480     0.00138        0.0322   0.0322   0.264    0.96 
+40     -0.0336     0.0158         0.0280   0.0321 NaN      NaN    
+41      0.375      0.0000670      0.0309   0.0308   1        0.946
+42      0.375      0.000121       0.0295   0.0295   1        0.954
+43     -0.0495    -0.000121       0.0295   0.0295   0.304    0.96 
+44     -0.0494    -0.0000670      0.0309   0.0308   0.3      0.954
+45     -0.0385     0.0108         0.0261   0.0282 NaN      NaN    
+46      0.424     -0.00125        0.0316   0.0316   1        0.952
+47      0.424     -0.00141        0.0316   0.0316   1        0.948
+48     -0.0982     0.00141        0.0316   0.0316   0.852    0.952
+49     -0.0983     0.00125        0.0316   0.0316   0.862    0.956
+50     -0.0859     0.0137         0.0284   0.0315 NaN      NaN    
+51      0.358      0.00166        0.0329   0.0329   1        0.974
+52      0.359      0.00191        0.0321   0.0322   1        0.968
+53     -0.0330    -0.00191        0.0321   0.0322   0.174    0.968
+54     -0.0328    -0.00166        0.0329   0.0329   0.156    0.968
+55     -0.0238     0.00733        0.0286   0.0295 NaN      NaN    
+56      0.367     -0.00115        0.0314   0.0314   1        0.972
+57      0.367     -0.00106        0.0307   0.0307   1        0.966
+58     -0.0411     0.00106        0.0307   0.0307   0.202    0.966
+59     -0.0410     0.00115        0.0314   0.0314   0.204    0.97 
+60     -0.0360     0.00618        0.0300   0.0306 NaN      NaN    
+61     -0.00205   -0.00205        0.0345   0.0346   0.056    0.944
+62     -0.00201   -0.00201        0.0343   0.0344   0.05     0.95 
+63      0.327      0.00201        0.0343   0.0344   1        0.952
+64      0.328      0.00205        0.0345   0.0346   1        0.948
+65    NaN        NaN             NA      NaN      NaN      NaN    
+# A tibble: 13 × 2
+   design                                off_support
+   <chr>                                       <int>
+ 1 Sharp null                                      0
+ 2 Constant, observed DIM                          0
+ 3 Copula OLS, rho = 0                             0
+ 4 Copula OLS, rho = 1                             0
+ 5 Forest, rho = 0                                 0
+ 6 Forest, rho = 1                                 0
+ 7 Ex ante, effect = 0.295, slope = 0              0
+ 8 Ex ante, effect = 0.325, slope = 0              0
+ 9 Ex ante, effect = 0.35, slope = 0               0
+10 Ex ante, effect = 0.375, slope = 0              0
+11 Ex ante, effect = 0.425, slope = 0              0
+12 Ex ante, effect = 0.375, slope = 0.05           0
+13 Ex ante, effect = 0.375, slope = 0.1            0
+# A tibble: 6 × 14
+  model                  outcome arm       n_observed n_imputed observed_mean
+  <chr>                  <chr>   <chr>          <int>     <int>         <dbl>
+1 Copula OLS, rho = 0    list_Y  treatment       2645      2645          1.84
+2 Copula OLS, rho = 0    list_Y  control         2645      2645          1.55
+3 Forest, rho = 0        list_Y  treatment       2645      2645          1.84
+4 Forest, rho = 0        list_Y  control         2645      2645          1.55
+5 Constant, observed DIM list_Y  treatment       2645      2645          1.84
+6 Constant, observed DIM list_Y  control         2645      2645          1.55
+  imputed_mean observed_sd imputed_sd sd_ratio observed_at_lo imputed_at_lo
+         <dbl>       <dbl>      <dbl>    <dbl>          <dbl>         <dbl>
+1         1.89       1.02       0.934    0.920          0.108        0.0738
+2         1.49       0.844      0.914    1.08           0.106        0.154 
+3         1.91       1.02       0.925    0.911          0.108        0.0708
+4         1.49       0.844      0.920    1.09           0.106        0.155 
+5         1.84       1.02       0.844    0.831          0.108        0     
+6         1.55       0.844      0.954    1.13           0.106        0.108 
+  observed_at_hi imputed_at_hi
+           <dbl>         <dbl>
+1         0.0621        0.0383
+2         0             0     
+3         0.0621        0.0351
+4         0             0     
+5         0.0621        0     
+6         0             0     

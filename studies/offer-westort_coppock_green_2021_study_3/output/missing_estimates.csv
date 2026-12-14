@@ -1,0 +1,121 @@
+design,inquiry,estimator,term,share_missing
+Sharp null,best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+Sharp null,best_value_adaptive,"Probit, adaptive arm",oracle value,0
+Sharp null,chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+Sharp null,best_value_static,"Probit, static arm",posterior mean,0
+Sharp null,best_value_static,"Probit, static arm",oracle value,0
+Sharp null,chosen_is_best,"Probit, static arm",oracle chosen is best,0
+Sharp null,best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+Sharp null,best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+Sharp null,chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+Sharp null,best_value_static,"Linear probability, static arm",predicted value,0
+Sharp null,best_value_static,"Linear probability, static arm",oracle value,0
+Sharp null,chosen_is_best,"Linear probability, static arm",oracle chosen is best,0
+"Additive probit, rho = 1",best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+"Additive probit, rho = 1",best_value_adaptive,"Probit, adaptive arm",oracle value,0
+"Additive probit, rho = 1",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+"Additive probit, rho = 1",best_value_static,"Probit, static arm",posterior mean,0
+"Additive probit, rho = 1",best_value_static,"Probit, static arm",oracle value,0
+"Additive probit, rho = 1",chosen_is_best,"Probit, static arm",oracle chosen is best,0
+"Additive probit, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+"Additive probit, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+"Additive probit, rho = 1",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+"Additive probit, rho = 1",best_value_static,"Linear probability, static arm",predicted value,0
+"Additive probit, rho = 1",best_value_static,"Linear probability, static arm",oracle value,0
+"Additive probit, rho = 1",chosen_is_best,"Linear probability, static arm",oracle chosen is best,0
+"Additive probit, rho = 0",best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+"Additive probit, rho = 0",best_value_adaptive,"Probit, adaptive arm",oracle value,0
+"Additive probit, rho = 0",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+"Additive probit, rho = 0",best_value_static,"Probit, static arm",posterior mean,0
+"Additive probit, rho = 0",best_value_static,"Probit, static arm",oracle value,0
+"Additive probit, rho = 0",chosen_is_best,"Probit, static arm",oracle chosen is best,0
+"Additive probit, rho = 0",best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+"Additive probit, rho = 0",best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+"Additive probit, rho = 0",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+"Additive probit, rho = 0",best_value_static,"Linear probability, static arm",predicted value,0
+"Additive probit, rho = 0",best_value_static,"Linear probability, static arm",oracle value,0
+"Additive probit, rho = 0",chosen_is_best,"Linear probability, static arm",oracle chosen is best,0
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Probit, adaptive arm",oracle value,0
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+"Additive probit with profile deviations, rho = 1",best_value_static,"Probit, static arm",posterior mean,0
+"Additive probit with profile deviations, rho = 1",best_value_static,"Probit, static arm",oracle value,0
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Probit, static arm",oracle chosen is best,0
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+"Additive probit with profile deviations, rho = 1",best_value_static,"Linear probability, static arm",predicted value,0
+"Additive probit with profile deviations, rho = 1",best_value_static,"Linear probability, static arm",oracle value,0
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Linear probability, static arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Probit, adaptive arm",oracle value,0
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0",best_value_static,"Probit, static arm",posterior mean,0
+"Ex ante, one best profile, effect = 0",best_value_static,"Probit, static arm",oracle value,0
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Probit, static arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0",best_value_static,"Linear probability, static arm",predicted value,0
+"Ex ante, one best profile, effect = 0",best_value_static,"Linear probability, static arm",oracle value,0
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Linear probability, static arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Probit, adaptive arm",oracle value,0
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Probit, static arm",posterior mean,0
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Probit, static arm",oracle value,0
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Probit, static arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Linear probability, static arm",predicted value,0
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Linear probability, static arm",oracle value,0
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Linear probability, static arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Probit, adaptive arm",oracle value,0
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Probit, static arm",posterior mean,0
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Probit, static arm",oracle value,0
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Probit, static arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Linear probability, static arm",predicted value,0
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Linear probability, static arm",oracle value,0
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Linear probability, static arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Probit, adaptive arm",oracle value,0
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Probit, static arm",posterior mean,0
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Probit, static arm",oracle value,0
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Probit, static arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Linear probability, static arm",predicted value,0
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Linear probability, static arm",oracle value,0
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Linear probability, static arm",oracle chosen is best,0
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Probit, adaptive arm",oracle value,0
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+"Ex ante, additive at half the fitted effects",best_value_static,"Probit, static arm",posterior mean,0
+"Ex ante, additive at half the fitted effects",best_value_static,"Probit, static arm",oracle value,0
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Probit, static arm",oracle chosen is best,0
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+"Ex ante, additive at half the fitted effects",best_value_static,"Linear probability, static arm",predicted value,0
+"Ex ante, additive at half the fitted effects",best_value_static,"Linear probability, static arm",oracle value,0
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Linear probability, static arm",oracle chosen is best,0
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Probit, adaptive arm",posterior mean,0
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Probit, adaptive arm",oracle value,0
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,0
+"Ex ante, additive at twice the fitted effects",best_value_static,"Probit, static arm",posterior mean,0
+"Ex ante, additive at twice the fitted effects",best_value_static,"Probit, static arm",oracle value,0
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Probit, static arm",oracle chosen is best,0
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",predicted value,0
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",oracle value,0
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,0
+"Ex ante, additive at twice the fitted effects",best_value_static,"Linear probability, static arm",predicted value,0
+"Ex ante, additive at twice the fitted effects",best_value_static,"Linear probability, static arm",oracle value,0
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Linear probability, static arm",oracle chosen is best,0

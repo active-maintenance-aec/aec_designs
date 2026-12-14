@@ -1,0 +1,42 @@
+quantity,printed,maintained,seed_low,seed_high,estimate,rounded,pass,published
+overall,0.34,0.35,0.34,0.35,0.3463654807655849,0.35,TRUE,NA
+stronger,0.5,0.5,0.5,0.51,0.5045901612374754,0.5,TRUE,NA
+weaker,0.21,0.21,0.21,0.21,0.21037727528928327,0.21,TRUE,NA
+ratio: Chong and Druckman (2010): Original Study: Six anti-Patriot Act statements,NA,NA,NA,NA,-0.08346058415778793,NA,TRUE,-0.08346058415778793
+ratio: Chong and Druckman (2010): Original Study: Six pro-Patriot Act statements,NA,NA,NA,NA,0.45544495455048534,NA,TRUE,0.45544495455048534
+ratio: Chong and Druckman (2010): MTurk: Six anti-Patriot Act statements,NA,NA,NA,NA,0.18659043060044805,NA,TRUE,0.18659043060044803
+ratio: Chong and Druckman (2010): MTurk: Six pro-Patriot Act statements,NA,NA,NA,NA,-0.04483817344312694,NA,TRUE,-0.04483817344312697
+ratio: Hiscox (2006): MTurk: Expert cue,NA,NA,NA,NA,0.4925924251266121,NA,TRUE,0.4925924251266121
+ratio: Hiscox (2006): GfK: Expert cue,NA,NA,NA,NA,5.863628957957789e-4,NA,TRUE,5.863628957957789e-4
+ratio: Hiscox (2006): MTurk: Negative frame,NA,NA,NA,NA,0.5063234135295924,NA,TRUE,0.5063234135295924
+ratio: Hiscox (2006): MTurk: Positive frame,NA,NA,NA,NA,1.386446151556347,NA,TRUE,1.3864461515563469
+ratio: Hiscox (2006): GfK: Negative frame,NA,NA,NA,NA,0.10431590894508676,NA,TRUE,0.10431590894508676
+ratio: Hiscox (2006): GfK: Positive frame,NA,NA,NA,NA,0.3564882932508387,NA,TRUE,0.3564882932508388
+"ratio: Brader, Valentino, and Suhay (2008): MTurk: Negative article",NA,NA,NA,NA,0.15981690215674224,NA,TRUE,0.15981690215674227
+"ratio: Brader, Valentino, and Suhay (2008): MTurk: Positive article",NA,NA,NA,NA,0.4232766282322424,NA,TRUE,0.4232766282322425
+ratio: Johnston and Ballard (2016): MTurk: Immigration,NA,NA,NA,NA,0.19469370369467204,NA,TRUE,0.1946937036946721
+ratio: Johnston and Ballard (2016): MTurk: Health Care,NA,NA,NA,NA,0.014247053674661198,NA,TRUE,0.0142470536746612
+ratio: Johnston and Ballard (2016): MTurk: Trade with China,NA,NA,NA,NA,0.19154209512883771,NA,TRUE,0.19154209512883771
+ratio: Johnston and Ballard (2016): MTurk: Tax Cut,NA,NA,NA,NA,-0.012629769921149905,NA,TRUE,-0.01262976992114991
+ratio: Johnston and Ballard (2016): MTurk: Gold Standard,NA,NA,NA,NA,0.30625147759610305,NA,TRUE,0.30625147759610305
+"ratio: Coppock, Ekins, and Kirby (2018): MTurk: Amtrak op-ed",NA,NA,NA,NA,0.18672499401123613,NA,TRUE,0.18672499401123613
+"ratio: Coppock, Ekins, and Kirby (2018): MTurk: Climate op-ed",NA,NA,NA,NA,0.5890138367318323,NA,TRUE,0.5890138367318323
+"ratio: Coppock, Ekins, and Kirby (2018): MTurk: Flat tax op-ed",NA,NA,NA,NA,0.6921536116322113,NA,TRUE,0.6921536116322113
+"ratio: Coppock, Ekins, and Kirby (2018): MTurk: Veterans op-ed",NA,NA,NA,NA,0.5502490576062177,NA,TRUE,0.5502490576062177
+"ratio: Coppock, Ekins, and Kirby (2018): MTurk: Wallstreet op-ed",NA,NA,NA,NA,0.37244351573901474,NA,TRUE,0.37244351573901474
+"ratio: Coppock, Ekins, and Kirby (2018): Policy Professionals: Amtrak op-ed",NA,NA,NA,NA,0.46706248007703444,NA,TRUE,0.4670624800770345
+"ratio: Coppock, Ekins, and Kirby (2018): Policy Professionals: Flat tax op-ed",NA,NA,NA,NA,0.3898489161067969,NA,TRUE,0.3898489161067969
+"ratio: Coppock, Ekins, and Kirby (2018): Policy Professionals: Veterans op-ed",NA,NA,NA,NA,0.544330801091178,NA,TRUE,0.5443308010911782
+"ratio: Coppock, Ekins, and Kirby (2018): Policy Professionals: Wallstreet op-ed",NA,NA,NA,NA,0.37842458644960036,NA,TRUE,0.3784245864496003
+ratio: Hopkins and Mummolo (2017): MTurk: Crime statement,NA,NA,NA,NA,-5.436577499175233,NA,TRUE,-5.436577499175232
+ratio: Hopkins and Mummolo (2017): MTurk: Health statement,NA,NA,NA,NA,0.7601392489538933,NA,TRUE,0.7601392489538933
+ratio: Hopkins and Mummolo (2017): MTurk: Stimulus statement,NA,NA,NA,NA,0.43923544050679425,NA,TRUE,0.43923544050679425
+ratio: Hopkins and Mummolo (2017): MTurk: Terror statement,NA,NA,NA,NA,0.49680708975115656,NA,TRUE,0.49680708975115656
+ratio: Hopkins and Mummolo (2017): GfK: Crime statement,NA,NA,NA,NA,-1.5652842187322777,NA,TRUE,-1.5652842187322775
+ratio: Hopkins and Mummolo (2017): GfK: Health statement,NA,NA,NA,NA,2.713648649820591,NA,TRUE,2.713648649820591
+ratio: Hopkins and Mummolo (2017): GfK: Stimulus statement,NA,NA,NA,NA,0.222079373006464,NA,TRUE,0.222079373006464
+ratio: Hopkins and Mummolo (2017): GfK: Terror statement,NA,NA,NA,NA,0.21711571041070493,NA,TRUE,0.21711571041070493
+ratio: Guess and Coppock (2018): MTurk: Two anti-minimum wage videos,NA,NA,NA,NA,0.5262017696165674,NA,TRUE,0.5262017696165673
+ratio: Guess and Coppock (2018): MTurk: Two pro-minimum wage videos,NA,NA,NA,NA,0.6133364426169066,NA,TRUE,0.6133364426169066
+"ratio: Lord, Ross, and Lepper (1979): MTurk: Two con studies",NA,NA,NA,NA,1.3923109154680031,NA,TRUE,1.3923109154680031
+"ratio: Lord, Ross, and Lepper (1979): MTurk: Two pro studies",NA,NA,NA,NA,0.6567218793515299,NA,TRUE,0.6567218793515299

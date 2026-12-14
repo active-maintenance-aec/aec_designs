@@ -1,0 +1,297 @@
+---
+title: "Schwarz and Coppock (2022)"
+subtitle: "What have we learned about gender from candidate choice experiments? A meta-analysis of 67 factorial survey experiments. *Journal of Politics* 84 (2)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/schwarz_coppock_2022.html)
+
+```{r}
+source("R/site.R")
+study <- "schwarz_coppock_2022_study_meta"
+output <- file.path("studies", study, "output")
+rd <- \(f) read_csv(file.path(output, f), show_col_types = FALSE)
+diag <- rd("meta_diagnosands.csv")
+variations <- rd("meta_variations.csv")
+check <- rd("real_data_check.csv")
+pooled_all <- rd("real_data_pooled_all.csv")
+horiuchi <- rd("horiuchi_microdata.csv")
+dl_corrected <- pooled_all |> filter(sample == "horiuchi_1 from microdata", estimator == "DL (the paper's)")
+mu_declared <- dl_corrected$estimate[dl_corrected$inquiry == "mu"]
+tau_declared <- dl_corrected$estimate[dl_corrected$inquiry == "tau"]
+contrasts_all <- rd("real_data_contrasts_all.csv")
+newexp <- rd("new_experiment.csv")
+newexp_check <- rd("new_experiment_check.csv")
+share <- rd("paper_share.csv")
+rho <- rd("true_correlation.csv")
+counts <- rd("estimates.csv") |> summarize(estimates = n(), experiments = n_distinct(experiment), papers = n_distinct(paper), .by = cell)
+cell_n <- \(x, what) counts[[what]][counts$cell == x]
+estimator_colors <- c("DL (the paper's)" = "#0072B2", "REML" = "#CC79A7", "Plain mean, clustered on paper" = "#009E73", "Nested multilevel, CR2" = "#D55E00",
+  "Two DL pools, z test (the paper's)" = "#0072B2", "Paired DL" = "#009E73", "Paired nested multilevel, CR2" = "#D55E00")
+f2 <- \(x) sprintf("%.2f", x)
+f3 <- \(x) sprintf("%.3f", x)
+f4 <- \(x) sprintf("%.4f", x)
+# One diagnosand from the diagnosis; `...` are filter conditions
+dg <- \(col, ...) { x <- diag |> filter(...); stopifnot(nrow(x) == 1); x[[col]] }
+scenario <- \(x) case_when(
+  !is.na(x$selection) & x$selection < 1 ~ str_c("selection 0.5, tau ", x$tau_mult, "x, ", if_else(x$icc > 0, "nested", "independent")),
+  !is.na(x$error_cor) & x$error_cor > 0 ~ str_c("error correlation 0.5, ", if_else(x$icc > 0, "nested", "independent")),
+  x$tau_mult == 0 ~ "tau 0",
+  str_detect(x$model, "^rho") ~ str_c("rho ", x$rho, ", nested"),
+  str_detect(x$model, "SE") ~ "true effect varies with SE",
+  TRUE ~ str_c("tau ", x$tau_mult, "x, ", if_else(x$icc > 0, "nested", "independent")))
+```
+
+**Abstract.** Schwarz and Coppock (2022) gather `r cell_n("all", "experiments")` candidate-choice experiments from `r cell_n("all", "papers")` papers and meta-analyze the effect of a candidate being a woman, then the effect by respondent gender, respondent party, and candidate race. The declaration formalizes the corpus as a meta-analysis: each experiment's true effect is drawn from a distribution with mean mu and SD tau, and its estimate carries its published SE. The paper's DerSimonian-Laird estimator reproduces every pooled estimate, SE, contrast, and tau the maintained reproduction publishes. The diagnosis finds three things. With tau at its declared value, DL rejects a true mean of zero at close to the nominal rate when experiments are independent (`r f2(dg("power", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu == 0, tau_mult == 1, icc == 0, model == "independent and nested effects"))`), but `r f2(dg("power", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu == 0, tau_mult == 1, icc > 0, model == "independent and nested effects"))` of the time when experiments are nested in papers as the corpus is; a clustered estimator holds 0.05 in both. (With `horiuchi_1` as recorded, the declared tau is smaller and DL over-rejected even with independent effects; the corrected entry removes most of that.) The paper's contrast tests treat the two pooled estimates as independent though the same experiments sit on both sides, which makes the test too conservative: at the estimated correlation of true effects across respondent gender its size is `r f2(dg("power", cell == "gender", estimator == "Two DL pools, z test (the paper's)", inquiry == "contrast", effect_mult == 0, tau_mult == 1, icc == 0, model == "independent and nested effects"))` and its power at the published contrast `r f2(dg("power", cell == "gender", estimator == "Two DL pools, z test (the paper's)", inquiry == "contrast", effect_mult == 1, tau_mult == 1, icc > 0, model == "independent and nested effects"))` against `r f2(dg("power", cell == "gender", estimator == "Paired nested multilevel, CR2", inquiry == "contrast", effect_mult == 1, tau_mult == 1, icc > 0, model == "independent and nested effects"))` for a paired estimator. A literature that favored significant results (a non-significant estimate entering with half the probability, a hypothetical and not an estimate) would bias the paper's pooled mean upward by `r f3(dg("bias", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc == 0, model == "selection 0.5"))` with independent effects and `r f3(dg("bias", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "selection 0.5"))` under nesting, and the clustered estimators do not remove it.
+
+## The corpus of candidate-choice experiments
+
+### Declaration
+
+A literature is declared as a meta-analysis: the unit is an experiment's published estimate, not a respondent, and the inquiries describe a superpopulation of experiments, not the 67 in hand. The inclusion rule is the paper's (factorial survey experiments that randomize a candidate's gender, found by the authors' search); the declaration does not redo it. Kirkland and Coppock's MTurk and YouGov experiments (`kirkland_1`, `kirkland_2`) are in the corpus and are declared on their own page, [Kirkland and Coppock (2018)](kirkland_coppock_2018.qmd).
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** A cell is one of the paper's cuts of the corpus: all experiments (`r cell_n("all", "experiments")` experiments in `r cell_n("all", "papers")` papers, `r cell_n("all", "estimates")` estimates), by respondent gender (`r cell_n("gender", "experiments")` experiments in `r cell_n("gender", "papers")` papers, `r cell_n("gender", "estimates")` estimates), by respondent party (`r cell_n("party", "experiments")` experiments in `r cell_n("party", "papers")` papers, `r cell_n("party", "estimates")` estimates; 15 report Independents), and by candidate race (`r cell_n("race", "experiments")` experiments in `r cell_n("race", "papers")` papers, `r cell_n("race", "estimates")` estimates). The outcome is the probability of choosing or rating a candidate, in proportions; an effect is the change when the candidate is a woman. Each experiment's true effect (for each subgroup it reports) is drawn from a normal distribution with the pooled mean and SD tau of the paper's DL fit. In the average-effects cell that fit uses `horiuchi_1`'s microdata estimate in place of the recorded one (see the real-data check), so the declared mu and tau are `r f3(mu_declared)` and `r f4(tau_declared)`, not the published `r f3(check$declared_estimate[check$cell == "all" & check$quantity == "pooled subgroup estimate"])` and `r f4(check$declared_estimate[check$quantity == "tau (rmeta::meta.summaries)"])`; "the declared tau" below means these values. The subgroup cells do not contain `horiuchi_1`, and their declared values are the published ones. The published model draws every experiment independently. The nested model adds a paper effect shared by a paper's experiments, with the share of tau^2 between papers (`icc`) estimated at `r f2(share$paper_share[1])` from the published estimates (a multilevel model with an effect per paper and one per experiment; the likelihood-ratio p-value against the flat model is `r f3(share$lrt_p[1])`). The true effects of one experiment for its subgroups are correlated at `rho`: estimated at `r f2(rho$rho_hat[rho$cell == "gender"])` for respondent gender (interval `r f2(rho$rho_low[rho$cell == "gender"])` to `r f2(rho$rho_high[rho$cell == "gender"])`); on the boundary for party and race, where the design uses 0.5 and says it is hypothesized (party is also run at 0 and at -0.4, and race at 0). Sampling errors are independent unless `error_cor` is positive. Estimates for disjoint groups of respondents (women and men, Democrats and Republicans) have independent sampling errors; the two subgroups of the race cell are ratings of the same respondents, so their errors are correlated by construction, and so may be the errors of several experiments fielded on one survey in a paper. The deposit has no microdata, so the correlation is hypothesized at 0.5 and never estimated. A mean effect never appears without its tau: the average effect is `r f3(mu_declared)` with tau `r f3(tau_declared)`.
+- **Inquiry.** `mu` and `tau` of the distribution the average effects come from (a superpopulation). In the three subgroup cells, the contrast between subgroups' mean effects (women minus men, Democrats minus Republicans and Independents minus Republicans, White minus Black candidates), each its own inquiry with the paper's own test. The contrast describes how the effect differs between respondent types across experiments; experiments were not assigned a respondent type, and nothing here is a causal effect of gender or party.
+- **Data strategy.** Each estimate is its true effect plus a normal error at its published SE (`horiuchi_1`'s from its microdata); the SEs are taken as known and the sampling distributions as normal, and neither can be checked from the deposit (no respondent-level data). When `k` differs from the published number, whole papers are resampled with all their experiments until k papers are drawn, each copy with its own paper label (so `k` counts papers; the average number of estimates per paper is `r f2(cell_n("all", "estimates") / cell_n("all", "papers"))` in the average-effects cell). `se_scale` multiplies the SEs (m times the respondents is 1 over the square root of m). `selection` is a hypothetical ex ante model applied to the average effects only: each estimate enters with probability 1 if it is significant at 0.05 and 0.5 if not, a paper is accepted with probability equal to the mean of its estimates' entry probabilities, and a rejected paper is redrawn whole (its shared effect, its experiments' effects, and its errors), at every `icc`, so selection acts on the between-paper variance too. K is held at the published value, and mu and tau are the parameters before selection. In papers with one estimate the mean accepted estimate is the same at `icc` 0 and at the corpus's share (`selection_check.csv`). In the party and race cells, where an estimate and its SE correlate within a subgroup at more than 0.3 in absolute value, `se_slope` makes the true effect vary with the SE at the fitted within-subgroup slope.
+- **Answer strategy.** The paper's estimator, labelled "(the paper's)": DerSimonian-Laird with normal quantiles (`rmeta::meta.summaries`, which `metafor::rma(method = "DL")` reproduces); for a contrast, two pooled estimates and a z test on their difference as if independent. Alternatives, where they differ: REML; the plain mean with an SE clustered on the paper; and the nested multilevel model (`rma.mv(yi, vi, random = ~ 1 | paper / experiment)`) with `robust(cluster = paper, clubSandwich = TRUE)` (CR2). For contrasts, the alternatives difference the two subgroups within experiment (a paired estimate: DL, and the nested multilevel model with CR2). Each fit that fails to return an estimate is counted; the share is reported in the diagnosis. The paper's other analyses (the subsets of Table 2, the candidate-attribute CATEs of Figure A.1) are not declared.
+
+#### The real data
+
+The paper's estimator, applied to the published estimates, reproduces each pooled estimate, SE, contrast, p-value, and tau in the maintained reproduction's output files (`figure_1_meta_summary.csv`, `figure_2` to `figure_4_meta_summary.csv`, and `figure_2` to `figure_4_diff_in_cates_*.csv`) to better than 1e-8. The deposit publishes no file with tau; it is computed from `rmeta::meta.summaries` on the same estimates. Moving one estimate (`aguilar_1`) by one SE breaks the reproduction (`real_data_check_seeded_failure.csv`).
+
+```{r}
+check |>
+  transmute(Quantity = str_c(label, if_else(quantity == "contrast", " (contrast)", "")), Experiments = k, `Published` = published_estimate, `Declared` = declared_estimate, `Published SE` = published_se, `Declared SE` = declared_se, `Published p` = published_p, `Declared p` = declared_p, Reproduces = if_else(reproduces, "yes", "no")) |>
+  gt() |>
+  fmt_number(c(Published, Declared, `Published SE`, `Declared SE`), decimals = 4) |>
+  fmt_scientific(c(`Published p`, `Declared p`), decimals = 2) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+One input is wrong: `horiuchi_1` is recorded as an estimate of 0 with an SE of 0.0005 on 22,000 ratings, and the deposit's note says the bounds and SE were "estimated from picture" (the authors did not have the data). The study's microdata, cleaned in the conjoint meta-analysis, give `r f4(horiuchi$estimate[horiuchi$weights == "Unweighted"])` (SE `r f4(horiuchi$std.error[horiuchi$weights == "Unweighted"])`; with the survey weights, `r f4(horiuchi$estimate[horiuchi$weights == "Survey weights"])`, SE `r f4(horiuchi$std.error[horiuchi$weights == "Survey weights"])`): the estimate was read correctly, but the interval is about ten times too narrow, as if a 95 percent interval of plus or minus 0.01 had been read as plus or minus 0.001. Through the DL moment estimator's fixed-effect weights, that one entry pulls the DL tau down, from `r f4(pooled_all$estimate[pooled_all$sample == "horiuchi_1 from microdata" & pooled_all$estimator == "DL (the paper's)" & pooled_all$inquiry == "tau"])` to `r f4(pooled_all$estimate[pooled_all$sample == "As recorded" & pooled_all$estimator == "DL (the paper's)" & pooled_all$inquiry == "tau"])`, and narrows the SE of mu. The gate reproduces the published numbers with the entry as recorded, and the diagnosis uses the corrected entry. The pooled numbers without it, and with the microdata estimate in its place, are beside the published ones below. The alternatives to the paper's estimator on the real data (the paper's SE is the smallest of the four, and the nested multilevel model's mu is smaller than the paper's):
+
+```{r}
+pooled_all |>
+  filter(inquiry == "mu") |>
+  transmute(Sample = sample, Estimator = estimator, `mu` = estimate, `SE of mu` = std.error) |>
+  left_join(pooled_all |> filter(inquiry == "tau") |> transmute(Sample = sample, Estimator = estimator, tau = estimate), by = c("Sample", "Estimator")) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The models cross mu (0 and the declared mean) with tau (0, declared, twice) and nesting (independent, and `r f2(share$paper_share[1])` of tau^2 between papers), at 1,000 simulations each; then the selection model and the error-correlation model at the declared tau. The nested multilevel model failed to return an estimate in at most `r f3(max(diag$failed[diag$estimator == "Nested multilevel, CR2"]))` of simulations (it fails when the paper-level variance is not identified, mostly at tau 0); every other estimator returned an estimate in every simulation.
+
+**The average effect.** Under the paper's own model (independent effects, no selection) the gate for size and coverage is only roughly met.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-cap: "Rejection rate of mu = 0 when the true mean is 0, by estimator and model (average effects, 1,000 simulations each). The dotted line marks 0.05."
+gg_df <- diag |>
+  filter(cell == "all", inquiry == "mu", mu == 0, tau_mult > 0 | model == "published model, tau 0") |>
+  mutate(scenario = scenario(pick(everything())), scenario = fct_inorder(scenario))
+label_df <- gg_df |> filter(scenario == last(levels(scenario)))
+ggplot(gg_df, aes(scenario, power, color = estimator, group = estimator)) +
+  geom_hline(yintercept = 0.05, linetype = "dotted", color = "grey60") +
+  geom_point(size = 2) +
+  geom_line(linewidth = 0.4) +
+  geom_text_repel(data = label_df, aes(label = estimator), direction = "y", hjust = 0, nudge_x = 0.3, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = estimator_colors) +
+  scale_x_discrete(expand = expansion(add = c(0.5, 4))) +
+  labs(x = NULL, y = "Rejection rate at mu = 0") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), axis.text.x = element_text(angle = 40, hjust = 1))
+```
+
+With tau 0 the paper's DL has size `r f2(dg("power", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu == 0, model == "published model, tau 0"))` and coverage `r f2(dg("coverage", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu == 0, model == "published model, tau 0"))`. The nested multilevel model with CR2 is the exception at tau 0, where its size is `r f2(dg("power", cell == "all", estimator == "Nested multilevel, CR2", inquiry == "mu", mu == 0, model == "published model, tau 0"))` and its coverage `r f2(dg("coverage", cell == "all", estimator == "Nested multilevel, CR2", inquiry == "mu", mu == 0, model == "published model, tau 0"))` (it is built for effects that vary, and fails to converge in `r f3(dg("failed", cell == "all", estimator == "Nested multilevel, CR2", inquiry == "mu", mu == 0, model == "published model, tau 0"))` of those simulations). At the declared tau with independent effects DL's size is `r f2(dg("power", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu == 0, tau_mult == 1, icc == 0, model == "independent and nested effects"))` and coverage at the declared mean `r f2(dg("coverage", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc == 0, model == "independent and nested effects"))`: the size is close to 0.05 and the coverage a little short of 0.95, because DL estimates tau from 67 noisy variances and then treats it as known, and the interval uses normal quantiles. (With `horiuchi_1` as recorded, the size was 0.09; that entry, not DL, was most of the problem.) REML, which is nearly identical, is `r f2(dg("coverage", cell == "all", estimator == "REML", inquiry == "mu", mu > 0, tau_mult == 1, icc == 0, model == "independent and nested effects"))`. Nesting makes DL worse: with `r f2(share$paper_share[1])` of tau^2 between papers its size is `r f2(dg("power", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu == 0, tau_mult == 1, icc > 0, model == "independent and nested effects"))` and its coverage `r f2(dg("coverage", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "independent and nested effects"))`, and at twice the declared tau `r f2(dg("coverage", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 2, icc > 0, model == "independent and nested effects"))`. The plain mean with a paper-clustered SE and the nested multilevel model with CR2 cover at `r f2(dg("coverage", cell == "all", estimator == "Plain mean, clustered on paper", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "independent and nested effects"))` and `r f2(dg("coverage", cell == "all", estimator == "Nested multilevel, CR2", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "independent and nested effects"))` under nesting, and give up little: the SD of the estimate is `r f4(dg("sd_estimate", cell == "all", estimator == "Nested multilevel, CR2", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "independent and nested effects"))` against `r f4(dg("sd_estimate", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "independent and nested effects"))` for DL. The published conclusion survives: an average effect near `r f3(mu_declared)` is detected by every estimator here (power `r f2(dg("power", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "independent and nested effects"))` or more at the declared tau). The paper's SE is the weak point: its value on the real data, `r f4(check$declared_se[check$cell == "all" & check$quantity == "pooled subgroup estimate"])` (`r f4(dl_corrected$std.error[dl_corrected$inquiry == "mu"])` with `horiuchi_1` corrected), is smaller than the SD of DL's own estimate under nesting, `r f4(dg("sd_estimate", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "independent and nested effects"))`.
+
+**Selection and correlated errors (hypothetical models).** If a non-significant estimate entered the corpus with half the probability of a significant one (selection acting on the paper, as in the Data strategy bullet), the paper's pooled mean at the declared mu would be biased by `r f3(dg("bias", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc == 0, model == "selection 0.5"))` with independent effects and `r f3(dg("bias", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "selection 0.5"))` under nesting, with coverage of `r f2(dg("coverage", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc == 0, model == "selection 0.5"))` and `r f2(dg("coverage", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "selection 0.5"))`. At mu = 0 the selection is symmetric and the mean stays unbiased (bias `r f4(dg("bias", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu == 0, tau_mult == 1, icc == 0, model == "selection 0.5"))`); the size of DL's test is `r f2(dg("power", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu == 0, tau_mult == 1, icc == 0, model == "selection 0.5"))`, and `r f2(dg("power", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu == 0, tau_mult == 1, icc > 0, model == "selection 0.5"))` under nesting. The 0.5 is a hypothesis; the paper does not estimate a selection process. Sampling errors correlated at 0.5 among the estimates of one paper change little: DL's coverage at the declared mean is `r f2(dg("coverage", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc == 0, model == "error correlation 0.5"))` with independent effects and `r f2(dg("coverage", cell == "all", estimator == "DL (the paper's)", inquiry == "mu", mu > 0, tau_mult == 1, icc > 0, model == "error correlation 0.5"))` nested.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.6
+#| fig-cap: "Bias of the estimate of mu at the declared mean (0.019) under the ex ante selection model (a non-significant estimate enters with probability 0.5 relative to a significant one), by estimator and nesting. The dotted line marks no bias."
+gg_df <- diag |>
+  filter(cell == "all", inquiry == "mu", mu > 0, model %in% c("selection 0.5", "independent and nested effects"), tau_mult == 1) |>
+  mutate(model = if_else(model == "selection 0.5", "Selection 0.5", "No selection"), nesting = if_else(icc > 0, "Nested", "Independent"))
+ggplot(gg_df, aes(nesting, bias, color = estimator, shape = model)) +
+  geom_hline(yintercept = 0, linetype = "dotted", color = "grey60") +
+  geom_point(size = 2.5, position = position_dodge(width = 0.5)) +
+  scale_color_manual(values = estimator_colors) +
+  labs(x = NULL, y = "Bias of mu", color = NULL, shape = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(panel.grid.minor = element_blank())
+```
+
+**Heterogeneity.** The paper's tau (`r f4(check$declared_estimate[check$quantity == "tau (rmeta::meta.summaries)"])`, `r f4(tau_declared)` with `horiuchi_1` corrected) is the DL moment estimate. Its mean over simulations is `r f4(dg("mean_estimate", cell == "all", estimator == "DL (the paper's)", inquiry == "tau", mu > 0, tau_mult == 1, icc == 0, model == "independent and nested effects"))` at the declared tau and `r f4(dg("mean_estimate", cell == "all", estimator == "DL (the paper's)", inquiry == "tau", mu > 0, tau_mult == 0, icc == 0, model == "published model, tau 0"))` when the true tau is 0 (a standard deviation estimated from noisy variances cannot go below 0). The Q test of homogeneity has power `r f2(dg("power", cell == "all", estimator == "DL (the paper's)", inquiry == "tau", mu > 0, tau_mult == 1, icc == 0, model == "independent and nested effects"))` at the declared tau. Intervals for tau (profile likelihood) were not simulated.
+
+**The contrasts.** The paper's three contrast tests are z tests on two pooled estimates, as if the experiments on one side were different from those on the other. They are the same experiments: the correlation of an experiment's true effects across subgroups makes the two pooled estimates positively correlated and the paper's SE for their difference too large. For respondent gender, the estimated correlation is `r f2(rho$rho_hat[rho$cell == "gender"])`, and the paper's test rejects a true zero contrast `r f2(dg("power", cell == "gender", estimator == "Two DL pools, z test (the paper's)", inquiry == "contrast", effect_mult == 0, tau_mult == 1, icc == 0, model == "independent and nested effects"))` of the time (coverage `r f2(dg("coverage", cell == "gender", estimator == "Two DL pools, z test (the paper's)", inquiry == "contrast", effect_mult == 0, tau_mult == 1, icc == 0, model == "independent and nested effects"))`), while the paired estimates hold 0.05 to 0.09. With independent effects its power at the published contrast of `r f3(dg("mean_estimand", cell == "gender", estimator == "Paired DL", inquiry == "contrast", effect_mult == 1, tau_mult == 1, icc == 0, model == "independent and nested effects"))` falls from `r f2(dg("power", cell == "gender", estimator == "Paired DL", inquiry == "contrast", effect_mult == 1, tau_mult == 1, icc == 0, model == "independent and nested effects"))` (paired) to `r f2(dg("power", cell == "gender", estimator == "Two DL pools, z test (the paper's)", inquiry == "contrast", effect_mult == 1, tau_mult == 1, icc == 0, model == "independent and nested effects"))`, and at twice the declared tau from `r f2(dg("power", cell == "gender", estimator == "Paired DL", inquiry == "contrast", effect_mult == 1, tau_mult == 2, icc == 0, model == "independent and nested effects"))` to `r f2(dg("power", cell == "gender", estimator == "Two DL pools, z test (the paper's)", inquiry == "contrast", effect_mult == 1, tau_mult == 2, icc == 0, model == "independent and nested effects"))`. At rho = 0 the paper's test is as good as the paired one, as it should be (`r f2(dg("power", cell == "gender", estimator == "Two DL pools, z test (the paper's)", inquiry == "contrast", effect_mult == 1, model == "rho 0 and alternatives"))` against `r f2(dg("power", cell == "gender", estimator == "Paired DL", inquiry == "contrast", effect_mult == 1, model == "rho 0 and alternatives"))`). On the real data the paired DL estimate of the gender contrast is `r f4(contrasts_all$estimate[contrasts_all$cell == "gender" & contrasts_all$estimator == "Paired DL"])` (SE `r f4(contrasts_all$std.error[contrasts_all$cell == "gender" & contrasts_all$estimator == "Paired DL"])`) against the paper's `r f4(contrasts_all$estimate[contrasts_all$cell == "gender" & str_detect(contrasts_all$estimator, "paper's")])` (SE `r f4(contrasts_all$std.error[contrasts_all$cell == "gender" & str_detect(contrasts_all$estimator, "paper's")])`). For party and race the correlation is hypothesized at 0.5; the paper's test is no more powerful than the paired estimators, and under nesting it and the paired DL estimator undercover (0.82 to 0.95) while the nested multilevel model with CR2 holds 0.93 to 0.95.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Rejection rate of the contrast test, by estimator and model, in the three contrast cells: at a true contrast of zero (left) and at the published contrast (right), under the nested model at the declared tau unless stated. The dotted lines mark 0.05 and 0.8. For party, the Democratic minus Republican contrast."
+scenario_levels <- c("tau 1x, independent", "tau 1x, nested", "tau 2x, nested", "rho 0", "rho -0.4", "error cor. 0.5", "true effect varies with SE")
+gg_df <- diag |>
+  filter(cell %in% c("gender", "party", "race"), inquiry == "contrast", tau_mult > 0, !(tau_mult == 2 & icc == 0)) |>
+  mutate(
+    scenario = case_when(
+      str_detect(model, "SE") ~ "true effect varies with SE",
+      !is.na(error_cor) & error_cor > 0 ~ "error cor. 0.5",
+      str_detect(model, "^rho") ~ str_c("rho ", rho),
+      tau_mult == 1 & icc == 0 ~ "tau 1x, independent",
+      tau_mult == 1 ~ "tau 1x, nested",
+      TRUE ~ "tau 2x, nested"),
+    scenario = factor(scenario, levels = scenario_levels),
+    contrast = if_else(effect_mult == 0, "True contrast 0", "Published contrast"),
+    cell = str_to_title(cell))
+ggplot(gg_df, aes(scenario, power, color = estimator, group = estimator)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_point(size = 1.6) +
+  geom_line(linewidth = 0.3) +
+  scale_color_manual(values = estimator_colors) +
+  facet_grid(cell ~ contrast) +
+  guides(color = guide_legend(nrow = 1)) +
+  labs(x = NULL, y = "Rejection rate", color = NULL) +
+  theme_minimal(base_size = 8) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(), axis.text.x = element_text(angle = 50, hjust = 1))
+```
+
+All models, with the share of simulations in which each estimator failed to return an estimate (1,000 simulations each):
+
+<details><summary>All models</summary>
+
+```{r}
+diag |>
+  mutate(Cell = cell, Model = model, mu = round(mu, 4), `Effect multiple` = effect_mult, `tau multiple` = tau_mult, icc = round(icc, 2), rho = rho, `Error cor.` = error_cor, Selection = selection, Inquiry = inquiry, Estimator = estimator) |>
+  select(Cell, Model, mu, `Effect multiple`, `tau multiple`, icc, rho, `Error cor.`, Selection, Inquiry, Estimator, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage, Failed = failed) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, Failed), decimals = 3) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+A follow-up literature has two questions. This section answers the first, how large a literature: how many papers, and how many respondents per experiment, the test of mu (and of the gender contrast) needs. Respondents per experiment enter through `se_scale`; `k` counts papers and the average number of estimates per paper is `r f2(cell_n("all", "estimates") / cell_n("all", "papers"))` for the average effect. The model is nested (tau at the declared value, `r f2(share$paper_share[1])` of tau^2 between papers). The mean is held at a meaningful value named in advance, 0.01 (one percentage point of the choice probability, about half the paper's estimate, and a size that would matter for the number of women a party puts forward), and at the declared value; the contrast between women and men respondents at 0.01 and at the published contrast. 500 simulations per grid point.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-cap: "Power of the nested multilevel model (CR2) for the average effect (left) and the paper's DL and the paired estimator for the gender contrast (right) at a meaningful size of 0.01, by number of papers and respondents per experiment (multiples of the published values). The dotted lines mark 0.05 and 0.8."
+gg_df <- variations |>
+  filter(effect == "meaningful 0.01", inquiry %in% c("mu", "contrast"),
+    (cell == "all" & estimator == "Nested multilevel, CR2") | (cell == "gender" & estimator %in% c("Two DL pools, z test (the paper's)", "Paired nested multilevel, CR2"))) |>
+  mutate(k_mult = round(k_multiple * 2) / 2, k_label = str_c(k_mult, "x papers"), k_label = fct_reorder(k_label, k_mult), panel = if_else(cell == "all", "Average effect", "Gender contrast"), line = str_c(estimator, " ", k_label))
+ggplot(gg_df, aes(n_multiplier, power, color = k_label, group = line, linetype = estimator)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.6) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4)) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = method_colors[1:4]) +
+  facet_wrap(~panel) +
+  labs(x = "Respondents per experiment (multiple of published)", y = "Power", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "bottom", legend.box = "vertical", panel.grid.minor = element_blank())
+```
+
+```{r}
+rec <- \(cell_name, estimator_name, effect_name, n_mult) {
+  x <- variations |> filter(cell == cell_name, estimator == estimator_name, effect == effect_name, n_multiplier == n_mult, inquiry %in% c("mu", "contrast")) |> arrange(k)
+  first_pass <- x |> filter(power > 0.8) |> slice_head(n = 1)
+  if (nrow(first_pass) == 0) str_c("no simulated size up to ", max(x$k), " papers passes (power ", f2(x$power[which.max(x$k)]), " at ", max(x$k), ")") else str_c(first_pass$k, " papers (power ", f2(first_pass$power), ")")
+}
+equal_total <- \(cell_name, estimator_name, effect_name) {
+  a <- variations |> filter(cell == cell_name, estimator == estimator_name, effect == effect_name, inquiry %in% c("mu", "contrast"))
+  k1 <- sort(unique(a$k))[2]
+  c(double_k = a$power[a$k == 2 * k1 & a$n_multiplier == 1], double_n = a$power[a$k == k1 & a$n_multiplier == 2], k1 = k1)
+}
+eq_all <- equal_total("all", "Nested multilevel, CR2", "meaningful 0.01")
+eq_gender <- equal_total("gender", "Paired nested multilevel, CR2", "meaningful 0.01")
+```
+
+The nested multilevel model's test of a mean of 0.01 needs `r rec("all", "Nested multilevel, CR2", "meaningful 0.01", 1)` at the published respondents per experiment; at double the respondents it needs `r rec("all", "Nested multilevel, CR2", "meaningful 0.01", 2)`. The gender contrast of 0.01 is detected by the paper's test with `r rec("gender", "Two DL pools, z test (the paper's)", "meaningful 0.01", 1)` and by the paired nested model with `r rec("gender", "Paired nested multilevel, CR2", "meaningful 0.01", 1)`, at the published respondents (the grid is half, one, two, and four times the `r cell_n("gender", "papers")` published papers). At equal total respondents, doubling the papers and doubling the respondents are not substitutes when tau is large: for the average effect at 0.01, `r eq_all[["k1"]]` papers with double the respondents have power `r f2(eq_all[["double_n"]])`, against `r f2(eq_all[["double_k"]])` for double the papers at the published respondents ; for the gender contrast the same comparison is `r f2(eq_gender[["double_n"]])` against `r f2(eq_gender[["double_k"]])`. The SD of the estimate of mu and the error in tau at each grid point are in the table.
+
+<details><summary>All variations</summary>
+
+```{r}
+variations |>
+  select(Cell = cell, Effect = effect, Papers = k, `Respondent multiple` = n_multiplier, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage, Failed = failed) |>
+  arrange(Cell, Effect, Inquiry, Estimator, Papers, `Respondent multiple`) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, Failed), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The second question: what should one new candidate-choice experiment expect? Its true effect is a draw from N(mu, tau), mu = `r f3(newexp$mu[1])` and tau = `r f4(newexp$tau[newexp$tau_label == "DL"][1])` (the DL values with `horiuchi_1` corrected; the ends of the REML profile interval for tau, `r f4(newexp$tau[newexp$tau_label == "lower end of REML interval"][1])` and `r f4(newexp$tau[newexp$tau_label == "upper end of REML interval"][1])`, are shown too; the published DL tau, `r f4(check$declared_estimate[check$quantity == "tau (rmeta::meta.summaries)"])`, lies just below that interval). At the corpus's 25th, 50th, and 75th percentile SE (`r str_c(f4(unique(newexp$se)), collapse = ", ")`):
+
+```{r}
+newexp |>
+  transmute(`SE percentile` = se_percentile, SE = se, tau = tau, `tau value` = tau_label, `Power at the average effect` = power_at_mu, `Power averaged over effects` = power_averaged, `Share of effects at least 2.8 SEs from zero` = share_detectable) |>
+  gt() |>
+  fmt_number(c(SE, tau), decimals = 4) |>
+  fmt_number(where(is.numeric) & !c(SE, tau), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+At the median SE, a new experiment has power `r f2(newexp$power_at_mu[newexp$se_percentile == "50th" & newexp$tau_label == "DL"])` against the average effect, but averaged over the distribution of true effects `r f2(newexp$power_averaged[newexp$se_percentile == "50th" & newexp$tau_label == "DL"])`, and only `r f2(newexp$share_detectable[newexp$se_percentile == "50th" & newexp$tau_label == "DL"])` of true effects are at least 2.8 SEs from zero (the effects it would detect with power near 0.8). The numerical integration agrees with a simulation of 200,000 draws at the median SE and the declared tau to within `r f3(max(abs(newexp_check$gap)))` on all three quantities. Planning at the average effect (power `r f2(newexp$power_at_mu[newexp$se_percentile == "50th" & newexp$tau_label == "DL"])`) is not planning for the distribution: tau is larger than mu, so power averaged over the distribution is higher, but `r f2(1 - newexp$share_positive[newexp$se_percentile == "50th" & newexp$tau_label == "DL"])` of true effects are negative. A larger experiment helps in proportion: at the 25th percentile SE the share of detectable effects is `r f2(newexp$share_detectable[newexp$se_percentile == "25th" & newexp$tau_label == "DL"])`, and at the 75th it is `r f2(newexp$share_detectable[newexp$se_percentile == "75th" & newexp$tau_label == "DL"])`.
+
+For the synthesis, the lesson of the diagnosis is the estimator: pool with the nested multilevel model with CR2 (or the plain mean clustered on the paper) rather than DL with normal quantiles, and difference within experiment rather than compare two pooled estimates. For the next experiment, the table above is the answer: at the median SE it can expect to detect about a third of the true effects it might meet.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`true_correlation.R`</summary>
+
+```{r}
+design_source(study, "true_correlation.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`new_experiment.R`</summary>
+
+```{r}
+design_source(study, "new_experiment.R")
+```
+
+</details>
+
+**Known issues.** The data are the deposit's published estimates (`original/*_estimates.rds` in the maintained reproduction), not microdata; the normal approximation to each estimate's sampling distribution cannot be checked. `horiuchi_1` is recorded as 0 with SE 0.0005, about a tenth of the SE its microdata give (see above); the design uses the corrected entry. The maintained reproduction's errata (`errata_entries.csv`) correct the share of positive estimates (70 percent, not three-fourths), the counts of significant estimates, and the number of experiments in Figure 3 (37, not 36); none touches a number quoted here. The paper's Table 2 subsets and the candidate-attribute CATEs are not declared, the selection model is applied to the average effects only, the intervals for tau were not simulated, and no model is declared for the correlation of sampling errors in the race cell beyond the hypothesized 0.5.

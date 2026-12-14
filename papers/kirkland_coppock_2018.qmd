@@ -1,0 +1,787 @@
+---
+title: "Kirkland and Coppock (2018)"
+subtitle: "Candidate choice without party labels: New insights from conjoint survey experiments. *Political Behavior* 40 (3)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/kirkland_coppock_2018.html)
+
+```{r}
+source("R/site.R")
+study <- "kirkland_coppock_2018_study_1"
+focus <- c("Nonpartisan: Male", "Nonpartisan: Mayor", "Partisan: Mayor", "Partisan: Republican", "Difference: Mayor", "Difference: Male")
+```
+
+```{r}
+#| label: k2-setup
+study2 <- "kirkland_coppock_2018_study_2"
+s2_focus <- c("Nonpartisan: Male", "Nonpartisan: Mayor", "Partisan: Mayor", "Partisan: Republican", "Difference: Mayor", "Difference: Male")
+s2_out <- file.path("studies", study2, "output")
+s2_diag <- read_study(study2)
+s2_real <- read_csv(file.path(s2_out, "real_data_check.csv"), show_col_types = FALSE)
+s2_assign <- read_csv(file.path(s2_out, "assignment_check.csv"), show_col_types = FALSE)
+s2_w <- read_csv(file.path(s2_out, "weights_check.csv"), show_col_types = FALSE) |> deframe()
+s2_var <- read_csv(file.path(s2_out, "variations.csv"), show_col_types = FALSE)
+s1_sd <- read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE) |>
+  filter(design == "Sharp null", str_detect(estimator, "^Published"), str_starts(inquiry, "Nonpartisan")) |>
+  pull(sd_estimate)
+s2_sims <- unique(s2_diag$n_sims)
+s2_pct <- function(x, digits = 1) sprintf(paste0("%.", digits, "f"), 100 * x)
+s2_range <- function(x, digits = 2) str_flatten(unique(sprintf(paste0("%.", digits, "f"), range(x))), " to ")
+# One diagnosands row: a model, a method, and an inquiry
+s2_row <- function(model, method, inquiry) {
+  out <- filter(s2_diag, as.character(design) == model, .data$method == .env$method, .data$inquiry == .env$inquiry)
+  stopifnot(nrow(out) == 1)
+  out
+}
+# Standard deviation of the weighted estimator against the unweighted one, for the same inquiry and model
+s2_sd <-
+  inner_join(
+    s2_diag |> filter(method == "Published") |> select(design, inquiry, sd_weighted = sd_estimate),
+    s2_diag |> filter(method == "Unweighted") |> mutate(inquiry = str_replace(inquiry, "^Unweighted (.)", \(m) str_to_upper(str_sub(m, 12, 12)))) |> select(design, inquiry, sd_unweighted = sd_estimate),
+    by = c("design", "inquiry")
+  ) |>
+  mutate(ratio = sd_weighted / sd_unweighted)
+s2_lin <-
+  s2_diag |>
+  filter(method %in% c("Published", "Lin"), str_detect(inquiry, "^(Nonpartisan|Partisan|Difference): ")) |>
+  pivot_wider(id_cols = c(design, inquiry), names_from = method, values_from = sd_estimate) |>
+  mutate(ratio = Lin / Published)
+s2_null <- s2_diag |> filter(design == "Sharp null") |> summarize(mean_size = mean(power), low = min(power), high = max(power), .by = method)
+s2_size <- function(method) filter(s2_null, .data$method == .env$method)
+```
+
+```{r}
+#| label: pp-setup
+pp_study <- "kirkland_coppock_2018_study_paired"
+pp_out <- file.path("studies", pp_study, "output")
+pp_pairs <- read_csv(file.path(pp_out, "pairs.csv"), show_col_types = FALSE)
+pp_check <- read_csv(file.path(pp_out, "real_data_check.csv"), show_col_types = FALSE)
+pp_seeded <- read_csv(file.path(pp_out, "real_data_check_seeded_failure.csv"), show_col_types = FALSE)
+pp_real <- read_csv(file.path(pp_out, "real_data_estimators.csv"), show_col_types = FALSE)
+pp_pars <- read_csv(file.path(pp_out, "parameters.csv"), show_col_types = FALSE)
+pp_gate <- read_csv(file.path(pp_out, "data_gate.csv"), show_col_types = FALSE)
+pp_err <- read_csv(file.path(pp_out, "error_correlation_summary.csv"), show_col_types = FALSE)
+pp_models <- read_csv(file.path(pp_out, "diagnosands.csv"), show_col_types = FALSE)
+pp_var <- read_csv(file.path(pp_out, "variations.csv"), show_col_types = FALSE)
+pp_e_pearson <- "Pearson correlation of estimates (the paper's)"
+pp_e_mom <- "Moments net of error covariance, group bootstrap"
+pp_f2 <- function(x) sprintf("%.2f", x)
+pp_f3 <- function(x) sprintf("%.3f", x)
+pp_pct <- function(x) sprintf("%.0f", 100 * x)
+pp_ci <- function(r) str_c("[", pp_f2(r$conf.low), ", ", pp_f2(r$conf.high), "]")
+# One estimate on the real pairs
+pp_r <- function(estimator, inquiry) pp_real |> filter(estimator == .env$estimator, inquiry == .env$inquiry)
+# One diagnosands row: a model (by its number), an estimator, an inquiry, and the parameters that pick out the row
+pp_dg <- function(model_prefix, estimator, inquiry, ...) diagnosand_row(pp_models, model_prefix, estimator, inquiry, ...)
+pp_v <- function(model, estimator, inquiry, multiplier) {
+  out <- pp_var |> filter(model == .env$model, estimator == .env$estimator, inquiry == .env$inquiry, abs(respondent_multiplier - multiplier) < 1e-9)
+  stopifnot(nrow(out) == 1)
+  out
+}
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(tasks == 5) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(
+    estimand = case_match(str_extract(inquiry, "^[A-Za-z]+"), "Nonpartisan" ~ "Nonpartisan AMCE", "Partisan" ~ "Partisan AMCE", "Difference" ~ "Difference"),
+    mde = 2.8 * 100 * sd_estimate
+  )
+mde_range <- function(kind, size) str_flatten(unique(sprintf("%.1f", range(mde$mde[mde$estimand == kind & mde$n == size]))), " to ")
+# The SD of the estimates falls with the square root of the number of workers, so mde * sqrt(n) is nearly constant for an inquiry.
+workers_for <- function(kind, effect) {
+  scale_df <- summarize(mde, k = mean(mde * sqrt(n)), .by = c(inquiry, estimand))
+  needed <- signif((scale_df$k[scale_df$estimand == kind] / effect)^2, 2)
+  str_flatten(scales::label_comma()(range(needed)), " to ")
+}
+model_gap <- variations |> filter(tasks == 5) |> summarize(gap = max(sd_estimate) / min(sd_estimate) - 1, .by = c(inquiry, n)) |> pull(gap)
+check <- filter(variations, model == "Ex ante, effect = 0.05, partisan ratio = 0.5", inquiry == "Difference: Male", n == 4800, tasks == 5)
+# Simulated power at five elections per worker under the ex ante models of the variations, for inquiries with a nonzero estimand
+grid_power <-
+  variations |>
+  filter(str_starts(model, "Ex ante"), tasks == 5, mean_estimand > 0.001) |>
+  mutate(effect_points = round(100 * mean_estimand, 1), kind = str_extract(inquiry, "^[A-Za-z]+"))
+first_pass <-
+  grid_power |>
+  arrange(n) |>
+  summarize(first = n[which(power > 0.8)[1]], first_power = power[which(power > 0.8)[1]], .by = c(model, kind, inquiry, effect_points))
+power_range <- function(x) str_flatten(unique(sprintf("%.2f", range(x))), " to ")
+np5 <- filter(first_pass, kind == "Nonpartisan", effect_points == 5)
+np2 <- filter(grid_power, kind == "Nonpartisan", effect_points == 2, n == 4800)
+diff_4800 <- filter(grid_power, kind == "Difference", n == 4800)
+```
+
+**Abstract.** Kirkland and Coppock (2018) asked 1,204 MTurk workers to choose between two candidates in each of five elections, each election partisan or nonpartisan by a coin flip and every candidate attribute drawn at random. The declaration formalizes the conjoint as a response function for each worker, with the 47 AMCEs and differences between election types of the paper's Figure 3 as inquiries and the paper's clustered regressions as the answer strategy, and the declared estimator reproduces every published coefficient and standard error. The diagnosis finds the estimators unbiased under every model, with standard errors that cover, and power near 1 for the paper's large political experience effects, but power of 0.66 for a 3 point gender AMCE and 0.27 for a 2.5 point gender difference between election types. The redesign varies the number of workers and the number of elections each judges, and finds the two nearly interchangeable: the standard deviation of an estimate falls with the square root of the total number of elections. The lesson for the next experiment is that differences between election types are the demanding estimand: as run, the design detects a nonpartisan AMCE of `r mde_range("Nonpartisan AMCE", 1204)` points with power 0.8, a 5 point nonpartisan AMCE passes 0.8 on every level by 2,400 workers, and a 2.5 point difference reaches 0.8 at no simulated size up to 4,800 workers.
+
+The YouGov replication (Study 2) asked 1,200 weighted respondents the same question. The declaration has the weighted AMCEs of the paper's Figure 4 as inquiries, with the unweighted AMCEs of all respondents and by respondent party (Figure 6) beside them, and the declared regressions reproduce all 168 published coefficients and standard errors. The weights cost precision, not validity: the weighted estimator's standard deviation is 1.42 times the unweighted one's, the square root of the Kish design effect of 2.05 (an effective sample of 585), and size and coverage hold. The difference between partisan and nonpartisan elections is the demanding estimand: a replication reaches power 0.8 for the paper's political experience differences (about 8 points) at 4,800 weighted respondents, for 5 point differences at 9,600 for 15 of 18 attributes, and for 2.5 point differences at no simulated size up to 9,600.
+
+The paper compares the two samples with one number, a correlation of 0.95 between 32 MTurk and YouGov estimates. Declared as a paired design, with the true-effect summaries as inquiries and the error covariance of each sample's regressions measured, the correlation of true effects is 0.99 (0.76 to 1.02) and the slope of YouGov on MTurk effects is 0.81: the published correlation is attenuated by sampling error, and reaching 0.95 is ordinary under close correspondence (79 percent of draws) and rare when the true correlation is 0.946 (10 percent). Deming's slope moves with the samples' relative sizes while the moment slope does not, and the redesign reads interval width: more respondents narrow the slope interval from 0.30 to 0.17 at four times the size under the fitted model, but not under equation error, where the number of attribute levels binds.
+
+The paper reports two conjoint experiments, one on Amazon Mechanical Turk and one on YouGov. Both are declared here (Study 1 and Study 2), and so is the comparison of their estimates, the correlation of 0.95 (the last section).
+
+## Study 1: the MTurk candidate conjoint
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+A conjoint does not fit the standard model set, which completes one table of potential outcomes for one assignment variable. A candidate's potential outcome depends on the whole pair of candidates, so no table can hold it for every possible profile. Each model is instead a response function for each worker, held in a schedule of 1,204 rows, and the design reads `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 1,204 MTurk worker ids. Each worker judged five elections between two candidates, each election either partisan (the candidates carry an Independent, Democratic, or Republican label) or nonpartisan. A worker's response function gives the probability of choosing the first candidate as a probit of the difference in the two candidates' attribute utilities, plus a position bias, with election noise drawn fresh for every election. Candidates have six attributes (gender, age, race, job, political experience, and party in partisan elections) with 2 to 5 levels each. The paper's second outcome, a 0 to 100 competence rating, is not declared. The deposit has 12,032 candidate rows against 12,040 in the design (1,204 x 5 x 2): the archive dropped 14 rows with missing values, and three worker ids appear more than once (one has 20 rows, so two workers share it), so the paper's 1,204 counts ids.
+- **Inquiries.** The average marginal component effect (AMCE) of every non-reference level of every attribute on the probability a candidate is chosen, in nonpartisan elections and in partisan elections, and the difference between the two (47 inquiries: 15 nonpartisan, 17 partisan including the two party levels, and 15 differences). Each AMCE is averaged over the randomization distribution of every other attribute of both candidates. The unit is the candidate; the schedule holds each worker's AMCEs exactly, and the inquiry averages them over workers. The paper's heterogeneity by respondent party (Figures 5 and 7) is not declared as inquiries; it enters only through the models.
+- **Data strategy.** Each election is partisan or nonpartisan by a fair coin flip (the nonpartisan share is 0.49, and the spread of a worker's nonpartisan count matches five independent flips), and every attribute of both candidates is drawn independently and uniformly. The assignment procedure is not documented; independent uniform draws are what the realized levels look like (the five jobs appear 2,357 to 2,446 times each in the 12,032 rows).
+- **Answer strategy.** The paper's estimator, as stock `lm_robust` regressions on regressors built in measurement: a linear probability regression of the choice on the attribute dummies for each election type (Equation 1 for nonpartisan elections, Equation 2 for partisan elections), and one regression on all elections with every attribute interacted with the election type, whose `:nonpartisan` coefficients are the differences, each with standard errors clustered on the worker (Stata's CR1 adjustment). The alternative is Lin's adjustment: the same regressions with every attribute interacted with the worker's party identification, the Democratic and Republican indicators centered at their means in each regression's estimation sample (`lm_lin` takes a single treatment variable, so the interactions are written out). Each coefficient is matched to its inquiry by `term` and `inquiry` vectors. Tests use the t distribution with the cluster-adjusted degrees of freedom.
+
+#### The real data
+
+On the deposited elections the declared estimator returns every coefficient and standard error in the paper's Figure 3, all 47, to six decimals (`reproduces`). The table shows the Mayor and Gender rows; `output/real_data_check.csv` has all of them. The Lin columns are the adjusted regressions on the real data.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  filter(inquiry %in% focus) |>
+  mutate(reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published, `Declared estimate` = declared, `Published SE` = published_se,
+    `Declared SE` = declared_se, Reproduces = reproduces, `Lin estimate` = lin, `Lin SE` = lin_se) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's headline is that political experience dominates: a mayor is chosen 32 points more often than a candidate with no political experience when no party is shown, and 20 points more when it is. Against standard errors of 0.012 to 0.021 for an AMCE and 0.017 to 0.03 for a difference between election types, those effects are many standard errors from zero and power is close to 1. The informative question is which of the small effects (gender, age, race, job) and which differences a conjoint of this size can detect.
+
+The ex ante models give every attribute level the same utility, calibrated so each nonpartisan AMCE equals the stated effect, and the partisan AMCE is either the same or half as large. No outcome from the study enters them. The figure plots power for the paper's estimator.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power by ex ante nonpartisan AMCE. Solid points: partisan AMCE equal to the nonpartisan one (the difference is then zero, so its power is the size). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_study(study) |>
+  filter(family == "Ex ante", method == "Published", inquiry %in% focus) |>
+  mutate(partisan_ratio = factor(partisan_ratio, labels = c("Partisan half as large", "Partisan equal")))
+ggplot(gg_df, aes(effect, power, color = partisan_ratio)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 2) +
+  scale_color_manual(values = method_colors) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  facet_wrap(~inquiry) +
+  labs(x = "Nonpartisan AMCE", y = "Power", color = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+The standard error of an AMCE depends on the attribute: 0.012 to 0.013 for a binary attribute (gender), about 0.02 for a level of a five-level attribute (political experience), because each of the five levels appears in a fifth of the candidates and the comparison group is a fifth as well. With 1,204 workers and 5 elections each, a 5 point gender AMCE is detected with power 0.98 and a 3 point one with 0.66, while a 5 point AMCE for one level of political experience is detected with power 0.68 and a 3 point one with 0.35. Partisan and nonpartisan elections have the same standard errors under these models (each has about half the elections). A difference between election types has a standard error of 0.018 (gender) to 0.029 (political experience): a 5 point difference is detected with power 0.76 for gender and 0.40 for a political experience level, and a 2.5 point difference with 0.27 and 0.18. The paper's comparison of election types is therefore well powered only for effects as large as its political experience differences (about 10 points).
+
+Size holds: the rejection rate under the sharp null averages 0.049 for both estimators (range 0.022 to 0.08 over 47 inquiries, against a binomial standard error of 0.01 from 500 simulations), and coverage is 0.92 to 0.99 under every ex ante and ex post model, with no estimator biased by more than 0.004.
+
+Both estimators rely only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+```{r}
+#| results: asis
+model_text <- c(
+  "Sharp null" = "No attribute moves anyone's choice: every worker's utilities are zero, so a candidate is chosen by election noise alone and every AMCE is exactly zero.",
+  "Observed" = "Utilities from a probit fit to the real elections. Pooled: one vector for nonpartisan elections and one for partisan elections, the same for every worker. By party: separate vectors for Democratic, Independent, and Republican workers, so the party attribute's effect differs by worker as in the paper's Figure 5. Random scale: the by-party utilities times a gamma scale per worker (mean 1, variance 0.5) plus a position bias (SD 0.3), which makes a worker's elections correlated. The scale and the bias are hypothesized, not estimated: the data show no excess variance in the share of first candidates chosen (0.052 against 0.050 expected), so the bias is small if it exists.",
+  "Ex ante" = "Every level of every attribute has the same utility, calibrated so a nonpartisan AMCE equals `effect`. The partisan utilities are `partisan ratio` times the nonpartisan ones. Workers are identical and election noise has unit variance."
+)
+iwalk(model_text, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+The ex post utilities are fitted to the data and then treated as the truth, so the by-party model carries the sampling noise of fits on 200 Independent workers as real heterogeneity. A conjoint has no Y(0) against Y(1) plot: the figure shows instead each model's true AMCEs, the estimands that the figures below are measured against.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+#| fig-cap: "True AMCEs under the ex post models (nonpartisan and partisan elections)."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "estimate_quantiles.csv"), show_col_types = FALSE) |>
+  filter(estimator == "Published", design %in% c("Sharp null", "Observed, pooled", "Observed, by party", "Observed, random scale"), !str_starts(inquiry, "Difference")) |>
+  separate(inquiry, c("panel", "level"), sep = ": ") |>
+  mutate(level = fct_inorder(level) |> fct_rev(), design = factor(design, levels = c("Sharp null", "Observed, pooled", "Observed, by party", "Observed, random scale")))
+ggplot(gg_df, aes(estimand, level, color = design)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey60") +
+  geom_point(size = 1.8, position = position_dodge(width = 0.6)) +
+  scale_color_manual(values = c("grey50", method_colors[1:3])) +
+  facet_wrap(~panel) +
+  labs(x = "AMCE", y = NULL, color = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+The checks count rather than inspect: no AMCE falls outside [-1, 1] and none is missing under any model, every noise standard deviation is positive, the sharp null's AMCEs are exactly zero, each ex ante model's nonpartisan Male AMCE equals its effect to three decimals, and no two models share their AMCEs (`output/support_check.csv`).
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. Six of the 47 inquiries are shown.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 8
+ex_post_plot(study, inquiries = focus)
+```
+
+Neither estimator is biased under any model (the largest bias is 0.004, about a seventh of a standard deviation). Lin's adjustment for respondent party narrows the standard deviation by 0 to 6 percent under the by-party and random-scale models, where party moves the choice, and by nothing under the models without worker heterogeneity, so the paper's estimator gives up almost nothing.
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Observed")) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+A future conjoint needs to know how many workers and how many elections per worker it takes to pin down an AMCE, and whether it matters which. The variations hold four models fixed. Two are ex ante: every level has a 2 point AMCE in both election types (power for a single AMCE), and a 5 point nonpartisan AMCE with a 2.5 point partisan one (power for the difference between election types). Two are ex post, the by-party and random-scale models, under which worker heterogeneity correlates a worker's elections and tests the clustered standard errors hardest. The estimator is the paper's; Lin's adjustment is left out because it narrows the standard deviation by at most 6 percent.
+
+The variations change one thing at a time from the design as run (1,204 workers, 5 elections each): the number of workers (600, 2,400, and 4,800) and the number of elections each judges (2, 10, and 20). The realized workers are a finite population, so each variation resamples workers from the completed schedule with replacement, and every resampled worker judges new elections with fresh candidates and fresh noise. The as-run assignment (a coin flip for the party label, independent uniform attributes) is defined for any number of workers and elections, so the baseline is the design as run. Untested: more than six attributes or more than two candidates per election, attributes that are not uniformly randomized (restrictions on implausible profiles), the 0 to 100 competence outcome, and respondent attention that changes over a long task sequence (the models make every election equally informative, so the elections-per-worker results are an upper bound on what extra elections buy).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Standard deviation of the AMCE estimates (points) by the total number of elections judged, under the by-party model. Workers varies the number of workers at 5 elections each; elections varies the number of elections for 1,204 workers."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(model == "Observed, by party", inquiry %in% focus, (n == 1204) | (tasks == 5)) |>
+  mutate(total = n * tasks, sd_points = 100 * sd_estimate, inquiry = factor(inquiry, levels = focus),
+    axis = if_else(tasks == 5 & n != 1204, "Workers", "Elections per worker"),
+    axis = if_else(n == 1204 & tasks == 5, "As run", axis))
+as_run <- filter(gg_df, axis == "As run")
+gg_df <- bind_rows(gg_df, mutate(as_run, axis = "Workers"), mutate(as_run, axis = "Elections per worker")) |> filter(axis != "As run")
+label_df <- filter(gg_df, total > 20000, inquiry == focus[1])
+ggplot(gg_df, aes(total, sd_points, color = axis, group = axis)) +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = axis), direction = "y", nudge_x = 0.1, hjust = 0, size = 3, segment.color = "grey70", box.padding = 0.6, max.overlaps = Inf, seed = 343) +
+  scale_x_log10(breaks = c(2408, 6020, 12000, 24000), labels = scales::label_comma(), expand = expansion(mult = c(0.05, 0.4))) +
+  scale_y_continuous(limits = c(0, NA)) +
+  scale_color_manual(values = method_colors) +
+  facet_wrap(~inquiry) +
+  labs(x = "Total elections judged (log scale)", y = "SD of estimates (points)") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+The two ways of adding elections are nearly interchangeable. At 24,000 elections the standard deviation of an AMCE estimate is the same whether they come from 4,800 workers judging 5 each or 1,204 workers judging 20 each (1.0 and 0.9 points for a political experience level, 0.6 and 0.6 for gender, 0.9 and 0.9 for the gender difference between election types, and 1.35 and 1.36 for the political experience difference, in the by-party model). A worker's elections are almost independent given the attributes, so the clustered standard error behaves like an independent one: the standard deviation falls with the square root of the total number of elections. Under the random-scale model, where workers differ in attentiveness and position bias, the two are within 12 percent of each other (median 4 percent). A study should therefore buy elections where they are cheapest. A longer task sequence per worker is cheaper per election than another worker, provided the elections stay as informative as the first five, which these models assume and the paper's satisficing check (Appendix B) probes only for the number of displayed attributes.
+
+What the paper's design (6,020 elections) can and cannot detect follows from the standard deviations of 1.3 points for a binary attribute and 2 points for a level of a five-level attribute (1.8 and 2.9 points for a difference between election types). The variations do not simulate a 3 point AMCE (power 0.66 for gender at 6,020 elections, in the diagnosis); for a 2 point nonpartisan gender AMCE, doubling the elections to 12,000 takes the power from 0.37 to 0.58, and the first simulated size at which it passes 0.8 is 24,000 elections (0.88, from 4,800 workers judging 5 each). The ex ante models with a 2.5 point difference between election types (5 points nonpartisan, 2.5 partisan) show how hard differences are: power is 0.27 for a gender difference and 0.14 for a political experience level at 6,020 elections, 0.51 and 0.22 at 12,000, and only 0.78 and 0.41 at 24,000, four times the paper. For a difference between election types of 2.5 points, no simulated size up to 24,000 elections passes 0.8 on any attribute (power at most 0.78 for gender at 4,800 workers judging 5 each and 0.79 at 1,204 judging 20).
+
+Size holds under the 2 point and 5 point models where the estimand is zero (rejection rates of 0.03 to 0.08 for the difference under the 2 point model) and coverage is 0.92 to 0.98 under the ex ante models and 0.92 to 0.99 under the ex post ones, so the intervals of a future study will be about as wide as these say.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  arrange(inquiry, model, n, tasks) |>
+  select(Inquiry = inquiry, Model = model, Workers = n, Elections = tasks, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(c(Workers, Elections)) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The conjoint says how large the next one has to be, and the answer depends on the estimand. With its 1,204 workers judging 5 elections each, the design detects a nonpartisan AMCE of `r mde_range("Nonpartisan AMCE", 1204)` percentage points with power 0.8, and a partisan AMCE of `r mde_range("Partisan AMCE", 1204)`, depending on the attribute. A difference between the two election types is harder: its minimum detectable effect is `r mde_range("Difference", 1204)` percentage points. For a nonpartisan AMCE of 5 points, simulated power first passes 0.8 at 1,204 workers, the design as run, for `r sum(np5$first == 1204)` of the 15 levels (`r power_range(np5$first_power[np5$first == 1204])`, gender the highest) and at 2,400 for the other `r sum(np5$first == 2400)` (`r power_range(np5$first_power[np5$first == 2400])`). For a nonpartisan AMCE of 2 points only gender passes 0.8 at any simulated size, at 4,800 workers (`r sprintf("%.2f", np2$power[np2$inquiry == "Nonpartisan: Male"])`); the other levels reach `r power_range(np2$power[np2$inquiry != "Nonpartisan: Male"])` there. The variations do not simulate an AMCE of 3 points: the normal approximation puts its crossing of 0.8 between the simulated sizes, at about `r workers_for("Nonpartisan AMCE", 3)` workers at five elections each. A difference between election types of 2.5 points passes 0.8 at no simulated size: at 4,800 workers, the largest, power is `r power_range(diff_4800$power)`, and the approximation puts the crossing beyond the grid, at about `r workers_for("Difference", 2.5)`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in percentage points, by number of workers (log scale), each judging 5 elections. One line per inquiry: 15 nonpartisan AMCEs, 17 partisan AMCEs, and 15 differences between election types. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 1204, x_label = "Workers (5 elections each)", y_label = "Minimum detectable effect (points)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the four models the variations hold fixed, whose standard deviations for an inquiry differ by a median of `r scales::percent(median(model_gap), accuracy = 1)` (at most `r scales::percent(max(model_gap), accuracy = 1)`, simulation error included). The simulated power agrees: the ex ante model with a 2.5 point difference between election types, at 4,800 workers, has a minimum detectable difference for gender of `r sprintf("%.2f", 2.8 * 100 * check$sd_estimate)` points against a true difference of `r sprintf("%.2f", 100 * check$mean_estimand)`, and a simulated power of `r sprintf("%.2f", check$power)`.
+
+Plan a future conjoint from the number of elections. A 5 point AMCE passes 0.8 for every level at 12,000 elections (2,400 workers judging 5 each), and a 2 point AMCE passes only for gender, at 24,000. A 3 point AMCE is not simulated: by the normal approximation, a binary attribute such as gender needs about 9,000 elections and a level of a five-level attribute such as political experience about 21,000. A 2.5 point difference between election types passes 0.8 at no simulated size up to 24,000 elections, so plan for more than 24,000 for differences. Let the per-worker count rise toward 10 where recruiting is the constraint.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The analysis-ready data are read from the Dataverse deposit (`mturk_replication.RData`) through the maintained replication at `kirkland_coppock_2018`. The competence outcome is not declared.
+
+## Study 2: the YouGov candidate conjoint
+
+### Declaration
+
+```{r}
+design_source(study2)
+```
+
+The model set is Study 1's, rebuilt for the YouGov data: a conjoint does not fit the standard model set, so each model is a response function for each respondent, held in a schedule of 1,200 rows, and the design reads `schedules[[model]]`. The schedule also carries each respondent's survey weight, a fixed attribute of the unit, and the party identification the paper uses for its heterogeneity analysis.
+
+- **Model.** The 1,200 YouGov respondents. Each judged up to five elections between two candidates, each election either partisan (the candidates carry an Independent, Democratic, or Republican label) or nonpartisan. A respondent's response function gives the probability of choosing the first candidate as a probit of the difference in the two candidates' attribute utilities, plus a position bias, with election noise drawn fresh for every election. Candidates have six attributes (gender, age, race, job, political experience, and party in partisan elections) with 2 to 7 levels each. Each respondent carries a weight (mean `r sprintf("%.2f", s2_w[["mean weight"]])`, from `r sprintf("%.2f", s2_w[["minimum weight"]])` to `r sprintf("%.2f", s2_w[["maximum weight"]])`), which assumes that respondents within a weighting cell stand for the people the weights give them. The paper's second outcome, a 0 to 100 competence rating, is not declared. The deposit has `r scales::label_comma()(s2_w[["candidate rows"]])` candidate rows against 12,000 in the design (1,200 x 5 x 2): `r s2_w[["respondents judging fewer than five elections"]]` respondents judged fewer than five elections, `r s2_w[["elections not judged"]]` elections in all, and the declaration gives every respondent five.
+- **Inquiries.** The average marginal component effect (AMCE) of every non-reference level of every attribute on the probability a candidate is chosen, in nonpartisan elections and in partisan elections, and the difference between the two (56 inquiries: 18 nonpartisan, 20 partisan including the two party levels, and 18 differences). Each AMCE is averaged over the randomization distribution of every other attribute of both candidates. The unit is the candidate; the schedule holds each respondent's AMCEs exactly. Four populations are declared. The weighted AMCE of all respondents, which is what the paper's Figure 4 estimates (the archive weights the main-effect regressions). The unweighted AMCE of all respondents, which the paper's main figure does not report but its correlation with the MTurk estimates (r = 0.95) uses. The unweighted AMCE among Democratic respondents and among Republican respondents, which is what Figure 6 estimates (the archive does not weight the regressions by respondent party). 224 inquiries.
+- **Data strategy.** Each election is partisan or nonpartisan by a fair coin flip, and every attribute of both candidates is drawn independently and uniformly. The assignment procedure is not documented; `assignment_procedure()` on the realized counts returns simple assignment for the party label (`r sum(s2_assign$respondents[1])` respondents judged five elections: chi-squared `r sprintf("%.0f", s2_assign$chi2[1])` on `r s2_assign$df[1]` df, lower tail `r sprintf("%.2f", s2_assign$p_lower[1])`; the nonpartisan share is `r sprintf("%.3f", s2_assign$nonpartisan_share[1])`, and a respondent's count of nonpartisan elections has variance `r sprintf("%.2f", s2_assign$count_variance[1])` against `r sprintf("%.2f", s2_assign$count_variance_flips[1])` for five fair flips) and for every attribute (lower tails `r s2_range(s2_assign$p_lower[-1])`, none below 0.01). Complete assignment within respondent would give two or three nonpartisan elections each, a variance of 0.25, far below the realized one. The unit is sampled once and weighted: the survey weights are fixed, so a replication draws a new set of respondents with their own weights.
+- **Answer strategy.** The paper's estimator, as stock `lm_robust` regressions on regressors built in measurement: a linear probability regression of the choice on the attribute dummies for each election type (Equation 1 for nonpartisan elections, Equation 2 for partisan elections), and one regression on all elections with every attribute interacted with the election type, whose `:nonpartisan` coefficients are the differences. The paper's Figure 4 weights these regressions with the YouGov weights; Figure 6 runs them without weights among Democratic and among Republican respondents; the unweighted regressions on all respondents are declared for the unweighted inquiry. Each has standard errors clustered on the respondent (Stata's CR1 adjustment). The alternative is Lin's adjustment of the weighted regressions: every attribute interacted with the respondent's party identification, the Democratic and Republican indicators centered at their weighted means. Each coefficient is matched to its inquiry by `term` and `inquiry` vectors. Tests use the t distribution with the cluster-adjusted degrees of freedom.
+
+#### The real data
+
+On the deposited elections the declared estimators return every coefficient and standard error in the paper's Figures 4 and 6, `r sum(s2_real$reproduces)` of `r nrow(s2_real)` (56 weighted, 56 among Democrats, 56 among Republicans), to six decimals (`reproduces`). The table shows the Mayor and Gender rows of the weighted figure; `output/real_data_check.csv` has all of them. The unweighted columns are the same regressions without weights, which the paper does not report for all respondents, so the table shows how much the weights move the estimates (up to `r sprintf("%.3f", max(abs(filter(s2_real, source == "Figure 4, weighted")$published - filter(s2_real, source == "Figure 4, weighted")$unweighted)))`). The Lin columns are the adjusted weighted regressions.
+
+```{r}
+s2_real |>
+  filter(source == "Figure 4, weighted", inquiry %in% s2_focus) |>
+  mutate(reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published, `Declared estimate` = declared, `Published SE` = published_se,
+    `Declared SE` = declared_se, Reproduces = reproduces, `Unweighted estimate` = unweighted, `Unweighted SE` = unweighted_se, `Lin estimate` = lin, `Lin SE` = lin_se) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's headline is the same as the MTurk study's: political experience dominates, with a mayor chosen `r s2_pct(filter(s2_real, inquiry == "Nonpartisan: Mayor")$published, 0)` points more often than a candidate with no experience when no party is shown and `r s2_pct(filter(s2_real, inquiry == "Partisan: Mayor")$published, 0)` points more when it is. The YouGov standard errors are larger than MTurk's (a standard deviation of `r s2_range(s2_diag$sd_estimate[s2_diag$design == "Sharp null" & s2_diag$method == "Published" & str_starts(s2_diag$inquiry, "Nonpartisan")], 3)` for a nonpartisan AMCE under the sharp null, against `r s2_range(s1_sd, 3)` for the MTurk study) for two reasons: the YouGov respondents judged `r scales::label_comma()(s2_w[["elections judged"]])` elections in all, and the weights have a Kish design effect of `r sprintf("%.2f", s2_w[["Kish design effect"]])`.
+
+The ex ante models give every attribute level the same utility, calibrated so each nonpartisan AMCE equals the stated effect, and the partisan AMCE is the same or half as large. The grid reaches a 20 point nonpartisan effect (added for this study), whose difference between election types is the size of the paper's political experience differences. No outcome from the study enters them. The figure plots power for the paper's weighted estimator.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power by ex ante nonpartisan AMCE for the weighted estimator. Solid points: partisan AMCE equal to the nonpartisan one (the difference is then zero, so its power is the size). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s2_diag |>
+  filter(family == "Ex ante", method == "Published", inquiry %in% s2_focus) |>
+  mutate(partisan_ratio = factor(partisan_ratio, labels = c("Partisan half as large", "Partisan equal")))
+ggplot(gg_df, aes(effect, power, color = partisan_ratio)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 2) +
+  scale_color_manual(values = method_colors) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  facet_wrap(~inquiry) +
+  labs(x = "Nonpartisan AMCE", y = "Power", color = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+Weighting is the main cost. The standard deviation of the weighted estimator is `r sprintf("%.2f", median(filter(s2_sd, design == "Sharp null")$ratio))` times that of the unweighted one for the same inquiry (range `r s2_range(filter(s2_sd, design == "Sharp null")$ratio)` over the 56 inquiries), close to the square root of the Kish design effect (`r sprintf("%.2f", sqrt(s2_w[["Kish design effect"]]))`), and the same under every model: the weights are unrelated to the response in every model but one. The cost is a precision cost, because the weights buy a target the unweighted estimator does not have: the weighted AMCE is the population's, and the unweighted AMCE is the sample's. Under the by-party model the two estimands differ only through the party mix (the weights shrink the Democratic share from `r sprintf("%.3f", s2_w[["Democratic share, unweighted"]])` to `r sprintf("%.3f", s2_w[["Democratic share, weighted"]])`), and for most inquiries the difference is small against a standard error. The weight-related model, hypothesized (the by-party utilities scale with the respondent's rank in the weight distribution), makes the two estimands differ by more: a nonpartisan Mayor AMCE of `r sprintf("%.3f", s2_row("Observed, weight-related", "Published", "Nonpartisan: Mayor")$mean_estimand)` weighted against `r sprintf("%.3f", s2_row("Observed, weight-related", "Unweighted", "Unweighted nonpartisan: Mayor")$mean_estimand)` unweighted. The table compares each estimator only with the target it has; the unweighted regressions would miss the weighted Mayor AMCE under this model by the gap between the two estimands, `r sprintf("%.3f", s2_row("Observed, weight-related", "Published", "Nonpartisan: Mayor")$mean_estimand - s2_row("Observed, weight-related", "Unweighted", "Unweighted nonpartisan: Mayor")$mean_estimand)`.
+
+```{r}
+s2_diag |>
+  filter(design %in% c("Observed, by party", "Observed, weight-related"), method %in% c("Published", "Unweighted"), str_detect(inquiry, "(Mayor|Male)$"), !str_starts(inquiry, "Partisan")) |>
+  mutate(inquiry = str_remove(inquiry, "^Unweighted "), weighting = if_else(method == "Published", "Weighted", "Unweighted"), inquiry = str_to_sentence(inquiry)) |>
+  select(Model = design, Inquiry = inquiry, Estimator = weighting, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Coverage = coverage) |>
+  mutate(Model = as.character(Model)) |>
+  arrange(Model, Inquiry, Estimator) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(Coverage, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The paper's weighted estimator is not at a disadvantage on size or coverage. The rejection rate under the sharp null averages `r sprintf("%.3f", s2_size("Published")$mean_size)` for the weighted estimator (range `r sprintf("%.3f", s2_size("Published")$low)` to `r sprintf("%.3f", s2_size("Published")$high)` over 56 inquiries, against a binomial standard error of 0.01 from `r s2_sims` simulations), `r sprintf("%.3f", s2_size("Unweighted")$mean_size)` for the unweighted one, and `r sprintf("%.3f", s2_size("Lin")$mean_size)` for Lin's; coverage is `r s2_range(filter(s2_diag, design != "Sharp null", method == "Published")$coverage)` for the weighted estimator under every other model, with no estimator biased by more than `r sprintf("%.3f", max(abs(filter(s2_diag, design != "Sharp null")$bias)))`. The lowest coverage in the study, `r sprintf("%.3f", min(filter(s2_diag, design != "Sharp null")$coverage))`, is Lin's, on one inquiry among 728 diagnosed per model; with simulation error of 0.01 the extremes of so many inquiries sit that far out. Lin's adjustment for respondent party narrows the standard deviation by `r s2_pct(1 - max(filter(s2_lin, design %in% c("Observed, by party", "Observed, weight-related"))$ratio), 0)` to `r s2_pct(1 - min(filter(s2_lin, design %in% c("Observed, by party", "Observed, weight-related"))$ratio), 0)` percent under the by-party and weight-related models, where party moves the choice, and by nothing under the models without respondent heterogeneity, so the paper's estimator gives up little.
+
+The powers that matter for the paper's argument follow from these standard errors. With 1,200 respondents the weighted estimator detects a 5 point nonpartisan gender AMCE with power `r sprintf("%.2f", s2_row("Ex ante, effect = 0.05, partisan ratio = 1", "Published", "Nonpartisan: Male")$power)`, and a 5 point AMCE for the Mayor level with power `r sprintf("%.2f", s2_row("Ex ante, effect = 0.05, partisan ratio = 1", "Published", "Nonpartisan: Mayor")$power)`. A difference between election types is harder: under the 5 point nonpartisan, 2.5 point partisan model the difference is `r sprintf("%.1f", 100 * s2_row("Ex ante, effect = 0.05, partisan ratio = 0.5", "Published", "Difference: Male")$mean_estimand)` points for gender and the power `r sprintf("%.2f", s2_row("Ex ante, effect = 0.05, partisan ratio = 0.5", "Published", "Difference: Male")$power)` (`r sprintf("%.2f", s2_row("Ex ante, effect = 0.05, partisan ratio = 0.5", "Published", "Difference: Mayor")$power)` for Mayor); under the 20 point model, the size of the paper's political experience differences, the Mayor difference is `r sprintf("%.1f", 100 * s2_row("Ex ante, effect = 0.2, partisan ratio = 0.5", "Published", "Difference: Mayor")$mean_estimand)` points with power `r sprintf("%.2f", s2_row("Ex ante, effect = 0.2, partisan ratio = 0.5", "Published", "Difference: Mayor")$power)`.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+```{r}
+#| results: asis
+s2_model_text <- c(
+  "Sharp null" = "No attribute moves anyone's choice: every respondent's utilities are zero, so a candidate is chosen by election noise alone and every AMCE is exactly zero.",
+  "Observed" = "Utilities from a probit fit to the real elections. Pooled: one vector for nonpartisan elections and one for partisan elections, the same for every respondent. By party: separate vectors for Democratic, Independent, and Republican respondents, so the effects differ by respondent as in the paper's Figure 6. Random scale: the by-party utilities times a gamma scale per respondent (mean 1, variance 0.5) plus a position bias (SD 0.3), which makes a respondent's elections correlated. Weight-related: the by-party utilities times a scale equal to 0.5 plus the respondent's percentile rank in the weight distribution (mean 1), so that the weighted and unweighted AMCEs differ by more than the party mix moves them. The scale, the bias, and the weight relation are hypothesized, not estimated.",
+  "Ex ante" = "Every level of every attribute has the same utility, calibrated so a nonpartisan AMCE equals `effect`. The partisan utilities are `partisan ratio` times the nonpartisan ones. Respondents are identical and election noise has unit variance."
+)
+iwalk(s2_model_text, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+The ex post utilities are fitted to the data and then treated as the truth, so the by-party model carries the sampling noise of fits on `r s2_w[["Independent respondents"]]` Independent respondents as real heterogeneity. A conjoint has no Y(0) against Y(1) plot: the figure shows each model's true weighted AMCEs, the estimands the figures below are measured against.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 8
+#| fig-cap: "True weighted AMCEs under the ex post models (nonpartisan and partisan elections)."
+s2_models_post <- c("Sharp null", "Observed, pooled", "Observed, by party", "Observed, random scale", "Observed, weight-related")
+gg_df <-
+  read_csv(file.path(s2_out, "estimate_quantiles.csv"), show_col_types = FALSE) |>
+  filter(estimator == "Published", design %in% s2_models_post, !str_starts(inquiry, "Difference")) |>
+  separate(inquiry, c("panel", "level"), sep = ": ") |>
+  mutate(level = fct_inorder(level) |> fct_rev(), design = factor(design, levels = s2_models_post))
+ggplot(gg_df, aes(estimand, level, color = design)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey60") +
+  geom_point(size = 1.8, position = position_dodge(width = 0.6)) +
+  scale_color_manual(values = c("grey50", method_colors[1:4])) +
+  facet_wrap(~panel) +
+  labs(x = "AMCE", y = NULL, color = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+The checks count rather than inspect: no AMCE falls outside [-1, 1] and none is missing under any model, every noise standard deviation is positive, the sharp null's AMCEs are exactly zero, each ex ante model's nonpartisan Male AMCE equals its effect to three decimals, and no two models share their AMCEs (`output/support_check.csv`).
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of `r s2_sims` simulated estimates, dots mark their mean, and black ticks mark the estimand. Six of the 224 inquiries are shown (the weighted ones; the weighted and Lin estimators target them).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 8
+ex_post_plot(study2, inquiries = s2_focus)
+```
+
+```{r}
+diagnosand_table(study2, c("Sharp null", "Observed"), inquiries = s2_focus) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study2, "Ex ante", inquiries = s2_focus)
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study2)
+```
+
+</details>
+
+### Redesign
+
+A replication of the YouGov conjoint needs to know how many respondents it takes to detect the difference between partisan and nonpartisan elections for the attributes the paper's argument rests on. The variations hold four models fixed. Three are ex ante: a nonpartisan AMCE of 5, 10, or 20 points on every level, with the partisan AMCE half as large, so the difference between election types is about 2.5, 5, and 8 points (the last is the size of the paper's political experience differences, `r s2_range(100 * filter(s2_real, source == "Figure 4, weighted", inquiry %in% c("Difference: School Board President", "Difference: City Council Member", "Difference: State Legislator", "Difference: Mayor", "Difference: Representative in Congress"))$published, 0)` points). One is ex post, the weight-related model, under which the weighted and unweighted AMCEs differ and the weights are not ignorable. The estimator is the paper's weighted regressions (Lin's adjustment, the unweighted regressions, and the regressions by respondent party are left out). The number of respondents varies from the design as run (1,200) to 9,600; the number of elections each judges is not varied here (the Study 1 variations show that the standard deviation falls with the square root of the total number of elections), so each respondent judges five.
+
+The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, each with its own weight, and every resampled respondent judges new elections with fresh candidates and fresh noise. The weights' spread (Kish design effect `r sprintf("%.2f", s2_w[["Kish design effect"]])`) is therefore carried at its realized value, as a replication with the same weighting scheme would have it. The as-run assignment (a coin flip for the party label, independent uniform attributes) is defined for any number of respondents, so the baseline is the design as run. Untested: unweighted analysis of a replication (the weighted estimator is what the paper reports), a different weighting scheme, the number of elections per respondent, attributes that are not uniformly randomized, and the 0 to 100 competence outcome.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Standard deviation of the weighted AMCE estimates (points) by number of respondents, five elections each, under the 5 point nonpartisan AMCE model with a partisan AMCE half as large."
+gg_df <-
+  s2_var |>
+  filter(model == "Ex ante, effect = 0.1, partisan ratio = 0.5", inquiry %in% s2_focus) |>
+  mutate(sd_points = 100 * sd_estimate, inquiry = factor(inquiry, levels = s2_focus))
+ggplot(gg_df, aes(n, sd_points)) +
+  geom_line(linewidth = 0.6, color = method_colors[1]) +
+  geom_point(size = 1.8, color = method_colors[1]) +
+  scale_x_log10(breaks = sort(unique(gg_df$n)), labels = scales::label_comma()) +
+  scale_y_continuous(limits = c(0, NA)) +
+  facet_wrap(~inquiry) +
+  labs(x = "Respondents (log scale)", y = "SD of estimates (points)") +
+  theme_minimal(base_size = 10) +
+  theme(panel.grid.minor = element_blank(), axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+The standard deviation falls with the square root of the number of respondents: from 1,200 to 9,600 respondents it falls by a factor of `r sprintf("%.2f", mean(with(filter(s2_var, model == "Ex ante, effect = 0.1, partisan ratio = 0.5", inquiry %in% s2_focus), tapply(sd_estimate, list(n, inquiry), identity)["1200", ] / tapply(sd_estimate, list(n, inquiry), identity)["9600", ])))` (the square root of 8 is 2.83). Under the weight-related model the weighted estimator is unbiased for the weighted AMCE (bias at most `r sprintf("%.3f", max(abs(filter(s2_var, model == "Observed, weight-related")$bias)))`) and covers it (`r s2_range(filter(s2_var, model == "Observed, weight-related")$coverage)`), so the weights do not break the standard errors a replication would report. Coverage under the ex ante models is `r s2_range(filter(s2_var, family == "Ex ante")$coverage)`.
+
+<details><summary>All variations</summary>
+
+```{r}
+s2_var |>
+  arrange(inquiry, model, n) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+```{r}
+# First simulated size at which power passes 0.8, by model and inquiry (NA if none up to the largest size)
+s2_first <-
+  s2_var |>
+  filter(family == "Ex ante", str_starts(inquiry, "Difference")) |>
+  arrange(n) |>
+  summarize(first = n[which(power > 0.8)[1]], first_power = power[which(power > 0.8)[1]], best = max(power), diff_points = round(100 * mean(mean_estimand), 1), .by = c(model, inquiry))
+s2_first_row <- function(model, inquiry) filter(s2_first, .data$model == .env$model, .data$inquiry == .env$inquiry)
+s2_pe <- c("Difference: School Board President", "Difference: City Council Member", "Difference: State Legislator", "Difference: Mayor", "Difference: Representative in Congress")
+s2_20 <- filter(s2_first, model == "Ex ante, effect = 0.2, partisan ratio = 0.5")
+s2_10 <- filter(s2_first, model == "Ex ante, effect = 0.1, partisan ratio = 0.5")
+s2_05 <- filter(s2_first, model == "Ex ante, effect = 0.05, partisan ratio = 0.5")
+s2_mde <- s2_var |> filter(family == "Ex ante", str_starts(inquiry, "Difference")) |> summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |> mutate(mde = 2.8 * 100 * sd_estimate)
+s2_mde_range <- function(size, rows = TRUE) s2_range(s2_mde$mde[s2_mde$n == size], 1)
+s2_pe_20 <- filter(s2_20, inquiry %in% s2_pe)
+s2_pe_10 <- filter(s2_10, inquiry %in% s2_pe)
+```
+
+The replication question has a direct answer for an effect the size of the paper's political experience differences, and a harder one for the small differences between election types. At the size of the paper's political experience differences (about 8 points: the 20 point nonpartisan model), the difference between election types for the five political experience levels first passes power 0.8 at `r str_flatten(unique(scales::label_comma()(s2_pe_20$first)), " and ")` respondents (`r s2_range(s2_pe_20$first_power)`), and for gender at `r scales::label_comma()(s2_first_row("Ex ante, effect = 0.2, partisan ratio = 0.5", "Difference: Male")$first)` (`r sprintf("%.2f", s2_first_row("Ex ante, effect = 0.2, partisan ratio = 0.5", "Difference: Male")$first_power)`). Power at the size of the study as run is `r s2_range(filter(s2_var, model == "Ex ante, effect = 0.2, partisan ratio = 0.5", inquiry %in% s2_pe, n == 1200)$power)` for the political experience levels, so a replication at the size of the original would more likely than not miss the difference at a given level, and the paper's own differences have standard errors of `r s2_range(filter(s2_real, source == "Figure 4, weighted", str_starts(inquiry, "Difference"), inquiry %in% s2_pe)$published_se, 3)`. For a difference of about 5 points, no political experience level passes at 4,800 respondents (power `r s2_range(filter(s2_var, model == "Ex ante, effect = 0.1, partisan ratio = 0.5", inquiry %in% s2_pe, n == 4800)$power)`), and `r sum(!is.na(s2_pe_10$first))` of the five pass by 9,600 (`r s2_range(filter(s2_var, model == "Ex ante, effect = 0.1, partisan ratio = 0.5", inquiry %in% s2_pe, n == 9600)$power)` there); gender passes at `r scales::label_comma()(s2_first_row("Ex ante, effect = 0.1, partisan ratio = 0.5", "Difference: Male")$first)` (`r sprintf("%.2f", s2_first_row("Ex ante, effect = 0.1, partisan ratio = 0.5", "Difference: Male")$first_power)`). For a difference of about 2.5 points, no simulated size up to 9,600 passes for any political experience level (power at most `r sprintf("%.2f", max(filter(s2_var, model == "Ex ante, effect = 0.05, partisan ratio = 0.5", inquiry %in% s2_pe, n == 9600)$power))`), and gender reaches `r sprintf("%.2f", filter(s2_var, model == "Ex ante, effect = 0.05, partisan ratio = 0.5", inquiry == "Difference: Male", n == 9600)$power)`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest difference between election types detected with power 0.8, in percentage points, by number of respondents (log scale), each judging 5 elections, for the weighted estimator. One line per difference inquiry (18 attribute levels). The dotted line marks the design as run."
+gg_df <- s2_mde |> mutate(estimand = "Difference")
+mde_plot(gg_df, as_run = 1200, x_label = "Respondents (5 elections each)", y_label = "Minimum detectable difference (points)")
+```
+
+The minimum detectable difference is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the three ex ante models, and it is `r s2_mde_range(1200)` percentage points across the 18 attributes at 1,200 respondents, `r s2_mde_range(4800)` at 4,800, and `r s2_mde_range(9600)` at 9,600. The simulated power is consistent: the 5 point model, at 9,600 respondents, has a minimum detectable difference for gender of `r sprintf("%.2f", filter(s2_mde, inquiry == "Difference: Male", n == 9600)$mde)` points against a true difference of `r sprintf("%.2f", 100 * filter(s2_var, model == "Ex ante, effect = 0.1, partisan ratio = 0.5", inquiry == "Difference: Male", n == 9600)$mean_estimand)` and a simulated power of `r sprintf("%.2f", filter(s2_var, model == "Ex ante, effect = 0.1, partisan ratio = 0.5", inquiry == "Difference: Male", n == 9600)$power)`, above 0.8 as the minimum detectable difference implies.
+
+Plan a YouGov replication from the effective sample size, not the nominal one. The weights cut 1,200 respondents to an effective `r sprintf("%.0f", s2_w[["Kish effective sample size"]])`, and the weighted estimator pays `r sprintf("%.2f", median(filter(s2_sd, design == "Sharp null")$ratio))` times the standard deviation of the unweighted one for it. A replication that wants the paper's political experience differences with power 0.8 at the level of each office needs about 4,800 weighted respondents; one that wants differences of 5 points needs 9,600, where `r sum(filter(s2_var, model == "Ex ante, effect = 0.1, partisan ratio = 0.5", str_starts(inquiry, "Difference"), n == 9600)$power > 0.8)` of the 18 attributes pass (the political experience levels and the jobs are the marginal ones); one that wants 2.5 points needs more than 9,600 for every attribute. If the weights are not the target (a replication of the sample, not the population), the unweighted regressions are about `r sprintf("%.0f", 100 * (1 - 1 / median(filter(s2_sd, design == "Sharp null")$ratio)))` percent tighter in standard deviation for the same respondents.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study2, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study2, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study2, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study2, "variations.R")
+```
+
+</details>
+
+<details><summary>`weights.R`</summary>
+
+```{r}
+design_source(study2, "weights.R")
+```
+
+</details>
+
+**Known issues.** The analysis-ready data are read from the Dataverse deposit through the maintained replication at `kirkland_coppock_2018`; the YouGov file is deposited as `yougov_replication.xlsx` but is an RData file, and the archive's scripts load a differently named `yougov_replication.rdata` that the deposit does not contain. The inventory row's "same attributes as MTurk" is wrong: the YouGov conjoint has 7 jobs (adding Electrician and Stay-at-Home Dad/Mom) and 6 levels of political experience (adding School Board President), so the declaration has 56 inquiries per population against Study 1's 47. Not declared: the competence outcome (Figures 7, 8, and C.3 to C.4), the satisficing check by whether the two candidates share a party (Appendix B), the 284 elections that 156 respondents did not judge (the declaration gives every respondent five), and the contrast between Democratic and Republican respondents (Figure 6 runs separate regressions, so the paper's code returns no contrast). The comparison of the MTurk and YouGov estimates (the correlation of 0.95 across 32 AMCEs) is declared in the last section. The observational mayors study (1,010 elections) is not an experiment.
+
+
+## The paper's comparison: 32 pairs of MTurk and YouGov estimates
+
+The Discussion compares the two samples with one number: the correlation of the MTurk and YouGov effect estimates, 0.95 (Discussion, p. 19). The maintained reproduction shows what it correlates: the coefficients of four unweighted linear probability regressions in each sample (nonpartisan and partisan elections separately, clustered on the respondent), for the `r nrow(pp_pairs)` attribute levels both samples contain. The YouGov-only levels (Electrician, Stay-at-Home Dad/Mom, and School Board President) have no MTurk counterpart, and the YouGov side is unweighted here although the YouGov main-effects figure is weighted (weighting those four models gives `r pp_f2(pp_check$value[pp_check$quantity == "Pearson, YouGov weighted"])`). The paper's other cross-sample statements are descriptive and are not declared: that the YouGov pattern is similar, that the gender and age effects are as small in both, and that the Democrat minus Republican gap in the political experience difference is larger on MTurk. The correlation is the paper's one quantitative comparison, so this section declares it as a paired design.
+
+**Summary.** The correlation of `r pp_f2(pp_check$value[pp_check$quantity == "Pearson, YouGov unweighted"])` is a statistic of noisy estimates, and the question it answers is how closely the true effects of the two samples correspond. Net of the sampling error covariance, the correlation of true effects is `r pp_f2(pp_r(pp_e_mom, "correlation")$estimate)` `r pp_ci(pp_r(pp_e_mom, "correlation"))`, and the slope of true YouGov effects on true MTurk effects is `r pp_f2(pp_r(pp_e_mom, "b")$estimate)` `r pp_ci(pp_r(pp_e_mom, "b"))`: the YouGov effects are about four fifths as large, with little departure from a line (the SD of departures is `r pp_f3(pp_r(pp_e_mom, "sigma_delta")$estimate)`, against SDs of about 0.1 for the effects). The published correlation is attenuated by sampling error, not inflated. If the true effects matched exactly, `r pp_pct(pp_dg("2.", pp_e_pearson, "correlation", sigma_delta = 0)$reach_published)` percent of draws would reach 0.95; under the fitted model, `r pp_pct(pp_dg("1.", pp_e_pearson, "correlation")$reach_published)` percent do; and with no relationship between the two sets of effects none do. A correlation of 0.95 across these 32 effects is therefore not evidence that the samples agree on every effect: it is dominated by the large political experience effects, and about `r pp_pct(pp_r("Share significantly different", "share_different")$estimate)` percent of pairs differ significantly.
+
+### Declaration
+
+The unit is a pair: one attribute level's effect in nonpartisan or in partisan elections, estimated in each sample. The `r nrow(pp_pairs)` pairs fall in `r pp_pars$n_groups` groups (an attribute in one election type). The declaration is the paired meta-study of the sibling pages ([Coppock, Leeper, and Mullinix 2018](coppock_leeper_mullinix_2018.qmd), [Peyton, Huber, and Coppock 2022](peyton_huber_coppock_2022.qmd)), and the paper's statistic is declared beside design-free summaries of the true effects.
+
+```{r}
+design_source(pp_study, "meta_design.R")
+```
+
+- **Model.** Each group of effects has a group effect, and a true MTurk effect is a mean plus its group's effect plus a departure of its own. A true YouGov effect is `a + b` times the true MTurk effect plus a departure `delta` with SD `sigma_delta` (equation error: effects off the line). In the fitted model the parameters are moment estimates from the real pairs, net of the sampling error covariance: mean `r pp_f3(pp_pars$m)`, `a` `r pp_f3(pp_pars$a)`, `b` `r pp_f2(pp_pars$b)`, `sigma_delta` `r pp_f3(pp_pars$sigma_delta)`, a group SD of `r pp_f3(pp_pars$sd_group)` and a within-group SD of `r pp_f3(pp_pars$sd_within)`. The exact correspondence model sets `a = 0`, `b = 1`, and `sigma_delta = 0`. The two samples share no respondents. The YouGov weights are not part of this model: the paper's statistic uses unweighted YouGov fits.
+- **Inquiry.** Six summaries of the `r nrow(pp_pairs)` pairs of true effects, none of them the paper's statistic: the forward slope `b` (YouGov on MTurk), the reverse slope (MTurk on YouGov, inverted), the SD ratio (the geometric mean of the two slopes), the correlation of true effects, the SD of departures `sigma_delta`, and the expected share of pairs whose true difference makes a significant test likely. With equation error the three slopes separate (under the fitted model `r pp_f2(pp_dg("1.", pp_e_mom, "b")$mean_estimand)`, `r pp_f2(pp_dg("1.", pp_e_mom, "reverse_slope")$mean_estimand)`, and `r pp_f2(pp_dg("1.", pp_e_mom, "sd_ratio")$mean_estimand)`; at `sigma_delta` 0.06, `r pp_f2(pp_dg("3.", pp_e_mom, "b", sigma_delta = 0.06)$mean_estimand)`, `r pp_f2(pp_dg("3.", pp_e_mom, "reverse_slope", sigma_delta = 0.06)$mean_estimand)`, and `r pp_f2(pp_dg("3.", pp_e_mom, "sd_ratio", sigma_delta = 0.06)$mean_estimand)`), so no one of them is "the" slope.
+- **Data strategy.** Each estimate is its true value plus a normal error at its published SE, times `se_scale` (and `se_scale_yougov` for the YouGov sample alone). Within a sample, every estimate shares respondents with every other, so the errors are correlated: `data.R` computes the full cluster-robust covariance of the 32 estimates, from the two regressions' cluster scores, with the CR1 correction. Its diagonal reproduces `lm_robust`'s estimates and SEs to `r format(max(pp_gate$max_abs_difference), digits = 2)`. Estimates within an attribute and election type correlate at `r pp_f2(pp_err$mean_same_attribute[pp_err$sample == "mturk"])` on average (MTurk) and `r pp_f2(pp_err$mean_same_attribute[pp_err$sample == "yougov"])` (YouGov), through the shared reference category, and across election types at `r pp_f3(pp_err$mean_cross_type[pp_err$sample == "mturk"])` and `r pp_f3(pp_err$mean_cross_type[pp_err$sample == "yougov"])`. Model 5 sets the correlations to zero. The number of effects and the sampling plan are those of the paper; the number of effects is not varied.
+- **Answer strategy.** The paper's Pearson correlation of the estimates; moments net of the sampling error covariance (the variance of each sample's estimates less the expected sampling variance given the covariance, the covariance of the two samples' estimates being unaffected), with a percentile interval from 200 bootstraps of whole groups, which gives all five true-effect summaries; Deming and OLS slopes; and the share of pairs whose two estimates differ significantly by a z test. The benchmark that reads the paper's statistic is the share of simulated Pearson correlations that reach the published value, under correspondence, under the fitted model, and under no relationship.
+
+#### The real data
+
+The paper's statistic on the real pairs reproduces all `r sum(pp_check$reproduces)` of `r nrow(pp_check)` benchmarks: the maintained reproduction's Pearson and Spearman correlations at full precision, for the archive's unweighted YouGov fits (`r pp_f3(pp_check$value[pp_check$quantity == "Pearson, YouGov unweighted"])` and `r pp_f3(pp_check$value[pp_check$quantity == "Spearman, YouGov unweighted"])`) and the weighted ones (`r pp_f3(pp_check$value[pp_check$quantity == "Pearson, YouGov weighted"])` and `r pp_f3(pp_check$value[pp_check$quantity == "Spearman, YouGov weighted"])`), and the printed 0.95 at two decimals. Moving one MTurk estimate up five SEs makes `r sum(!pp_seeded$reproduces)` of the `r nrow(pp_seeded)` full-precision rows fail, so the check can fail.
+
+```{r}
+pp_real |>
+  mutate(Inquiry = recode(inquiry, correlation = "Correlation", b = "Forward slope", reverse_slope = "Reverse slope", sd_ratio = "SD ratio", sigma_delta = "SD of departures", share_different = "Share significantly different"),
+         Estimator = str_replace(estimator, ", group bootstrap", "")) |>
+  transmute(Estimator, Inquiry, Estimate = estimate, Interval = if_else(is.na(conf.low), NA_character_, str_c("[", pp_f2(conf.low), ", ", pp_f2(conf.high), "]"))) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(Estimate, n_sigfig = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The raw correlation is `r pp_f3(pp_r(pp_e_pearson, "correlation")$estimate)` and the correlation net of sampling error is `r pp_f2(pp_r(pp_e_mom, "correlation")$estimate)`, with an interval that runs past 1 (`r pp_ci(pp_r(pp_e_mom, "correlation"))`) because the moment estimate has no boundary at 1. The SD ratio of `r pp_f2(pp_r(pp_e_mom, "sd_ratio")$estimate)` says the YouGov effects are about four fifths the size of MTurk's. Deming's slope (`r pp_f2(pp_r("Deming", "b")$estimate)`) and the moment slope (`r pp_f2(pp_r(pp_e_mom, "b")$estimate)`) agree here because the departures are small.
+
+### Diagnosis
+
+Six models, 1,000 simulations each: the fitted model, exact correspondence, equation error (`sigma_delta` 0.03, where the true correlation is `r pp_f2(pp_dg("3.", pp_e_mom, "correlation", sigma_delta = 0.03)$mean_estimand)`, and 0.06, where it is `r pp_f2(pp_dg("3.", pp_e_mom, "correlation", sigma_delta = 0.06)$mean_estimand)`), no relationship between the two sets of effects, independent errors, and a change in only the YouGov sample's size.
+
+**The paper's correlation is attenuated, and 0.95 is a likely draw under close correspondence.** Under the fitted model the true correlation is `r pp_f2(pp_dg("1.", pp_e_pearson, "correlation")$mean_estimand)` and the paper's Pearson correlation has a median of `r pp_f3(pp_dg("1.", pp_e_pearson, "correlation")$median_estimate)` (90 percent of draws between `r pp_f2(pp_dg("1.", pp_e_pearson, "correlation")$q05_estimate)` and `r pp_f2(pp_dg("1.", pp_e_pearson, "correlation")$q95_estimate)`), a bias of `r pp_f3(pp_dg("1.", pp_e_pearson, "correlation")$bias)`. It reaches the published `r pp_f3(published_correlation <- pp_check$value[1])` in `r pp_f3(pp_dg("1.", pp_e_pearson, "correlation")$reach_published)` of draws under the fitted model, `r pp_f3(pp_dg("2.", pp_e_pearson, "correlation", sigma_delta = 0)$reach_published)` under exact correspondence, `r pp_f3(pp_dg("3.", pp_e_pearson, "correlation", sigma_delta = 0.03)$reach_published)` and `r pp_f3(pp_dg("3.", pp_e_pearson, "correlation", sigma_delta = 0.06)$reach_published)` under the two equation-error models, and `r pp_f3(pp_dg("4.", pp_e_pearson, "correlation")$reach_published)` when the effects are unrelated. The statistic discriminates between these models: reaching 0.95 is ordinary under correspondence and rare when equation error puts the true correlation at 0.95 or below, because sampling error pulls the raw correlation under its target (a true correlation of `r pp_f2(pp_dg("3.", pp_e_mom, "correlation", sigma_delta = 0.03)$mean_estimand)` produces 0.95 or more in `r pp_pct(pp_dg("3.", pp_e_pearson, "correlation", sigma_delta = 0.03)$reach_published)` percent of draws). The noise in the 32 estimates (a median SE near 0.02 against effects with an SD near 0.1) is small beside the spread of the political experience effects, which drive the correlation.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.2
+#| fig-cap: "The paper's Pearson correlation and the moment estimate of the correlation of true effects, by model. Bars: the middle 90 percent of 1,000 simulated estimates; points: medians; crosses: the true correlation. The dotted line marks the published 0.949."
+pp_corr_models <- tribble(
+  ~prefix, ~sigma_delta, ~label,
+  "1.", NA, "Fitted model",
+  "2.", 0, "Exact correspondence",
+  "3.", 0.03, "Equation error, 0.03",
+  "3.", 0.06, "Equation error, 0.06",
+  "4.", NA, "No relationship")
+gg_df <-
+  crossing(pp_corr_models, estimator = c(pp_e_pearson, pp_e_mom)) |>
+  mutate(d = pmap(list(prefix, sigma_delta, estimator), \(p, s, e) if (is.na(s)) pp_dg(p, e, "correlation") else pp_dg(p, e, "correlation", sigma_delta = s)),
+         q05 = map_dbl(d, "q05_estimate"), q95 = map_dbl(d, "q95_estimate"), median = map_dbl(d, "median_estimate"), truth = map_dbl(d, "mean_estimand"),
+         label = factor(label, rev(pp_corr_models$label)), estimator = if_else(estimator == pp_e_pearson, "Pearson correlation of estimates (the paper's)", "Moments net of error covariance"))
+ggplot(gg_df, aes(y = label, color = estimator)) +
+  geom_vline(xintercept = pp_check$value[1], linetype = "dotted", color = "grey40") +
+  geom_linerange(aes(xmin = q05, xmax = q95), linewidth = 3, alpha = 0.35, position = position_dodge(width = 0.6)) +
+  geom_point(aes(x = median), size = 2, position = position_dodge(width = 0.6)) +
+  geom_point(aes(x = truth), shape = 4, size = 2.2, color = "black", data = \(d) filter(d, estimator != "Moments net of error covariance")) +
+  scale_color_manual(values = c("#d95f02", "#1b9e77")) +
+  labs(x = "Correlation", y = NULL, color = NULL) +
+  theme_minimal(base_size = 9) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(), panel.grid.major.y = element_blank())
+```
+
+**The moment correlation is nearly unbiased, and its interval undercovers near 1.** The moment estimate has bias `r pp_f3(pp_dg("1.", pp_e_mom, "correlation")$bias)` under the fitted model and `r pp_f3(pp_dg("3.", pp_e_mom, "correlation", sigma_delta = 0.03)$bias)` under equation error of 0.03, but the percentile interval from 200 bootstraps of `r pp_pars$n_groups` groups covers `r pp_f2(pp_dg("1.", pp_e_mom, "correlation")$coverage)` under the fitted model and `r pp_f2(pp_dg("2.", pp_e_mom, "correlation", sigma_delta = 0)$coverage)` under exact correspondence, where the true value sits at the boundary of 1, against `r pp_f2(pp_dg("3.", pp_e_mom, "correlation", sigma_delta = 0.03)$coverage)` where it does not. The slope intervals cover `r pp_f2(min(pp_models$coverage[pp_models$estimator == pp_e_mom & pp_models$inquiry %in% c("b", "reverse_slope", "sd_ratio") & pp_models$model != "4. no relationship"], na.rm = TRUE))` to `r pp_f2(max(pp_models$coverage[pp_models$estimator == pp_e_mom & pp_models$inquiry %in% c("b", "reverse_slope", "sd_ratio") & pp_models$model != "4. no relationship"], na.rm = TRUE))` across the other models, a little under 0.95, as a bootstrap of `r pp_pars$n_groups` groups would give. Independent errors (model 5) change the averages by almost nothing; the error correlations matter for the intervals.
+
+**Deming's slope has no fixed target.** Under the fitted model Deming and the moment slope are both near the true `r pp_f2(pp_dg("1.", pp_e_mom, "b")$mean_estimand)` (bias `r pp_f3(pp_dg("1.", "Deming", "b")$bias)` and `r pp_f3(pp_dg("1.", pp_e_mom, "b")$bias)`). With equation error of 0.06, Deming's bias is `r pp_f3(pp_dg("3.", "Deming", "b", sigma_delta = 0.06)$bias)` against `r pp_f3(pp_dg("3.", pp_e_mom, "b", sigma_delta = 0.06)$bias)` for the moment slope, because Deming treats the departures as measurement error and moves toward a lambda-weighted axis between the forward and reverse slopes. Halving the YouGov sample's SEs (model 6, `se_scale_yougov` 0.5) at the same true effects moves its median slope to `r pp_f2(pp_dg("6.", "Deming", "b", sigma_delta = 0.06, se_scale_yougov = 0.5)$median_estimate)` (bias `r pp_f3(pp_dg("6.", "Deming", "b", sigma_delta = 0.06, se_scale_yougov = 0.5)$bias)`) and doubling them to `r pp_f2(pp_dg("6.", "Deming", "b", sigma_delta = 0.06, se_scale_yougov = 2)$median_estimate)`, with the target `b` unchanged, while the moment slope stays at `r pp_f2(pp_dg("6.", pp_e_mom, "b", sigma_delta = 0.06, se_scale_yougov = 0.5)$median_estimate)` and `r pp_f2(pp_dg("6.", pp_e_mom, "b", sigma_delta = 0.06, se_scale_yougov = 2)$median_estimate)`. Deming's target is a function of the two samples' relative sizes; the moment slope's is the forward slope of the true effects. The raw correlation moves too, though its target does not: with the YouGov SEs doubled its median falls to `r pp_f3(pp_dg("6.", pp_e_pearson, "correlation", sigma_delta = pp_pars$sigma_delta, se_scale_yougov = 2)$median_estimate)` under the fitted effects. Equation error also separates the three slopes, which are three different true summaries (above), so a paper that reports one slope should say which.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.2
+#| fig-cap: "Deming's slope and the moment slope of true YouGov effects on true MTurk effects, in four models with the same true effects (`sigma_delta` 0.06) except the first. Bars: the middle 90 percent of 1,000 simulated estimates; points: medians; the dotted line is the true forward slope."
+pp_slope_models <- tribble(
+  ~prefix, ~sigma_delta, ~se_scale_yougov, ~label,
+  "1.", NA, NA, "Fitted model",
+  "3.", 0.06, NA, "Equation error 0.06",
+  "6.", 0.06, 0.5, "Equation error 0.06,\nYouGov SEs halved",
+  "6.", 0.06, 2, "Equation error 0.06,\nYouGov SEs doubled")
+gg_df <-
+  crossing(pp_slope_models, estimator = c("Deming", pp_e_mom)) |>
+  mutate(d = pmap(list(prefix, sigma_delta, se_scale_yougov, estimator), \(p, s, y, e) pp_dg(p, e, "b", sigma_delta = if (is.na(s)) NULL else s, se_scale_yougov = if (is.na(y)) NULL else y)),
+         q05 = map_dbl(d, "q05_estimate"), q95 = map_dbl(d, "q95_estimate"), median = map_dbl(d, "median_estimate"),
+         label = factor(label, rev(pp_slope_models$label)), estimator = if_else(estimator == "Deming", "Deming", "Moments net of error covariance"))
+ggplot(gg_df, aes(y = label, color = estimator)) +
+  geom_vline(xintercept = pp_pars$b, linetype = "dotted", color = "grey40") +
+  geom_linerange(aes(xmin = q05, xmax = q95), linewidth = 3, alpha = 0.35, position = position_dodge(width = 0.6)) +
+  geom_point(aes(x = median), size = 2, position = position_dodge(width = 0.6)) +
+  scale_color_manual(values = c("#d95f02", "#1b9e77")) +
+  labs(x = "Slope of true YouGov effects on true MTurk effects", y = NULL, color = NULL) +
+  theme_minimal(base_size = 9) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(), panel.grid.major.y = element_blank())
+```
+
+**The share of pairs that differ.** The paper does not report it. The expected share of pairs with a significant difference at 0.05 is `r pp_f2(pp_dg("1.", "Share significantly different", "share_different")$mean_estimand)` under the fitted model (the real pairs: `r pp_f2(pp_r("Share significantly different", "share_different")$estimate)`), `r pp_f2(pp_dg("2.", "Share significantly different", "share_different", sigma_delta = 0)$mean_estimand)` under exact correspondence (the size of the test), and `r pp_f2(pp_dg("3.", "Share significantly different", "share_different", sigma_delta = 0.06)$mean_estimand)` at equation error 0.06. The simple share of significant z tests is unbiased for it in every model (largest bias `r pp_f3(max(abs(pp_models$bias[pp_models$estimator == "Share significantly different"])))`). The excess over 0.05 comes mostly from the slope below 1: the YouGov effects are smaller.
+
+<details><summary>All models</summary>
+
+```{r}
+pp_models |>
+  arrange(model, inquiry, estimator) |>
+  transmute(Model = model, `sigma_delta` = sigma_delta, `YouGov SE scale` = se_scale_yougov, `Error cor.` = error_cor, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, `Mean estimate` = mean_estimate, `Median estimate` = median_estimate, Bias = bias, Coverage = coverage, `Reaches published` = reach_published, `5th pct` = q05_estimate, `95th pct` = q95_estimate, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(Estimand, `Mean estimate`, `Median estimate`, Bias, `5th pct`, `95th pct`), n_sigfig = 3) |>
+  fmt_number(c(Coverage, `Reaches published`), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+The inquiry is not a test, so the redesign aims at the width of an interval, not power 0.8. The variations multiply the respondents in both samples by 0.5, 2, 4, and 8 (SEs fall with the square root), under the fitted model and under equation error of 0.03, and read the width of the 95 percent moment interval for the slope and the correlation of true effects. The number of effects (32) is the paper's attribute levels and is not varied; adding effects would mean adding attributes, which this design does not simulate.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.2
+#| fig-cap: "Mean width of the 95 percent moment interval for the forward slope and for the correlation of true effects, by respondents in each sample (a multiple of the published sizes, log scale), under the fitted model and under equation error 0.03."
+gg_df <-
+  pp_var |>
+  filter(estimator == pp_e_mom, inquiry %in% c("b", "correlation")) |>
+  mutate(inquiry = recode(inquiry, b = "Forward slope", correlation = "Correlation of true effects"), model = str_remove(model, "variations, "))
+ggplot(gg_df, aes(respondent_multiplier, mean_ci_width, color = model)) +
+  geom_line() +
+  geom_point() +
+  facet_wrap(vars(inquiry)) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4, 8)) +
+  scale_color_manual(values = c("#1b9e77", "#d95f02")) +
+  labs(x = "Respondents per sample, multiple of published", y = "Mean width of 95% interval", color = NULL) +
+  theme_minimal(base_size = 9) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+At the published sizes the slope interval is `r pp_f2(pp_v("variations, fitted model", pp_e_mom, "b", 1)$mean_ci_width)` wide under the fitted model, and doubling the respondents in both samples cuts it to `r pp_f2(pp_v("variations, fitted model", pp_e_mom, "b", 2)$mean_ci_width)` and quadrupling to `r pp_f2(pp_v("variations, fitted model", pp_e_mom, "b", 4)$mean_ci_width)`. Under equation error of 0.03 the width stalls (`r pp_f2(pp_v("variations, equation error", pp_e_mom, "b", 4)$mean_ci_width)` at four times and `r pp_f2(pp_v("variations, equation error", pp_e_mom, "b", 8)$mean_ci_width)` at eight times): once sampling error is small, the interval is limited by how few groups (`r pp_pars$n_groups`) the bootstrap resamples, so more respondents buy little. The correlation interval is `r pp_f2(pp_v("variations, fitted model", pp_e_mom, "correlation", 1)$mean_ci_width)` wide as run and `r pp_f2(pp_v("variations, equation error", pp_e_mom, "correlation", 8)$mean_ci_width)` at eight times under equation error. The paper's own statistic converges to the true correlation as respondents grow: its median is `r pp_f3(pp_v("variations, fitted model", pp_e_pearson, "correlation", 8)$median_estimate)` at eight times under the fitted model (true `r pp_f3(pp_v("variations, fitted model", pp_e_pearson, "correlation", 8)$mean_estimand)`) and `r pp_f3(pp_v("variations, equation error", pp_e_pearson, "correlation", 8)$median_estimate)` under equation error (true `r pp_f3(pp_v("variations, equation error", pp_e_pearson, "correlation", 8)$mean_estimand)`), so the attenuation disappears with respondents, and 0.95 is reached in `r pp_f2(pp_v("variations, equation error", pp_e_pearson, "correlation", 8)$reach_published)` of draws under equation error 0.03 at eight times, against `r pp_f2(pp_v("variations, equation error", pp_e_pearson, "correlation", 1)$reach_published)` as run.
+
+### Lessons for the next study
+
+Report the correlation of effects net of sampling error, with an interval, and the slope with its direction named (forward, reverse, or SD ratio): the raw correlation of 32 noisy estimates is attenuated by about `r pp_f2(-pp_dg("1.", pp_e_pearson, "correlation")$bias)`, so a published 0.95 points to a true correlation of at least about 0.95 (a model at 0.946 reaches it in `r pp_pct(pp_dg("3.", pp_e_pearson, "correlation", sigma_delta = 0.03)$reach_published)` percent of draws), and it mostly reflects the few large political experience effects. To compare two samples' effects attribute by attribute, count the pairs that differ (about `r pp_pct(pp_r("Share significantly different", "share_different")$estimate)` percent here, against 5 percent under exact correspondence) and name the slope: Deming's moves with the samples' relative sizes. A replication with four times the respondents in both samples would narrow the slope interval to `r pp_f2(pp_v("variations, fitted model", pp_e_mom, "b", 4)$mean_ci_width)` under the fitted model, but if the effects depart from a line the number of attribute levels, not respondents, sets the limit.
+
+**Known issues.** The pairs are read from the Dataverse deposit through the maintained replication at `kirkland_coppock_2018`; the YouGov-side estimates are the archive's unweighted fits, not the weighted fits of the main figure (the weighted correlation, `r pp_f2(pp_check$value[pp_check$quantity == "Pearson, YouGov weighted"])`, is a real-data check only). The groups for the bootstrap and for the group effects are the `r pp_pars$n_groups` attribute and election-type blocks; the paper defines no such grouping. The error covariance is the cluster-robust one of the paper's own regressions, with the CR1 correction. Not declared: the weighting of the YouGov sample as a design feature of this comparison, the competence outcome, the comparison by respondent party (Figures 5 and 6), and the paper's qualitative statements that the two samples show a similar pattern.
+
+### Source files
+
+```{r}
+design_source(pp_study, "data.R")
+```
+
+```{r}
+design_source(pp_study, "real_data_check.R")
+```
+
+```{r}
+design_source(pp_study, "meta_diagnose.R")
+```

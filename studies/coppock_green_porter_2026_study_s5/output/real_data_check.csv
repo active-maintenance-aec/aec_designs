@@ -1,0 +1,15 @@
+check,outcome,estimator,inquiry,declared_estimate,published_estimate,declared_se,published_se,se_kind,declared_n,reproduces
+"Figure A.3, second wave response",responded_2,Dose OLS,ATE_dose_3,-0.01864762532947805,-0.01864762532947805,0.00918554781851619,0.00918554781851619,HC2,2663,TRUE
+"Figure A.3, second wave response",responded_2,Dose OLS,ATE_dose_6,-0.03078992829952202,-0.03078992829952202,0.009814306025525186,0.00981430602552518,HC2,2663,TRUE
+"Figure A.3, third wave response",responded_3,Dose OLS,ATE_dose_3,-0.040556156349626706,-0.0405561563496267,0.022125642614942015,0.02212564261494201,HC2,2663,TRUE
+"Figure A.3, third wave response",responded_3,Dose OLS,ATE_dose_6,-0.03159254559630711,-0.03159254559630711,0.02203074995034967,0.02203074995034967,HC2,2663,TRUE
+"Figure A.4, naive estimate on third wave party identification",Y3,Stratified dose_3,ATE_dose_3,-0.03398741026811572,-0.0339874102681159,0.04983712340686973,0.04876218124662862,"bootstrap SD in the paper, Neyman here",1807,TRUE
+"Figure A.4, naive estimate on third wave party identification",Y3,Stratified dose_6,ATE_dose_6,-0.03888047630436046,-0.03888047630436039,0.04849610702409922,0.05063824971574407,"bootstrap SD in the paper, Neyman here",1807,TRUE
+No published estimate,Y,Dose OLS,ATE_dose_3,-0.10495836655151315,NA,0.10566282287417507,NA,HC2,2540,NA
+No published estimate,Y,Dose OLS,ATE_dose_6,-0.15954057679409758,NA,0.10528823244672848,NA,HC2,2540,NA
+No published estimate,Y,Dose OLS dose_6_vs_3,ATE_dose_6_vs_3,-0.054582210242589406,NA,0.1046637746322378,NA,HC2,2540,NA
+No published estimate,Y,Stratified dose_3,ATE_dose_3,-0.027638621746958036,NA,0.04939119268999504,NA,HC2,2540,NA
+No published estimate,Y,Stratified dose_6,ATE_dose_6,-0.11307685081993671,NA,0.04947441198446205,NA,HC2,2540,NA
+No published estimate,Y,Lin,ATE_dose_3,-0.026615359819550672,NA,0.05038172941959041,NA,HC2,2540,NA
+No published estimate,Y,Lin,ATE_dose_6,-0.11934216201954444,NA,0.04925235421304117,NA,HC2,2540,NA
+No published estimate,Y,Lin dose_6_vs_3,ATE_dose_6_vs_3,-0.093136846533375,NA,0.049338531799932674,NA,HC2,2540,NA

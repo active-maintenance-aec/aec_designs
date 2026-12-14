@@ -1,0 +1,3 @@
+n,n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason,sample
+1626,1,0.15744157441574416,1,0.30847699635264364,FALSE,0.01,simple,sizes consistent with independent draws,I-4 respondents
+10700,1,0.5685981308411215,1,0.5491834798333274,FALSE,0.01,simple,sizes consistent with independent draws,all assigned in wave 8

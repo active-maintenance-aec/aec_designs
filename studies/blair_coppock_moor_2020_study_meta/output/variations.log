@@ -1,0 +1,114 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+13:03:12 design 1 of 80 done
+13:03:21 design 2 of 80 done
+13:03:29 design 3 of 80 done
+13:03:36 design 4 of 80 done
+13:03:45 design 5 of 80 done
+13:03:54 design 6 of 80 done
+13:04:02 design 7 of 80 done
+13:04:11 design 8 of 80 done
+13:04:22 design 9 of 80 done
+13:04:32 design 10 of 80 done
+13:04:42 design 11 of 80 done
+13:04:52 design 12 of 80 done
+13:05:09 design 13 of 80 done
+13:05:24 design 14 of 80 done
+13:05:39 design 15 of 80 done
+13:05:54 design 16 of 80 done
+13:06:02 design 17 of 80 done
+13:06:10 design 18 of 80 done
+13:06:20 design 19 of 80 done
+13:06:36 design 20 of 80 done
+13:06:45 design 21 of 80 done
+13:06:53 design 22 of 80 done
+13:07:01 design 23 of 80 done
+13:07:10 design 24 of 80 done
+13:07:19 design 25 of 80 done
+13:07:28 design 26 of 80 done
+13:07:36 design 27 of 80 done
+13:07:45 design 28 of 80 done
+13:07:55 design 29 of 80 done
+13:08:04 design 30 of 80 done
+13:08:14 design 31 of 80 done
+13:08:23 design 32 of 80 done
+13:08:35 design 33 of 80 done
+13:08:47 design 34 of 80 done
+13:08:59 design 35 of 80 done
+13:09:10 design 36 of 80 done
+13:09:19 design 37 of 80 done
+13:09:27 design 38 of 80 done
+13:09:37 design 39 of 80 done
+13:09:49 design 40 of 80 done
+13:09:56 design 41 of 80 done
+13:10:04 design 42 of 80 done
+13:10:11 design 43 of 80 done
+13:10:18 design 44 of 80 done
+13:10:25 design 45 of 80 done
+13:10:31 design 46 of 80 done
+13:10:38 design 47 of 80 done
+13:10:45 design 48 of 80 done
+13:10:53 design 49 of 80 done
+13:11:01 design 50 of 80 done
+13:11:08 design 51 of 80 done
+13:11:16 design 52 of 80 done
+13:11:28 design 53 of 80 done
+13:11:40 design 54 of 80 done
+13:11:52 design 55 of 80 done
+13:12:04 design 56 of 80 done
+13:12:11 design 57 of 80 done
+13:12:18 design 58 of 80 done
+13:12:25 design 59 of 80 done
+13:12:37 design 60 of 80 done
+13:12:45 design 61 of 80 done
+13:12:53 design 62 of 80 done
+13:13:01 design 63 of 80 done
+13:13:09 design 64 of 80 done
+13:13:20 design 65 of 80 done
+13:13:31 design 66 of 80 done
+13:13:41 design 67 of 80 done
+13:13:52 design 68 of 80 done
+13:14:17 design 69 of 80 done
+13:14:41 design 70 of 80 done
+13:15:06 design 71 of 80 done
+13:15:30 design 72 of 80 done
+13:17:27 design 73 of 80 done
+13:19:23 design 74 of 80 done
+13:21:17 design 75 of 80 done
+13:23:08 design 76 of 80 done
+13:23:15 design 77 of 80 done
+13:23:26 design 78 of 80 done
+13:23:50 design 79 of 80 done
+13:25:45 design 80 of 80 done
+# A tibble: 1 × 9
+  cell                           se draws power_at_average_integrated
+  <chr>                       <dbl> <dbl>                       <dbl>
+1 All results, overreporting 0.0743 50000                       0.349
+  power_at_average_simulated power_averaged_integrated power_averaged_simulated
+                       <dbl>                     <dbl>                    <dbl>
+1                      0.348                     0.459                    0.455
+  share_detectable_integrated share_detectable_simulated
+                        <dbl>                      <dbl>
+1                       0.241                      0.239

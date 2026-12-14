@@ -1,0 +1,485 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+There were 50 or more warnings (use warnings() to see the first 50)
+# A tibble: 128 × 15
+    cell          mu   tau published_mu published_tau
+    <chr>      <dbl> <dbl>        <dbl>         <dbl>
+  1 direct    0      0           0.0165       0      
+  2 direct    0      0           0.0165       0      
+  3 direct    0      0           0.0165       0      
+  4 direct    0      0           0.0165       0      
+  5 direct    0      0           0.0165       0      
+  6 direct    0      0           0.0165       0      
+  7 direct    0      0           0.0165       0      
+  8 direct    0      0           0.0165       0      
+  9 direct    0      0.005       0.0165       0      
+ 10 direct    0      0.005       0.0165       0      
+ 11 direct    0      0.005       0.0165       0      
+ 12 direct    0      0.005       0.0165       0      
+ 13 direct    0      0.005       0.0165       0      
+ 14 direct    0      0.005       0.0165       0      
+ 15 direct    0      0.005       0.0165       0      
+ 16 direct    0      0.005       0.0165       0      
+ 17 direct    0      0.01        0.0165       0      
+ 18 direct    0      0.01        0.0165       0      
+ 19 direct    0      0.01        0.0165       0      
+ 20 direct    0      0.01        0.0165       0      
+ 21 direct    0      0.01        0.0165       0      
+ 22 direct    0      0.01        0.0165       0      
+ 23 direct    0      0.01        0.0165       0      
+ 24 direct    0      0.01        0.0165       0      
+ 25 direct    0      0.02        0.0165       0      
+ 26 direct    0      0.02        0.0165       0      
+ 27 direct    0      0.02        0.0165       0      
+ 28 direct    0      0.02        0.0165       0      
+ 29 direct    0      0.02        0.0165       0      
+ 30 direct    0      0.02        0.0165       0      
+ 31 direct    0      0.02        0.0165       0      
+ 32 direct    0      0.02        0.0165       0      
+ 33 direct    0.0165 0           0.0165       0      
+ 34 direct    0.0165 0           0.0165       0      
+ 35 direct    0.0165 0           0.0165       0      
+ 36 direct    0.0165 0           0.0165       0      
+ 37 direct    0.0165 0           0.0165       0      
+ 38 direct    0.0165 0           0.0165       0      
+ 39 direct    0.0165 0           0.0165       0      
+ 40 direct    0.0165 0           0.0165       0      
+ 41 direct    0.0165 0.005       0.0165       0      
+ 42 direct    0.0165 0.005       0.0165       0      
+ 43 direct    0.0165 0.005       0.0165       0      
+ 44 direct    0.0165 0.005       0.0165       0      
+ 45 direct    0.0165 0.005       0.0165       0      
+ 46 direct    0.0165 0.005       0.0165       0      
+ 47 direct    0.0165 0.005       0.0165       0      
+ 48 direct    0.0165 0.005       0.0165       0      
+ 49 direct    0.0165 0.01        0.0165       0      
+ 50 direct    0.0165 0.01        0.0165       0      
+ 51 direct    0.0165 0.01        0.0165       0      
+ 52 direct    0.0165 0.01        0.0165       0      
+ 53 direct    0.0165 0.01        0.0165       0      
+ 54 direct    0.0165 0.01        0.0165       0      
+ 55 direct    0.0165 0.01        0.0165       0      
+ 56 direct    0.0165 0.01        0.0165       0      
+ 57 direct    0.0165 0.02        0.0165       0      
+ 58 direct    0.0165 0.02        0.0165       0      
+ 59 direct    0.0165 0.02        0.0165       0      
+ 60 direct    0.0165 0.02        0.0165       0      
+ 61 direct    0.0165 0.02        0.0165       0      
+ 62 direct    0.0165 0.02        0.0165       0      
+ 63 direct    0.0165 0.02        0.0165       0      
+ 64 direct    0.0165 0.02        0.0165       0      
+ 65 spillover 0      0           0.0151       0.00524
+ 66 spillover 0      0           0.0151       0.00524
+ 67 spillover 0      0           0.0151       0.00524
+ 68 spillover 0      0           0.0151       0.00524
+ 69 spillover 0      0           0.0151       0.00524
+ 70 spillover 0      0           0.0151       0.00524
+ 71 spillover 0      0           0.0151       0.00524
+ 72 spillover 0      0           0.0151       0.00524
+ 73 spillover 0      0.005       0.0151       0.00524
+ 74 spillover 0      0.005       0.0151       0.00524
+ 75 spillover 0      0.005       0.0151       0.00524
+ 76 spillover 0      0.005       0.0151       0.00524
+ 77 spillover 0      0.005       0.0151       0.00524
+ 78 spillover 0      0.005       0.0151       0.00524
+ 79 spillover 0      0.005       0.0151       0.00524
+ 80 spillover 0      0.005       0.0151       0.00524
+ 81 spillover 0      0.01        0.0151       0.00524
+ 82 spillover 0      0.01        0.0151       0.00524
+ 83 spillover 0      0.01        0.0151       0.00524
+ 84 spillover 0      0.01        0.0151       0.00524
+ 85 spillover 0      0.01        0.0151       0.00524
+ 86 spillover 0      0.01        0.0151       0.00524
+ 87 spillover 0      0.01        0.0151       0.00524
+ 88 spillover 0      0.01        0.0151       0.00524
+ 89 spillover 0      0.02        0.0151       0.00524
+ 90 spillover 0      0.02        0.0151       0.00524
+ 91 spillover 0      0.02        0.0151       0.00524
+ 92 spillover 0      0.02        0.0151       0.00524
+ 93 spillover 0      0.02        0.0151       0.00524
+ 94 spillover 0      0.02        0.0151       0.00524
+ 95 spillover 0      0.02        0.0151       0.00524
+ 96 spillover 0      0.02        0.0151       0.00524
+ 97 spillover 0.0151 0           0.0151       0.00524
+ 98 spillover 0.0151 0           0.0151       0.00524
+ 99 spillover 0.0151 0           0.0151       0.00524
+100 spillover 0.0151 0           0.0151       0.00524
+101 spillover 0.0151 0           0.0151       0.00524
+102 spillover 0.0151 0           0.0151       0.00524
+103 spillover 0.0151 0           0.0151       0.00524
+104 spillover 0.0151 0           0.0151       0.00524
+105 spillover 0.0151 0.005       0.0151       0.00524
+106 spillover 0.0151 0.005       0.0151       0.00524
+107 spillover 0.0151 0.005       0.0151       0.00524
+108 spillover 0.0151 0.005       0.0151       0.00524
+109 spillover 0.0151 0.005       0.0151       0.00524
+110 spillover 0.0151 0.005       0.0151       0.00524
+111 spillover 0.0151 0.005       0.0151       0.00524
+112 spillover 0.0151 0.005       0.0151       0.00524
+113 spillover 0.0151 0.01        0.0151       0.00524
+114 spillover 0.0151 0.01        0.0151       0.00524
+115 spillover 0.0151 0.01        0.0151       0.00524
+116 spillover 0.0151 0.01        0.0151       0.00524
+117 spillover 0.0151 0.01        0.0151       0.00524
+118 spillover 0.0151 0.01        0.0151       0.00524
+119 spillover 0.0151 0.01        0.0151       0.00524
+120 spillover 0.0151 0.01        0.0151       0.00524
+121 spillover 0.0151 0.02        0.0151       0.00524
+122 spillover 0.0151 0.02        0.0151       0.00524
+123 spillover 0.0151 0.02        0.0151       0.00524
+124 spillover 0.0151 0.02        0.0151       0.00524
+125 spillover 0.0151 0.02        0.0151       0.00524
+126 spillover 0.0151 0.02        0.0151       0.00524
+127 spillover 0.0151 0.02        0.0151       0.00524
+128 spillover 0.0151 0.02        0.0151       0.00524
+    estimator                   inquiry mean_estimand mean_estimate        bias
+    <chr>                       <chr>           <dbl>         <dbl>       <dbl>
+  1 DerSimonian-Laird           mu             0         -0.0000522  -0.0000522
+  2 Fixed effects (the paper's) mu             0         -0.0000491  -0.0000491
+  3 Plain mean                  mu             0         -0.000247   -0.000247 
+  4 REML                        mu             0          0.0000138   0.0000138
+  5 DerSimonian-Laird           tau            0          0.00586     0.00586  
+  6 Fixed effects (the paper's) tau            0        NaN         NaN        
+  7 Plain mean                  tau            0          0.00993     0.00993  
+  8 REML                        tau            0          0.00571     0.00571  
+  9 DerSimonian-Laird           mu             0         -0.000143   -0.000143 
+ 10 Fixed effects (the paper's) mu             0         -0.0000160  -0.0000160
+ 11 Plain mean                  mu             0         -0.000333   -0.000333 
+ 12 REML                        mu             0         -0.000161   -0.000161 
+ 13 DerSimonian-Laird           tau            0.005      0.00651     0.00151  
+ 14 Fixed effects (the paper's) tau            0.005    NaN         NaN        
+ 15 Plain mean                  tau            0.005      0.0112      0.00617  
+ 16 REML                        tau            0.005      0.00600     0.000999 
+ 17 DerSimonian-Laird           mu             0          0.000270    0.000270 
+ 18 Fixed effects (the paper's) mu             0          0.000149    0.000149 
+ 19 Plain mean                  mu             0          0.000156    0.000156 
+ 20 REML                        mu             0          0.000271    0.000271 
+ 21 DerSimonian-Laird           tau            0.01       0.00868    -0.00132  
+ 22 Fixed effects (the paper's) tau            0.01     NaN         NaN        
+ 23 Plain mean                  tau            0.01       0.0117      0.00170  
+ 24 REML                        tau            0.01       0.00865    -0.00135  
+ 25 DerSimonian-Laird           mu             0         -0.0000605  -0.0000605
+ 26 Fixed effects (the paper's) mu             0          0.0000816   0.0000816
+ 27 Plain mean                  mu             0         -0.0000391  -0.0000391
+ 28 REML                        mu             0         -0.0000652  -0.0000652
+ 29 DerSimonian-Laird           tau            0.02       0.0153     -0.00472  
+ 30 Fixed effects (the paper's) tau            0.02     NaN         NaN        
+ 31 Plain mean                  tau            0.02       0.0155     -0.00446  
+ 32 REML                        tau            0.02       0.0156     -0.00442  
+ 33 DerSimonian-Laird           mu             0.0165     0.0169      0.000353 
+ 34 Fixed effects (the paper's) mu             0.0165     0.0168      0.000229 
+ 35 Plain mean                  mu             0.0165     0.0170      0.000496 
+ 36 REML                        mu             0.0165     0.0169      0.000358 
+ 37 DerSimonian-Laird           tau            0          0.00551     0.00551  
+ 38 Fixed effects (the paper's) tau            0        NaN         NaN        
+ 39 Plain mean                  tau            0          0.0105      0.0105   
+ 40 REML                        tau            0          0.00508     0.00508  
+ 41 DerSimonian-Laird           mu             0.0165     0.0168      0.000221 
+ 42 Fixed effects (the paper's) mu             0.0165     0.0168      0.000225 
+ 43 Plain mean                  mu             0.0165     0.0166      0.0000602
+ 44 REML                        mu             0.0165     0.0168      0.000206 
+ 45 DerSimonian-Laird           tau            0.005      0.00634     0.00134  
+ 46 Fixed effects (the paper's) tau            0.005    NaN         NaN        
+ 47 Plain mean                  tau            0.005      0.0109      0.00593  
+ 48 REML                        tau            0.005      0.00618     0.00118  
+ 49 DerSimonian-Laird           mu             0.0165     0.0166      0.000101 
+ 50 Fixed effects (the paper's) mu             0.0165     0.0166      0.0000866
+ 51 Plain mean                  mu             0.0165     0.0166      0.0000628
+ 52 REML                        mu             0.0165     0.0167      0.000122 
+ 53 DerSimonian-Laird           tau            0.01       0.00836    -0.00164  
+ 54 Fixed effects (the paper's) tau            0.01     NaN         NaN        
+ 55 Plain mean                  tau            0.01       0.0116      0.00157  
+ 56 REML                        tau            0.01       0.00837    -0.00163  
+ 57 DerSimonian-Laird           mu             0.0165     0.0164     -0.000103 
+ 58 Fixed effects (the paper's) mu             0.0165     0.0169      0.000382 
+ 59 Plain mean                  mu             0.0165     0.0162     -0.000340 
+ 60 REML                        mu             0.0165     0.0165     -0.0000549
+ 61 DerSimonian-Laird           tau            0.02       0.0156     -0.00438  
+ 62 Fixed effects (the paper's) tau            0.02     NaN         NaN        
+ 63 Plain mean                  tau            0.02       0.0162     -0.00382  
+ 64 REML                        tau            0.02       0.0159     -0.00405  
+ 65 DerSimonian-Laird           mu             0         -0.0000619  -0.0000619
+ 66 Fixed effects (the paper's) mu             0         -0.0000696  -0.0000696
+ 67 Plain mean                  mu             0          0.0000455   0.0000455
+ 68 REML                        mu             0         -0.0000435  -0.0000435
+ 69 DerSimonian-Laird           tau            0          0.00511     0.00511  
+ 70 Fixed effects (the paper's) tau            0        NaN         NaN        
+ 71 Plain mean                  tau            0          0.00841     0.00841  
+ 72 REML                        tau            0          0.00497     0.00497  
+ 73 DerSimonian-Laird           mu             0          0.000445    0.000445 
+ 74 Fixed effects (the paper's) mu             0          0.000386    0.000386 
+ 75 Plain mean                  mu             0          0.000557    0.000557 
+ 76 REML                        mu             0          0.000445    0.000445 
+ 77 DerSimonian-Laird           tau            0.005      0.00568     0.000685 
+ 78 Fixed effects (the paper's) tau            0.005    NaN         NaN        
+ 79 Plain mean                  tau            0.005      0.00839     0.00339  
+ 80 REML                        tau            0.005      0.00548     0.000481 
+ 81 DerSimonian-Laird           mu             0         -0.000238   -0.000238 
+ 82 Fixed effects (the paper's) mu             0         -0.000255   -0.000255 
+ 83 Plain mean                  mu             0         -0.0000865  -0.0000865
+ 84 REML                        mu             0         -0.000240   -0.000240 
+ 85 DerSimonian-Laird           tau            0.01       0.00825    -0.00175  
+ 86 Fixed effects (the paper's) tau            0.01     NaN         NaN        
+ 87 Plain mean                  tau            0.01       0.00990    -0.0000983
+ 88 REML                        tau            0.01       0.00845    -0.00155  
+ 89 DerSimonian-Laird           mu             0         -0.0000292  -0.0000292
+ 90 Fixed effects (the paper's) mu             0          0.000203    0.000203 
+ 91 Plain mean                  mu             0         -0.000274   -0.000274 
+ 92 REML                        mu             0         -0.0000490  -0.0000490
+ 93 DerSimonian-Laird           tau            0.02       0.0161     -0.00389  
+ 94 Fixed effects (the paper's) tau            0.02     NaN         NaN        
+ 95 Plain mean                  tau            0.02       0.0159     -0.00410  
+ 96 REML                        tau            0.02       0.0164     -0.00358  
+ 97 DerSimonian-Laird           mu             0.0151     0.0154      0.000313 
+ 98 Fixed effects (the paper's) mu             0.0151     0.0153      0.000180 
+ 99 Plain mean                  mu             0.0151     0.0156      0.000505 
+100 REML                        mu             0.0151     0.0154      0.000348 
+101 DerSimonian-Laird           tau            0          0.00476     0.00476  
+102 Fixed effects (the paper's) tau            0        NaN         NaN        
+103 Plain mean                  tau            0          0.00830     0.00830  
+104 REML                        tau            0          0.00464     0.00464  
+105 DerSimonian-Laird           mu             0.0151     0.0149     -0.000216 
+106 Fixed effects (the paper's) mu             0.0151     0.0150     -0.000112 
+107 Plain mean                  mu             0.0151     0.0144     -0.000720 
+108 REML                        mu             0.0151     0.0149     -0.000182 
+109 DerSimonian-Laird           tau            0.005      0.00566     0.000660 
+110 Fixed effects (the paper's) tau            0.005    NaN         NaN        
+111 Plain mean                  tau            0.005      0.00846     0.00346  
+112 REML                        tau            0.005      0.00554     0.000536 
+113 DerSimonian-Laird           mu             0.0151     0.0153      0.000237 
+114 Fixed effects (the paper's) mu             0.0151     0.0152      0.000127 
+115 Plain mean                  mu             0.0151     0.0154      0.000301 
+116 REML                        mu             0.0151     0.0153      0.000198 
+117 DerSimonian-Laird           tau            0.01       0.00849    -0.00151  
+118 Fixed effects (the paper's) tau            0.01     NaN         NaN        
+119 Plain mean                  tau            0.01       0.00940    -0.000595 
+120 REML                        tau            0.01       0.00865    -0.00135  
+121 DerSimonian-Laird           mu             0.0151     0.0149     -0.000224 
+122 Fixed effects (the paper's) mu             0.0151     0.0150     -0.0000562
+123 Plain mean                  mu             0.0151     0.0146     -0.000511 
+124 REML                        mu             0.0151     0.0149     -0.000218 
+125 DerSimonian-Laird           tau            0.02       0.0158     -0.00416  
+126 Fixed effects (the paper's) tau            0.02     NaN         NaN        
+127 Plain mean                  tau            0.02       0.0153     -0.00471  
+128 REML                        tau            0.02       0.0160     -0.00403  
+    sd_estimate      rmse    power coverage  sims
+          <dbl>     <dbl>    <dbl>    <dbl> <dbl>
+  1     0.00816   0.00815   0.0335    0.966  2000
+  2     0.00730   0.00730   0.049     0.951  2000
+  3     0.0164    0.0164    0.017     0.983  2000
+  4     0.00830   0.00830   0.0385    0.962  2000
+  5     0.00868   0.0105    0.0475  NaN      2000
+  6    NA       NaN         0.0475  NaN      2000
+  7     0.0176    0.0202  NaN       NaN      2000
+  8     0.00964   0.0112    0.0475  NaN      2000
+  9     0.00900   0.00900   0.054     0.946  2000
+ 10     0.00830   0.00830   0.084     0.916  2000
+ 11     0.0168    0.0168    0.0235    0.976  2000
+ 12     0.00913   0.00913   0.058     0.942  2000
+ 13     0.00916   0.00928   0.058   NaN      2000
+ 14    NA       NaN         0.058   NaN      2000
+ 15     0.0183    0.0193  NaN       NaN      2000
+ 16     0.00963   0.00968   0.058   NaN      2000
+ 17     0.0107    0.0107    0.092     0.908  2000
+ 18     0.0106    0.0106    0.174     0.826  2000
+ 19     0.0171    0.0171    0.0305    0.970  2000
+ 20     0.0107    0.0107    0.0975    0.902  2000
+ 21     0.0109    0.0110    0.108   NaN      2000
+ 22    NA       NaN         0.108   NaN      2000
+ 23     0.0188    0.0189  NaN       NaN      2000
+ 24     0.0119    0.0120    0.108   NaN      2000
+ 25     0.0144    0.0144    0.154     0.846  2000
+ 26     0.0161    0.0161    0.379     0.621  2000
+ 27     0.0186    0.0186    0.039     0.961  2000
+ 28     0.0146    0.0146    0.164     0.836  2000
+ 29     0.0143    0.0150    0.276   NaN      2000
+ 30    NA       NaN         0.276   NaN      2000
+ 31     0.0205    0.0209  NaN       NaN      2000
+ 32     0.0151    0.0157    0.276   NaN      2000
+ 33     0.00830   0.00831   0.505     0.964  2000
+ 34     0.00736   0.00736   0.629     0.946  2000
+ 35     0.0168    0.0168    0.138     0.982  2000
+ 36     0.00847   0.00847   0.522     0.961  2000
+ 37     0.00838   0.0100    0.0425  NaN      2000
+ 38    NA       NaN         0.0425  NaN      2000
+ 39     0.0179    0.0207  NaN       NaN      2000
+ 40     0.00860   0.00999   0.0425  NaN      2000
+ 41     0.00921   0.00921   0.468     0.935  2000
+ 42     0.00851   0.00851   0.618     0.908  2000
+ 43     0.0167    0.0167    0.138     0.974  2000
+ 44     0.00936   0.00936   0.489     0.936  2000
+ 45     0.00921   0.00931   0.0665  NaN      2000
+ 46    NA       NaN         0.0665  NaN      2000
+ 47     0.0186    0.0195  NaN       NaN      2000
+ 48     0.0103    0.0104    0.0665  NaN      2000
+ 49     0.0107    0.0107    0.408     0.900  2000
+ 50     0.0105    0.0105    0.576     0.830  2000
+ 51     0.0172    0.0172    0.118     0.976  2000
+ 52     0.0107    0.0107    0.420     0.897  2000
+ 53     0.0104    0.0105    0.102   NaN      2000
+ 54    NA       NaN         0.102   NaN      2000
+ 55     0.0184    0.0184  NaN       NaN      2000
+ 56     0.0109    0.0110    0.102   NaN      2000
+ 57     0.0155    0.0155    0.340     0.828  2000
+ 58     0.0168    0.0168    0.612     0.598  2000
+ 59     0.0198    0.0198    0.102     0.954  2000
+ 60     0.0157    0.0157    0.346     0.822  2000
+ 61     0.0143    0.0150    0.29    NaN      2000
+ 62    NA       NaN         0.29    NaN      2000
+ 63     0.0211    0.0214  NaN       NaN      2000
+ 64     0.0155    0.0161    0.29    NaN      2000
+ 65     0.00689   0.00689   0.0335    0.966  2000
+ 66     0.00577   0.00577   0.0485    0.952  2000
+ 67     0.0133    0.0133    0.0225    0.978  2000
+ 68     0.00695   0.00695   0.0325    0.968  2000
+ 69     0.00752   0.00909   0.0535  NaN      2000
+ 70    NA       NaN         0.0535  NaN      2000
+ 71     0.0143    0.0166  NaN       NaN      2000
+ 72     0.00808   0.00948   0.0535  NaN      2000
+ 73     0.00750   0.00752   0.0575    0.942  2000
+ 74     0.00679   0.00680   0.0935    0.906  2000
+ 75     0.0133    0.0133    0.019     0.981  2000
+ 76     0.00757   0.00758   0.061     0.939  2000
+ 77     0.00789   0.00792   0.063   NaN      2000
+ 78    NA       NaN         0.063   NaN      2000
+ 79     0.0141    0.0145  NaN       NaN      2000
+ 80     0.00826   0.00827   0.063   NaN      2000
+ 81     0.00937   0.00937   0.108     0.892  2000
+ 82     0.00933   0.00933   0.228     0.772  2000
+ 83     0.0140    0.0140    0.0285    0.972  2000
+ 84     0.00944   0.00944   0.109     0.891  2000
+ 85     0.00963   0.00978   0.130   NaN      2000
+ 86    NA       NaN         0.130   NaN      2000
+ 87     0.0154    0.0154  NaN       NaN      2000
+ 88     0.0105    0.0106    0.130   NaN      2000
+ 89     0.0141    0.0141    0.182     0.818  2000
+ 90     0.0168    0.0168    0.508     0.492  2000
+ 91     0.0164    0.0164    0.039     0.961  2000
+ 92     0.0141    0.0141    0.182     0.818  2000
+ 93     0.0138    0.0143    0.372   NaN      2000
+ 94    NA       NaN         0.372   NaN      2000
+ 95     0.0177    0.0181  NaN       NaN      2000
+ 96     0.0145    0.0150    0.372   NaN      2000
+ 97     0.00673   0.00673   0.600     0.970  2000
+ 98     0.00578   0.00578   0.746     0.958  2000
+ 99     0.0133    0.0133    0.176     0.978  2000
+100     0.00689   0.00690   0.620     0.966  2000
+101     0.00725   0.00867   0.0445  NaN      2000
+102    NA       NaN         0.0445  NaN      2000
+103     0.0142    0.0164  NaN       NaN      2000
+104     0.00794   0.00920   0.0445  NaN      2000
+105     0.00755   0.00756   0.531     0.927  2000
+106     0.00700   0.00700   0.692     0.889  2000
+107     0.0130    0.0130    0.148     0.976  2000
+108     0.00761   0.00761   0.548     0.928  2000
+109     0.00795   0.00797   0.0665  NaN      2000
+110    NA       NaN         0.0665  NaN      2000
+111     0.0140    0.0144  NaN       NaN      2000
+112     0.00821   0.00822   0.0665  NaN      2000
+113     0.00964   0.00964   0.446     0.870  2000
+114     0.00981   0.00981   0.660     0.752  2000
+115     0.0139    0.0139    0.133     0.968  2000
+116     0.00968   0.00968   0.456     0.870  2000
+117     0.00983   0.00994   0.146   NaN      2000
+118    NA       NaN         0.146   NaN      2000
+119     0.0147    0.0147  NaN       NaN      2000
+120     0.0104    0.0105    0.146   NaN      2000
+121     0.0140    0.0140    0.336     0.829  2000
+122     0.0170    0.0170    0.652     0.500  2000
+123     0.0164    0.0164    0.0945    0.956  2000
+124     0.0141    0.0141    0.333     0.820  2000
+125     0.0134    0.0140    0.360   NaN      2000
+126    NA       NaN         0.360   NaN      2000
+127     0.0178    0.0184  NaN       NaN      2000
+128     0.0141    0.0147    0.360   NaN      2000
+There were 50 or more warnings (use warnings() to see the first 50)
+# A tibble: 512 × 15
+   cell       mu   tau published_mu     k n_multiplier
+   <chr>   <dbl> <dbl>        <dbl> <dbl>        <dbl>
+ 1 direct 0.0165     0       0.0165    16            8
+ 2 direct 0.0165     0       0.0165    16            8
+ 3 direct 0.0165     0       0.0165    16            8
+ 4 direct 0.0165     0       0.0165    16            8
+ 5 direct 0.0165     0       0.0165    16            8
+ 6 direct 0.0165     0       0.0165    16            8
+ 7 direct 0.0165     0       0.0165    16            8
+ 8 direct 0.0165     0       0.0165    16            8
+ 9 direct 0.0165     0       0.0165    16            4
+10 direct 0.0165     0       0.0165    16            4
+11 direct 0.0165     0       0.0165    16            4
+12 direct 0.0165     0       0.0165    16            4
+13 direct 0.0165     0       0.0165    16            4
+14 direct 0.0165     0       0.0165    16            4
+15 direct 0.0165     0       0.0165    16            4
+16 direct 0.0165     0       0.0165    16            4
+17 direct 0.0165     0       0.0165    16            2
+18 direct 0.0165     0       0.0165    16            2
+19 direct 0.0165     0       0.0165    16            2
+20 direct 0.0165     0       0.0165    16            2
+   estimator                   inquiry mean_estimand         bias sd_estimate
+   <chr>                       <chr>           <dbl>        <dbl>       <dbl>
+ 1 DerSimonian-Laird           mu             0.0165   0.0000274      0.00145
+ 2 Fixed effects (the paper's) mu             0.0165   0.0000201      0.00137
+ 3 Plain mean                  mu             0.0165  -0.000106       0.00309
+ 4 REML                        mu             0.0165   0.00000676     0.00144
+ 5 DerSimonian-Laird           tau            0        0.00131        0.00172
+ 6 Fixed effects (the paper's) tau            0      NaN             NA      
+ 7 Plain mean                  tau            0        0.00330        0.00442
+ 8 REML                        tau            0        0.00135        0.00146
+ 9 DerSimonian-Laird           mu             0.0165  -0.0000390      0.00197
+10 Fixed effects (the paper's) mu             0.0165  -0.0000822      0.00191
+11 Plain mean                  mu             0.0165  -0.000120       0.00412
+12 REML                        mu             0.0165  -0.0000294      0.00199
+13 DerSimonian-Laird           tau            0        0.00173        0.00239
+14 Fixed effects (the paper's) tau            0      NaN             NA      
+15 Plain mean                  tau            0        0.00437        0.00633
+16 REML                        tau            0        0.00175        0.00206
+17 DerSimonian-Laird           mu             0.0165  -0.0000663      0.00278
+18 Fixed effects (the paper's) mu             0.0165  -0.0000348      0.00270
+19 Plain mean                  mu             0.0165  -0.000147       0.00588
+20 REML                        mu             0.0165  -0.0000578      0.00276
+        rmse   power coverage  sims
+       <dbl>   <dbl>    <dbl> <dbl>
+ 1   0.00145   1        0.96    500
+ 2   0.00137   1        0.952   500
+ 3   0.00309   0.994    0.954   500
+ 4   0.00144   1        0.964   500
+ 5   0.00216   0.056  NaN       500
+ 6 NaN         0.056  NaN       500
+ 7   0.00551 NaN      NaN       500
+ 8   0.00198   0.056  NaN       500
+ 9   0.00196   1        0.958   500
+10   0.00191   1        0.942   500
+11   0.00412   0.932    0.952   500
+12   0.00199   1        0.954   500
+13   0.00295   0.04   NaN       500
+14 NaN         0.04   NaN       500
+15   0.00769 NaN      NaN       500
+16   0.00270   0.04   NaN       500
+17   0.00278   0.992    0.964   500
+18   0.00270   0.998    0.96    500
+19   0.00588   0.774    0.974   500
+20   0.00275   0.998    0.964   500
+# ℹ 492 more rows

@@ -1,0 +1,19 @@
+design,family,rho,effect,slope,type,household_effects
+Sharp null,Sharp null,NA,NA,NA,NA,FALSE
+"Constant, observed DIM",Constant,NA,NA,NA,NA,FALSE
+"Copula OLS, rho = 0",Copula OLS,0,NA,NA,NA,FALSE
+"Copula OLS, rho = 1",Copula OLS,1,NA,NA,NA,FALSE
+"Forest, rho = 0",Forest,0,NA,NA,NA,FALSE
+"Forest, rho = 1",Forest,1,NA,NA,NA,FALSE
+"Copula OLS, household effects",Copula household,NA,NA,NA,NA,TRUE
+"Ex ante household, effect = 0",Ex ante,0,0,0,NA,TRUE
+"Ex ante household, effect = 0.01",Ex ante,0,0.01,0,NA,TRUE
+"Ex ante household, effect = 0.02",Ex ante,0,0.02,0,NA,TRUE
+"Ex ante household, effect = 0.03",Ex ante,0,0.03,0,NA,TRUE
+"Ex ante household, effect = 0.05",Ex ante,0,0.05,0,NA,TRUE
+"Ex ante, effect = 0, slope = 0",Ex ante,0,0,0,additive,FALSE
+"Ex ante, effect = 0.01, slope = 0",Ex ante,0,0.01,0,additive,FALSE
+"Ex ante, effect = 0.02, slope = 0",Ex ante,0,0.02,0,additive,FALSE
+"Ex ante, effect = 0.03, slope = 0",Ex ante,0,0.03,0,additive,FALSE
+"Ex ante, effect = 0.05, slope = 0",Ex ante,0,0.05,0,additive,FALSE
+"Ex ante, effect = 0.02, slope = 0.01",Ex ante,0,0.02,0.01,additive,FALSE

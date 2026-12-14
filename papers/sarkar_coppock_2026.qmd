@@ -1,0 +1,349 @@
+---
+title: "Sarkar and Coppock (2026)"
+subtitle: "The effects of religious messages and endorsements on political attitudes. *American Political Science Review*."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/sarkar_coppock_2026.html)
+
+```{r}
+source("R/site.R")
+study <- "sarkar_coppock_2026_study_meta"
+output <- file.path("studies", study, "output")
+rd <- \(f) read_csv(file.path(output, f), show_col_types = FALSE)
+chk <- rd("real_data_check.csv")
+cf <- rd("cell_facts.csv")
+dg <- rd("meta_diagnosands.csv")
+vr <- rd("meta_variations.csv")
+cur <- rd("meta_curve.csv")
+ne <- rd("new_experiment.csv")
+nec <- rd("new_experiment_check.csv")
+nc <- rd("normal_check.csv")
+ncc <- rd("normal_check_corr.csv")
+corpus <- rd("corpus.csv")
+cell_order <- chk$cell
+headline <- c("Religious message | Average effect", "Religious gloss | Average effect", "Religious endorsement | Average effect", "Religious message | Difference by religiosity")
+short <- \(x) x |> str_replace("Religious ", "") |> str_replace("Difference by ", "difference by ") |> str_replace("Average effect", "average effect") |> str_replace(" \\| ", ": ")
+paper_est <- "REML, CR2 on study (the paper's)"
+est_levels <- c(paper_est, "REML, SEs only", "DL, SEs only", "Plain mean, SE clustered on paper", "Nested multilevel, CR2 on paper")
+estimator_colors <- setNames(c("#0072B2", "#CC79A7", "#D55E00", "#009E73", "#E69F00"), est_levels)
+f2 <- \(x) sprintf("%.2f", x)
+f3 <- \(x) sprintf("%.3f", x)
+rng <- \(x, f = f2) str_flatten(unique(f(range(x, na.rm = TRUE))), " to ")
+own_mu <- dg |> filter(model == "own", inquiry == "mu")
+gate <- own_mu |> filter(mu == 0, tau == 0, estimator == paper_est)
+fail <- dg |> filter(inquiry == "mu") |> summarize(share = max(fail_share), .by = estimator)
+fail_of <- \(e) fail$share[fail$estimator == e]
+pub_mu <- vr |> filter(inquiry == "mu", estimator == "Nested multilevel, CR2 on paper", mu == published_mu, cell %in% headline)
+pub1 <- pub_mu |> filter(n_multiplier == 1)
+pub4 <- pub_mu |> filter(n_multiplier == 4, power > 0.8) |> arrange(cell, k) |> slice_head(n = 1, by = cell) |> transmute(x = str_c(short(cell), " (", k, " papers, power ", f2(power), ")")) |> pull(x)
+sel <- dg |> filter(model == "selection", inquiry == "mu", mu != 0, icc == 0, estimator == paper_est, str_detect(cell, "Average")) |> left_join(chk |> select(cell, declared_mu), by = "cell") |> mutate(pct = 100 * bias / declared_mu)
+rec <- function(cell_name, n_mult = 1, estimator = "Nested multilevel, CR2 on paper") {
+  x <- vr |> filter(cell == cell_name, inquiry == "mu", estimator == !!estimator, mu == meaningful_mu, n_multiplier == n_mult) |> arrange(k)
+  hit <- x |> filter(power > 0.8) |> slice_head(n = 1)
+  if (nrow(hit) == 0) str_c("no simulated size up to ", max(x$k), " papers passes (power ", f2(x$power[x$k == max(x$k)]), " at ", max(x$k), ")") else str_c(hit$k, " papers (power ", f2(hit$power), ")")
+}
+mde_row <- \(cell_name) cur |> filter(cell == cell_name, estimator == paper_est, power > 0.8) |> slice_min(multiple, n = 1)
+mde_mult <- map_dbl(headline, \(h) mde_row(h)$mu / abs(chk$declared_mu[chk$cell == h]))
+```
+
+**Abstract.** Sarkar and Coppock (2026) pool published experiments on religious messages in a random-effects meta-analysis: 36 estimates from 18 papers for a religious message against pure control, 14 from 8 papers for a religious message against a secular message (the religious gloss), and 8 from 7 papers for an endorsement, then the differences between subgroups. The declaration treats the study as the unit and draws true effects from one distribution with mean mu and SD tau. The paper's estimator (REML with a CR2 robust variance clustered on the study) reproduces every pooled mean, SE, p value, tau, and Q test in Table 4 in all nine cells, against a rerun of the deposit's own code, since no independent rewrite exists. Under the paper's own model the estimator rejects mu = 0 at `r rng(gate$power)` and covers at `r rng(gate$coverage)`. Its clusters are single estimates, so it does not address several studies of one paper: when `r f2(cf$icc_used[cf$cell == "Religious message | Average effect"])` of the variance of true effects sits between papers (a hypothesized share), it covers the religious message mean at `r f2(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$cell == "Religious message | Average effect" & dg$mu != 0 & dg$tau_multiple == 1 & dg$estimator == paper_est])`, and at `r f2(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$cell == "Religious message | Average effect" & dg$mu != 0 & dg$tau_multiple == 2 & dg$estimator == paper_est])` if tau is twice the published value. The nested multilevel model with a paper-clustered CR2 variance holds `r rng(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$estimator == "Nested multilevel, CR2 on paper"])` across the same models. The pooled means are near 0.01 with SEs near 0.01, so the useful question is the smallest mean each cell could have detected: with the published number of papers, `r f3(mde_row("Religious message | Average effect")$mu)` for the religious message (power `r f2(mde_row("Religious message | Average effect")$power)`), and `r f3(mde_row("Religious gloss | Average effect")$mu)` and `r f3(mde_row("Religious endorsement | Average effect")$mu)` for the gloss and the endorsement. A new experiment of median precision, whose true effect is a draw from the religious message distribution, rejects at `r f2(ne$power_averaged[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.5])`.
+
+## The family of religious message experiments
+
+### Declaration
+
+A family of experiments gathered from a literature is declared as a meta-analysis: the unit is a study's published estimate, not a respondent, and the inquiries describe a superpopulation of effects. The inclusion rule is the paper's (its Table 1 and appendix); the declaration does not redo the search. Experiments in the corpus that have their own page on this site are not redeclared. A respondent-level check of the normal approximation follows the diagnosis.
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** Nine cells, each a message type by an estimand, each pooled on its own as in the paper's Table 4 (outcomes are scaled 0 to 1, so effects are in proportions of the scale length). The message types are a religious message against pure control (`r sum(chk$k[str_detect(chk$cell, "message \\| Average")])` estimates in `r chk$papers[str_detect(chk$cell, "message \\| Average")]` papers), a religious message against a secular message (the religious gloss, `r chk$k[str_detect(chk$cell, "gloss \\| Average")]` estimates in `r chk$papers[str_detect(chk$cell, "gloss \\| Average")]` papers), and a religious endorsement (`r chk$k[str_detect(chk$cell, "endorsement \\| Average")]` estimates in `r chk$papers[str_detect(chk$cell, "endorsement \\| Average")]` papers). Each has the study's average effect and two differences in conditional average effects (D-i-Cs): by religiosity and by religious affiliation (the larger cell counts are in the table below). In a cell, each study's true effect is a draw from N(mu, tau). The parameter `icc` is the share of tau squared that sits between papers (0 is the paper's model, in which every estimate is its own draw): a paper's studies then share a paper-level effect. Each estimate is its true effect plus a normal error at the study's published SE. The model is the published estimates, so the effects of the studies are not tied to their SEs unless `se_slope` says so. The sampling errors are independent across studies by default; the diagnosis also draws them at a within-paper correlation of 0.5. Which studies share respondents is known for few: McDaniel and Miller's two studies in the religious message cell share one control group (the microdata show it), and across cells the 12 studies in both the religious message and gloss cells share the religious message arm (a positive error correlation), as do the 3 studies in both the message and endorsement cells (a negative one; see the normal check). The D-i-C compares two disjoint groups of respondents within a study, so its error is independent of the study's other D-i-C estimates. The whole corpus is a literature, and `selection` (an estimate that is not significant at 0.05 enters with probability 0.5 relative to a significant one) is a hypothetical, labelled as one, that the paper does not estimate in the main text.
+- **Inquiry.** `mu` and `tau`, the mean and SD of the distribution the effects come from. They describe a superpopulation of studies, not the realized ones. A mean is not "the effect" of a religious message without its tau beside it. The moderators (religiosity, affiliation) were not assigned to studies, so the D-i-Cs are described as differences, not causal effects of the moderator. No contrast between message types is declared: the religious message and gloss estimates of one study share an arm, so the paper's pooled estimates cannot be differenced as if independent, and the paper tests none.
+- **Data strategy.** The estimates are the deposit's study-level estimates (`all_ate_*` and the D-i-Cs built from `all_cates_*`); each is what the study's own regression returned. When the number of papers k differs from the published one, whole papers are resampled with replacement with all their estimates in the cell and each copy gets its own paper label, so k counts papers; the estimates that go with k papers are k times the cell's average per paper. The published SEs are taken as known and the sampling distributions as normal; the respondent-level check below tests that in three studies. Nothing in the deposit identifies which other studies share respondents.
+- **Answer strategy.** The paper's estimator, labelled "REML, CR2 on study (the paper's)": `rma(yi, sei)` by REML, then `robust(cluster = study_id, clubSandwich = TRUE)`, so the clusters are single estimates. Four alternatives: REML and DerSimonian-Laird on the SEs alone, the plain mean with an SE clustered on the paper (t quantiles on papers minus one), and the nested multilevel model `rma.mv(random = ~ 1 | paper / estimate)` with a CR2 variance clustered on the paper. Tau is each model's own; the paper's tau and Q test come from the REML fit.
+
+#### The real data
+
+The paper's estimator reproduces the unstandardized columns of Table 4 as the maintained rerun of the deposit's code wrote them (`summary_table_1.tex` to `_3.tex`, parsed by `real_data_check.R`): the pooled mean, its SE, its p value, tau, and the Q test's p value, in all nine cells, to the table's printed precision. The maintained repository has no independent rewrite, so the gate compares against the deposit's own pipeline. Moving one estimate by one SE makes the check fail in `r sum(!rd("real_data_check_broken.csv")$reproduces)` of 9 cells.
+
+```{r}
+chk |>
+  transmute(Cell = short(cell), Estimates = k, Papers = papers, `Published mu` = published_mu, `Declared mu` = declared_mu, `Published SE` = published_mu_se, `Declared SE` = declared_mu_se, `Published tau` = published_tau, `Declared tau` = declared_tau, `Published Q p` = published_q_p, `Declared Q p` = declared_q_p, Reproduces = if_else(reproduces, "yes", "no")) |>
+  gt() |>
+  fmt_number(where(is.numeric) & !c(Estimates, Papers), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+What the nesting looks like in the real data, and what the other estimators say:
+
+```{r}
+cf |>
+  left_join(rd("real_data_pooled_all.csv") |> filter(term == "mu", method == "MV") |> select(cell, mv_mu = estimate, mv_se = std.error), by = "cell") |>
+  transmute(
+    Cell = short(cell), `Max estimates per paper` = max_per_paper, `Intraclass share` = icc_estimated, `Share used` = icc_used, Hypothesized = if_else(icc_is_hypothesized, "yes", "no"),
+    `Likelihood-ratio p` = lrt_p, `Correlation of estimate with SE` = cor_estimate_se, `Nested mu` = mv_mu, `Nested SE` = mv_se) |>
+  gt() |>
+  fmt_number(where(is.numeric) & !`Max estimates per paper`, decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+In seven of nine cells the estimated intraclass share is zero, undefined (every paper has one estimate), or at the boundary of one, so 0.5 is used where the data say nothing and the page calls it hypothesized. The correlation of estimates with their SEs exceeds 0.3 in absolute value in five cells (the D-i-Cs by religiosity for the religious message, gloss, and endorsement, and by affiliation for the gloss and endorsement); there the diagnosis adds a model in which the true effect varies with the SE at the fitted slope. (The correlation is 0.83 for the 12 endorsement subgroup estimates by religiosity, which the paper does not pool; the six D-i-Cs it pools correlate at `r f2(cf$cor_estimate_se[cf$cell == "Religious endorsement | Difference by religiosity"])`.) The paper label is the study id without its study number; the manifest's `bibtexkey` for three Wallsten and Nteta studies is an autofill and is not used.
+
+### Diagnosis
+
+The models cross mu (0 and the published pooled mean) with tau (0, the published tau, and twice it) and `icc` (0, the paper's model, and the cell's share), then add selection and a within-paper error correlation of 0.5 at the published tau. The models under the paper's own assumptions run 2,000 simulations, the rest 1,000. The four cells that carry the figures are the three average effects and the religious message D-i-C by religiosity; the other five are in the folded table.
+
+**Size and coverage under the estimator's own model (independent effects, no selection).** At mu = 0 and tau = 0 the paper's estimator rejects at `r rng(gate$power)` and covers at `r rng(gate$coverage)` over the nine cells, which is at or below the nominal level because the CR2 interval uses t quantiles on the number of clusters (K from 5 to 36). At the published mu and tau its coverage is `r rng(own_mu$coverage[own_mu$estimator == paper_est & own_mu$mu != 0 & own_mu$tau_multiple == 1])`. With 14 or fewer estimates in `r sum(chk$k <= 14)` of the nine cells the intervals are conservative by design, which is a finding, not a failed gate. The estimators that use the SEs alone (REML and DL) cover at `r rng(own_mu$coverage[own_mu$estimator %in% c("REML, SEs only", "DL, SEs only") & own_mu$mu != 0 & own_mu$tau_multiple == 1])` at the published tau, because the normal quantile is too narrow at small K.
+
+```{r}
+#| fig-width: 9.5
+#| fig-height: 5.5
+#| fig-cap: "Coverage of the 95 percent interval for mu, by estimator, as the SD of true effects (tau, as a multiple of the published value) varies, at mu equal to the published pooled mean. Top row: independent effects (the paper's model). Bottom row: a share of tau squared between papers (the cell's share: estimated where it is identified and not zero, otherwise 0.5, hypothesized). At tau = 0 the nested model is not defined, so the bottom row starts at the published tau. The dotted line marks 0.95."
+gg_df <-
+  dg |>
+  filter(inquiry == "mu", mu != 0, cell %in% headline, model %in% c("own", "nested"), estimator %in% est_levels) |>
+  mutate(cell = factor(short(cell), levels = short(headline)), model = factor(if_else(model == "own", "Independent effects", "Nested in papers"), levels = c("Independent effects", "Nested in papers")), estimator = factor(estimator, levels = est_levels))
+label_df <- gg_df |> filter(cell == short(headline)[4], tau_multiple == max(tau_multiple), model == "Independent effects")
+ggplot(gg_df, aes(tau_multiple, coverage, color = estimator)) +
+  geom_hline(yintercept = 0.95, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.6) +
+  scale_color_manual(values = estimator_colors) +
+  scale_x_continuous(breaks = 0:2, labels = c("0", "published", "twice")) +
+  facet_grid(model ~ cell) +
+  labs(x = "tau", y = "Coverage", color = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank()) +
+  guides(color = guide_legend(nrow = 2))
+```
+
+**Nesting.** The published model gives every estimate its own effect and clusters on single estimates. Where a paper's studies share an effect, the SE-only estimators and the paper's own CR2 (whose clusters are single estimates) are too narrow: at the published tau and the hypothesized share, the paper's estimator covers the religious message mean at `r f2(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$cell == "Religious message | Average effect" & dg$mu != 0 & dg$tau_multiple == 1 & dg$estimator == paper_est])`, the gloss mean at `r f2(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$cell == "Religious gloss | Average effect" & dg$mu != 0 & dg$tau_multiple == 1 & dg$estimator == paper_est])`, and DL covers them at `r f2(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$cell == "Religious message | Average effect" & dg$mu != 0 & dg$tau_multiple == 1 & dg$estimator == "DL, SEs only"])` and `r f2(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$cell == "Religious gloss | Average effect" & dg$mu != 0 & dg$tau_multiple == 1 & dg$estimator == "DL, SEs only"])`. At twice the published tau the paper's estimator covers the religious message mean at `r f2(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$cell == "Religious message | Average effect" & dg$mu != 0 & dg$tau_multiple == 2 & dg$estimator == paper_est])` and the gloss mean at `r f2(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$cell == "Religious gloss | Average effect" & dg$mu != 0 & dg$tau_multiple == 2 & dg$estimator == paper_est])`. The plain mean with a paper-clustered SE and the nested multilevel model stay within `r rng(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$mu != 0 & dg$estimator %in% c("Plain mean, SE clustered on paper", "Nested multilevel, CR2 on paper")])`. The published point estimate is not the problem: the bias of every estimator for mu is within `r f3(max(abs(dg$bias[dg$model %in% c("own", "nested") & dg$inquiry == "mu"])))` in the models without selection. The nesting model is a hypothetical in cells whose intraclass share is not estimated (`r sum(cf$icc_is_hypothesized)` of nine), so the undercoverage is what the paper's estimator would do if a share of 0.5 held, not what it did.
+
+**Selection.** The ex ante hypothetical: an estimate that is not significant at 0.05 enters the corpus with probability 0.5 relative to a significant one, with mu and tau still the parameters before selection, K held at the published value, and the selection acting on the paper (a paper enters with probability equal to the mean of its estimates' entry probabilities, and a rejected paper is redrawn whole, shared effect included). The paper estimates a selection model in its appendix H, and this hypothetical is not that estimate. At the published mu the paper's estimator is biased upward by `r rng(dg$bias[dg$model == "selection" & dg$inquiry == "mu" & dg$mu != 0 & dg$icc == 0 & dg$estimator == paper_est & str_detect(dg$cell, "Average")], f3)` in the three average-effect cells (`r f3(dg$bias[dg$model == "selection" & dg$inquiry == "mu" & dg$mu != 0 & dg$icc == 0 & dg$estimator == paper_est & dg$cell == "Religious message | Average effect"])` of a published `r f3(chk$declared_mu[chk$cell == "Religious message | Average effect"])` in the religious message cell, about `r sprintf("%.0f", 100 * dg$bias[dg$model == "selection" & dg$inquiry == "mu" & dg$mu != 0 & dg$icc == 0 & dg$estimator == paper_est & dg$cell == "Religious message | Average effect"] / chk$declared_mu[chk$cell == "Religious message | Average effect"])` percent). At mu = 0 the selection is symmetric and the mean stays unbiased (largest absolute bias `r f3(max(abs(dg$bias[dg$model == "selection" & dg$inquiry == "mu" & dg$mu == 0 & dg$estimator == paper_est])))`). The size of the paper's test at mu = 0 is `r rng(dg$power[dg$model == "selection" & dg$inquiry == "mu" & dg$mu == 0 & dg$estimator == paper_est])` and that of the SE-only estimators up to `r f2(max(dg$power[dg$model == "selection" & dg$inquiry == "mu" & dg$mu == 0 & dg$estimator %in% c("DL, SEs only", "REML, SEs only")]))`. The bias is `r rng(sel$pct, \(x) sprintf("%.0f", x))` percent of the pooled mean in the three average-effect cells, against SEs of 0.008 to 0.013.
+
+**Error correlation.** With a within-paper correlation of 0.5 in the sampling errors, the paper's estimator covers at `r rng(dg$coverage[dg$model == "error_cor" & dg$inquiry == "mu" & dg$mu != 0 & dg$icc == 0 & dg$estimator == paper_est])` at the published tau, and the paper-clustered estimators at `r rng(dg$coverage[dg$model == "error_cor" & dg$inquiry == "mu" & dg$mu != 0 & dg$icc == 0 & dg$estimator %in% c("Plain mean, SE clustered on paper", "Nested multilevel, CR2 on paper")])`. Neither correlation is the truth: the deposit has no covariance, and the normal check shows the correlation within a study depends on which arms are paired.
+
+**Effects that vary with precision.** In the five cells where estimates and SEs correlate by more than 0.3, a model in which the true effect rises with the SE at the fitted slope biases the weighted estimators (REML, DL, the paper's) by `r rng(dg$bias[dg$model == "se_slope" & dg$inquiry == "mu" & dg$mu != 0 & dg$estimator == paper_est], f3)` while the plain mean stays within `r f3(max(abs(dg$bias[dg$model == "se_slope" & dg$inquiry == "mu" & dg$mu != 0 & dg$estimator == "Plain mean, SE clustered on paper"])))`. The equal-weighted mu is the inquiry, so an association of effect with precision (small studies reporting larger differences) moves the paper's pooled estimate toward the large studies.
+
+**Convergence.** Every estimator returned for every model. The share of simulations in which a fit failed (an error, or a non-finite SE) is at most `r f3(fail_of(paper_est))` for the paper's estimator (REML with the CR2 correction, in the smaller cells), `r f3(fail_of("Nested multilevel, CR2 on paper"))` for the nested model, and zero for the rest. The table lists the models with a nonzero share.
+
+```{r}
+dg |>
+  filter(inquiry == "mu", fail_share > 0) |>
+  summarize(`Models` = n(), `Largest share failed` = max(fail_share), `Mean share failed` = mean(fail_share), .by = c(estimator, model)) |>
+  arrange(estimator, model) |>
+  rename(Estimator = estimator, `Model family` = model) |>
+  gt() |>
+  fmt_number(c(`Largest share failed`, `Mean share failed`), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+**Tau.** The paper reports tau and the Q test. At the published tau, the paper's tau is biased by `r rng(dg$bias[dg$model == "own" & dg$inquiry == "tau" & dg$mu != 0 & dg$tau_multiple == 1 & dg$estimator == paper_est], f3)`, and when the true tau is 0 it averages `r rng(dg$mean_estimate[dg$model == "own" & dg$inquiry == "tau" & dg$mu != 0 & dg$tau_multiple == 0 & dg$estimator == paper_est], f3)` (a standard deviation cannot be estimated below 0); a tau estimate near zero is not evidence of homogeneity.
+
+All diagnosands for mu under every model (the figures above are drawn from this table):
+
+<details><summary>All cells and models</summary>
+
+```{r}
+dg |>
+  filter(inquiry == "mu") |>
+  transmute(Cell = short(cell), Model = model, mu = round(mu, 3), tau = round(tau, 3), icc = round(icc, 2), `Error corr.` = error_cor, Selection = selection, Estimator = estimator, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage, `Share failed` = fail_share, Sims = sims) |>
+  gt() |>
+  fmt_number(c(Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Share failed`), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### The normal-approximation check
+
+The design draws each study's estimate from a normal distribution at the published SE. The deposit has the respondents, so the check refits the paper's regressions in three studies of typical size after re-randomizing the arm labels: Cheeseman and Peiffer (2023) Study 1 (1,291 respondents, three arms), De Mora et al. (2024) Study 1 (682, weighted, three arms), and McDaniel and Miller (2018) (715, five arms, two studies sharing one control). Two models: the sharp null and a constant effect of 0.01 for every respondent in a religious-message-bearing arm (kept on the outcome's support), 500 simulations each. Refitting on the real labels reproduces the published estimates and SEs (largest gap `r format(max(abs(rd("normal_check_reproduction.csv")$se_gap)), digits = 2)`).
+
+```{r}
+nc |>
+  summarize(
+    Estimates = n(), `SD of estimates over published SE` = mean(sd_ratio), `Range of the ratio` = str_c(round(min(sd_ratio), 2), " to ", round(max(sd_ratio), 2)),
+    `Mean estimated SE over published SE` = mean(se_ratio), `Mean skewness` = mean(skewness), `Mean excess kurtosis` = mean(excess_kurtosis),
+    `Smallest KS p-value` = min(ks_p), `Share beyond 1.96 published SEs` = mean(tail_two_sided), `Largest absolute bias` = max(abs(mean_error)),
+    .by = model) |>
+  rename(Model = model) |>
+  gt() |>
+  fmt_number(where(is.numeric) & !Estimates, decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The approximation holds: the SD of a study's estimates is within `r f2(min(nc$sd_ratio))` to `r f2(max(nc$sd_ratio))` of the published SE, the estimated SE matches, and `r f2(mean(nc$tail_two_sided))` of estimates fall outside 1.96 published SEs on average. The published SE is one draw, so the design takes it as the truth. The check is small (three studies) and it cannot test the Wallsten and Nteta studies, whose raw data are not in the deposit (their sample sizes run from 7 to 175).
+
+The check also gives the error correlations the design takes as 0 or 0.5. Estimates that share an arm are correlated by re-randomization:
+
+```{r}
+ncc |>
+  transmute(Study = study, `Estimate 1` = estimate_1, `Estimate 2` = estimate_2, `Correlation under the sharp null` = simulated_corr) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+A religious message and the gloss of one study (religious message against control, religious message against a secular message) share the religious arm and correlate positively (`r f2(ncc$simulated_corr[ncc$study == "cheeseman"])` in Cheeseman and Peiffer, `r f2(ncc$simulated_corr[ncc$study == "mcdaniel" & ncc$estimate_1 == "religious message (study 1)" & ncc$estimate_2 == "religious gloss (study 1)"])` in McDaniel and Miller's first study). A religious message and an endorsement (the message plus the endorsement against the message) share the message arm with opposite signs and correlate negatively (`r f2(ncc$simulated_corr[ncc$study == "demora"])` in De Mora et al.). The two McDaniel and Miller studies share their control group; the table's negative correlation between their religious message estimates is the paper's reversal of the second study's outcome (`-1 * redistribution_index`), so the shared control makes the underlying differences positively correlated (+`r f2(abs(ncc$simulated_corr[ncc$study == "mcdaniel" & ncc$estimate_1 == "religious message (study 1)" & str_detect(ncc$estimate_2, "religious message")]))`). The 0.5 draw of the diagnosis is the right order of magnitude for a study's two estimates that share an arm, and it is applied here to whole papers, which overstates it for the many papers whose studies have separate samples.
+
+### Redesign
+
+Two questions follow, and they cost differently. Both are answered under the nested model at the published tau and the cell's share.
+
+**How large a literature?** The variations hold tau at the published value and vary the number of papers k (half, as published, double, and four times, resampling whole papers with all their estimates) and the respondents per experiment (0.5, 1, 2, and 4 times, through `se_scale = 1 / sqrt(multiplier)`), in the four cells that carry the figures, at the published mu and at a meaningful mu named in advance on the scale's own units: 0.02 (two points of the scale length) for an average effect, and 0.04 for a difference in conditional average effects. The estimates that go with k papers are k times the cell's average per paper (`r f2(chk$k[chk$cell == headline[1]] / chk$papers[chk$cell == headline[1]])` in the religious message cell). 500 simulations each.
+
+```{r}
+#| fig-width: 9.5
+#| fig-height: 3.8
+#| fig-cap: "Power of the nested multilevel model's test of mu = 0 at the meaningful mu (0.02 for an average effect, 0.04 for the difference by religiosity), by respondents per experiment (a multiple of the published sizes, log scale) and number of papers. The dotted lines mark 0.05 and 0.8."
+gg_df <-
+  vr |>
+  filter(inquiry == "mu", estimator == "Nested multilevel, CR2 on paper", mu == meaningful_mu) |>
+  mutate(cell = factor(short(cell), levels = short(headline)), k_label = str_c(k, " papers"), k_label = fct_reorder(k_label, k))
+label_df <- gg_df |> filter(n_multiplier == 4)
+ggplot(gg_df, aes(n_multiplier, power, color = k_label, group = k_label)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.6) +
+  geom_text_repel(data = label_df, aes(label = k_label), direction = "y", hjust = 0, nudge_x = 0.05, size = 2.6, segment.color = NA, seed = 343) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4), expand = expansion(mult = c(0.05, 0.5))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = rep(method_colors, 4)[seq_len(n_distinct(gg_df$k_label))]) +
+  facet_wrap(~cell, nrow = 1) +
+  labs(x = "Respondents per experiment (multiple of published)", y = "Power") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+```{r}
+eq <-
+  vr |>
+  filter(inquiry == "mu", estimator == "Nested multilevel, CR2 on paper", mu == meaningful_mu, cell %in% headline) |>
+  mutate(published_k = published_papers) |>
+  filter((k == 2 * published_k & n_multiplier == 1) | (k == published_k & n_multiplier == 2)) |>
+  transmute(Cell = short(cell), `Design` = if_else(n_multiplier == 1, "Double the papers, published n", "Published papers, double n"), `Meaningful mu` = mu, Papers = k, `SD of estimate` = sd_estimate, Power = power) |>
+  arrange(Cell, Design)
+gap <- eq |> summarize(gap = Power[Design == "Double the papers, published n"] - Power[Design == "Published papers, double n"], .by = Cell)
+eq |>
+  gt() |>
+  fmt_number(`SD of estimate`, n_sigfig = 3) |>
+  fmt_number(c(`Meaningful mu`, Power), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The two rows per cell have the same total respondents. In `r sum(gap$gap > 0.05)` of the four cells doubling the papers beats doubling the respondents per experiment by 0.05 or more in power (the gaps are `r rng(gap$gap[gap$gap > 0.05])`); in the religious message difference by religiosity cell, where the published tau is near zero, the two are a tie (gap `r f2(gap$gap[gap$Cell == short(headline[4])])`). Where tau is as large as the mean, a study's sampling error is only one part of what separates studies, so more respondents per experiment buy less than more experiments.
+
+The recommended size is the first simulated number of papers, at the published respondents per experiment, whose power is strictly above 0.8 at the meaningful mu under the nested model: religious message, `r rec("Religious message | Average effect")`; religious gloss, `r rec("Religious gloss | Average effect")`; religious endorsement, `r rec("Religious endorsement | Average effect")`; religious message difference by religiosity (meaningful mu 0.04), `r rec("Religious message | Difference by religiosity")`. At the published mu (the pooled mean near 0.01) and the published respondents per experiment, no simulated size up to four times the published papers passes in any of the four cells (the largest power is `r f2(max(pub1$power))`, in `r short(pub1$cell[which.max(pub1$power)])` at `r pub1$k[which.max(pub1$power)]` papers). With four times the respondents per experiment, `r str_flatten_comma(pub4)` pass. The sizes come from the variations, not from the diagnosis.
+
+**The smallest mean each cell could have detected.** With the published number of papers, the power curve below runs mu in multiples of the design's own SD of the paper's estimator (nested model, published tau and cell share, 500 simulations). The paper's estimator is the one plotted, so its undercoverage under nesting is in the interval (`r rng(cur$coverage[cur$estimator == paper_est])` over the grid). The smallest simulated multiple with power strictly above 0.8 is the minimum detectable mean.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.2
+#| fig-cap: "Power of the paper's estimator (REML, CR2 on study) for a true mean mu, in multiples of the design's own SD of the estimate, under the nested model, by cell. Dotted lines mark 0.05 and 0.8."
+gg_df <- cur |> filter(estimator == paper_est) |> mutate(cell = factor(short(cell), levels = short(cell_order)))
+label_df <- gg_df |> filter(multiple == 3.5)
+ggplot(gg_df, aes(multiple, power, color = cell)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.5) +
+  geom_point(size = 1.4) +
+  geom_text_repel(data = label_df, aes(label = cell), direction = "y", hjust = 0, nudge_x = 0.1, size = 2.5, segment.color = NA, seed = 343) +
+  scale_x_continuous(breaks = c(1, 2, 2.8, 3.5), expand = expansion(mult = c(0.05, 0.75))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = rep(method_colors, 2)[seq_along(cell_order)]) +
+  labs(x = "True mean, in SDs of the estimate", y = "Power") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+```{r}
+cur |>
+  filter(estimator == paper_est) |>
+  mutate(power_pass = power > 0.8) |>
+  summarize(`SD of the estimate` = first(design_sd), `Smallest simulated mean with power above 0.8` = suppressWarnings(min(mu[power_pass])), `Multiple of the SD` = suppressWarnings(min(multiple[power_pass])), `Power there` = power[which(power_pass)[1]], .by = cell) |>
+  left_join(chk |> select(cell, `Published mu` = declared_mu), by = "cell") |>
+  transmute(Cell = short(cell), `Published mu`, `SD of the estimate`, `Smallest simulated mean with power above 0.8`, `Multiple of the SD`, `Power there`) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The four cells' minimum detectable means are `r f3(mde_row("Religious message | Average effect")$mu)` (religious message), `r f3(mde_row("Religious gloss | Average effect")$mu)` (gloss), `r f3(mde_row("Religious endorsement | Average effect")$mu)` (endorsement), and `r f3(mde_row("Religious message | Difference by religiosity")$mu)` (religious message, difference by religiosity), against pooled means near 0.01. Each is `r rng(mde_mult, f = \(x) sprintf("%.1f", x))` times the cell's pooled mean (in absolute value), so the cells could not have detected an effect of one point of the scale length, and a null or small positive mean says little about a mean of that size. Not declared: any contrast between message types, the paper's meta-regressions on estimand characteristics, the standardized estimates (the `_s` files), the subgroup estimates themselves (only the nine pooled cells are declared), and a profile-likelihood interval for tau.
+
+<details><summary>All variations</summary>
+
+```{r}
+vr |>
+  filter(inquiry == "mu") |>
+  transmute(Cell = short(cell), mu = round(mu, 3), Papers = k, `Respondent multiple` = n_multiplier, Estimator = estimator, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage, `Share failed` = fail_share) |>
+  arrange(Cell, mu, Papers, `Respondent multiple`, Estimator) |>
+  gt() |>
+  fmt_number(c(Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Share failed`), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+**For a synthesis.** The pooled religious message mean is `r f3(chk$declared_mu[chk$cell == "Religious message | Average effect"])` with tau `r f3(chk$declared_tau[chk$cell == "Religious message | Average effect"])`, and tau is the larger number: the effects of studies differ by more than their mean. A synthesis that adds papers should cluster on the paper (the plain mean with a paper-clustered SE or the nested model), not on the single estimate; the paper's own clustering covers at `r f2(dg$coverage[dg$model == "nested" & dg$inquiry == "mu" & dg$cell == "Religious message | Average effect" & dg$mu != 0 & dg$tau_multiple == 1 & dg$estimator == paper_est])` if a share of the variance of effects is between papers. At a meaningful mean of 0.02, the recommended sizes (at the published respondents per experiment) are `r rec("Religious message | Average effect")` for the religious message, `r rec("Religious gloss | Average effect")` for the gloss, and `r rec("Religious endorsement | Average effect")` for the endorsement; at the pooled means near 0.01 no size up to four times the published papers passes at the published respondents. Selection of significant estimates into the literature would add 0.002 to 0.004 to a pooled mean of this size.
+
+**For a new experiment.** Its true effect is a draw from N(mu, tau), so a single new experiment of median precision (SE `r f3(ne$se[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.5])`) has power `r f2(ne$power_at_mu[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.5])` at the average religious message effect, `r f2(ne$power_averaged[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.5])` averaged over the distribution of effects (the dispersion of effects raises it), and `r f2(ne$share_2.8_se[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.5])` of the true effects are at least 2.8 of its SEs from zero. At the 25th percentile SE (`r f3(ne$se[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.25])`) these are `r f2(ne$power_at_mu[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.25])`, `r f2(ne$power_averaged[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.25])`, and `r f2(ne$share_2.8_se[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.25])`; at the 75th (`r f3(ne$se[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.75])`), `r f2(ne$power_at_mu[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.75])`, `r f2(ne$power_averaged[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.75])`, and `r f2(ne$share_2.8_se[ne$cell == "Religious message | Average effect" & ne$tau_which == "published" & ne$se_quantile == 0.75])`. At the ends of the 95 percent interval for tau (`r f3(ne$tau[ne$cell == "Religious message | Average effect" & ne$tau_which == "lower end"][1])` to `r f3(ne$tau[ne$cell == "Religious message | Average effect" & ne$tau_which == "upper end"][1])`) the averaged power at the median SE is `r f2(ne$power_averaged[ne$cell == "Religious message | Average effect" & ne$tau_which == "lower end" & ne$se_quantile == 0.5])` and `r f2(ne$power_averaged[ne$cell == "Religious message | Average effect" & ne$tau_which == "upper end" & ne$se_quantile == 0.5])`. The integration is checked against 2 million simulated draws at the median SE: power averaged over effects `r f3(nec$power_averaged_integrated)` integrated and `r f3(nec$power_averaged_simulated)` simulated, and the share beyond 2.8 SEs `r f3(nec$share_integrated)` and `r f3(nec$share_simulated)`. A new religious message experiment is therefore most likely to be a null, and the chance that it detects anything comes from the minority of true effects far from zero, not from the average. The table has every cell.
+
+<details><summary>New experiment: power by cell, SE percentile, and tau</summary>
+
+```{r}
+ne |>
+  transmute(Cell = short(cell), mu = round(mu, 4), `tau` = tau_which, `tau value` = tau, `SE percentile` = se_quantile, SE = se, `Power at mu` = power_at_mu, `Power averaged over effects` = power_averaged, `Share of effects at least 2.8 SEs from zero` = share_2.8_se) |>
+  gt() |>
+  fmt_number(c(`tau value`, SE), decimals = 3) |>
+  fmt_number(c(`Power at mu`, `Power averaged over effects`, `Share of effects at least 2.8 SEs from zero`), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+<details><summary>`normal_check.R`</summary>
+
+```{r}
+design_source(study, "normal_check.R")
+```
+
+</details>
+
+**Known issues.** The maintained repository (`active_maintenance/sarkar_coppock_2026`) has no independent rewrite: the real-data check compares the declared estimator with a rerun of the deposit's own code, so a defect in the deposit's cleaning would pass. The deposit omits Wallsten and Nteta's raw data, so the normal check does not cover their six studies. The paper label is the study id without its study number; the manifest's `bibtexkey` for three Wallsten and Nteta studies is an autofill and is not used. The inventory row says 76 studies in 52 papers (the paper's whole corpus); the nine cells here hold 5 to 36 estimates each. Whether studies of one paper share respondents is checked for McDaniel and Miller only. The paper's reported tau is a REML estimate with the SE of tau squared from metafor, and the page declares tau only as a point estimate.

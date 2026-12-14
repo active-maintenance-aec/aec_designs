@@ -1,0 +1,798 @@
+---
+title: "Coppock, Guess, and Ternovski (2016)"
+subtitle: "When treatments are tweets: A network mobilization experiment over Twitter. *Political Behavior* 38 (1)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_guess_ternovski_2016.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_guess_ternovski_2016_study_1"
+network <- "coppock_guess_ternovski_2016_study_1/network"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(model == "Ex ante, effect = 0.01, slope = 0", method == "DIM", control_share > 0.55) |>
+  mutate(estimand = if_else(str_detect(inquiry, "signed"), "Signing", "Tweeting"), mde = 2.8 * sd_estimate)
+mde_range <- function(kind, size) str_flatten(unique(sprintf("%.2f", 100 * range(mde$mde[mde$estimand == kind & mde$n == size]))), " to ")
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+n_for <- function(effect) signif(mean(mde$mde * sqrt(mde$n))^2 / effect^2, 2)
+mde_share <-
+  variations |>
+  filter(model == "Ex ante, effect = 0.01, slope = 0", method == "DIM", n == 6687, control_share == 0.2) |>
+  summarize(low = min(2.8 * sd_estimate), high = max(2.8 * sd_estimate))
+check <-
+  variations |>
+  filter(model == "Ex ante, effect = 0.01, slope = 0", method == "DIM", control_share > 0.55, n %in% c(1500, 3000), inquiry %in% c("ATE_fol_signed", "ATE_org_signed")) |>
+  summarize(power = mean(power), power_at_effect = mean(pnorm(mean_estimand / sd_estimate - qnorm(0.975))), mde = mean(2.8 * sd_estimate), .by = n)
+check_value <- function(size, column) check[[column]][check$n == size]
+power_range <- function(size) str_flatten(unique(sprintf("%.2f", range(mde$power[mde$n == size]))), " to ")
+# The first simulated size at which every inquiry's power passes 0.8.
+first_pass <- mde |> summarize(power = min(power), .by = n) |> filter(power > 0.8) |> pull(n) |> min()
+```
+
+```{r}
+network_variations <- read_csv(file.path("studies", network, "output", "variations.csv"), show_col_types = FALSE)
+network_mde <-
+  network_variations |>
+  filter(model == "Ex ante, effect = 0.01, slope = 0", (inquiry == "ITT_signed" & method == "DIM") | (inquiry == "CACE_signed" & method == "IV")) |>
+  mutate(estimand = str_extract(inquiry, "^[A-Z]+"), mde = 2.8 * sd_estimate)
+network_mde_at <- function(kind, size) sprintf("%.1f", 100 * network_mde$mde[network_mde$estimand == kind & network_mde$n == size])
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+network_n_for <- function(kind, effect) signif(mean((network_mde$mde * sqrt(network_mde$n))[network_mde$estimand == kind])^2 / effect^2, 2)
+tweeting_mde <-
+  network_variations |>
+  filter(model == "Ex ante, effect = 0.01, slope = 0", inquiry == "ITT_tweeted", method == "DIM", n == 1176) |>
+  mutate(mde = 2.8 * sd_estimate)
+network_power <- function(kind, size) sprintf("%.2f", network_mde$power[network_mde$estimand == kind & network_mde$n == size])
+network_first_pass <- function(kind) min(network_mde$n[network_mde$estimand == kind & network_mde$power > 0.8])
+tweeting_grid <- network_variations |> filter(model == "Ex ante, effect = 0.01, slope = 0", inquiry == "ITT_tweeted", method == "DIM")
+tweeting_first_pass <- min(tweeting_grid$n[tweeting_grid$power > 0.8])
+network_check <-
+  network_variations |>
+  filter(model == "Ex ante, effect = 0.02, slope = 0", inquiry == "ITT_signed", method == "DIM", n == 1176) |>
+  mutate(mde = network_mde$mde[network_mde$estimand == "ITT" & network_mde$n == 1176], power_at_effect = pnorm(mean_estimand / (mde / 2.8) - qnorm(0.975)))
+```
+
+```{r}
+study2 <- "coppock_guess_ternovski_2016_study_2"
+network2 <- "coppock_guess_ternovski_2016_study_2/network"
+s2_out <- file.path("studies", study2, "output")
+s2_desc <- read_csv(file.path(s2_out, "descriptives.csv"), show_col_types = FALSE) |> deframe()
+s2_assign <- read_csv(file.path(s2_out, "assignment_check.csv"), show_col_types = FALSE)
+s2_diag <- read_csv(file.path(s2_out, "diagnosands.csv"), show_col_types = FALSE)
+s2_real <- read_csv(file.path(s2_out, "real_data_check.csv"), show_col_types = FALSE)
+s2_fidelity <- read_csv(file.path(s2_out, "fidelity_check.csv"), show_col_types = FALSE)
+s2_support <- read_csv(file.path(s2_out, "support_check.csv"), show_col_types = FALSE)
+s1_dir <- file.path("studies", "coppock_guess_ternovski_2016_study_1")
+s1_real <- read_csv(file.path(s1_dir, "output", "real_data_check.csv"), show_col_types = FALSE)
+s1_net_real <- read_csv(file.path(s1_dir, "network", "output", "real_data_check.csv"), show_col_types = FALSE)
+s2_range <- function(x, digits = 2) str_flatten(unique(sprintf(paste0("%.", digits, "f"), range(x, na.rm = TRUE))), " to ")
+s2_ex_post <- str_detect(s2_diag$design, "^(Constant|Copula|Forest)")
+s2_variations <- read_csv(file.path(s2_out, "variations.csv"), show_col_types = FALSE)
+s2_mde <-
+  s2_variations |>
+  filter(model == "Ex ante, effect = 0.01, slope = 0", method == "DIM", control_share > 0.4) |>
+  mutate(estimand = if_else(str_detect(inquiry, "signed"), "Signing", "Tweeting"), mde = 2.8 * sd_estimate)
+s2_mde_range <- function(kind, size) str_flatten(unique(sprintf("%.2f", 100 * range(s2_mde$mde[s2_mde$estimand == kind & s2_mde$n == size]))), " to ")
+s2_mde_share <-
+  s2_variations |>
+  filter(model == "Ex ante, effect = 0.01, slope = 0", method == "DIM", n == 8507, control_share == 0.2) |>
+  summarize(low = min(2.8 * sd_estimate), high = max(2.8 * sd_estimate))
+s2_power_range <- function(size) str_flatten(unique(sprintf("%.2f", range(s2_mde$power[s2_mde$n == size]))), " to ")
+# The first simulated size at which every inquiry's power passes 0.8.
+s2_first_pass <- s2_mde |> summarize(power = min(power), .by = n) |> filter(power > 0.8) |> pull(n) |> min()
+s2_check <-
+  s2_variations |>
+  filter(model == "Ex ante, effect = 0.01, slope = 0", method == "DIM", control_share > 0.4, n %in% c(1500, 2000), inquiry %in% c("ATE_fol_signed", "ATE_org_signed")) |>
+  summarize(power = mean(power), power_at_effect = mean(pnorm(mean_estimand / sd_estimate - qnorm(0.975))), mde = mean(2.8 * sd_estimate), .by = n)
+s2_check_value <- function(size, column) s2_check[[column]][s2_check$n == size]
+```
+
+```{r}
+s2_net_variations <- read_csv(file.path("studies", network2, "output", "variations.csv"), show_col_types = FALSE)
+s2_net_diag <- read_csv(file.path("studies", network2, "output", "diagnosands.csv"), show_col_types = FALSE)
+s2_net_fidelity <- read_csv(file.path("studies", network2, "output", "fidelity_check.csv"), show_col_types = FALSE)
+s2_net_real <- read_csv(file.path("studies", network2, "output", "real_data_check.csv"), show_col_types = FALSE)
+s2_net_mde <-
+  s2_net_variations |>
+  filter(model == "Ex ante, effect = 0.01, slope = 0", (inquiry == "ITT_signed" & method == "DIM") | (inquiry == "CACE_signed" & method == "IV adjusted")) |>
+  mutate(estimand = str_extract(inquiry, "^[A-Z]+"), mde = 2.8 * sd_estimate)
+s2_net_mde_at <- function(kind, size) sprintf("%.1f", 100 * s2_net_mde$mde[s2_net_mde$estimand == kind & s2_net_mde$n == size])
+s2_net_power <- function(kind, size) sprintf("%.2f", s2_net_mde$power[s2_net_mde$estimand == kind & s2_net_mde$n == size])
+s2_net_first_pass <- function(kind) {
+  passed <- s2_net_mde$n[s2_net_mde$estimand == kind & s2_net_mde$power > 0.8]
+  if (length(passed) == 0) NA_real_ else min(passed)
+}
+s2_net_tweeting <- s2_net_variations |> filter(model == "Ex ante, effect = 0.01, slope = 0", inquiry == "ITT_tweeted", method == "DIM")
+s2_net_check <-
+  s2_net_variations |>
+  filter(model == "Ex ante, effect = 0.02, slope = 0", inquiry == "ITT_signed", method == "DIM", n == 1975) |>
+  mutate(mde = s2_net_mde$mde[s2_net_mde$estimand == "ITT" & s2_net_mde$n == 1975], power_at_effect = pnorm(mean_estimand / (mde / 2.8) - qnorm(0.975)))
+s2_net_ex_post <- str_detect(s2_net_diag$design, "^(Constant|Copula|Forest)")
+s2_net_ante <- "Ex ante, effect = 0.01, slope = 0"
+s2_nv <- function(inq, meth, size, col = "power") s2_net_variations[[col]][s2_net_variations$model == s2_net_ante & s2_net_variations$inquiry == inq & s2_net_variations$method == meth & s2_net_variations$n == size]
+s2_nfirst <- function(inq, meth) {
+  grid <- s2_net_variations |> filter(model == s2_net_ante, inquiry == inq, method == meth)
+  min(grid$n[grid$power > 0.8])
+}
+s2_npw <- function(effect, inquiries) s2_range(s2_net_diag$power[s2_net_diag$design == sprintf("Ex ante, effect = %s, slope = 0", effect) & s2_net_diag$inquiry %in% inquiries])
+s2_nd <- function(des, est, col) s2_net_diag[[col]][s2_net_diag$design == des & s2_net_diag$estimator == est]
+# The design on the full sample (cut 1) and without users whose exposure probability is above 0.99 or 0.95.
+s2_trim <- read_csv(file.path("studies", network2, "output", "trim_check.csv"), show_col_types = FALSE)
+s2_tr <- function(est, cut, col, des = s2_net_ante) s2_trim[[col]][s2_trim$design == des & s2_trim$estimator == est & s2_trim$max_probability == cut]
+```
+
+**Abstract.** Coppock, Guess, and Ternovski (2016) ran two petition drives for the League of Conservation Voters over Twitter, in February and July 2014, each with two randomizations. Both are declared here.
+
+In Study 1 the first randomization assigned 6,687 followers to a direct message from a "follower", a direct message from an "organizer", or the public tweet alone; the second exposed 1,176 of them at random to a tweet from a petition signer they follow. The declaration formalizes the two as separate designs, the first with complete random assignment over three arms and the second with independent exposure at each user's known probability and two-sided noncompliance, and the declared estimators reproduce the published estimates and standard errors (Tables 4 and 6). The diagnosis finds the direct messages powered near 1 for any effect above one point, because nobody in the public tweet arm signed or tweeted, and the exposure design underpowered: about a third for a one point intent-to-treat effect, with oversized tests on tweeting, which only 8 users did. The redesign varies the number of users in both designs and the public tweet share in the first, and finds that covariate adjustment adds nothing in either. The lesson for the next experiment is that the two cost very different amounts: a one point effect of a direct message needs `r scales::label_comma()(first_pass)` users at the as-run allocation (power `r power_range(first_pass)`), and a one point effect of exposure on signing needs `r scales::label_comma()(network_first_pass("ITT"))` users (power `r network_power("ITT", network_first_pass("ITT"))`), four times the second design's sample.
+
+Study 2 repeats the design with `r scales::label_comma()(s2_desc[["n"]])` followers, assignment blocked in `r s2_desc[["n_strata"]]` strata of follower counts, and `r scales::label_comma()(s2_desc[["network_n"]])` users in the exposure design. The declared estimators reproduce Tables 7 and 9. The diagnosis again finds the direct messages powered near 1 and the exposure design underpowered (`r sprintf("%.2f", s2_nd(s2_net_ante, "ITT_signed DIM", "power"))` for a one point intent-to-treat effect on signing), and finds the first stage's standard error too small (coverage `r s2_range(s2_net_diag$coverage[s2_net_diag$inquiry == "first_stage"])`) because `r s2_desc[["prob_above_99"]]` users were nearly certain to be exposed and carry extreme weights when they are not. The redesign finds that a one point effect of a direct message needs `r scales::label_comma()(s2_first_pass)` users (power `r s2_power_range(s2_first_pass)`) and a one point effect of exposure on signing needs `r scales::label_comma()(s2_net_first_pass("ITT"))` (power `r s2_net_power("ITT", s2_net_first_pass("ITT"))`). The lesson for the next network experiment is to leave out users whose exposure probability is above 0.99, which restores the first stage's coverage and stabilizes the instrumental variables estimator.
+
+## Study 1: LCV petition on Twitter, February 2014
+
+The experiment has two randomizations that make two designs. The first assigns 6,687 Twitter users to a direct message or to nothing beyond a public tweet. The second randomly exposes a subset of those users to a tweet from a petition signer they follow, and it is the first design on this site with noncompliance: being exposed does not mean being shown the tweet. The two designs are declared separately because they have different samples, assignments, and inquiries.
+
+### First stage: the direct messages
+
+#### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 6,687 followers of LCV's Twitter account. Outcomes are whether the user signed the petition and whether the user tweeted the petition link, both binary. The public tweet reached everyone, but no user in the public tweet arm signed or tweeted the link, so that arm's outcomes are all zero. Covariates are account type, eigenvector centrality, number of followers, days on Twitter (missing for 128 accounts, flagged), all pre-treatment.
+- **Inquiries.** The average effect of a direct message from a "follower" and from an "organizer", each against the public tweet alone, on signing and on tweeting: four inquiries.
+- **Data strategy.** Complete random assignment to 3,687 (public tweet), 1,500 (follower), and 1,500 (organizer). The inventory listed the assignment as unknown and noted a `strata` column. The strata are not blocks in Study 1: follower message shares range from 3 to 25 of 26 to 82 users per stratum, far more than block random assignment allows, and 349 users have no stratum. The blocked assignment belongs to Study 2. The paper also reports a second randomization inside the direct message arms (a tweet button shown to signers, assigned to a third of each arm). It is not a separate design here: its effect on tweeting among the 109 signers is a subgroup result that Table 5 reports, and its network consequences are the second-stage design below.
+- **Answer strategy.** The published estimators are Table 4's: the difference in means and OLS on the covariates, each with HC2 standard errors. Lin's adjustment, the fully interacted regression on the covariates, is added, fit on the two arms each inquiry compares. The design fits all three arms in one regression for the published two.
+
+#### The real data
+
+On the real data the declared estimators reproduce Table 4 for every inquiry and both published estimators, estimate and standard error, at the printed three decimals.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " ")) |>
+  select(Inquiry = inquiry, Estimator = method, Estimate = declared_estimate, SE = declared_se, `Published estimate` = published_estimate, `Published SE` = published_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(Estimate, SE, `Published estimate`, `Published SE`), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+#### Diagnosis
+
+The control arm's outcomes are all zero, so the ex ante models add an absolute effect (in rates, so 0.01 is one percentage point) to a column of zeros in both direct message arms and both outcomes; the hypothesized effect is the whole treated rate. Every imputed outcome is 0 or 1. The observed effects are 3.9 and 3.3 points on signing and 2.7 and 1.6 points on tweeting. In the figure each panel is an inquiry and each line an estimator.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power by ex ante effect. One panel per inquiry; the lines are the three estimators (DIM, OLS, and Lin). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Effect of a direct message (rate)")
+```
+
+Every effect on the grid above one point has power near 1, because the control arm is a known zero. Size holds under the sharp null (rejection rates 0.04 to 0.06) and coverage is 0.94 to 0.98 under every ex post model. The three estimators agree to the third decimal in the SD of the estimates, so adjustment buys nothing: the covariates barely predict signing.
+
+Every estimator here relies only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+The imputed potential outcomes match the observed ones. Across the three ex post models the smallest ratio of imputed to observed SD is 0.93, and the imputed share of ones is within 0.006 of the observed share in every arm. The public tweet arm is a constant zero, so its SD ratio is undefined. No potential outcome in any model is off its support (0 or 1).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+po_plot(study, control = "signed_Z_pub", treated = "signed_Z_fol", axis_label = "Signed", jitter = 0.04, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+ex_post_plot(study)
+```
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+#### Redesign
+
+How many users would a future direct message trial need? The variations hold three ex ante models fixed (no effect, and effects of 1 and 2 points on both outcomes) and the rho = 0 copula, which checks standard errors and coverage: both estimators rely only on random assignment, so no held model makes either fail. They vary the number of users and the share assigned to the public tweet, with the remainder split evenly between the two message arms. Each estimator is fit on the two arms its inquiry compares. Users are resampled with replacement from the completed schedule, so the realized sample is treated as the population. Blocking is not varied: adjustment gains nothing here. In the power figure each line is one of the two estimators.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power by number of users (log scale), public tweet share 0.551. One panel per inquiry; the lines are the two estimators (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(str_detect(model, "^Ex ante, effect = 0.01"), control_share > 0.55, str_detect(inquiry, "signed|tweeted")) |>
+  mutate(inquiry = str_replace_all(str_remove(inquiry, "^ATE_"), "_", " "))
+variations_plot(gg_df, cols = "inquiry", x_label = "Users", base_size = 10)
+```
+
+A one point effect on either outcome reaches power 0.8 at about 3,000 users in a design with the as-run allocation (power 0.90 to 0.92 at 3,000 and 0.44 to 0.48 at 1,500). Moving users out of the public tweet arm helps: at 6,687 users the SD of the estimates falls from 0.0024 to 0.0026 at the as-run share (0.551 in the public tweet arm) to 0.0018 to 0.0021 at a share of 0.2, because the control arm's outcomes are a known zero and cost nothing in variance. Lin's adjustment matches the difference in means everywhere, and coverage is 0.93 or better.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  mutate(inquiry = str_replace_all(str_remove(inquiry, "^ATE_"), "_", " "), model = str_remove(model, ", slope = 0")) |>
+  arrange(inquiry, model, method, n, control_share) |>
+  select(Inquiry = inquiry, Model = model, Users = n, `Public tweet share` = control_share, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE, `Public tweet share`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Users) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+#### Lessons for the next experiment
+
+A direct message trial is cheap to power because the public tweet arm is a known zero: its outcomes cost nothing in variance. With the as-run 6,687 users and 0.551 of them in the public tweet arm, the difference in means detects an effect of a direct message of `r mde_range("Signing", 6687)` percentage points on signing and `r mde_range("Tweeting", 6687)` on tweeting, with power 0.8. Moving the public tweet share to 0.2 lowers those to `r sprintf("%.2f", 100 * mde_share$low)` to `r sprintf("%.2f", 100 * mde_share$high)`. For an effect of one percentage point on either outcome at the as-run allocation, simulated power is `r power_range(1500)` at 1,500 users and first passes 0.8 at `r scales::label_comma()(first_pass)`, the next size simulated (`r power_range(first_pass)`).
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| message: false
+#| fig-cap: "The smallest effect of a direct message detected with power 0.8 by the difference in means, in percentage points, by number of users (log scale), at the as-run public tweet share of 0.551. One line per inquiry: a message from a follower and from an organizer, on signing and on tweeting. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 6687, x_label = "Users", y_label = "Minimum detectable effect (percentage points)") +
+  scale_y_continuous(limits = c(0, NA), labels = scales::label_number(scale = 100))
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05) under the ex ante model with a one point effect. The standard deviation depends on the effect, because the outcomes are binary and the control arm is zero, so the figure holds the model fixed at the one point effect the page's sample sizes use. The simulated power is higher than the approximation where events are few: with a one point effect on signing, power is `r sprintf("%.2f", check_value(1500, "power"))` at 1,500 users against `r sprintf("%.2f", check_value(1500, "power_at_effect"))` from the normal approximation, and `r sprintf("%.2f", check_value(3000, "power"))` at 3,000 users against `r sprintf("%.2f", check_value(3000, "power_at_effect"))` (the minimum detectable effect there is `r sprintf("%.4f", check_value(3000, "mde"))`, a little above one point). The minimum detectable effects are therefore conservative.
+
+The recommendation: plan on `r scales::label_comma()(first_pass)` users for a one point effect at the as-run allocation, and put fewer of them in the public tweet arm. The recommendation depends on the ex ante models, whose control outcomes are all zero; a future trial with a control arm that has a nonzero baseline would not get this allocation gain.
+
+### Second stage: exposure through the network
+
+#### Declaration
+
+```{r}
+design_source(network)
+```
+
+- **Model.** The 1,176 users (658 from the public tweet arm, 255 follower, 263 organizer) who follow at least one petition signer but not all of them, so that whether a followed signer was shown the tweet button was random for them with a probability strictly between 0 and 1. For each user the model holds three potential outcomes of the randomized exposure Z: whether the user was actually shown a tweet (compliance), whether the user signed, and whether the user tweeted. Compliance is post-treatment, so it is filled in as a potential outcome of Z exactly as the outcomes are, and is not a mediator of anything. It is two-sided in the data: 42 of 346 unexposed users were shown a tweet anyway, and 167 of 830 exposed users were not. The compliance schedule is one fixed draw (the rho = 1 copula for actual exposure, with the probability of exposure among its covariates) shared by every model, so the first stage is the data's, near 0.64, rather than zero under the sharp null, which would leave the CACE 0 / 0. The ex post and ex ante models vary only the outcomes' potential outcomes.
+- **Inquiries.** The first stage (the effect of Z on actual exposure); the intent-to-treat effect (ITT) of Z on signing and on tweeting; and the complier effect (CACE) on each outcome, declared separately from the ITT as the ITT divided by the first stage. The CACE equals the average effect of being shown a tweet on those whose exposure Z moves only if Z reaches the outcome through actual exposure (exclusion) and never lowers it (monotonicity). The models fill in potential outcomes of Z and do not restrict who is affected, so the declared CACE is the Wald ratio, which is what the paper's instrumental variables estimator targets.
+- **Data strategy.** Independent assignment at each user's own exposure probability (`prob_1`, between 0.49 and 0.9994), with an inverse probability weight for the realized exposure. This treats exposures as independent across users. In the field they share signers, so the true assignment is clustered by signer; the declaration ignores that dependence, and its standard errors inherit the independence assumption.
+- **Answer strategy.** All estimators are weighted by the inverse probability of exposure with HC2 standard errors. The published estimators are Table 6's: the difference in means for the first stage and the ITTs, and `iv_robust()` of the outcome on actual exposure instrumented by Z for the CACEs. Lin's adjustment (ITT) and the covariate-adjusted IV are added; the covariates include the probability of exposure, own first-stage arm, and the account covariates.
+
+#### The real data
+
+The declared estimators reproduce Table 6, estimates and standard errors, at the printed precision. The paper's estimates are small and imprecise: the first stage is 0.63, the ITT on signing is 0.005 (SE 0.006), and the IV estimate is 0.008 (SE 0.010).
+
+```{r}
+read_csv(file.path("studies", network, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(estimator = str_replace_all(estimator, "_", " ")) |>
+  select(Estimator = estimator, Estimate = declared_estimate, SE = declared_se, `Published estimate` = published_estimate, `Published SE` = published_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(Estimate, SE, `Published estimate`, `Published SE`), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+#### Diagnosis
+
+Ex ante effects are additive effects of exposure on both outcomes (the ITT); the CACE is that effect over the first stage, so an ITT of 0.01 is a CACE of 0.016. In the figure each panel is an inquiry and each line an estimator.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power by ex ante ITT. One panel per inquiry; the lines are its two estimators (DIM and Lin for the ITT, IV and IV adjusted for the CACE). Dotted lines mark 0.05 and 0.8."
+power_plot(network, x = "effect", x_label = "Effect of exposure on the outcome (ITT, rate)", inquiries = c("ITT_signed", "ITT_tweeted", "CACE_signed", "CACE_tweeted"))
+```
+
+With 1,176 users the design has power 0.3 to 0.35 for a one point ITT and 0.58 to 0.90 for a two point ITT (the rows the figure above plots, from the diagnosis of the real sample); only a four point ITT is detected with power near 0.9 or better. Signing is easier to detect than tweeting, which happened for 8 users in the whole sample. The CACE estimators have the same power as the ITT estimators, as they should: the IV test has the same null. Size holds for signing (0.03 to 0.04) but not for tweeting: under the ex ante model with no effect, the tweeting tests reject 0.11 to 0.13 of the time and coverage is 0.87 to 0.89. With so few tweeters the normal approximation to the HC2 standard error is poor. The tweeting rows are therefore indicative only.
+
+The estimators rely only on random assignment at known exposure probabilities, so the ex post models confirm unbiasedness and check the standard errors; the one failure, the oversized tweeting tests, is reported above. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+po_plot(network, control = "signed_Z_unexposed", treated = "signed_Z_exposed", axis_label = "Signed", jitter = 0.04, ncol = 3)
+```
+
+The imputed potential outcomes match the observed ones for compliance and signing. The smallest SD ratio is 0.71 for signing under the forest (0.77 for tweeting under the copula) and 0 for tweeting under the constant-effect model. All three come from a handful of events: signing has 11 events in the exposed arm and tweeting has 8 in all, so a SD ratio is a ratio of two noisy counts (a Bernoulli SD is the root of its mean, and the imputed means differ from the observed ones by a few events). The constant-effect model's observed effect on tweeting is negative (-0.0035) and the sample holds two unexposed tweeters, so rounding the effect onto 0 and 1 sends both to zero. The share of ones on compliance misses by 0.024 and 0.036 (exposed users imputed at 0.742 against 0.778 observed); the observed arms are weighted samples with different probabilities of exposure, so a gap of this size is expected. No potential outcome in any model is off its support.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+ex_post_plot(network, inquiries = c("ITT_signed", "ITT_tweeted", "CACE_signed", "CACE_tweeted"))
+```
+
+```{r}
+diagnosand_table(network, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(network, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(network)
+```
+
+</details>
+
+#### Redesign
+
+How many users would a future network exposure experiment need? The variations hold three ex ante models fixed (no effect, and ITT effects of 1 and 2 points on both outcomes) and the rho = 0 copula for standard errors and coverage, and vary the number of users, resampling users with replacement together with their exposure probabilities. The share exposed is not a design choice (it follows from who follows whom) and blocking has no analogue, so neither is varied; both are untested. The comparison is between each unadjusted estimator and its covariate-adjusted version, for the ITT and for the CACE, and the lines in the power figure are these estimators.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power by number of users (log scale), ITT of 0.01 on the outcomes (CACE of 0.016). Columns are the outcome and rows the estimand; the lines are the estimators (DIM and Lin for the ITT, IV and IV adjusted for the CACE). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", network, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(str_detect(model, "^Ex ante, effect = 0.01"), !is.na(method), method %in% c("DIM", "Lin", "IV", "IV adjusted")) |>
+  mutate(
+    family = str_extract(inquiry, "^[A-Z]+"),
+    outcome = str_extract(inquiry, "signed|tweeted"),
+    inquiry = str_replace_all(inquiry, "_", " ")
+  )
+variations_plot(gg_df, cols = "outcome", rows = "family", x_label = "Users", base_size = 10)
+```
+
+An ITT of one point on signing (a CACE of 1.6) reaches power 0.8 at about 4,800 users, four times the sample the study had; a two point ITT reaches it at the study's own size (0.86). Tweeting needs about 9,600 users for a one point effect (power 0.93 to 0.94). Covariate adjustment does not move the SD of the estimates by more than 6.5 percent for any estimator at any N, so a future study can report the unadjusted estimators. Because the tweeting tests are oversized at this event rate, the tweeting sample sizes are optimistic.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", network, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(!is.na(method)) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), model = str_remove(model, ", slope = 0")) |>
+  arrange(inquiry, model, method, n) |>
+  select(Inquiry = inquiry, Model = model, Users = n, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Users) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+#### Lessons for the next experiment
+
+The size of the next network experiment depends on the estimand and the outcome. With the 1,176 users as run, the intent-to-treat effect of exposure on signing has a minimum detectable effect of `r network_mde_at("ITT", 1176)` percentage points, and the complier effect `r network_mde_at("CACE", 1176)`: the complier effect is the larger because the intent-to-treat effect is divided by a first stage near 0.64. For an intent-to-treat effect of 1 point on signing, simulated power is `r network_power("ITT", 1176)` at 1,176 users and `r network_power("ITT", 2400)` at 2,400, and first passes 0.8 at `r scales::label_comma()(network_first_pass("ITT"))` (`r network_power("ITT", network_first_pass("ITT"))`); the complier effect of 1.6 points (the same exposure effect) first passes it at `r scales::label_comma()(network_first_pass("CACE"))` too (`r network_power("CACE", network_first_pass("CACE"))`). Tweeting is harder: its minimum detectable effect is `r sprintf("%.1f", 100 * tweeting_mde$mde)` points at 1,176 users, and that figure is optimistic because the tweeting tests are oversized at this event rate. Simulated power for a one point effect on tweeting first passes 0.8 at `r scales::label_comma()(tweeting_first_pass)` users (`r sprintf("%.2f", tweeting_grid$power[tweeting_grid$n == tweeting_first_pass])`), the largest size simulated.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| message: false
+#| fig-cap: "The smallest effect of exposure on signing detected with power 0.8, in percentage points, by number of users (log scale): the intent-to-treat effect (difference in means) and the complier effect (instrumental variables). The dotted line marks the design as run."
+gg_df <- network_mde
+mde_plot(gg_df, as_run = 1176, x_label = "Users", y_label = "Minimum detectable effect (percentage points)") +
+  scale_y_continuous(limits = c(0, NA), labels = scales::label_number(scale = 100))
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05) under the ex ante model with a one point intent-to-treat effect. The simulated power agrees: an intent-to-treat effect of `r sprintf("%.4f", network_check$mean_estimand)` on signing (against a minimum detectable effect of `r sprintf("%.4f", network_check$mde)`) is detected with power `r sprintf("%.2f", network_check$power)` at 1,176 users, against `r sprintf("%.2f", network_check$power_at_effect)` from the normal approximation. Tweeting is left off the figure because its tests are oversized.
+
+### Source files
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R` (first stage)</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R` and `variations.R` (first stage)</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+design_source(study, "variations.R")
+```
+
+</details>
+
+<details><summary>`network/schedules.R`</summary>
+
+```{r}
+design_source(network, "schedules.R")
+```
+
+</details>
+
+<details><summary>`network/diagnose.R` and `network/variations.R`</summary>
+
+```{r}
+design_source(network, "diagnose.R")
+design_source(network, "variations.R")
+```
+
+</details>
+
+## Study 2: LCV petition on Twitter, July 2014
+
+The same design as Study 1, run again in July 2014: the public tweet arm, two direct message arms, and a second randomization of network exposure. Three things differ. The assignment was blocked on a covariate (`r s2_desc[["n_strata"]]` strata of `r s2_desc[["strata_min"]]` to `r s2_desc[["strata_max"]]` users). The effects of the direct messages on signing are larger (`r sprintf("%.1f", 100 * s2_real$declared_estimate[s2_real$inquiry == "fol_signed" & s2_real$method == "DIM"])` points for a follower and `r sprintf("%.1f", 100 * s2_real$declared_estimate[s2_real$inquiry == "org_signed" & s2_real$method == "DIM"])` for an organizer, against `r sprintf("%.1f", 100 * s1_real$declared_estimate[s1_real$inquiry == "fol_signed" & s1_real$method == "DIM"])` and `r sprintf("%.1f", 100 * s1_real$declared_estimate[s1_real$inquiry == "org_signed" & s1_real$method == "DIM"])` in Study 1). The first stage of the network design is weaker: a user randomly exposed to a signer's tweet was `r sprintf("%.2f", s2_net_real$declared_estimate[s2_net_real$estimator == "first_stage OLS"])` more likely to be shown it than one who was not, against `r sprintf("%.2f", s1_net_real$declared_estimate[s1_net_real$estimator == "first_stage OLS"])` in Study 1. As in Study 1 the two randomizations are declared as two separate designs, and the tweet button shown to signers is not a design (see the Data strategy bullet below).
+
+### First stage: the direct messages
+
+#### Declaration
+
+```{r}
+design_source(study2)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The `r scales::label_comma()(s2_desc[["n"]])` followers of LCV's Twitter account in July 2014. Outcomes are whether the user signed the petition and whether the user tweeted the petition link, both binary. The public tweet reached everyone, but no user in the public tweet arm signed or tweeted the link (`r s2_desc[["signed_pub"]]` of `r scales::label_comma()(s2_desc[["n_pub"]])` signed), so that arm's outcomes are all zero. Covariates are account type, eigenvector centrality, number of followers, days on Twitter (missing for `r s2_desc[["days_missing"]]` accounts, flagged), all pre-treatment. The strata are a function of followers (R squared `r sprintf("%.3f", s2_desc[["followers_r2_on_strata"]])` for the number of followers on the stratum indicators) and carry no information about the outcomes beyond it: the adjusted R squared of signing on the stratum indicators is `r sprintf("%.3f", s2_desc[["signed_adj_r2_on_strata"]])`.
+- **Inquiries.** The average effect of a direct message from a "follower" and from an "organizer", each against the public tweet alone, on signing and on tweeting: four inquiries.
+- **Data strategy.** Block random assignment: complete random assignment within each of the `r s2_desc[["n_strata"]]` strata (`r s2_desc[["strata_min"]]` to `r s2_desc[["strata_max"]]` users each), at the realized arm sizes in the stratum, `r scales::label_comma()(s2_desc[["n_pub"]])` (public tweet), `r scales::label_comma()(s2_desc[["n_fol"]])` (follower), and `r scales::label_comma()(s2_desc[["n_org"]])` (organizer) in all. The inventory listed the assignment as unknown with a `strata` column. The paper and code do not say whether the strata were blocks, so the assignment procedure test decides it: arm sizes within stratum are far less dispersed than independent draws give (chi-square `r sprintf("%.1f", s2_assign$chi2)` on `r s2_assign$df` degrees of freedom, lower tail `r format(s2_assign$p_lower, digits = 2)`, against the overall shares as the designed shares), so the strata are blocks. In Study 1 the same column is not a block (the arm shares there vary across strata as independent draws would). The paper also reports a second randomization inside the direct message arms: a tweet button shown to `r s2_desc[["signers_button"]]` of the `r s2_desc[["signers_button"]] + s2_desc[["signers_no_button"]]` signers (Table 3). It is not a design here, as in Study 1: signers are a post-treatment subgroup, so its effect on their tweeting (`r s2_desc[["tweeted_button"]]` of `r s2_desc[["signers_button"]]` tweeted with the button, `r s2_desc[["tweeted_no_button"]]` of `r s2_desc[["signers_no_button"]]` without; Table 8) is a descriptive subgroup comparison, and its consequences for other users are the second-stage design below.
+- **Answer strategy.** The published estimators are Table 7's: the difference in means and OLS on the covariates, each with HC2 standard errors that ignore the strata. Lin's adjustment, the fully interacted regression on the covariates, is added, fit on the two arms each inquiry compares. The design fits all three arms in one regression for the published two.
+
+#### The real data
+
+On the real data the declared estimators reproduce Table 7 for every inquiry and both published estimators, estimate and standard error, at the printed three decimals.
+
+```{r}
+read_csv(file.path(s2_out, "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " ")) |>
+  select(Inquiry = inquiry, Estimator = method, Estimate = declared_estimate, SE = declared_se, `Published estimate` = published_estimate, `Published SE` = published_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(Estimate, SE, `Published estimate`, `Published SE`), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+#### Diagnosis
+
+The control arm's outcomes are all zero, so the ex ante models add an absolute effect (in rates, so 0.01 is one percentage point) to a column of zeros in both direct message arms and both outcomes; the hypothesized effect is the whole treated rate. Every imputed outcome is 0 or 1. The observed effects are `r sprintf("%.1f", 100 * s2_real$declared_estimate[s2_real$inquiry == "fol_signed" & s2_real$method == "DIM"])` and `r sprintf("%.1f", 100 * s2_real$declared_estimate[s2_real$inquiry == "org_signed" & s2_real$method == "DIM"])` points on signing and `r sprintf("%.1f", 100 * s2_real$declared_estimate[s2_real$inquiry == "fol_tweeted" & s2_real$method == "DIM"])` and `r sprintf("%.1f", 100 * s2_real$declared_estimate[s2_real$inquiry == "org_tweeted" & s2_real$method == "DIM"])` points on tweeting. In the figure each panel is an inquiry and each line an estimator.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power by ex ante effect. One panel per inquiry; the lines are the three estimators (DIM, OLS, and Lin). Dotted lines mark 0.05 and 0.8."
+power_plot(study2, x = "effect", x_label = "Effect of a direct message (rate)")
+```
+
+Every effect on the grid at one point or above has power `r s2_range(s2_diag$power[str_detect(s2_diag$design, "^Ex ante, effect = 0.0[1-4]")])`, because the control arm is a known zero. Size holds under the sharp null (rejection rates `r s2_range(s2_diag$power[s2_diag$design == "Sharp null"])`, from 500 simulations) and coverage is `r s2_range(s2_diag$coverage[s2_ex_post])` under every ex post model. The three estimators agree in the SD of the estimates to within `r sprintf("%.0f", 100 * max(s2_diag |> filter(design == "Sharp null") |> summarize(r = max(sd_estimate) / min(sd_estimate) - 1, .by = inquiry) |> pull(r)))` percent, so adjustment buys nothing: the covariates barely predict signing (adjusted R squared `r sprintf("%.3f", s2_desc[["signed_adj_r2_on_covariates"]])`). The standard errors ignore the strata, which are blocks on followers; they are conservative to the extent that followers predict the outcome, and they do not.
+
+Every estimator here relies only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+The imputed potential outcomes match the observed ones. Across the three ex post models the smallest ratio of imputed to observed SD is `r sprintf("%.2f", min(s2_fidelity$sd_ratio, na.rm = TRUE))`, and the imputed share of ones is within `r sprintf("%.3f", max(abs(s2_fidelity$imputed_mean - s2_fidelity$observed_mean)))` of the observed share in every arm. The public tweet arm is a constant zero, so its SD ratio is undefined. `r if (sum(s2_support$off_support) == 0) "No potential outcome in any model is off its support (0 or 1)." else "Some potential outcomes are off their support."`
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+po_plot(study2, control = "signed_Z_pub", treated = "signed_Z_fol", axis_label = "Signed", jitter = 0.04, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+ex_post_plot(study2)
+```
+
+```{r}
+diagnosand_table(study2, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study2, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study2)
+```
+
+</details>
+
+#### Redesign
+
+How many users would a future direct message trial need? The variations hold three ex ante models fixed (no effect, and effects of 1 and 2 points on both outcomes) and the rho = 0 copula, which checks standard errors and coverage: both estimators rely only on random assignment, so no held model makes either fail. They vary the number of users and the share assigned to the public tweet, with the remainder split evenly between the two message arms. Each estimator is fit on the two arms its inquiry compares. Users are resampled with replacement from the completed schedule, strata and all, so the realized sample is treated as the population. The assignment in every variation is block random assignment within stratum at the arm shares, the closest to the as-run assignment (fixed realized sizes per stratum) that is defined for any N; the as-run assignment is an untested variation. Blocking itself is not varied: the strata and the covariates predict nothing about signing. In the power figure each line is one of the two estimators.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power by number of users (log scale), public tweet share 0.411. One panel per inquiry; the lines are the two estimators (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s2_variations |>
+  filter(str_detect(model, "^Ex ante, effect = 0.01"), control_share > 0.4, str_detect(inquiry, "signed|tweeted")) |>
+  mutate(inquiry = str_replace_all(str_remove(inquiry, "^ATE_"), "_", " "))
+variations_plot(gg_df, cols = "inquiry", x_label = "Users", base_size = 10)
+```
+
+A one point effect on either outcome reaches power 0.8 at about `r scales::label_comma()(s2_first_pass)` users in a design with the as-run allocation (power `r s2_power_range(s2_first_pass)` at `r scales::label_comma()(s2_first_pass)` and `r s2_power_range(1500)` at 1,500). Moving users out of the public tweet arm helps: at 8,507 users the SD of the estimates falls from `r sprintf("%.4f", min(s2_mde$sd_estimate[s2_mde$n == 8507]))` to `r sprintf("%.4f", max(s2_mde$sd_estimate[s2_mde$n == 8507]))` at the as-run share (0.411 in the public tweet arm) to `r sprintf("%.4f", s2_mde_share$low / 2.8)` to `r sprintf("%.4f", s2_mde_share$high / 2.8)` at a share of 0.2, because the control arm's outcomes are a known zero and cost nothing in variance. Lin's adjustment matches the difference in means everywhere, and coverage is `r sprintf("%.2f", min(s2_variations$coverage[str_detect(s2_variations$model, "Copula")]))` or better under the copula.
+
+<details><summary>All variations</summary>
+
+```{r}
+s2_variations |>
+  mutate(inquiry = str_replace_all(str_remove(inquiry, "^ATE_"), "_", " "), model = str_remove(model, ", slope = 0")) |>
+  arrange(inquiry, model, method, n, control_share) |>
+  select(Inquiry = inquiry, Model = model, Users = n, `Public tweet share` = control_share, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE, `Public tweet share`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Users) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+#### Lessons for the next experiment
+
+A direct message trial is cheap to power because the public tweet arm is a known zero: its outcomes cost nothing in variance. With the as-run 8,507 users and 0.411 of them in the public tweet arm, the difference in means detects an effect of a direct message of `r s2_mde_range("Signing", 8507)` percentage points on signing and `r s2_mde_range("Tweeting", 8507)` on tweeting, with power 0.8. Moving the public tweet share to 0.2 lowers those to `r sprintf("%.2f", 100 * s2_mde_share$low)` to `r sprintf("%.2f", 100 * s2_mde_share$high)`. For an effect of one percentage point on either outcome at the as-run allocation, simulated power is `r s2_power_range(1500)` at 1,500 users and first passes 0.8 at `r scales::label_comma()(s2_first_pass)`, the next size simulated after 1,500 (`r s2_power_range(s2_first_pass)`).
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| message: false
+#| fig-cap: "The smallest effect of a direct message detected with power 0.8 by the difference in means, in percentage points, by number of users (log scale), at the as-run public tweet share of 0.411. One line per inquiry: a message from a follower and from an organizer, on signing and on tweeting. The dotted line marks the design as run."
+gg_df <- s2_mde
+mde_plot(gg_df, as_run = 8507, x_label = "Users", y_label = "Minimum detectable effect (percentage points)") +
+  scale_y_continuous(limits = c(0, NA), labels = scales::label_number(scale = 100))
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05) under the ex ante model with a one point effect. The standard deviation depends on the effect, because the outcomes are binary and the control arm is zero, so the figure holds the model fixed at the one point effect the page's sample sizes use. The simulated power is higher than the approximation where events are few: with a one point effect on signing, power is `r sprintf("%.2f", s2_check_value(1500, "power"))` at 1,500 users against `r sprintf("%.2f", s2_check_value(1500, "power_at_effect"))` from the normal approximation, and `r sprintf("%.2f", s2_check_value(2000, "power"))` at 2,000 users against `r sprintf("%.2f", s2_check_value(2000, "power_at_effect"))` (the minimum detectable effect there is `r sprintf("%.4f", s2_check_value(2000, "mde"))`, a little above one point). The minimum detectable effects are therefore conservative.
+
+The recommendation: plan on `r scales::label_comma()(s2_first_pass)` users for a one point effect at the as-run allocation, and put fewer of them in the public tweet arm. The recommendation depends on the ex ante models, whose control outcomes are all zero; a future trial with a control arm that has a nonzero baseline would not get this allocation gain.
+
+### Second stage: exposure through the network
+
+#### Declaration
+
+```{r}
+design_source(network2)
+```
+
+- **Model.** The `r scales::label_comma()(s2_desc[["network_n"]])` users (`r s2_desc[["network_pub"]]` from the public tweet arm, `r s2_desc[["network_fol"]]` follower, `r s2_desc[["network_org"]]` organizer) who follow at least one petition signer but not all of them, so that whether a followed signer was shown the tweet button was random for them with a probability strictly between 0 and 1; the other `r scales::label_comma()(s2_desc[["no_exposure_probability"]])` users have no exposure probability and are not in the sample. For each user the model holds three potential outcomes of the randomized exposure Z: whether the user was actually shown a tweet (compliance), whether the user signed, and whether the user tweeted. Compliance is post-treatment, so it is filled in as a potential outcome of Z exactly as the outcomes are, and is not a mediator of anything. It is two-sided in the data: `r s2_desc[["unexposed_shown"]]` of `r s2_desc[["network_unexposed"]]` unexposed users were shown a tweet anyway, and `r s2_desc[["exposed_not_shown"]]` of `r s2_desc[["network_exposed"]]` exposed users were not. The compliance schedule is one fixed draw (the rho = 1 copula for actual exposure, with the probability of exposure among its covariates) shared by every model, so the first stage is the data's, near `r sprintf("%.2f", s2_net_real$declared_estimate[s2_net_real$estimator == "first_stage OLS"])`, rather than zero under the sharp null, which would leave the CACE 0 / 0. The ex post and ex ante models vary only the outcomes' potential outcomes. Only `r s2_desc[["network_signed"]]` of these users signed and `r s2_desc[["network_tweeted"]]` tweeted.
+- **Inquiries.** The first stage (the effect of Z on actual exposure); the intent-to-treat effect (ITT) of Z on signing and on tweeting; and the complier effect (CACE) on each outcome, declared separately from the ITT as the ITT divided by the first stage. The CACE equals the average effect of being shown a tweet on those whose exposure Z moves only if Z reaches the outcome through actual exposure (exclusion) and never lowers it (monotonicity). The models fill in potential outcomes of Z and do not restrict who is affected, so the declared CACE is the Wald ratio, which is what the paper's instrumental variables estimator targets.
+- **Data strategy.** Independent assignment at each user's own exposure probability (`prob_1`, between `r sprintf("%.2f", s2_desc[["prob_min"]])` and `r sprintf("%.4f", s2_desc[["prob_max"]])`), with an inverse probability weight for the realized exposure (at most `r sprintf("%.0f", s2_desc[["ipw_max"]])` in the data). The declaration treats exposures as independent across users. In the field they share signers, so the true assignment is clustered by signer; the declaration ignores that dependence, and its standard errors inherit the independence assumption. `r s2_desc[["prob_above_99"]]` users have a probability above 0.99, so a simulated draw that leaves one of them unexposed carries a weight above 100. The tweet button's assignment among signers (the first-stage design's Data strategy bullet) is what generates these probabilities; it is not redrawn here.
+- **Answer strategy.** All estimators are weighted by the inverse probability of exposure with HC2 standard errors. The published estimators are Table 9's: the difference in means for the first stage and the ITTs, and `iv_robust()` of the outcome on actual exposure instrumented by Z for the CACEs. Lin's adjustment (ITT) and the covariate-adjusted IV are added; the covariates include the probability of exposure, own first-stage arm, and the account covariates.
+
+#### The real data
+
+The declared estimators reproduce Table 9, estimates and standard errors, at the printed precision. The paper's estimates are small and imprecise except for the first stage: the first stage is `r sprintf("%.2f", s2_net_real$declared_estimate[s2_net_real$estimator == "first_stage OLS"])` (SE `r sprintf("%.3f", s2_net_real$declared_se[s2_net_real$estimator == "first_stage OLS"])`), the ITT on signing is `r sprintf("%.3f", s2_net_real$declared_estimate[s2_net_real$estimator == "ITT_signed DIM"])` (SE `r sprintf("%.3f", s2_net_real$declared_se[s2_net_real$estimator == "ITT_signed DIM"])`), and the IV estimate is `r sprintf("%.3f", s2_net_real$declared_estimate[s2_net_real$estimator == "CACE_signed IV"])` (SE `r sprintf("%.3f", s2_net_real$declared_se[s2_net_real$estimator == "CACE_signed IV"])`).
+
+```{r}
+s2_net_real |>
+  mutate(estimator = str_replace_all(estimator, "_", " ")) |>
+  select(Estimator = estimator, Estimate = declared_estimate, SE = declared_se, `Published estimate` = published_estimate, `Published SE` = published_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(Estimate, SE, `Published estimate`, `Published SE`), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+#### Diagnosis
+
+Ex ante effects are additive effects of exposure on both outcomes (the ITT); the CACE is that effect over the first stage, so an ITT of 0.01 is a CACE of `r sprintf("%.3f", 0.01 / s2_net_real$declared_estimate[s2_net_real$estimator == "first_stage OLS"])`. In the figure each panel is an inquiry and each line an estimator.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power by ex ante ITT. One panel per inquiry; the lines are its two estimators (DIM and Lin for the ITT, IV and IV adjusted for the CACE). Dotted lines mark 0.05 and 0.8."
+power_plot(network2, x = "effect", x_label = "Effect of exposure on the outcome (ITT, rate)", inquiries = c("ITT_signed", "ITT_tweeted", "CACE_signed", "CACE_tweeted"))
+```
+
+With `r scales::label_comma()(s2_desc[["network_n"]])` users the design has power `r s2_npw("0.01", c("ITT_signed", "CACE_signed"))` for a one point ITT on signing and `r s2_npw("0.02", c("ITT_signed", "CACE_signed"))` for a two point ITT (the rows the figure plots, from the diagnosis of the real sample). Even a four point ITT has power only `r s2_npw("0.04", c("ITT_signed", "CACE_signed"))`, below the near 1 of Study 1, because the inverse probability weights make the estimates heavy tailed. The unadjusted IV estimator has less power than the ITT it scales (`r sprintf("%.2f", s2_nd("Ex ante, effect = 0.01, slope = 0", "CACE_signed IV", "power"))` against `r sprintf("%.2f", s2_nd("Ex ante, effect = 0.01, slope = 0", "ITT_signed DIM", "power"))` at one point), and the covariate-adjusted IV estimator recovers most of the gap (`r sprintf("%.2f", s2_nd("Ex ante, effect = 0.01, slope = 0", "CACE_signed IV adjusted", "power"))`). Size holds for signing (rejection rates `r s2_range(s2_net_diag$power[s2_net_diag$design == "Sharp null" & s2_net_diag$estimator %in% c("ITT_signed DIM", "ITT_signed Lin", "CACE_signed IV", "CACE_signed IV adjusted")])` under the sharp null) but not for tweeting: only `r s2_desc[["network_tweeted"]]` of these users tweeted, and the tweeting tests reject `r s2_range(s2_net_diag$power[s2_net_diag$design == "Sharp null" & str_detect(s2_net_diag$estimator, "tweeted")])` of the time under the sharp null with coverage `r s2_range(s2_net_diag$coverage[s2_net_diag$design == "Sharp null" & str_detect(s2_net_diag$estimator, "tweeted")])`. The tweeting rows are therefore indicative only. The first stage has a different failure: its coverage is `r s2_range(s2_net_diag$coverage[s2_net_diag$inquiry == "first_stage"])` under every model, though its power is near 1. Under the sharp null the SD of the first stage estimates is `r sprintf("%.3f", s2_nd("Sharp null", "first_stage OLS", "sd_estimate"))`, against a published standard error of `r sprintf("%.3f", s2_net_real$declared_se[s2_net_real$estimator == "first_stage OLS"])`. The extreme weights are the cause: `r s2_desc[["prob_above_99"]]` users have an exposure probability above 0.99, and a draw that leaves one of them unexposed gives that user a weight above 100, variation that the HC2 standard error misses. Leaving those users out (`trim_check.R`, `r scales::label_comma()(s2_trim$sims[1])` simulations per cell) raises the first stage's coverage under the sharp null from `r sprintf("%.2f", s2_tr("first_stage OLS", 1, "coverage", "Sharp null"))` to `r sprintf("%.2f", s2_tr("first_stage OLS", 0.99, "coverage", "Sharp null"))`, halves the SD of its estimates (`r sprintf("%.3f", s2_tr("first_stage OLS", 1, "sd_estimate", "Sharp null"))` to `r sprintf("%.3f", s2_tr("first_stage OLS", 0.99, "sd_estimate", "Sharp null"))`), and barely moves the estimand (`r sprintf("%.3f", s2_tr("first_stage OLS", 1, "mean_estimand", "Sharp null"))` to `r sprintf("%.3f", s2_tr("first_stage OLS", 0.99, "mean_estimand", "Sharp null"))`). It does not repair the tweeting tests, which still reject `r sprintf("%.2f", s2_tr("ITT_tweeted DIM", 0.99, "power", "Sharp null"))` of the time under the sharp null. The ITT and CACE estimators for signing do not inherit the problem (coverage `r s2_range(s2_net_diag$coverage[s2_net_diag$design == "Sharp null" & s2_net_diag$estimator %in% c("ITT_signed DIM", "ITT_signed Lin", "CACE_signed IV", "CACE_signed IV adjusted")])` under the sharp null).
+
+The estimators rely only on random assignment at known exposure probabilities, so the ex post models confirm unbiasedness and check the standard errors; the failures, the first stage's undercoverage and the oversized tweeting tests, are reported above. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+po_plot(network2, control = "signed_Z_unexposed", treated = "signed_Z_exposed", axis_label = "Signed", jitter = 0.04, ncol = 3)
+```
+
+The imputed potential outcomes match the observed ones for compliance and on average for signing and tweeting: the imputed share of ones is within `r sprintf("%.3f", max(abs(s2_net_fidelity$imputed_mean - s2_net_fidelity$observed_mean)))` of the weighted observed share in every arm. The SD ratio is a ratio of two noisy counts, since `r s2_desc[["network_signed"]]` of these users signed and `r s2_desc[["network_tweeted"]]` tweeted; the smallest is `r sprintf("%.2f", min(s2_net_fidelity$sd_ratio, na.rm = TRUE))` (`r s2_net_fidelity$outcome[which.min(s2_net_fidelity$sd_ratio)]` in the `r s2_net_fidelity$arm[which.min(s2_net_fidelity$sd_ratio)]` arm under `r s2_net_fidelity$model[which.min(s2_net_fidelity$sd_ratio)]`) and the largest is `r sprintf("%.2f", max(s2_net_fidelity$sd_ratio, na.rm = TRUE))`. `r if (sum(read_csv(file.path("studies", network2, "output", "support_check.csv"), show_col_types = FALSE)$off_support) == 0) "No potential outcome in any model is off its support (0 or 1)." else "Some potential outcomes are off their support."`
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+ex_post_plot(network2, inquiries = c("ITT_signed", "ITT_tweeted", "CACE_signed", "CACE_tweeted"))
+```
+
+```{r}
+diagnosand_table(network2, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(network2, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(network2)
+```
+
+</details>
+
+#### Redesign
+
+How many users would a future network exposure experiment need? The variations hold three ex ante models fixed (no effect, and ITT effects of 1 and 2 points on both outcomes) and the rho = 0 copula for standard errors and coverage, and vary the number of users from `r scales::label_comma()(min(s2_net_variations$n))` to `r scales::label_comma()(max(s2_net_variations$n))`, resampling users with replacement together with their exposure probabilities and weights. The share exposed is not a design choice (it follows from who follows whom) and blocking has no analogue, so neither is varied; both are untested. The comparison is between each unadjusted estimator and its covariate-adjusted version, for the ITT and for the CACE, and the lines in the power figure are these estimators.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power by number of users (log scale), ITT of 0.01 on the outcomes (CACE of about 0.03). Columns are the outcome and rows the estimand; the lines are the estimators (DIM and Lin for the ITT, IV and IV adjusted for the CACE). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s2_net_variations |>
+  filter(str_detect(model, "^Ex ante, effect = 0.01"), !is.na(method), method %in% c("DIM", "Lin", "IV", "IV adjusted")) |>
+  mutate(
+    family = str_extract(inquiry, "^[A-Z]+"),
+    outcome = str_extract(inquiry, "signed|tweeted"),
+    inquiry = str_replace_all(inquiry, "_", " ")
+  )
+variations_plot(gg_df, cols = "outcome", rows = "family", x_label = "Users", base_size = 10)
+```
+
+An ITT of one point on signing first reaches power 0.8 at `r scales::label_comma()(s2_nfirst("ITT_signed", "DIM"))` users with the difference in means (`r sprintf("%.2f", s2_nv("ITT_signed", "DIM", s2_nfirst("ITT_signed", "DIM")))`), about twice the study's `r scales::label_comma()(s2_desc[["network_n"]])`. Adjustment does not move the ITT (the SD of the estimates under Lin is within `r sprintf("%.0f", 100 * max(abs(s2_net_variations$sd_estimate[s2_net_variations$model == s2_net_ante & s2_net_variations$method == "Lin" & s2_net_variations$inquiry == "ITT_signed"] / s2_net_variations$sd_estimate[s2_net_variations$model == s2_net_ante & s2_net_variations$method == "DIM" & s2_net_variations$inquiry == "ITT_signed"] - 1)))` percent of the difference in means at every size) but it moves the CACE a great deal: the SD of the unadjusted IV estimate is `r sprintf("%.3f", s2_nv("CACE_signed", "IV", 1975, "sd_estimate"))` at `r scales::label_comma()(1975)` users against `r sprintf("%.3f", s2_nv("CACE_signed", "IV adjusted", 1975, "sd_estimate"))` for the adjusted one, and at 8,000 users `r sprintf("%.4f", s2_nv("CACE_signed", "IV", 8000, "sd_estimate"))` against `r sprintf("%.4f", s2_nv("CACE_signed", "IV adjusted", 8000, "sd_estimate"))`, because the exposure probability and arm predict who is shown a tweet and so stabilize the weak first stage. The adjusted IV estimator first reaches power 0.8 at `r scales::label_comma()(s2_nfirst("CACE_signed", "IV adjusted"))` users (`r sprintf("%.2f", s2_nv("CACE_signed", "IV adjusted", s2_nfirst("CACE_signed", "IV adjusted")))`), the unadjusted one at `r scales::label_comma()(s2_nfirst("CACE_signed", "IV"))` (`r sprintf("%.2f", s2_nv("CACE_signed", "IV", s2_nfirst("CACE_signed", "IV")))`). Trimming does the same work as adjustment. At the as-run size and a one point ITT, leaving out the users with exposure probabilities above 0.99 takes the SD of the unadjusted IV estimate from `r sprintf("%.3f", s2_tr("CACE_signed IV", 1, "sd_estimate"))` to `r sprintf("%.3f", s2_tr("CACE_signed IV", 0.99, "sd_estimate"))`, the same as the adjusted one's on the trimmed sample (`r sprintf("%.3f", s2_tr("CACE_signed IV adjusted", 0.99, "sd_estimate"))`), because a few draws with a first stage near zero no longer occur. It leaves the power of the ITT on signing about where it was (`r sprintf("%.2f", s2_tr("ITT_signed DIM", 1, "power"))` to `r sprintf("%.2f", s2_tr("ITT_signed DIM", 0.99, "power"))`). A stricter cut at 0.95 drops `r s2_tr("ITT_signed DIM", 1, "users") - s2_tr("ITT_signed DIM", 0.95, "users")` users and lowers that power to `r sprintf("%.2f", s2_tr("ITT_signed DIM", 0.95, "power"))`. Trimming was simulated at the as-run size only. Tweeting is oversized at these event rates (rejection `r s2_range(s2_net_variations$power[s2_net_variations$model == "Ex ante, effect = 0, slope = 0" & s2_net_variations$n == max(s2_net_variations$n) & str_detect(s2_net_variations$inquiry, "tweeted") & !is.na(s2_net_variations$method)])` under no effect at `r scales::label_comma()(max(s2_net_variations$n))` users), so its power figures are optimistic.
+
+<details><summary>All variations</summary>
+
+```{r}
+s2_net_variations |>
+  filter(!is.na(method)) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), model = str_remove(model, ", slope = 0")) |>
+  arrange(inquiry, model, method, n) |>
+  select(Inquiry = inquiry, Model = model, Users = n, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Users) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+#### Lessons for the next experiment
+
+The size of the next network experiment depends on the estimand and on the estimator. With the `r scales::label_comma()(s2_desc[["network_n"]])` users as run, the intent-to-treat effect of exposure on signing has a minimum detectable effect of `r s2_net_mde_at("ITT", 1975)` percentage points, and the complier effect (adjusted IV) `r s2_net_mde_at("CACE", 1975)`: the complier effect is the larger because the intent-to-treat effect is divided by a first stage near `r sprintf("%.2f", s2_net_real$declared_estimate[s2_net_real$estimator == "first_stage OLS"])`. The unadjusted IV estimate has a minimum detectable effect of `r sprintf("%.0f", 100 * 2.8 * s2_nv("CACE_signed", "IV", 1975, "sd_estimate"))` points at this size (the SD of its estimates is `r sprintf("%.3f", s2_nv("CACE_signed", "IV", 1975, "sd_estimate"))`), which is no information. For an intent-to-treat effect of 1 point on signing, simulated power is `r s2_net_power("ITT", 1975)` at `r scales::label_comma()(1975)` users, and it first passes 0.8 at `r scales::label_comma()(s2_net_first_pass("ITT"))` (`r s2_net_power("ITT", s2_net_first_pass("ITT"))`). The same exposure effect as a complier effect of `r sprintf("%.1f", 100 * 0.01 / s2_net_real$declared_estimate[s2_net_real$estimator == "first_stage OLS"])` points first passes 0.8 at `r scales::label_comma()(s2_nfirst("CACE_signed", "IV adjusted"))` users with the adjusted IV estimator (`r sprintf("%.2f", s2_nv("CACE_signed", "IV adjusted", s2_nfirst("CACE_signed", "IV adjusted")))`) and at `r scales::label_comma()(s2_nfirst("CACE_signed", "IV"))` with the unadjusted one. Tweeting looks easier (power `r sprintf("%.2f", s2_nv("ITT_tweeted", "DIM", s2_nfirst("ITT_tweeted", "DIM")))` for a one point effect at `r scales::label_comma()(s2_nfirst("ITT_tweeted", "DIM"))` users, the first simulated size above 0.8) but its tests are oversized at this event rate, so that figure is optimistic. The recommendation: plan on `r scales::label_comma()(s2_net_first_pass("ITT"))` users for a one point exposure effect on signing, and decide before the experiment to leave out users whose exposure probability is above 0.99. Trimming makes the first stage's standard error right and stabilizes the IV estimator, at the cost of an inquiry about the remaining users (`r scales::label_comma()(s2_tr("ITT_signed DIM", 0.99, "users"))` of `r scales::label_comma()(s2_tr("ITT_signed DIM", 1, "users"))` here). Without trimming, estimate the complier effect with the covariate-adjusted IV estimator. The recommended size depends on the ex ante models, whose control outcomes follow the observed rate of signing among unexposed users.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| message: false
+#| fig-cap: "The smallest effect of exposure on signing detected with power 0.8, in percentage points, by number of users (log scale): the intent-to-treat effect (difference in means) and the complier effect (covariate-adjusted instrumental variables). The dotted line marks the design as run."
+gg_df <- s2_net_mde
+mde_plot(gg_df, as_run = 1975, x_label = "Users", y_label = "Minimum detectable effect (percentage points)") +
+  scale_y_continuous(limits = c(0, NA), labels = scales::label_number(scale = 100))
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05) under the ex ante model with a one point intent-to-treat effect. The simulated power is lower than the approximation, which is consistent with estimates that are not normal at this sample size: an intent-to-treat effect of `r sprintf("%.4f", s2_net_check$mean_estimand)` on signing (against a minimum detectable effect of `r sprintf("%.4f", s2_net_check$mde)` at the one point model) is detected with power `r sprintf("%.2f", s2_net_check$power)` at `r scales::label_comma()(1975)` users, against `r sprintf("%.2f", s2_net_check$power_at_effect)` from the normal approximation. Tweeting is left off the figure because its tests are oversized.
+
+### Source files
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study2, "data.R")
+```
+
+</details>
+
+<details><summary>`checks.R`</summary>
+
+```{r}
+design_source(study2, "checks.R")
+```
+
+</details>
+
+<details><summary>`schedules.R` (first stage)</summary>
+
+```{r}
+design_source(study2, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R` and `variations.R` (first stage)</summary>
+
+```{r}
+design_source(study2, "diagnose.R")
+design_source(study2, "variations.R")
+```
+
+</details>
+
+<details><summary>`network/schedules.R`</summary>
+
+```{r}
+design_source(network2, "schedules.R")
+```
+
+</details>
+
+<details><summary>`network/diagnose.R`, `network/trim_check.R`, and `network/variations.R`</summary>
+
+```{r}
+design_source(network2, "diagnose.R")
+design_source(network2, "trim_check.R")
+design_source(network2, "variations.R")
+```
+
+</details>

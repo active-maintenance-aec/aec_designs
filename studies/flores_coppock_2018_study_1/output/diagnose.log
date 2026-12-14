@@ -1,0 +1,1065 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+
+Attaching package: ‘rlang’
+
+The following objects are masked from ‘package:purrr’:
+
+    flatten, flatten_chr, flatten_dbl, flatten_int, flatten_lgl,
+    flatten_raw, invoke, splice
+
+# A tibble: 322 × 13
+    design                               inquiry               
+    <chr>                                <chr>                 
+  1 Constant, observed DIM               ad_cares              
+  2 Constant, observed DIM               ad_cares              
+  3 Constant, observed DIM               ad_cares              
+  4 Constant, observed DIM               ad_confidence         
+  5 Constant, observed DIM               ad_confidence         
+  6 Constant, observed DIM               ad_confidence         
+  7 Constant, observed DIM               ad_general            
+  8 Constant, observed DIM               ad_general            
+  9 Constant, observed DIM               ad_general            
+ 10 Constant, observed DIM               ad_like               
+ 11 Constant, observed DIM               ad_like               
+ 12 Constant, observed DIM               ad_like               
+ 13 Constant, observed DIM               interaction_cares     
+ 14 Constant, observed DIM               interaction_cares     
+ 15 Constant, observed DIM               interaction_confidence
+ 16 Constant, observed DIM               interaction_confidence
+ 17 Constant, observed DIM               interaction_general   
+ 18 Constant, observed DIM               interaction_general   
+ 19 Constant, observed DIM               interaction_like      
+ 20 Constant, observed DIM               interaction_like      
+ 21 Constant, observed DIM               survey_linked_fate    
+ 22 Constant, observed DIM               survey_linked_fate    
+ 23 Constant, observed DIM               survey_linked_fate    
+ 24 Copula OLS, rho = 0                  ad_cares              
+ 25 Copula OLS, rho = 0                  ad_cares              
+ 26 Copula OLS, rho = 0                  ad_cares              
+ 27 Copula OLS, rho = 0                  ad_confidence         
+ 28 Copula OLS, rho = 0                  ad_confidence         
+ 29 Copula OLS, rho = 0                  ad_confidence         
+ 30 Copula OLS, rho = 0                  ad_general            
+ 31 Copula OLS, rho = 0                  ad_general            
+ 32 Copula OLS, rho = 0                  ad_general            
+ 33 Copula OLS, rho = 0                  ad_like               
+ 34 Copula OLS, rho = 0                  ad_like               
+ 35 Copula OLS, rho = 0                  ad_like               
+ 36 Copula OLS, rho = 0                  interaction_cares     
+ 37 Copula OLS, rho = 0                  interaction_cares     
+ 38 Copula OLS, rho = 0                  interaction_confidence
+ 39 Copula OLS, rho = 0                  interaction_confidence
+ 40 Copula OLS, rho = 0                  interaction_general   
+ 41 Copula OLS, rho = 0                  interaction_general   
+ 42 Copula OLS, rho = 0                  interaction_like      
+ 43 Copula OLS, rho = 0                  interaction_like      
+ 44 Copula OLS, rho = 0                  survey_linked_fate    
+ 45 Copula OLS, rho = 0                  survey_linked_fate    
+ 46 Copula OLS, rho = 0                  survey_linked_fate    
+ 47 Copula OLS, rho = 1                  ad_cares              
+ 48 Copula OLS, rho = 1                  ad_cares              
+ 49 Copula OLS, rho = 1                  ad_cares              
+ 50 Copula OLS, rho = 1                  ad_confidence         
+ 51 Copula OLS, rho = 1                  ad_confidence         
+ 52 Copula OLS, rho = 1                  ad_confidence         
+ 53 Copula OLS, rho = 1                  ad_general            
+ 54 Copula OLS, rho = 1                  ad_general            
+ 55 Copula OLS, rho = 1                  ad_general            
+ 56 Copula OLS, rho = 1                  ad_like               
+ 57 Copula OLS, rho = 1                  ad_like               
+ 58 Copula OLS, rho = 1                  ad_like               
+ 59 Copula OLS, rho = 1                  interaction_cares     
+ 60 Copula OLS, rho = 1                  interaction_cares     
+ 61 Copula OLS, rho = 1                  interaction_confidence
+ 62 Copula OLS, rho = 1                  interaction_confidence
+ 63 Copula OLS, rho = 1                  interaction_general   
+ 64 Copula OLS, rho = 1                  interaction_general   
+ 65 Copula OLS, rho = 1                  interaction_like      
+ 66 Copula OLS, rho = 1                  interaction_like      
+ 67 Copula OLS, rho = 1                  survey_linked_fate    
+ 68 Copula OLS, rho = 1                  survey_linked_fate    
+ 69 Copula OLS, rho = 1                  survey_linked_fate    
+ 70 Ex ante, effect = 0, slope = 0       ad_cares              
+ 71 Ex ante, effect = 0, slope = 0       ad_cares              
+ 72 Ex ante, effect = 0, slope = 0       ad_cares              
+ 73 Ex ante, effect = 0, slope = 0       ad_confidence         
+ 74 Ex ante, effect = 0, slope = 0       ad_confidence         
+ 75 Ex ante, effect = 0, slope = 0       ad_confidence         
+ 76 Ex ante, effect = 0, slope = 0       ad_general            
+ 77 Ex ante, effect = 0, slope = 0       ad_general            
+ 78 Ex ante, effect = 0, slope = 0       ad_general            
+ 79 Ex ante, effect = 0, slope = 0       ad_like               
+ 80 Ex ante, effect = 0, slope = 0       ad_like               
+ 81 Ex ante, effect = 0, slope = 0       ad_like               
+ 82 Ex ante, effect = 0, slope = 0       interaction_cares     
+ 83 Ex ante, effect = 0, slope = 0       interaction_cares     
+ 84 Ex ante, effect = 0, slope = 0       interaction_confidence
+ 85 Ex ante, effect = 0, slope = 0       interaction_confidence
+ 86 Ex ante, effect = 0, slope = 0       interaction_general   
+ 87 Ex ante, effect = 0, slope = 0       interaction_general   
+ 88 Ex ante, effect = 0, slope = 0       interaction_like      
+ 89 Ex ante, effect = 0, slope = 0       interaction_like      
+ 90 Ex ante, effect = 0, slope = 0       survey_linked_fate    
+ 91 Ex ante, effect = 0, slope = 0       survey_linked_fate    
+ 92 Ex ante, effect = 0, slope = 0       survey_linked_fate    
+ 93 Ex ante, effect = 0.05, slope = 0    ad_cares              
+ 94 Ex ante, effect = 0.05, slope = 0    ad_cares              
+ 95 Ex ante, effect = 0.05, slope = 0    ad_cares              
+ 96 Ex ante, effect = 0.05, slope = 0    ad_confidence         
+ 97 Ex ante, effect = 0.05, slope = 0    ad_confidence         
+ 98 Ex ante, effect = 0.05, slope = 0    ad_confidence         
+ 99 Ex ante, effect = 0.05, slope = 0    ad_general            
+100 Ex ante, effect = 0.05, slope = 0    ad_general            
+101 Ex ante, effect = 0.05, slope = 0    ad_general            
+102 Ex ante, effect = 0.05, slope = 0    ad_like               
+103 Ex ante, effect = 0.05, slope = 0    ad_like               
+104 Ex ante, effect = 0.05, slope = 0    ad_like               
+105 Ex ante, effect = 0.05, slope = 0    interaction_cares     
+106 Ex ante, effect = 0.05, slope = 0    interaction_cares     
+107 Ex ante, effect = 0.05, slope = 0    interaction_confidence
+108 Ex ante, effect = 0.05, slope = 0    interaction_confidence
+109 Ex ante, effect = 0.05, slope = 0    interaction_general   
+110 Ex ante, effect = 0.05, slope = 0    interaction_general   
+111 Ex ante, effect = 0.05, slope = 0    interaction_like      
+112 Ex ante, effect = 0.05, slope = 0    interaction_like      
+113 Ex ante, effect = 0.05, slope = 0    survey_linked_fate    
+114 Ex ante, effect = 0.05, slope = 0    survey_linked_fate    
+115 Ex ante, effect = 0.05, slope = 0    survey_linked_fate    
+116 Ex ante, effect = 0.1, slope = 0     ad_cares              
+117 Ex ante, effect = 0.1, slope = 0     ad_cares              
+118 Ex ante, effect = 0.1, slope = 0     ad_cares              
+119 Ex ante, effect = 0.1, slope = 0     ad_confidence         
+120 Ex ante, effect = 0.1, slope = 0     ad_confidence         
+121 Ex ante, effect = 0.1, slope = 0     ad_confidence         
+122 Ex ante, effect = 0.1, slope = 0     ad_general            
+123 Ex ante, effect = 0.1, slope = 0     ad_general            
+124 Ex ante, effect = 0.1, slope = 0     ad_general            
+125 Ex ante, effect = 0.1, slope = 0     ad_like               
+126 Ex ante, effect = 0.1, slope = 0     ad_like               
+127 Ex ante, effect = 0.1, slope = 0     ad_like               
+128 Ex ante, effect = 0.1, slope = 0     interaction_cares     
+129 Ex ante, effect = 0.1, slope = 0     interaction_cares     
+130 Ex ante, effect = 0.1, slope = 0     interaction_confidence
+131 Ex ante, effect = 0.1, slope = 0     interaction_confidence
+132 Ex ante, effect = 0.1, slope = 0     interaction_general   
+133 Ex ante, effect = 0.1, slope = 0     interaction_general   
+134 Ex ante, effect = 0.1, slope = 0     interaction_like      
+135 Ex ante, effect = 0.1, slope = 0     interaction_like      
+136 Ex ante, effect = 0.1, slope = 0     survey_linked_fate    
+137 Ex ante, effect = 0.1, slope = 0     survey_linked_fate    
+138 Ex ante, effect = 0.1, slope = 0     survey_linked_fate    
+139 Ex ante, effect = 0.15, slope = 0    ad_cares              
+140 Ex ante, effect = 0.15, slope = 0    ad_cares              
+141 Ex ante, effect = 0.15, slope = 0    ad_cares              
+142 Ex ante, effect = 0.15, slope = 0    ad_confidence         
+143 Ex ante, effect = 0.15, slope = 0    ad_confidence         
+144 Ex ante, effect = 0.15, slope = 0    ad_confidence         
+145 Ex ante, effect = 0.15, slope = 0    ad_general            
+146 Ex ante, effect = 0.15, slope = 0    ad_general            
+147 Ex ante, effect = 0.15, slope = 0    ad_general            
+148 Ex ante, effect = 0.15, slope = 0    ad_like               
+149 Ex ante, effect = 0.15, slope = 0    ad_like               
+150 Ex ante, effect = 0.15, slope = 0    ad_like               
+151 Ex ante, effect = 0.15, slope = 0    interaction_cares     
+152 Ex ante, effect = 0.15, slope = 0    interaction_cares     
+153 Ex ante, effect = 0.15, slope = 0    interaction_confidence
+154 Ex ante, effect = 0.15, slope = 0    interaction_confidence
+155 Ex ante, effect = 0.15, slope = 0    interaction_general   
+156 Ex ante, effect = 0.15, slope = 0    interaction_general   
+157 Ex ante, effect = 0.15, slope = 0    interaction_like      
+158 Ex ante, effect = 0.15, slope = 0    interaction_like      
+159 Ex ante, effect = 0.15, slope = 0    survey_linked_fate    
+160 Ex ante, effect = 0.15, slope = 0    survey_linked_fate    
+161 Ex ante, effect = 0.15, slope = 0    survey_linked_fate    
+162 Ex ante, effect = 0.15, slope = 0.05 ad_cares              
+163 Ex ante, effect = 0.15, slope = 0.05 ad_cares              
+164 Ex ante, effect = 0.15, slope = 0.05 ad_cares              
+165 Ex ante, effect = 0.15, slope = 0.05 ad_confidence         
+166 Ex ante, effect = 0.15, slope = 0.05 ad_confidence         
+167 Ex ante, effect = 0.15, slope = 0.05 ad_confidence         
+168 Ex ante, effect = 0.15, slope = 0.05 ad_general            
+169 Ex ante, effect = 0.15, slope = 0.05 ad_general            
+170 Ex ante, effect = 0.15, slope = 0.05 ad_general            
+171 Ex ante, effect = 0.15, slope = 0.05 ad_like               
+172 Ex ante, effect = 0.15, slope = 0.05 ad_like               
+173 Ex ante, effect = 0.15, slope = 0.05 ad_like               
+174 Ex ante, effect = 0.15, slope = 0.05 interaction_cares     
+175 Ex ante, effect = 0.15, slope = 0.05 interaction_cares     
+176 Ex ante, effect = 0.15, slope = 0.05 interaction_confidence
+177 Ex ante, effect = 0.15, slope = 0.05 interaction_confidence
+178 Ex ante, effect = 0.15, slope = 0.05 interaction_general   
+179 Ex ante, effect = 0.15, slope = 0.05 interaction_general   
+180 Ex ante, effect = 0.15, slope = 0.05 interaction_like      
+181 Ex ante, effect = 0.15, slope = 0.05 interaction_like      
+182 Ex ante, effect = 0.15, slope = 0.05 survey_linked_fate    
+183 Ex ante, effect = 0.15, slope = 0.05 survey_linked_fate    
+184 Ex ante, effect = 0.15, slope = 0.05 survey_linked_fate    
+185 Ex ante, effect = 0.15, slope = 0.1  ad_cares              
+186 Ex ante, effect = 0.15, slope = 0.1  ad_cares              
+187 Ex ante, effect = 0.15, slope = 0.1  ad_cares              
+188 Ex ante, effect = 0.15, slope = 0.1  ad_confidence         
+189 Ex ante, effect = 0.15, slope = 0.1  ad_confidence         
+190 Ex ante, effect = 0.15, slope = 0.1  ad_confidence         
+191 Ex ante, effect = 0.15, slope = 0.1  ad_general            
+192 Ex ante, effect = 0.15, slope = 0.1  ad_general            
+193 Ex ante, effect = 0.15, slope = 0.1  ad_general            
+194 Ex ante, effect = 0.15, slope = 0.1  ad_like               
+195 Ex ante, effect = 0.15, slope = 0.1  ad_like               
+196 Ex ante, effect = 0.15, slope = 0.1  ad_like               
+197 Ex ante, effect = 0.15, slope = 0.1  interaction_cares     
+198 Ex ante, effect = 0.15, slope = 0.1  interaction_cares     
+199 Ex ante, effect = 0.15, slope = 0.1  interaction_confidence
+200 Ex ante, effect = 0.15, slope = 0.1  interaction_confidence
+201 Ex ante, effect = 0.15, slope = 0.1  interaction_general   
+202 Ex ante, effect = 0.15, slope = 0.1  interaction_general   
+203 Ex ante, effect = 0.15, slope = 0.1  interaction_like      
+204 Ex ante, effect = 0.15, slope = 0.1  interaction_like      
+205 Ex ante, effect = 0.15, slope = 0.1  survey_linked_fate    
+206 Ex ante, effect = 0.15, slope = 0.1  survey_linked_fate    
+207 Ex ante, effect = 0.15, slope = 0.1  survey_linked_fate    
+208 Ex ante, effect = 0.2, slope = 0     ad_cares              
+209 Ex ante, effect = 0.2, slope = 0     ad_cares              
+210 Ex ante, effect = 0.2, slope = 0     ad_cares              
+211 Ex ante, effect = 0.2, slope = 0     ad_confidence         
+212 Ex ante, effect = 0.2, slope = 0     ad_confidence         
+213 Ex ante, effect = 0.2, slope = 0     ad_confidence         
+214 Ex ante, effect = 0.2, slope = 0     ad_general            
+215 Ex ante, effect = 0.2, slope = 0     ad_general            
+216 Ex ante, effect = 0.2, slope = 0     ad_general            
+217 Ex ante, effect = 0.2, slope = 0     ad_like               
+218 Ex ante, effect = 0.2, slope = 0     ad_like               
+219 Ex ante, effect = 0.2, slope = 0     ad_like               
+220 Ex ante, effect = 0.2, slope = 0     interaction_cares     
+221 Ex ante, effect = 0.2, slope = 0     interaction_cares     
+222 Ex ante, effect = 0.2, slope = 0     interaction_confidence
+223 Ex ante, effect = 0.2, slope = 0     interaction_confidence
+224 Ex ante, effect = 0.2, slope = 0     interaction_general   
+225 Ex ante, effect = 0.2, slope = 0     interaction_general   
+226 Ex ante, effect = 0.2, slope = 0     interaction_like      
+227 Ex ante, effect = 0.2, slope = 0     interaction_like      
+228 Ex ante, effect = 0.2, slope = 0     survey_linked_fate    
+229 Ex ante, effect = 0.2, slope = 0     survey_linked_fate    
+230 Ex ante, effect = 0.2, slope = 0     survey_linked_fate    
+231 Ex ante, effect = 0.3, slope = 0     ad_cares              
+232 Ex ante, effect = 0.3, slope = 0     ad_cares              
+233 Ex ante, effect = 0.3, slope = 0     ad_cares              
+234 Ex ante, effect = 0.3, slope = 0     ad_confidence         
+235 Ex ante, effect = 0.3, slope = 0     ad_confidence         
+236 Ex ante, effect = 0.3, slope = 0     ad_confidence         
+237 Ex ante, effect = 0.3, slope = 0     ad_general            
+238 Ex ante, effect = 0.3, slope = 0     ad_general            
+239 Ex ante, effect = 0.3, slope = 0     ad_general            
+240 Ex ante, effect = 0.3, slope = 0     ad_like               
+241 Ex ante, effect = 0.3, slope = 0     ad_like               
+242 Ex ante, effect = 0.3, slope = 0     ad_like               
+243 Ex ante, effect = 0.3, slope = 0     interaction_cares     
+244 Ex ante, effect = 0.3, slope = 0     interaction_cares     
+245 Ex ante, effect = 0.3, slope = 0     interaction_confidence
+246 Ex ante, effect = 0.3, slope = 0     interaction_confidence
+247 Ex ante, effect = 0.3, slope = 0     interaction_general   
+248 Ex ante, effect = 0.3, slope = 0     interaction_general   
+249 Ex ante, effect = 0.3, slope = 0     interaction_like      
+250 Ex ante, effect = 0.3, slope = 0     interaction_like      
+251 Ex ante, effect = 0.3, slope = 0     survey_linked_fate    
+252 Ex ante, effect = 0.3, slope = 0     survey_linked_fate    
+253 Ex ante, effect = 0.3, slope = 0     survey_linked_fate    
+254 Forest, rho = 0                      ad_cares              
+255 Forest, rho = 0                      ad_cares              
+256 Forest, rho = 0                      ad_cares              
+257 Forest, rho = 0                      ad_confidence         
+258 Forest, rho = 0                      ad_confidence         
+259 Forest, rho = 0                      ad_confidence         
+260 Forest, rho = 0                      ad_general            
+261 Forest, rho = 0                      ad_general            
+262 Forest, rho = 0                      ad_general            
+263 Forest, rho = 0                      ad_like               
+264 Forest, rho = 0                      ad_like               
+265 Forest, rho = 0                      ad_like               
+266 Forest, rho = 0                      interaction_cares     
+267 Forest, rho = 0                      interaction_cares     
+268 Forest, rho = 0                      interaction_confidence
+269 Forest, rho = 0                      interaction_confidence
+270 Forest, rho = 0                      interaction_general   
+271 Forest, rho = 0                      interaction_general   
+272 Forest, rho = 0                      interaction_like      
+273 Forest, rho = 0                      interaction_like      
+274 Forest, rho = 0                      survey_linked_fate    
+275 Forest, rho = 0                      survey_linked_fate    
+276 Forest, rho = 0                      survey_linked_fate    
+277 Forest, rho = 1                      ad_cares              
+278 Forest, rho = 1                      ad_cares              
+279 Forest, rho = 1                      ad_cares              
+280 Forest, rho = 1                      ad_confidence         
+281 Forest, rho = 1                      ad_confidence         
+282 Forest, rho = 1                      ad_confidence         
+283 Forest, rho = 1                      ad_general            
+284 Forest, rho = 1                      ad_general            
+285 Forest, rho = 1                      ad_general            
+286 Forest, rho = 1                      ad_like               
+287 Forest, rho = 1                      ad_like               
+288 Forest, rho = 1                      ad_like               
+289 Forest, rho = 1                      interaction_cares     
+290 Forest, rho = 1                      interaction_cares     
+291 Forest, rho = 1                      interaction_confidence
+292 Forest, rho = 1                      interaction_confidence
+293 Forest, rho = 1                      interaction_general   
+294 Forest, rho = 1                      interaction_general   
+295 Forest, rho = 1                      interaction_like      
+296 Forest, rho = 1                      interaction_like      
+297 Forest, rho = 1                      survey_linked_fate    
+298 Forest, rho = 1                      survey_linked_fate    
+299 Forest, rho = 1                      survey_linked_fate    
+300 Sharp null                           ad_cares              
+301 Sharp null                           ad_cares              
+302 Sharp null                           ad_cares              
+303 Sharp null                           ad_confidence         
+304 Sharp null                           ad_confidence         
+305 Sharp null                           ad_confidence         
+306 Sharp null                           ad_general            
+307 Sharp null                           ad_general            
+308 Sharp null                           ad_general            
+309 Sharp null                           ad_like               
+310 Sharp null                           ad_like               
+311 Sharp null                           ad_like               
+312 Sharp null                           interaction_cares     
+313 Sharp null                           interaction_cares     
+314 Sharp null                           interaction_confidence
+315 Sharp null                           interaction_confidence
+316 Sharp null                           interaction_general   
+317 Sharp null                           interaction_general   
+318 Sharp null                           interaction_like      
+319 Sharp null                           interaction_like      
+320 Sharp null                           survey_linked_fate    
+321 Sharp null                           survey_linked_fate    
+322 Sharp null                           survey_linked_fate    
+    estimator                         outcome     term      n_sims mean_estimand
+    <chr>                             <chr>       <chr>      <int>         <dbl>
+  1 ad_cares Additive                 cares       za           500      0.0374  
+  2 ad_cares Saturated               cares       za_c         500      0.0374  
+  3 ad_cares Lin                      cares       za_c         500      0.0374  
+  4 ad_confidence Additive            confidence  za           500      0.0744  
+  5 ad_confidence Saturated          confidence  za_c         500      0.0744  
+  6 ad_confidence Lin                 confidence  za_c         500      0.0744  
+  7 ad_general Additive               general     za           500      0.0492  
+  8 ad_general Saturated             general     za_c         500      0.0492  
+  9 ad_general Lin                    general     za_c         500      0.0492  
+ 10 ad_like Additive                  like        za           500      0.166   
+ 11 ad_like Saturated                like        za_c         500      0.166   
+ 12 ad_like Lin                       like        za_c         500      0.166   
+ 13 interaction_cares Saturated      cares       za_c:zs_c    500      0.00592 
+ 14 interaction_cares Lin             cares       za_c:zs_c    500      0.00592 
+ 15 interaction_confidence Saturated confidence  za_c:zs_c    500     -0.120   
+ 16 interaction_confidence Lin        confidence  za_c:zs_c    500     -0.120   
+ 17 interaction_general Saturated    general     za_c:zs_c    500     -0.0238  
+ 18 interaction_general Lin           general     za_c:zs_c    500     -0.0238  
+ 19 interaction_like Saturated       like        za_c:zs_c    500     -0.166   
+ 20 interaction_like Lin              like        za_c:zs_c    500     -0.166   
+ 21 survey_linked_fate Additive       linked_fate zs           500      0.243   
+ 22 survey_linked_fate Saturated     linked_fate zs_c         500      0.243   
+ 23 survey_linked_fate Lin            linked_fate zs_c         500      0.243   
+ 24 ad_cares Additive                 cares       za           500      0.0527  
+ 25 ad_cares Saturated               cares       za_c         500      0.0527  
+ 26 ad_cares Lin                      cares       za_c         500      0.0527  
+ 27 ad_confidence Additive            confidence  za           500      0.0849  
+ 28 ad_confidence Saturated          confidence  za_c         500      0.0849  
+ 29 ad_confidence Lin                 confidence  za_c         500      0.0849  
+ 30 ad_general Additive               general     za           500      0.0592  
+ 31 ad_general Saturated             general     za_c         500      0.0592  
+ 32 ad_general Lin                    general     za_c         500      0.0592  
+ 33 ad_like Additive                  like        za           500      0.107   
+ 34 ad_like Saturated                like        za_c         500      0.107   
+ 35 ad_like Lin                       like        za_c         500      0.107   
+ 36 interaction_cares Saturated      cares       za_c:zs_c    500      0.00753 
+ 37 interaction_cares Lin             cares       za_c:zs_c    500      0.00753 
+ 38 interaction_confidence Saturated confidence  za_c:zs_c    500     -0.109   
+ 39 interaction_confidence Lin        confidence  za_c:zs_c    500     -0.109   
+ 40 interaction_general Saturated    general     za_c:zs_c    500     -0.0146  
+ 41 interaction_general Lin           general     za_c:zs_c    500     -0.0146  
+ 42 interaction_like Saturated       like        za_c:zs_c    500     -0.182   
+ 43 interaction_like Lin              like        za_c:zs_c    500     -0.182   
+ 44 survey_linked_fate Additive       linked_fate zs           500      0.232   
+ 45 survey_linked_fate Saturated     linked_fate zs_c         500      0.232   
+ 46 survey_linked_fate Lin            linked_fate zs_c         500      0.232   
+ 47 ad_cares Additive                 cares       za           500      0.0377  
+ 48 ad_cares Saturated               cares       za_c         500      0.0377  
+ 49 ad_cares Lin                      cares       za_c         500      0.0377  
+ 50 ad_confidence Additive            confidence  za           500      0.0733  
+ 51 ad_confidence Saturated          confidence  za_c         500      0.0733  
+ 52 ad_confidence Lin                 confidence  za_c         500      0.0733  
+ 53 ad_general Additive               general     za           500      0.0489  
+ 54 ad_general Saturated             general     za_c         500      0.0489  
+ 55 ad_general Lin                    general     za_c         500      0.0489  
+ 56 ad_like Additive                  like        za           500      0.184   
+ 57 ad_like Saturated                like        za_c         500      0.184   
+ 58 ad_like Lin                       like        za_c         500      0.184   
+ 59 interaction_cares Saturated      cares       za_c:zs_c    500      0.00861 
+ 60 interaction_cares Lin             cares       za_c:zs_c    500      0.00861 
+ 61 interaction_confidence Saturated confidence  za_c:zs_c    500     -0.124   
+ 62 interaction_confidence Lin        confidence  za_c:zs_c    500     -0.124   
+ 63 interaction_general Saturated    general     za_c:zs_c    500     -0.0114  
+ 64 interaction_general Lin           general     za_c:zs_c    500     -0.0114  
+ 65 interaction_like Saturated       like        za_c:zs_c    500     -0.177   
+ 66 interaction_like Lin              like        za_c:zs_c    500     -0.177   
+ 67 survey_linked_fate Additive       linked_fate zs           500      0.232   
+ 68 survey_linked_fate Saturated     linked_fate zs_c         500      0.232   
+ 69 survey_linked_fate Lin            linked_fate zs_c         500      0.232   
+ 70 ad_cares Additive                 cares       za           500      0       
+ 71 ad_cares Saturated               cares       za_c         500      0       
+ 72 ad_cares Lin                      cares       za_c         500      0       
+ 73 ad_confidence Additive            confidence  za           500      0       
+ 74 ad_confidence Saturated          confidence  za_c         500      0       
+ 75 ad_confidence Lin                 confidence  za_c         500      0       
+ 76 ad_general Additive               general     za           500      0       
+ 77 ad_general Saturated             general     za_c         500      0       
+ 78 ad_general Lin                    general     za_c         500      0       
+ 79 ad_like Additive                  like        za           500      0       
+ 80 ad_like Saturated                like        za_c         500      0       
+ 81 ad_like Lin                       like        za_c         500      0       
+ 82 interaction_cares Saturated      cares       za_c:zs_c    500      0       
+ 83 interaction_cares Lin             cares       za_c:zs_c    500      0       
+ 84 interaction_confidence Saturated confidence  za_c:zs_c    500      0       
+ 85 interaction_confidence Lin        confidence  za_c:zs_c    500      0       
+ 86 interaction_general Saturated    general     za_c:zs_c    500      0       
+ 87 interaction_general Lin           general     za_c:zs_c    500      0       
+ 88 interaction_like Saturated       like        za_c:zs_c    500      0       
+ 89 interaction_like Lin              like        za_c:zs_c    500      0       
+ 90 survey_linked_fate Additive       linked_fate zs           500      0       
+ 91 survey_linked_fate Saturated     linked_fate zs_c         500      0       
+ 92 survey_linked_fate Lin            linked_fate zs_c         500      0       
+ 93 ad_cares Additive                 cares       za           500      0.0221  
+ 94 ad_cares Saturated               cares       za_c         500      0.0221  
+ 95 ad_cares Lin                      cares       za_c         500      0.0221  
+ 96 ad_confidence Additive            confidence  za           500      0.0435  
+ 97 ad_confidence Saturated          confidence  za_c         500      0.0435  
+ 98 ad_confidence Lin                 confidence  za_c         500      0.0435  
+ 99 ad_general Additive               general     za           500      0.0249  
+100 ad_general Saturated             general     za_c         500      0.0249  
+101 ad_general Lin                    general     za_c         500      0.0249  
+102 ad_like Additive                  like        za           500      0.0773  
+103 ad_like Saturated                like        za_c         500      0.0773  
+104 ad_like Lin                       like        za_c         500      0.0773  
+105 interaction_cares Saturated      cares       za_c:zs_c    500      0       
+106 interaction_cares Lin             cares       za_c:zs_c    500      0       
+107 interaction_confidence Saturated confidence  za_c:zs_c    500      0       
+108 interaction_confidence Lin        confidence  za_c:zs_c    500      0       
+109 interaction_general Saturated    general     za_c:zs_c    500      0       
+110 interaction_general Lin           general     za_c:zs_c    500      0       
+111 interaction_like Saturated       like        za_c:zs_c    500      0       
+112 interaction_like Lin              like        za_c:zs_c    500      0       
+113 survey_linked_fate Additive       linked_fate zs           500      0.0478  
+114 survey_linked_fate Saturated     linked_fate zs_c         500      0.0478  
+115 survey_linked_fate Lin            linked_fate zs_c         500      0.0478  
+116 ad_cares Additive                 cares       za           500      0.0441  
+117 ad_cares Saturated               cares       za_c         500      0.0441  
+118 ad_cares Lin                      cares       za_c         500      0.0441  
+119 ad_confidence Additive            confidence  za           500      0.0876  
+120 ad_confidence Saturated          confidence  za_c         500      0.0876  
+121 ad_confidence Lin                 confidence  za_c         500      0.0876  
+122 ad_general Additive               general     za           500      0.0498  
+123 ad_general Saturated             general     za_c         500      0.0498  
+124 ad_general Lin                    general     za_c         500      0.0498  
+125 ad_like Additive                  like        za           500      0.155   
+126 ad_like Saturated                like        za_c         500      0.155   
+127 ad_like Lin                       like        za_c         500      0.155   
+128 interaction_cares Saturated      cares       za_c:zs_c    500      0       
+129 interaction_cares Lin             cares       za_c:zs_c    500      0       
+130 interaction_confidence Saturated confidence  za_c:zs_c    500      0       
+131 interaction_confidence Lin        confidence  za_c:zs_c    500      0       
+132 interaction_general Saturated    general     za_c:zs_c    500      0       
+133 interaction_general Lin           general     za_c:zs_c    500      0       
+134 interaction_like Saturated       like        za_c:zs_c    500     -0.000537
+135 interaction_like Lin              like        za_c:zs_c    500     -0.000537
+136 survey_linked_fate Additive       linked_fate zs           500      0.0956  
+137 survey_linked_fate Saturated     linked_fate zs_c         500      0.0956  
+138 survey_linked_fate Lin            linked_fate zs_c         500      0.0956  
+139 ad_cares Additive                 cares       za           500      0.0662  
+140 ad_cares Saturated               cares       za_c         500      0.0662  
+141 ad_cares Lin                      cares       za_c         500      0.0662  
+142 ad_confidence Additive            confidence  za           500      0.131   
+143 ad_confidence Saturated          confidence  za_c         500      0.131   
+144 ad_confidence Lin                 confidence  za_c         500      0.131   
+145 ad_general Additive               general     za           500      0.0746  
+146 ad_general Saturated             general     za_c         500      0.0746  
+147 ad_general Lin                    general     za_c         500      0.0746  
+148 ad_like Additive                  like        za           500      0.232   
+149 ad_like Saturated                like        za_c         500      0.232   
+150 ad_like Lin                       like        za_c         500      0.232   
+151 interaction_cares Saturated      cares       za_c:zs_c    500      0       
+152 interaction_cares Lin             cares       za_c:zs_c    500      0       
+153 interaction_confidence Saturated confidence  za_c:zs_c    500      0       
+154 interaction_confidence Lin        confidence  za_c:zs_c    500      0       
+155 interaction_general Saturated    general     za_c:zs_c    500      0       
+156 interaction_general Lin           general     za_c:zs_c    500      0       
+157 interaction_like Saturated       like        za_c:zs_c    500     -0.000537
+158 interaction_like Lin              like        za_c:zs_c    500     -0.000537
+159 survey_linked_fate Additive       linked_fate zs           500      0.143   
+160 survey_linked_fate Saturated     linked_fate zs_c         500      0.143   
+161 survey_linked_fate Lin            linked_fate zs_c         500      0.143   
+162 ad_cares Additive                 cares       za           500      0.0662  
+163 ad_cares Saturated               cares       za_c         500      0.0662  
+164 ad_cares Lin                      cares       za_c         500      0.0662  
+165 ad_confidence Additive            confidence  za           500      0.131   
+166 ad_confidence Saturated          confidence  za_c         500      0.131   
+167 ad_confidence Lin                 confidence  za_c         500      0.131   
+168 ad_general Additive               general     za           500      0.0746  
+169 ad_general Saturated             general     za_c         500      0.0746  
+170 ad_general Lin                    general     za_c         500      0.0746  
+171 ad_like Additive                  like        za           500      0.232   
+172 ad_like Saturated                like        za_c         500      0.232   
+173 ad_like Lin                       like        za_c         500      0.232   
+174 interaction_cares Saturated      cares       za_c:zs_c    500      0       
+175 interaction_cares Lin             cares       za_c:zs_c    500      0       
+176 interaction_confidence Saturated confidence  za_c:zs_c    500     -0.000537
+177 interaction_confidence Lin        confidence  za_c:zs_c    500     -0.000537
+178 interaction_general Saturated    general     za_c:zs_c    500      0       
+179 interaction_general Lin           general     za_c:zs_c    500      0       
+180 interaction_like Saturated       like        za_c:zs_c    500     -0.000537
+181 interaction_like Lin              like        za_c:zs_c    500     -0.000537
+182 survey_linked_fate Additive       linked_fate zs           500      0.143   
+183 survey_linked_fate Saturated     linked_fate zs_c         500      0.143   
+184 survey_linked_fate Lin            linked_fate zs_c         500      0.143   
+185 ad_cares Additive                 cares       za           500      0.0662  
+186 ad_cares Saturated               cares       za_c         500      0.0662  
+187 ad_cares Lin                      cares       za_c         500      0.0662  
+188 ad_confidence Additive            confidence  za           500      0.131   
+189 ad_confidence Saturated          confidence  za_c         500      0.131   
+190 ad_confidence Lin                 confidence  za_c         500      0.131   
+191 ad_general Additive               general     za           500      0.0744  
+192 ad_general Saturated             general     za_c         500      0.0744  
+193 ad_general Lin                    general     za_c         500      0.0744  
+194 ad_like Additive                  like        za           500      0.233   
+195 ad_like Saturated                like        za_c         500      0.233   
+196 ad_like Lin                       like        za_c         500      0.233   
+197 interaction_cares Saturated      cares       za_c:zs_c    500      0       
+198 interaction_cares Lin             cares       za_c:zs_c    500      0       
+199 interaction_confidence Saturated confidence  za_c:zs_c    500      0       
+200 interaction_confidence Lin        confidence  za_c:zs_c    500      0       
+201 interaction_general Saturated    general     za_c:zs_c    500      0.000541
+202 interaction_general Lin           general     za_c:zs_c    500      0.000541
+203 interaction_like Saturated       like        za_c:zs_c    500      0       
+204 interaction_like Lin              like        za_c:zs_c    500      0       
+205 survey_linked_fate Additive       linked_fate zs           500      0.143   
+206 survey_linked_fate Saturated     linked_fate zs_c         500      0.143   
+207 survey_linked_fate Lin            linked_fate zs_c         500      0.143   
+208 ad_cares Additive                 cares       za           500      0.0883  
+209 ad_cares Saturated               cares       za_c         500      0.0883  
+210 ad_cares Lin                      cares       za_c         500      0.0883  
+211 ad_confidence Additive            confidence  za           500      0.175   
+212 ad_confidence Saturated          confidence  za_c         500      0.175   
+213 ad_confidence Lin                 confidence  za_c         500      0.175   
+214 ad_general Additive               general     za           500      0.0995  
+215 ad_general Saturated             general     za_c         500      0.0995  
+216 ad_general Lin                    general     za_c         500      0.0995  
+217 ad_like Additive                  like        za           500      0.310   
+218 ad_like Saturated                like        za_c         500      0.310   
+219 ad_like Lin                       like        za_c         500      0.310   
+220 interaction_cares Saturated      cares       za_c:zs_c    500      0       
+221 interaction_cares Lin             cares       za_c:zs_c    500      0       
+222 interaction_confidence Saturated confidence  za_c:zs_c    500      0       
+223 interaction_confidence Lin        confidence  za_c:zs_c    500      0       
+224 interaction_general Saturated    general     za_c:zs_c    500      0       
+225 interaction_general Lin           general     za_c:zs_c    500      0       
+226 interaction_like Saturated       like        za_c:zs_c    500      0       
+227 interaction_like Lin              like        za_c:zs_c    500      0       
+228 survey_linked_fate Additive       linked_fate zs           500      0.190   
+229 survey_linked_fate Saturated     linked_fate zs_c         500      0.190   
+230 survey_linked_fate Lin            linked_fate zs_c         500      0.190   
+231 ad_cares Additive                 cares       za           500      0.132   
+232 ad_cares Saturated               cares       za_c         500      0.132   
+233 ad_cares Lin                      cares       za_c         500      0.132   
+234 ad_confidence Additive            confidence  za           500      0.262   
+235 ad_confidence Saturated          confidence  za_c         500      0.262   
+236 ad_confidence Lin                 confidence  za_c         500      0.262   
+237 ad_general Additive               general     za           500      0.149   
+238 ad_general Saturated             general     za_c         500      0.149   
+239 ad_general Lin                    general     za_c         500      0.149   
+240 ad_like Additive                  like        za           500      0.465   
+241 ad_like Saturated                like        za_c         500      0.465   
+242 ad_like Lin                       like        za_c         500      0.465   
+243 interaction_cares Saturated      cares       za_c:zs_c    500      0       
+244 interaction_cares Lin             cares       za_c:zs_c    500      0       
+245 interaction_confidence Saturated confidence  za_c:zs_c    500      0       
+246 interaction_confidence Lin        confidence  za_c:zs_c    500      0       
+247 interaction_general Saturated    general     za_c:zs_c    500      0.000541
+248 interaction_general Lin           general     za_c:zs_c    500      0.000541
+249 interaction_like Saturated       like        za_c:zs_c    500      0       
+250 interaction_like Lin              like        za_c:zs_c    500      0       
+251 survey_linked_fate Additive       linked_fate zs           500      0.286   
+252 survey_linked_fate Saturated     linked_fate zs_c         500      0.286   
+253 survey_linked_fate Lin            linked_fate zs_c         500      0.286   
+254 ad_cares Additive                 cares       za           500      0.0229  
+255 ad_cares Saturated               cares       za_c         500      0.0229  
+256 ad_cares Lin                      cares       za_c         500      0.0229  
+257 ad_confidence Additive            confidence  za           500      0.0398  
+258 ad_confidence Saturated          confidence  za_c         500      0.0398  
+259 ad_confidence Lin                 confidence  za_c         500      0.0398  
+260 ad_general Additive               general     za           500      0.0314  
+261 ad_general Saturated             general     za_c         500      0.0314  
+262 ad_general Lin                    general     za_c         500      0.0314  
+263 ad_like Additive                  like        za           500      0.128   
+264 ad_like Saturated                like        za_c         500      0.128   
+265 ad_like Lin                       like        za_c         500      0.128   
+266 interaction_cares Saturated      cares       za_c:zs_c    500     -0.0102  
+267 interaction_cares Lin             cares       za_c:zs_c    500     -0.0102  
+268 interaction_confidence Saturated confidence  za_c:zs_c    500     -0.120   
+269 interaction_confidence Lin        confidence  za_c:zs_c    500     -0.120   
+270 interaction_general Saturated    general     za_c:zs_c    500      0.0206  
+271 interaction_general Lin           general     za_c:zs_c    500      0.0206  
+272 interaction_like Saturated       like        za_c:zs_c    500     -0.174   
+273 interaction_like Lin              like        za_c:zs_c    500     -0.174   
+274 survey_linked_fate Additive       linked_fate zs           500      0.229   
+275 survey_linked_fate Saturated     linked_fate zs_c         500      0.229   
+276 survey_linked_fate Lin            linked_fate zs_c         500      0.229   
+277 ad_cares Additive                 cares       za           500      0.0328  
+278 ad_cares Saturated               cares       za_c         500      0.0328  
+279 ad_cares Lin                      cares       za_c         500      0.0328  
+280 ad_confidence Additive            confidence  za           500      0.0610  
+281 ad_confidence Saturated          confidence  za_c         500      0.0610  
+282 ad_confidence Lin                 confidence  za_c         500      0.0610  
+283 ad_general Additive               general     za           500      0.0416  
+284 ad_general Saturated             general     za_c         500      0.0416  
+285 ad_general Lin                    general     za_c         500      0.0416  
+286 ad_like Additive                  like        za           500      0.137   
+287 ad_like Saturated                like        za_c         500      0.137   
+288 ad_like Lin                       like        za_c         500      0.137   
+289 interaction_cares Saturated      cares       za_c:zs_c    500     -0.0108  
+290 interaction_cares Lin             cares       za_c:zs_c    500     -0.0108  
+291 interaction_confidence Saturated confidence  za_c:zs_c    500     -0.105   
+292 interaction_confidence Lin        confidence  za_c:zs_c    500     -0.105   
+293 interaction_general Saturated    general     za_c:zs_c    500     -0.0130  
+294 interaction_general Lin           general     za_c:zs_c    500     -0.0130  
+295 interaction_like Saturated       like        za_c:zs_c    500     -0.163   
+296 interaction_like Lin              like        za_c:zs_c    500     -0.163   
+297 survey_linked_fate Additive       linked_fate zs           500      0.222   
+298 survey_linked_fate Saturated     linked_fate zs_c         500      0.222   
+299 survey_linked_fate Lin            linked_fate zs_c         500      0.222   
+300 ad_cares Additive                 cares       za           500      0       
+301 ad_cares Saturated               cares       za_c         500      0       
+302 ad_cares Lin                      cares       za_c         500      0       
+303 ad_confidence Additive            confidence  za           500      0       
+304 ad_confidence Saturated          confidence  za_c         500      0       
+305 ad_confidence Lin                 confidence  za_c         500      0       
+306 ad_general Additive               general     za           500      0       
+307 ad_general Saturated             general     za_c         500      0       
+308 ad_general Lin                    general     za_c         500      0       
+309 ad_like Additive                  like        za           500      0       
+310 ad_like Saturated                like        za_c         500      0       
+311 ad_like Lin                       like        za_c         500      0       
+312 interaction_cares Saturated      cares       za_c:zs_c    500      0       
+313 interaction_cares Lin             cares       za_c:zs_c    500      0       
+314 interaction_confidence Saturated confidence  za_c:zs_c    500      0       
+315 interaction_confidence Lin        confidence  za_c:zs_c    500      0       
+316 interaction_general Saturated    general     za_c:zs_c    500      0       
+317 interaction_general Lin           general     za_c:zs_c    500      0       
+318 interaction_like Saturated       like        za_c:zs_c    500      0       
+319 interaction_like Lin              like        za_c:zs_c    500      0       
+320 survey_linked_fate Additive       linked_fate zs           500      0       
+321 survey_linked_fate Saturated     linked_fate zs_c         500      0       
+322 survey_linked_fate Lin            linked_fate zs_c         500      0       
+    mean_estimate       bias sd_estimate   rmse power coverage
+            <dbl>      <dbl>       <dbl>  <dbl> <dbl>    <dbl>
+  1     0.0378     0.000406       0.0209 0.0209 0.452    0.954
+  2     0.0378     0.000406       0.0209 0.0209 0.452    0.954
+  3     0.0378     0.000383       0.0208 0.0208 0.462    0.95 
+  4     0.0739    -0.000536       0.0405 0.0404 0.41     0.95 
+  5     0.0739    -0.000534       0.0405 0.0404 0.41     0.95 
+  6     0.0742    -0.000176       0.0402 0.0402 0.408    0.956
+  7     0.0502     0.000950       0.0240 0.0240 0.578    0.946
+  8     0.0502     0.000950       0.0240 0.0240 0.578    0.946
+  9     0.0501     0.000881       0.0242 0.0242 0.572    0.936
+ 10     0.164     -0.00207        0.0743 0.0742 0.592    0.962
+ 11     0.164     -0.00207        0.0743 0.0742 0.592    0.96 
+ 12     0.164     -0.00134        0.0743 0.0743 0.598    0.96 
+ 13     0.00663    0.000707       0.0391 0.0391 0.038    0.962
+ 14     0.00664    0.000715       0.0392 0.0391 0.038    0.966
+ 15    -0.120     -0.000310       0.0842 0.0841 0.292    0.944
+ 16    -0.121     -0.000756       0.0843 0.0842 0.298    0.938
+ 17    -0.0222     0.00159        0.0477 0.0477 0.072    0.94 
+ 18    -0.0224     0.00143        0.0477 0.0477 0.074    0.942
+ 19    -0.167     -0.000562       0.149  0.149  0.2      0.956
+ 20    -0.168     -0.00166        0.149  0.149  0.204    0.958
+ 21     0.245      0.00168        0.0419 0.0419 1        0.936
+ 22     0.245      0.00172        0.0420 0.0420 1        0.934
+ 23     0.244      0.00145        0.0409 0.0409 1        0.936
+ 24     0.0531     0.000325       0.0177 0.0177 0.78     0.978
+ 25     0.0531     0.000325       0.0177 0.0177 0.78     0.978
+ 26     0.0530     0.000207       0.0171 0.0171 0.804    0.982
+ 27     0.0828    -0.00215        0.0364 0.0364 0.498    0.982
+ 28     0.0828    -0.00214        0.0364 0.0364 0.498    0.982
+ 29     0.0831    -0.00182        0.0356 0.0356 0.524    0.984
+ 30     0.0586    -0.000610       0.0196 0.0196 0.748    0.98 
+ 31     0.0586    -0.000609       0.0196 0.0196 0.748    0.98 
+ 32     0.0588    -0.000459       0.0193 0.0193 0.756    0.984
+ 33     0.107      0.000184       0.0638 0.0637 0.252    0.98 
+ 34     0.107      0.000177       0.0638 0.0637 0.252    0.98 
+ 35     0.107     -0.000248       0.0637 0.0637 0.238    0.978
+ 36     0.00526   -0.00228        0.0353 0.0353 0.028    0.974
+ 37     0.00520   -0.00234        0.0351 0.0352 0.032    0.976
+ 38    -0.112     -0.00322        0.0706 0.0706 0.214    0.98 
+ 39    -0.112     -0.00351        0.0710 0.0710 0.238    0.98 
+ 40    -0.0144     0.000171       0.0404 0.0404 0.04     0.966
+ 41    -0.0142     0.000402       0.0399 0.0399 0.032    0.974
+ 42    -0.189     -0.00679        0.133  0.133  0.216    0.972
+ 43    -0.188     -0.00568        0.133  0.133  0.212    0.976
+ 44     0.232      0.0000622      0.0340 0.0339 1        0.978
+ 45     0.232      0.0000343      0.0340 0.0340 1        0.978
+ 46     0.231     -0.000415       0.0335 0.0335 1        0.978
+ 47     0.0371    -0.000531       0.0192 0.0192 0.414    0.962
+ 48     0.0371    -0.000530       0.0192 0.0192 0.414    0.962
+ 49     0.0373    -0.000372       0.0192 0.0192 0.42     0.962
+ 50     0.0740     0.000666       0.0419 0.0418 0.454    0.952
+ 51     0.0740     0.000662       0.0419 0.0418 0.452    0.952
+ 52     0.0741     0.000752       0.0420 0.0420 0.448    0.95 
+ 53     0.0483    -0.000599       0.0238 0.0238 0.568    0.944
+ 54     0.0483    -0.000596       0.0238 0.0238 0.568    0.944
+ 55     0.0485    -0.000494       0.0241 0.0240 0.57     0.938
+ 56     0.183     -0.000598       0.0754 0.0754 0.668    0.946
+ 57     0.183     -0.000598       0.0754 0.0754 0.668    0.946
+ 58     0.184      0.000457       0.0753 0.0752 0.688    0.946
+ 59     0.00867    0.0000616      0.0408 0.0408 0.058    0.952
+ 60     0.00891    0.000295       0.0407 0.0406 0.058    0.948
+ 61    -0.121      0.00319        0.0863 0.0862 0.322    0.938
+ 62    -0.121      0.00307        0.0869 0.0868 0.322    0.936
+ 63    -0.00727    0.00408        0.0458 0.0460 0.046    0.96 
+ 64    -0.00722    0.00413        0.0456 0.0458 0.044    0.962
+ 65    -0.170      0.00718        0.152  0.152  0.208    0.944
+ 66    -0.169      0.00771        0.153  0.153  0.204    0.944
+ 67     0.229     -0.00330        0.0372 0.0373 1        0.962
+ 68     0.229     -0.00334        0.0372 0.0373 1        0.962
+ 69     0.230     -0.00273        0.0369 0.0370 1        0.958
+ 70    -0.000423  -0.000423       0.0208 0.0208 0.04     0.96 
+ 71    -0.000422  -0.000422       0.0208 0.0208 0.04     0.96 
+ 72    -0.000237  -0.000237       0.0205 0.0205 0.038    0.962
+ 73     0.00134    0.00134        0.0401 0.0401 0.048    0.952
+ 74     0.00134    0.00134        0.0401 0.0401 0.048    0.952
+ 75     0.00192    0.00192        0.0398 0.0398 0.05     0.95 
+ 76     0.00203    0.00203        0.0228 0.0228 0.042    0.958
+ 77     0.00203    0.00203        0.0228 0.0228 0.042    0.958
+ 78     0.00213    0.00213        0.0228 0.0229 0.036    0.964
+ 79    -0.00695   -0.00695        0.0706 0.0709 0.04     0.96 
+ 80    -0.00695   -0.00695        0.0706 0.0709 0.04     0.96 
+ 81    -0.00598   -0.00598        0.0706 0.0708 0.042    0.958
+ 82     0.000113   0.000113       0.0414 0.0414 0.048    0.952
+ 83    -0.0000449 -0.0000449      0.0408 0.0408 0.042    0.958
+ 84     0.000125   0.000125       0.0791 0.0790 0.052    0.948
+ 85     0.00144    0.00144        0.0786 0.0786 0.044    0.956
+ 86    -0.00162   -0.00162        0.0484 0.0484 0.074    0.926
+ 87    -0.00175   -0.00175        0.0480 0.0480 0.07     0.93 
+ 88    -0.00265   -0.00265        0.152  0.152  0.066    0.934
+ 89    -0.00235   -0.00235        0.153  0.153  0.066    0.934
+ 90    -0.000198  -0.000198       0.0433 0.0432 0.034    0.966
+ 91    -0.000128  -0.000128       0.0433 0.0433 0.038    0.962
+ 92    -0.0000520 -0.0000520      0.0425 0.0424 0.036    0.964
+ 93     0.0232     0.00113        0.0197 0.0197 0.2      0.96 
+ 94     0.0232     0.00113        0.0197 0.0197 0.2      0.96 
+ 95     0.0233     0.00119        0.0195 0.0195 0.198    0.958
+ 96     0.0470     0.00350        0.0422 0.0423 0.214    0.946
+ 97     0.0470     0.00350        0.0422 0.0423 0.214    0.946
+ 98     0.0468     0.00328        0.0417 0.0418 0.196    0.942
+ 99     0.0257     0.000842       0.0231 0.0231 0.178    0.948
+100     0.0257     0.000845       0.0231 0.0231 0.18     0.948
+101     0.0258     0.000943       0.0229 0.0229 0.186    0.948
+102     0.0838     0.00642        0.0741 0.0743 0.212    0.944
+103     0.0838     0.00642        0.0741 0.0743 0.212    0.944
+104     0.0836     0.00625        0.0739 0.0741 0.21     0.948
+105    -0.000860  -0.000860       0.0411 0.0411 0.06     0.94 
+106    -0.000571  -0.000571       0.0415 0.0415 0.062    0.938
+107    -0.000736  -0.000736       0.0796 0.0795 0.04     0.96 
+108    -0.00132   -0.00132        0.0793 0.0793 0.042    0.958
+109     0.000299   0.000299       0.0477 0.0476 0.066    0.934
+110     0.000307   0.000307       0.0479 0.0479 0.06     0.94 
+111    -0.00476   -0.00476        0.145  0.144  0.042    0.958
+112    -0.00399   -0.00399        0.145  0.145  0.038    0.962
+113     0.0467    -0.00117        0.0415 0.0415 0.166    0.944
+114     0.0467    -0.00117        0.0416 0.0416 0.172    0.946
+115     0.0463    -0.00150        0.0415 0.0415 0.166    0.954
+116     0.0457     0.00157        0.0189 0.0189 0.63     0.958
+117     0.0457     0.00157        0.0189 0.0189 0.63     0.958
+118     0.0457     0.00155        0.0189 0.0189 0.648    0.958
+119     0.0885     0.000924       0.0417 0.0416 0.554    0.94 
+120     0.0885     0.000921       0.0417 0.0417 0.552    0.94 
+121     0.0885     0.000948       0.0416 0.0416 0.57     0.944
+122     0.0512     0.00143        0.0224 0.0224 0.578    0.96 
+123     0.0512     0.00142        0.0224 0.0224 0.578    0.96 
+124     0.0510     0.00129        0.0221 0.0222 0.566    0.956
+125     0.156      0.000599       0.0689 0.0689 0.576    0.966
+126     0.156      0.000598       0.0689 0.0689 0.576    0.966
+127     0.155      0.000512       0.0687 0.0687 0.572    0.964
+128     0.000871   0.000871       0.0402 0.0402 0.05     0.95 
+129     0.000180   0.000180       0.0402 0.0402 0.054    0.946
+130     0.00469    0.00469        0.0821 0.0821 0.046    0.954
+131     0.00307    0.00307        0.0810 0.0810 0.038    0.962
+132    -0.0000388 -0.0000388      0.0444 0.0444 0.048    0.952
+133    -0.000857  -0.000857       0.0445 0.0445 0.05     0.95 
+134     0.00236    0.00290        0.156  0.155  0.06     0.94 
+135     0.000432   0.000969       0.155  0.154  0.062    0.938
+136     0.0932    -0.00245        0.0441 0.0442 0.562    0.952
+137     0.0932    -0.00247        0.0441 0.0441 0.562    0.952
+138     0.0932    -0.00246        0.0433 0.0433 0.582    0.952
+139     0.0675     0.00129        0.0183 0.0184 0.944    0.97 
+140     0.0675     0.00129        0.0184 0.0184 0.944    0.97 
+141     0.0673     0.00114        0.0183 0.0183 0.946    0.962
+142     0.135      0.00443        0.0409 0.0411 0.9      0.964
+143     0.135      0.00443        0.0409 0.0411 0.9      0.962
+144     0.135      0.00426        0.0403 0.0404 0.896    0.958
+145     0.0749     0.000298       0.0226 0.0226 0.908    0.952
+146     0.0749     0.000300       0.0226 0.0226 0.908    0.952
+147     0.0751     0.000444       0.0226 0.0225 0.912    0.958
+148     0.240      0.00818        0.0679 0.0683 0.922    0.954
+149     0.240      0.00817        0.0679 0.0683 0.922    0.954
+150     0.241      0.00869        0.0679 0.0684 0.922    0.948
+151     0.00252    0.00252        0.0392 0.0393 0.054    0.946
+152     0.00297    0.00297        0.0385 0.0386 0.046    0.954
+153    -0.00101   -0.00101        0.0790 0.0789 0.042    0.958
+154    -0.00124   -0.00124        0.0787 0.0786 0.044    0.956
+155     0.00435    0.00435        0.0447 0.0449 0.048    0.952
+156     0.00477    0.00477        0.0443 0.0445 0.046    0.954
+157    -0.00264   -0.00211        0.144  0.144  0.062    0.936
+158    -0.00151   -0.000968       0.144  0.144  0.066    0.934
+159     0.144      0.00166        0.0417 0.0417 0.926    0.968
+160     0.144      0.00162        0.0417 0.0417 0.924    0.968
+161     0.144      0.00106        0.0419 0.0419 0.934    0.968
+162     0.0651    -0.00107        0.0192 0.0193 0.926    0.942
+163     0.0651    -0.00107        0.0192 0.0193 0.926    0.942
+164     0.0652    -0.00103        0.0192 0.0192 0.922    0.95 
+165     0.131      0.000584       0.0390 0.0390 0.91     0.956
+166     0.131      0.000583       0.0390 0.0390 0.91     0.956
+167     0.131      0.000498       0.0384 0.0383 0.92     0.962
+168     0.0756     0.000961       0.0228 0.0228 0.906    0.962
+169     0.0756     0.000962       0.0228 0.0228 0.904    0.962
+170     0.0754     0.000731       0.0225 0.0225 0.902    0.962
+171     0.232     -0.000628       0.0704 0.0703 0.896    0.958
+172     0.232     -0.000629       0.0704 0.0703 0.896    0.958
+173     0.231     -0.00113        0.0700 0.0700 0.9      0.968
+174     0.00141    0.00141        0.0374 0.0374 0.038    0.962
+175     0.00117    0.00117        0.0371 0.0371 0.024    0.976
+176     0.00267    0.00321        0.0851 0.0851 0.05     0.95 
+177     0.00203    0.00256        0.0827 0.0827 0.05     0.95 
+178    -0.00261   -0.00261        0.0434 0.0434 0.038    0.962
+179    -0.00279   -0.00279        0.0436 0.0437 0.046    0.954
+180     0.00628    0.00682        0.142  0.142  0.058    0.942
+181     0.00443    0.00496        0.141  0.141  0.056    0.942
+182     0.142     -0.00101        0.0424 0.0423 0.902    0.964
+183     0.142     -0.000922       0.0424 0.0423 0.902    0.964
+184     0.141     -0.00148        0.0424 0.0424 0.906    0.946
+185     0.0648    -0.00138        0.0195 0.0195 0.92     0.96 
+186     0.0648    -0.00138        0.0195 0.0195 0.92     0.96 
+187     0.0648    -0.00142        0.0191 0.0192 0.92     0.952
+188     0.132      0.00120        0.0400 0.0400 0.902    0.952
+189     0.132      0.00120        0.0400 0.0400 0.902    0.952
+190     0.132      0.00116        0.0393 0.0393 0.922    0.94 
+191     0.0758     0.00141        0.0226 0.0227 0.914    0.948
+192     0.0758     0.00141        0.0226 0.0227 0.916    0.948
+193     0.0755     0.00112        0.0225 0.0225 0.916    0.948
+194     0.227     -0.00571        0.0695 0.0697 0.914    0.938
+195     0.227     -0.00572        0.0695 0.0697 0.914    0.938
+196     0.226     -0.00626        0.0687 0.0689 0.912    0.946
+197     0.00107    0.00107        0.0378 0.0377 0.052    0.948
+198     0.00113    0.00113        0.0368 0.0367 0.048    0.952
+199    -0.000749  -0.000749       0.0789 0.0788 0.046    0.954
+200     0.0000854  0.0000854      0.0773 0.0772 0.048    0.952
+201    -0.00111   -0.00165        0.0431 0.0431 0.038    0.964
+202    -0.000762  -0.00130        0.0430 0.0430 0.042    0.958
+203    -0.00812   -0.00812        0.142  0.142  0.058    0.942
+204    -0.00809   -0.00809        0.140  0.140  0.048    0.952
+205     0.146      0.00309        0.0421 0.0422 0.91     0.954
+206     0.146      0.00306        0.0421 0.0422 0.91     0.954
+207     0.146      0.00326        0.0416 0.0417 0.93     0.962
+208     0.0892     0.000923       0.0185 0.0185 1        0.954
+209     0.0892     0.000924       0.0185 0.0185 1        0.954
+210     0.0890     0.000746       0.0182 0.0182 1        0.956
+211     0.177      0.00210        0.0416 0.0416 0.98     0.94 
+212     0.177      0.00210        0.0416 0.0416 0.98     0.94 
+213     0.177      0.00196        0.0414 0.0414 0.984    0.948
+214     0.0999     0.000360       0.0236 0.0236 0.988    0.944
+215     0.0999     0.000361       0.0236 0.0236 0.988    0.944
+216     0.0998     0.000267       0.0233 0.0232 0.986    0.952
+217     0.315      0.00490        0.0666 0.0667 0.996    0.964
+218     0.315      0.00491        0.0666 0.0667 0.996    0.964
+219     0.314      0.00450        0.0667 0.0668 0.996    0.958
+220    -0.000240  -0.000240       0.0366 0.0366 0.042    0.958
+221     0.000165   0.000165       0.0367 0.0367 0.044    0.956
+222     0.00302    0.00302        0.0834 0.0834 0.068    0.932
+223     0.00399    0.00399        0.0829 0.0829 0.056    0.944
+224     0.000424   0.000424       0.0445 0.0445 0.036    0.964
+225     0.000552   0.000552       0.0444 0.0444 0.034    0.966
+226     0.00659    0.00659        0.142  0.142  0.038    0.962
+227     0.00728    0.00728        0.143  0.143  0.042    0.958
+228     0.188     -0.00174        0.0409 0.0409 0.992    0.96 
+229     0.188     -0.00173        0.0409 0.0409 0.992    0.96 
+230     0.188     -0.00188        0.0405 0.0405 0.992    0.96 
+231     0.133      0.000495       0.0173 0.0173 1        0.962
+232     0.133      0.000494       0.0173 0.0173 1        0.962
+233     0.133      0.000654       0.0171 0.0171 1        0.952
+234     0.262      0.000312       0.0419 0.0419 1        0.946
+235     0.262      0.000313       0.0419 0.0419 1        0.946
+236     0.263      0.00106        0.0415 0.0415 1        0.952
+237     0.150      0.000833       0.0224 0.0223 1        0.964
+238     0.150      0.000833       0.0224 0.0224 1        0.964
+239     0.150      0.00117        0.0222 0.0222 1        0.96 
+240     0.458     -0.00654        0.0713 0.0716 1        0.954
+241     0.458     -0.00654        0.0713 0.0716 1        0.954
+242     0.458     -0.00628        0.0707 0.0709 1        0.958
+243    -0.00130   -0.00130        0.0350 0.0350 0.048    0.952
+244    -0.00121   -0.00121        0.0347 0.0347 0.04     0.96 
+245    -0.00764   -0.00764        0.0791 0.0794 0.042    0.958
+246    -0.00722   -0.00722        0.0793 0.0795 0.04     0.96 
+247    -0.00248   -0.00303        0.0433 0.0434 0.034    0.964
+248    -0.00210   -0.00264        0.0438 0.0438 0.044    0.956
+249     0.00748    0.00748        0.145  0.145  0.048    0.952
+250     0.00899    0.00899        0.146  0.146  0.046    0.954
+251     0.285     -0.000449       0.0422 0.0422 1        0.952
+252     0.285     -0.000439       0.0422 0.0421 1        0.952
+253     0.286     -0.000111       0.0420 0.0419 1        0.942
+254     0.0231     0.000212       0.0175 0.0175 0.168    0.974
+255     0.0231     0.000210       0.0175 0.0175 0.168    0.974
+256     0.0229     0.0000254      0.0173 0.0173 0.16     0.98 
+257     0.0444     0.00464        0.0360 0.0363 0.15     0.98 
+258     0.0444     0.00464        0.0360 0.0363 0.15     0.98 
+259     0.0443     0.00455        0.0360 0.0362 0.142    0.978
+260     0.0327     0.00134        0.0199 0.0199 0.266    0.98 
+261     0.0327     0.00134        0.0199 0.0199 0.266    0.98 
+262     0.0331     0.00175        0.0201 0.0202 0.27     0.978
+263     0.133      0.00449        0.0642 0.0643 0.424    0.982
+264     0.133      0.00449        0.0642 0.0643 0.424    0.98 
+265     0.133      0.00428        0.0641 0.0642 0.406    0.98 
+266    -0.00871    0.00152        0.0350 0.0350 0.03     0.982
+267    -0.00889    0.00134        0.0352 0.0351 0.032    0.974
+268    -0.121     -0.000365       0.0710 0.0709 0.266    0.98 
+269    -0.121     -0.000396       0.0718 0.0717 0.256    0.978
+270     0.0215     0.000926       0.0403 0.0403 0.034    0.984
+271     0.0215     0.000948       0.0403 0.0403 0.044    0.982
+272    -0.180     -0.00557        0.137  0.137  0.202    0.968
+273    -0.179     -0.00539        0.137  0.137  0.198    0.962
+274     0.229      0.0000584      0.0351 0.0350 1        0.976
+275     0.229      0.0000798      0.0351 0.0351 1        0.982
+276     0.229      0.000167       0.0343 0.0342 1        0.976
+277     0.0335     0.000704       0.0200 0.0200 0.37     0.95 
+278     0.0335     0.000703       0.0200 0.0200 0.37     0.95 
+279     0.0335     0.000630       0.0201 0.0201 0.37     0.952
+280     0.0619     0.000903       0.0427 0.0427 0.326    0.952
+281     0.0619     0.000907       0.0427 0.0427 0.326    0.952
+282     0.0618     0.000813       0.0427 0.0427 0.308    0.96 
+283     0.0407    -0.000962       0.0223 0.0223 0.418    0.954
+284     0.0407    -0.000959       0.0223 0.0223 0.418    0.954
+285     0.0407    -0.000965       0.0224 0.0224 0.42     0.956
+286     0.136     -0.00198        0.0755 0.0754 0.418    0.95 
+287     0.136     -0.00197        0.0755 0.0754 0.418    0.95 
+288     0.135     -0.00214        0.0754 0.0753 0.436    0.946
+289    -0.0101     0.000708       0.0402 0.0402 0.05     0.952
+290    -0.00995    0.000816       0.0402 0.0402 0.052    0.954
+291    -0.111     -0.00590        0.0838 0.0839 0.262    0.94 
+292    -0.111     -0.00586        0.0828 0.0829 0.256    0.948
+293    -0.0127     0.000282       0.0470 0.0470 0.058    0.96 
+294    -0.0123     0.000668       0.0473 0.0472 0.054    0.96 
+295    -0.168     -0.00462        0.153  0.152  0.188    0.952
+296    -0.167     -0.00396        0.151  0.151  0.184    0.956
+297     0.221     -0.000910       0.0416 0.0415 1        0.944
+298     0.221     -0.000982       0.0415 0.0415 1        0.944
+299     0.221     -0.000592       0.0410 0.0409 1        0.954
+300    -0.000765  -0.000765       0.0202 0.0202 0.04     0.96 
+301    -0.000766  -0.000766       0.0202 0.0202 0.04     0.96 
+302    -0.000680  -0.000680       0.0201 0.0201 0.046    0.954
+303    -0.00174   -0.00174        0.0394 0.0394 0.038    0.962
+304    -0.00174   -0.00174        0.0395 0.0394 0.038    0.962
+305    -0.00199   -0.00199        0.0392 0.0392 0.032    0.968
+306    -0.0000156 -0.0000156      0.0242 0.0241 0.056    0.944
+307    -0.0000187 -0.0000187      0.0242 0.0242 0.056    0.944
+308    -0.000107  -0.000107       0.0240 0.0240 0.054    0.946
+309    -0.00243   -0.00243        0.0716 0.0716 0.04     0.96 
+310    -0.00244   -0.00244        0.0716 0.0716 0.04     0.96 
+311    -0.00254   -0.00254        0.0717 0.0716 0.04     0.96 
+312    -0.00289   -0.00289        0.0408 0.0409 0.056    0.944
+313    -0.00287   -0.00287        0.0406 0.0407 0.054    0.946
+314    -0.00651   -0.00651        0.0827 0.0828 0.054    0.946
+315    -0.00642   -0.00642        0.0829 0.0831 0.062    0.938
+316    -0.00330   -0.00330        0.0476 0.0477 0.054    0.946
+317    -0.00273   -0.00273        0.0481 0.0481 0.056    0.944
+318    -0.00458   -0.00458        0.158  0.158  0.068    0.932
+319    -0.00464   -0.00464        0.159  0.159  0.076    0.924
+320    -0.00285   -0.00285        0.0387 0.0387 0.036    0.964
+321    -0.00290   -0.00290        0.0387 0.0388 0.036    0.964
+322    -0.00260   -0.00260        0.0383 0.0384 0.034    0.966
+# A tibble: 9 × 11
+  inquiry                published_estimate published_se published_n
+  <chr>                               <dbl>        <dbl>       <dbl>
+1 ad_general                        0.0490        0.0232        1849
+2 ad_like                           0.167         0.0753        1862
+3 ad_cares                          0.0374        0.0204        1858
+4 ad_confidence                     0.0758        0.0415        1861
+5 survey_linked_fate                0.243         0.0403        1861
+6 interaction_general              -0.0239        0.0465        1849
+7 interaction_cares                 0.00669       0.0410        1858
+8 interaction_confidence           -0.121         0.0831        1861
+9 interaction_like                 -0.166         0.151         1862
+  declared_estimate declared_se reproduces interacted_estimate interacted_se
+              <dbl>       <dbl> <lgl>                    <dbl>         <dbl>
+1           0.0490       0.0232 TRUE                   0.0490         0.0232
+2           0.167        0.0753 TRUE                   0.167          0.0753
+3           0.0374       0.0204 TRUE                   0.0374         0.0205
+4           0.0758       0.0415 TRUE                   0.0758         0.0415
+5           0.243        0.0403 TRUE                   0.243          0.0403
+6          -0.0239       0.0465 TRUE                  -0.0239         0.0465
+7           0.00669      0.0410 TRUE                   0.00669        0.0410
+8          -0.121        0.0831 TRUE                  -0.121          0.0831
+9          -0.166        0.151  TRUE                  -0.166          0.151 
+  lin_estimate lin_se
+         <dbl>  <dbl>
+1     0.0483   0.0233
+2     0.168    0.0758
+3     0.0387   0.0203
+4     0.0726   0.0419
+5     0.237    0.0402
+6    -0.0225   0.0466
+7    -0.000292 0.0406
+8    -0.116    0.0838
+9    -0.182    0.152 
+# A tibble: 6 × 2
+  stage                                   n
+  <chr>                               <dbl>
+1 Recruited                            2866
+2 Passed the language quiz (assigned)  1862
+3 Cell: en_ad_en_survey                 462
+4 Cell: es_ad_en_survey                 488
+5 Cell: en_ad_es_survey                 452
+6 Cell: es_ad_es_survey                 460
+# A tibble: 14 × 2
+   design                               off_support
+   <chr>                                      <int>
+ 1 Sharp null                                     0
+ 2 Constant, observed DIM                         0
+ 3 Copula OLS, rho = 0                            0
+ 4 Copula OLS, rho = 1                            0
+ 5 Forest, rho = 0                                0
+ 6 Forest, rho = 1                                0
+ 7 Ex ante, effect = 0, slope = 0                 0
+ 8 Ex ante, effect = 0.05, slope = 0              0
+ 9 Ex ante, effect = 0.1, slope = 0               0
+10 Ex ante, effect = 0.15, slope = 0              0
+11 Ex ante, effect = 0.2, slope = 0               0
+12 Ex ante, effect = 0.3, slope = 0               0
+13 Ex ante, effect = 0.15, slope = 0.05           0
+14 Ex ante, effect = 0.15, slope = 0.1            0

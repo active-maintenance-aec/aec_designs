@@ -1,0 +1,79 @@
+design,inquiry,estimator,estimand,mean_estimate,q025,q975
+Sharp null,ATE_use_of_force,DIM use_of_force,0,0.9578797946283134,-148.2863978179731,161.2151279099183
+Sharp null,ATE_use_of_force,OLS pre use_of_force,0,0.33744139030517994,-151.43815142481355,164.32793673182135
+Sharp null,ATE_complaints,DIM complaints,0,0.14883577021513905,-76.94698065630001,77.42272373083742
+Sharp null,ATE_complaints,OLS pre complaints,0,0.07962067999688008,-76.4073822381691,75.91369005413036
+Sharp null,ATE_disorderly_conduct,DIM disorderly_conduct,0,-1.3058399562356686,-461.8726174839329,468.6604869771628
+Sharp null,ATE_disorderly_conduct,OLS pre disorderly_conduct,0,4.073108320345822,-438.48884817188645,456.3227275483138
+"Constant, observed DIM",ATE_use_of_force,DIM use_of_force,73.64518514106894,76.01092356944608,-63.42382144205163,242.76774333764916
+"Constant, observed DIM",ATE_use_of_force,OLS pre use_of_force,73.64518514106894,75.6020066846068,-72.83469866848685,232.24842449278339
+"Constant, observed DIM",ATE_complaints,DIM complaints,57.26559336674342,58.221242574972315,-13.370625788307853,129.2650150198363
+"Constant, observed DIM",ATE_complaints,OLS pre complaints,57.26559336674342,58.25454548929501,-13.696442649188906,130.27166487852236
+"Constant, observed DIM",ATE_disorderly_conduct,DIM disorderly_conduct,-127.73392522540732,-135.27775216022889,-597.750451473988,332.8834396196777
+"Constant, observed DIM",ATE_disorderly_conduct,OLS pre disorderly_conduct,-127.73392522540732,-134.60289285022256,-550.3101448545106,297.2544510606177
+"Copula OLS, rho = 0",ATE_use_of_force,DIM use_of_force,92.0352935060435,92.60683538351981,-29.273603340180646,209.36989324961337
+"Copula OLS, rho = 0",ATE_use_of_force,OLS pre use_of_force,92.0352935060435,90.72047865902435,-32.67017998199259,200.9008527735437
+"Copula OLS, rho = 0",ATE_complaints,DIM complaints,74.36008381348319,72.26216148209203,15.709150804139384,120.05927119890941
+"Copula OLS, rho = 0",ATE_complaints,OLS pre complaints,74.36008381348319,72.2717848150262,15.84097110509125,120.65805427927822
+"Copula OLS, rho = 0",ATE_disorderly_conduct,DIM disorderly_conduct,-11.543733170567007,-2.6777708507009144,-391.9501099801606,376.45492933179236
+"Copula OLS, rho = 0",ATE_disorderly_conduct,OLS pre disorderly_conduct,-11.543733170567007,-1.6771607611538064,-329.42976918211605,326.6035770275988
+"Copula OLS, rho = 1",ATE_use_of_force,DIM use_of_force,134.79593200980577,132.84212748296167,-11.54954164025613,275.5877411106261
+"Copula OLS, rho = 1",ATE_use_of_force,OLS pre use_of_force,134.79593200980577,133.29545836220686,-10.289800883381027,276.82677686554814
+"Copula OLS, rho = 1",ATE_complaints,DIM complaints,71.6360055356188,73.43246467057817,1.5431156013559715,149.453127233101
+"Copula OLS, rho = 1",ATE_complaints,OLS pre complaints,71.6360055356188,73.27973407525339,-0.30061062710957326,151.55428111438113
+"Copula OLS, rho = 1",ATE_disorderly_conduct,DIM disorderly_conduct,-98.95076962667537,-100.9112003847967,-584.8329015994341,380.86207925558665
+"Copula OLS, rho = 1",ATE_disorderly_conduct,OLS pre disorderly_conduct,-98.95076962667537,-100.61193840227267,-543.7618318441005,360.46342679393473
+"Forest, rho = 0",ATE_use_of_force,DIM use_of_force,142.74742989468533,142.66174286036116,25.624687484956496,277.8362455384562
+"Forest, rho = 0",ATE_use_of_force,OLS pre use_of_force,142.74742989468533,140.90970815978318,29.828893541571084,264.47740257027704
+"Forest, rho = 0",ATE_complaints,DIM complaints,69.74255068505376,71.01502504591566,14.024759540059334,124.35431001581841
+"Forest, rho = 0",ATE_complaints,OLS pre complaints,69.74255068505376,70.95471007943496,14.303592260441658,125.17701210170378
+"Forest, rho = 0",ATE_disorderly_conduct,DIM disorderly_conduct,-145.4472641651698,-133.89414392982098,-508.24928858166516,199.29810258587423
+"Forest, rho = 0",ATE_disorderly_conduct,OLS pre disorderly_conduct,-145.4472641651698,-152.64639012313108,-504.786667318638,137.15504269878184
+"Forest, rho = 1",ATE_use_of_force,DIM use_of_force,100.81578567960756,98.13047919655705,-57.614700545159025,246.22278174714847
+"Forest, rho = 1",ATE_use_of_force,OLS pre use_of_force,100.81578567960756,97.38690460859556,-52.452112520528885,244.6156099361363
+"Forest, rho = 1",ATE_complaints,DIM complaints,69.74142166442725,71.5964315915276,-3.54922733101273,142.57259389267048
+"Forest, rho = 1",ATE_complaints,OLS pre complaints,69.74142166442725,71.36637090711208,-2.9801312808030294,143.4925433527935
+"Forest, rho = 1",ATE_disorderly_conduct,DIM disorderly_conduct,-74.61869190090323,-71.3264186467364,-595.0938887647148,440.99591353654625
+"Forest, rho = 1",ATE_disorderly_conduct,OLS pre disorderly_conduct,-74.61869190090323,-79.77789423005603,-562.7662044929976,384.95225942188586
+"Ex ante, effect = -0.2, slope = 0",ATE_use_of_force,DIM use_of_force,-160.4588244211952,-157.30127099055773,-300.0196149274338,-12.924073604503473
+"Ex ante, effect = -0.2, slope = 0",ATE_use_of_force,OLS pre use_of_force,-160.4588244211952,-156.8838216622246,-299.8160818644916,-11.043620044971767
+"Ex ante, effect = -0.2, slope = 0",ATE_complaints,DIM complaints,-55.770041920809916,-55.5788578197235,-122.65675410935556,15.611073178670123
+"Ex ante, effect = -0.2, slope = 0",ATE_complaints,OLS pre complaints,-55.770041920809916,-55.44050286099121,-119.67675251953084,13.149930837211734
+"Ex ante, effect = -0.2, slope = 0",ATE_disorderly_conduct,DIM disorderly_conduct,-280.5064450152313,-286.43448733708914,-738.9279782433406,146.5397994105639
+"Ex ante, effect = -0.2, slope = 0",ATE_disorderly_conduct,OLS pre disorderly_conduct,-280.5064450152313,-287.2232598249741,-681.9909224830287,114.6280453785097
+"Ex ante, effect = 0, slope = 0, multiplicative",ATE_use_of_force,DIM use_of_force,0,3.015405706361019,-150.48981429376073,164.44102096642666
+"Ex ante, effect = 0, slope = 0, multiplicative",ATE_use_of_force,OLS pre use_of_force,0,2.720740438107163,-148.0932198771235,161.5850757935802
+"Ex ante, effect = 0, slope = 0, multiplicative",ATE_complaints,DIM complaints,0,-2.5564368227789322,-79.6356037631987,78.64239088687725
+"Ex ante, effect = 0, slope = 0, multiplicative",ATE_complaints,OLS pre complaints,0,-2.5506671927127833,-80.2777561828602,79.12814321251585
+"Ex ante, effect = 0, slope = 0, multiplicative",ATE_disorderly_conduct,DIM disorderly_conduct,0,3.4242473363114723,-540.0027092736286,495.34946723084306
+"Ex ante, effect = 0, slope = 0, multiplicative",ATE_disorderly_conduct,OLS pre disorderly_conduct,0,6.903647921009365,-464.791570692407,429.38585773634645
+"Ex ante, effect = -0.1, slope = 0, multiplicative",ATE_use_of_force,DIM use_of_force,-79.11104727568151,-81.96861506942179,-236.02188371672582,68.54576287495831
+"Ex ante, effect = -0.1, slope = 0, multiplicative",ATE_use_of_force,OLS pre use_of_force,-79.11104727568151,-82.62289918278393,-248.87866211194603,71.20593736713283
+"Ex ante, effect = -0.1, slope = 0, multiplicative",ATE_complaints,DIM complaints,-26.40605016466832,-27.208959992647017,-98.76943246658945,47.231017667779625
+"Ex ante, effect = -0.1, slope = 0, multiplicative",ATE_complaints,OLS pre complaints,-26.40605016466832,-27.060034445041296,-97.19496016176677,46.520948691045405
+"Ex ante, effect = -0.1, slope = 0, multiplicative",ATE_disorderly_conduct,DIM disorderly_conduct,-152.7632809885453,-152.51610264496298,-593.7639718052482,319.5195621368491
+"Ex ante, effect = -0.1, slope = 0, multiplicative",ATE_disorderly_conduct,OLS pre disorderly_conduct,-152.7632809885453,-153.91970994341713,-555.1739554294469,240.45577780649705
+"Ex ante, effect = -0.2, slope = 0, multiplicative",ATE_use_of_force,DIM use_of_force,-159.6728085081386,-165.64157571179248,-308.25822096649875,-2.742927256937537
+"Ex ante, effect = -0.2, slope = 0, multiplicative",ATE_use_of_force,OLS pre use_of_force,-159.6728085081386,-166.18968264976678,-309.92694064310604,-9.90925667201213
+"Ex ante, effect = -0.2, slope = 0, multiplicative",ATE_complaints,DIM complaints,-55.86441330821751,-57.66999128225839,-123.41397505541417,11.139127813074124
+"Ex ante, effect = -0.2, slope = 0, multiplicative",ATE_complaints,OLS pre complaints,-55.86441330821751,-57.712307292934746,-123.5393604636723,10.587163936250246
+"Ex ante, effect = -0.2, slope = 0, multiplicative",ATE_disorderly_conduct,DIM disorderly_conduct,-315.2735785740389,-309.98394323172784,-760.722423817457,94.55213006205145
+"Ex ante, effect = -0.2, slope = 0, multiplicative",ATE_disorderly_conduct,OLS pre disorderly_conduct,-315.2735785740389,-315.32830762932736,-724.0155572988083,62.49855988042276
+"Ex ante, effect = -0.3, slope = 0, multiplicative",ATE_use_of_force,DIM use_of_force,-232.41250705439484,-229.82263706373715,-362.4753682215145,-96.38598923570689
+"Ex ante, effect = -0.3, slope = 0, multiplicative",ATE_use_of_force,OLS pre use_of_force,-232.41250705439484,-230.04281301695673,-363.1925595806388,-95.8283607060097
+"Ex ante, effect = -0.3, slope = 0, multiplicative",ATE_complaints,DIM complaints,-82.05021215130498,-80.29980865563178,-149.61854473713905,-18.730020561119055
+"Ex ante, effect = -0.3, slope = 0, multiplicative",ATE_complaints,OLS pre complaints,-82.05021215130498,-80.29294444631175,-149.1112969545096,-18.713561964551445
+"Ex ante, effect = -0.3, slope = 0, multiplicative",ATE_disorderly_conduct,DIM disorderly_conduct,-484.6361338805972,-509.5949687869608,-965.3013282160373,-63.106577746474755
+"Ex ante, effect = -0.3, slope = 0, multiplicative",ATE_disorderly_conduct,OLS pre disorderly_conduct,-484.6361338805972,-500.68167379700327,-928.0327204783405,-89.8732541478243
+"Ex ante, effect = -0.5, slope = 0, multiplicative",ATE_use_of_force,DIM use_of_force,-392.0276710943079,-392.8216961335752,-512.4678113737934,-271.3856863371427
+"Ex ante, effect = -0.5, slope = 0, multiplicative",ATE_use_of_force,OLS pre use_of_force,-392.0276710943079,-391.96809437308417,-507.2056576418696,-271.3119150862043
+"Ex ante, effect = -0.5, slope = 0, multiplicative",ATE_complaints,DIM complaints,-125.38192290554359,-124.9581541131992,-185.39529276565725,-75.10817204538196
+"Ex ante, effect = -0.5, slope = 0, multiplicative",ATE_complaints,OLS pre complaints,-125.38192290554359,-124.87097754694597,-185.09094764716406,-75.10242348493315
+"Ex ante, effect = -0.5, slope = 0, multiplicative",ATE_disorderly_conduct,DIM disorderly_conduct,-744.3261861608173,-740.6499600473796,-1133.0080444159944,-352.31320886154424
+"Ex ante, effect = -0.5, slope = 0, multiplicative",ATE_disorderly_conduct,OLS pre disorderly_conduct,-744.3261861608173,-737.2785639238169,-1126.1390563466625,-375.1139819038668
+"Ex ante, effect = -0.2, slope = -0.1, multiplicative",ATE_use_of_force,DIM use_of_force,-153.97011459520235,-155.25593421987958,-288.039232839526,-25.31917200110705
+"Ex ante, effect = -0.2, slope = -0.1, multiplicative",ATE_use_of_force,OLS pre use_of_force,-153.97011459520235,-154.92483811131973,-291.53216772530993,-22.347969321096087
+"Ex ante, effect = -0.2, slope = -0.1, multiplicative",ATE_complaints,DIM complaints,-54.07858416257788,-56.84948030250666,-123.9981486562387,6.635439005308001
+"Ex ante, effect = -0.2, slope = -0.1, multiplicative",ATE_complaints,OLS pre complaints,-54.07858416257788,-56.935381014521546,-123.44439979121208,7.508357364074569
+"Ex ante, effect = -0.2, slope = -0.1, multiplicative",ATE_disorderly_conduct,DIM disorderly_conduct,-258.00883866585235,-240.08534060308173,-662.1401649263285,156.44706203998047
+"Ex ante, effect = -0.2, slope = -0.1, multiplicative",ATE_disorderly_conduct,OLS pre disorderly_conduct,-258.00883866585235,-223.76160883778456,-645.8772540329078,165.84538852585536

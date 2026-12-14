@@ -1,0 +1,239 @@
+---
+title: "Coppock and Green (2015)"
+subtitle: "Assessing the correspondence between experimental results obtained in the lab and field: A review of recent social science research. *Political Science Research and Methods*."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_green_2015.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_green_2015_study_meta"
+output <- file.path("studies", study, "output")
+pars <- read_csv(file.path(output, "parameters.csv"), show_col_types = FALSE)
+pairs <- read_csv(file.path(output, "pairs.csv"), show_col_types = FALSE)
+check <- read_csv(file.path(output, "real_data_check.csv"), show_col_types = FALSE)
+seeded <- read_csv(file.path(output, "real_data_check_seeded_failure.csv"), show_col_types = FALSE)
+real <- read_csv(file.path(output, "real_data_estimators.csv"), show_col_types = FALSE)
+errcor <- read_csv(file.path(output, "error_correlation.csv"), show_col_types = FALSE)
+models <- read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE)
+variations <- read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE)
+f2 <- \(x) sprintf("%.2f", x)
+f3 <- \(x) sprintf("%.3f", x)
+e_sp <- "Spearman (the paper's)"
+e_pe <- "Pearson (the paper's)"
+e_dis <- "Disattenuated, corrected reliability (the paper's)"
+e_sq <- "Disattenuated, squared reliability (as published)"
+e_mom <- "Moments, study bootstrap"
+e_dem <- "Deming, all pairs"
+e_ols <- "OLS, all pairs, CR2 by study"
+cor_ests <- c(e_sp, e_pe, e_dis, e_sq, e_mom)
+est_colors <- set_names(method_colors[1:5], cor_ests)
+near <- \(x, y) !is.na(x) & abs(x - y) < 1e-9
+b_fit <- pars$b
+sd_fit <- pars$sigma_delta
+# One row of the diagnosands: a model, an estimator, an inquiry, and the parameters that pick out its row
+dg <- \(model_prefix, est, inq = "correlation", b = NULL, lab = NULL, share = NULL) {
+  diagnosand_row(models, model_prefix, est, inq, b = b, se_scale_lab = lab, delta_study_share = share)
+}
+r_est <- \(est, inq = "correlation") real |> filter(estimator == est, inquiry == inq)
+v_at <- \(est, k_mult, n_mult, inq = "correlation") variations |> filter(estimator == est, inquiry == inq, near(study_multiplier, k_mult), near(respondent_multiplier, n_mult))
+null_sp <- dg("4.", e_sp)
+gate <- map(set_names(cor_ests), \(e) dg("1.", e))
+fit <- map(set_names(cor_ests), \(e) dg("2.", e))
+fit_rank <- dg("2.", e_sp, "rank_correlation_sample")
+quarter_lab <- map(set_names(cor_ests), \(e) dg("7.", e, b = b_fit, lab = 2))
+four_lab <- map(set_names(cor_ests), \(e) dg("7.", e, b = b_fit, lab = 0.5))
+indep <- map(set_names(cor_ests), \(e) dg("5.", e, b = b_fit))
+summary_inq <- c(b = "Forward slope b (field on lab)", sd_ratio = "SD ratio (symmetric)", reverse_slope = "Reverse slope (lab on field, inverted)", correlation = "Correlation of true effects", sigma_delta = "Departure SD sigma_delta")
+fit_inq <- map(set_names(names(summary_inq)), \(q) dg("2.", e_mom, q))
+dem_fit <- dg("2.", e_dem, "b")
+dem_lab <- map(c(quarter = 2, four = 0.5), \(l) dg("7.", e_dem, "b", b = b_fit, lab = l))
+dem_gate <- dg("1.", e_dem, "b")
+v_true <- pars$sd_study^2 + pars$sd_within^2
+cov_true <- b_fit * v_true
+v_field_true <- b_fit^2 * v_true + sd_fit^2
+# Deming of field on lab with lambda = field error variance / lab error variance converges on this axis
+deming_limit <- \(lambda) ((v_field_true - lambda * v_true) + sqrt((v_field_true - lambda * v_true)^2 + 4 * lambda * cov_true^2)) / (2 * cov_true)
+lambda_med <- (pars$median_se_field / pars$median_se_lab)^2
+real_cor <- r_est(e_mom)
+```
+
+**Abstract.** Coppock and Green (2015) collected the `r pars$n_studies` social science studies that ran the same experiment in a lab and in the field and compared `r pars$n_pairs` pairs of treatment effects, each standardized by its control group's SD. The rank-order correlation of the lab and field estimates is `r f2(r_est(e_sp)$estimate[1])`; the Pearson correlation is `r f2(r_est(e_pe)$estimate)`, and corrected for the sampling error in both sets of estimates it is `r f2(r_est(e_dis)$estimate)` (the maintained reproduction's correction of footnote 7's squared reliability, which gave `r f2(r_est(e_sq)$estimate)` once the reproduction's two indexing corrections are applied). The declaration treats the twelve pairs as a paired meta-analysis: each true field effect is `a + b` times the true lab effect plus a departure with SD `sigma_delta`, both sides are measured with error at the published SEs, and effects that share a control group have correlated errors. The inquiries are the correlation of the true effects, which is the paper's target, and the slopes and departure SD that summarize the same cloud. The declared estimators reproduce all `r nrow(check)` published quantities. The diagnosis reads the 0.73 two ways. As a test of whether lab and field effects correspond at all, it is decisive: with no correspondence the rank correlation reaches 0.73 in `r if (null_sp$share_above_0.73 == 0) "none" else f3(null_sp$share_above_0.73)` of 1,000 simulations. As an estimate of the true correlation, the raw rank and Pearson coefficients are attenuated by sampling error (bias `r f3(fit[[e_sp]]$bias)` and `r f3(fit[[e_pe]]$bias)` under the fitted model, and `r f3(gate[[e_sp]]$bias)` and `r f3(gate[[e_pe]]$bias)` even when lab and field agree exactly), while the paper's own disattenuated correlation, with the reliability the reproduction corrects, is close to unbiased (`r f3(fit[[e_dis]]$bias)`). The squared reliability of footnote 7 overcorrects (`r f3(fit[[e_sq]]$bias)`). No published estimate carries an interval; by moments with a study bootstrap the true correlation is `r f2(real_cor$estimate)` [`r f2(real_cor$conf.low)`, `r f2(real_cor$conf.high)`]. The true field effects are more spread out than the lab ones, so the forward slope (`r f2(b_fit)`), the SD ratio (`r f2(fit_inq$sd_ratio$mean_estimand)`), and the reverse slope (`r f2(fit_inq$reverse_slope$mean_estimand)`) differ, and a Deming slope, which this paper did not use, sits between them at a point set by the lab and field sample sizes. The redesign finds that more studies, not more subjects per study, narrow the interval for the correlation, and the lesson for the next lab-field comparison is to report the disattenuated or moment correlation with a study-clustered interval.
+
+## Twelve lab-field pairs
+
+### Declaration
+
+A paired literature is declared as a meta-analysis whose unit is a pair: one treatment effect, standardized by its control group's SD, estimated in a lab study and in a field study of the same intervention. The paper asks whether lab results predict field results, so the inquiry is the correspondence between the true lab and field effects, and the questions the page answers are what the paper's correlations estimate, whether they could have arisen with no correspondence, and how large a lab-field literature must be to pin the correlation down. No subjects are drawn; the data are the `r pars$n_pairs` published pairs and their SEs, from the maintained reproduction's rebuild of the deposit's group means.
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** Study `s` has a true lab effect `m + sd_study * z_s`, and its effect `e` departs from it by `sd_within * z_se`. The true field effect is `a + b * tau_lab + delta`, where `delta` has SD `sigma_delta`, of which a share `delta_study_share` is shared by a study's effects. The parameters are the moments of the real pairs net of their sampling variances: the true lab effects have variance `r f2(v_true)` (SD `r f2(sqrt(v_true))`), the slope of field on lab is `r f2(b_fit)`, the departure SD is `r f2(sd_fit)`, and the correlation of the true effects is `r f2(pars$true_correlation)`. The intercept `a` moves no inquiry and is 0.
+- **Inquiry.** The paper's target is the correlation of the true lab and field effects. The same cloud has three slopes: the forward slope `b` of field on lab (lab as the predictor of the field), the reverse slope `var(tau_field) / cov` (field as the predictor, inverted), and the SD ratio `sd(tau_field) / sd(tau_lab)` (neither); they coincide only when the effects lie on a line. The departure SD `sigma_delta` is also declared, and so is a property of the drawn pairs rather than of the model, the rank correlation of the `r pars$n_pairs` true effects, which is what the paper's Spearman coefficient would be with no sampling error. A meaningful difference is named in advance: a correlation of 0.5 against one of 0.75, the difference between lab results that explain a quarter of the variation in field results and ones that explain more than half.
+- **Data strategy.** Each estimate is its true value plus a normal error at the published SE times `se_scale`. Lab and field samples share no subjects, so their errors are independent. Within one study and context, effects measured against the same control group share its mean, so their errors are correlated: two standardized effects sharing a control of size `n_c` have covariance `1 / n_c`, which gives correlations from `r f2(min(errcor$correlation))` to `r f2(max(errcor$correlation))` for the `r nrow(errcor) / 2` such pairs in each context. Following the standing decision on shared controls, the published model draws these (`error_cor = 1`); model 5 sets them to zero. A number of studies `k` other than 12 resamples whole studies with their effects, SEs, and error correlations.
+- **Answer strategy.** The paper's three estimators of the correlation: Spearman's rank correlation of the 21 estimates (abstract and Figure 2), the Pearson correlation, and the Pearson correlation disattenuated by the geometric mean of two reliabilities, each the mean correlation between two draws of every effect around its estimate (Discussion). The reliability enters as the reproduction corrects it and, as a second estimator, as footnote 7 squares it. None comes with an interval. One alternative: the method-of-moments correlation `cov(estimates) / sqrt((var(lab) - mean(se_lab^2)) (var(field) - mean(se_field^2)))`, with the slopes and `sigma_delta` from the same moments and percentile intervals from a bootstrap that resamples whole studies. For the slope `b`, Deming regression of field on lab (`deming::deming`, jackknife interval) and OLS with CR2 errors clustered by study; neither is in the paper.
+
+#### The real data
+
+The declared estimators reproduce the maintained reproduction's rank correlation (its ground truth for Figure 2), Pearson correlation, both reliabilities, and both disattenuated correlations to within `r format(max(abs(check$difference)), digits = 1)`; the reliabilities use the reproduction's own draws (seed 343, 10,000 simulations, the archive's order). Moving one lab estimate by one SE makes `r sum(!seeded$reproduces)` of the `r nrow(seeded)` rows fail, so the check can fail. The rank correlation is not among them: a one-SE move does not change the first pair's rank.
+
+```{r}
+real |>
+  filter(!(estimator == e_sp & inquiry == "rank_correlation_sample")) |>
+  transmute(Estimator = estimator, Inquiry = summary_inq[inquiry], Estimate = estimate, `Interval` = if_else(is.na(conf.low), NA_character_, str_c("[", f2(conf.low), ", ", f2(conf.high), "]"))) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(Estimate, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The true field effects vary more than the lab effects (SD ratio `r f2(r_est(e_mom, "sd_ratio")$estimate)`), and the moment intervals are wide: twelve studies are twelve clusters, and the forward slope's interval runs from `r f2(r_est(e_mom, "b")$conf.low)` to `r f2(r_est(e_mom, "b")$conf.high)`. The interval for the correlation excludes zero and includes 1 at its upper end.
+
+### Diagnosis
+
+Models vary the slope and the departure SD, then drop the shared-control error correlation, add study-level departures, and change the lab sample's size alone, with 1,000 simulations each; a coverage near 0.95 has a simulation SE of about 0.007.
+
+**The 0.73 as a test.** With no correspondence (`b = 0`, and true field effects with the fitted spread), the paper's rank correlation has mean `r f3(null_sp$mean_estimate)` and RMSE `r f3(null_sp$rmse)`, and it reaches 0.73 in `r if (null_sp$share_above_0.73 == 0) "none" else f3(null_sp$share_above_0.73)` of 1,000 simulations. The paper reports no test, but its headline number could not have come from unrelated lab and field effects.
+
+**The 0.73 as an estimate.** Sampling error in both sets of estimates pulls a raw correlation toward zero. Under exact correspondence (true correlation 1) the rank correlation averages `r f3(gate[[e_sp]]$mean_estimate)` and the Pearson correlation `r f3(gate[[e_pe]]$mean_estimate)`; under the fitted model (true correlation `r f2(fit[[e_sp]]$mean_estimand)`), `r f3(fit[[e_sp]]$mean_estimate)` and `r f3(fit[[e_pe]]$mean_estimate)`. Measured against its own in-sample target, the rank correlation of the drawn true effects (`r f3(fit_rank$mean_estimand)` on average), the rank coefficient is still low by `r f3(-fit_rank$bias)`. The paper's real-data rank correlation sits above its Pearson correlation, where the fitted model expects it below; the fitted model's rank coefficient reaches 0.73 in `r f3(fit[[e_sp]]$share_above_0.73)` of simulations. The paper's Discussion supplies the correction. Its disattenuated correlation, with the reliability as the reproduction corrects it, has bias `r f3(fit[[e_dis]]$bias)` under the fitted model and `r f3(gate[[e_dis]]$bias)` under exact correspondence, close to the moment correlation (`r f3(fit[[e_mom]]$bias)` and `r f3(gate[[e_mom]]$bias)`). The simulated reliability is the correlation between two noisy copies of the estimates, about `var(estimates) / (var(estimates) + mean(se^2))`, where the reliability that recovers the true correlation is `(var(estimates) - mean(se^2)) / var(estimates)`; with SEs a third of the spread of the estimates the two differ little. The squared reliability of footnote 7 divides by too small a number and overshoots (bias `r f3(fit[[e_sq]]$bias)` under the fitted model, `r f3(gate[[e_sq]]$bias)` under exact correspondence, where it averages above 1).
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.2
+#| fig-cap: "Bias of each estimator of the correlation of true effects, by model. Spearman and Pearson are attenuated by sampling error in every model with correspondence; the paper's disattenuated correlation and the moment correlation are close to unbiased; the squared reliability overcorrects. The dotted line marks zero."
+gg_df <-
+  models |>
+  filter(inquiry == "correlation") |>
+  mutate(model_label = str_c(str_remove(model, "^[0-9]\\. "), " (b = ", f2(b), if_else(is.na(delta_study_share), "", str_c(", study share ", delta_study_share)), if_else(is.na(se_scale_lab), "", str_c(", lab subjects x", 1 / se_scale_lab^2)), ")")) |>
+  mutate(model_label = fct_inorder(model_label))
+ggplot(gg_df, aes(bias, model_label, color = estimator)) +
+  geom_vline(xintercept = 0, linetype = "dotted", color = "grey60") +
+  geom_point(size = 2.2) +
+  scale_color_manual(values = est_colors) +
+  scale_y_discrete(limits = rev) +
+  labs(x = "Bias against the correlation of true effects", y = NULL, color = NULL) +
+  theme_minimal(base_size = 9) +
+  guides(color = guide_legend(nrow = 3)) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+**Unequal samples.** How far a raw correlation falls depends on the noisier context. With a quarter of the lab subjects and the true effects unchanged, the rank correlation's bias grows to `r f3(quarter_lab[[e_sp]]$bias)` and the Pearson correlation's to `r f3(quarter_lab[[e_pe]]$bias)`; with four times the lab subjects it shrinks to `r f3(four_lab[[e_sp]]$bias)` and `r f3(four_lab[[e_pe]]$bias)`. The disattenuated correlation stays within `r f3(max(abs(c(quarter_lab[[e_dis]]$bias, four_lab[[e_dis]]$bias))))` of the truth. A raw correlation from a literature of small lab studies understates the correspondence more than one from large lab studies, whatever the true effects.
+
+**The slopes.** Under the fitted model the moment estimators recover each summary of the true effects, with study-bootstrap coverage below 0.95 because twelve clusters are few:
+
+```{r}
+map(names(summary_inq), \(q) dg("2.", e_mom, q)) |>
+  list_rbind() |>
+  transmute(Summary = summary_inq[inquiry], `True value` = mean_estimand, `Mean estimate` = mean_estimate, `Median estimate` = median_estimate, Bias = bias, Coverage = coverage, `Mean interval width` = mean_ci_width) |>
+  gt() |>
+  fmt_number(-Summary, decimals = 3) |>
+  tab_caption("Under the fitted model: each summary of the true effects and its moment estimator with a study bootstrap.") |>
+  tab_options(table.font.size = "small")
+```
+
+The paper fits no slope, and the page's lesson from Coppock, Leeper, and Mullinix applies to any that a reader might: a Deming slope of field on lab converges on an axis between the forward and reverse slopes, set by `lambda`, the ratio of the field estimates' sampling variance to the lab's. At the pairs' median `lambda` of `r f2(lambda_med)` the limit is `r f3(deming_limit(lambda_med))`, and the simulated median Deming slope is `r f3(dem_fit$median_estimate)`, against a forward slope of `r f3(b_fit)`. With the true effects fixed, a quarter of the lab subjects moves its median to `r f3(dem_lab$quarter$median_estimate)` (limit `r f3(deming_limit(lambda_med / 4))`) and four times as many to `r f3(dem_lab$four$median_estimate)` (limit `r f3(deming_limit(4 * lambda_med))`). Under exact correspondence Deming is sound (median `r f3(dem_gate$median_estimate)`, coverage `r f3(dem_gate$coverage)`). OLS of field on lab is attenuated (bias `r f3(dg("2.", e_ols, "b")$bias)`).
+
+**Shared controls and shared departures.** Dropping the shared-control error correlation changes little: under the fitted model the disattenuated correlation's bias is `r f3(indep[[e_dis]]$bias)` with independent errors against `r f3(fit[[e_dis]]$bias)` with them, and the moment correlation's coverage `r f3(indep[[e_mom]]$coverage)` against `r f3(fit[[e_mom]]$coverage)`. When all of the departure is shared by a study's effects, the moment correlation's coverage is `r f3(dg("6.", e_mom, share = 1)$coverage)`, and its estimate of `sigma_delta` covers in `r f3(dg("6.", e_mom, "sigma_delta", share = 1)$coverage)` of simulations.
+
+<details><summary>All models</summary>
+
+```{r}
+models |>
+  transmute(Model = model, b, sigma_delta, `Errors` = if_else(is.na(error_cor), "shared control", "independent"), `Study share` = replace_na(delta_study_share, 0), `Lab subjects` = 1 / replace_na(se_scale_lab, 1)^2, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, `Mean estimate` = mean_estimate, `Median estimate` = median_estimate, Bias = bias, RMSE = rmse, Coverage = coverage, `Share at or above 0.73` = share_above_0.73, Failed = failed, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(b, sigma_delta, Estimand, `Mean estimate`, `Median estimate`, Bias, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Coverage, `Share at or above 0.73`, Failed), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+The variations hold the fitted model and vary the number of studies (6, the published 12, 24, and 48) by the subjects per arm (half, as run, double, and four times, through `se_scale`), with `r variations$sims[1]` simulations each. The paper's Discussion notes that the median lab and field study had about 40 subjects per condition.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.8
+#| fig-cap: "RMSE of each estimator of the correlation of true effects (left) and the mean width of the moment correlation's study-bootstrap interval (right), under the fitted model, by subjects per arm (a multiple of the published sizes, log scale) and number of studies. Solid lines are the published 12 studies."
+gg_df <-
+  variations |>
+  filter(inquiry == "correlation") |>
+  mutate(studies = factor(k, labels = str_c(sort(unique(k)), " studies")))
+g1 <- ggplot(gg_df, aes(respondent_multiplier, rmse, color = estimator, group = interaction(estimator, studies))) +
+  geom_line(aes(linetype = studies), linewidth = 0.5) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4)) +
+  scale_color_manual(values = est_colors) +
+  scale_linetype_manual(values = c("dotted", "solid", "dashed", "twodash")) +
+  labs(x = "Subjects per arm (multiple)", y = "RMSE") +
+  theme_minimal(base_size = 9) + theme(legend.position = "none", panel.grid.minor = element_blank())
+g2 <- ggplot(gg_df |> filter(estimator == e_mom), aes(respondent_multiplier, mean_ci_width, group = studies)) +
+  geom_line(aes(linetype = studies), linewidth = 0.5, color = est_colors[[e_mom]]) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4)) +
+  scale_linetype_manual(values = c("dotted", "solid", "dashed", "twodash")) +
+  labs(x = "Subjects per arm (multiple)", y = "Mean interval width, moment correlation", linetype = NULL) +
+  theme_minimal(base_size = 9) + theme(legend.position = "right", panel.grid.minor = element_blank())
+g_legend <- ggplot(gg_df, aes(respondent_multiplier, rmse, color = estimator)) + geom_line() + scale_color_manual(values = est_colors) + labs(color = NULL) + theme_minimal(base_size = 8) + theme(legend.position = "bottom") + guides(color = guide_legend(ncol = 2))
+legend <- cowplot::get_plot_component(g_legend, "guide-box-bottom", return_all = TRUE)
+gridExtra::grid.arrange(gridExtra::arrangeGrob(g1, g2, ncol = 2, widths = c(1, 1.3)), legend, heights = c(5, 1))
+```
+
+More subjects per arm shrink the attenuation of the raw correlations (the Pearson correlation's bias is `r f3(v_at(e_pe, 1, 1)$bias)` as run and `r f3(v_at(e_pe, 1, 4)$bias)` with four times the subjects), but leave the spread that comes from having only twelve pairs of studies. The moment correlation's interval is `r f2(v_at(e_mom, 1, 1)$mean_ci_width)` wide as run, `r f2(v_at(e_mom, 1, 4)$mean_ci_width)` with four times the subjects, and `r f2(v_at(e_mom, 4, 1)$mean_ci_width)` with four times the studies. The disattenuated correlation's RMSE is `r f3(v_at(e_dis, 1, 1)$rmse)` as run, `r f3(v_at(e_dis, 1, 4)$rmse)` with four times the subjects, and `r f3(v_at(e_dis, 4, 1)$rmse)` with four times the studies.
+
+<details><summary>All variations</summary>
+
+```{r}
+variations |>
+  arrange(estimator, inquiry, k, respondent_multiplier) |>
+  transmute(Estimator = estimator, Inquiry = inquiry, Studies = k, `Subject multiple` = respondent_multiplier, `Median estimate` = median_estimate, Bias = bias, RMSE = rmse, Coverage = coverage, `Mean interval width` = mean_ci_width, Failed = failed, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(`Median estimate`, Bias, RMSE, `Mean interval width`), n_sigfig = 3) |>
+  fmt_number(c(Coverage, Failed), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+**A synthesis.** The paper's headline answers the question whether lab and field effects correspond, and answers it firmly; its raw coefficients understate how much. The correction it offers in the Discussion is the right one, provided the reliability is the correlation and not its square, and it should be the headline: a disattenuated or moment correlation, with an interval that resamples studies. To tell a true correlation of 0.75 from one of 0.5, the interval must be about 0.5 wide or narrower; the moment interval reaches that width at `r v_at(e_mom, 2, 1)$k` studies as run (`r f2(v_at(e_mom, 2, 1)$mean_ci_width)`), and four times the subjects in the published twelve gets it to `r f2(v_at(e_mom, 1, 4)$mean_ci_width)`. A lab-field literature grows by pairs of studies, and each pair counts more than larger samples within the pairs.
+
+**A new lab-field pair.** A new pair of studies adds one or a few points to this cloud. If the inquiry is whether lab results predict field results, the declaration says to standardize both effects on a common scale, report the SEs, and record which effects share a control group; a reanalysis then corrects the correlation for sampling error by moments. If the question is how much a lab effect predicts in the field, the target is the forward slope `b`, which differs from the SD ratio and the reverse slope whenever field effects depart from the line, so the report should name which slope it means.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`real_data_estimators.R`</summary>
+
+```{r}
+design_source(study, "real_data_estimators.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+**Known issues.** The data are the maintained reproduction's standardized effects, rebuilt from the deposit's group means, SDs, and sizes; there are no microdata. The published values are the reproduction's, which correct two indexing errors in the deposit (the List (2006) field SE and the Gneezy and Rustichini (2004) female standardization) and footnote 7's squared reliability, so the printed Pearson 0.64 and disattenuated 0.80 are not reproduced; the reproduction's README traces both. The standardized SEs treat each control group's SD as known. Jerit, Barabas, and Clifford (2013) contribute the one of 17 candidate questions that puts the pooled rank correlation at its median (footnote 5); the declaration treats that pair as given and does not model the choice. The moment split of the true lab variance between studies and effects within them is noisy with twelve studies, so the within-study SD is set to make the total match the net lab variance. Not declared: Figure 3's robustness of the rank correlation to dropping pairs, the Table 1 and 2 hypothetical illustration, and Figure 1's within-study comparisons.

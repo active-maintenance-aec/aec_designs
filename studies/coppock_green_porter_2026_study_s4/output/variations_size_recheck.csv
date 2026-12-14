@@ -1,0 +1,9 @@
+model,estimator,inquiry,sims,power,coverage
+"Ex ante, effect = 0, slope = 0",Dose OLS,ATE_dose_3,2000,0.0495,0.9505
+"Ex ante, effect = 0, slope = 0",Lin,ATE_dose_3,2000,0.045,0.955
+"Ex ante, effect = 0, slope = 0",Stratified dose_3,ATE_dose_3,2000,0.0465,0.9535
+"Ex ante, effect = 0, slope = 0",Dose OLS,ATE_dose_6,2000,0.0545,0.9455
+"Ex ante, effect = 0, slope = 0",Lin,ATE_dose_6,2000,0.05,0.95
+"Ex ante, effect = 0, slope = 0",Stratified dose_6,ATE_dose_6,2000,0.0485,0.9515
+"Ex ante, effect = 0, slope = 0",Dose OLS dose_6_vs_3,ATE_dose_6_vs_3,2000,0.046,0.954
+"Ex ante, effect = 0, slope = 0",Lin dose_6_vs_3,ATE_dose_6_vs_3,2000,0.0485,0.9515

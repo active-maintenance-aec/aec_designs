@@ -1,0 +1,11 @@
+cell,mu_gap,se_gap,fails
+"Vote buying, underreporting",0.0024890641291168136,5.452353700100276e-4,TRUE
+"Turnout, overreporting",0.003024116398371829,0.0036383865330186435,TRUE
+"Racial prejudice, underreporting",0.006702369700605462,0.003592101493766979,TRUE
+"Religious prejudice, underreporting",0.006070983754183539,0.0013253088532347475,TRUE
+"Sexual orientation, overreporting",0.007107212721050806,0.007735372203841379,TRUE
+"Sexual orientation, underreporting",0.003674684861442447,9.711985012254079e-4,TRUE
+"Authoritarian regimes, overreporting",0.0012990302208895077,3.5447002783462606e-4,TRUE
+"Authoritarian regimes, underreporting",0.004208204501746998,0.0016201898912533014,TRUE
+"All results, underreporting",2.363006576356838e-4,8.220617100465968e-5,TRUE
+"All results, overreporting",2.8424666202636617e-4,3.879574077655587e-5,FALSE

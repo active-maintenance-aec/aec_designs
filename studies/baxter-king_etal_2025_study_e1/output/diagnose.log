@@ -1,0 +1,1933 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 546 × 13
+    design                               inquiry                
+    <chr>                                <chr>                  
+  1 Sharp null                           ate_fauci              
+  2 Sharp null                           ate_fauci              
+  3 Sharp null                           ate_fauci_personal     
+  4 Sharp null                           ate_fauci_social       
+  5 Sharp null                           ate_insurance          
+  6 Sharp null                           ate_insurance          
+  7 Sharp null                           ate_insurance_personal 
+  8 Sharp null                           ate_insurance_social   
+  9 Sharp null                           ate_pharmacy           
+ 10 Sharp null                           ate_pharmacy           
+ 11 Sharp null                           ate_pharmacy_personal  
+ 12 Sharp null                           ate_pharmacy_social    
+ 13 Sharp null                           ate_physician          
+ 14 Sharp null                           ate_physician          
+ 15 Sharp null                           ate_physician_personal 
+ 16 Sharp null                           ate_physician_social   
+ 17 Sharp null                           ate_spiritual          
+ 18 Sharp null                           ate_spiritual          
+ 19 Sharp null                           ate_spiritual_personal 
+ 20 Sharp null                           ate_spiritual_social   
+ 21 Sharp null                           ate_trump              
+ 22 Sharp null                           ate_trump              
+ 23 Sharp null                           ate_trump_personal     
+ 24 Sharp null                           ate_trump_social       
+ 25 Sharp null                           ate_trumpfauci         
+ 26 Sharp null                           ate_trumpfauci         
+ 27 Sharp null                           ate_trumpfauci_personal
+ 28 Sharp null                           ate_trumpfauci_social  
+ 29 Sharp null                           sate_fauci             
+ 30 Sharp null                           sate_fauci             
+ 31 Sharp null                           sate_insurance         
+ 32 Sharp null                           sate_insurance         
+ 33 Sharp null                           sate_pharmacy          
+ 34 Sharp null                           sate_pharmacy          
+ 35 Sharp null                           sate_physician         
+ 36 Sharp null                           sate_physician         
+ 37 Sharp null                           sate_spiritual         
+ 38 Sharp null                           sate_spiritual         
+ 39 Sharp null                           sate_trump             
+ 40 Sharp null                           sate_trump             
+ 41 Sharp null                           sate_trumpfauci        
+ 42 Sharp null                           sate_trumpfauci        
+ 43 Constant, observed DIM               ate_fauci              
+ 44 Constant, observed DIM               ate_fauci              
+ 45 Constant, observed DIM               ate_fauci_personal     
+ 46 Constant, observed DIM               ate_fauci_social       
+ 47 Constant, observed DIM               ate_insurance          
+ 48 Constant, observed DIM               ate_insurance          
+ 49 Constant, observed DIM               ate_insurance_personal 
+ 50 Constant, observed DIM               ate_insurance_social   
+ 51 Constant, observed DIM               ate_pharmacy           
+ 52 Constant, observed DIM               ate_pharmacy           
+ 53 Constant, observed DIM               ate_pharmacy_personal  
+ 54 Constant, observed DIM               ate_pharmacy_social    
+ 55 Constant, observed DIM               ate_physician          
+ 56 Constant, observed DIM               ate_physician          
+ 57 Constant, observed DIM               ate_physician_personal 
+ 58 Constant, observed DIM               ate_physician_social   
+ 59 Constant, observed DIM               ate_spiritual          
+ 60 Constant, observed DIM               ate_spiritual          
+ 61 Constant, observed DIM               ate_spiritual_personal 
+ 62 Constant, observed DIM               ate_spiritual_social   
+ 63 Constant, observed DIM               ate_trump              
+ 64 Constant, observed DIM               ate_trump              
+ 65 Constant, observed DIM               ate_trump_personal     
+ 66 Constant, observed DIM               ate_trump_social       
+ 67 Constant, observed DIM               ate_trumpfauci         
+ 68 Constant, observed DIM               ate_trumpfauci         
+ 69 Constant, observed DIM               ate_trumpfauci_personal
+ 70 Constant, observed DIM               ate_trumpfauci_social  
+ 71 Constant, observed DIM               sate_fauci             
+ 72 Constant, observed DIM               sate_fauci             
+ 73 Constant, observed DIM               sate_insurance         
+ 74 Constant, observed DIM               sate_insurance         
+ 75 Constant, observed DIM               sate_pharmacy          
+ 76 Constant, observed DIM               sate_pharmacy          
+ 77 Constant, observed DIM               sate_physician         
+ 78 Constant, observed DIM               sate_physician         
+ 79 Constant, observed DIM               sate_spiritual         
+ 80 Constant, observed DIM               sate_spiritual         
+ 81 Constant, observed DIM               sate_trump             
+ 82 Constant, observed DIM               sate_trump             
+ 83 Constant, observed DIM               sate_trumpfauci        
+ 84 Constant, observed DIM               sate_trumpfauci        
+ 85 Copula OLS, rho = 0                  ate_fauci              
+ 86 Copula OLS, rho = 0                  ate_fauci              
+ 87 Copula OLS, rho = 0                  ate_fauci_personal     
+ 88 Copula OLS, rho = 0                  ate_fauci_social       
+ 89 Copula OLS, rho = 0                  ate_insurance          
+ 90 Copula OLS, rho = 0                  ate_insurance          
+ 91 Copula OLS, rho = 0                  ate_insurance_personal 
+ 92 Copula OLS, rho = 0                  ate_insurance_social   
+ 93 Copula OLS, rho = 0                  ate_pharmacy           
+ 94 Copula OLS, rho = 0                  ate_pharmacy           
+ 95 Copula OLS, rho = 0                  ate_pharmacy_personal  
+ 96 Copula OLS, rho = 0                  ate_pharmacy_social    
+ 97 Copula OLS, rho = 0                  ate_physician          
+ 98 Copula OLS, rho = 0                  ate_physician          
+ 99 Copula OLS, rho = 0                  ate_physician_personal 
+100 Copula OLS, rho = 0                  ate_physician_social   
+101 Copula OLS, rho = 0                  ate_spiritual          
+102 Copula OLS, rho = 0                  ate_spiritual          
+103 Copula OLS, rho = 0                  ate_spiritual_personal 
+104 Copula OLS, rho = 0                  ate_spiritual_social   
+105 Copula OLS, rho = 0                  ate_trump              
+106 Copula OLS, rho = 0                  ate_trump              
+107 Copula OLS, rho = 0                  ate_trump_personal     
+108 Copula OLS, rho = 0                  ate_trump_social       
+109 Copula OLS, rho = 0                  ate_trumpfauci         
+110 Copula OLS, rho = 0                  ate_trumpfauci         
+111 Copula OLS, rho = 0                  ate_trumpfauci_personal
+112 Copula OLS, rho = 0                  ate_trumpfauci_social  
+113 Copula OLS, rho = 0                  sate_fauci             
+114 Copula OLS, rho = 0                  sate_fauci             
+115 Copula OLS, rho = 0                  sate_insurance         
+116 Copula OLS, rho = 0                  sate_insurance         
+117 Copula OLS, rho = 0                  sate_pharmacy          
+118 Copula OLS, rho = 0                  sate_pharmacy          
+119 Copula OLS, rho = 0                  sate_physician         
+120 Copula OLS, rho = 0                  sate_physician         
+121 Copula OLS, rho = 0                  sate_spiritual         
+122 Copula OLS, rho = 0                  sate_spiritual         
+123 Copula OLS, rho = 0                  sate_trump             
+124 Copula OLS, rho = 0                  sate_trump             
+125 Copula OLS, rho = 0                  sate_trumpfauci        
+126 Copula OLS, rho = 0                  sate_trumpfauci        
+127 Copula OLS, rho = 1                  ate_fauci              
+128 Copula OLS, rho = 1                  ate_fauci              
+129 Copula OLS, rho = 1                  ate_fauci_personal     
+130 Copula OLS, rho = 1                  ate_fauci_social       
+131 Copula OLS, rho = 1                  ate_insurance          
+132 Copula OLS, rho = 1                  ate_insurance          
+133 Copula OLS, rho = 1                  ate_insurance_personal 
+134 Copula OLS, rho = 1                  ate_insurance_social   
+135 Copula OLS, rho = 1                  ate_pharmacy           
+136 Copula OLS, rho = 1                  ate_pharmacy           
+137 Copula OLS, rho = 1                  ate_pharmacy_personal  
+138 Copula OLS, rho = 1                  ate_pharmacy_social    
+139 Copula OLS, rho = 1                  ate_physician          
+140 Copula OLS, rho = 1                  ate_physician          
+141 Copula OLS, rho = 1                  ate_physician_personal 
+142 Copula OLS, rho = 1                  ate_physician_social   
+143 Copula OLS, rho = 1                  ate_spiritual          
+144 Copula OLS, rho = 1                  ate_spiritual          
+145 Copula OLS, rho = 1                  ate_spiritual_personal 
+146 Copula OLS, rho = 1                  ate_spiritual_social   
+147 Copula OLS, rho = 1                  ate_trump              
+148 Copula OLS, rho = 1                  ate_trump              
+149 Copula OLS, rho = 1                  ate_trump_personal     
+150 Copula OLS, rho = 1                  ate_trump_social       
+151 Copula OLS, rho = 1                  ate_trumpfauci         
+152 Copula OLS, rho = 1                  ate_trumpfauci         
+153 Copula OLS, rho = 1                  ate_trumpfauci_personal
+154 Copula OLS, rho = 1                  ate_trumpfauci_social  
+155 Copula OLS, rho = 1                  sate_fauci             
+156 Copula OLS, rho = 1                  sate_fauci             
+157 Copula OLS, rho = 1                  sate_insurance         
+158 Copula OLS, rho = 1                  sate_insurance         
+159 Copula OLS, rho = 1                  sate_pharmacy          
+160 Copula OLS, rho = 1                  sate_pharmacy          
+161 Copula OLS, rho = 1                  sate_physician         
+162 Copula OLS, rho = 1                  sate_physician         
+163 Copula OLS, rho = 1                  sate_spiritual         
+164 Copula OLS, rho = 1                  sate_spiritual         
+165 Copula OLS, rho = 1                  sate_trump             
+166 Copula OLS, rho = 1                  sate_trump             
+167 Copula OLS, rho = 1                  sate_trumpfauci        
+168 Copula OLS, rho = 1                  sate_trumpfauci        
+169 Forest, rho = 0                      ate_fauci              
+170 Forest, rho = 0                      ate_fauci              
+171 Forest, rho = 0                      ate_fauci_personal     
+172 Forest, rho = 0                      ate_fauci_social       
+173 Forest, rho = 0                      ate_insurance          
+174 Forest, rho = 0                      ate_insurance          
+175 Forest, rho = 0                      ate_insurance_personal 
+176 Forest, rho = 0                      ate_insurance_social   
+177 Forest, rho = 0                      ate_pharmacy           
+178 Forest, rho = 0                      ate_pharmacy           
+179 Forest, rho = 0                      ate_pharmacy_personal  
+180 Forest, rho = 0                      ate_pharmacy_social    
+181 Forest, rho = 0                      ate_physician          
+182 Forest, rho = 0                      ate_physician          
+183 Forest, rho = 0                      ate_physician_personal 
+184 Forest, rho = 0                      ate_physician_social   
+185 Forest, rho = 0                      ate_spiritual          
+186 Forest, rho = 0                      ate_spiritual          
+187 Forest, rho = 0                      ate_spiritual_personal 
+188 Forest, rho = 0                      ate_spiritual_social   
+189 Forest, rho = 0                      ate_trump              
+190 Forest, rho = 0                      ate_trump              
+191 Forest, rho = 0                      ate_trump_personal     
+192 Forest, rho = 0                      ate_trump_social       
+193 Forest, rho = 0                      ate_trumpfauci         
+194 Forest, rho = 0                      ate_trumpfauci         
+195 Forest, rho = 0                      ate_trumpfauci_personal
+196 Forest, rho = 0                      ate_trumpfauci_social  
+197 Forest, rho = 0                      sate_fauci             
+198 Forest, rho = 0                      sate_fauci             
+199 Forest, rho = 0                      sate_insurance         
+200 Forest, rho = 0                      sate_insurance         
+201 Forest, rho = 0                      sate_pharmacy          
+202 Forest, rho = 0                      sate_pharmacy          
+203 Forest, rho = 0                      sate_physician         
+204 Forest, rho = 0                      sate_physician         
+205 Forest, rho = 0                      sate_spiritual         
+206 Forest, rho = 0                      sate_spiritual         
+207 Forest, rho = 0                      sate_trump             
+208 Forest, rho = 0                      sate_trump             
+209 Forest, rho = 0                      sate_trumpfauci        
+210 Forest, rho = 0                      sate_trumpfauci        
+211 Forest, rho = 1                      ate_fauci              
+212 Forest, rho = 1                      ate_fauci              
+213 Forest, rho = 1                      ate_fauci_personal     
+214 Forest, rho = 1                      ate_fauci_social       
+215 Forest, rho = 1                      ate_insurance          
+216 Forest, rho = 1                      ate_insurance          
+217 Forest, rho = 1                      ate_insurance_personal 
+218 Forest, rho = 1                      ate_insurance_social   
+219 Forest, rho = 1                      ate_pharmacy           
+220 Forest, rho = 1                      ate_pharmacy           
+221 Forest, rho = 1                      ate_pharmacy_personal  
+222 Forest, rho = 1                      ate_pharmacy_social    
+223 Forest, rho = 1                      ate_physician          
+224 Forest, rho = 1                      ate_physician          
+225 Forest, rho = 1                      ate_physician_personal 
+226 Forest, rho = 1                      ate_physician_social   
+227 Forest, rho = 1                      ate_spiritual          
+228 Forest, rho = 1                      ate_spiritual          
+229 Forest, rho = 1                      ate_spiritual_personal 
+230 Forest, rho = 1                      ate_spiritual_social   
+231 Forest, rho = 1                      ate_trump              
+232 Forest, rho = 1                      ate_trump              
+233 Forest, rho = 1                      ate_trump_personal     
+234 Forest, rho = 1                      ate_trump_social       
+235 Forest, rho = 1                      ate_trumpfauci         
+236 Forest, rho = 1                      ate_trumpfauci         
+237 Forest, rho = 1                      ate_trumpfauci_personal
+238 Forest, rho = 1                      ate_trumpfauci_social  
+239 Forest, rho = 1                      sate_fauci             
+240 Forest, rho = 1                      sate_fauci             
+241 Forest, rho = 1                      sate_insurance         
+242 Forest, rho = 1                      sate_insurance         
+243 Forest, rho = 1                      sate_pharmacy          
+244 Forest, rho = 1                      sate_pharmacy          
+245 Forest, rho = 1                      sate_physician         
+246 Forest, rho = 1                      sate_physician         
+247 Forest, rho = 1                      sate_spiritual         
+248 Forest, rho = 1                      sate_spiritual         
+249 Forest, rho = 1                      sate_trump             
+250 Forest, rho = 1                      sate_trump             
+251 Forest, rho = 1                      sate_trumpfauci        
+252 Forest, rho = 1                      sate_trumpfauci        
+253 Ex ante, effect = 0, slope = 0       ate_fauci              
+254 Ex ante, effect = 0, slope = 0       ate_fauci              
+255 Ex ante, effect = 0, slope = 0       ate_fauci_personal     
+256 Ex ante, effect = 0, slope = 0       ate_fauci_social       
+257 Ex ante, effect = 0, slope = 0       ate_insurance          
+258 Ex ante, effect = 0, slope = 0       ate_insurance          
+259 Ex ante, effect = 0, slope = 0       ate_insurance_personal 
+260 Ex ante, effect = 0, slope = 0       ate_insurance_social   
+261 Ex ante, effect = 0, slope = 0       ate_pharmacy           
+262 Ex ante, effect = 0, slope = 0       ate_pharmacy           
+263 Ex ante, effect = 0, slope = 0       ate_pharmacy_personal  
+264 Ex ante, effect = 0, slope = 0       ate_pharmacy_social    
+265 Ex ante, effect = 0, slope = 0       ate_physician          
+266 Ex ante, effect = 0, slope = 0       ate_physician          
+267 Ex ante, effect = 0, slope = 0       ate_physician_personal 
+268 Ex ante, effect = 0, slope = 0       ate_physician_social   
+269 Ex ante, effect = 0, slope = 0       ate_spiritual          
+270 Ex ante, effect = 0, slope = 0       ate_spiritual          
+271 Ex ante, effect = 0, slope = 0       ate_spiritual_personal 
+272 Ex ante, effect = 0, slope = 0       ate_spiritual_social   
+273 Ex ante, effect = 0, slope = 0       ate_trump              
+274 Ex ante, effect = 0, slope = 0       ate_trump              
+275 Ex ante, effect = 0, slope = 0       ate_trump_personal     
+276 Ex ante, effect = 0, slope = 0       ate_trump_social       
+277 Ex ante, effect = 0, slope = 0       ate_trumpfauci         
+278 Ex ante, effect = 0, slope = 0       ate_trumpfauci         
+279 Ex ante, effect = 0, slope = 0       ate_trumpfauci_personal
+280 Ex ante, effect = 0, slope = 0       ate_trumpfauci_social  
+281 Ex ante, effect = 0, slope = 0       sate_fauci             
+282 Ex ante, effect = 0, slope = 0       sate_fauci             
+283 Ex ante, effect = 0, slope = 0       sate_insurance         
+284 Ex ante, effect = 0, slope = 0       sate_insurance         
+285 Ex ante, effect = 0, slope = 0       sate_pharmacy          
+286 Ex ante, effect = 0, slope = 0       sate_pharmacy          
+287 Ex ante, effect = 0, slope = 0       sate_physician         
+288 Ex ante, effect = 0, slope = 0       sate_physician         
+289 Ex ante, effect = 0, slope = 0       sate_spiritual         
+290 Ex ante, effect = 0, slope = 0       sate_spiritual         
+291 Ex ante, effect = 0, slope = 0       sate_trump             
+292 Ex ante, effect = 0, slope = 0       sate_trump             
+293 Ex ante, effect = 0, slope = 0       sate_trumpfauci        
+294 Ex ante, effect = 0, slope = 0       sate_trumpfauci        
+295 Ex ante, effect = 0.02, slope = 0    ate_fauci              
+296 Ex ante, effect = 0.02, slope = 0    ate_fauci              
+297 Ex ante, effect = 0.02, slope = 0    ate_fauci_personal     
+298 Ex ante, effect = 0.02, slope = 0    ate_fauci_social       
+299 Ex ante, effect = 0.02, slope = 0    ate_insurance          
+300 Ex ante, effect = 0.02, slope = 0    ate_insurance          
+301 Ex ante, effect = 0.02, slope = 0    ate_insurance_personal 
+302 Ex ante, effect = 0.02, slope = 0    ate_insurance_social   
+303 Ex ante, effect = 0.02, slope = 0    ate_pharmacy           
+304 Ex ante, effect = 0.02, slope = 0    ate_pharmacy           
+305 Ex ante, effect = 0.02, slope = 0    ate_pharmacy_personal  
+306 Ex ante, effect = 0.02, slope = 0    ate_pharmacy_social    
+307 Ex ante, effect = 0.02, slope = 0    ate_physician          
+308 Ex ante, effect = 0.02, slope = 0    ate_physician          
+309 Ex ante, effect = 0.02, slope = 0    ate_physician_personal 
+310 Ex ante, effect = 0.02, slope = 0    ate_physician_social   
+311 Ex ante, effect = 0.02, slope = 0    ate_spiritual          
+312 Ex ante, effect = 0.02, slope = 0    ate_spiritual          
+313 Ex ante, effect = 0.02, slope = 0    ate_spiritual_personal 
+314 Ex ante, effect = 0.02, slope = 0    ate_spiritual_social   
+315 Ex ante, effect = 0.02, slope = 0    ate_trump              
+316 Ex ante, effect = 0.02, slope = 0    ate_trump              
+317 Ex ante, effect = 0.02, slope = 0    ate_trump_personal     
+318 Ex ante, effect = 0.02, slope = 0    ate_trump_social       
+319 Ex ante, effect = 0.02, slope = 0    ate_trumpfauci         
+320 Ex ante, effect = 0.02, slope = 0    ate_trumpfauci         
+321 Ex ante, effect = 0.02, slope = 0    ate_trumpfauci_personal
+322 Ex ante, effect = 0.02, slope = 0    ate_trumpfauci_social  
+323 Ex ante, effect = 0.02, slope = 0    sate_fauci             
+324 Ex ante, effect = 0.02, slope = 0    sate_fauci             
+325 Ex ante, effect = 0.02, slope = 0    sate_insurance         
+326 Ex ante, effect = 0.02, slope = 0    sate_insurance         
+327 Ex ante, effect = 0.02, slope = 0    sate_pharmacy          
+328 Ex ante, effect = 0.02, slope = 0    sate_pharmacy          
+329 Ex ante, effect = 0.02, slope = 0    sate_physician         
+330 Ex ante, effect = 0.02, slope = 0    sate_physician         
+331 Ex ante, effect = 0.02, slope = 0    sate_spiritual         
+332 Ex ante, effect = 0.02, slope = 0    sate_spiritual         
+333 Ex ante, effect = 0.02, slope = 0    sate_trump             
+334 Ex ante, effect = 0.02, slope = 0    sate_trump             
+335 Ex ante, effect = 0.02, slope = 0    sate_trumpfauci        
+336 Ex ante, effect = 0.02, slope = 0    sate_trumpfauci        
+337 Ex ante, effect = 0.04, slope = 0    ate_fauci              
+338 Ex ante, effect = 0.04, slope = 0    ate_fauci              
+339 Ex ante, effect = 0.04, slope = 0    ate_fauci_personal     
+340 Ex ante, effect = 0.04, slope = 0    ate_fauci_social       
+341 Ex ante, effect = 0.04, slope = 0    ate_insurance          
+342 Ex ante, effect = 0.04, slope = 0    ate_insurance          
+343 Ex ante, effect = 0.04, slope = 0    ate_insurance_personal 
+344 Ex ante, effect = 0.04, slope = 0    ate_insurance_social   
+345 Ex ante, effect = 0.04, slope = 0    ate_pharmacy           
+346 Ex ante, effect = 0.04, slope = 0    ate_pharmacy           
+347 Ex ante, effect = 0.04, slope = 0    ate_pharmacy_personal  
+348 Ex ante, effect = 0.04, slope = 0    ate_pharmacy_social    
+349 Ex ante, effect = 0.04, slope = 0    ate_physician          
+350 Ex ante, effect = 0.04, slope = 0    ate_physician          
+351 Ex ante, effect = 0.04, slope = 0    ate_physician_personal 
+352 Ex ante, effect = 0.04, slope = 0    ate_physician_social   
+353 Ex ante, effect = 0.04, slope = 0    ate_spiritual          
+354 Ex ante, effect = 0.04, slope = 0    ate_spiritual          
+355 Ex ante, effect = 0.04, slope = 0    ate_spiritual_personal 
+356 Ex ante, effect = 0.04, slope = 0    ate_spiritual_social   
+357 Ex ante, effect = 0.04, slope = 0    ate_trump              
+358 Ex ante, effect = 0.04, slope = 0    ate_trump              
+359 Ex ante, effect = 0.04, slope = 0    ate_trump_personal     
+360 Ex ante, effect = 0.04, slope = 0    ate_trump_social       
+361 Ex ante, effect = 0.04, slope = 0    ate_trumpfauci         
+362 Ex ante, effect = 0.04, slope = 0    ate_trumpfauci         
+363 Ex ante, effect = 0.04, slope = 0    ate_trumpfauci_personal
+364 Ex ante, effect = 0.04, slope = 0    ate_trumpfauci_social  
+365 Ex ante, effect = 0.04, slope = 0    sate_fauci             
+366 Ex ante, effect = 0.04, slope = 0    sate_fauci             
+367 Ex ante, effect = 0.04, slope = 0    sate_insurance         
+368 Ex ante, effect = 0.04, slope = 0    sate_insurance         
+369 Ex ante, effect = 0.04, slope = 0    sate_pharmacy          
+370 Ex ante, effect = 0.04, slope = 0    sate_pharmacy          
+371 Ex ante, effect = 0.04, slope = 0    sate_physician         
+372 Ex ante, effect = 0.04, slope = 0    sate_physician         
+373 Ex ante, effect = 0.04, slope = 0    sate_spiritual         
+374 Ex ante, effect = 0.04, slope = 0    sate_spiritual         
+375 Ex ante, effect = 0.04, slope = 0    sate_trump             
+376 Ex ante, effect = 0.04, slope = 0    sate_trump             
+377 Ex ante, effect = 0.04, slope = 0    sate_trumpfauci        
+378 Ex ante, effect = 0.04, slope = 0    sate_trumpfauci        
+379 Ex ante, effect = 0.06, slope = 0    ate_fauci              
+380 Ex ante, effect = 0.06, slope = 0    ate_fauci              
+381 Ex ante, effect = 0.06, slope = 0    ate_fauci_personal     
+382 Ex ante, effect = 0.06, slope = 0    ate_fauci_social       
+383 Ex ante, effect = 0.06, slope = 0    ate_insurance          
+384 Ex ante, effect = 0.06, slope = 0    ate_insurance          
+385 Ex ante, effect = 0.06, slope = 0    ate_insurance_personal 
+386 Ex ante, effect = 0.06, slope = 0    ate_insurance_social   
+387 Ex ante, effect = 0.06, slope = 0    ate_pharmacy           
+388 Ex ante, effect = 0.06, slope = 0    ate_pharmacy           
+389 Ex ante, effect = 0.06, slope = 0    ate_pharmacy_personal  
+390 Ex ante, effect = 0.06, slope = 0    ate_pharmacy_social    
+391 Ex ante, effect = 0.06, slope = 0    ate_physician          
+392 Ex ante, effect = 0.06, slope = 0    ate_physician          
+393 Ex ante, effect = 0.06, slope = 0    ate_physician_personal 
+394 Ex ante, effect = 0.06, slope = 0    ate_physician_social   
+395 Ex ante, effect = 0.06, slope = 0    ate_spiritual          
+396 Ex ante, effect = 0.06, slope = 0    ate_spiritual          
+397 Ex ante, effect = 0.06, slope = 0    ate_spiritual_personal 
+398 Ex ante, effect = 0.06, slope = 0    ate_spiritual_social   
+399 Ex ante, effect = 0.06, slope = 0    ate_trump              
+400 Ex ante, effect = 0.06, slope = 0    ate_trump              
+401 Ex ante, effect = 0.06, slope = 0    ate_trump_personal     
+402 Ex ante, effect = 0.06, slope = 0    ate_trump_social       
+403 Ex ante, effect = 0.06, slope = 0    ate_trumpfauci         
+404 Ex ante, effect = 0.06, slope = 0    ate_trumpfauci         
+405 Ex ante, effect = 0.06, slope = 0    ate_trumpfauci_personal
+406 Ex ante, effect = 0.06, slope = 0    ate_trumpfauci_social  
+407 Ex ante, effect = 0.06, slope = 0    sate_fauci             
+408 Ex ante, effect = 0.06, slope = 0    sate_fauci             
+409 Ex ante, effect = 0.06, slope = 0    sate_insurance         
+410 Ex ante, effect = 0.06, slope = 0    sate_insurance         
+411 Ex ante, effect = 0.06, slope = 0    sate_pharmacy          
+412 Ex ante, effect = 0.06, slope = 0    sate_pharmacy          
+413 Ex ante, effect = 0.06, slope = 0    sate_physician         
+414 Ex ante, effect = 0.06, slope = 0    sate_physician         
+415 Ex ante, effect = 0.06, slope = 0    sate_spiritual         
+416 Ex ante, effect = 0.06, slope = 0    sate_spiritual         
+417 Ex ante, effect = 0.06, slope = 0    sate_trump             
+418 Ex ante, effect = 0.06, slope = 0    sate_trump             
+419 Ex ante, effect = 0.06, slope = 0    sate_trumpfauci        
+420 Ex ante, effect = 0.06, slope = 0    sate_trumpfauci        
+421 Ex ante, effect = 0.08, slope = 0    ate_fauci              
+422 Ex ante, effect = 0.08, slope = 0    ate_fauci              
+423 Ex ante, effect = 0.08, slope = 0    ate_fauci_personal     
+424 Ex ante, effect = 0.08, slope = 0    ate_fauci_social       
+425 Ex ante, effect = 0.08, slope = 0    ate_insurance          
+426 Ex ante, effect = 0.08, slope = 0    ate_insurance          
+427 Ex ante, effect = 0.08, slope = 0    ate_insurance_personal 
+428 Ex ante, effect = 0.08, slope = 0    ate_insurance_social   
+429 Ex ante, effect = 0.08, slope = 0    ate_pharmacy           
+430 Ex ante, effect = 0.08, slope = 0    ate_pharmacy           
+431 Ex ante, effect = 0.08, slope = 0    ate_pharmacy_personal  
+432 Ex ante, effect = 0.08, slope = 0    ate_pharmacy_social    
+433 Ex ante, effect = 0.08, slope = 0    ate_physician          
+434 Ex ante, effect = 0.08, slope = 0    ate_physician          
+435 Ex ante, effect = 0.08, slope = 0    ate_physician_personal 
+436 Ex ante, effect = 0.08, slope = 0    ate_physician_social   
+437 Ex ante, effect = 0.08, slope = 0    ate_spiritual          
+438 Ex ante, effect = 0.08, slope = 0    ate_spiritual          
+439 Ex ante, effect = 0.08, slope = 0    ate_spiritual_personal 
+440 Ex ante, effect = 0.08, slope = 0    ate_spiritual_social   
+441 Ex ante, effect = 0.08, slope = 0    ate_trump              
+442 Ex ante, effect = 0.08, slope = 0    ate_trump              
+443 Ex ante, effect = 0.08, slope = 0    ate_trump_personal     
+444 Ex ante, effect = 0.08, slope = 0    ate_trump_social       
+445 Ex ante, effect = 0.08, slope = 0    ate_trumpfauci         
+446 Ex ante, effect = 0.08, slope = 0    ate_trumpfauci         
+447 Ex ante, effect = 0.08, slope = 0    ate_trumpfauci_personal
+448 Ex ante, effect = 0.08, slope = 0    ate_trumpfauci_social  
+449 Ex ante, effect = 0.08, slope = 0    sate_fauci             
+450 Ex ante, effect = 0.08, slope = 0    sate_fauci             
+451 Ex ante, effect = 0.08, slope = 0    sate_insurance         
+452 Ex ante, effect = 0.08, slope = 0    sate_insurance         
+453 Ex ante, effect = 0.08, slope = 0    sate_pharmacy          
+454 Ex ante, effect = 0.08, slope = 0    sate_pharmacy          
+455 Ex ante, effect = 0.08, slope = 0    sate_physician         
+456 Ex ante, effect = 0.08, slope = 0    sate_physician         
+457 Ex ante, effect = 0.08, slope = 0    sate_spiritual         
+458 Ex ante, effect = 0.08, slope = 0    sate_spiritual         
+459 Ex ante, effect = 0.08, slope = 0    sate_trump             
+460 Ex ante, effect = 0.08, slope = 0    sate_trump             
+461 Ex ante, effect = 0.08, slope = 0    sate_trumpfauci        
+462 Ex ante, effect = 0.08, slope = 0    sate_trumpfauci        
+463 Ex ante, effect = 0.1, slope = 0     ate_fauci              
+464 Ex ante, effect = 0.1, slope = 0     ate_fauci              
+465 Ex ante, effect = 0.1, slope = 0     ate_fauci_personal     
+466 Ex ante, effect = 0.1, slope = 0     ate_fauci_social       
+467 Ex ante, effect = 0.1, slope = 0     ate_insurance          
+468 Ex ante, effect = 0.1, slope = 0     ate_insurance          
+469 Ex ante, effect = 0.1, slope = 0     ate_insurance_personal 
+470 Ex ante, effect = 0.1, slope = 0     ate_insurance_social   
+471 Ex ante, effect = 0.1, slope = 0     ate_pharmacy           
+472 Ex ante, effect = 0.1, slope = 0     ate_pharmacy           
+473 Ex ante, effect = 0.1, slope = 0     ate_pharmacy_personal  
+474 Ex ante, effect = 0.1, slope = 0     ate_pharmacy_social    
+475 Ex ante, effect = 0.1, slope = 0     ate_physician          
+476 Ex ante, effect = 0.1, slope = 0     ate_physician          
+477 Ex ante, effect = 0.1, slope = 0     ate_physician_personal 
+478 Ex ante, effect = 0.1, slope = 0     ate_physician_social   
+479 Ex ante, effect = 0.1, slope = 0     ate_spiritual          
+480 Ex ante, effect = 0.1, slope = 0     ate_spiritual          
+481 Ex ante, effect = 0.1, slope = 0     ate_spiritual_personal 
+482 Ex ante, effect = 0.1, slope = 0     ate_spiritual_social   
+483 Ex ante, effect = 0.1, slope = 0     ate_trump              
+484 Ex ante, effect = 0.1, slope = 0     ate_trump              
+485 Ex ante, effect = 0.1, slope = 0     ate_trump_personal     
+486 Ex ante, effect = 0.1, slope = 0     ate_trump_social       
+487 Ex ante, effect = 0.1, slope = 0     ate_trumpfauci         
+488 Ex ante, effect = 0.1, slope = 0     ate_trumpfauci         
+489 Ex ante, effect = 0.1, slope = 0     ate_trumpfauci_personal
+490 Ex ante, effect = 0.1, slope = 0     ate_trumpfauci_social  
+491 Ex ante, effect = 0.1, slope = 0     sate_fauci             
+492 Ex ante, effect = 0.1, slope = 0     sate_fauci             
+493 Ex ante, effect = 0.1, slope = 0     sate_insurance         
+494 Ex ante, effect = 0.1, slope = 0     sate_insurance         
+495 Ex ante, effect = 0.1, slope = 0     sate_pharmacy          
+496 Ex ante, effect = 0.1, slope = 0     sate_pharmacy          
+497 Ex ante, effect = 0.1, slope = 0     sate_physician         
+498 Ex ante, effect = 0.1, slope = 0     sate_physician         
+499 Ex ante, effect = 0.1, slope = 0     sate_spiritual         
+500 Ex ante, effect = 0.1, slope = 0     sate_spiritual         
+501 Ex ante, effect = 0.1, slope = 0     sate_trump             
+502 Ex ante, effect = 0.1, slope = 0     sate_trump             
+503 Ex ante, effect = 0.1, slope = 0     sate_trumpfauci        
+504 Ex ante, effect = 0.1, slope = 0     sate_trumpfauci        
+505 Ex ante, effect = 0.04, slope = 0.04 ate_fauci              
+506 Ex ante, effect = 0.04, slope = 0.04 ate_fauci              
+507 Ex ante, effect = 0.04, slope = 0.04 ate_fauci_personal     
+508 Ex ante, effect = 0.04, slope = 0.04 ate_fauci_social       
+509 Ex ante, effect = 0.04, slope = 0.04 ate_insurance          
+510 Ex ante, effect = 0.04, slope = 0.04 ate_insurance          
+511 Ex ante, effect = 0.04, slope = 0.04 ate_insurance_personal 
+512 Ex ante, effect = 0.04, slope = 0.04 ate_insurance_social   
+513 Ex ante, effect = 0.04, slope = 0.04 ate_pharmacy           
+514 Ex ante, effect = 0.04, slope = 0.04 ate_pharmacy           
+515 Ex ante, effect = 0.04, slope = 0.04 ate_pharmacy_personal  
+516 Ex ante, effect = 0.04, slope = 0.04 ate_pharmacy_social    
+517 Ex ante, effect = 0.04, slope = 0.04 ate_physician          
+518 Ex ante, effect = 0.04, slope = 0.04 ate_physician          
+519 Ex ante, effect = 0.04, slope = 0.04 ate_physician_personal 
+520 Ex ante, effect = 0.04, slope = 0.04 ate_physician_social   
+521 Ex ante, effect = 0.04, slope = 0.04 ate_spiritual          
+522 Ex ante, effect = 0.04, slope = 0.04 ate_spiritual          
+523 Ex ante, effect = 0.04, slope = 0.04 ate_spiritual_personal 
+524 Ex ante, effect = 0.04, slope = 0.04 ate_spiritual_social   
+525 Ex ante, effect = 0.04, slope = 0.04 ate_trump              
+526 Ex ante, effect = 0.04, slope = 0.04 ate_trump              
+527 Ex ante, effect = 0.04, slope = 0.04 ate_trump_personal     
+528 Ex ante, effect = 0.04, slope = 0.04 ate_trump_social       
+529 Ex ante, effect = 0.04, slope = 0.04 ate_trumpfauci         
+530 Ex ante, effect = 0.04, slope = 0.04 ate_trumpfauci         
+531 Ex ante, effect = 0.04, slope = 0.04 ate_trumpfauci_personal
+532 Ex ante, effect = 0.04, slope = 0.04 ate_trumpfauci_social  
+533 Ex ante, effect = 0.04, slope = 0.04 sate_fauci             
+534 Ex ante, effect = 0.04, slope = 0.04 sate_fauci             
+535 Ex ante, effect = 0.04, slope = 0.04 sate_insurance         
+536 Ex ante, effect = 0.04, slope = 0.04 sate_insurance         
+537 Ex ante, effect = 0.04, slope = 0.04 sate_pharmacy          
+538 Ex ante, effect = 0.04, slope = 0.04 sate_pharmacy          
+539 Ex ante, effect = 0.04, slope = 0.04 sate_physician         
+540 Ex ante, effect = 0.04, slope = 0.04 sate_physician         
+541 Ex ante, effect = 0.04, slope = 0.04 sate_spiritual         
+542 Ex ante, effect = 0.04, slope = 0.04 sate_spiritual         
+543 Ex ante, effect = 0.04, slope = 0.04 sate_trump             
+544 Ex ante, effect = 0.04, slope = 0.04 sate_trump             
+545 Ex ante, effect = 0.04, slope = 0.04 sate_trumpfauci        
+546 Ex ante, effect = 0.04, slope = 0.04 sate_trumpfauci        
+    estimator                      outcome term         n_sims mean_estimand
+    <chr>                          <chr>   <chr>         <dbl>         <dbl>
+  1 ate_fauci DIM                  Y       Zfauci          500       0      
+  2 ate_fauci Lin                  Y       T_fauci         500       0      
+  3 ate_fauci_personal Lin         Y       T_fauci         500       0      
+  4 ate_fauci_social Lin           Y       T_fauci         500       0      
+  5 ate_insurance DIM              Y       Zinsurance      500       0      
+  6 ate_insurance Lin              Y       T_insurance     500       0      
+  7 ate_insurance_personal Lin     Y       T_insurance     500       0      
+  8 ate_insurance_social Lin       Y       T_insurance     500       0      
+  9 ate_pharmacy DIM               Y       Zpharmacy       500       0      
+ 10 ate_pharmacy Lin               Y       T_pharmacy      500       0      
+ 11 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0      
+ 12 ate_pharmacy_social Lin        Y       T_pharmacy      500       0      
+ 13 ate_physician DIM              Y       Zphysician      500       0      
+ 14 ate_physician Lin              Y       T_physician     500       0      
+ 15 ate_physician_personal Lin     Y       T_physician     500       0      
+ 16 ate_physician_social Lin       Y       T_physician     500       0      
+ 17 ate_spiritual DIM              Y       Zspiritual      500       0      
+ 18 ate_spiritual Lin              Y       T_spiritual     500       0      
+ 19 ate_spiritual_personal Lin     Y       T_spiritual     500       0      
+ 20 ate_spiritual_social Lin       Y       T_spiritual     500       0      
+ 21 ate_trump DIM                  Y       Ztrump          500       0      
+ 22 ate_trump Lin                  Y       T_trump         500       0      
+ 23 ate_trump_personal Lin         Y       T_trump         500       0      
+ 24 ate_trump_social Lin           Y       T_trump         500       0      
+ 25 ate_trumpfauci DIM             Y       Ztrumpfauci     500       0      
+ 26 ate_trumpfauci Lin             Y       T_trumpfauci    500       0      
+ 27 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500       0      
+ 28 ate_trumpfauci_social Lin      Y       T_trumpfauci    500       0      
+ 29 sate_fauci DIM unweighted      Y       Zfauci          500       0      
+ 30 sate_fauci Lin unweighted      Y       T_fauci         500       0      
+ 31 sate_insurance DIM unweighted  Y       Zinsurance      500       0      
+ 32 sate_insurance Lin unweighted  Y       T_insurance     500       0      
+ 33 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0      
+ 34 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0      
+ 35 sate_physician DIM unweighted  Y       Zphysician      500       0      
+ 36 sate_physician Lin unweighted  Y       T_physician     500       0      
+ 37 sate_spiritual DIM unweighted  Y       Zspiritual      500       0      
+ 38 sate_spiritual Lin unweighted  Y       T_spiritual     500       0      
+ 39 sate_trump DIM unweighted      Y       Ztrump          500       0      
+ 40 sate_trump Lin unweighted      Y       T_trump         500       0      
+ 41 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500       0      
+ 42 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500       0      
+ 43 ate_fauci DIM                  Y       Zfauci          500       0.0500 
+ 44 ate_fauci Lin                  Y       T_fauci         500       0.0500 
+ 45 ate_fauci_personal Lin         Y       T_fauci         500       0.0538 
+ 46 ate_fauci_social Lin           Y       T_fauci         500       0.0463 
+ 47 ate_insurance DIM              Y       Zinsurance      500       0.0300 
+ 48 ate_insurance Lin              Y       T_insurance     500       0.0300 
+ 49 ate_insurance_personal Lin     Y       T_insurance     500       0.0109 
+ 50 ate_insurance_social Lin       Y       T_insurance     500       0.0490 
+ 51 ate_pharmacy DIM               Y       Zpharmacy       500       0.0228 
+ 52 ate_pharmacy Lin               Y       T_pharmacy      500       0.0228 
+ 53 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0123 
+ 54 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.0333 
+ 55 ate_physician DIM              Y       Zphysician      500       0.0127 
+ 56 ate_physician Lin              Y       T_physician     500       0.0127 
+ 57 ate_physician_personal Lin     Y       T_physician     500       0.0174 
+ 58 ate_physician_social Lin       Y       T_physician     500       0.00801
+ 59 ate_spiritual DIM              Y       Zspiritual      500      -0.0496 
+ 60 ate_spiritual Lin              Y       T_spiritual     500      -0.0496 
+ 61 ate_spiritual_personal Lin     Y       T_spiritual     500      -0.0700 
+ 62 ate_spiritual_social Lin       Y       T_spiritual     500      -0.0291 
+ 63 ate_trump DIM                  Y       Ztrump          500      -0.0982 
+ 64 ate_trump Lin                  Y       T_trump         500      -0.0982 
+ 65 ate_trump_personal Lin         Y       T_trump         500      -0.0635 
+ 66 ate_trump_social Lin           Y       T_trump         500      -0.133  
+ 67 ate_trumpfauci DIM             Y       Ztrumpfauci     500      -0.0443 
+ 68 ate_trumpfauci Lin             Y       T_trumpfauci    500      -0.0443 
+ 69 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500      -0.0697 
+ 70 ate_trumpfauci_social Lin      Y       T_trumpfauci    500      -0.0189 
+ 71 sate_fauci DIM unweighted      Y       Zfauci          500       0.0501 
+ 72 sate_fauci Lin unweighted      Y       T_fauci         500       0.0501 
+ 73 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0315 
+ 74 sate_insurance Lin unweighted  Y       T_insurance     500       0.0315 
+ 75 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0235 
+ 76 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0235 
+ 77 sate_physician DIM unweighted  Y       Zphysician      500       0.0170 
+ 78 sate_physician Lin unweighted  Y       T_physician     500       0.0170 
+ 79 sate_spiritual DIM unweighted  Y       Zspiritual      500      -0.0455 
+ 80 sate_spiritual Lin unweighted  Y       T_spiritual     500      -0.0455 
+ 81 sate_trump DIM unweighted      Y       Ztrump          500      -0.0944 
+ 82 sate_trump Lin unweighted      Y       T_trump         500      -0.0944 
+ 83 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500      -0.0391 
+ 84 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500      -0.0391 
+ 85 ate_fauci DIM                  Y       Zfauci          500       0.0545 
+ 86 ate_fauci Lin                  Y       T_fauci         500       0.0545 
+ 87 ate_fauci_personal Lin         Y       T_fauci         500       0.0594 
+ 88 ate_fauci_social Lin           Y       T_fauci         500       0.0496 
+ 89 ate_insurance DIM              Y       Zinsurance      500       0.0259 
+ 90 ate_insurance Lin              Y       T_insurance     500       0.0259 
+ 91 ate_insurance_personal Lin     Y       T_insurance     500       0.0152 
+ 92 ate_insurance_social Lin       Y       T_insurance     500       0.0366 
+ 93 ate_pharmacy DIM               Y       Zpharmacy       500       0.0120 
+ 94 ate_pharmacy Lin               Y       T_pharmacy      500       0.0120 
+ 95 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0178 
+ 96 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.00613
+ 97 ate_physician DIM              Y       Zphysician      500       0.0305 
+ 98 ate_physician Lin              Y       T_physician     500       0.0305 
+ 99 ate_physician_personal Lin     Y       T_physician     500       0.0298 
+100 ate_physician_social Lin       Y       T_physician     500       0.0312 
+101 ate_spiritual DIM              Y       Zspiritual      500      -0.0557 
+102 ate_spiritual Lin              Y       T_spiritual     500      -0.0557 
+103 ate_spiritual_personal Lin     Y       T_spiritual     500      -0.0632 
+104 ate_spiritual_social Lin       Y       T_spiritual     500      -0.0482 
+105 ate_trump DIM                  Y       Ztrump          500      -0.101  
+106 ate_trump Lin                  Y       T_trump         500      -0.101  
+107 ate_trump_personal Lin         Y       T_trump         500      -0.0796 
+108 ate_trump_social Lin           Y       T_trump         500      -0.123  
+109 ate_trumpfauci DIM             Y       Ztrumpfauci     500      -0.0302 
+110 ate_trumpfauci Lin             Y       T_trumpfauci    500      -0.0302 
+111 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500      -0.0303 
+112 ate_trumpfauci_social Lin      Y       T_trumpfauci    500      -0.0301 
+113 sate_fauci DIM unweighted      Y       Zfauci          500       0.0449 
+114 sate_fauci Lin unweighted      Y       T_fauci         500       0.0449 
+115 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0176 
+116 sate_insurance Lin unweighted  Y       T_insurance     500       0.0176 
+117 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0212 
+118 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0212 
+119 sate_physician DIM unweighted  Y       Zphysician      500       0.0244 
+120 sate_physician Lin unweighted  Y       T_physician     500       0.0244 
+121 sate_spiritual DIM unweighted  Y       Zspiritual      500      -0.0488 
+122 sate_spiritual Lin unweighted  Y       T_spiritual     500      -0.0488 
+123 sate_trump DIM unweighted      Y       Ztrump          500      -0.0878 
+124 sate_trump Lin unweighted      Y       T_trump         500      -0.0878 
+125 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500      -0.0140 
+126 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500      -0.0140 
+127 ate_fauci DIM                  Y       Zfauci          500       0.0475 
+128 ate_fauci Lin                  Y       T_fauci         500       0.0475 
+129 ate_fauci_personal Lin         Y       T_fauci         500       0.0489 
+130 ate_fauci_social Lin           Y       T_fauci         500       0.0461 
+131 ate_insurance DIM              Y       Zinsurance      500       0.0297 
+132 ate_insurance Lin              Y       T_insurance     500       0.0297 
+133 ate_insurance_personal Lin     Y       T_insurance     500       0.0172 
+134 ate_insurance_social Lin       Y       T_insurance     500       0.0423 
+135 ate_pharmacy DIM               Y       Zpharmacy       500       0.0208 
+136 ate_pharmacy Lin               Y       T_pharmacy      500       0.0208 
+137 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0281 
+138 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.0135 
+139 ate_physician DIM              Y       Zphysician      500       0.0264 
+140 ate_physician Lin              Y       T_physician     500       0.0264 
+141 ate_physician_personal Lin     Y       T_physician     500       0.0261 
+142 ate_physician_social Lin       Y       T_physician     500       0.0268 
+143 ate_spiritual DIM              Y       Zspiritual      500      -0.0498 
+144 ate_spiritual Lin              Y       T_spiritual     500      -0.0498 
+145 ate_spiritual_personal Lin     Y       T_spiritual     500      -0.0521 
+146 ate_spiritual_social Lin       Y       T_spiritual     500      -0.0475 
+147 ate_trump DIM                  Y       Ztrump          500      -0.0929 
+148 ate_trump Lin                  Y       T_trump         500      -0.0929 
+149 ate_trump_personal Lin         Y       T_trump         500      -0.0711 
+150 ate_trump_social Lin           Y       T_trump         500      -0.115  
+151 ate_trumpfauci DIM             Y       Ztrumpfauci     500      -0.0332 
+152 ate_trumpfauci Lin             Y       T_trumpfauci    500      -0.0332 
+153 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500      -0.0437 
+154 ate_trumpfauci_social Lin      Y       T_trumpfauci    500      -0.0228 
+155 sate_fauci DIM unweighted      Y       Zfauci          500       0.0402 
+156 sate_fauci Lin unweighted      Y       T_fauci         500       0.0402 
+157 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0175 
+158 sate_insurance Lin unweighted  Y       T_insurance     500       0.0175 
+159 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0251 
+160 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0251 
+161 sate_physician DIM unweighted  Y       Zphysician      500       0.0223 
+162 sate_physician Lin unweighted  Y       T_physician     500       0.0223 
+163 sate_spiritual DIM unweighted  Y       Zspiritual      500      -0.0476 
+164 sate_spiritual Lin unweighted  Y       T_spiritual     500      -0.0476 
+165 sate_trump DIM unweighted      Y       Ztrump          500      -0.0878 
+166 sate_trump Lin unweighted      Y       T_trump         500      -0.0878 
+167 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500      -0.0178 
+168 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500      -0.0178 
+169 ate_fauci DIM                  Y       Zfauci          500       0.0532 
+170 ate_fauci Lin                  Y       T_fauci         500       0.0532 
+171 ate_fauci_personal Lin         Y       T_fauci         500       0.0584 
+172 ate_fauci_social Lin           Y       T_fauci         500       0.0479 
+173 ate_insurance DIM              Y       Zinsurance      500       0.0200 
+174 ate_insurance Lin              Y       T_insurance     500       0.0200 
+175 ate_insurance_personal Lin     Y       T_insurance     500       0.00586
+176 ate_insurance_social Lin       Y       T_insurance     500       0.0341 
+177 ate_pharmacy DIM               Y       Zpharmacy       500       0.0303 
+178 ate_pharmacy Lin               Y       T_pharmacy      500       0.0303 
+179 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0344 
+180 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.0262 
+181 ate_physician DIM              Y       Zphysician      500       0.0311 
+182 ate_physician Lin              Y       T_physician     500       0.0311 
+183 ate_physician_personal Lin     Y       T_physician     500       0.0233 
+184 ate_physician_social Lin       Y       T_physician     500       0.0389 
+185 ate_spiritual DIM              Y       Zspiritual      500      -0.0490 
+186 ate_spiritual Lin              Y       T_spiritual     500      -0.0490 
+187 ate_spiritual_personal Lin     Y       T_spiritual     500      -0.0469 
+188 ate_spiritual_social Lin       Y       T_spiritual     500      -0.0511 
+189 ate_trump DIM                  Y       Ztrump          500      -0.0945 
+190 ate_trump Lin                  Y       T_trump         500      -0.0945 
+191 ate_trump_personal Lin         Y       T_trump         500      -0.0796 
+192 ate_trump_social Lin           Y       T_trump         500      -0.109  
+193 ate_trumpfauci DIM             Y       Ztrumpfauci     500      -0.0212 
+194 ate_trumpfauci Lin             Y       T_trumpfauci    500      -0.0212 
+195 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500      -0.0321 
+196 ate_trumpfauci_social Lin      Y       T_trumpfauci    500      -0.0103 
+197 sate_fauci DIM unweighted      Y       Zfauci          500       0.0414 
+198 sate_fauci Lin unweighted      Y       T_fauci         500       0.0414 
+199 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0171 
+200 sate_insurance Lin unweighted  Y       T_insurance     500       0.0171 
+201 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0211 
+202 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0211 
+203 sate_physician DIM unweighted  Y       Zphysician      500       0.0263 
+204 sate_physician Lin unweighted  Y       T_physician     500       0.0263 
+205 sate_spiritual DIM unweighted  Y       Zspiritual      500      -0.0451 
+206 sate_spiritual Lin unweighted  Y       T_spiritual     500      -0.0451 
+207 sate_trump DIM unweighted      Y       Ztrump          500      -0.0825 
+208 sate_trump Lin unweighted      Y       T_trump         500      -0.0825 
+209 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500      -0.0195 
+210 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500      -0.0195 
+211 ate_fauci DIM                  Y       Zfauci          500       0.0475 
+212 ate_fauci Lin                  Y       T_fauci         500       0.0475 
+213 ate_fauci_personal Lin         Y       T_fauci         500       0.0492 
+214 ate_fauci_social Lin           Y       T_fauci         500       0.0457 
+215 ate_insurance DIM              Y       Zinsurance      500       0.0184 
+216 ate_insurance Lin              Y       T_insurance     500       0.0184 
+217 ate_insurance_personal Lin     Y       T_insurance     500       0.0120 
+218 ate_insurance_social Lin       Y       T_insurance     500       0.0248 
+219 ate_pharmacy DIM               Y       Zpharmacy       500       0.0277 
+220 ate_pharmacy Lin               Y       T_pharmacy      500       0.0277 
+221 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0344 
+222 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.0211 
+223 ate_physician DIM              Y       Zphysician      500       0.0198 
+224 ate_physician Lin              Y       T_physician     500       0.0198 
+225 ate_physician_personal Lin     Y       T_physician     500       0.0151 
+226 ate_physician_social Lin       Y       T_physician     500       0.0245 
+227 ate_spiritual DIM              Y       Zspiritual      500      -0.0478 
+228 ate_spiritual Lin              Y       T_spiritual     500      -0.0478 
+229 ate_spiritual_personal Lin     Y       T_spiritual     500      -0.0458 
+230 ate_spiritual_social Lin       Y       T_spiritual     500      -0.0499 
+231 ate_trump DIM                  Y       Ztrump          500      -0.0925 
+232 ate_trump Lin                  Y       T_trump         500      -0.0925 
+233 ate_trump_personal Lin         Y       T_trump         500      -0.0775 
+234 ate_trump_social Lin           Y       T_trump         500      -0.108  
+235 ate_trumpfauci DIM             Y       Ztrumpfauci     500      -0.0209 
+236 ate_trumpfauci Lin             Y       T_trumpfauci    500      -0.0209 
+237 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500      -0.0237 
+238 ate_trumpfauci_social Lin      Y       T_trumpfauci    500      -0.0180 
+239 sate_fauci DIM unweighted      Y       Zfauci          500       0.0366 
+240 sate_fauci Lin unweighted      Y       T_fauci         500       0.0366 
+241 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0126 
+242 sate_insurance Lin unweighted  Y       T_insurance     500       0.0126 
+243 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0208 
+244 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0208 
+245 sate_physician DIM unweighted  Y       Zphysician      500       0.0143 
+246 sate_physician Lin unweighted  Y       T_physician     500       0.0143 
+247 sate_spiritual DIM unweighted  Y       Zspiritual      500      -0.0501 
+248 sate_spiritual Lin unweighted  Y       T_spiritual     500      -0.0501 
+249 sate_trump DIM unweighted      Y       Ztrump          500      -0.0861 
+250 sate_trump Lin unweighted      Y       T_trump         500      -0.0861 
+251 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500      -0.0204 
+252 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500      -0.0204 
+253 ate_fauci DIM                  Y       Zfauci          500       0      
+254 ate_fauci Lin                  Y       T_fauci         500       0      
+255 ate_fauci_personal Lin         Y       T_fauci         500       0      
+256 ate_fauci_social Lin           Y       T_fauci         500       0      
+257 ate_insurance DIM              Y       Zinsurance      500       0      
+258 ate_insurance Lin              Y       T_insurance     500       0      
+259 ate_insurance_personal Lin     Y       T_insurance     500       0      
+260 ate_insurance_social Lin       Y       T_insurance     500       0      
+261 ate_pharmacy DIM               Y       Zpharmacy       500       0      
+262 ate_pharmacy Lin               Y       T_pharmacy      500       0      
+263 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0      
+264 ate_pharmacy_social Lin        Y       T_pharmacy      500       0      
+265 ate_physician DIM              Y       Zphysician      500       0      
+266 ate_physician Lin              Y       T_physician     500       0      
+267 ate_physician_personal Lin     Y       T_physician     500       0      
+268 ate_physician_social Lin       Y       T_physician     500       0      
+269 ate_spiritual DIM              Y       Zspiritual      500       0      
+270 ate_spiritual Lin              Y       T_spiritual     500       0      
+271 ate_spiritual_personal Lin     Y       T_spiritual     500       0      
+272 ate_spiritual_social Lin       Y       T_spiritual     500       0      
+273 ate_trump DIM                  Y       Ztrump          500       0      
+274 ate_trump Lin                  Y       T_trump         500       0      
+275 ate_trump_personal Lin         Y       T_trump         500       0      
+276 ate_trump_social Lin           Y       T_trump         500       0      
+277 ate_trumpfauci DIM             Y       Ztrumpfauci     500       0      
+278 ate_trumpfauci Lin             Y       T_trumpfauci    500       0      
+279 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500       0      
+280 ate_trumpfauci_social Lin      Y       T_trumpfauci    500       0      
+281 sate_fauci DIM unweighted      Y       Zfauci          500       0      
+282 sate_fauci Lin unweighted      Y       T_fauci         500       0      
+283 sate_insurance DIM unweighted  Y       Zinsurance      500       0      
+284 sate_insurance Lin unweighted  Y       T_insurance     500       0      
+285 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0      
+286 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0      
+287 sate_physician DIM unweighted  Y       Zphysician      500       0      
+288 sate_physician Lin unweighted  Y       T_physician     500       0      
+289 sate_spiritual DIM unweighted  Y       Zspiritual      500       0      
+290 sate_spiritual Lin unweighted  Y       T_spiritual     500       0      
+291 sate_trump DIM unweighted      Y       Ztrump          500       0      
+292 sate_trump Lin unweighted      Y       T_trump         500       0      
+293 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500       0      
+294 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500       0      
+295 ate_fauci DIM                  Y       Zfauci          500       0.0199 
+296 ate_fauci Lin                  Y       T_fauci         500       0.0199 
+297 ate_fauci_personal Lin         Y       T_fauci         500       0.0199 
+298 ate_fauci_social Lin           Y       T_fauci         500       0.0200 
+299 ate_insurance DIM              Y       Zinsurance      500       0.0200 
+300 ate_insurance Lin              Y       T_insurance     500       0.0200 
+301 ate_insurance_personal Lin     Y       T_insurance     500       0.0201 
+302 ate_insurance_social Lin       Y       T_insurance     500       0.0200 
+303 ate_pharmacy DIM               Y       Zpharmacy       500       0.0200 
+304 ate_pharmacy Lin               Y       T_pharmacy      500       0.0200 
+305 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0200 
+306 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.0200 
+307 ate_physician DIM              Y       Zphysician      500       0.0200 
+308 ate_physician Lin              Y       T_physician     500       0.0200 
+309 ate_physician_personal Lin     Y       T_physician     500       0.0201 
+310 ate_physician_social Lin       Y       T_physician     500       0.0199 
+311 ate_spiritual DIM              Y       Zspiritual      500       0.0201 
+312 ate_spiritual Lin              Y       T_spiritual     500       0.0201 
+313 ate_spiritual_personal Lin     Y       T_spiritual     500       0.0201 
+314 ate_spiritual_social Lin       Y       T_spiritual     500       0.0200 
+315 ate_trump DIM                  Y       Ztrump          500       0.0199 
+316 ate_trump Lin                  Y       T_trump         500       0.0199 
+317 ate_trump_personal Lin         Y       T_trump         500       0.0199 
+318 ate_trump_social Lin           Y       T_trump         500       0.0199 
+319 ate_trumpfauci DIM             Y       Ztrumpfauci     500       0.0199 
+320 ate_trumpfauci Lin             Y       T_trumpfauci    500       0.0199 
+321 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500       0.0201 
+322 ate_trumpfauci_social Lin      Y       T_trumpfauci    500       0.0197 
+323 sate_fauci DIM unweighted      Y       Zfauci          500       0.0197 
+324 sate_fauci Lin unweighted      Y       T_fauci         500       0.0197 
+325 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0197 
+326 sate_insurance Lin unweighted  Y       T_insurance     500       0.0197 
+327 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0197 
+328 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0197 
+329 sate_physician DIM unweighted  Y       Zphysician      500       0.0197 
+330 sate_physician Lin unweighted  Y       T_physician     500       0.0197 
+331 sate_spiritual DIM unweighted  Y       Zspiritual      500       0.0197 
+332 sate_spiritual Lin unweighted  Y       T_spiritual     500       0.0197 
+333 sate_trump DIM unweighted      Y       Ztrump          500       0.0197 
+334 sate_trump Lin unweighted      Y       T_trump         500       0.0197 
+335 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500       0.0197 
+336 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500       0.0197 
+337 ate_fauci DIM                  Y       Zfauci          500       0.0400 
+338 ate_fauci Lin                  Y       T_fauci         500       0.0400 
+339 ate_fauci_personal Lin         Y       T_fauci         500       0.0401 
+340 ate_fauci_social Lin           Y       T_fauci         500       0.0399 
+341 ate_insurance DIM              Y       Zinsurance      500       0.0399 
+342 ate_insurance Lin              Y       T_insurance     500       0.0399 
+343 ate_insurance_personal Lin     Y       T_insurance     500       0.0398 
+344 ate_insurance_social Lin       Y       T_insurance     500       0.0400 
+345 ate_pharmacy DIM               Y       Zpharmacy       500       0.0400 
+346 ate_pharmacy Lin               Y       T_pharmacy      500       0.0400 
+347 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0398 
+348 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.0401 
+349 ate_physician DIM              Y       Zphysician      500       0.0399 
+350 ate_physician Lin              Y       T_physician     500       0.0399 
+351 ate_physician_personal Lin     Y       T_physician     500       0.0399 
+352 ate_physician_social Lin       Y       T_physician     500       0.0399 
+353 ate_spiritual DIM              Y       Zspiritual      500       0.0400 
+354 ate_spiritual Lin              Y       T_spiritual     500       0.0400 
+355 ate_spiritual_personal Lin     Y       T_spiritual     500       0.0398 
+356 ate_spiritual_social Lin       Y       T_spiritual     500       0.0403 
+357 ate_trump DIM                  Y       Ztrump          500       0.0401 
+358 ate_trump Lin                  Y       T_trump         500       0.0401 
+359 ate_trump_personal Lin         Y       T_trump         500       0.0400 
+360 ate_trump_social Lin           Y       T_trump         500       0.0403 
+361 ate_trumpfauci DIM             Y       Ztrumpfauci     500       0.0400 
+362 ate_trumpfauci Lin             Y       T_trumpfauci    500       0.0400 
+363 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500       0.0400 
+364 ate_trumpfauci_social Lin      Y       T_trumpfauci    500       0.0401 
+365 sate_fauci DIM unweighted      Y       Zfauci          500       0.0390 
+366 sate_fauci Lin unweighted      Y       T_fauci         500       0.0390 
+367 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0391 
+368 sate_insurance Lin unweighted  Y       T_insurance     500       0.0391 
+369 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0391 
+370 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0391 
+371 sate_physician DIM unweighted  Y       Zphysician      500       0.0390 
+372 sate_physician Lin unweighted  Y       T_physician     500       0.0390 
+373 sate_spiritual DIM unweighted  Y       Zspiritual      500       0.0391 
+374 sate_spiritual Lin unweighted  Y       T_spiritual     500       0.0391 
+375 sate_trump DIM unweighted      Y       Ztrump          500       0.0391 
+376 sate_trump Lin unweighted      Y       T_trump         500       0.0391 
+377 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500       0.0391 
+378 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500       0.0391 
+379 ate_fauci DIM                  Y       Zfauci          500       0.0601 
+380 ate_fauci Lin                  Y       T_fauci         500       0.0601 
+381 ate_fauci_personal Lin         Y       T_fauci         500       0.0601 
+382 ate_fauci_social Lin           Y       T_fauci         500       0.0601 
+383 ate_insurance DIM              Y       Zinsurance      500       0.0601 
+384 ate_insurance Lin              Y       T_insurance     500       0.0601 
+385 ate_insurance_personal Lin     Y       T_insurance     500       0.0599 
+386 ate_insurance_social Lin       Y       T_insurance     500       0.0602 
+387 ate_pharmacy DIM               Y       Zpharmacy       500       0.0599 
+388 ate_pharmacy Lin               Y       T_pharmacy      500       0.0599 
+389 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0600 
+390 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.0598 
+391 ate_physician DIM              Y       Zphysician      500       0.0600 
+392 ate_physician Lin              Y       T_physician     500       0.0600 
+393 ate_physician_personal Lin     Y       T_physician     500       0.0600 
+394 ate_physician_social Lin       Y       T_physician     500       0.0600 
+395 ate_spiritual DIM              Y       Zspiritual      500       0.0599 
+396 ate_spiritual Lin              Y       T_spiritual     500       0.0599 
+397 ate_spiritual_personal Lin     Y       T_spiritual     500       0.0598 
+398 ate_spiritual_social Lin       Y       T_spiritual     500       0.0600 
+399 ate_trump DIM                  Y       Ztrump          500       0.0600 
+400 ate_trump Lin                  Y       T_trump         500       0.0600 
+401 ate_trump_personal Lin         Y       T_trump         500       0.0600 
+402 ate_trump_social Lin           Y       T_trump         500       0.0600 
+403 ate_trumpfauci DIM             Y       Ztrumpfauci     500       0.0601 
+404 ate_trumpfauci Lin             Y       T_trumpfauci    500       0.0601 
+405 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500       0.0600 
+406 ate_trumpfauci_social Lin      Y       T_trumpfauci    500       0.0601 
+407 sate_fauci DIM unweighted      Y       Zfauci          500       0.0592 
+408 sate_fauci Lin unweighted      Y       T_fauci         500       0.0592 
+409 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0592 
+410 sate_insurance Lin unweighted  Y       T_insurance     500       0.0592 
+411 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0592 
+412 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0592 
+413 sate_physician DIM unweighted  Y       Zphysician      500       0.0591 
+414 sate_physician Lin unweighted  Y       T_physician     500       0.0591 
+415 sate_spiritual DIM unweighted  Y       Zspiritual      500       0.0591 
+416 sate_spiritual Lin unweighted  Y       T_spiritual     500       0.0591 
+417 sate_trump DIM unweighted      Y       Ztrump          500       0.0591 
+418 sate_trump Lin unweighted      Y       T_trump         500       0.0591 
+419 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500       0.0592 
+420 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500       0.0592 
+421 ate_fauci DIM                  Y       Zfauci          500       0.0800 
+422 ate_fauci Lin                  Y       T_fauci         500       0.0800 
+423 ate_fauci_personal Lin         Y       T_fauci         500       0.0799 
+424 ate_fauci_social Lin           Y       T_fauci         500       0.0801 
+425 ate_insurance DIM              Y       Zinsurance      500       0.0799 
+426 ate_insurance Lin              Y       T_insurance     500       0.0799 
+427 ate_insurance_personal Lin     Y       T_insurance     500       0.0798 
+428 ate_insurance_social Lin       Y       T_insurance     500       0.0800 
+429 ate_pharmacy DIM               Y       Zpharmacy       500       0.0799 
+430 ate_pharmacy Lin               Y       T_pharmacy      500       0.0799 
+431 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0801 
+432 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.0798 
+433 ate_physician DIM              Y       Zphysician      500       0.0798 
+434 ate_physician Lin              Y       T_physician     500       0.0798 
+435 ate_physician_personal Lin     Y       T_physician     500       0.0799 
+436 ate_physician_social Lin       Y       T_physician     500       0.0797 
+437 ate_spiritual DIM              Y       Zspiritual      500       0.0801 
+438 ate_spiritual Lin              Y       T_spiritual     500       0.0801 
+439 ate_spiritual_personal Lin     Y       T_spiritual     500       0.0801 
+440 ate_spiritual_social Lin       Y       T_spiritual     500       0.0801 
+441 ate_trump DIM                  Y       Ztrump          500       0.0800 
+442 ate_trump Lin                  Y       T_trump         500       0.0800 
+443 ate_trump_personal Lin         Y       T_trump         500       0.0801 
+444 ate_trump_social Lin           Y       T_trump         500       0.0800 
+445 ate_trumpfauci DIM             Y       Ztrumpfauci     500       0.0799 
+446 ate_trumpfauci Lin             Y       T_trumpfauci    500       0.0799 
+447 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500       0.0798 
+448 ate_trumpfauci_social Lin      Y       T_trumpfauci    500       0.0800 
+449 sate_fauci DIM unweighted      Y       Zfauci          500       0.0813 
+450 sate_fauci Lin unweighted      Y       T_fauci         500       0.0813 
+451 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0812 
+452 sate_insurance Lin unweighted  Y       T_insurance     500       0.0812 
+453 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0812 
+454 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0812 
+455 sate_physician DIM unweighted  Y       Zphysician      500       0.0812 
+456 sate_physician Lin unweighted  Y       T_physician     500       0.0812 
+457 sate_spiritual DIM unweighted  Y       Zspiritual      500       0.0813 
+458 sate_spiritual Lin unweighted  Y       T_spiritual     500       0.0813 
+459 sate_trump DIM unweighted      Y       Ztrump          500       0.0813 
+460 sate_trump Lin unweighted      Y       T_trump         500       0.0813 
+461 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500       0.0812 
+462 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500       0.0812 
+463 ate_fauci DIM                  Y       Zfauci          500       0.0999 
+464 ate_fauci Lin                  Y       T_fauci         500       0.0999 
+465 ate_fauci_personal Lin         Y       T_fauci         500       0.0998 
+466 ate_fauci_social Lin           Y       T_fauci         500       0.0999 
+467 ate_insurance DIM              Y       Zinsurance      500       0.100  
+468 ate_insurance Lin              Y       T_insurance     500       0.100  
+469 ate_insurance_personal Lin     Y       T_insurance     500       0.100  
+470 ate_insurance_social Lin       Y       T_insurance     500       0.100  
+471 ate_pharmacy DIM               Y       Zpharmacy       500       0.1000 
+472 ate_pharmacy Lin               Y       T_pharmacy      500       0.1000 
+473 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.1000 
+474 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.1000 
+475 ate_physician DIM              Y       Zphysician      500       0.100  
+476 ate_physician Lin              Y       T_physician     500       0.100  
+477 ate_physician_personal Lin     Y       T_physician     500       0.100  
+478 ate_physician_social Lin       Y       T_physician     500       0.100  
+479 ate_spiritual DIM              Y       Zspiritual      500       0.100  
+480 ate_spiritual Lin              Y       T_spiritual     500       0.100  
+481 ate_spiritual_personal Lin     Y       T_spiritual     500       0.100  
+482 ate_spiritual_social Lin       Y       T_spiritual     500       0.100  
+483 ate_trump DIM                  Y       Ztrump          500       0.0999 
+484 ate_trump Lin                  Y       T_trump         500       0.0999 
+485 ate_trump_personal Lin         Y       T_trump         500       0.0999 
+486 ate_trump_social Lin           Y       T_trump         500       0.0999 
+487 ate_trumpfauci DIM             Y       Ztrumpfauci     500       0.0999 
+488 ate_trumpfauci Lin             Y       T_trumpfauci    500       0.0999 
+489 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500       0.0999 
+490 ate_trumpfauci_social Lin      Y       T_trumpfauci    500       0.1000 
+491 sate_fauci DIM unweighted      Y       Zfauci          500       0.0993 
+492 sate_fauci Lin unweighted      Y       T_fauci         500       0.0993 
+493 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0993 
+494 sate_insurance Lin unweighted  Y       T_insurance     500       0.0993 
+495 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0993 
+496 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0993 
+497 sate_physician DIM unweighted  Y       Zphysician      500       0.0994 
+498 sate_physician Lin unweighted  Y       T_physician     500       0.0994 
+499 sate_spiritual DIM unweighted  Y       Zspiritual      500       0.0994 
+500 sate_spiritual Lin unweighted  Y       T_spiritual     500       0.0994 
+501 sate_trump DIM unweighted      Y       Ztrump          500       0.0993 
+502 sate_trump Lin unweighted      Y       T_trump         500       0.0993 
+503 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500       0.0993 
+504 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500       0.0993 
+505 ate_fauci DIM                  Y       Zfauci          500       0.0400 
+506 ate_fauci Lin                  Y       T_fauci         500       0.0400 
+507 ate_fauci_personal Lin         Y       T_fauci         500       0.0401 
+508 ate_fauci_social Lin           Y       T_fauci         500       0.0398 
+509 ate_insurance DIM              Y       Zinsurance      500       0.0400 
+510 ate_insurance Lin              Y       T_insurance     500       0.0400 
+511 ate_insurance_personal Lin     Y       T_insurance     500       0.0398 
+512 ate_insurance_social Lin       Y       T_insurance     500       0.0401 
+513 ate_pharmacy DIM               Y       Zpharmacy       500       0.0399 
+514 ate_pharmacy Lin               Y       T_pharmacy      500       0.0399 
+515 ate_pharmacy_personal Lin      Y       T_pharmacy      500       0.0399 
+516 ate_pharmacy_social Lin        Y       T_pharmacy      500       0.0400 
+517 ate_physician DIM              Y       Zphysician      500       0.0400 
+518 ate_physician Lin              Y       T_physician     500       0.0400 
+519 ate_physician_personal Lin     Y       T_physician     500       0.0399 
+520 ate_physician_social Lin       Y       T_physician     500       0.0401 
+521 ate_spiritual DIM              Y       Zspiritual      500       0.0399 
+522 ate_spiritual Lin              Y       T_spiritual     500       0.0399 
+523 ate_spiritual_personal Lin     Y       T_spiritual     500       0.0399 
+524 ate_spiritual_social Lin       Y       T_spiritual     500       0.0400 
+525 ate_trump DIM                  Y       Ztrump          500       0.0400 
+526 ate_trump Lin                  Y       T_trump         500       0.0400 
+527 ate_trump_personal Lin         Y       T_trump         500       0.0400 
+528 ate_trump_social Lin           Y       T_trump         500       0.0399 
+529 ate_trumpfauci DIM             Y       Ztrumpfauci     500       0.0401 
+530 ate_trumpfauci Lin             Y       T_trumpfauci    500       0.0401 
+531 ate_trumpfauci_personal Lin    Y       T_trumpfauci    500       0.0401 
+532 ate_trumpfauci_social Lin      Y       T_trumpfauci    500       0.0401 
+533 sate_fauci DIM unweighted      Y       Zfauci          500       0.0400 
+534 sate_fauci Lin unweighted      Y       T_fauci         500       0.0400 
+535 sate_insurance DIM unweighted  Y       Zinsurance      500       0.0400 
+536 sate_insurance Lin unweighted  Y       T_insurance     500       0.0400 
+537 sate_pharmacy DIM unweighted   Y       Zpharmacy       500       0.0400 
+538 sate_pharmacy Lin unweighted   Y       T_pharmacy      500       0.0400 
+539 sate_physician DIM unweighted  Y       Zphysician      500       0.0400 
+540 sate_physician Lin unweighted  Y       T_physician     500       0.0400 
+541 sate_spiritual DIM unweighted  Y       Zspiritual      500       0.0400 
+542 sate_spiritual Lin unweighted  Y       T_spiritual     500       0.0400 
+543 sate_trump DIM unweighted      Y       Ztrump          500       0.0400 
+544 sate_trump Lin unweighted      Y       T_trump         500       0.0400 
+545 sate_trumpfauci DIM unweighted Y       Ztrumpfauci     500       0.0400 
+546 sate_trumpfauci Lin unweighted Y       T_trumpfauci    500       0.0400 
+    mean_estimate         bias sd_estimate   rmse power coverage
+            <dbl>        <dbl>       <dbl>  <dbl> <dbl>    <dbl>
+  1     0.00118    0.00118          0.0270 0.0270 0.054    0.946
+  2     0.00109    0.00109          0.0256 0.0256 0.044    0.956
+  3     0.00192    0.00192          0.0368 0.0368 0.056    0.944
+  4     0.000503   0.000503         0.0372 0.0372 0.056    0.944
+  5     0.00169    0.00169          0.0248 0.0248 0.028    0.972
+  6     0.000958   0.000958         0.0242 0.0242 0.038    0.962
+  7     0.000448   0.000448         0.0360 0.0360 0.042    0.958
+  8     0.00197    0.00197          0.0337 0.0338 0.044    0.956
+  9     0.00229    0.00229          0.0273 0.0274 0.05     0.95 
+ 10     0.00219    0.00219          0.0257 0.0257 0.044    0.956
+ 11     0.00232    0.00232          0.0393 0.0393 0.072    0.928
+ 12     0.00227    0.00227          0.0353 0.0353 0.044    0.956
+ 13     0.00266    0.00266          0.0259 0.0261 0.048    0.952
+ 14     0.00201    0.00201          0.0248 0.0249 0.052    0.948
+ 15     0.00211    0.00211          0.0372 0.0372 0.062    0.938
+ 16     0.00202    0.00202          0.0363 0.0363 0.056    0.944
+ 17     0.00128    0.00128          0.0256 0.0256 0.038    0.962
+ 18     0.000559   0.000559         0.0244 0.0244 0.046    0.954
+ 19     0.000144   0.000144         0.0366 0.0366 0.06     0.94 
+ 20     0.00156    0.00156          0.0355 0.0355 0.054    0.946
+ 21     0.000485   0.000485         0.0263 0.0263 0.04     0.96 
+ 22    -0.000437  -0.000437         0.0251 0.0251 0.044    0.956
+ 23    -0.00171   -0.00171          0.0389 0.0389 0.076    0.924
+ 24     0.00102    0.00102          0.0337 0.0337 0.048    0.952
+ 25     0.00177    0.00177          0.0267 0.0267 0.042    0.958
+ 26     0.00109    0.00109          0.0252 0.0252 0.05     0.95 
+ 27     0.00108    0.00108          0.0365 0.0365 0.064    0.936
+ 28     0.00127    0.00127          0.0359 0.0359 0.056    0.944
+ 29     0.000187   0.000187         0.0150 0.0150 0.048    0.952
+ 30     0.000348   0.000348         0.0137 0.0137 0.044    0.956
+ 31     0.0000799  0.0000799        0.0147 0.0147 0.044    0.956
+ 32     0.0000770  0.0000770        0.0138 0.0138 0.038    0.962
+ 33     0.000884   0.000884         0.0155 0.0155 0.052    0.948
+ 34     0.000958   0.000958         0.0141 0.0141 0.05     0.95 
+ 35     0.000574   0.000574         0.0147 0.0147 0.046    0.954
+ 36     0.000434   0.000434         0.0136 0.0135 0.046    0.954
+ 37     0.0000328  0.0000328        0.0157 0.0157 0.044    0.956
+ 38    -0.000206  -0.000206         0.0145 0.0145 0.06     0.94 
+ 39    -0.000223  -0.000223         0.0149 0.0149 0.048    0.952
+ 40    -0.000237  -0.000237         0.0135 0.0135 0.044    0.956
+ 41     0.000627   0.000627         0.0151 0.0151 0.05     0.95 
+ 42     0.000279   0.000279         0.0137 0.0137 0.042    0.958
+ 43     0.0514     0.00137          0.0260 0.0260 0.494    0.948
+ 44     0.0508     0.000836         0.0246 0.0246 0.522    0.952
+ 45     0.0566     0.00283          0.0348 0.0349 0.382    0.958
+ 46     0.0450    -0.00121          0.0347 0.0347 0.25     0.944
+ 47     0.0298    -0.000122         0.0275 0.0274 0.214    0.94 
+ 48     0.0299    -0.0000739        0.0262 0.0262 0.232    0.944
+ 49     0.0116     0.000624         0.0373 0.0373 0.078    0.94 
+ 50     0.0486    -0.000340         0.0360 0.0360 0.28     0.94 
+ 51     0.0231     0.000303         0.0266 0.0265 0.132    0.95 
+ 52     0.0232     0.000416         0.0250 0.0249 0.146    0.954
+ 53     0.0135     0.00116          0.0364 0.0364 0.07     0.942
+ 54     0.0335     0.000149         0.0351 0.0351 0.166    0.946
+ 55     0.0122    -0.000491         0.0261 0.0261 0.062    0.954
+ 56     0.0125    -0.000201         0.0244 0.0244 0.052    0.96 
+ 57     0.0190     0.00158          0.0345 0.0345 0.082    0.944
+ 58     0.00618   -0.00182          0.0359 0.0360 0.06     0.936
+ 59    -0.0498    -0.000251         0.0274 0.0273 0.432    0.952
+ 60    -0.0498    -0.000281         0.0260 0.0260 0.48     0.948
+ 61    -0.0692     0.000848         0.0378 0.0378 0.484    0.944
+ 62    -0.0304    -0.00127          0.0366 0.0366 0.142    0.952
+ 63    -0.0980     0.000168         0.0280 0.0280 0.946    0.946
+ 64    -0.0983    -0.0000753        0.0262 0.0262 0.972    0.95 
+ 65    -0.0632     0.000296         0.0373 0.0373 0.446    0.94 
+ 66    -0.134     -0.000824         0.0371 0.0371 0.956    0.946
+ 67    -0.0463    -0.00195          0.0272 0.0272 0.392    0.94 
+ 68    -0.0461    -0.00176          0.0257 0.0257 0.424    0.948
+ 69    -0.0696     0.000186         0.0369 0.0368 0.486    0.946
+ 70    -0.0223    -0.00348          0.0358 0.0359 0.1      0.944
+ 71     0.0505     0.000404         0.0148 0.0148 0.922    0.958
+ 72     0.0503     0.000207         0.0136 0.0136 0.95     0.966
+ 73     0.0318     0.000310         0.0146 0.0145 0.56     0.966
+ 74     0.0321     0.000613         0.0138 0.0138 0.626    0.942
+ 75     0.0240     0.000466         0.0154 0.0154 0.36     0.946
+ 76     0.0242     0.000657         0.0143 0.0143 0.408    0.938
+ 77     0.0167    -0.000290         0.0149 0.0149 0.19     0.954
+ 78     0.0169    -0.0000959        0.0137 0.0137 0.202    0.95 
+ 79    -0.0457    -0.000147         0.0156 0.0156 0.818    0.944
+ 80    -0.0455     0.000000998      0.0146 0.0146 0.866    0.956
+ 81    -0.0937     0.000632         0.0150 0.0150 1        0.968
+ 82    -0.0939     0.000505         0.0140 0.0140 1        0.968
+ 83    -0.0395    -0.000343         0.0149 0.0149 0.71     0.964
+ 84    -0.0394    -0.000268         0.0140 0.0140 0.766    0.958
+ 85     0.0562     0.00169          0.0257 0.0258 0.548    0.95 
+ 86     0.0556     0.00110          0.0240 0.0240 0.646    0.952
+ 87     0.0606     0.00119          0.0348 0.0348 0.476    0.938
+ 88     0.0510     0.00141          0.0336 0.0336 0.344    0.944
+ 89     0.0265     0.000578         0.0274 0.0274 0.19     0.944
+ 90     0.0264     0.000456         0.0254 0.0254 0.214    0.938
+ 91     0.0160     0.000783         0.0351 0.0350 0.088    0.94 
+ 92     0.0368     0.000204         0.0348 0.0348 0.194    0.94 
+ 93     0.0131     0.00114          0.0265 0.0265 0.066    0.956
+ 94     0.0134     0.00145          0.0240 0.0240 0.064    0.956
+ 95     0.0195     0.00166          0.0335 0.0336 0.084    0.95 
+ 96     0.00708    0.000948         0.0359 0.0359 0.06     0.932
+ 97     0.0304    -0.000136         0.0269 0.0269 0.194    0.942
+ 98     0.0306     0.000106         0.0244 0.0244 0.248    0.954
+ 99     0.0302     0.000405         0.0343 0.0342 0.156    0.928
+100     0.0313     0.000112         0.0341 0.0341 0.156    0.946
+101    -0.0538     0.00193          0.0270 0.0271 0.51     0.952
+102    -0.0535     0.00218          0.0262 0.0262 0.562    0.928
+103    -0.0606     0.00255          0.0368 0.0369 0.42     0.932
+104    -0.0462     0.00206          0.0366 0.0366 0.262    0.924
+105    -0.100      0.000881         0.0276 0.0276 0.946    0.958
+106    -0.101      0.000558         0.0258 0.0258 0.982    0.948
+107    -0.0797    -0.0000391        0.0356 0.0355 0.646    0.944
+108    -0.121      0.00139          0.0374 0.0374 0.934    0.934
+109    -0.0295     0.000661         0.0271 0.0271 0.186    0.946
+110    -0.0297     0.000482         0.0247 0.0247 0.21     0.946
+111    -0.0313    -0.000981         0.0334 0.0334 0.146    0.95 
+112    -0.0278     0.00224          0.0361 0.0361 0.16     0.95 
+113     0.0466     0.00167          0.0146 0.0147 0.868    0.954
+114     0.0463     0.00135          0.0130 0.0130 0.942    0.966
+115     0.0184     0.000817         0.0159 0.0159 0.254    0.946
+116     0.0182     0.000666         0.0145 0.0145 0.274    0.954
+117     0.0223     0.00108          0.0147 0.0147 0.282    0.96 
+118     0.0220     0.000726         0.0131 0.0132 0.336    0.95 
+119     0.0257     0.00129          0.0151 0.0151 0.394    0.952
+120     0.0253     0.000886         0.0133 0.0133 0.452    0.948
+121    -0.0472     0.00166          0.0157 0.0158 0.86     0.948
+122    -0.0475     0.00139          0.0146 0.0146 0.91     0.936
+123    -0.0871     0.000755         0.0159 0.0159 1        0.952
+124    -0.0873     0.000488         0.0141 0.0141 1        0.956
+125    -0.0128     0.00127          0.0147 0.0148 0.126    0.97 
+126    -0.0131     0.000909         0.0133 0.0133 0.164    0.966
+127     0.0482     0.000724         0.0256 0.0256 0.43     0.968
+128     0.0490     0.00152          0.0238 0.0239 0.52     0.958
+129     0.0507     0.00188          0.0343 0.0343 0.342    0.936
+130     0.0471     0.000969         0.0344 0.0344 0.28     0.938
+131     0.0313     0.00151          0.0261 0.0261 0.212    0.958
+132     0.0324     0.00265          0.0251 0.0252 0.262    0.946
+133     0.0184     0.00124          0.0350 0.0350 0.086    0.942
+134     0.0463     0.00396          0.0352 0.0354 0.28     0.938
+135     0.0220     0.00112          0.0261 0.0261 0.11     0.952
+136     0.0222     0.00136          0.0243 0.0243 0.13     0.95 
+137     0.0303     0.00218          0.0341 0.0341 0.15     0.954
+138     0.0145     0.000997         0.0348 0.0348 0.062    0.944
+139     0.0277     0.00123          0.0264 0.0264 0.17     0.962
+140     0.0285     0.00205          0.0245 0.0245 0.226    0.952
+141     0.0278     0.00171          0.0340 0.0340 0.134    0.958
+142     0.0291     0.00227          0.0352 0.0352 0.138    0.95 
+143    -0.0476     0.00217          0.0273 0.0274 0.422    0.96 
+144    -0.0476     0.00219          0.0256 0.0257 0.474    0.958
+145    -0.0478     0.00425          0.0357 0.0359 0.3      0.942
+146    -0.0470     0.000475         0.0382 0.0381 0.26     0.946
+147    -0.0931    -0.000218         0.0279 0.0279 0.926    0.95 
+148    -0.0924     0.000570         0.0264 0.0264 0.946    0.944
+149    -0.0714    -0.000305         0.0364 0.0364 0.546    0.928
+150    -0.113      0.00176          0.0377 0.0377 0.868    0.934
+151    -0.0316     0.00169          0.0269 0.0269 0.198    0.948
+152    -0.0307     0.00253          0.0247 0.0248 0.234    0.956
+153    -0.0424     0.00130          0.0357 0.0357 0.236    0.93 
+154    -0.0189     0.00387          0.0359 0.0361 0.11     0.934
+155     0.0405     0.000310         0.0157 0.0157 0.756    0.938
+156     0.0407     0.000531         0.0140 0.0140 0.836    0.95 
+157     0.0181     0.000663         0.0155 0.0155 0.236    0.948
+158     0.0184     0.000931         0.0140 0.0140 0.26     0.958
+159     0.0257     0.000572         0.0152 0.0152 0.376    0.946
+160     0.0258     0.000750         0.0139 0.0139 0.448    0.936
+161     0.0230     0.000681         0.0156 0.0156 0.322    0.948
+162     0.0233     0.00101          0.0140 0.0140 0.406    0.952
+163    -0.0463     0.00122          0.0160 0.0160 0.834    0.944
+164    -0.0461     0.00147          0.0146 0.0147 0.874    0.95 
+165    -0.0873     0.000522         0.0158 0.0158 1        0.946
+166    -0.0867     0.00104          0.0145 0.0145 1        0.944
+167    -0.0166     0.00126          0.0152 0.0153 0.176    0.952
+168    -0.0163     0.00147          0.0141 0.0142 0.236    0.95 
+169     0.0518    -0.00141          0.0257 0.0258 0.478    0.954
+170     0.0519    -0.00130          0.0243 0.0243 0.534    0.94 
+171     0.0568    -0.00156          0.0335 0.0335 0.382    0.946
+172     0.0469    -0.00106          0.0350 0.0349 0.276    0.932
+173     0.0181    -0.00186          0.0271 0.0271 0.106    0.95 
+174     0.0190    -0.000921         0.0260 0.0260 0.124    0.948
+175     0.00524   -0.000626         0.0388 0.0388 0.08     0.926
+176     0.0333    -0.000765         0.0366 0.0366 0.18     0.942
+177     0.0309     0.000565         0.0249 0.0249 0.184    0.97 
+178     0.0309     0.000624         0.0244 0.0244 0.23     0.958
+179     0.0341    -0.000342         0.0357 0.0357 0.154    0.936
+180     0.0275     0.00124          0.0352 0.0352 0.116    0.952
+181     0.0309    -0.000212         0.0258 0.0258 0.202    0.964
+182     0.0308    -0.000319         0.0247 0.0247 0.238    0.944
+183     0.0225    -0.000790         0.0359 0.0358 0.11     0.944
+184     0.0387    -0.000245         0.0348 0.0348 0.214    0.964
+185    -0.0493    -0.000215         0.0264 0.0264 0.416    0.95 
+186    -0.0494    -0.000357         0.0253 0.0253 0.46     0.952
+187    -0.0488    -0.00189          0.0388 0.0388 0.266    0.916
+188    -0.0504     0.000789         0.0357 0.0356 0.278    0.954
+189    -0.0950    -0.000474         0.0281 0.0281 0.914    0.946
+190    -0.0946    -0.0000807        0.0272 0.0272 0.948    0.932
+191    -0.0793     0.000274         0.0389 0.0389 0.576    0.944
+192    -0.110     -0.000266         0.0373 0.0373 0.846    0.944
+193    -0.0211     0.000141         0.0268 0.0268 0.114    0.952
+194    -0.0208     0.000398         0.0259 0.0259 0.132    0.95 
+195    -0.0328    -0.000708         0.0380 0.0379 0.16     0.942
+196    -0.00909    0.00126          0.0366 0.0366 0.066    0.934
+197     0.0404    -0.000993         0.0152 0.0153 0.752    0.954
+198     0.0407    -0.000762         0.0143 0.0143 0.82     0.936
+199     0.0165    -0.000540         0.0155 0.0155 0.184    0.952
+200     0.0169    -0.000131         0.0147 0.0147 0.208    0.954
+201     0.0215     0.000355         0.0140 0.0140 0.264    0.966
+202     0.0212     0.0000930        0.0132 0.0132 0.292    0.96 
+203     0.0250    -0.00127          0.0143 0.0143 0.368    0.962
+204     0.0253    -0.000985         0.0137 0.0137 0.396    0.956
+205    -0.0459    -0.000768         0.0154 0.0154 0.844    0.956
+206    -0.0457    -0.000570         0.0149 0.0149 0.868    0.952
+207    -0.0834    -0.000903         0.0160 0.0160 1        0.942
+208    -0.0830    -0.000539         0.0151 0.0151 1        0.954
+209    -0.0195    -0.0000743        0.0144 0.0144 0.228    0.958
+210    -0.0194     0.0000779        0.0139 0.0139 0.256    0.958
+211     0.0491     0.00167          0.0255 0.0255 0.44     0.972
+212     0.0484     0.000952         0.0238 0.0238 0.5      0.958
+213     0.0505     0.00133          0.0331 0.0331 0.324    0.96 
+214     0.0464     0.000747         0.0350 0.0350 0.312    0.938
+215     0.0194     0.000959         0.0271 0.0271 0.118    0.952
+216     0.0199     0.00142          0.0252 0.0252 0.134    0.932
+217     0.0126     0.000582         0.0370 0.0370 0.086    0.94 
+218     0.0270     0.00217          0.0350 0.0350 0.116    0.934
+219     0.0297     0.00194          0.0266 0.0267 0.188    0.956
+220     0.0296     0.00188          0.0247 0.0248 0.23     0.952
+221     0.0358     0.00149          0.0365 0.0365 0.216    0.938
+222     0.0237     0.00255          0.0364 0.0365 0.12     0.94 
+223     0.0224     0.00252          0.0275 0.0276 0.132    0.932
+224     0.0222     0.00234          0.0247 0.0248 0.132    0.95 
+225     0.0178     0.00268          0.0356 0.0357 0.09     0.948
+226     0.0263     0.00173          0.0371 0.0371 0.15     0.926
+227    -0.0467     0.00115          0.0266 0.0266 0.374    0.964
+228    -0.0473     0.000583         0.0252 0.0252 0.436    0.966
+229    -0.0451     0.000756         0.0365 0.0365 0.23     0.936
+230    -0.0495     0.000380         0.0355 0.0355 0.278    0.952
+231    -0.0898     0.00275          0.0266 0.0267 0.888    0.966
+232    -0.0906     0.00198          0.0247 0.0247 0.954    0.964
+233    -0.0765     0.000996         0.0366 0.0365 0.562    0.938
+234    -0.104      0.00316          0.0360 0.0361 0.822    0.942
+235    -0.0187     0.00221          0.0271 0.0272 0.108    0.95 
+236    -0.0188     0.00208          0.0256 0.0257 0.116    0.942
+237    -0.0213     0.00248          0.0379 0.0379 0.12     0.932
+238    -0.0160     0.00207          0.0364 0.0365 0.066    0.934
+239     0.0374     0.000816         0.0147 0.0147 0.724    0.944
+240     0.0373     0.000655         0.0137 0.0137 0.766    0.956
+241     0.0129     0.000255         0.0152 0.0152 0.13     0.946
+242     0.0128     0.000237         0.0138 0.0138 0.152    0.962
+243     0.0213     0.000505         0.0158 0.0158 0.286    0.934
+244     0.0215     0.000728         0.0141 0.0141 0.336    0.942
+245     0.0154     0.00103          0.0151 0.0151 0.164    0.942
+246     0.0155     0.00119          0.0139 0.0140 0.19     0.956
+247    -0.0498     0.000318         0.0151 0.0151 0.912    0.95 
+248    -0.0499     0.000277         0.0142 0.0141 0.928    0.962
+249    -0.0849     0.00123          0.0151 0.0151 1        0.962
+250    -0.0853     0.000771         0.0137 0.0137 1        0.968
+251    -0.0197     0.000707         0.0151 0.0151 0.216    0.94 
+252    -0.0199     0.000504         0.0141 0.0140 0.26     0.948
+253     0.000679   0.000679         0.0254 0.0254 0.04     0.96 
+254     0.000694   0.000694         0.0231 0.0231 0.038    0.962
+255     0.00118    0.00118          0.0344 0.0344 0.056    0.944
+256    -0.0000110 -0.0000110        0.0336 0.0336 0.056    0.944
+257     0.000113   0.000113         0.0266 0.0266 0.038    0.962
+258     0.000579   0.000579         0.0248 0.0248 0.048    0.952
+259     0.00172    0.00172          0.0353 0.0353 0.07     0.93 
+260    -0.000872  -0.000872         0.0344 0.0344 0.062    0.938
+261     0.00149    0.00149          0.0277 0.0277 0.05     0.95 
+262     0.000850   0.000850         0.0256 0.0256 0.066    0.934
+263     0.00117    0.00117          0.0357 0.0357 0.064    0.936
+264     0.000513   0.000513         0.0372 0.0372 0.074    0.926
+265     0.000697   0.000697         0.0274 0.0274 0.05     0.95 
+266     0.00116    0.00116          0.0258 0.0258 0.064    0.936
+267     0.000104   0.000104         0.0381 0.0380 0.074    0.926
+268     0.00169    0.00169          0.0369 0.0369 0.088    0.912
+269    -0.000521  -0.000521         0.0283 0.0283 0.06     0.94 
+270    -0.000491  -0.000491         0.0254 0.0254 0.06     0.94 
+271     0.000413   0.000413         0.0370 0.0370 0.09     0.91 
+272    -0.00144   -0.00144          0.0363 0.0363 0.07     0.93 
+273     0.0000287  0.0000287        0.0259 0.0259 0.036    0.964
+274     0.000306   0.000306         0.0234 0.0234 0.026    0.974
+275     0.000179   0.000179         0.0354 0.0354 0.064    0.936
+276    -0.000483  -0.000483         0.0354 0.0353 0.064    0.936
+277     0.000418   0.000418         0.0273 0.0273 0.052    0.948
+278     0.000387   0.000387         0.0254 0.0253 0.064    0.936
+279    -0.000124  -0.000124         0.0367 0.0366 0.066    0.934
+280     0.000213   0.000213         0.0347 0.0347 0.062    0.938
+281     0.000349   0.000349         0.0155 0.0155 0.044    0.956
+282     0.000151   0.000151         0.0139 0.0139 0.054    0.946
+283     0.000959   0.000959         0.0152 0.0152 0.034    0.966
+284     0.000515   0.000515         0.0141 0.0141 0.052    0.948
+285     0.00105    0.00105          0.0150 0.0150 0.044    0.956
+286     0.000357   0.000357         0.0137 0.0137 0.054    0.946
+287     0.00161    0.00161          0.0154 0.0154 0.056    0.944
+288     0.00139    0.00139          0.0145 0.0146 0.07     0.93 
+289     0.000540   0.000540         0.0152 0.0152 0.05     0.95 
+290     0.0000313  0.0000313        0.0144 0.0144 0.062    0.938
+291     0.00157    0.00157          0.0143 0.0144 0.03     0.97 
+292     0.00128    0.00128          0.0136 0.0136 0.04     0.96 
+293     0.00125    0.00125          0.0146 0.0146 0.03     0.97 
+294     0.000733   0.000733         0.0138 0.0138 0.042    0.958
+295     0.0204     0.000481         0.0263 0.0263 0.116    0.96 
+296     0.0202     0.000286         0.0242 0.0242 0.138    0.942
+297     0.0225     0.00260          0.0348 0.0349 0.118    0.946
+298     0.0177    -0.00228          0.0362 0.0362 0.114    0.94 
+299     0.0183    -0.00171          0.0274 0.0274 0.122    0.952
+300     0.0187    -0.00136          0.0242 0.0242 0.13     0.958
+301     0.0211     0.00101          0.0340 0.0340 0.116    0.952
+302     0.0160    -0.00395          0.0353 0.0355 0.086    0.93 
+303     0.0181    -0.00185          0.0270 0.0271 0.096    0.946
+304     0.0181    -0.00183          0.0249 0.0249 0.116    0.928
+305     0.0206     0.000591         0.0346 0.0346 0.118    0.936
+306     0.0156    -0.00432          0.0359 0.0362 0.106    0.92 
+307     0.0202     0.000157         0.0261 0.0261 0.106    0.962
+308     0.0197    -0.000282         0.0235 0.0235 0.126    0.96 
+309     0.0213     0.00123          0.0342 0.0342 0.098    0.948
+310     0.0184    -0.00152          0.0350 0.0350 0.1      0.93 
+311     0.0185    -0.00157          0.0274 0.0275 0.112    0.946
+312     0.0179    -0.00220          0.0252 0.0252 0.132    0.938
+313     0.0190    -0.00110          0.0346 0.0346 0.098    0.946
+314     0.0168    -0.00319          0.0361 0.0362 0.106    0.932
+315     0.0195    -0.000398         0.0259 0.0259 0.094    0.958
+316     0.0194    -0.000475         0.0232 0.0232 0.112    0.952
+317     0.0218     0.00181          0.0347 0.0347 0.102    0.938
+318     0.0172    -0.00264          0.0342 0.0343 0.084    0.936
+319     0.0193    -0.000618         0.0266 0.0266 0.11     0.95 
+320     0.0191    -0.000794         0.0239 0.0239 0.118    0.948
+321     0.0221     0.00207          0.0344 0.0344 0.11     0.934
+322     0.0158    -0.00392          0.0360 0.0361 0.112    0.936
+323     0.0193    -0.000318         0.0152 0.0152 0.214    0.956
+324     0.0196    -0.0000640        0.0139 0.0139 0.294    0.948
+325     0.0182    -0.00148          0.0152 0.0153 0.238    0.95 
+326     0.0187    -0.00101          0.0137 0.0137 0.272    0.948
+327     0.0189    -0.000782         0.0154 0.0154 0.242    0.944
+328     0.0190    -0.000615         0.0142 0.0142 0.276    0.948
+329     0.0200     0.000382         0.0156 0.0156 0.256    0.934
+330     0.0199     0.000284         0.0140 0.0140 0.296    0.948
+331     0.0192    -0.000424         0.0154 0.0154 0.264    0.944
+332     0.0190    -0.000684         0.0141 0.0142 0.284    0.944
+333     0.0197    -0.00000284       0.0143 0.0143 0.236    0.968
+334     0.0197     0.0000841        0.0134 0.0134 0.284    0.944
+335     0.0187    -0.000974         0.0150 0.0151 0.224    0.948
+336     0.0189    -0.000723         0.0138 0.0138 0.278    0.95 
+337     0.0375    -0.00250          0.0265 0.0265 0.28     0.954
+338     0.0374    -0.00258          0.0243 0.0244 0.346    0.946
+339     0.0368    -0.00328          0.0350 0.0351 0.2      0.944
+340     0.0380    -0.00197          0.0347 0.0347 0.206    0.944
+341     0.0406     0.000731         0.0265 0.0265 0.326    0.954
+342     0.0401     0.000204         0.0241 0.0241 0.388    0.958
+343     0.0410     0.00118          0.0347 0.0347 0.216    0.934
+344     0.0393    -0.000670         0.0353 0.0352 0.224    0.948
+345     0.0395    -0.000479         0.0259 0.0259 0.314    0.95 
+346     0.0398    -0.000209         0.0237 0.0237 0.354    0.958
+347     0.0403     0.000436         0.0342 0.0341 0.226    0.956
+348     0.0393    -0.000860         0.0351 0.0350 0.224    0.942
+349     0.0392    -0.000741         0.0257 0.0257 0.312    0.956
+350     0.0392    -0.000718         0.0247 0.0247 0.354    0.948
+351     0.0415     0.00161          0.0370 0.0370 0.256    0.922
+352     0.0371    -0.00285          0.0361 0.0362 0.232    0.932
+353     0.0382    -0.00183          0.0261 0.0261 0.298    0.952
+354     0.0385    -0.00155          0.0242 0.0242 0.364    0.956
+355     0.0386    -0.00113          0.0339 0.0339 0.208    0.952
+356     0.0382    -0.00204          0.0365 0.0365 0.232    0.922
+357     0.0394    -0.000703         0.0254 0.0254 0.286    0.954
+358     0.0396    -0.000533         0.0241 0.0241 0.368    0.962
+359     0.0401     0.0000903        0.0346 0.0346 0.238    0.964
+360     0.0389    -0.00140          0.0353 0.0353 0.222    0.94 
+361     0.0396    -0.000451         0.0261 0.0260 0.296    0.96 
+362     0.0391    -0.000994         0.0249 0.0249 0.352    0.958
+363     0.0407     0.000648         0.0357 0.0356 0.248    0.942
+364     0.0374    -0.00261          0.0358 0.0359 0.222    0.938
+365     0.0376    -0.00141          0.0146 0.0147 0.726    0.95 
+366     0.0376    -0.00142          0.0136 0.0137 0.764    0.95 
+367     0.0396     0.000496         0.0155 0.0155 0.746    0.942
+368     0.0395     0.000441         0.0145 0.0144 0.8      0.94 
+369     0.0383    -0.000799         0.0161 0.0161 0.692    0.93 
+370     0.0384    -0.000661         0.0145 0.0145 0.776    0.942
+371     0.0388    -0.000241         0.0154 0.0154 0.71     0.952
+372     0.0386    -0.000446         0.0145 0.0145 0.774    0.938
+373     0.0378    -0.00129          0.0152 0.0152 0.722    0.948
+374     0.0381    -0.000990         0.0141 0.0141 0.776    0.946
+375     0.0380    -0.00104          0.0153 0.0153 0.722    0.938
+376     0.0381    -0.000967         0.0140 0.0141 0.782    0.938
+377     0.0389    -0.000260         0.0156 0.0156 0.714    0.932
+378     0.0383    -0.000803         0.0148 0.0148 0.772    0.926
+379     0.0605     0.000415         0.0264 0.0264 0.656    0.962
+380     0.0606     0.000498         0.0244 0.0244 0.73     0.948
+381     0.0614     0.00131          0.0328 0.0328 0.476    0.958
+382     0.0600    -0.0000451        0.0361 0.0361 0.442    0.926
+383     0.0603     0.000202         0.0283 0.0283 0.62     0.94 
+384     0.0599    -0.000157         0.0256 0.0255 0.68     0.936
+385     0.0588    -0.00108          0.0350 0.0350 0.424    0.932
+386     0.0607     0.000453         0.0370 0.0369 0.454    0.908
+387     0.0600     0.0000986        0.0264 0.0264 0.638    0.95 
+388     0.0594    -0.000471         0.0237 0.0237 0.706    0.954
+389     0.0600     0.0000371        0.0332 0.0331 0.456    0.956
+390     0.0592    -0.000607         0.0359 0.0359 0.458    0.936
+391     0.0590    -0.00101          0.0255 0.0255 0.616    0.95 
+392     0.0587    -0.00123          0.0227 0.0227 0.696    0.962
+393     0.0591    -0.000879         0.0324 0.0323 0.43     0.96 
+394     0.0584    -0.00159          0.0338 0.0338 0.43     0.938
+395     0.0599    -0.0000236        0.0259 0.0259 0.62     0.958
+396     0.0599    -0.0000164        0.0231 0.0231 0.722    0.958
+397     0.0587    -0.00110          0.0315 0.0315 0.428    0.954
+398     0.0613     0.00122          0.0339 0.0339 0.456    0.944
+399     0.0593    -0.000662         0.0270 0.0270 0.604    0.946
+400     0.0593    -0.000708         0.0247 0.0247 0.702    0.944
+401     0.0584    -0.00163          0.0344 0.0344 0.428    0.944
+402     0.0603     0.000264         0.0356 0.0355 0.464    0.932
+403     0.0606     0.000593         0.0260 0.0259 0.64     0.96 
+404     0.0599    -0.000114         0.0235 0.0235 0.714    0.95 
+405     0.0600    -0.0000531        0.0323 0.0323 0.468    0.962
+406     0.0600    -0.0000716        0.0345 0.0345 0.428    0.932
+407     0.0594     0.000256         0.0145 0.0145 0.976    0.954
+408     0.0593     0.000170         0.0135 0.0135 0.996    0.952
+409     0.0590    -0.000211         0.0146 0.0146 0.986    0.968
+410     0.0590    -0.000172         0.0135 0.0135 0.994    0.966
+411     0.0592    -0.00000838       0.0146 0.0146 0.98     0.948
+412     0.0588    -0.000331         0.0132 0.0132 0.988    0.956
+413     0.0592     0.0000471        0.0147 0.0147 0.976    0.952
+414     0.0593     0.000181         0.0130 0.0130 0.996    0.97 
+415     0.0588    -0.000276         0.0143 0.0142 0.974    0.958
+416     0.0591    -0.0000385        0.0128 0.0128 1        0.96 
+417     0.0588    -0.000368         0.0143 0.0143 0.976    0.962
+418     0.0589    -0.000218         0.0134 0.0134 0.984    0.964
+419     0.0597     0.000518         0.0145 0.0145 0.984    0.96 
+420     0.0596     0.000453         0.0130 0.0130 0.996    0.962
+421     0.0804     0.000359         0.0256 0.0256 0.882    0.962
+422     0.0798    -0.000208         0.0234 0.0234 0.948    0.95 
+423     0.0798    -0.000159         0.0344 0.0344 0.696    0.936
+424     0.0803     0.000159         0.0335 0.0335 0.69     0.952
+425     0.0806     0.000687         0.0240 0.0240 0.892    0.964
+426     0.0803     0.000416         0.0224 0.0224 0.936    0.962
+427     0.0805     0.000610         0.0312 0.0312 0.73     0.946
+428     0.0806     0.000607         0.0329 0.0329 0.688    0.956
+429     0.0805     0.000553         0.0237 0.0236 0.908    0.962
+430     0.0804     0.000450         0.0222 0.0222 0.938    0.95 
+431     0.0794    -0.000696         0.0312 0.0312 0.688    0.958
+432     0.0817     0.00189          0.0338 0.0338 0.698    0.94 
+433     0.0809     0.00102          0.0240 0.0240 0.89     0.964
+434     0.0802     0.000363         0.0228 0.0228 0.928    0.954
+435     0.0797    -0.000272         0.0316 0.0316 0.706    0.942
+436     0.0812     0.00148          0.0359 0.0359 0.68     0.922
+437     0.0809     0.000848         0.0257 0.0256 0.87     0.964
+438     0.0806     0.000524         0.0237 0.0237 0.92     0.936
+439     0.0803     0.000244         0.0338 0.0337 0.694    0.93 
+440     0.0814     0.00130          0.0323 0.0323 0.708    0.952
+441     0.0801     0.0000550        0.0245 0.0245 0.88     0.958
+442     0.0800    -0.0000126        0.0223 0.0223 0.932    0.968
+443     0.0797    -0.000383         0.0333 0.0333 0.69     0.95 
+444     0.0808     0.000796         0.0320 0.0320 0.69     0.968
+445     0.0801     0.000266         0.0247 0.0247 0.882    0.958
+446     0.0800     0.0000878        0.0231 0.0231 0.936    0.942
+447     0.0785    -0.00124          0.0329 0.0329 0.674    0.938
+448     0.0820     0.00198          0.0336 0.0336 0.712    0.934
+449     0.0812    -0.0000351        0.0143 0.0143 1        0.954
+450     0.0814     0.000118         0.0135 0.0135 1        0.948
+451     0.0820     0.000760         0.0149 0.0149 1        0.938
+452     0.0820     0.000801         0.0139 0.0139 1        0.94 
+453     0.0820     0.000715         0.0141 0.0142 1        0.958
+454     0.0821     0.000810         0.0129 0.0129 1        0.964
+455     0.0817     0.000482         0.0135 0.0135 1        0.958
+456     0.0821     0.000819         0.0127 0.0128 1        0.962
+457     0.0823     0.00101          0.0146 0.0146 0.998    0.954
+458     0.0823     0.00102          0.0132 0.0132 1        0.95 
+459     0.0817     0.000381         0.0148 0.0147 1        0.954
+460     0.0817     0.000394         0.0135 0.0135 1        0.95 
+461     0.0811    -0.000140         0.0147 0.0146 1        0.946
+462     0.0815     0.000245         0.0135 0.0135 1        0.946
+463     0.0997    -0.000221         0.0243 0.0243 0.978    0.958
+464     0.0999     0.0000572        0.0225 0.0225 0.996    0.96 
+465     0.1000     0.000137         0.0307 0.0307 0.878    0.954
+466     0.0999    -0.00000387       0.0324 0.0324 0.856    0.948
+467     0.100      0.000261         0.0250 0.0249 0.978    0.954
+468     0.101      0.000496         0.0231 0.0231 0.996    0.954
+469     0.101      0.00137          0.0318 0.0318 0.868    0.962
+470     0.0997    -0.000357         0.0334 0.0334 0.852    0.944
+471     0.101      0.000712         0.0253 0.0252 0.984    0.958
+472     0.100      0.000455         0.0233 0.0233 0.992    0.946
+473     0.101      0.00124          0.0335 0.0334 0.868    0.952
+474     0.0993    -0.000618         0.0329 0.0328 0.864    0.964
+475     0.0997    -0.000433         0.0260 0.0259 0.98     0.962
+476     0.0995    -0.000586         0.0239 0.0239 0.99     0.944
+477     0.0999    -0.000238         0.0331 0.0331 0.85     0.958
+478     0.0990    -0.00103          0.0340 0.0340 0.856    0.942
+479     0.0994    -0.000826         0.0251 0.0251 0.976    0.96 
+480     0.0995    -0.000702         0.0232 0.0232 0.992    0.956
+481     0.101      0.000362         0.0321 0.0321 0.862    0.944
+482     0.0983    -0.00190          0.0321 0.0321 0.846    0.96 
+483     0.101      0.00105          0.0245 0.0245 0.988    0.964
+484     0.101      0.000693         0.0224 0.0224 0.992    0.962
+485     0.101      0.00120          0.0314 0.0314 0.882    0.96 
+486     0.100      0.0000629        0.0331 0.0330 0.866    0.942
+487     0.102      0.00162          0.0252 0.0252 0.982    0.954
+488     0.101      0.00154          0.0231 0.0232 0.994    0.95 
+489     0.103      0.00287          0.0310 0.0311 0.912    0.952
+490     0.100      0.0000398        0.0344 0.0344 0.858    0.936
+491     0.100      0.000920         0.0147 0.0147 1        0.94 
+492     0.0999     0.000569         0.0139 0.0139 1        0.932
+493     0.0998     0.000510         0.0146 0.0146 1        0.956
+494     0.0997     0.000372         0.0140 0.0140 1        0.942
+495     0.100      0.00117          0.0146 0.0146 1        0.944
+496     0.100      0.000765         0.0136 0.0136 1        0.946
+497     0.0993    -0.0000244        0.0148 0.0147 1        0.944
+498     0.0994     0.0000925        0.0139 0.0139 1        0.936
+499     0.100      0.000707         0.0137 0.0137 1        0.966
+500     0.100      0.000653         0.0130 0.0130 1        0.97 
+501     0.100      0.00120          0.0143 0.0144 1        0.962
+502     0.100      0.000849         0.0133 0.0133 1        0.964
+503     0.101      0.00154          0.0142 0.0142 1        0.96 
+504     0.101      0.00126          0.0134 0.0134 1        0.95 
+505     0.0388    -0.00115          0.0265 0.0265 0.298    0.956
+506     0.0395    -0.000526         0.0238 0.0238 0.376    0.944
+507     0.0393    -0.000865         0.0335 0.0335 0.224    0.94 
+508     0.0399     0.0000644        0.0339 0.0338 0.236    0.932
+509     0.0389    -0.00110          0.0261 0.0261 0.3      0.956
+510     0.0394    -0.000587         0.0241 0.0241 0.38     0.946
+511     0.0398    -0.0000175        0.0332 0.0332 0.232    0.948
+512     0.0392    -0.000898         0.0346 0.0346 0.222    0.922
+513     0.0383    -0.00163          0.0277 0.0277 0.318    0.94 
+514     0.0389    -0.00109          0.0245 0.0245 0.372    0.946
+515     0.0394    -0.000567         0.0341 0.0341 0.236    0.95 
+516     0.0382    -0.00179          0.0341 0.0341 0.218    0.936
+517     0.0405     0.000491         0.0271 0.0270 0.36     0.948
+518     0.0410     0.000976         0.0247 0.0247 0.416    0.944
+519     0.0404     0.000500         0.0332 0.0332 0.236    0.942
+520     0.0417     0.00163          0.0342 0.0343 0.268    0.936
+521     0.0400     0.0000679        0.0265 0.0265 0.324    0.946
+522     0.0408     0.000814         0.0236 0.0236 0.39     0.954
+523     0.0409     0.00103          0.0336 0.0336 0.234    0.94 
+524     0.0407     0.000645         0.0352 0.0352 0.224    0.918
+525     0.0396    -0.000390         0.0284 0.0284 0.314    0.934
+526     0.0401     0.000109         0.0249 0.0249 0.382    0.944
+527     0.0407     0.000656         0.0347 0.0347 0.25     0.932
+528     0.0397    -0.000266         0.0340 0.0339 0.22     0.944
+529     0.0402     0.000154         0.0275 0.0275 0.324    0.948
+530     0.0407     0.000655         0.0244 0.0243 0.388    0.938
+531     0.0401     0.0000146        0.0321 0.0321 0.218    0.95 
+532     0.0415     0.00147          0.0350 0.0350 0.272    0.93 
+533     0.0391    -0.000850         0.0146 0.0146 0.744    0.956
+534     0.0393    -0.000657         0.0129 0.0129 0.818    0.96 
+535     0.0390    -0.000985         0.0144 0.0144 0.746    0.966
+536     0.0392    -0.000746         0.0131 0.0131 0.812    0.962
+537     0.0385    -0.00153          0.0156 0.0156 0.704    0.95 
+538     0.0383    -0.00167          0.0136 0.0137 0.79     0.946
+539     0.0398    -0.000214         0.0155 0.0154 0.76     0.948
+540     0.0398    -0.000200         0.0139 0.0139 0.808    0.934
+541     0.0396    -0.000418         0.0155 0.0155 0.738    0.94 
+542     0.0399    -0.000127         0.0139 0.0139 0.82     0.95 
+543     0.0395    -0.000504         0.0154 0.0154 0.726    0.946
+544     0.0400    -0.0000231        0.0137 0.0137 0.812    0.954
+545     0.0393    -0.000688         0.0149 0.0149 0.764    0.95 
+546     0.0396    -0.000381         0.0129 0.0129 0.842    0.956
+# A tibble: 21 × 7
+   inquiry                 published_estimate published_se declared_estimate
+   <chr>                                <dbl>        <dbl>             <dbl>
+ 1 ate_trump                         -0.0923        0.0258          -0.0923 
+ 2 ate_fauci                          0.0547        0.0239           0.0547 
+ 3 ate_trumpfauci                    -0.0350        0.0254          -0.0350 
+ 4 ate_spiritual                     -0.0472        0.0254          -0.0472 
+ 5 ate_insurance                      0.0330        0.0246           0.0330 
+ 6 ate_pharmacy                       0.0389        0.0248           0.0389 
+ 7 ate_physician                      0.0236        0.0250           0.0236 
+ 8 ate_physician_social               0.0263        0.0358           0.0263 
+ 9 ate_physician_personal             0.0177        0.0338           0.0177 
+10 ate_pharmacy_social                0.0372        0.0358           0.0372 
+11 ate_pharmacy_personal              0.0354        0.0338           0.0354 
+12 ate_insurance_social               0.0496        0.0356           0.0496 
+13 ate_insurance_personal             0.00556       0.0326           0.00556
+14 ate_spiritual_social              -0.0395        0.0362          -0.0395 
+15 ate_spiritual_personal            -0.0667        0.0345          -0.0667 
+16 ate_trumpfauci_social             -0.0212        0.0359          -0.0212 
+17 ate_trumpfauci_personal           -0.0521        0.0354          -0.0521 
+18 ate_fauci_social                   0.0471        0.0344           0.0471 
+19 ate_fauci_personal                 0.0651        0.0322           0.0651 
+20 ate_trump_social                  -0.127         0.0377          -0.127  
+21 ate_trump_personal                -0.0565        0.0340          -0.0565 
+   declared_se reproduces scope               
+         <dbl> <lgl>      <chr>               
+ 1      0.0258 TRUE       pooled over framings
+ 2      0.0239 TRUE       pooled over framings
+ 3      0.0254 TRUE       pooled over framings
+ 4      0.0254 TRUE       pooled over framings
+ 5      0.0246 TRUE       pooled over framings
+ 6      0.0248 TRUE       pooled over framings
+ 7      0.0250 TRUE       pooled over framings
+ 8      0.0358 TRUE       within framing      
+ 9      0.0338 TRUE       within framing      
+10      0.0358 TRUE       within framing      
+11      0.0338 TRUE       within framing      
+12      0.0356 TRUE       within framing      
+13      0.0326 TRUE       within framing      
+14      0.0362 TRUE       within framing      
+15      0.0345 TRUE       within framing      
+16      0.0359 TRUE       within framing      
+17      0.0354 TRUE       within framing      
+18      0.0344 TRUE       within framing      
+19      0.0322 TRUE       within framing      
+20      0.0377 TRUE       within framing      
+21      0.0340 TRUE       within framing      
+# A tibble: 21 × 5
+   endorser   inquiry         method         estimate std.error
+   <chr>      <chr>           <chr>             <dbl>     <dbl>
+ 1 trump      ate_trump       DIM             -0.0949    0.0279
+ 2 trumpfauci ate_trumpfauci  DIM             -0.0372    0.0279
+ 3 fauci      ate_fauci       DIM              0.0498    0.0269
+ 4 spiritual  ate_spiritual   DIM             -0.0457    0.0278
+ 5 insurance  ate_insurance   DIM              0.0317    0.0269
+ 6 pharmacy   ate_pharmacy    DIM              0.0238    0.0271
+ 7 physician  ate_physician   DIM              0.0175    0.0271
+ 8 trump      sate_trump      Lin unweighted  -0.0850    0.0146
+ 9 trumpfauci sate_trumpfauci Lin unweighted  -0.0162    0.0142
+10 fauci      sate_fauci      Lin unweighted   0.0386    0.0139
+11 spiritual  sate_spiritual  Lin unweighted  -0.0443    0.0146
+12 insurance  sate_insurance  Lin unweighted   0.0187    0.0141
+13 pharmacy   sate_pharmacy   Lin unweighted   0.0262    0.0140
+14 physician  sate_physician  Lin unweighted   0.0231    0.0139
+15 trump      sate_trump      DIM unweighted  -0.0790    0.0159
+16 trumpfauci sate_trumpfauci DIM unweighted  -0.0160    0.0155
+17 fauci      sate_fauci      DIM unweighted   0.0429    0.0152
+18 spiritual  sate_spiritual  DIM unweighted  -0.0446    0.0157
+19 insurance  sate_insurance  DIM unweighted   0.0241    0.0152
+20 pharmacy   sate_pharmacy   DIM unweighted   0.0234    0.0152
+21 physician  sate_physician  DIM unweighted   0.0195    0.0152
+# A tibble: 1 × 9
+      n sum_weights min_weight median_weight max_weight share_below_0.1
+  <int>       <dbl>      <dbl>         <dbl>      <dbl>           <dbl>
+1 14906      14879.   9.74e-12         0.376       5.03           0.199
+  share_above_2 kish_deff n_effective
+          <dbl>     <dbl>       <dbl>
+1         0.155      3.04       4904.
+# A tibble: 16 × 6
+   Z          framing      n sum_weights mean_unweighted mean_weighted
+   <fct>      <fct>    <int>       <dbl>           <dbl>         <dbl>
+ 1 control    social     924        933.           0.681         0.641
+ 2 control    personal   922        893.           0.659         0.662
+ 3 trump      social     897        969.           0.579         0.511
+ 4 trump      personal   937        940.           0.603         0.603
+ 5 trumpfauci social     983       1013.           0.655         0.628
+ 6 trumpfauci personal   896        819.           0.653         0.597
+ 7 fauci      personal   879        851.           0.710         0.713
+ 8 fauci      social     940        939.           0.716         0.691
+ 9 spiritual  social     882        866.           0.634         0.616
+10 spiritual  personal   950        946.           0.618         0.597
+11 insurance  personal   942        974.           0.687         0.675
+12 insurance  social     945        955.           0.702         0.691
+13 pharmacy   social     947        910.           0.704         0.679
+14 pharmacy   personal   942        981.           0.683         0.672
+15 physician  social     951        926.           0.701         0.656
+16 physician  personal   969        967.           0.678         0.682
+# A tibble: 13 × 2
+   design                               off_support
+   <chr>                                      <int>
+ 1 Sharp null                                     0
+ 2 Constant, observed DIM                         0
+ 3 Copula OLS, rho = 0                            0
+ 4 Copula OLS, rho = 1                            0
+ 5 Forest, rho = 0                                0
+ 6 Forest, rho = 1                                0
+ 7 Ex ante, effect = 0, slope = 0                 0
+ 8 Ex ante, effect = 0.02, slope = 0              0
+ 9 Ex ante, effect = 0.04, slope = 0              0
+10 Ex ante, effect = 0.06, slope = 0              0
+11 Ex ante, effect = 0.08, slope = 0              0
+12 Ex ante, effect = 0.1, slope = 0               0
+13 Ex ante, effect = 0.04, slope = 0.04           0
+# A tibble: 48 × 14
+   model                  outcome arm                 n_observed n_imputed
+   <chr>                  <chr>   <chr>                    <int>     <int>
+ 1 Copula OLS, rho = 0    Y       control_social             924     13982
+ 2 Copula OLS, rho = 0    Y       control_personal           922     13984
+ 3 Copula OLS, rho = 0    Y       trump_social               897     14009
+ 4 Copula OLS, rho = 0    Y       trump_personal             937     13969
+ 5 Copula OLS, rho = 0    Y       trumpfauci_social          983     13923
+ 6 Copula OLS, rho = 0    Y       trumpfauci_personal        896     14010
+ 7 Copula OLS, rho = 0    Y       fauci_personal             879     14027
+ 8 Copula OLS, rho = 0    Y       fauci_social               940     13966
+ 9 Copula OLS, rho = 0    Y       spiritual_social           882     14024
+10 Copula OLS, rho = 0    Y       spiritual_personal         950     13956
+11 Copula OLS, rho = 0    Y       insurance_personal         942     13964
+12 Copula OLS, rho = 0    Y       insurance_social           945     13961
+13 Copula OLS, rho = 0    Y       pharmacy_social            947     13959
+14 Copula OLS, rho = 0    Y       pharmacy_personal          942     13964
+15 Copula OLS, rho = 0    Y       physician_social           951     13955
+16 Copula OLS, rho = 0    Y       physician_personal         969     13937
+17 Forest, rho = 0        Y       control_social             924     13982
+18 Forest, rho = 0        Y       control_personal           922     13984
+19 Forest, rho = 0        Y       trump_social               897     14009
+20 Forest, rho = 0        Y       trump_personal             937     13969
+21 Forest, rho = 0        Y       trumpfauci_social          983     13923
+22 Forest, rho = 0        Y       trumpfauci_personal        896     14010
+23 Forest, rho = 0        Y       fauci_personal             879     14027
+24 Forest, rho = 0        Y       fauci_social               940     13966
+25 Forest, rho = 0        Y       spiritual_social           882     14024
+26 Forest, rho = 0        Y       spiritual_personal         950     13956
+27 Forest, rho = 0        Y       insurance_personal         942     13964
+28 Forest, rho = 0        Y       insurance_social           945     13961
+29 Forest, rho = 0        Y       pharmacy_social            947     13959
+30 Forest, rho = 0        Y       pharmacy_personal          942     13964
+31 Forest, rho = 0        Y       physician_social           951     13955
+32 Forest, rho = 0        Y       physician_personal         969     13937
+33 Constant, observed DIM Y       control_social             924     13982
+34 Constant, observed DIM Y       control_personal           922     13984
+35 Constant, observed DIM Y       trump_social               897     14009
+36 Constant, observed DIM Y       trump_personal             937     13969
+37 Constant, observed DIM Y       trumpfauci_social          983     13923
+38 Constant, observed DIM Y       trumpfauci_personal        896     14010
+39 Constant, observed DIM Y       fauci_personal             879     14027
+40 Constant, observed DIM Y       fauci_social               940     13966
+41 Constant, observed DIM Y       spiritual_social           882     14024
+42 Constant, observed DIM Y       spiritual_personal         950     13956
+43 Constant, observed DIM Y       insurance_personal         942     13964
+44 Constant, observed DIM Y       insurance_social           945     13961
+45 Constant, observed DIM Y       pharmacy_social            947     13959
+46 Constant, observed DIM Y       pharmacy_personal          942     13964
+47 Constant, observed DIM Y       physician_social           951     13955
+48 Constant, observed DIM Y       physician_personal         969     13937
+   observed_mean imputed_mean observed_sd imputed_sd sd_ratio observed_at_lo
+           <dbl>        <dbl>       <dbl>      <dbl>    <dbl>          <dbl>
+ 1         0.641        0.670       0.480      0.470    0.981          0.359
+ 2         0.662        0.660       0.473      0.474    1.00           0.338
+ 3         0.511        0.548       0.500      0.498    0.996          0.489
+ 4         0.603        0.579       0.489      0.494    1.01           0.397
+ 5         0.628        0.638       0.483      0.480    0.994          0.372
+ 6         0.597        0.632       0.490      0.482    0.983          0.403
+ 7         0.713        0.720       0.452      0.449    0.993          0.287
+ 8         0.691        0.719       0.462      0.449    0.972          0.309
+ 9         0.616        0.620       0.486      0.485    0.998          0.384
+10         0.597        0.597       0.491      0.490    1.000          0.403
+11         0.675        0.675       0.468      0.468    1.000          0.325
+12         0.691        0.705       0.462      0.456    0.987          0.309
+13         0.679        0.674       0.467      0.469    1.00           0.321
+14         0.672        0.679       0.470      0.467    0.995          0.328
+15         0.656        0.702       0.475      0.457    0.963          0.344
+16         0.682        0.691       0.466      0.462    0.992          0.318
+17         0.641        0.660       0.480      0.474    0.988          0.359
+18         0.662        0.650       0.473      0.477    1.01           0.338
+19         0.511        0.552       0.500      0.497    0.995          0.489
+20         0.603        0.569       0.489      0.495    1.01           0.397
+21         0.628        0.650       0.483      0.477    0.987          0.372
+22         0.597        0.620       0.490      0.485    0.990          0.403
+23         0.713        0.709       0.452      0.454    1.00           0.287
+24         0.691        0.708       0.462      0.455    0.984          0.309
+25         0.616        0.607       0.486      0.488    1.00           0.384
+26         0.597        0.605       0.491      0.489    0.997          0.403
+27         0.675        0.656       0.468      0.475    1.01           0.325
+28         0.691        0.693       0.462      0.461    0.999          0.309
+29         0.679        0.685       0.467      0.464    0.995          0.321
+30         0.672        0.686       0.470      0.464    0.988          0.328
+31         0.656        0.700       0.475      0.458    0.964          0.344
+32         0.682        0.674       0.466      0.469    1.01           0.318
+33         0.641        0.649       0.480      0.477    0.995          0.359
+34         0.662        0.666       0.473      0.471    0.997          0.338
+35         0.511        0.516       0.500      0.500    1.000          0.489
+36         0.603        0.603       0.489      0.489    1.00           0.397
+37         0.628        0.630       0.483      0.483    0.999          0.372
+38         0.597        0.596       0.490      0.491    1.00           0.403
+39         0.713        0.720       0.452      0.449    0.992          0.287
+40         0.691        0.695       0.462      0.460    0.996          0.309
+41         0.616        0.620       0.486      0.485    0.998          0.384
+42         0.597        0.596       0.491      0.491    1.00           0.403
+43         0.675        0.677       0.468      0.467    0.998          0.325
+44         0.691        0.698       0.462      0.459    0.994          0.309
+45         0.679        0.682       0.467      0.466    0.997          0.321
+46         0.672        0.679       0.470      0.467    0.994          0.328
+47         0.656        0.657       0.475      0.475    0.999          0.344
+48         0.682        0.684       0.466      0.465    0.998          0.318
+   imputed_at_lo observed_at_hi imputed_at_hi
+           <dbl>          <dbl>         <dbl>
+ 1         0.330          0.641         0.670
+ 2         0.340          0.662         0.660
+ 3         0.452          0.511         0.548
+ 4         0.421          0.603         0.579
+ 5         0.362          0.628         0.638
+ 6         0.368          0.597         0.632
+ 7         0.280          0.713         0.720
+ 8         0.281          0.691         0.719
+ 9         0.380          0.616         0.620
+10         0.403          0.597         0.597
+11         0.325          0.675         0.675
+12         0.295          0.691         0.705
+13         0.326          0.679         0.674
+14         0.321          0.672         0.679
+15         0.298          0.656         0.702
+16         0.309          0.682         0.691
+17         0.340          0.641         0.660
+18         0.350          0.662         0.650
+19         0.448          0.511         0.552
+20         0.431          0.603         0.569
+21         0.350          0.628         0.650
+22         0.380          0.597         0.620
+23         0.291          0.713         0.709
+24         0.292          0.691         0.708
+25         0.393          0.616         0.607
+26         0.395          0.597         0.605
+27         0.344          0.675         0.656
+28         0.307          0.691         0.693
+29         0.315          0.679         0.685
+30         0.314          0.672         0.686
+31         0.300          0.656         0.700
+32         0.326          0.682         0.674
+33         0.351          0.641         0.649
+34         0.334          0.662         0.666
+35         0.484          0.511         0.516
+36         0.397          0.603         0.603
+37         0.370          0.628         0.630
+38         0.404          0.597         0.596
+39         0.280          0.713         0.720
+40         0.305          0.691         0.695
+41         0.380          0.616         0.620
+42         0.404          0.597         0.596
+43         0.323          0.675         0.677
+44         0.302          0.691         0.698
+45         0.318          0.679         0.682
+46         0.321          0.672         0.679
+47         0.343          0.656         0.657
+48         0.316          0.682         0.684

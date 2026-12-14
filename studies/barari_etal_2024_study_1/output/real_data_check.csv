@@ -1,0 +1,7 @@
+inquiry,published_change,published_counterfactual,published_contrast,declared_contrast,published_contrast_se,declared_contrast_se,reproduces,lin_contrast,lin_contrast_se
+docs_republican,-23.4,2.5,-25.9,-25.9,2.9,2.9,TRUE,-26.6,2.5
+docs_democratic,71,5.8,65.1,65.1,2.3,2.3,TRUE,65.3,2.3
+docs_neither,21.6,1.5,20.2,20.2,4,4,TRUE,22.9,3.8
+vote_democratic,-52.1,0.9,-53.1,-53.1,2.8,2.8,TRUE,-53.8,2.4
+vote_neither,-10.5,0.3,-10.8,-10.8,4.1,4.1,TRUE,-12,3.5
+vote_republican,26.7,-1.6,28.3,28.3,2.9,2.9,TRUE,29,2.7

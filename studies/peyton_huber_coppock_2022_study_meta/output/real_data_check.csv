@@ -1,0 +1,10 @@
+panel,quantity,maintained,printed,digits,estimate,pass_maintained,pass_printed,known
+nonconjoint,mean_ratio,0.483,0.49,2,0.4832737941695378,TRUE,FALSE,TRUE
+conjoint,mean_ratio,0.874,0.87,2,0.874051915189143,TRUE,TRUE,FALSE
+overall,mean_ratio,0.73,0.73,2,0.7297646089665195,TRUE,TRUE,FALSE
+nonconjoint,same_sign,24,24,0,24,TRUE,TRUE,FALSE
+overall,same_sign,65,65,0,65,TRUE,TRUE,FALSE
+nonconjoint,significant,14,14,0,14,TRUE,TRUE,FALSE
+nonconjoint,significant_fdr,13,13,0,13,TRUE,TRUE,FALSE
+conjoint,significant,12,12,0,12,TRUE,TRUE,FALSE
+conjoint,significant_fdr,7,7,0,7,TRUE,TRUE,FALSE

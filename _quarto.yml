@@ -1,0 +1,28 @@
+project:
+  type: website
+  output-dir: _site
+  execute-dir: project
+  render:
+    - index.qmd
+    - papers/*.qmd
+
+website:
+  title: "AEC Designs"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Papers
+
+filters:
+  - disclosure.lua
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-copy: true
+
+execute:
+  echo: false
+  warning: false
+  message: false

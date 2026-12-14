@@ -1,0 +1,785 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1 83200   83200           0              0
+# A tibble: 250 × 16
+    model                             family       rho effect slope     n share
+    <chr>                             <chr>      <dbl>  <dbl> <dbl> <dbl> <dbl>
+  1 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+  2 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+  3 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+  4 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+  5 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+  6 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+  7 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+  8 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+  9 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+ 10 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.125
+ 11 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 12 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 13 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 14 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 15 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 16 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 17 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 18 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 19 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 20 Copula OLS, rho = 0               Copula OLS     0  NA       NA 30000 0.125
+ 21 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 22 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 23 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 24 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 25 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 26 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 27 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 28 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 29 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 30 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500 0.125
+ 31 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 32 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 33 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 34 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 35 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 36 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 37 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 38 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 39 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 40 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.125
+ 41 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 42 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 43 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 44 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 45 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 46 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 47 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 48 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 49 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 50 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 30000 0.125
+ 51 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 52 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 53 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 54 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 55 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 56 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 57 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 58 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 59 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 60 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500 0.125
+ 61 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 62 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 63 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 64 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 65 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 66 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 67 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 68 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 69 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 70 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.125
+ 71 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 72 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 73 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 74 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 75 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 76 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 77 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 78 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 79 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 80 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 30000 0.125
+ 81 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 82 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 83 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 84 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 85 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 86 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 87 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 88 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 89 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 90 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0  7500 0.125
+ 91 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+ 92 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+ 93 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+ 94 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+ 95 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+ 96 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+ 97 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+ 98 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+ 99 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+100 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.125
+101 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+102 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+103 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+104 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+105 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+106 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+107 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+108 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+109 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+110 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 30000 0.125
+111 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+112 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+113 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+114 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+115 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+116 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+117 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+118 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+119 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+120 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0  7500 0.125
+121 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+122 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+123 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+124 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+125 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+126 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+127 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+128 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+129 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+130 Forest, rho = 0                   Forest         0  NA       NA 14906 0.125
+131 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+132 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+133 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+134 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+135 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+136 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+137 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+138 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+139 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+140 Forest, rho = 0                   Forest         0  NA       NA 30000 0.125
+141 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+142 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+143 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+144 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+145 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+146 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+147 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+148 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+149 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+150 Forest, rho = 0                   Forest         0  NA       NA  7500 0.125
+151 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+152 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+153 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+154 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+155 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+156 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+157 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+158 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+159 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+160 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.25 
+161 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+162 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+163 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+164 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+165 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+166 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+167 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+168 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+169 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+170 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.25 
+171 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+172 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+173 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+174 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+175 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+176 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+177 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+178 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+179 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+180 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.25 
+181 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+182 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+183 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+184 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+185 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+186 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+187 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+188 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+189 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+190 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.25 
+191 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+192 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+193 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+194 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+195 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+196 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+197 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+198 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+199 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+200 Forest, rho = 0                   Forest         0  NA       NA 14906 0.25 
+201 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+202 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+203 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+204 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+205 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+206 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+207 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+208 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+209 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+210 Copula OLS, rho = 0               Copula OLS     0  NA       NA 14906 0.333
+211 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+212 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+213 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+214 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+215 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+216 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+217 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+218 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+219 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+220 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 14906 0.333
+221 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+222 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+223 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+224 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+225 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+226 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+227 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+228 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+229 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+230 Ex ante, effect = 0.04, slope = 0 Ex ante        0   0.04     0 14906 0.333
+231 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+232 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+233 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+234 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+235 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+236 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+237 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+238 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+239 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+240 Ex ante, effect = 0.08, slope = 0 Ex ante        0   0.08     0 14906 0.333
+241 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+242 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+243 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+244 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+245 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+246 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+247 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+248 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+249 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+250 Forest, rho = 0                   Forest         0  NA       NA 14906 0.333
+        k inquiry   method         mean_estimand        bias sd_estimate    rmse
+    <dbl> <chr>     <chr>                  <dbl>       <dbl>       <dbl>   <dbl>
+  1     8 ate_fauci DIM                   0.0543  0.00123        0.0258  0.0250 
+  2     8 ate_fauci DIM unweighted        0.0543 -0.00885        0.0146  0.0173 
+  3     8 ate_fauci Lin                   0.0543  0.000651       0.0241  0.0232 
+  4     8 ate_fauci Lin trimmed           0.0543 -0.00204        0.0212  0.0204 
+  5     8 ate_fauci Lin unweighted        0.0543 -0.00887        0.0131  0.0160 
+  6     8 ate_trump DIM                  -0.101   0.000288       0.0268  0.0259 
+  7     8 ate_trump DIM unweighted       -0.101   0.0131         0.0150  0.0205 
+  8     8 ate_trump Lin                  -0.101   0.000363       0.0253  0.0243 
+  9     8 ate_trump Lin trimmed          -0.101   0.00243        0.0225  0.0219 
+ 10     8 ate_trump Lin unweighted       -0.101   0.0130         0.0143  0.0198 
+ 11     8 ate_fauci DIM                   0.0542 -0.000594       0.0186  0.0180 
+ 12     8 ate_fauci DIM unweighted        0.0542 -0.00925        0.0107  0.0143 
+ 13     8 ate_fauci Lin                   0.0542 -0.000275       0.0171  0.0166 
+ 14     8 ate_fauci Lin trimmed           0.0542 -0.00258        0.0152  0.0149 
+ 15     8 ate_fauci Lin unweighted        0.0542 -0.00898        0.00967 0.0133 
+ 16     8 ate_trump DIM                  -0.102  -0.000588       0.0194  0.0185 
+ 17     8 ate_trump DIM unweighted       -0.102   0.0137         0.0111  0.0178 
+ 18     8 ate_trump Lin                  -0.102  -0.0000940      0.0185  0.0176 
+ 19     8 ate_trump Lin trimmed          -0.102   0.00228        0.0162  0.0156 
+ 20     8 ate_trump Lin unweighted       -0.102   0.0140         0.0102  0.0174 
+ 21     8 ate_fauci DIM                   0.0539  0.0000251      0.0368  0.0356 
+ 22     8 ate_fauci DIM unweighted        0.0539 -0.00760        0.0202  0.0220 
+ 23     8 ate_fauci Lin                   0.0539  0.000773       0.0341  0.0327 
+ 24     8 ate_fauci Lin trimmed           0.0539 -0.00123        0.0301  0.0290 
+ 25     8 ate_fauci Lin unweighted        0.0539 -0.00803        0.0182  0.0205 
+ 26     8 ate_trump DIM                  -0.102  -0.00223        0.0374  0.0365 
+ 27     8 ate_trump DIM unweighted       -0.102   0.0136         0.0221  0.0267 
+ 28     8 ate_trump Lin                  -0.102  -0.00154        0.0359  0.0348 
+ 29     8 ate_trump Lin trimmed          -0.102   0.00125        0.0320  0.0312 
+ 30     8 ate_trump Lin unweighted       -0.102   0.0137         0.0200  0.0251 
+ 31     8 ate_fauci DIM                   0      -0.000856       0.0282  0.0282 
+ 32     8 ate_fauci DIM unweighted        0       0.0000104      0.0149  0.0149 
+ 33     8 ate_fauci Lin                   0      -0.000680       0.0255  0.0254 
+ 34     8 ate_fauci Lin trimmed           0      -0.000810       0.0223  0.0223 
+ 35     8 ate_fauci Lin unweighted        0      -0.000167       0.0137  0.0137 
+ 36     8 ate_trump DIM                   0       0.00154        0.0272  0.0272 
+ 37     8 ate_trump DIM unweighted        0       0.000642       0.0155  0.0155 
+ 38     8 ate_trump Lin                   0       0.00110        0.0246  0.0246 
+ 39     8 ate_trump Lin trimmed           0       0.000834       0.0219  0.0219 
+ 40     8 ate_trump Lin unweighted        0       0.000183       0.0146  0.0146 
+ 41     8 ate_fauci DIM                   0       0.000630       0.0203  0.0203 
+ 42     8 ate_fauci DIM unweighted        0       0.000418       0.0115  0.0115 
+ 43     8 ate_fauci Lin                   0       0.00108        0.0178  0.0178 
+ 44     8 ate_fauci Lin trimmed           0       0.000966       0.0158  0.0158 
+ 45     8 ate_fauci Lin unweighted        0       0.000573       0.0104  0.0104 
+ 46     8 ate_trump DIM                   0       0.000424       0.0201  0.0200 
+ 47     8 ate_trump DIM unweighted        0      -0.000252       0.0111  0.0111 
+ 48     8 ate_trump Lin                   0       0.000668       0.0175  0.0175 
+ 49     8 ate_trump Lin trimmed           0       0.000446       0.0156  0.0156 
+ 50     8 ate_trump Lin unweighted        0      -0.0000339      0.0100  0.0100 
+ 51     8 ate_fauci DIM                   0      -0.00543        0.0416  0.0419 
+ 52     8 ate_fauci DIM unweighted        0      -0.00228        0.0223  0.0224 
+ 53     8 ate_fauci Lin                   0      -0.00470        0.0383  0.0385 
+ 54     8 ate_fauci Lin trimmed           0      -0.00405        0.0339  0.0341 
+ 55     8 ate_fauci Lin unweighted        0      -0.00202        0.0209  0.0210 
+ 56     8 ate_trump DIM                   0      -0.00451        0.0401  0.0403 
+ 57     8 ate_trump DIM unweighted        0      -0.00262        0.0215  0.0216 
+ 58     8 ate_trump Lin                   0      -0.00375        0.0362  0.0363 
+ 59     8 ate_trump Lin trimmed           0      -0.00367        0.0319  0.0321 
+ 60     8 ate_trump Lin unweighted        0      -0.00196        0.0199  0.0200 
+ 61     8 ate_fauci DIM                   0.0401 -0.00201        0.0261  0.0261 
+ 62     8 ate_fauci DIM unweighted        0.0401 -0.00145        0.0145  0.0146 
+ 63     8 ate_fauci Lin                   0.0401 -0.00181        0.0244  0.0244 
+ 64     8 ate_fauci Lin trimmed           0.0401 -0.00205        0.0213  0.0213 
+ 65     8 ate_fauci Lin unweighted        0.0401 -0.00163        0.0134  0.0135 
+ 66     8 ate_trump DIM                   0.0402 -0.00134        0.0266  0.0265 
+ 67     8 ate_trump DIM unweighted        0.0402 -0.00120        0.0149  0.0150 
+ 68     8 ate_trump Lin                   0.0402 -0.00124        0.0245  0.0244 
+ 69     8 ate_trump Lin trimmed           0.0402 -0.00185        0.0214  0.0214 
+ 70     8 ate_trump Lin unweighted        0.0402 -0.00137        0.0135  0.0136 
+ 71     8 ate_fauci DIM                   0.0399  0.000414       0.0182  0.0181 
+ 72     8 ate_fauci DIM unweighted        0.0399 -0.00133        0.0104  0.0104 
+ 73     8 ate_fauci Lin                   0.0399  0.000512       0.0177  0.0174 
+ 74     8 ate_fauci Lin trimmed           0.0399  0.000291       0.0155  0.0153 
+ 75     8 ate_fauci Lin unweighted        0.0399 -0.00113        0.00922 0.00918
+ 76     8 ate_trump DIM                   0.0401  0.000848       0.0188  0.0188 
+ 77     8 ate_trump DIM unweighted        0.0401 -0.00128        0.0105  0.0106 
+ 78     8 ate_trump Lin                   0.0401  0.00122        0.0178  0.0177 
+ 79     8 ate_trump Lin trimmed           0.0401  0.000862       0.0156  0.0156 
+ 80     8 ate_trump Lin unweighted        0.0401 -0.00101        0.00944 0.00950
+ 81     8 ate_fauci DIM                   0.0402  0.0000625      0.0374  0.0372 
+ 82     8 ate_fauci DIM unweighted        0.0402 -0.00168        0.0217  0.0218 
+ 83     8 ate_fauci Lin                   0.0402  0.00126        0.0357  0.0354 
+ 84     8 ate_fauci Lin trimmed           0.0402  0.000756       0.0315  0.0312 
+ 85     8 ate_fauci Lin unweighted        0.0402 -0.000991       0.0197  0.0197 
+ 86     8 ate_trump DIM                   0.0402 -0.000475       0.0382  0.0382 
+ 87     8 ate_trump DIM unweighted        0.0402 -0.00134        0.0201  0.0203 
+ 88     8 ate_trump Lin                   0.0402 -0.000293       0.0373  0.0373 
+ 89     8 ate_trump Lin trimmed           0.0402 -0.000566       0.0329  0.0329 
+ 90     8 ate_trump Lin unweighted        0.0402 -0.00119        0.0188  0.0190 
+ 91     8 ate_fauci DIM                   0.0801  0.00205        0.0260  0.0259 
+ 92     8 ate_fauci DIM unweighted        0.0801  0.00146        0.0150  0.0153 
+ 93     8 ate_fauci Lin                   0.0801  0.00191        0.0237  0.0235 
+ 94     8 ate_fauci Lin trimmed           0.0801  0.00172        0.0210  0.0210 
+ 95     8 ate_fauci Lin unweighted        0.0801  0.00138        0.0138  0.0140 
+ 96     8 ate_trump DIM                   0.0801  0.000540       0.0266  0.0263 
+ 97     8 ate_trump DIM unweighted        0.0801  0.00179        0.0157  0.0156 
+ 98     8 ate_trump Lin                   0.0801  0.000900       0.0243  0.0241 
+ 99     8 ate_trump Lin trimmed           0.0801  0.00112        0.0216  0.0214 
+100     8 ate_trump Lin unweighted        0.0801  0.00165        0.0140  0.0140 
+101     8 ate_fauci DIM                   0.0800 -0.00112        0.0187  0.0188 
+102     8 ate_fauci DIM unweighted        0.0800  0.000696       0.0104  0.0105 
+103     8 ate_fauci Lin                   0.0800 -0.000922       0.0169  0.0170 
+104     8 ate_fauci Lin trimmed           0.0800 -0.000218       0.0151  0.0152 
+105     8 ate_fauci Lin unweighted        0.0800  0.000879       0.00970 0.00985
+106     8 ate_trump DIM                   0.0802 -0.00113        0.0176  0.0177 
+107     8 ate_trump DIM unweighted        0.0802  0.000650       0.0105  0.0106 
+108     8 ate_trump Lin                   0.0802 -0.00105        0.0166  0.0166 
+109     8 ate_trump Lin trimmed           0.0802 -0.000412       0.0149  0.0150 
+110     8 ate_trump Lin unweighted        0.0802  0.000801       0.00958 0.00971
+111     8 ate_fauci DIM                   0.0802 -0.00143        0.0383  0.0380 
+112     8 ate_fauci DIM unweighted        0.0802  0.000383       0.0217  0.0216 
+113     8 ate_fauci Lin                   0.0802 -0.000967       0.0355  0.0353 
+114     8 ate_fauci Lin trimmed           0.0802 -0.000541       0.0314  0.0312 
+115     8 ate_fauci Lin unweighted        0.0802  0.00127        0.0200  0.0200 
+116     8 ate_trump DIM                   0.0799  0.00108        0.0372  0.0369 
+117     8 ate_trump DIM unweighted        0.0799  0.000745       0.0207  0.0211 
+118     8 ate_trump Lin                   0.0799  0.000751       0.0340  0.0336 
+119     8 ate_trump Lin trimmed           0.0799  0.000958       0.0304  0.0302 
+120     8 ate_trump Lin unweighted        0.0799  0.00117        0.0187  0.0190 
+121     8 ate_fauci DIM                   0.0537  0.00121        0.0249  0.0242 
+122     8 ate_fauci DIM unweighted        0.0537 -0.0121         0.0146  0.0192 
+123     8 ate_fauci Lin                   0.0537  0.00101        0.0237  0.0232 
+124     8 ate_fauci Lin trimmed           0.0537  0.0000558      0.0206  0.0202 
+125     8 ate_fauci Lin unweighted        0.0537 -0.0121         0.0133  0.0183 
+126     8 ate_trump DIM                  -0.0945 -0.0000675      0.0264  0.0255 
+127     8 ate_trump DIM unweighted       -0.0945  0.0118         0.0160  0.0205 
+128     8 ate_trump Lin                  -0.0945 -0.0000992      0.0255  0.0246 
+129     8 ate_trump Lin trimmed          -0.0945  0.000533       0.0223  0.0215 
+130     8 ate_trump Lin unweighted       -0.0945  0.0118         0.0154  0.0199 
+131     8 ate_fauci DIM                   0.0529 -0.000366       0.0187  0.0178 
+132     8 ate_fauci DIM unweighted        0.0529 -0.0121         0.0102  0.0160 
+133     8 ate_fauci Lin                   0.0529 -0.000836       0.0177  0.0167 
+134     8 ate_fauci Lin trimmed           0.0529 -0.00169        0.0158  0.0151 
+135     8 ate_fauci Lin unweighted        0.0529 -0.0124         0.00962 0.0158 
+136     8 ate_trump DIM                  -0.0944 -0.00124        0.0202  0.0195 
+137     8 ate_trump DIM unweighted       -0.0944  0.0118         0.0106  0.0162 
+138     8 ate_trump Lin                  -0.0944 -0.00141        0.0194  0.0188 
+139     8 ate_trump Lin trimmed          -0.0944 -0.000680       0.0170  0.0165 
+140     8 ate_trump Lin unweighted       -0.0944  0.0116         0.0102  0.0158 
+141     8 ate_fauci DIM                   0.0525 -0.00162        0.0399  0.0392 
+142     8 ate_fauci DIM unweighted        0.0525 -0.0108         0.0214  0.0248 
+143     8 ate_fauci Lin                   0.0525 -0.000849       0.0376  0.0368 
+144     8 ate_fauci Lin trimmed           0.0525 -0.00133        0.0333  0.0327 
+145     8 ate_fauci Lin unweighted        0.0525 -0.0106         0.0201  0.0237 
+146     8 ate_trump DIM                  -0.0949 -0.000863       0.0394  0.0384 
+147     8 ate_trump DIM unweighted       -0.0949  0.0131         0.0234  0.0275 
+148     8 ate_trump Lin                  -0.0949  0.0000689      0.0384  0.0375 
+149     8 ate_trump Lin trimmed          -0.0949  0.00168        0.0342  0.0333 
+150     8 ate_trump Lin unweighted       -0.0949  0.0134         0.0224  0.0269 
+151     8 ate_fauci DIM                   0.0544  0.000105       0.0235  0.0229 
+152     8 ate_fauci DIM unweighted        0.0544 -0.0108         0.0138  0.0177 
+153     8 ate_fauci Lin                   0.0544  0.000767       0.0218  0.0210 
+154     8 ate_fauci Lin trimmed           0.0544 -0.00196        0.0197  0.0191 
+155     8 ate_fauci Lin unweighted        0.0544 -0.0103         0.0127  0.0164 
+156     8 ate_trump DIM                  -0.101   0.00181        0.0258  0.0250 
+157     8 ate_trump DIM unweighted       -0.101   0.0143         0.0154  0.0214 
+158     8 ate_trump Lin                  -0.101   0.00152        0.0241  0.0231 
+159     8 ate_trump Lin trimmed          -0.101   0.00430        0.0216  0.0211 
+160     8 ate_trump Lin unweighted       -0.101   0.0144         0.0139  0.0204 
+161     8 ate_fauci DIM                   0      -0.000267       0.0237  0.0237 
+162     8 ate_fauci DIM unweighted        0       0.000830       0.0137  0.0137 
+163     8 ate_fauci Lin                   0      -0.000187       0.0211  0.0210 
+164     8 ate_fauci Lin trimmed           0      -0.000217       0.0186  0.0186 
+165     8 ate_fauci Lin unweighted        0       0.000620       0.0126  0.0126 
+166     8 ate_trump DIM                   0       0.000982       0.0240  0.0240 
+167     8 ate_trump DIM unweighted        0       0.000594       0.0140  0.0140 
+168     8 ate_trump Lin                   0       0.000942       0.0218  0.0218 
+169     8 ate_trump Lin trimmed           0       0.000796       0.0193  0.0193 
+170     8 ate_trump Lin unweighted        0       0.000593       0.0125  0.0125 
+171     8 ate_fauci DIM                   0.0401  0.0000183      0.0235  0.0235 
+172     8 ate_fauci DIM unweighted        0.0401 -0.000188       0.0148  0.0148 
+173     8 ate_fauci Lin                   0.0401  0.0000414      0.0211  0.0210 
+174     8 ate_fauci Lin trimmed           0.0401 -0.000189       0.0188  0.0188 
+175     8 ate_fauci Lin unweighted        0.0401 -0.000459       0.0133  0.0134 
+176     8 ate_trump DIM                   0.0401  0.000769       0.0232  0.0233 
+177     8 ate_trump DIM unweighted        0.0401 -0.000303       0.0142  0.0144 
+178     8 ate_trump Lin                   0.0401  0.000111       0.0212  0.0211 
+179     8 ate_trump Lin trimmed           0.0401  0.000201       0.0192  0.0191 
+180     8 ate_trump Lin unweighted        0.0401 -0.000624       0.0128  0.0130 
+181     8 ate_fauci DIM                   0.0801 -0.0000404      0.0222  0.0221 
+182     8 ate_fauci DIM unweighted        0.0801  0.00185        0.0129  0.0130 
+183     8 ate_fauci Lin                   0.0801 -0.0000152      0.0210  0.0208 
+184     8 ate_fauci Lin trimmed           0.0801  0.000466       0.0184  0.0182 
+185     8 ate_fauci Lin unweighted        0.0801  0.00193        0.0119  0.0121 
+186     8 ate_trump DIM                   0.0802  0.000539       0.0224  0.0223 
+187     8 ate_trump DIM unweighted        0.0802  0.00165        0.0125  0.0128 
+188     8 ate_trump Lin                   0.0802  0.000397       0.0207  0.0205 
+189     8 ate_trump Lin trimmed           0.0802  0.000747       0.0186  0.0185 
+190     8 ate_trump Lin unweighted        0.0802  0.00151        0.0117  0.0121 
+191     8 ate_fauci DIM                   0.0534 -0.000266       0.0243  0.0233 
+192     8 ate_fauci DIM unweighted        0.0534 -0.0116         0.0141  0.0186 
+193     8 ate_fauci Lin                   0.0534 -0.000415       0.0228  0.0217 
+194     8 ate_fauci Lin trimmed           0.0534 -0.000962       0.0204  0.0195 
+195     8 ate_fauci Lin unweighted        0.0534 -0.0116         0.0131  0.0179 
+196     8 ate_trump DIM                  -0.0943  0.000329       0.0259  0.0248 
+197     8 ate_trump DIM unweighted       -0.0943  0.0121         0.0147  0.0195 
+198     8 ate_trump Lin                  -0.0943  0.000526       0.0251  0.0241 
+199     8 ate_trump Lin trimmed          -0.0943  0.00147        0.0222  0.0215 
+200     8 ate_trump Lin unweighted       -0.0943  0.0121         0.0142  0.0192 
+201     3 ate_fauci DIM                   0.0550  0.000459       0.0161  0.0147 
+202     3 ate_fauci DIM unweighted        0.0550 -0.0103         0.00919 0.0141 
+203     3 ate_fauci Lin                   0.0550  0.000391       0.0149  0.0134 
+204     3 ate_fauci Lin trimmed           0.0550 -0.00236        0.0131  0.0120 
+205     3 ate_fauci Lin unweighted        0.0550 -0.0102         0.00845 0.0136 
+206     3 ate_trump DIM                  -0.101   0.000463       0.0171  0.0157 
+207     3 ate_trump DIM unweighted       -0.101   0.0127         0.00966 0.0165 
+208     3 ate_trump Lin                  -0.101   0.000473       0.0158  0.0142 
+209     3 ate_trump Lin trimmed          -0.101   0.00292        0.0140  0.0132 
+210     3 ate_trump Lin unweighted       -0.101   0.0130         0.00892 0.0164 
+211     3 ate_fauci DIM                   0      -0.000674       0.0163  0.0163 
+212     3 ate_fauci DIM unweighted        0      -0.000241       0.00941 0.00940
+213     3 ate_fauci Lin                   0      -0.000895       0.0146  0.0146 
+214     3 ate_fauci Lin trimmed           0      -0.000794       0.0129  0.0129 
+215     3 ate_fauci Lin unweighted        0      -0.000332       0.00820 0.00819
+216     3 ate_trump DIM                   0      -0.0000877      0.0166  0.0166 
+217     3 ate_trump DIM unweighted        0       0.000170       0.00967 0.00966
+218     3 ate_trump Lin                   0      -0.0000511      0.0151  0.0151 
+219     3 ate_trump Lin trimmed           0      -0.0000214      0.0132  0.0132 
+220     3 ate_trump Lin unweighted        0       0.00000332     0.00862 0.00861
+221     3 ate_fauci DIM                   0.0400 -0.000392       0.0165  0.0163 
+222     3 ate_fauci DIM unweighted        0.0400 -0.000803       0.00937 0.00941
+223     3 ate_fauci Lin                   0.0400 -0.000603       0.0152  0.0150 
+224     3 ate_fauci Lin trimmed           0.0400 -0.000322       0.0135  0.0133 
+225     3 ate_fauci Lin unweighted        0.0400 -0.000898       0.00837 0.00843
+226     3 ate_trump DIM                   0.0401 -0.000821       0.0175  0.0173 
+227     3 ate_trump DIM unweighted        0.0401 -0.00103        0.00947 0.00947
+228     3 ate_trump Lin                   0.0401 -0.000712       0.0164  0.0162 
+229     3 ate_trump Lin trimmed           0.0401 -0.000644       0.0144  0.0142 
+230     3 ate_trump Lin unweighted        0.0401 -0.000986       0.00879 0.00883
+231     3 ate_fauci DIM                   0.0800  0.000440       0.0151  0.0149 
+232     3 ate_fauci DIM unweighted        0.0800  0.00132        0.00866 0.00896
+233     3 ate_fauci Lin                   0.0800  0.000742       0.0140  0.0138 
+234     3 ate_fauci Lin trimmed           0.0800  0.000926       0.0124  0.0123 
+235     3 ate_fauci Lin unweighted        0.0800  0.00123        0.00819 0.00846
+236     3 ate_trump DIM                   0.0800 -0.000336       0.0159  0.0155 
+237     3 ate_trump DIM unweighted        0.0800  0.00133        0.00926 0.00952
+238     3 ate_trump Lin                   0.0800 -0.000500       0.0143  0.0140 
+239     3 ate_trump Lin trimmed           0.0800 -0.0000153      0.0130  0.0127 
+240     3 ate_trump Lin unweighted        0.0800  0.00126        0.00866 0.00890
+241     3 ate_fauci DIM                   0.0536  0.000456       0.0172  0.0155 
+242     3 ate_fauci DIM unweighted        0.0536 -0.0119         0.0101  0.0158 
+243     3 ate_fauci Lin                   0.0536  0.0000366      0.0162  0.0145 
+244     3 ate_fauci Lin trimmed           0.0536 -0.000912       0.0145  0.0130 
+245     3 ate_fauci Lin unweighted        0.0536 -0.0120         0.00943 0.0156 
+246     3 ate_trump DIM                  -0.0941 -0.000109       0.0173  0.0161 
+247     3 ate_trump DIM unweighted       -0.0941  0.0116         0.0101  0.0156 
+248     3 ate_trump Lin                  -0.0941 -0.000211       0.0169  0.0157 
+249     3 ate_trump Lin trimmed          -0.0941  0.000490       0.0150  0.0139 
+250     3 ate_trump Lin unweighted       -0.0941  0.0114         0.00964 0.0152 
+    power coverage
+    <dbl>    <dbl>
+  1 0.55     0.942
+  2 0.868    0.924
+  3 0.654    0.942
+  4 0.71     0.948
+  5 0.928    0.91 
+  6 0.956    0.966
+  7 1        0.858
+  8 0.974    0.954
+  9 0.99     0.96 
+ 10 1        0.844
+ 11 0.816    0.958
+ 12 0.992    0.844
+ 13 0.9      0.956
+ 14 0.936    0.962
+ 15 0.998    0.836
+ 16 1        0.958
+ 17 1        0.762
+ 18 1        0.948
+ 19 1        0.948
+ 20 1        0.704
+ 21 0.302    0.962
+ 22 0.574    0.956
+ 23 0.37     0.942
+ 24 0.402    0.956
+ 25 0.648    0.95 
+ 26 0.758    0.958
+ 27 0.982    0.898
+ 28 0.822    0.954
+ 29 0.888    0.95 
+ 30 0.992    0.876
+ 31 0.066    0.934
+ 32 0.036    0.964
+ 33 0.064    0.936
+ 34 0.052    0.948
+ 35 0.04     0.96 
+ 36 0.05     0.95 
+ 37 0.052    0.948
+ 38 0.068    0.932
+ 39 0.06     0.94 
+ 40 0.054    0.946
+ 41 0.06     0.94 
+ 42 0.08     0.92 
+ 43 0.054    0.946
+ 44 0.05     0.95 
+ 45 0.07     0.93 
+ 46 0.064    0.936
+ 47 0.05     0.95 
+ 48 0.06     0.94 
+ 49 0.062    0.938
+ 50 0.05     0.95 
+ 51 0.062    0.938
+ 52 0.064    0.936
+ 53 0.078    0.922
+ 54 0.072    0.928
+ 55 0.07     0.93 
+ 56 0.056    0.944
+ 57 0.044    0.956
+ 58 0.058    0.942
+ 59 0.054    0.946
+ 60 0.056    0.944
+ 61 0.304    0.968
+ 62 0.72     0.954
+ 63 0.366    0.954
+ 64 0.412    0.952
+ 65 0.804    0.95 
+ 66 0.28     0.946
+ 67 0.75     0.95 
+ 68 0.36     0.936
+ 69 0.434    0.948
+ 70 0.802    0.948
+ 71 0.566    0.954
+ 72 0.956    0.958
+ 73 0.644    0.95 
+ 74 0.726    0.954
+ 75 0.984    0.966
+ 76 0.566    0.952
+ 77 0.958    0.952
+ 78 0.66     0.952
+ 79 0.752    0.948
+ 80 0.978    0.952
+ 81 0.19     0.944
+ 82 0.418    0.944
+ 83 0.242    0.94 
+ 84 0.278    0.948
+ 85 0.504    0.946
+ 86 0.188    0.95 
+ 87 0.434    0.956
+ 88 0.24     0.928
+ 89 0.26     0.93 
+ 90 0.5      0.96 
+ 91 0.882    0.95 
+ 92 0.998    0.946
+ 93 0.93     0.95 
+ 94 0.964    0.96 
+ 95 0.998    0.948
+ 96 0.884    0.928
+ 97 1        0.946
+ 98 0.936    0.934
+ 99 0.962    0.944
+100 1        0.946
+101 0.992    0.95 
+102 1        0.95 
+103 0.998    0.936
+104 1        0.936
+105 1        0.944
+106 0.998    0.966
+107 1        0.934
+108 0.996    0.95 
+109 0.998    0.952
+110 1        0.942
+111 0.57     0.94 
+112 0.972    0.952
+113 0.648    0.924
+114 0.758    0.934
+115 0.986    0.942
+116 0.62     0.95 
+117 0.968    0.948
+118 0.72     0.948
+119 0.784    0.942
+120 0.988    0.95 
+121 0.534    0.962
+122 0.814    0.886
+123 0.61     0.968
+124 0.688    0.966
+125 0.864    0.88 
+126 0.932    0.972
+127 1        0.866
+128 0.94     0.966
+129 0.982    0.968
+130 1        0.86 
+131 0.806    0.962
+132 0.972    0.808
+133 0.846    0.96 
+134 0.896    0.956
+135 0.988    0.766
+136 0.996    0.938
+137 1        0.814
+138 0.998    0.936
+139 1        0.944
+140 1        0.794
+141 0.29     0.928
+142 0.48     0.916
+143 0.342    0.926
+144 0.384    0.936
+145 0.532    0.906
+146 0.702    0.952
+147 0.954    0.9  
+148 0.734    0.93 
+149 0.808    0.942
+150 0.958    0.888
+151 0.632    0.958
+152 0.882    0.864
+153 0.702    0.966
+154 0.768    0.96 
+155 0.944    0.846
+156 0.988    0.958
+157 1        0.8  
+158 0.988    0.946
+159 1        0.944
+160 1        0.79 
+161 0.032    0.968
+162 0.032    0.968
+163 0.03     0.97 
+164 0.038    0.962
+165 0.046    0.954
+166 0.042    0.958
+167 0.044    0.956
+168 0.042    0.958
+169 0.038    0.962
+170 0.052    0.948
+171 0.372    0.954
+172 0.788    0.938
+173 0.45     0.948
+174 0.524    0.956
+175 0.852    0.938
+176 0.402    0.956
+177 0.818    0.934
+178 0.446    0.962
+179 0.518    0.958
+180 0.864    0.942
+181 0.928    0.956
+182 1        0.952
+183 0.966    0.944
+184 0.988    0.952
+185 1        0.956
+186 0.938    0.962
+187 1        0.952
+188 0.966    0.956
+189 0.988    0.958
+190 1        0.944
+191 0.574    0.96 
+192 0.852    0.85 
+193 0.646    0.95 
+194 0.718    0.962
+195 0.896    0.856
+196 0.946    0.95 
+197 1        0.856
+198 0.972    0.95 
+199 0.992    0.952
+200 1        0.828
+201 0.936    0.97 
+202 1        0.804
+203 0.968    0.972
+204 0.976    0.974
+205 1        0.75 
+206 1        0.966
+207 1        0.71 
+208 1        0.978
+209 1        0.958
+210 1        0.662
+211 0.044    0.956
+212 0.044    0.956
+213 0.04     0.96 
+214 0.04     0.96 
+215 0.04     0.96 
+216 0.044    0.956
+217 0.066    0.934
+218 0.05     0.95 
+219 0.036    0.964
+220 0.054    0.946
+221 0.664    0.952
+222 0.988    0.94 
+223 0.718    0.95 
+224 0.836    0.954
+225 0.992    0.958
+226 0.654    0.948
+227 0.986    0.948
+228 0.712    0.938
+229 0.838    0.94 
+230 0.996    0.942
+231 1        0.958
+232 1        0.946
+233 1        0.97 
+234 1        0.97 
+235 1        0.946
+236 1        0.952
+237 1        0.932
+238 1        0.96 
+239 1        0.954
+240 1        0.932
+241 0.898    0.958
+242 0.992    0.726
+243 0.942    0.954
+244 0.96     0.954
+245 0.996    0.7  
+246 1        0.96 
+247 1        0.768
+248 0.998    0.952
+249 1        0.954
+250 1        0.754

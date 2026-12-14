@@ -1,0 +1,4 @@
+n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason,sample
+2,1.432866179976457,2,0.5115084424228885,FALSE,0.01,simple,sizes consistent with independent draws,"both, one block per sample"
+1,1.3992640294388226,1,0.7631531650506722,FALSE,0.01,simple,sizes consistent with independent draws,original
+1,0.033602150537634407,1,0.14544434358732408,FALSE,0.01,simple,sizes consistent with independent draws,replication

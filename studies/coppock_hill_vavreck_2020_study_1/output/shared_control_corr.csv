@@ -1,0 +1,49 @@
+cell,date,inquiry_1,inquiry_2,corr,outcome_1,sign_1,outcome_2,sign_2,pair
+favorability,2016-03-14,2016-03-14_ad4,2016-03-14_ad5,0.4725655221929313,favorDT_rev,-1,favorDT_rev,-1,"same item, same direction"
+favorability,2016-03-14,2016-03-14_ad4,2016-03-14_ad6,0.45114960252473496,favorDT_rev,-1,favorDT_rev,-1,"same item, same direction"
+favorability,2016-03-14,2016-03-14_ad5,2016-03-14_ad6,0.4912928432883681,favorDT_rev,-1,favorDT_rev,-1,"same item, same direction"
+favorability,2016-03-21,2016-03-21_ad8,2016-03-21_ad9,0.1558230145545505,favorDT_rev,-1,favorHC_rev,1,different items
+favorability,2016-03-28,2016-03-28_ad11,2016-03-28_ad12,0.05904071141298663,favorBS_rev,1,favorHC_rev,1,different items
+favorability,2016-04-05,2016-04-05_ad8,2016-04-05_ad9,-0.016395690663023724,favorDT_rev,-1,favorHC_rev,1,different items
+favorability,2016-04-11,2016-04-11_ad17,2016-04-11_ad18,0.07431772835080748,favorBS_rev,1,favorHC_rev,1,different items
+favorability,2016-04-18,2016-04-18_ad20,2016-04-18_ad21,0.1021857953511302,favorTC_rev,1,favorJK_rev,1,different items
+favorability,2016-04-25,2016-04-25_ad23,2016-04-25_ad24,-0.029826113149121567,favorTC_rev,1,favorDT_rev,1,different items
+favorability,2016-05-09,2016-05-09_ad26,2016-05-09_ad27,0.38350905047132366,favorDT_rev,-1,favorDT_rev,-1,"same item, same direction"
+favorability,2016-05-16,2016-05-16_ad11,2016-05-16_ad30,-0.1367190069923155,favorBS_rev,1,favorHC_rev,1,different items
+favorability,2016-05-23,2016-05-23_ad33,2016-05-23_ad8,0.464410720180139,favorDT_rev,-1,favorDT_rev,-1,"same item, same direction"
+favorability,2016-05-30,2016-05-30_ad11,2016-05-30_ad30,-0.0010175882922200507,favorBS_rev,1,favorHC_rev,1,different items
+favorability,2016-06-06,2016-06-06_ad38,2016-06-06_ad39,0.5092415417466669,favorDT_rev,-1,favorDT_rev,-1,"same item, same direction"
+favorability,2016-06-20,2016-06-20_ad33,2016-06-20_ad42,0.18581353255210803,favorDT_rev,-1,favorHC_rev,1,different items
+favorability,2016-07-04,2016-07-04_ad44,2016-07-04_ad45,-0.26470849909710836,favorDT_rev,-1,favorHC_rev,-1,different items
+favorability,2016-07-18,2016-07-18_ad47,2016-07-18_ad48,-0.23214798272047482,favorDT_rev,-1,favorHC_rev,-1,different items
+favorability,2016-08-01,2016-08-01_ad50,2016-08-01_ad51,-0.0539144331481925,favorDT_rev,-1,favorHC_rev,-1,different items
+favorability,2016-08-15,2016-08-15_ad47,2016-08-15_ad54,0.5366427859881036,favorDT_rev,-1,favorDT_rev,-1,"same item, same direction"
+favorability,2016-08-22,2016-08-22_ad56,2016-08-22_ad57,-0.5638068270332633,favorHC_rev,1,favorHC_rev,-1,"same item, opposite directions"
+favorability,2016-08-29,2016-08-29_ad58,2016-08-29_ad59,-0.14495313538961543,favorHC_rev,-1,favorDT_rev,-1,different items
+favorability,2016-09-05,2016-09-05_ad60,2016-09-05_ad99,0.5779104654684845,favorDT_rev,-1,favorDT_rev,-1,"same item, same direction"
+favorability,2016-09-12,2016-09-12_ad61,2016-09-12_ad62,-0.2626257938292983,favorHC_rev,-1,favorDT_rev,-1,different items
+favorability,2016-09-19,2016-09-19_ad74,2016-09-19_ad75,-0.5026671290527125,favorDT_rev,1,favorDT_rev,-1,"same item, opposite directions"
+favorability,2016-09-26,2016-09-26_ad63,2016-09-26_ad64,-0.17921020238439542,favorDT_rev,-1,favorHC_rev,-1,different items
+favorability,2016-10-03,2016-10-03_ad65,2016-10-03_ad66,-0.298567330641688,favorHC_rev,-1,favorDT_rev,-1,different items
+favorability,2016-10-10,2016-10-10_ad63,2016-10-10_ad8,0.5561132703092317,favorDT_rev,-1,favorDT_rev,-1,"same item, same direction"
+favorability,2016-10-17,2016-10-17_ad67,2016-10-17_ad68,-0.121271526174287,favorHC_rev,-1,favorDT_rev,-1,different items
+favorability,2016-10-24,2016-10-24_ad69,2016-10-24_ad70,-0.03129355670266501,favorHC_rev,-1,favorDT_rev,-1,different items
+favorability,2016-10-31,2016-10-31_ad71,2016-10-31_ad72,-0.6048301873964899,favorDT_rev,-1,favorDT_rev,1,"same item, opposite directions"
+favorability,2016-11-07,2016-11-07_ad76,2016-11-07_ad77,-0.10079959443733949,favorHC_rev,-1,favorDT_rev,-1,different items
+vote_choice,2016-06-20,2016-06-20_ad33,2016-06-20_ad42,0.27641625152452715,general_vote_DT,-1,general_vote_HC,1,different items
+vote_choice,2016-07-04,2016-07-04_ad44,2016-07-04_ad45,-0.3220903682933552,general_vote_DT,-1,general_vote_HC,-1,different items
+vote_choice,2016-07-18,2016-07-18_ad47,2016-07-18_ad48,-0.3095894952598615,general_vote_DT,-1,general_vote_HC,-1,different items
+vote_choice,2016-08-01,2016-08-01_ad50,2016-08-01_ad51,-0.19697050919771272,general_vote_DT,-1,general_vote_HC,-1,different items
+vote_choice,2016-08-22,2016-08-22_ad56,2016-08-22_ad57,-0.5410454436782342,general_vote_HC,1,general_vote_HC,-1,"same item, opposite directions"
+vote_choice,2016-08-29,2016-08-29_ad58,2016-08-29_ad59,-0.16427571026449775,general_vote_HC,-1,general_vote_DT,-1,different items
+vote_choice,2016-09-12,2016-09-12_ad61,2016-09-12_ad62,-0.36985018432868305,general_vote_HC,-1,general_vote_DT,-1,different items
+vote_choice,2016-09-26,2016-09-26_ad63,2016-09-26_ad64,-0.38038384004578535,general_vote_DT,-1,general_vote_HC,-1,different items
+vote_choice,2016-10-03,2016-10-03_ad65,2016-10-03_ad66,-0.4408628784999533,general_vote_HC,-1,general_vote_DT,-1,different items
+vote_choice,2016-10-17,2016-10-17_ad67,2016-10-17_ad68,-0.2704980260333138,general_vote_HC,-1,general_vote_DT,-1,different items
+vote_choice,2016-10-24,2016-10-24_ad69,2016-10-24_ad70,-0.10827772854981892,general_vote_HC,-1,general_vote_DT,-1,different items
+vote_choice,2016-11-07,2016-11-07_ad76,2016-11-07_ad77,-0.2110619455572204,general_vote_HC,-1,general_vote_DT,-1,different items
+vote_choice,2016-08-15,2016-08-15_ad47,2016-08-15_ad54,0.565388523620576,general_vote_DT,-1,general_vote_DT,-1,"same item, same direction"
+vote_choice,2016-09-05,2016-09-05_ad60,2016-09-05_ad99,0.5354956633305206,general_vote_DT,-1,general_vote_DT,-1,"same item, same direction"
+vote_choice,2016-09-19,2016-09-19_ad74,2016-09-19_ad75,-0.5463152371252559,general_vote_DT,1,general_vote_DT,-1,"same item, opposite directions"
+vote_choice,2016-10-10,2016-10-10_ad63,2016-10-10_ad8,0.5547964079945578,general_vote_DT,-1,general_vote_DT,-1,"same item, same direction"
+vote_choice,2016-10-31,2016-10-31_ad71,2016-10-31_ad72,-0.4942358287415388,general_vote_DT,-1,general_vote_DT,1,"same item, opposite directions"

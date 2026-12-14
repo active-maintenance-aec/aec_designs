@@ -1,0 +1,8 @@
+attribute,n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason,nonpartisan_share,count_variance,count_variance_flips,respondents
+"Party label shown, within respondent",1044,1087.2000000000069,1044,0.8282348288877105,FALSE,0.01,simple,sizes consistent with independent draws,0.5062981105668299,1.3015753628458873,1.25,1044
+Gender,1,0.8747375787263821,1,0.6503529231700096,FALSE,0.01,simple,sizes consistent with independent draws,0.5062981105668299,1.3015753628458873,1.25,1044
+Age,1,0.3275017494751575,3,0.04522418290160487,FALSE,0.01,simple,sizes consistent with independent draws,0.5062981105668299,1.3015753628458873,1.25,1044
+Race,1,2.496850944716585,3,0.5241395430208169,FALSE,0.01,simple,sizes consistent with independent draws,0.5062981105668299,1.3015753628458873,1.25,1044
+Job,1,6.29881035689293,6,0.6094370862221017,FALSE,0.01,simple,sizes consistent with independent draws,0.5062981105668299,1.3015753628458873,1.25,1044
+Political,1,0.8960811756473057,5,0.02949529971113954,FALSE,0.01,simple,sizes consistent with independent draws,0.5062981105668299,1.3015753628458873,1.25,1044
+Party,1,0.3681785967399008,2,0.16813848336760132,FALSE,0.01,simple,sizes consistent with independent draws,0.5062981105668299,1.3015753628458873,1.25,1044

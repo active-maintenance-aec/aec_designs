@@ -1,0 +1,288 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1  9600    9600           0              0
+# A tibble: 84 × 15
+   model                             family       rho effect slope     n
+   <chr>                             <chr>      <dbl>  <dbl> <dbl> <dbl>
+ 1 Copula OLS, rho = 0               Copula OLS     0  NA       NA  1000
+ 2 Copula OLS, rho = 0               Copula OLS     0  NA       NA  1000
+ 3 Copula OLS, rho = 0               Copula OLS     0  NA       NA  1000
+ 4 Copula OLS, rho = 0               Copula OLS     0  NA       NA 12000
+ 5 Copula OLS, rho = 0               Copula OLS     0  NA       NA 12000
+ 6 Copula OLS, rho = 0               Copula OLS     0  NA       NA 12000
+ 7 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2000
+ 8 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2000
+ 9 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2000
+10 Copula OLS, rho = 0               Copula OLS     0  NA       NA 24000
+11 Copula OLS, rho = 0               Copula OLS     0  NA       NA 24000
+12 Copula OLS, rho = 0               Copula OLS     0  NA       NA 24000
+13 Copula OLS, rho = 0               Copula OLS     0  NA       NA  3413
+14 Copula OLS, rho = 0               Copula OLS     0  NA       NA  3413
+15 Copula OLS, rho = 0               Copula OLS     0  NA       NA  3413
+16 Copula OLS, rho = 0               Copula OLS     0  NA       NA  5000
+17 Copula OLS, rho = 0               Copula OLS     0  NA       NA  5000
+18 Copula OLS, rho = 0               Copula OLS     0  NA       NA  5000
+19 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500
+20 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500
+21 Copula OLS, rho = 0               Copula OLS     0  NA       NA  7500
+22 Copula OLS, rho = 1               Copula OLS     1  NA       NA  1000
+23 Copula OLS, rho = 1               Copula OLS     1  NA       NA  1000
+24 Copula OLS, rho = 1               Copula OLS     1  NA       NA  1000
+25 Copula OLS, rho = 1               Copula OLS     1  NA       NA 12000
+26 Copula OLS, rho = 1               Copula OLS     1  NA       NA 12000
+27 Copula OLS, rho = 1               Copula OLS     1  NA       NA 12000
+28 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2000
+29 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2000
+30 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2000
+31 Copula OLS, rho = 1               Copula OLS     1  NA       NA 24000
+32 Copula OLS, rho = 1               Copula OLS     1  NA       NA 24000
+33 Copula OLS, rho = 1               Copula OLS     1  NA       NA 24000
+34 Copula OLS, rho = 1               Copula OLS     1  NA       NA  3413
+35 Copula OLS, rho = 1               Copula OLS     1  NA       NA  3413
+36 Copula OLS, rho = 1               Copula OLS     1  NA       NA  3413
+37 Copula OLS, rho = 1               Copula OLS     1  NA       NA  5000
+38 Copula OLS, rho = 1               Copula OLS     1  NA       NA  5000
+39 Copula OLS, rho = 1               Copula OLS     1  NA       NA  5000
+40 Copula OLS, rho = 1               Copula OLS     1  NA       NA  7500
+41 Copula OLS, rho = 1               Copula OLS     1  NA       NA  7500
+42 Copula OLS, rho = 1               Copula OLS     1  NA       NA  7500
+43 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  1000
+44 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  1000
+45 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  1000
+46 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 12000
+47 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 12000
+48 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 12000
+49 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2000
+50 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2000
+51 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2000
+52 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 24000
+53 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 24000
+54 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 24000
+55 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  3413
+56 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  3413
+57 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  3413
+58 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  5000
+59 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  5000
+60 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  5000
+61 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500
+62 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500
+63 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  7500
+64 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  1000
+65 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  1000
+66 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  1000
+67 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 12000
+68 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 12000
+69 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 12000
+70 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2000
+71 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2000
+72 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2000
+73 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 24000
+74 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 24000
+75 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 24000
+76 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  3413
+77 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  3413
+78 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  3413
+79 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  5000
+80 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  5000
+81 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  5000
+82 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  7500
+83 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  7500
+84 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  7500
+   inquiry        method          mean_estimand        bias sd_estimate   rmse
+   <chr>          <chr>                   <dbl>       <dbl>       <dbl>  <dbl>
+ 1 framing_effect DIM                     0.319  0.00213         0.0738 0.0497
+ 2 framing_effect Lin                     0.319  0.00196         0.0738 0.0497
+ 3 framing_effect Pooled by weeks         0.319 -0.00231         0.0730 0.0492
+ 4 framing_effect DIM                     0.315  0.0000702       0.0207 0.0152
+ 5 framing_effect Lin                     0.315  0.0000242       0.0207 0.0152
+ 6 framing_effect Pooled by weeks         0.315 -0.00136         0.0206 0.0152
+ 7 framing_effect DIM                     0.317  0.00158         0.0497 0.0358
+ 8 framing_effect Lin                     0.317  0.00186         0.0501 0.0362
+ 9 framing_effect Pooled by weeks         0.317 -0.00116         0.0494 0.0356
+10 framing_effect DIM                     0.316  0.000469        0.0142 0.0108
+11 framing_effect Lin                     0.316  0.000450        0.0141 0.0107
+12 framing_effect Pooled by weeks         0.316 -0.000864        0.0141 0.0108
+13 framing_effect DIM                     0.315  0.000506        0.0379 0.0277
+14 framing_effect Lin                     0.315  0.000488        0.0378 0.0276
+15 framing_effect Pooled by weeks         0.315 -0.00167         0.0376 0.0276
+16 framing_effect DIM                     0.316  0.000941        0.0322 0.0222
+17 framing_effect Lin                     0.316  0.000926        0.0321 0.0222
+18 framing_effect Pooled by weeks         0.316 -0.000871        0.0320 0.0221
+19 framing_effect DIM                     0.315  0.0000351       0.0254 0.0185
+20 framing_effect Lin                     0.315 -0.0000465       0.0254 0.0184
+21 framing_effect Pooled by weeks         0.315 -0.00154         0.0253 0.0185
+22 framing_effect DIM                     0.310  0.00504         0.0750 0.0686
+23 framing_effect Lin                     0.310  0.00532         0.0754 0.0692
+24 framing_effect Pooled by weeks         0.310  0.00133         0.0744 0.0679
+25 framing_effect DIM                     0.309 -0.00182         0.0211 0.0196
+26 framing_effect Lin                     0.309 -0.00176         0.0210 0.0196
+27 framing_effect Pooled by weeks         0.309 -0.00325         0.0210 0.0197
+28 framing_effect DIM                     0.309  0.00112         0.0522 0.0494
+29 framing_effect Lin                     0.309  0.00104         0.0519 0.0490
+30 framing_effect Pooled by weeks         0.309 -0.00130         0.0519 0.0492
+31 framing_effect DIM                     0.309  0.000134        0.0148 0.0139
+32 framing_effect Lin                     0.309  0.000115        0.0148 0.0139
+33 framing_effect Pooled by weeks         0.309 -0.00115         0.0148 0.0139
+34 framing_effect DIM                     0.310  0.00165         0.0404 0.0370
+35 framing_effect Lin                     0.310  0.00159         0.0404 0.0370
+36 framing_effect Pooled by weeks         0.310 -0.000246        0.0401 0.0368
+37 framing_effect DIM                     0.309  0.00112         0.0329 0.0312
+38 framing_effect Lin                     0.309  0.00121         0.0327 0.0310
+39 framing_effect Pooled by weeks         0.309 -0.000412        0.0328 0.0311
+40 framing_effect DIM                     0.310  0.000665        0.0263 0.0245
+41 framing_effect Lin                     0.310  0.000566        0.0263 0.0244
+42 framing_effect Pooled by weeks         0.310 -0.000712        0.0262 0.0244
+43 framing_effect DIM                     0      0.000698        0.0676 0.0676
+44 framing_effect Lin                     0      0.000388        0.0679 0.0678
+45 framing_effect Pooled by weeks         0     -0.00450         0.0673 0.0674
+46 framing_effect DIM                     0      0.000417        0.0202 0.0202
+47 framing_effect Lin                     0      0.000418        0.0200 0.0200
+48 framing_effect Pooled by weeks         0      0.00000861      0.0202 0.0201
+49 framing_effect DIM                     0      0.000308        0.0509 0.0508
+50 framing_effect Lin                     0      0.000116        0.0510 0.0509
+51 framing_effect Pooled by weeks         0     -0.00228         0.0507 0.0507
+52 framing_effect DIM                     0     -0.000107        0.0142 0.0142
+53 framing_effect Lin                     0     -0.0000262       0.0141 0.0141
+54 framing_effect Pooled by weeks         0     -0.000304        0.0142 0.0142
+55 framing_effect DIM                     0      0.00173         0.0380 0.0380
+56 framing_effect Lin                     0      0.00140         0.0375 0.0374
+57 framing_effect Pooled by weeks         0      0.000311        0.0380 0.0379
+58 framing_effect DIM                     0      0.000899        0.0311 0.0311
+59 framing_effect Lin                     0      0.000717        0.0309 0.0309
+60 framing_effect Pooled by weeks         0     -0.000115        0.0311 0.0311
+61 framing_effect DIM                     0      0.000460        0.0244 0.0244
+62 framing_effect Lin                     0      0.000515        0.0244 0.0244
+63 framing_effect Pooled by weeks         0     -0.000250        0.0244 0.0244
+64 framing_effect DIM                     0.103  0.00331         0.0708 0.0708
+65 framing_effect Lin                     0.103  0.00322         0.0711 0.0710
+66 framing_effect Pooled by weeks         0.103 -0.00103         0.0705 0.0704
+67 framing_effect DIM                     0.103  0.000589        0.0205 0.0199
+68 framing_effect Lin                     0.103  0.000604        0.0202 0.0197
+69 framing_effect Pooled by weeks         0.103 -0.0000779       0.0204 0.0198
+70 framing_effect DIM                     0.103  0.00114         0.0517 0.0509
+71 framing_effect Lin                     0.103  0.00144         0.0505 0.0497
+72 framing_effect Pooled by weeks         0.103 -0.00152         0.0516 0.0509
+73 framing_effect DIM                     0.103 -0.000268        0.0146 0.0141
+74 framing_effect Lin                     0.103 -0.000246        0.0144 0.0139
+75 framing_effect Pooled by weeks         0.103 -0.000740        0.0145 0.0141
+76 framing_effect DIM                     0.103  0.00145         0.0390 0.0380
+77 framing_effect Lin                     0.103  0.00143         0.0384 0.0375
+78 framing_effect Pooled by weeks         0.103 -0.000173        0.0389 0.0379
+79 framing_effect DIM                     0.103 -0.0000873       0.0311 0.0303
+80 framing_effect Lin                     0.103 -0.000280        0.0305 0.0298
+81 framing_effect Pooled by weeks         0.103 -0.00128         0.0310 0.0303
+82 framing_effect DIM                     0.103 -0.00140         0.0263 0.0254
+83 framing_effect Lin                     0.103 -0.00163         0.0260 0.0250
+84 framing_effect Pooled by weeks         0.103 -0.00229         0.0262 0.0253
+   power coverage  sims
+   <dbl>    <dbl> <dbl>
+ 1 0.996    0.994   500
+ 2 0.992    0.99    500
+ 3 0.994    0.994   500
+ 4 1        0.992   500
+ 5 1        0.992   500
+ 6 1        0.992   500
+ 7 1        0.992   500
+ 8 1        0.992   500
+ 9 1        0.994   500
+10 1        0.988   500
+11 1        0.992   500
+12 1        0.988   500
+13 1        0.994   500
+14 1        0.994   500
+15 1        0.994   500
+16 1        0.996   500
+17 1        0.99    500
+18 1        0.994   500
+19 1        0.996   500
+20 1        0.994   500
+21 1        0.996   500
+22 0.99     0.962   500
+23 0.992    0.962   500
+24 0.99     0.964   500
+25 1        0.95    500
+26 1        0.944   500
+27 1        0.942   500
+28 1        0.95    500
+29 1        0.946   500
+30 1        0.95    500
+31 1        0.972   500
+32 1        0.97    500
+33 1        0.964   500
+34 1        0.958   500
+35 1        0.962   500
+36 1        0.96    500
+37 1        0.954   500
+38 1        0.948   500
+39 1        0.956   500
+40 1        0.96    500
+41 1        0.96    500
+42 1        0.968   500
+43 0.04     0.96    500
+44 0.04     0.96    500
+45 0.038    0.962   500
+46 0.052    0.948   500
+47 0.05     0.95    500
+48 0.05     0.95    500
+49 0.054    0.946   500
+50 0.054    0.946   500
+51 0.046    0.954   500
+52 0.05     0.95    500
+53 0.046    0.954   500
+54 0.052    0.948   500
+55 0.06     0.94    500
+56 0.058    0.942   500
+57 0.06     0.94    500
+58 0.052    0.948   500
+59 0.05     0.95    500
+60 0.052    0.948   500
+61 0.044    0.956   500
+62 0.032    0.968   500
+63 0.038    0.962   500
+64 0.31     0.934   500
+65 0.31     0.93    500
+66 0.296    0.932   500
+67 1        0.956   500
+68 1        0.96    500
+69 1        0.96    500
+70 0.568    0.944   500
+71 0.57     0.95    500
+72 0.546    0.948   500
+73 1        0.948   500
+74 1        0.956   500
+75 1        0.948   500
+76 0.796    0.948   500
+77 0.788    0.948   500
+78 0.77     0.946   500
+79 0.914    0.956   500
+80 0.924    0.958   500
+81 0.906    0.958   500
+82 0.986    0.962   500
+83 0.99     0.96    500
+84 0.982    0.96    500
+exit 0

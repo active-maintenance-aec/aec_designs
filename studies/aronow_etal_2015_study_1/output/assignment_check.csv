@@ -1,0 +1,4 @@
+n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason,sizes
+5,3.609467455621302,5,0.39310764129325904,FALSE,0.01,simple,sizes consistent with independent draws,"five lists, each against one half"
+1,25.337278106508872,31,0.24756913229510524,FALSE,0.01,simple,sizes consistent with independent draws,32 joint cells against one thirty-second
+1,0.1932938856015779,1,0.33981083121327943,FALSE,0.01,simple,sizes consistent with independent draws,"question order, against one half"

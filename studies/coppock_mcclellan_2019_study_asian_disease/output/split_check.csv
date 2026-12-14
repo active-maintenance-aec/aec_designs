@@ -1,0 +1,14 @@
+quantity,value
+Lucid respondents,3504
+Answered this experiment,1813
+Answered Kam and Simas,1689
+Answered both,0
+Expected to answer both if the rows were unrelated,873.9032534246576
+Answered neither,2
+Share of answerers in this experiment,0.5177041690462593
+"p, share equals one half (exact binomial)",0.03764953459315909
+"LR chi-square, split on demographics and row order",4.115517972879388
+df,6
+"p, demographics and row order",0.6610470421466499
+Age coefficient on the answer,0.12711608045436842
+"p, age coefficient",0.011726212533945306

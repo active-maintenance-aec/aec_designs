@@ -1,0 +1,685 @@
+design,inquiry,estimator,estimand,mean_estimate,q025,q975
+Sharp null,amount_pos_opponent,amount_pos_opponent Unadjusted,0,-0.02152506150328089,-0.9794521542128346,0.8535245368198907
+Sharp null,amount_neg_opponent,amount_neg_opponent Unadjusted,0,-0.01663502650219535,-0.950591719065268,0.8632198126414862
+Sharp null,amount_pos_opponent,amount_pos_opponent T1 outcomes,0,-0.00323554959758589,-0.5570307650646019,0.6458439536890868
+Sharp null,amount_neg_opponent,amount_neg_opponent T1 outcomes,0,0.00621141511234964,-0.5622454086337498,0.6584231761588499
+Sharp null,amount_pos_opponent,amount_pos_opponent Covariates,0,0.00382649514727351,-0.567489063761403,0.6104555910681145
+Sharp null,amount_neg_opponent,amount_neg_opponent Covariates,0,-0.00448411322886797,-0.5620033177511254,0.6360991283765578
+Sharp null,amount_pos_moderate,amount_pos_moderate Unadjusted,0,0.01570096419646552,-0.4940465218219931,0.5529892481487431
+Sharp null,amount_neg_moderate,amount_neg_moderate Unadjusted,0,0.00329344775830681,-0.5078967299165359,0.5422452048288708
+Sharp null,amount_pos_moderate,amount_pos_moderate T1 outcomes,0,0.01714222405626723,-0.45538054097058384,0.4894481051611598
+Sharp null,amount_neg_moderate,amount_neg_moderate T1 outcomes,0,0.00370749023144641,-0.4686718202704654,0.48650511575564664
+Sharp null,amount_pos_moderate,amount_pos_moderate Covariates,0,0.01322914608629458,-0.4866487657682109,0.4779217665227274
+Sharp null,amount_neg_moderate,amount_neg_moderate Covariates,0,0.00743347481001268,-0.4527173715191974,0.5006544662534335
+Sharp null,amount_pos_proponent,amount_pos_proponent Unadjusted,0,0.03119122540541581,-0.7173791356011184,0.8325337815288104
+Sharp null,amount_neg_proponent,amount_neg_proponent Unadjusted,0,0.02876023600816753,-0.7490045114296645,0.9271338623080824
+Sharp null,amount_pos_proponent,amount_pos_proponent T1 outcomes,0,0.03557570965037291,-0.5645281379135633,0.6475202634246937
+Sharp null,amount_neg_proponent,amount_neg_proponent T1 outcomes,0,0.03016792503189843,-0.6513313070246973,0.7007325927975265
+Sharp null,amount_pos_proponent,amount_pos_proponent Covariates,0,0.03682242707491979,-0.5802152273398229,0.6478198407035323
+Sharp null,amount_neg_proponent,amount_neg_proponent Covariates,0,0.03007226329248463,-0.637636800376105,0.7276339534364037
+Sharp null,favor_pos_opponent,favor_pos_opponent Unadjusted,0,-0.00499235878576734,-0.47860042402436864,0.4619551632913707
+Sharp null,favor_neg_opponent,favor_neg_opponent Unadjusted,0,-0.00777254460849808,-0.48148621650824175,0.44494354432734673
+Sharp null,favor_pos_opponent,favor_pos_opponent T1 outcomes,0,-0.00586443090471025,-0.4261678209524635,0.4401958613373742
+Sharp null,favor_neg_opponent,favor_neg_opponent T1 outcomes,0,0.00176721101110872,-0.3596864485452377,0.4000791159991941
+Sharp null,favor_pos_opponent,favor_pos_opponent Covariates,0,-8.662349457272489e-4,-0.429318037463011,0.3943685868442629
+Sharp null,favor_neg_opponent,favor_neg_opponent Covariates,0,-7.336108703755759e-4,-0.3790109344345587,0.3615594608197765
+Sharp null,favor_pos_moderate,favor_pos_moderate Unadjusted,0,0.01004916004765431,-0.346475897658969,0.3410970843190676
+Sharp null,favor_neg_moderate,favor_neg_moderate Unadjusted,0,0.01553137139707481,-0.37078327611880335,0.402021381782226
+Sharp null,favor_pos_moderate,favor_pos_moderate T1 outcomes,0,0.01124823680344731,-0.3519804242481754,0.34125186859438494
+Sharp null,favor_neg_moderate,favor_neg_moderate T1 outcomes,0,0.01289609885593433,-0.3566904387276568,0.374085313430833
+Sharp null,favor_pos_moderate,favor_pos_moderate Covariates,0,0.009255158095801,-0.355363240251071,0.32130297918601247
+Sharp null,favor_neg_moderate,favor_neg_moderate Covariates,0,0.01286499298298243,-0.36647952712869414,0.38345674173688993
+Sharp null,favor_pos_proponent,favor_pos_proponent Unadjusted,0,0.00742473199273367,-0.2644561255324198,0.25700410315430017
+Sharp null,favor_neg_proponent,favor_neg_proponent Unadjusted,0,0.00490568153864611,-0.2902449633699634,0.2660809904165209
+Sharp null,favor_pos_proponent,favor_pos_proponent T1 outcomes,0,0.00968718424443363,-0.22354599057193825,0.21907627420238673
+Sharp null,favor_neg_proponent,favor_neg_proponent T1 outcomes,0,-4.2479515616299687e-4,-0.24328508162318235,0.224311201196712
+Sharp null,favor_pos_proponent,favor_pos_proponent Covariates,0,0.01060452219171372,-0.2293106373120745,0.22187690978327312
+Sharp null,favor_neg_proponent,favor_neg_proponent Covariates,0,1.7750738201357255e-5,-0.23343129802695112,0.2197360284245956
+"Constant, observed DIM",amount_pos_opponent,amount_pos_opponent Unadjusted,1.2626647773925717,1.2469712570809544,0.304198563194237,2.140145858890509
+"Constant, observed DIM",amount_neg_opponent,amount_neg_opponent Unadjusted,-0.888056655395391,-0.8859211144196892,-1.7961295664893098,-0.05015442912485223
+"Constant, observed DIM",amount_pos_opponent,amount_pos_opponent T1 outcomes,1.2626647773925717,1.248130769516138,0.672629235809759,1.834738725572615
+"Constant, observed DIM",amount_neg_opponent,amount_neg_opponent T1 outcomes,-0.888056655395391,-0.9140326114404808,-1.422050451188429,-0.35397460133480285
+"Constant, observed DIM",amount_pos_opponent,amount_pos_opponent Covariates,1.2626647773925717,1.2493302891090017,0.6883452126906879,1.8097631565968888
+"Constant, observed DIM",amount_neg_opponent,amount_neg_opponent Covariates,-0.888056655395391,-0.9153673431032816,-1.4375568361175346,-0.3705575681474023
+"Constant, observed DIM",amount_pos_moderate,amount_pos_moderate Unadjusted,1.317107551623458,1.2890538777114748,0.8393831612710616,1.768002571933274
+"Constant, observed DIM",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.9922575335155344,-1.0181879580535211,-1.4660565137922243,-0.5400276854432187
+"Constant, observed DIM",amount_pos_moderate,amount_pos_moderate T1 outcomes,1.317107551623458,1.2900094139534206,0.8712520519312268,1.7423531088775217
+"Constant, observed DIM",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.9922575335155344,-1.0106780305681364,-1.4296649943629949,-0.5546411940641064
+"Constant, observed DIM",amount_pos_moderate,amount_pos_moderate Covariates,1.317107551623458,1.2889840045606382,0.8627351044966505,1.7346489392445326
+"Constant, observed DIM",amount_neg_moderate,amount_neg_moderate Covariates,-0.9922575335155344,-1.0108024489539764,-1.4286426033724031,-0.5679202397235887
+"Constant, observed DIM",amount_pos_proponent,amount_pos_proponent Unadjusted,1.3132595018863995,1.295222979574832,0.5801043431262793,2.0085045962179913
+"Constant, observed DIM",amount_neg_proponent,amount_neg_proponent Unadjusted,-0.9893489646133524,-0.9907087907749598,-1.6966154254946713,-0.2045460344615536
+"Constant, observed DIM",amount_pos_proponent,amount_pos_proponent T1 outcomes,1.3132595018863995,1.2917134547026936,0.7440632990211085,1.8337126508536088
+"Constant, observed DIM",amount_neg_proponent,amount_neg_proponent T1 outcomes,-0.9893489646133524,-0.9839371797384626,-1.583863548469505,-0.3965470677199654
+"Constant, observed DIM",amount_pos_proponent,amount_pos_proponent Covariates,1.3132595018863995,1.2924804281283024,0.7362837856811973,1.8374988737821676
+"Constant, observed DIM",amount_neg_proponent,amount_neg_proponent Covariates,-0.9893489646133524,-0.9876911581457344,-1.6064790489990792,-0.3938905305767597
+"Constant, observed DIM",favor_pos_opponent,favor_pos_opponent Unadjusted,0.7011661807580167,0.6877583225667425,0.2067433328141491,1.1645899470899477
+"Constant, observed DIM",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.2609329446064148,-0.2645661806245472,-0.7695804451902017,0.22223068196692625
+"Constant, observed DIM",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.7011661807580167,0.6893251450299405,0.2879083592304349,1.0605908402429391
+"Constant, observed DIM",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.2609329446064148,-0.27860418772884243,-0.6792985526067608,0.12694627082922788
+"Constant, observed DIM",favor_pos_opponent,favor_pos_opponent Covariates,0.7011661807580167,0.6890854856259787,0.2778680000135021,1.0719419965641142
+"Constant, observed DIM",favor_neg_opponent,favor_neg_opponent Covariates,-0.2609329446064148,-0.2750677062531273,-0.7119981918716742,0.10298453800804454
+"Constant, observed DIM",favor_pos_moderate,favor_pos_moderate Unadjusted,0.6587078651685392,0.6545845596305344,0.2767611176842323,0.956667246410936
+"Constant, observed DIM",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.2457865168539328,-0.2425878733561286,-0.6236009896536205,0.12560571119493974
+"Constant, observed DIM",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.6587078651685392,0.659130625599859,0.31797078853462457,0.9584686378882868
+"Constant, observed DIM",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.2457865168539328,-0.24093636914353936,-0.6373343635852236,0.10643834173797008
+"Constant, observed DIM",favor_pos_moderate,favor_pos_moderate Covariates,0.6587078651685392,0.6561461461892463,0.3117319164990109,0.952075670144147
+"Constant, observed DIM",favor_neg_moderate,favor_neg_moderate Covariates,-0.2457865168539328,-0.2408059243556245,-0.6231289911761326,0.08356053235496652
+"Constant, observed DIM",favor_pos_proponent,favor_pos_proponent Unadjusted,0.4170212765957446,0.4139859423617614,0.21299669090231035,0.6311129738118554
+"Constant, observed DIM",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.2404255319148945,-0.24370323680359665,-0.5344077740572118,0.02102964016459092
+"Constant, observed DIM",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.4170212765957446,0.41656023992999414,0.22613424913745417,0.5980973391838734
+"Constant, observed DIM",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.2404255319148945,-0.24218571934499983,-0.4744342860381559,-4.1461760429301633e-4
+"Constant, observed DIM",favor_pos_proponent,favor_pos_proponent Covariates,0.4170212765957446,0.4160529930199185,0.20789968878263193,0.5972480190783933
+"Constant, observed DIM",favor_neg_proponent,favor_neg_proponent Covariates,-0.2404255319148945,-0.2413545587470713,-0.4828135348792849,-0.00369908227815808
+"Copula OLS, rho = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0.6867236244770138,0.721107366641981,-0.4647272589473973,1.792993913074718
+"Copula OLS, rho = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,-1.6354937697087184,-1.583155936178224,-2.646348819933331,-0.5034482971734986
+"Copula OLS, rho = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.6867236244770138,0.7006210412530736,-0.02829067901483353,1.384754836228887
+"Copula OLS, rho = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,-1.6354937697087184,-1.6154502683287373,-2.4444770236593745,-0.7906547248979559
+"Copula OLS, rho = 0",amount_pos_opponent,amount_pos_opponent Covariates,0.6867236244770138,0.6967876864812457,-0.07573390531134816,1.3918378012614707
+"Copula OLS, rho = 0",amount_neg_opponent,amount_neg_opponent Covariates,-1.6354937697087184,-1.6219298597261995,-2.3614407140131854,-0.8838161718136573
+"Copula OLS, rho = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,1.552767769515501,1.5692511421754491,0.9155017012065032,2.1991567755293957
+"Copula OLS, rho = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.8778834732965652,-0.879860431642332,-1.4911407986090517,-0.3647129016894351
+"Copula OLS, rho = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,1.552767769515501,1.592194889767518,0.9641473604876004,2.2065629644599207
+"Copula OLS, rho = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.8778834732965652,-0.8550027292772816,-1.3977510689597183,-0.3392442451530943
+"Copula OLS, rho = 0",amount_pos_moderate,amount_pos_moderate Covariates,1.552767769515501,1.5667212375243558,0.9769625492638032,2.2004150103643374
+"Copula OLS, rho = 0",amount_neg_moderate,amount_neg_moderate Covariates,-0.8778834732965652,-0.8629549093065974,-1.4290821964754523,-0.3262208690302676
+"Copula OLS, rho = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,1.2505924957076342,1.2372647009960391,0.555693938005332,1.9535197663603232
+"Copula OLS, rho = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-1.8012336366263266,-1.81746570449487,-2.273782364547359,-1.313498030386676
+"Copula OLS, rho = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,1.2505924957076342,1.2445848604606546,0.7010200022176261,1.7230766972684397
+"Copula OLS, rho = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-1.8012336366263266,-1.7976986110816708,-2.3080954235434876,-1.3480793289486086
+"Copula OLS, rho = 0",amount_pos_proponent,amount_pos_proponent Covariates,1.2505924957076342,1.2429705154721356,0.72008128146075,1.724860793653094
+"Copula OLS, rho = 0",amount_neg_proponent,amount_neg_proponent Covariates,-1.8012336366263266,-1.7942096241111292,-2.2845414848607044,-1.3246241462853487
+"Copula OLS, rho = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0.7762390670553936,0.7833322030764732,0.2886175102904628,1.2461712246837529
+"Copula OLS, rho = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.10714285714285676,-0.09197194849850596,-0.4999202216996968,0.26611379787864375
+"Copula OLS, rho = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.7762390670553936,0.772993296429959,0.3652379170204559,1.183089857657138
+"Copula OLS, rho = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.10714285714285676,-0.1045911218554182,-0.4917533724700641,0.2646756194123466
+"Copula OLS, rho = 0",favor_pos_opponent,favor_pos_opponent Covariates,0.7762390670553936,0.7674861004392546,0.3792970597173919,1.1563347500382108
+"Copula OLS, rho = 0",favor_neg_opponent,favor_neg_opponent Covariates,-0.10714285714285676,-0.10335162774948373,-0.4804886181817827,0.25679897292320525
+"Copula OLS, rho = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0.5983146067415728,0.6041880894741659,0.2892752994815693,0.9093595455953588
+"Copula OLS, rho = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.6797752808988768,-0.681149493859616,-1.0818467170091783,-0.24027693170040432
+"Copula OLS, rho = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.5983146067415728,0.6083782664946974,0.33945863581774477,0.9006753183650518
+"Copula OLS, rho = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.6797752808988768,-0.6726084624136688,-1.062217947721157,-0.2955485239495214
+"Copula OLS, rho = 0",favor_pos_moderate,favor_pos_moderate Covariates,0.5983146067415728,0.6016882759195534,0.3473546302247918,0.876178670268299
+"Copula OLS, rho = 0",favor_neg_moderate,favor_neg_moderate Covariates,-0.6797752808988768,-0.6673283659546048,-1.0455596986415878,-0.2677297409157889
+"Copula OLS, rho = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0.34361702127659566,0.3513650713609183,0.1483965953442446,0.543434992660025
+"Copula OLS, rho = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.6308510638297875,-0.627371459962575,-1.0230646892379744,-0.3088816869928703
+"Copula OLS, rho = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.34361702127659566,0.3521391627590578,0.18048159051275076,0.5197313832532244
+"Copula OLS, rho = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.6308510638297875,-0.6241733652213328,-0.9540646572478432,-0.31809262156410334
+"Copula OLS, rho = 0",favor_pos_proponent,favor_pos_proponent Covariates,0.34361702127659566,0.3491027920130059,0.1819784929828984,0.5211495046034118
+"Copula OLS, rho = 0",favor_neg_proponent,favor_neg_proponent Covariates,-0.6308510638297875,-0.6227296223546985,-0.947283924457044,-0.32925980548640743
+"Copula OLS, rho = 1",amount_pos_opponent,amount_pos_opponent Unadjusted,0.7201433171479561,0.7536594089315142,-0.3396837997307677,1.8830800773084504
+"Copula OLS, rho = 1",amount_neg_opponent,amount_neg_opponent Unadjusted,-1.7460974924778547,-1.7513233270566813,-2.8242569327420006,-0.6757287867877337
+"Copula OLS, rho = 1",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.7201433171479561,0.741626299584047,0.12131082334810796,1.4153644278875408
+"Copula OLS, rho = 1",amount_neg_opponent,amount_neg_opponent T1 outcomes,-1.7460974924778547,-1.730707211057409,-2.609579775570598,-0.8812849145130934
+"Copula OLS, rho = 1",amount_pos_opponent,amount_pos_opponent Covariates,0.7201433171479561,0.739003423000972,0.08587719271757072,1.3909887610073342
+"Copula OLS, rho = 1",amount_neg_opponent,amount_neg_opponent Covariates,-1.7460974924778547,-1.7355491597158823,-2.5242833648446688,-0.9389912927040946
+"Copula OLS, rho = 1",amount_pos_moderate,amount_pos_moderate Unadjusted,1.5510126279914953,1.557944370428448,0.9618457511518236,2.1826736251751795
+"Copula OLS, rho = 1",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.8768108524916087,-0.879782371571013,-1.4772799689343623,-0.334547267521316
+"Copula OLS, rho = 1",amount_pos_moderate,amount_pos_moderate T1 outcomes,1.5510126279914953,1.568314921836142,0.9862659050599324,2.131012463267081
+"Copula OLS, rho = 1",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.8768108524916087,-0.8635648734850897,-1.471142534923516,-0.3230742842905787
+"Copula OLS, rho = 1",amount_pos_moderate,amount_pos_moderate Covariates,1.5510126279914953,1.5434980725251457,0.9527504732385028,2.107176266639653
+"Copula OLS, rho = 1",amount_neg_moderate,amount_neg_moderate Covariates,-0.8768108524916087,-0.8688143081586608,-1.4815353989690223,-0.316677399786231
+"Copula OLS, rho = 1",amount_pos_proponent,amount_pos_proponent Unadjusted,1.3207653048670558,1.3040081454089734,0.6019863889143771,2.143928525781972
+"Copula OLS, rho = 1",amount_neg_proponent,amount_neg_proponent Unadjusted,-1.8953739690926383,-1.906300333499722,-2.4638157710182167,-1.2833929256189156
+"Copula OLS, rho = 1",amount_pos_proponent,amount_pos_proponent T1 outcomes,1.3207653048670558,1.301644338407704,0.7233872734524373,1.8812427873202855
+"Copula OLS, rho = 1",amount_neg_proponent,amount_neg_proponent T1 outcomes,-1.8953739690926383,-1.8804720868540576,-2.4236128972570903,-1.3495343021974635
+"Copula OLS, rho = 1",amount_pos_proponent,amount_pos_proponent Covariates,1.3207653048670558,1.3000425963036952,0.7251223831007074,1.915177601584167
+"Copula OLS, rho = 1",amount_neg_proponent,amount_neg_proponent Covariates,-1.8953739690926383,-1.881227822939263,-2.4268313585717216,-1.316419842512646
+"Copula OLS, rho = 1",favor_pos_opponent,favor_pos_opponent Unadjusted,0.8039358600583091,0.8089918527468565,0.26064329401485375,1.3607064752879952
+"Copula OLS, rho = 1",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.0969387755102038,-0.08277910841875154,-0.5453663392234364,0.4409777583692686
+"Copula OLS, rho = 1",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.8039358600583091,0.8044298217716181,0.3699802316759586,1.2228201114875186
+"Copula OLS, rho = 1",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.0969387755102038,-0.08287933793324598,-0.5418882093127975,0.38929553042703946
+"Copula OLS, rho = 1",favor_pos_opponent,favor_pos_opponent Covariates,0.8039358600583091,0.7996228825176122,0.3713072004540812,1.2106746716280037
+"Copula OLS, rho = 1",favor_neg_opponent,favor_neg_opponent Covariates,-0.0969387755102038,-0.08375300818360878,-0.5467011290373995,0.33964548981105364
+"Copula OLS, rho = 1",favor_pos_moderate,favor_pos_moderate Unadjusted,0.5470505617977519,0.5496215243342173,0.21337416155238215,0.8853478085193518
+"Copula OLS, rho = 1",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.728230337078652,-0.7223473691485446,-1.1607044814303769,-0.2977581417624523
+"Copula OLS, rho = 1",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.5470505617977519,0.5506626554833757,0.2132996108043167,0.8794854271112316
+"Copula OLS, rho = 1",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.728230337078652,-0.7150239025485582,-1.1238587206869881,-0.2860803070946322
+"Copula OLS, rho = 1",favor_pos_moderate,favor_pos_moderate Covariates,0.5470505617977519,0.5465105188234679,0.19852899409741648,0.8698431241636375
+"Copula OLS, rho = 1",favor_neg_moderate,favor_neg_moderate Covariates,-0.728230337078652,-0.7040651817661718,-1.1135923810203807,-0.2677634240491507
+"Copula OLS, rho = 1",favor_pos_proponent,favor_pos_proponent Unadjusted,0.24468085106382984,0.24370839025455016,0.00955929173326928,0.4471156728686379
+"Copula OLS, rho = 1",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.5723404255319142,-0.5701647906029961,-0.9439529665685392,-0.22431798042029055
+"Copula OLS, rho = 1",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.24468085106382984,0.24389663715854024,0.05692407063763976,0.4242790781692789
+"Copula OLS, rho = 1",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.5723404255319142,-0.5651303062978318,-0.8775103591292934,-0.2914995521406767
+"Copula OLS, rho = 1",favor_pos_proponent,favor_pos_proponent Covariates,0.24468085106382984,0.24303635504816545,0.06123131712169977,0.4177672214888017
+"Copula OLS, rho = 1",favor_neg_proponent,favor_neg_proponent Covariates,-0.5723404255319142,-0.5638843804809945,-0.8747999086286791,-0.29810561969681204
+"Forest, rho = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0.6602085463680938,0.659161697859459,-0.4976488499635452,1.7410346972646358
+"Forest, rho = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,-0.5334537402008186,-0.5394710395715013,-1.281643911808231,0.253930590155005
+"Forest, rho = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.6602085463680938,0.6646794709506124,-0.14688881114731278,1.4305445987435963
+"Forest, rho = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,-0.5334537402008186,-0.5443960730169535,-1.2467368790910085,0.18752582700829237
+"Forest, rho = 0",amount_pos_opponent,amount_pos_opponent Covariates,0.6602085463680938,0.6704126270189226,-0.14667338642249067,1.471639557370204
+"Forest, rho = 0",amount_neg_opponent,amount_neg_opponent Covariates,-0.5334537402008186,-0.5382717658058533,-1.2798049680951515,0.16623826177312592
+"Forest, rho = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,1.689291000893162,1.701626666545408,1.0045371513786765,2.391281284093997
+"Forest, rho = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.9573950784364254,-0.9559600561118018,-1.5537099620916803,-0.394404695472673
+"Forest, rho = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,1.689291000893162,1.6976433054501296,1.013965083358758,2.336903363228049
+"Forest, rho = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.9573950784364254,-0.951284175235725,-1.48958758773964,-0.4081031981782365
+"Forest, rho = 0",amount_pos_moderate,amount_pos_moderate Covariates,1.689291000893162,1.6998236776162703,1.0311700908181334,2.330472943995072
+"Forest, rho = 0",amount_neg_moderate,amount_neg_moderate Covariates,-0.9573950784364254,-0.9527968605558528,-1.5088199779699134,-0.3961971281999769
+"Forest, rho = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,1.5707874275936469,1.572231660036063,0.920053951754301,2.276754661452993
+"Forest, rho = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-1.9422078372693024,-1.965231196800773,-2.573917052453451,-1.3251382249755703
+"Forest, rho = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,1.5707874275936469,1.5695206556974373,1.0017315209091096,2.2419217216600784
+"Forest, rho = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-1.9422078372693024,-1.9596600877817243,-2.513114161050175,-1.4067136743621949
+"Forest, rho = 0",amount_pos_proponent,amount_pos_proponent Covariates,1.5707874275936469,1.5737289583073624,0.9996788510698128,2.2364780258953862
+"Forest, rho = 0",amount_neg_proponent,amount_neg_proponent Covariates,-1.9422078372693024,-1.9559378193940349,-2.5670977589023307,-1.4237286122867063
+"Forest, rho = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0.8177842565597668,0.8098114553251047,0.3152802439066985,1.3223964010634874
+"Forest, rho = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.08892128279883416,-0.09027710668015056,-0.5290167665849288,0.3817481296871312
+"Forest, rho = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.8177842565597668,0.8083104235901732,0.34004054704724324,1.306526475306958
+"Forest, rho = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.08892128279883416,-0.08920900071406665,-0.5045006024502661,0.36383381858768826
+"Forest, rho = 0",favor_pos_opponent,favor_pos_opponent Covariates,0.8177842565597668,0.8066836809847386,0.33145280189322984,1.313466606440322
+"Forest, rho = 0",favor_neg_opponent,favor_neg_opponent Covariates,-0.08892128279883416,-0.08975760171215706,-0.5152548840809599,0.3806785520851377
+"Forest, rho = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0.5610955056179767,0.5725585243892317,0.20913366058311467,0.9137865911541252
+"Forest, rho = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.7731741573033712,-0.7747457906297904,-1.1972335257057194,-0.37960743520170825
+"Forest, rho = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.5610955056179767,0.5720216077191974,0.2344187719529603,0.8916760562884336
+"Forest, rho = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.7731741573033712,-0.7769077525048899,-1.1829768626586512,-0.36260208090543466
+"Forest, rho = 0",favor_pos_moderate,favor_pos_moderate Covariates,0.5610955056179767,0.5679500162665356,0.23619764962104656,0.8988372762893369
+"Forest, rho = 0",favor_neg_moderate,favor_neg_moderate Covariates,-0.7731741573033712,-0.7766060912704161,-1.197519962242971,-0.36040505916187904
+"Forest, rho = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0.3547872340425533,0.3547071629521367,0.15109331570140083,0.5630416465250709
+"Forest, rho = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.6281914893617015,-0.6350455531855351,-1.0235278438747035,-0.2291404782855293
+"Forest, rho = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.3547872340425533,0.35739074456870057,0.1858093532324917,0.5193066428613787
+"Forest, rho = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.6281914893617015,-0.6302384164985908,-0.9700009074451282,-0.2949069766550072
+"Forest, rho = 0",favor_pos_proponent,favor_pos_proponent Covariates,0.3547872340425533,0.3582546777897012,0.18330346405756473,0.5260304757955739
+"Forest, rho = 0",favor_neg_proponent,favor_neg_proponent Covariates,-0.6281914893617015,-0.628095478802169,-0.9659690122631956,-0.2768058243631325
+"Forest, rho = 1",amount_pos_opponent,amount_pos_opponent Unadjusted,0.6128401116948572,0.6560734954399162,-0.4790004499676985,1.6918003280225988
+"Forest, rho = 1",amount_neg_opponent,amount_neg_opponent Unadjusted,-0.638666517827855,-0.6188182325431072,-1.4881057850174333,0.25275502095932434
+"Forest, rho = 1",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.6128401116948572,0.651815680262188,-0.15142373608847193,1.415993816667602
+"Forest, rho = 1",amount_neg_opponent,amount_neg_opponent T1 outcomes,-0.638666517827855,-0.6195883768255528,-1.2202172601232806,-0.00713793312430582
+"Forest, rho = 1",amount_pos_opponent,amount_pos_opponent Covariates,0.6128401116948572,0.6520040607945397,-0.14293655624873106,1.3768860702723282
+"Forest, rho = 1",amount_neg_opponent,amount_neg_opponent Covariates,-0.638666517827855,-0.6147785414729707,-1.205577037727179,-0.03339878925144622
+"Forest, rho = 1",amount_pos_moderate,amount_pos_moderate Unadjusted,1.7016519716823346,1.695282262469811,0.9972031339489632,2.2678586505019083
+"Forest, rho = 1",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.9355876210123136,-0.9353199398495614,-1.4003239355508916,-0.4330938851215791
+"Forest, rho = 1",amount_pos_moderate,amount_pos_moderate T1 outcomes,1.7016519716823346,1.6973239304145442,1.072207843690954,2.2363633853821834
+"Forest, rho = 1",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.9355876210123136,-0.921891352697533,-1.387821270179017,-0.4470558157555541
+"Forest, rho = 1",amount_pos_moderate,amount_pos_moderate Covariates,1.7016519716823346,1.702490924824429,1.083329110327069,2.2553238376588487
+"Forest, rho = 1",amount_neg_moderate,amount_neg_moderate Covariates,-0.9355876210123136,-0.921467357466194,-1.3673049341259516,-0.4884565354835247
+"Forest, rho = 1",amount_pos_proponent,amount_pos_proponent Unadjusted,1.4940072343839574,1.4993685999384871,0.6296572790994954,2.318267760635254
+"Forest, rho = 1",amount_neg_proponent,amount_neg_proponent Unadjusted,-1.9685179947014395,-1.9597143550945653,-2.518970896734818,-1.3266590202315007
+"Forest, rho = 1",amount_pos_proponent,amount_pos_proponent T1 outcomes,1.4940072343839574,1.504043119706881,0.7492218731947871,2.200641522341628
+"Forest, rho = 1",amount_neg_proponent,amount_neg_proponent T1 outcomes,-1.9685179947014395,-1.9443232566033195,-2.5284360604504936,-1.4090396574728687
+"Forest, rho = 1",amount_pos_proponent,amount_pos_proponent Covariates,1.4940072343839574,1.503143518370344,0.7569124220767294,2.2158664434423265
+"Forest, rho = 1",amount_neg_proponent,amount_neg_proponent Covariates,-1.9685179947014395,-1.9455461984074975,-2.5261321471651357,-1.3977425315047594
+"Forest, rho = 1",favor_pos_opponent,favor_pos_opponent Unadjusted,0.8454810495626823,0.8659834413623194,0.3875752398501041,1.3740058649469526
+"Forest, rho = 1",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.14868804664723,-0.12429536966488788,-0.5829586057724048,0.34493273341212194
+"Forest, rho = 1",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.8454810495626823,0.856116819183442,0.4381214963037863,1.3168441137624498
+"Forest, rho = 1",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.14868804664723,-0.12523115841886845,-0.5441450208656038,0.27964805461463027
+"Forest, rho = 1",favor_pos_opponent,favor_pos_opponent Covariates,0.8454810495626823,0.8510990306205727,0.39846808717699433,1.293574408369559
+"Forest, rho = 1",favor_neg_opponent,favor_neg_opponent Covariates,-0.14868804664723,-0.1215743922763254,-0.5485840737366638,0.2745491949855762
+"Forest, rho = 1",favor_pos_moderate,favor_pos_moderate Unadjusted,0.5344101123595504,0.5362679270249672,0.1517941463180294,0.8288450987596014
+"Forest, rho = 1",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.6313202247191008,-0.6320883012757562,-1.0595470175889825,-0.210657295616956
+"Forest, rho = 1",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.5344101123595504,0.5371516520570795,0.19006834757098193,0.8374820031231561
+"Forest, rho = 1",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.6313202247191008,-0.6336970364969448,-1.036871782796278,-0.225974738423998
+"Forest, rho = 1",favor_pos_moderate,favor_pos_moderate Covariates,0.5344101123595504,0.5358810172936179,0.18964347658213504,0.8376160755336224
+"Forest, rho = 1",favor_neg_moderate,favor_neg_moderate Covariates,-0.6313202247191008,-0.6339060952529177,-1.047024743329048,-0.19985887856968623
+"Forest, rho = 1",favor_pos_proponent,favor_pos_proponent Unadjusted,0.31595744680850935,0.315952836695417,0.09905800697142442,0.4956712573591263
+"Forest, rho = 1",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.45638297872340505,-0.453331637969851,-0.7772799706126257,-0.10667903462375795
+"Forest, rho = 1",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.31595744680850935,0.3194384395817321,0.1527980367038517,0.4887812951713341
+"Forest, rho = 1",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.45638297872340505,-0.4525320670307543,-0.7540429788489085,-0.15619010043661047
+"Forest, rho = 1",favor_pos_proponent,favor_pos_proponent Covariates,0.31595744680850935,0.3164936123614226,0.15344001900150395,0.48508372310621295
+"Forest, rho = 1",favor_neg_proponent,favor_neg_proponent Covariates,-0.45638297872340505,-0.4512999480980919,-0.7460804088801186,-0.16003234807788175
+"Ex ante, effect = 0, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0,-0.00569154256215286,-0.9324060870445706,0.8601555359041397
+"Ex ante, effect = 0, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,0,-0.0109953347727532,-0.9086559910123296,0.8636054570867692
+"Ex ante, effect = 0, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0,0.00412956421615753,-0.24435717658654532,0.24886554850636375
+"Ex ante, effect = 0, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,0,0.00283298801263136,-0.23964356747965265,0.23700032108729235
+"Ex ante, effect = 0, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0,0.00548431603487515,-0.22156054252911772,0.2214617868079475
+"Ex ante, effect = 0, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,0,0.00178547680583558,-0.23131304770143896,0.23741440417104337
+"Ex ante, effect = 0, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0,-0.00408253160327146,-0.36623225963687667,0.4732461133850089
+"Ex ante, effect = 0, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,0,0.00922211948640107,-0.3859232481934274,0.48381448627057455
+"Ex ante, effect = 0, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0,0.0028697325787129,-0.24253816663297167,0.26112020368906286
+"Ex ante, effect = 0, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,0,6.924180917916427e-4,-0.22916580025631747,0.24397040416045404
+"Ex ante, effect = 0, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0,0.0042679985740597,-0.23425887852644048,0.23621423279033657
+"Ex ante, effect = 0, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,0,-7.143635630593486e-4,-0.23408738835293477,0.24250427789597112
+"Ex ante, effect = 0, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0,-0.01099081364743513,-0.637144743235525,0.675686133947658
+"Ex ante, effect = 0, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,0,0.00136302284319165,-0.6512233631083801,0.8226728522433373
+"Ex ante, effect = 0, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0,-0.01063588884259074,-0.2081277403185623,0.18393452361488077
+"Ex ante, effect = 0, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,0,-0.00856992080490723,-0.21378837183086297,0.19535950082498615
+"Ex ante, effect = 0, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0,-0.00855331250308783,-0.1884215905279674,0.16670361937627895
+"Ex ante, effect = 0, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,0,-0.00992970708842008,-0.19557616798913177,0.1686237088113452
+"Ex ante, effect = 0, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0,-0.01146391401706618,-0.4132081435897376,0.3553521178909943
+"Ex ante, effect = 0, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,0,-0.01623441388578123,-0.4161190054035774,0.4025940406540649
+"Ex ante, effect = 0, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0,-0.00875185086443192,-0.34906975743664914,0.3114754834199003
+"Ex ante, effect = 0, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,0,-0.01494485964588376,-0.37338062367051217,0.348248124139365
+"Ex ante, effect = 0, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0,-0.00726147934559063,-0.33761519940907503,0.3010523925313761
+"Ex ante, effect = 0, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,0,-0.01125400025769286,-0.3579508376525401,0.32724103949037253
+"Ex ante, effect = 0, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0,-6.950754343555976e-5,-0.3874801146873851,0.39766525481475645
+"Ex ante, effect = 0, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,0,0.0036212115903816,-0.4331291309951206,0.4234572835917299
+"Ex ante, effect = 0, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0,0.00443186554024254,-0.350224926524873,0.4081671557212028
+"Ex ante, effect = 0, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,0,-0.00116159523082592,-0.40267914617380707,0.4142707580212958
+"Ex ante, effect = 0, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0,0.0042841300752928,-0.3248055830645007,0.3270616219373075
+"Ex ante, effect = 0, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,0,-0.00235938077290101,-0.33780284220475637,0.35270607379905994
+"Ex ante, effect = 0, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0,0.00154172114389267,-0.28760189738572584,0.25515152883110476
+"Ex ante, effect = 0, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,0,-0.00938995112321712,-0.2812533080727608,0.24753041163864797
+"Ex ante, effect = 0, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0,0.00242698712280219,-0.26114000989366815,0.2224937961656827
+"Ex ante, effect = 0, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,0,-0.01133114906586212,-0.261253432794174,0.24187458054169664
+"Ex ante, effect = 0, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0,0.0038043082199145,-0.2168887157654511,0.20798437915518353
+"Ex ante, effect = 0, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,0,-0.01095208285141029,-0.22661255005876751,0.19128840623212975
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0.27712632625079525,0.2831776781180956,-0.5851503258629073,1.0980991554474806
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,0,-0.01734422606773875,-0.9445742155967956,0.9024925596643888
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.27712632625079525,0.2761400886149506,0.06161996443573316,0.5038199434313535
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,0,-0.00600799883221798,-0.25085172888506924,0.21496571071591575
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0.27712632625079525,0.27698367753388087,0.05261320773628877,0.4948954091744822
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,0,-0.00600179819382548,-0.23433015360851855,0.20490230029442516
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0.27712632625079614,0.27475427721894013,-0.09450857573892928,0.7048706550928595
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,0,-0.00112923197211106,-0.35731476241067783,0.3624975860459756
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0.27712632625079614,0.27315664374316334,0.0640220771597921,0.5089688294207024
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,0,-9.832900148448532e-4,-0.2343715993017542,0.2322872825015358
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0.27712632625079614,0.2776334720166444,0.0637033229820042,0.4993061395647691
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,0,-4.168665945367166e-4,-0.2213348217809265,0.21936470231089103
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0.27712632625079614,0.28690534330938433,-0.3596675523512328,0.969107436669746
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,0,-0.00793767254039737,-0.6191660412582487,0.690588850801981
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0.27712632625079614,0.2773092003903446,0.05656723324245853,0.4977663928850027
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,0,-0.00406086949347968,-0.2055217078745683,0.1912109843363815
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0.27712632625079614,0.2770530873888466,0.07846125497448714,0.48806833694923824
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,0,-0.00806909273456152,-0.196078601939472,0.16905838276815882
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0.16618075801749255,0.16699460429912116,-0.2862749977373352,0.5493886738261734
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,0,0.00349831860609835,-0.38250222369124126,0.42420608921357195
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.16618075801749255,0.1662688000636989,-0.2042678143619109,0.5128223835655523
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,0,0.00632070580160291,-0.3648954160906026,0.362835740229656
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0.16618075801749255,0.1645493703917376,-0.215605762568309,0.4809323911058443
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,0,0.00386489198480897,-0.34226823951485136,0.3409756014804596
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0.16573033707865203,0.15484609445651637,-0.27650729589400924,0.5441526173911694
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,0,-0.01327801841979865,-0.4679476229065971,0.4365984197951419
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.16573033707865203,0.15563805253800336,-0.26971194092270145,0.5307121817573267
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,0,-0.01144019852262539,-0.4248752910847751,0.3780181625197736
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0.16573033707865203,0.1550337015285397,-0.18418510559376605,0.4799983938404496
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,0,-0.00670109149236099,-0.30901169016535,0.28456691376115917
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0.16382978723404307,0.17578429096835457,-0.05739416520102534,0.3767847519307671
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,0,0.00667883127831755,-0.269312067981764,0.25353196099829506
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.16382978723404307,0.1704047488238389,-0.05415394430248131,0.3616713516807846
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,0,0.00609374783598924,-0.231188021196874,0.23205919994423296
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0.16382978723404307,0.16790355596640563,-0.03458261228546651,0.33293783746336303
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,0,0.00547045378736614,-0.21546493379906295,0.20665449552078055
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0.5542526525015905,0.5565544331286114,-0.3357226362510399,1.4465340909241986
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,0,-0.01220610406179491,-0.9560453281263306,0.8771340976617248
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.5542526525015905,0.545743944842011,0.34194054067897295,0.7654284618735423
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,0,-0.01361553891634017,-0.2163467790713285,0.2088453398485648
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0.5542526525015905,0.5472275831984791,0.3527511597151882,0.7559444263116888
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,0,-0.01434465703262159,-0.2034514732493947,0.2013025363300164
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0.5542526525015905,0.5505715048806512,0.14137035517707192,1.0221730819834438
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,0,0.0192150089549732,-0.34879606536682084,0.45120858164701194
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0.5542526525015905,0.5529749184344817,0.2912646789605273,0.7789184010574235
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,0,-6.793352038587313e-4,-0.2089400569488147,0.25335670339344274
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0.5542526525015905,0.5531423328003657,0.3198187802249877,0.7677240550585758
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,0,-0.00126364967752738,-0.21337779658959757,0.237951235544766
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0.5542526525015905,0.5654421665204664,-0.06049391852777022,1.2158792269000074
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,0,0.00537662832093879,-0.6264661095044888,0.6840478959409719
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0.5542526525015905,0.5531291532079532,0.3700075598405386,0.7403364315473978
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,0,-0.00108331074514369,-0.2111002744774328,0.2204065947912831
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0.5542526525015905,0.554572241395904,0.3762891256100263,0.739813344805742
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,0,-0.0031158143311315,-0.1966696081627758,0.21450863574611811
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0.32944606413994215,0.3301982280822527,-0.08525172281329721,0.7915529045656973
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,0,-0.01213157727536913,-0.43227301656376105,0.4059131205673752
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.32944606413994215,0.3253636908149021,-0.07026971670470902,0.743420040124553
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,0,-0.01011815098359701,-0.40427048237052593,0.35073145446207205
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0.32944606413994215,0.3246037218075125,-0.07420674700380686,0.7345264682085993
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,0,-0.0117809207369036,-0.3940717319135026,0.3014557575388034
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0.3286516853932584,0.3224323467295135,-0.10936744763694888,0.7514964453891864
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,0,0.00819068941519214,-0.455215262665828,0.442023771016437
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.3286516853932584,0.3226612525998648,-0.13315268061132052,0.7545101297568424
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,0,0.00493076238832466,-0.42176681567682905,0.4249933949191109
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0.3286516853932584,0.325833008586177,-0.04814860996320899,0.671917898643254
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,0,0.01055949069178492,-0.3608983468525412,0.36030096933295186
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0.32765957446808525,0.32720841057259575,0.13500489271820187,0.5033115360815996
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,0,-0.00302177200894163,-0.27830129617295857,0.2559414515521854
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.32765957446808525,0.3256902719561234,0.1281289945965458,0.5014288999521724
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,0,-0.00412049572488179,-0.26195025535480465,0.23216307427114255
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0.32765957446808525,0.3236151654342869,0.1419333215474402,0.5046102392161691
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,0,-0.00558117398860761,-0.2408528297860392,0.20356795928617416
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0.8313789787523858,0.7894655386913996,-0.2137108945682638,1.6928416992082418
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,0,-0.01852284559430796,-0.9728334996919524,0.8717317614567464
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.8313789787523858,0.8253359737200151,0.6055308209391059,1.0258092811992836
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,0,-0.00312535198529338,-0.2161265695190226,0.2233306010510105
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0.8313789787523858,0.8257444106898064,0.62009225013069,1.0273455846955122
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,0,-0.00467872452928079,-0.2350423870545684,0.21672201781620437
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0.8313789787523866,0.8471620884421869,0.466744917855483,1.3735360248498176
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,0,0.01143776128028489,-0.4020384698935615,0.5514007677041608
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0.8313789787523866,0.836404458831362,0.594156577110623,1.0979334855548402
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,0,0.00812108479126309,-0.22663590040911172,0.27905186534958254
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0.8313789787523866,0.8384884365061619,0.6043175690041793,1.073814791114165
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,0,0.00394622664983984,-0.21578819501682325,0.2541063093918047
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0.8313789787524151,0.8311081304036635,0.2058616678962758,1.535128231193107
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,0,0.00441627485884159,-0.6201166593730054,0.6609650992137088
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0.8313789787524151,0.8261059681176299,0.6313192166592493,1.0261496230953109
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,0,-0.00230097536484248,-0.2083947095286128,0.22107601865684645
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0.8313789787524151,0.8275703365294435,0.6277966312918852,1.0506842803812255
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,0,-0.00183809108890658,-0.2053212344164016,0.21656527996613037
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0.4927113702623913,0.47999265330722807,0.01648968768363928,0.9136524576275789
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,0,0.0129126352864363,-0.4583397816943012,0.42830629694852296
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.4927113702623913,0.485696687565122,0.05606942848266228,0.8830687273080104
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,0,0.01507365489874577,-0.3793650906158642,0.4213920983204029
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0.4927113702623913,0.4881971467959229,0.08468638845830073,0.839989175822878
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,0,0.01112332795017403,-0.37955407269804897,0.3839959852626066
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0.4915730337078657,0.5017205324619786,0.06466691955616363,0.9260321284916806
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,0,0.01467878628877369,-0.3810190754836552,0.3946851849449252
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.4915730337078657,0.49789434759707657,0.10584851161694613,0.8956795890167347
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,0,0.01226827215094976,-0.3821183430909176,0.3929136047293962
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0.4915730337078657,0.4974578723392813,0.12855845943123315,0.8339302656729924
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,0,0.00417865700703427,-0.30474656804981737,0.2860833453284699
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0.4914893617021274,0.49351440292556,0.3521576299137291,0.6191113339275081
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,0,0.0076373634322039604,-0.26359965748066116,0.25201884069277414
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.4914893617021274,0.49321184622109426,0.3496176007696237,0.6272289348585973
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,0,0.00403049405089828,-0.25380272438427365,0.24332414789289905
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0.4914893617021274,0.488702740816762,0.32566676807476286,0.6453194454521383
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,0,0.00116454377726611,-0.23755039601351405,0.21653306035881575
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0,0.02802035710440138,-0.9211463345062244,0.928237835986216
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,-0.27712632625079703,-0.2851118675771841,-1.186566676347287,0.573955518355992
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0,-0.00205653849619093,-0.249560673980138,0.22715329775923856
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,-0.27712632625079703,-0.28063831692837526,-0.5149269986219753,-0.02884946299895232
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0,-9.081415009117056e-4,-0.2486085206087797,0.24088860709117227
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,-0.27712632625079703,-0.2803448330376568,-0.5134874585874459,-0.02799201805559599
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0,-0.00258509913610457,-0.38331471303059383,0.4237350634310316
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.27712632625079614,-0.2842317454735847,-0.6546001887603026,0.17646773155954726
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0,-0.00704579907995981,-0.233551073220895,0.22671488251374244
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.27712632625079614,-0.28473485186594694,-0.5215645186958568,-0.04130862059634863
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0,-0.00742100828499671,-0.23560704996418408,0.2283045611844199
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,-0.27712632625079614,-0.2840959839347637,-0.51478659377891,-0.06826667930565769
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0,0.01368252838723685,-0.6472666373678524,0.7438921327051007
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-0.27712632625079614,-0.2688606604429709,-0.8638905139991182,0.41416345502851143
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0,0.00517857340059367,-0.17956971207153177,0.21823594242361669
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-0.27712632625079614,-0.2763316770511279,-0.4600773379823036,-0.06311918038661263
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0,0.00351451096983878,-0.17313134610524522,0.21168438664374223
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,-0.27712632625079614,-0.2758963224093643,-0.45869555206047297,-0.07809980885916828
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0,0.00386499132288761,-0.38112640333711056,0.4266731270461977
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.16326530612244783,-0.1739715632088774,-0.6014894601848086,0.24363768115942025
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0,-0.00444208208146356,-0.3720068346913666,0.37376926840016894
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.16326530612244783,-0.16989547892676493,-0.5612845835385596,0.20850155151782832
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0,-0.0051615178451635,-0.35116678409354407,0.3409964457545134
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,-0.16326530612244783,-0.16710255431903526,-0.5633765100200618,0.19765063199187868
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0,0.01232192866993915,-0.4030696698379515,0.3976902756074208
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.16573033707865203,-0.16514609839049418,-0.6028716883998102,0.2583152876579597
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0,0.00713453732722747,-0.4165979826695988,0.38515814341484467
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.16573033707865203,-0.16925815813837278,-0.5701137760701889,0.2178317464922882
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0,0.00490790432553253,-0.32904086989163506,0.2979863057918669
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,-0.16573033707865203,-0.17210564320037927,-0.5162010623982094,0.149772483778139
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0,5.067444046595508e-4,-0.2931395255684867,0.26059291788744143
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.16382978723404218,-0.1654146535139257,-0.4293654011921652,0.07653031984463898
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0,-0.0022185598204686,-0.24899138009513788,0.22525864135518608
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.16382978723404218,-0.1689930254291692,-0.4274927488908616,0.0826702971837428
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0,-0.00180802635831462,-0.22866266614347724,0.2032541503507247
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,-0.16382978723404218,-0.16907869593813252,-0.3992860677814184,0.06933237370530979
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0,-0.00494371463210842,-0.957245154316704,0.8693491168213949
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,-0.5542526525016722,-0.5568911161311128,-1.3612552192116605,0.18972164994138324
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0,0.00114884547352491,-0.21213708126561903,0.2382341156961379
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,-0.5542526525016722,-0.5571358582909034,-0.7860717194400121,-0.3376624967030104
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0,-2.301227107548857e-4,-0.1954515847824007,0.2157444244696438
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,-0.5542526525016722,-0.5569016519268387,-0.7779769298711283,-0.3308707036999742
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0,-0.00905382332433509,-0.4139160760932621,0.4310285085307632
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.5542526525015905,-0.5518733496824766,-0.914343994046215,-0.10905395526739034
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0,-0.00570843780354059,-0.22983550593570895,0.22340357130791028
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.5542526525015905,-0.5520849521699018,-0.7537310497787388,-0.35333751872600927
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0,-0.00665618469560508,-0.21366919499752848,0.2243918793764512
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,-0.5542526525015905,-0.5554056063164439,-0.7482005186469556,-0.3597821667151843
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0,0.01240456432263751,-0.6496230368195359,0.8036173398430176
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-0.5542526525015905,-0.548143593273666,-1.1405241783467523,0.086660682812818
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0,0.00404733032881863,-0.1974408127832929,0.20677662063580363
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-0.5542526525015905,-0.5592698551299667,-0.7361352396361964,-0.35465288406018375
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0,0.00421651088641054,-0.19271778588640676,0.20673821368424583
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,-0.5542526525015905,-0.557300828653339,-0.7348571715012033,-0.36999035221400944
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0,0.01023992678919586,-0.4015343510241291,0.42881973652014543
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.32653061224489743,-0.32194025258696446,-0.7785823061664191,0.08564378151704763
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0,0.00564137323179873,-0.3691863698780792,0.37320872446944336
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.32653061224489743,-0.3219879096321068,-0.7062170979011404,0.0329041146885557
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0,0.00469305784649022,-0.3525232326576301,0.35001491766999737
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,-0.32653061224489743,-0.32217119308065095,-0.6813875113371908,0.0302139868743141
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0,0.01020953643448789,-0.42335938571232695,0.39246759720837543
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.3258426966292127,-0.3113574925097635,-0.7103634719716978,0.09420578064787238
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0,0.00477454376802169,-0.3979847417773865,0.36252694303780536
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.3258426966292127,-0.3163441097649175,-0.7216340219554187,0.05474330616572748
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0,0.00159876922553591,-0.3068632301895673,0.24998280079896995
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,-0.3258426966292127,-0.32597631661150783,-0.6618550358395868,-0.03837864679770055
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0,-0.00626453415654031,-0.294018306362183,0.24299924026697897
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.32765957446808525,-0.3305481602813602,-0.5985100165343453,-0.065930675463693
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0,-0.00682461892120862,-0.2883043327245382,0.24629835926646057
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.32765957446808525,-0.3321015406233745,-0.5855790143534465,-0.06990596846022337
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0,-0.00853289823662174,-0.24798648984917063,0.213222027594949
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,-0.32765957446808525,-0.3275679248890808,-0.574051914647691,-0.08713398734007446
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0,0.00168051251082254,-0.9622066152263284,0.95397658615432
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,-0.8313789787523884,-0.8437865066097121,-1.6833406674317497,-0.00317416804970864
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0,0.0022213006983812,-0.2667643930617224,0.2965715449333904
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,-0.8313789787523884,-0.8347352783336012,-1.1038075417793438,-0.5133766841827943
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0,0.00339080192026791,-0.25766820098532234,0.29946800581328736
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,-0.8313789787523884,-0.8335626186202231,-1.0846669601272312,-0.5346506544849572
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0,-0.01080756799636475,-0.40034905653593583,0.4610033912951956
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.8313789787523866,-0.8234182998802687,-1.1924243325496104,-0.31559991097932516
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0,-0.00760124750716957,-0.2474439992696515,0.22795386319988317
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.8313789787523866,-0.833238765170198,-1.0463298578456737,-0.5992805299683225
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0,-0.00513165480948877,-0.2313223422265852,0.21431474402140233
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,-0.8313789787523866,-0.831792306876652,-1.0587098720868466,-0.5980321310442454
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0,-0.01913934366441223,-0.6595225659205459,0.639407947042174
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-0.8313789787523866,-0.8340899812542613,-1.4621938709892084,-0.1581629218604411
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0,-0.0076755296107723,-0.22237471180393,0.21040286125906604
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-0.8313789787523866,-0.829102593111611,-1.0387345393304752,-0.6147042115817287
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0,-0.00383602776188868,-0.2083505481907233,0.20581538830579524
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,-0.8313789787523866,-0.8292470536635744,-1.030220300299418,-0.6392348802882808
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0,-0.00179374507719207,-0.44000979965156867,0.4539616504328864
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.4927113702623904,-0.4957986822590235,-0.9151614832535896,-0.0900776784918732
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0,0.00342342471816553,-0.3796399883915849,0.3994726980160343
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.4927113702623904,-0.4932101844063256,-0.8697268713120884,-0.10921793570604608
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0,0.00321781882853914,-0.3817337998730351,0.3750198372485736
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,-0.4927113702623904,-0.49625084781447154,-0.8628519845776395,-0.12206225289066155
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0,0.00436109305676015,-0.4198901526611694,0.4148112824675325
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.4915730337078648,-0.49746242756192943,-0.922337003956592,-0.06748128240507668
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0,0.00370718749793306,-0.38978814025824127,0.3848404202761747
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.4915730337078648,-0.5010578802979853,-0.9263462907166262,-0.0942440412172282
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0,0.00241596197335233,-0.33981293634038345,0.30688062642321234
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,-0.4915730337078648,-0.4967040311132062,-0.8465411888494092,-0.15284946578921538
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0,-0.00333260062903461,-0.2626477855670223,0.2626460732236342
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.4914893617021274,-0.49265147410695626,-0.8130656009720447,-0.21814736506517288
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0,-0.00159350931002605,-0.2557589063101788,0.23722200318998252
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.4914893617021274,-0.49215978974396263,-0.7680991669654533,-0.2566828958392187
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0,2.8281973588591646e-4,-0.21723170940910425,0.23149318593766893
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,-0.4914893617021274,-0.49556332361839794,-0.741879727017098,-0.27233070366342044
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0.2771263262507979,0.31478411286850444,-0.7431285477048234,1.3089833124635208
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,-8.881784197001252e-15,-0.01079095410545079,-0.966618791210294,0.9147930365028608
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.2771263262507979,0.2814372011734048,-0.29143612512934747,0.9109368308197304
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,-8.881784197001252e-15,-0.02648711283218308,-0.8061895208040473,0.7831891409134768
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0.2771263262507979,0.27451919638270333,-0.3040296938548168,0.8922952665272165
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,-8.881784197001252e-15,-0.02663759463875886,-0.7035719077090811,0.6669137339839191
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0.27712632625080147,0.2599973849125909,-0.3758232826337493,0.9059648505454968
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,-5.3290705182007514e-15,-0.01542477432437997,-0.6539725323754151,0.5141868058528831
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0.27712632625080147,0.2835999127982553,-0.32375007796943567,0.9018717430608848
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,-5.3290705182007514e-15,0.00482949056850127,-0.5787941137550652,0.5083976563320027
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0.27712632625080147,0.25134677576898334,-0.36682251067056904,0.8818101824258957
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,-5.3290705182007514e-15,-0.00387220708733285,-0.5898907040080846,0.5199570095541897
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0.2771263262508139,0.2833666720456303,-0.30108739057774625,0.9791087154148808
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-8.881784197001252e-15,-0.00988713840413943,-0.4800513591806552,0.47806992835423745
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0.2771263262508139,0.28971818927950743,-0.20258660983956872,0.7775611212708433
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-8.881784197001252e-15,0.00548008013830364,-0.4542497188450414,0.4459029286713894
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0.2771263262508139,0.28664840549042236,-0.21951432504258045,0.8071920223363618
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,-8.881784197001252e-15,0.00265779726087248,-0.47466238768521263,0.4363914373420726
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0.1632653061224496,0.16594674986205518,-0.4309352909750835,0.6956044032819704
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,4.440892098500626e-16,-0.01241699390187616,-0.4992461646975842,0.4370110442962616
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.1632653061224496,0.15772238073605732,-0.28308662997330303,0.5943514308388969
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,4.440892098500626e-16,-0.01906733440801427,-0.47145693399111865,0.4280458409414239
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0.1632653061224496,0.15101490937923523,-0.27919707626864476,0.5651463966410877
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,4.440892098500626e-16,-0.01731271653379285,-0.48139488570765215,0.42746284024456305
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0.16292134831460725,0.16605348224881572,-0.1866805370115673,0.4987200126262578
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,0,-0.00885970944536619,-0.3900237184933444,0.3817536382001363
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.16292134831460725,0.1761986133568564,-0.15793930815811025,0.49307582946736794
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,0,0.00271288142447287,-0.34259111188106617,0.3582857292810673
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0.16292134831460725,0.16977670851148877,-0.17971656697856175,0.4655549579771961
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,0,0.01040230946447325,-0.3620617137020514,0.36504288836102877
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0.16382978723404218,0.1729567604456427,-0.05154678582113559,0.3562325429740082
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,0,0.00184763314021525,-0.2471476399590779,0.23942597892533957
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.16382978723404218,0.17304504829405634,-0.02686673241031532,0.34204862745826536
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,0,0.003779263826642,-0.2061096410364991,0.2358757724240292
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0.16382978723404218,0.17022519474517372,-0.02650026782308096,0.3372050818350776
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,0,0.00152868069890773,-0.2196816450144585,0.243499722806806
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0.5542526525015754,0.5693678848863102,-0.4879599846707477,1.5797906418544638
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,5.3290705182007514e-15,-0.02456416095947013,-1.1019362866128883,0.9996469016051024
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.5542526525015754,0.5670093572825521,-0.03153958188355009,1.1632866280840517
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,5.3290705182007514e-15,-0.02350858749576247,-0.9189077333204588,0.8086790019662947
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0.5542526525015754,0.5541056342597567,-0.01436373910348156,1.1341939330042825
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,5.3290705182007514e-15,-0.02446152663881387,-0.8104271467421709,0.6863241844483015
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0.5542526525015745,0.515640115494325,-0.07503331498425117,1.1459852473136225
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,1.7763568394002505e-15,0.01305729328368245,-0.5328782002254215,0.5175544927045004
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0.5542526525015745,0.5387531913487862,-0.07355681140432696,1.1345455356150953
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,1.7763568394002505e-15,0.03063511196390614,-0.5491168507443511,0.5260407252364665
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0.5542526525015745,0.5193034726314836,-0.05902554782823065,1.1254885303937143
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,1.7763568394002505e-15,0.01273452478378182,-0.5354377229803458,0.5568862830383354
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0.554252652501626,0.5873216218683822,-0.00938940733719534,1.3044062636114544
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-3.552713678800501e-15,0.01422965847226319,-0.4408775212988957,0.5285485674311764
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0.554252652501626,0.5731374385624177,0.03682336853098443,1.1313207908826255
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-3.552713678800501e-15,0.02426710286541155,-0.4260380684451429,0.5038823718084118
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0.554252652501626,0.5762316005074787,0.05011311121423849,1.1067236340528388
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,-3.552713678800501e-15,0.02197491023045764,-0.41770564916935615,0.5017314513948804
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0.3265306122448983,0.32334539214923314,-0.2053685189276777,0.8825832656193566
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,0,-0.00638233868795452,-0.4975843396084154,0.4838052101200683
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.3265306122448983,0.3176633715807802,-0.10840943814938996,0.7636238371950257
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,0,-0.00888713880108907,-0.477532142127352,0.418219701968651
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0.3265306122448983,0.3091810259901687,-0.1042036242021297,0.7454613707678885
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,0,-0.00635927238659903,-0.45154806668695513,0.4155471735337698
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0.3258426966292136,0.31642224371646965,-0.03963408338203682,0.6590056471501826
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,0,-0.00974040985809618,-0.4625106931406332,0.39994058417997025
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.3258426966292136,0.31737411926864256,-0.0301357096379188,0.6482162353288705
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,0,5.36916608114591e-4,-0.4087093026071249,0.3764111022901738
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0.3258426966292136,0.3171772243458373,-0.01057010986180892,0.6122680128838996
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,0,0.00993201680810634,-0.4279881600910169,0.4091166521306461
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0.32765957446808525,0.32983753105235575,0.1596107713573795,0.4895891041825181
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,0,7.897759804728352e-4,-0.22692341971754015,0.21442548937935685
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.32765957446808525,0.328803127492406,0.1610224068496516,0.47591164048431983
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,0,0.00198443562488652,-0.21195581759885912,0.2110192940287401
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0.32765957446808525,0.32736628009420243,0.15340792744220527,0.4771341269424361
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,0,0.00283899856949321,-0.20939627813638695,0.21539387921048525
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,0.8313789787523804,0.8384528032854414,-0.2039543659635125,1.9188726702684151
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,1.2434497875801752e-14,0.01967460720977139,-1.0197323619980874,0.9407615588376568
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,0.8313789787523804,0.8411904393483113,0.27504568234607274,1.4693905181624995
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,1.2434497875801752e-14,0.02134057923388556,-0.7816732428571362,0.8587187194377082
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,0.8313789787523804,0.8306023800483804,0.23394330607030328,1.4568185098152258
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,1.2434497875801752e-14,0.0158933397148379,-0.6985606348885341,0.8315542984277178
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,0.8313789787523884,0.8320826635377429,0.25386866157763915,1.4762102154104897
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,8.881784197001252e-15,-0.00407813230798848,-0.5386568088613568,0.5623683175810354
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,0.8313789787523884,0.8490925245621161,0.26188735510078887,1.481166472420706
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,8.881784197001252e-15,0.01552059157768784,-0.47732954228902136,0.6046474858838957
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,0.8313789787523884,0.8293394677779777,0.24752640493761316,1.4316738982957693
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,8.881784197001252e-15,0.01155710482862791,-0.46327451943423287,0.56221724570174
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0.8313789787523937,0.808110292255608,0.2045257412368684,1.5123300132585578
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,1.0658141036401504e-14,0.02373355334605952,-0.4246217690916216,0.570070224329661
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0.8313789787523937,0.8061654282386954,0.3202031806526288,1.288514003480076
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,1.0658141036401504e-14,0.00842444675552553,-0.4752409174284239,0.4031121701203708
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0.8313789787523937,0.8122667965849251,0.32609211596435406,1.2976135343243356
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,1.0658141036401504e-14,0.00918444797708394,-0.45344651394078794,0.40782889519861154
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0.48979591836734615,0.4971810540835578,-0.0068956750796376,1.0531696881292931
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,-4.440892098500626e-16,-0.01217941992163914,-0.4296703353738107,0.4505951204335582
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0.48979591836734615,0.4914530367706949,0.07016008823703236,0.9191958544160356
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,-4.440892098500626e-16,-0.01318081458330989,-0.4605011800692873,0.4081111581080073
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0.48979591836734615,0.4860301553958844,0.096386583987388,0.9076735492220952
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,-4.440892098500626e-16,-0.00813559080776308,-0.4773314005492354,0.41819163117980773
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0.4887640449438191,0.4954242351478807,0.14066317024290614,0.8435839653516973
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,-8.881784197001252e-16,0.01663678919513986,-0.38107194745893336,0.4059958597676539
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0.4887640449438191,0.49687856349396714,0.186014617810636,0.7845355157938696
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,-8.881784197001252e-16,0.021556963463684,-0.3580457507141257,0.3944743209242255
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0.4887640449438191,0.4937689569321984,0.1767060947961236,0.7917670700408557
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,-8.881784197001252e-16,0.02823012691236093,-0.3857105049863107,0.4032032227559783
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0.4914893617021274,0.4952296636148098,0.3798195369550623,0.6111507656065969
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,0,8.095534428288183e-4,-0.2290299217029338,0.24183651157979988
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0.4914893617021274,0.49677700847909007,0.3815602046985768,0.6260257220675383
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,0,1.2300566716279233e-4,-0.2340331803999986,0.21165555206482187
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0.4914893617021274,0.4947189376787651,0.37724514479049953,0.625786350052637
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,0,5.468004773209163e-4,-0.2448602656817971,0.2162956668196256
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,4.440892098500626e-15,-0.01471241986431641,-1.0696497284994644,1.0077586165976269
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,-0.2771263262507828,-0.2858530308502687,-1.279212671403608,0.6160755727641694
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,4.440892098500626e-15,-0.00226477710775267,-0.6223652913176518,0.5623392435339523
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,-0.2771263262507828,-0.3038318880972329,-1.148207097118377,0.4793043572407145
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,4.440892098500626e-15,-7.677498211759509e-5,-0.6156324545141241,0.5484559276638752
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,-0.2771263262507828,-0.3067381643424882,-1.0403501472978371,0.4293701295289444
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,2.3092638912203256e-14,0.02803932392080117,-0.6410774390603349,0.6760905690121601
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.2771263262508121,-0.28668462427379093,-0.8708598895154069,0.32438677799619076
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,2.3092638912203256e-14,0.02951417367172047,-0.5978446971225031,0.6430723382042096
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.2771263262508121,-0.2737240129976563,-0.8234212232490654,0.3015395663096204
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,2.3092638912203256e-14,0.00222977483442801,-0.6642115128703047,0.6456747286768105
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,-0.2771263262508121,-0.2902046440633208,-0.8104642030224292,0.3169757871650618
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,8.881784197001252e-15,0.01461006805270127,-0.6470557557197578,0.678107137986668
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-0.2771263262507855,-0.2761037725109615,-0.7705965410337967,0.22844283571111235
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,8.881784197001252e-15,0.01399912181329573,-0.4563470892436092,0.55108928720721
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-0.2771263262507855,-0.25708415281293523,-0.7253684313495805,0.2293498027548373
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,8.881784197001252e-15,0.01317610368405067,-0.482176132061067,0.541593051495292
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,-0.2771263262507855,-0.2577256257182814,-0.7146912663408087,0.24357998487079488
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,0,-0.00254487084037892,-0.549096866752864,0.517822985603159
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.16326530612244872,-0.1628324425420442,-0.621856189153984,0.25658591293815414
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,0,0.00393219936641574,-0.44655665618959234,0.406073755293728
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.16326530612244872,-0.1717751803973444,-0.621229991496052,0.2503982468048959
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,0,0.00155764801351545,-0.4598968215932741,0.39976735681340536
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,-0.16326530612244872,-0.17578201979078978,-0.6273489044803033,0.23505449892759067
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0,-0.01063046718154338,-0.33852038200674706,0.321298333985394
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.16292134831460547,-0.16701215417947352,-0.6565033512297275,0.27037969852440913
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0,-0.00419837599831691,-0.30242522304264946,0.3010858672072311
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.16292134831460547,-0.15698998138469442,-0.5471799622654618,0.21190331013430364
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0,-0.00896631241185099,-0.3132130335957689,0.28262781540154197
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,-0.16292134831460547,-0.1554621523225813,-0.5564388157767257,0.23955783253287083
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0,-0.00305092669265822,-0.2360395900126295,0.19851195174118969
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.16382978723404218,-0.1632095651889246,-0.464762815351584,0.10952922077921882
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0,-0.00331023510009193,-0.21026738699889205,0.18961909312483577
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.16382978723404218,-0.16099302807853572,-0.4158391630514148,0.07910080633115245
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0,-0.00375533211863128,-0.21626043739219983,0.19076304622485557
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,-0.16382978723404218,-0.1558023131310496,-0.4115315566249126,0.07985155100079311
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,-8.881784197001252e-16,-0.02763407400391824,-1.0381291423364944,0.8651464519762613
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,-0.5542526525015994,-0.5315384511683736,-1.4640932930909625,0.4899281527888691
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,-8.881784197001252e-16,-0.01682593511046879,-0.6126746513620098,0.5586939398385854
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,-0.5542526525015994,-0.5474333043578128,-1.3836779393197909,0.29403556203787895
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,-8.881784197001252e-16,-0.02149010431452928,-0.5712971335785584,0.5306653082822818
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,-0.5542526525015994,-0.5451456294281456,-1.2874410997011885,0.23003369413507696
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,1.9539925233402755e-14,-0.00198375748076935,-0.6990709384524372,0.6583437897837179
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.5542526525015923,-0.5711739859894253,-1.1624873374858913,0.10268437764587383
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,1.9539925233402755e-14,0.01214747894949094,-0.649318737449852,0.5991563294453646
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.5542526525015923,-0.5507901161313621,-1.1115370667865545,0.06747337377599123
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,1.9539925233402755e-14,-0.00629664931865768,-0.6247978796957333,0.5894442065689449
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,-0.5542526525015923,-0.5549530407095472,-1.1386758602199682,0.07492567542622458
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,7.105427357601002e-15,0.00116762095111786,-0.6166262443851147,0.5894248615208424
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-0.5542526525015905,-0.539287649593096,-1.0321292743584431,-0.03658175324364302
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,7.105427357601002e-15,0.00344351554235963,-0.4941795350572829,0.4890547854095284
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-0.5542526525015905,-0.5313941268214044,-1.052035345093627,-0.07491004306591867
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,7.105427357601002e-15,0.00401048466721015,-0.5125540618230777,0.4813223739882612
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,-0.5542526525015905,-0.5328602132986131,-1.065769325869514,-0.07415695459061991
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,-8.881784197001252e-16,-0.00417274222848587,-0.5097886787250756,0.4742922958683844
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.3294460641399426,-0.310533771318835,-0.7841710491430405,0.13472797569732176
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,-8.881784197001252e-16,7.988788078523986e-4,-0.4275065031849653,0.4112238329387721
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.3294460641399426,-0.31942163627429676,-0.7650216083467081,0.12100057476972896
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,-8.881784197001252e-16,-0.00105373931182283,-0.403129506908703,0.4158735556995424
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,-0.3294460641399426,-0.32260472012522196,-0.767018894187661,0.087295943403505
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0,-0.00566949034115963,-0.33012677862207107,0.32163957753116323
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.3258426966292145,-0.32047412689614285,-0.7805319087628236,0.14499348929514738
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0,-4.571996134469769e-4,-0.347296004709856,0.3304342263310406
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.3258426966292145,-0.30986102535029336,-0.723847870567025,0.11624121702664332
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0,-0.003088636047615,-0.3545586155128332,0.3275024580304857
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,-0.3258426966292145,-0.30438269681533947,-0.710173741967866,0.12845942748955136
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0,0.00494396981659127,-0.21491503192968425,0.1935075302891211
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.32765957446808525,-0.3304801264736681,-0.6550156461446779,-0.06035913221168787
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0,0.00432411392382008,-0.1978743692802118,0.18075737535339464
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.32765957446808525,-0.32834806250618853,-0.6107572413245392,-0.08182386744927053
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0,0.0036464702837881,-0.19079742021411444,0.17839178621310592
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,-0.32765957446808525,-0.32519016544062723,-0.6151170628120655,-0.06766864906899235
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_opponent,amount_pos_opponent Unadjusted,8.881784197001252e-15,-0.03603213739415984,-1.0647221806784095,0.9630474596251466
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_opponent,amount_neg_opponent Unadjusted,-0.831378978752392,-0.8200345919101941,-1.768276617308457,0.2513468622207596
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_opponent,amount_pos_opponent T1 outcomes,8.881784197001252e-15,-0.00716990043678754,-0.5679030545315762,0.59429372652569
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_opponent,amount_neg_opponent T1 outcomes,-0.831378978752392,-0.8458890732373698,-1.6313749751251014,-0.02467871534840296
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_opponent,amount_pos_opponent Covariates,8.881784197001252e-15,-0.01632788950911398,-0.5513605144014877,0.596799240835006
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_opponent,amount_neg_opponent Covariates,-0.831378978752392,-0.8516563062021224,-1.551104031774572,-0.0781950011252551
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_moderate,amount_pos_moderate Unadjusted,2.8421709430404014e-14,-0.00448262629696446,-0.6629272746540533,0.700016794251222
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_moderate,amount_neg_moderate Unadjusted,-0.8313789787523742,-0.8375694562794505,-1.423908554418419,-0.3284496728300648
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_moderate,amount_pos_moderate T1 outcomes,2.8421709430404014e-14,0.00547057614307413,-0.6023749979932083,0.6295442922055754
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_moderate,amount_neg_moderate T1 outcomes,-0.8313789787523742,-0.8236950111179621,-1.3783605069172118,-0.32802247736480517
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_moderate,amount_pos_moderate Covariates,2.8421709430404014e-14,-0.0187033268192532,-0.6117838958806971,0.5961304184203328
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_moderate,amount_neg_moderate Covariates,-0.8313789787523742,-0.8210718993974968,-1.3792839406908994,-0.3423170100561055
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_proponent,amount_pos_proponent Unadjusted,0,-0.0056290950842605,-0.5912357898179315,0.6403407428450801
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_proponent,amount_neg_proponent Unadjusted,-0.8313789787523582,-0.8318475922226385,-1.304902867451725,-0.3880093196427763
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_proponent,amount_pos_proponent T1 outcomes,0,-0.00354419563579107,-0.5177791116713985,0.5026468972881348
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_proponent,amount_neg_proponent T1 outcomes,-0.8313789787523582,-0.8328258582963594,-1.2753903186302684,-0.3942882520047681
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_pos_proponent,amount_pos_proponent Covariates,0,-0.0023546432775614,-0.5042619218726944,0.5036436192098999
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",amount_neg_proponent,amount_neg_proponent Covariates,-0.8313789787523582,-0.8251250886052958,-1.2412899038157548,-0.3766852874682931
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_opponent,favor_pos_opponent Unadjusted,4.440892098500626e-16,0.00500434416549833,-0.5485282246489152,0.5136157644299627
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_opponent,favor_neg_opponent Unadjusted,-0.48979591836734615,-0.4786216667017056,-0.9677769751595636,-0.01113135933927516
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_opponent,favor_pos_opponent T1 outcomes,4.440892098500626e-16,0.01198224736700272,-0.4098564281799372,0.41097388578224114
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_opponent,favor_neg_opponent T1 outcomes,-0.48979591836734615,-0.4886765840421353,-0.951243442296322,-0.01089104520410319
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_opponent,favor_pos_opponent Covariates,4.440892098500626e-16,0.00779956145425179,-0.38877237246236673,0.396637319832484
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_opponent,favor_neg_opponent Covariates,-0.48979591836734615,-0.4884083610081622,-0.9412838697902904,-0.03787905153878835
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_moderate,favor_pos_moderate Unadjusted,0,0.01017802207015641,-0.329979346235159,0.3801562791384471
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_moderate,favor_neg_moderate Unadjusted,-0.4915730337078648,-0.4986240086216944,-0.9153259604089798,-0.08316439869374975
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_moderate,favor_pos_moderate T1 outcomes,0,0.01186720784772465,-0.30672884959252733,0.3185747234978062
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_moderate,favor_neg_moderate T1 outcomes,-0.4915730337078648,-0.4923132489620235,-0.8811617205744856,-0.10106245988921866
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_moderate,favor_pos_moderate Covariates,0,0.0067210325563365,-0.30600465818334577,0.3027516785104303
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_moderate,favor_neg_moderate Covariates,-0.4915730337078648,-0.50132827451883,-0.8910652490028682,-0.11810836615784504
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_proponent,favor_pos_proponent Unadjusted,0,-0.00372986259115568,-0.2489795192869782,0.22393409192840055
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_proponent,favor_neg_proponent Unadjusted,-0.4914893617021274,-0.4921427158678291,-0.8086749663228646,-0.1897456964006274
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_proponent,favor_pos_proponent T1 outcomes,0,-0.00440808891503177,-0.2209733264705297,0.1991302451031304
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_proponent,favor_neg_proponent T1 outcomes,-0.4914893617021274,-0.49237782579701705,-0.7897148232092859,-0.19552665243523976
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_pos_proponent,favor_pos_proponent Covariates,0,-0.00465493894724633,-0.21426161897203,0.18638313979332832
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",favor_neg_proponent,favor_neg_proponent Covariates,-0.4914893617021274,-0.48939543751303954,-0.773305018802251,-0.21152271816214308

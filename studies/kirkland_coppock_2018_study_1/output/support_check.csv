@@ -1,0 +1,12 @@
+design,workers,amce_outside_bounds,amce_missing,noise_sd_not_positive,max_abs_amce,mean_nonpartisan_male,identical_to_another_model
+Sharp null,1204,0,0,0,0,0,FALSE
+"Observed, pooled",1204,0,0,0,0.3191802459289866,-0.05313841424458865,FALSE
+"Observed, by party",1204,0,0,0,0.3546366236539755,-0.051048048672212604,FALSE
+"Observed, random scale",1204,0,0,0,0.6174268107627201,-0.044737953054243364,FALSE
+"Ex ante, effect = 0.01, partisan ratio = 1",1204,0,0,0,0.009999999999907338,0.009999999999907338,FALSE
+"Ex ante, effect = 0.02, partisan ratio = 1",1204,0,0,0,0.01999999995287661,0.01999999995287661,FALSE
+"Ex ante, effect = 0.03, partisan ratio = 1",1204,0,0,0,0.030000000173365498,0.030000000173365498,FALSE
+"Ex ante, effect = 0.05, partisan ratio = 1",1204,0,0,0,0.050000000018602116,0.050000000018602116,FALSE
+"Ex ante, effect = 0.1, partisan ratio = 1",1204,0,0,0,0.10000000006753754,0.10000000006753754,FALSE
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,0,0,0,0.050000000018602116,0.050000000018602116,FALSE
+"Ex ante, effect = 0.1, partisan ratio = 0.5",1204,0,0,0,0.10000000006753754,0.10000000006753754,FALSE

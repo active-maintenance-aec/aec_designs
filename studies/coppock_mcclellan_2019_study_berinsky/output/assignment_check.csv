@@ -1,0 +1,2 @@
+n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason,n_control,n_rumor,n_rumor_nonpartisan,n_rumor_republican,n_rumor_democrat
+1,2.99486301369863,4,0.44131456950634984,FALSE,0.01,simple,sizes consistent with independent draws,723,662,704,708,707

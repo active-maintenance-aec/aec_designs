@@ -1,0 +1,41 @@
+design,inquiry,estimator,n_sims,bias,sd_estimate,power,coverage,sims
+"Sharp null, shuffled outcomes 1",ATE_direct,IPW,500,-9.920833323886296e-4,0.027621402180692575,0.052,0.948,500
+"Sharp null, shuffled outcomes 1",ATE_direct,IPW Lin,500,-0.0023331253849253005,0.03929079974587871,0.084,0.916,500
+"Sharp null, shuffled outcomes 1",ATE_direct,IPW covariates,500,-0.00033994325800245614,0.028937992817258337,0.06,0.94,500
+"Sharp null, shuffled outcomes 1",ATE_direct,Unweighted DIM,500,0.0031600223559402093,0.026408727441123353,0.054,0.946,500
+"Sharp null, shuffled outcomes 1",ATE_spillover,IPW,500,1.8551879728353568e-4,0.026141323403011146,0.092,0.908,500
+"Sharp null, shuffled outcomes 1",ATE_spillover,IPW Lin,500,-0.0027853050749178437,0.03600056308864248,0.106,0.894,500
+"Sharp null, shuffled outcomes 1",ATE_spillover,IPW covariates,500,-1.5910565237468077e-4,0.027416950394081412,0.072,0.928,500
+"Sharp null, shuffled outcomes 1",ATE_spillover,Unweighted DIM,500,0.006522902724646994,0.024354316299983306,0.088,0.912,500
+"Sharp null, shuffled outcomes 2",ATE_direct,IPW,500,0.0011270587240387736,0.029097052628310707,0.046,0.954,500
+"Sharp null, shuffled outcomes 2",ATE_direct,IPW Lin,500,0.0015968413246527692,0.03795937208642026,0.062,0.938,500
+"Sharp null, shuffled outcomes 2",ATE_direct,IPW covariates,500,3.5161853789917805e-4,0.030601805653793442,0.056,0.944,500
+"Sharp null, shuffled outcomes 2",ATE_direct,Unweighted DIM,500,-1.2936914791255503e-4,0.027531934787117046,0.05,0.95,500
+"Sharp null, shuffled outcomes 2",ATE_spillover,IPW,500,0.001340875802907819,0.025478748295936004,0.068,0.932,500
+"Sharp null, shuffled outcomes 2",ATE_spillover,IPW Lin,500,0.0011032393456010166,0.032692076467025724,0.086,0.914,500
+"Sharp null, shuffled outcomes 2",ATE_spillover,IPW covariates,500,0.0015766679061241862,0.02712077932074708,0.072,0.928,500
+"Sharp null, shuffled outcomes 2",ATE_spillover,Unweighted DIM,500,-2.4472072244649643e-5,0.023000858661789813,0.054,0.946,500
+"Sharp null, shuffled outcomes 3",ATE_direct,IPW,500,-3.3103532694870637e-4,0.028351775568567092,0.048,0.952,500
+"Sharp null, shuffled outcomes 3",ATE_direct,IPW Lin,500,-0.0013526799941841448,0.036923168273570624,0.076,0.924,500
+"Sharp null, shuffled outcomes 3",ATE_direct,IPW covariates,500,-4.939935911152402e-4,0.029532218327248925,0.056,0.944,500
+"Sharp null, shuffled outcomes 3",ATE_direct,Unweighted DIM,500,0.005277082275646027,0.025851398761776317,0.054,0.946,500
+"Sharp null, shuffled outcomes 3",ATE_spillover,IPW,500,-0.0010134026294863609,0.024034254371313884,0.042,0.958,500
+"Sharp null, shuffled outcomes 3",ATE_spillover,IPW Lin,500,-0.002517656175537373,0.030727104000765827,0.056,0.944,500
+"Sharp null, shuffled outcomes 3",ATE_spillover,IPW covariates,500,-0.0011112388362320028,0.02536406483758433,0.054,0.946,500
+"Sharp null, shuffled outcomes 3",ATE_spillover,Unweighted DIM,500,0.007041584206145155,0.020441078316268603,0.028,0.972,500
+"Sharp null, shuffled outcomes 4",ATE_direct,IPW,500,0.001662816143880367,0.027827689733663816,0.036,0.964,500
+"Sharp null, shuffled outcomes 4",ATE_direct,IPW Lin,500,0.003868411825078882,0.0344913521483473,0.064,0.936,500
+"Sharp null, shuffled outcomes 4",ATE_direct,IPW covariates,500,0.0016751068862829036,0.027669634843930084,0.04,0.96,500
+"Sharp null, shuffled outcomes 4",ATE_direct,Unweighted DIM,500,0.005924229072931595,0.025737315058942476,0.044,0.956,500
+"Sharp null, shuffled outcomes 4",ATE_spillover,IPW,500,5.123168311307107e-4,0.025915742961055806,0.062,0.938,500
+"Sharp null, shuffled outcomes 4",ATE_spillover,IPW Lin,500,0.0043489279638542514,0.03130898810411683,0.084,0.916,500
+"Sharp null, shuffled outcomes 4",ATE_spillover,IPW covariates,500,5.15171020211672e-4,0.02551655887197241,0.058,0.942,500
+"Sharp null, shuffled outcomes 4",ATE_spillover,Unweighted DIM,500,0.006686589335594219,0.022421396194082035,0.068,0.932,500
+"Sharp null, shuffled outcomes 5",ATE_direct,IPW,500,5.546951764878097e-4,0.028493387669034847,0.05,0.95,500
+"Sharp null, shuffled outcomes 5",ATE_direct,IPW Lin,500,0.0032597399420425835,0.0374577213563176,0.064,0.936,500
+"Sharp null, shuffled outcomes 5",ATE_direct,IPW covariates,500,0.0011769542007036506,0.028826265145377134,0.056,0.944,500
+"Sharp null, shuffled outcomes 5",ATE_direct,Unweighted DIM,500,0.0014571219802647127,0.027824136200225544,0.05,0.95,500
+"Sharp null, shuffled outcomes 5",ATE_spillover,IPW,500,3.1927994932490515e-4,0.02445798194537739,0.05,0.95,500
+"Sharp null, shuffled outcomes 5",ATE_spillover,IPW Lin,500,0.0031416142498999554,0.03178751845913307,0.072,0.928,500
+"Sharp null, shuffled outcomes 5",ATE_spillover,IPW covariates,500,0.0012361759634384151,0.0246973767344299,0.056,0.944,500
+"Sharp null, shuffled outcomes 5",ATE_spillover,Unweighted DIM,500,0.0016170511746963876,0.022666844540138623,0.052,0.948,500

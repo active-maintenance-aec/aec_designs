@@ -1,0 +1,530 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+13:38:09 young_vs_old done (8 models, 300 sims)
+13:42:49 middle_vs_old done (10 models, 300 sims)
+13:46:51 majority_vs_minority done (8 models, 300 sims)
+13:50:38 w_vs_b done (8 models, 300 sims)
+13:55:38 w_vs_h done (10 models, 300 sims)
+13:59:15 w_vs_a done (8 models, 300 sims)
+14:03:30 a_vs_h done (10 models, 300 sims)
+14:07:11 b_vs_h done (8 models, 300 sims)
+14:11:12 christian_vs_none done (10 models, 300 sims)
+14:15:08 christian_vs_muslim done (8 models, 300 sims)
+14:19:04 muslim_vs_none done (8 models, 300 sims)
+14:23:11 no_experience_vs_some done (8 models, 300 sims)
+14:27:49 biz_vs_prof done (10 models, 300 sims)
+14:31:24 teacher_vs_prof done (8 models, 300 sims)
+14:36:11 farmer_vs_prof done (10 models, 300 sims)
+14:39:32 wc_vs_prof done (8 models, 300 sims)
+14:43:30 c_vs_l done (8 models, 300 sims)
+14:47:20 c_vs_m done (8 models, 300 sims)
+14:51:13 l_vs_m done (8 models, 300 sims)
+14:54:44 r_vs_d done (8 models, 300 sims)
+15:00:26 r_vs_i done (10 models, 300 sims)
+15:05:16 d_vs_i done (8 models, 300 sims)
+[[1]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0483
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0483
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0483
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0483
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0483
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0483
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0483
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0483
+ 9 null    nested              1 0.817         1         0        0   0.5 0.0483
+10 null    nested              1 0.817         1         0        0   0.5 0.0483
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[2]]
+# A tibble: 80 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0489
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0489
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0489
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0489
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0489
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0489
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0489
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0489
+ 9 null    nested              1 0.620         1         0        0   0.5 0.0489
+10 null    nested              1 0.620         1         0        0   0.5 0.0489
+# ℹ 70 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[3]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0648
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0648
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0648
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0648
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0648
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0648
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0648
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0648
+ 9 null    nested              1 0.647         1         0        0   0.5 0.0648
+10 null    nested              1 0.647         1         0        0   0.5 0.0648
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[4]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 9 null    nested              1 0.325         1         0        0   0.5 0.0342
+10 null    nested              1 0.325         1         0        0   0.5 0.0342
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[5]]
+# A tibble: 80 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0204
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0204
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0204
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0204
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0204
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0204
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0204
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0204
+ 9 null    nested              1 0.138         1         0        0   0.5 0.0204
+10 null    nested              1 0.138         1         0        0   0.5 0.0204
+# ℹ 70 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[6]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0412
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0412
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0412
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0412
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0412
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0412
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0412
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0412
+ 9 null    nested              1 0.373         1         0        0   0.5 0.0412
+10 null    nested              1 0.373         1         0        0   0.5 0.0412
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[7]]
+# A tibble: 80 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0470
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0470
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0470
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0470
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0470
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0470
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0470
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0470
+ 9 null    nested              1 0.488         1         0        0   0.5 0.0470
+10 null    nested              1 0.488         1         0        0   0.5 0.0470
+# ℹ 70 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[8]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0297
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0297
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0297
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0297
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0297
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0297
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0297
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0297
+ 9 null    nested              1 0.359         1         0        0   0.5 0.0297
+10 null    nested              1 0.359         1         0        0   0.5 0.0297
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[9]]
+# A tibble: 80 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0342
+ 9 null    nested              1 0.766         1         0        0   0.5 0.0342
+10 null    nested              1 0.766         1         0        0   0.5 0.0342
+# ℹ 70 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[10]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1   0           1         0        0   0.5 0.0306
+ 2 null    indepen…            1   0           1         0        0   0.5 0.0306
+ 3 null    indepen…            1   0           1         0        0   0.5 0.0306
+ 4 null    indepen…            1   0           1         0        0   0.5 0.0306
+ 5 null    indepen…            1   0           1         0        0   0.5 0.0306
+ 6 null    indepen…            1   0           1         0        0   0.5 0.0306
+ 7 null    indepen…            1   0           1         0        0   0.5 0.0306
+ 8 null    indepen…            1   0           1         0        0   0.5 0.0306
+ 9 null    nested              1   0.5         1         0        0   0.5 0.0306
+10 null    nested              1   0.5         1         0        0   0.5 0.0306
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[11]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0261
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0261
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0261
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0261
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0261
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0261
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0261
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0261
+ 9 null    nested              1 0.277         1         0        0   0.5 0.0261
+10 null    nested              1 0.277         1         0        0   0.5 0.0261
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[12]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0588
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0588
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0588
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0588
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0588
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0588
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0588
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0588
+ 9 null    nested              1 0.789         1         0        0   0.5 0.0588
+10 null    nested              1 0.789         1         0        0   0.5 0.0588
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[13]]
+# A tibble: 80 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0309
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0309
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0309
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0309
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0309
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0309
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0309
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0309
+ 9 null    nested              1 0.712         1         0        0   0.5 0.0309
+10 null    nested              1 0.712         1         0        0   0.5 0.0309
+# ℹ 70 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[14]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0327
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0327
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0327
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0327
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0327
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0327
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0327
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0327
+ 9 null    nested              1 0.443         1         0        0   0.5 0.0327
+10 null    nested              1 0.443         1         0        0   0.5 0.0327
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[15]]
+# A tibble: 80 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0220
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0220
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0220
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0220
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0220
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0220
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0220
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0220
+ 9 null    nested              1 0.743         1         0        0   0.5 0.0220
+10 null    nested              1 0.743         1         0        0   0.5 0.0220
+# ℹ 70 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[16]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0450
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0450
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0450
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0450
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0450
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0450
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0450
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0450
+ 9 null    nested              1 0.685         1         0        0   0.5 0.0450
+10 null    nested              1 0.685         1         0        0   0.5 0.0450
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[17]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0911
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0911
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0911
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0911
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0911
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0911
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0911
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0911
+ 9 null    nested              1 0.795         1         0        0   0.5 0.0911
+10 null    nested              1 0.795         1         0        0   0.5 0.0911
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[18]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0706
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0706
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0706
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0706
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0706
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0706
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0706
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0706
+ 9 null    nested              1 0.612         1         0        0   0.5 0.0706
+10 null    nested              1 0.612         1         0        0   0.5 0.0706
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[19]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0810
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0810
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0810
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0810
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0810
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0810
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0810
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0810
+ 9 null    nested              1 0.732         1         0        0   0.5 0.0810
+10 null    nested              1 0.732         1         0        0   0.5 0.0810
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[20]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0419
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0419
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0419
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0419
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0419
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0419
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0419
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0419
+ 9 null    nested              1 0.848         1         0        0   0.5 0.0419
+10 null    nested              1 0.848         1         0        0   0.5 0.0419
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[21]]
+# A tibble: 80 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0379
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0379
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0379
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0379
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0379
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0379
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0379
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0379
+ 9 null    nested              1 0.113         1         0        0   0.5 0.0379
+10 null    nested              1 0.113         1         0        0   0.5 0.0379
+# ℹ 70 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+
+[[22]]
+# A tibble: 64 × 41
+   mu_name model    tau_multiple   icc selection error_cor se_slope    mu    tau
+   <chr>   <chr>           <dbl> <dbl>     <dbl>     <dbl>    <dbl> <dbl>  <dbl>
+ 1 null    indepen…            1 0             1         0        0   0.5 0.0291
+ 2 null    indepen…            1 0             1         0        0   0.5 0.0291
+ 3 null    indepen…            1 0             1         0        0   0.5 0.0291
+ 4 null    indepen…            1 0             1         0        0   0.5 0.0291
+ 5 null    indepen…            1 0             1         0        0   0.5 0.0291
+ 6 null    indepen…            1 0             1         0        0   0.5 0.0291
+ 7 null    indepen…            1 0             1         0        0   0.5 0.0291
+ 8 null    indepen…            1 0             1         0        0   0.5 0.0291
+ 9 null    nested              1 1.000         1         0        0   0.5 0.0291
+10 null    nested              1 1.000         1         0        0   0.5 0.0291
+# ℹ 54 more rows
+# ℹ 32 more variables: tau_label <chr>, design <chr>, inquiry <chr>,
+#   estimator <chr>, term <chr>, n_sims <int>, mean_estimand <dbl>,
+#   mean_estimate <dbl>, bias <dbl>, sd_estimate <dbl>, rmse <dbl>,
+#   power <dbl>, coverage <dbl>, mean_se <dbl>, failed <dbl>,
+#   bootstrap_sims <lgl>, `se(mean_estimand)` <dbl>, `se(mean_estimate)` <dbl>,
+#   `se(bias)` <dbl>, `se(sd_estimate)` <dbl>, `se(rmse)` <dbl>, …
+

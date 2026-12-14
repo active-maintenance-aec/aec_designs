@@ -1,0 +1,4 @@
+n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason,what
+1,0,1,0,TRUE,0.01,complete,sizes equal N * prob within rounding,"original arms, halves"
+1,11.809604043807921,2,0.9972736785207561,FALSE,0.01,simple,sizes consistent with independent draws,"replication arms, equal thirds"
+2,0.02766798418972332,4,9.481171664274783e-5,FALSE,0.01,complete,sizes less dispersed than independent draws,"original question version, thirds within arm"

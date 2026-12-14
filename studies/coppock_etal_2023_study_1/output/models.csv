@@ -1,0 +1,14 @@
+design,family,rho,effect,slope,arm,size
+Sharp null,Sharp null,NA,NA,NA,NA,NA
+"Constant, observed DIM",Constant,NA,NA,NA,NA,NA
+"Copula OLS, rho = 0",Copula OLS,0,NA,NA,NA,NA
+"Copula OLS, rho = 1",Copula OLS,1,NA,NA,NA,NA
+"Forest, rho = 0",Forest,0,NA,NA,NA,NA
+"Forest, rho = 1",Forest,1,NA,NA,NA,NA
+"Ex ante, effect = 0, slope = 0",Ex ante,0,0,0,NA,0
+"Ex ante, misinformation arm, effect = 2, slope = 0",Ex ante,0,2,0,misinformation,2
+"Ex ante, misinformation arm, effect = 4, slope = 0",Ex ante,0,4,0,misinformation,4
+"Ex ante, misinformation arm, effect = 6, slope = 0",Ex ante,0,6,0,misinformation,6
+"Ex ante, factcheck arm, effect = -4, slope = 0",Ex ante,0,-4,0,factcheck,4
+"Ex ante, factcheck arm, effect = -8, slope = 0",Ex ante,0,-8,0,factcheck,8
+"Ex ante, factcheck arm, effect = -12, slope = 0",Ex ante,0,-12,0,factcheck,12

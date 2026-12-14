@@ -1,0 +1,9 @@
+experiment,contrast,method,estimate,std.error
+pooled,control,"REML, covariates",-4.3030506286173065,1.0689507746273723
+pooled,factcheck,"REML, covariates",-10.518621251909822,1.1406301583577794
+pooled,control,"REML, no covariates",-4.1217943252712805,1.1851129544843173
+pooled,factcheck,"REML, no covariates",-10.514251768328235,1.2714053372059861
+pooled,control,"Fixed effects, HC2",-4.542120452083735,0.4210644064851579
+pooled,factcheck,"Fixed effects, HC2",-10.4953237001179,0.42610352481837227
+pooled,control,"Fixed effects, clustered",-4.542120452083211,0.42358545827027694
+pooled,factcheck,"Fixed effects, clustered",-10.49532370011739,0.4333973771444126

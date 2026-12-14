@@ -1,0 +1,41 @@
+design,inquiry,estimator,sims_2000,coverage_2000,bias_2000,sims_500,coverage_500,bias_500
+"Copula OLS, rho = 1",ate_democrat_accuracy,Democrats IPW,2000,0.9705,-3.7776572140633827e-4,500,0.968,-0.00510984938455104
+"Copula OLS, rho = 1",ate_democrat_accuracy,Democrats IPW adjusted,2000,0.9615,-2.2421212264671478e-4,500,0.972,-0.00441580873997453
+"Copula OLS, rho = 1",ate_democrat_direction,Democrats IPW,2000,0.9495,-0.004014853207658738,500,0.954,-0.00803832267433993
+"Copula OLS, rho = 1",ate_democrat_direction,Democrats IPW adjusted,2000,0.9605,-0.00450690863526045,500,0.96,-0.00999538470552343
+"Copula OLS, rho = 1",ate_democrat_extratime,Democrats IPW,2000,0.926,-0.03504440833270881,500,0.914,-0.03216369760518917
+"Copula OLS, rho = 1",ate_democrat_extratime,Democrats IPW adjusted,2000,0.9545,-0.03167426246296098,500,0.944,-0.03016503676453431
+"Copula OLS, rho = 1",ate_democrat_google,Democrats IPW,2000,0.975,-6.611159893695707e-4,500,0.968,0.0010339577027134
+"Copula OLS, rho = 1",ate_democrat_google,Democrats IPW adjusted,2000,0.976,-0.0012731211983300333,500,0.964,0.001622950136418
+"Copula OLS, rho = 1",ate_democrat_lottery,Democrats IPW,2000,0.9675,-0.0018932497667918271,500,0.962,-0.00112747187893546
+"Copula OLS, rho = 1",ate_democrat_lottery,Democrats IPW adjusted,2000,0.9645,-0.003506989134664355,500,0.958,-0.00331298387519199
+"Copula OLS, rho = 1",ate_republican_accuracy,Republicans IPW,2000,0.9355,-0.01643938670228652,500,0.94,-0.00977130227693908
+"Copula OLS, rho = 1",ate_republican_accuracy,Republicans IPW adjusted,2000,0.934,-0.02197302407338365,500,0.942,-0.01665118529327932
+"Copula OLS, rho = 1",ate_republican_direction,Republicans IPW,2000,0.9575,-0.006507461702625647,500,0.964,-0.00281772893654659
+"Copula OLS, rho = 1",ate_republican_direction,Republicans IPW adjusted,2000,0.957,-0.006664885205559917,500,0.954,-0.0011154027085075
+"Copula OLS, rho = 1",ate_republican_extratime,Republicans IPW,2000,0.9725,-0.0063095431427755595,500,0.956,8.783209652825537e-4
+"Copula OLS, rho = 1",ate_republican_extratime,Republicans IPW adjusted,2000,0.961,-0.013736823305709307,500,0.948,-0.00932017216168079
+"Copula OLS, rho = 1",ate_republican_google,Republicans IPW,2000,0.957,-0.009644688174205837,500,0.958,-0.00886220966812619
+"Copula OLS, rho = 1",ate_republican_google,Republicans IPW adjusted,2000,0.956,-0.013896493690093749,500,0.954,-0.01444698213898228
+"Copula OLS, rho = 1",ate_republican_lottery,Republicans IPW,2000,0.9595,-7.414933608010112e-4,500,0.956,7.110157956233339e-4
+"Copula OLS, rho = 1",ate_republican_lottery,Republicans IPW adjusted,2000,0.9615,-6.516231730838823e-4,500,0.95,8.699063092548914e-4
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_accuracy,Democrats IPW,2000,0.9305,-0.026487958492228493,500,0.926,-0.03481636570805273
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_accuracy,Democrats IPW adjusted,2000,0.954,-0.02351791520064647,500,0.952,-0.02626556284664653
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_direction,Democrats IPW,2000,0.924,-0.025627937530173242,500,0.922,-0.02806500813568072
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_direction,Democrats IPW adjusted,2000,0.948,-0.022299009849072647,500,0.962,-0.02480159177960763
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_extratime,Democrats IPW,2000,0.928,-0.03409160285263722,500,0.898,-0.03498120083521195
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_extratime,Democrats IPW adjusted,2000,0.9615,-0.0268266456917182,500,0.932,-0.02957994156037467
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_google,Democrats IPW,2000,0.925,-0.034668904594944296,500,0.906,-0.02985551388644211
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_google,Democrats IPW adjusted,2000,0.9555,-0.027440427190308085,500,0.942,-0.02679073540161592
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_lottery,Democrats IPW,2000,0.9645,1.5592097655264564e-4,500,0.96,1.6096417031950374e-4
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_democrat_lottery,Democrats IPW adjusted,2000,0.966,-3.049624685705101e-5,500,0.956,4.059656878525264e-4
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_accuracy,Republicans IPW,2000,0.9745,-0.003106213421858483,500,0.98,3.699714730133612e-4
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_accuracy,Republicans IPW adjusted,2000,0.971,-0.005729835197501292,500,0.98,-0.00417291910392864
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_direction,Republicans IPW,2000,0.9645,-0.0028138313279013408,500,0.96,-3.330916363397009e-4
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_direction,Republicans IPW adjusted,2000,0.9685,-0.0041418148908264,500,0.976,-0.00356246293574442
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_extratime,Republicans IPW,2000,0.971,-0.005296679108050173,500,0.964,0.00214474536305822
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_extratime,Republicans IPW adjusted,2000,0.97,-0.009004670523003952,500,0.972,4.0093615233941955e-5
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_google,Republicans IPW,2000,0.9605,-0.003978433640632162,500,0.952,-0.00414013099818143
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_google,Republicans IPW adjusted,2000,0.966,-0.00695480160588561,500,0.958,-0.00562103058976838
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_lottery,Republicans IPW,2000,0.9565,1.7500729581152827e-4,500,0.968,8.447247983429847e-4
+"Ex ante, lottery arm, effect = 0.1, slope = 0",ate_republican_lottery,Republicans IPW adjusted,2000,0.96,2.2908809902674358e-4,500,0.968,3.891507980350889e-4

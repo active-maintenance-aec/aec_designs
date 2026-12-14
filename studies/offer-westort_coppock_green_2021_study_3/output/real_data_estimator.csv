@@ -1,0 +1,3 @@
+arm,term,estimate,std.error,conf.low,conf.high,p.value,chosen,prob_best,top_published,top_prob_published,chosen_matches,prob_matches
+adaptive,posterior mean,0.6175916712901484,0.020788489370132703,0.5765848960485799,0.6577971622470433,NA,154,0.33833,154,0.33828,TRUE,TRUE
+static,posterior mean,0.6143502667843267,0.03832752048301939,0.537418010205188,0.6875375088558359,NA,70,0.194,70,0.19398,TRUE,TRUE

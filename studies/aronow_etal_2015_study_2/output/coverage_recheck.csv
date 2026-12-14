@@ -1,0 +1,31 @@
+design,inquiry,estimator,n_sims,bias,sd_estimate,power,coverage
+"Constant, observed DIM",cnn,cnn DIM,2000,-7.169400363341343e-4,0.07179715651185793,1,0.955
+"Constant, observed DIM",cnn,cnn Lin,2000,-8.527516560996595e-4,0.06568718482418447,1,0.949
+"Constant, observed DIM",muslim_teachers,muslim_teachers DIM,2000,-3.7194590073791773e-4,0.057329800070001914,0.504,0.948
+"Constant, observed DIM",muslim_teachers,muslim_teachers Lin,2000,-2.524323219676824e-4,0.05555775592102867,0.545,0.947
+"Constant, observed DIM",nuclear_power,nuclear_power DIM,2000,9.8619005491595e-4,0.06139693808905224,1,0.951
+"Constant, observed DIM",nuclear_power,nuclear_power Lin,2000,7.994271072998868e-4,0.05928166645675885,1,0.9535
+"Constant, observed DIM",public_transportation,public_transportation DIM,2000,-9.264386052448227e-4,0.0509945847910671,1,0.949
+"Constant, observed DIM",public_transportation,public_transportation Lin,2000,-2.158388627450491e-4,0.04867141460636185,1,0.944
+"Constant, observed DIM",spanish_speaking,spanish_speaking DIM,2000,1.953700278157817e-4,0.05497388096554306,0.247,0.9515
+"Constant, observed DIM",spanish_speaking,spanish_speaking Lin,2000,1.2818447422699816e-4,0.05340231209226419,0.268,0.9495
+"Ex ante, withholding = 0.05",cnn,cnn DIM,2000,9.800583416672986e-4,0.075007005452727,1,0.954
+"Ex ante, withholding = 0.05",cnn,cnn Lin,2000,0.0012567995261359073,0.06437746543255354,1,0.945
+"Ex ante, withholding = 0.05",muslim_teachers,muslim_teachers DIM,2000,0.0016468362859383093,0.05226588122783961,0.726,0.961
+"Ex ante, withholding = 0.05",muslim_teachers,muslim_teachers Lin,2000,0.0014680013465819914,0.051507332897306746,0.7655,0.954
+"Ex ante, withholding = 0.05",nuclear_power,nuclear_power DIM,2000,7.755615009827953e-4,0.05877629359364762,1,0.9525
+"Ex ante, withholding = 0.05",nuclear_power,nuclear_power Lin,2000,8.215906877434485e-4,0.05702053506401754,1,0.944
+"Ex ante, withholding = 0.05",public_transportation,public_transportation DIM,2000,-4.2130990238121893e-4,0.051044536530998746,1,0.9555
+"Ex ante, withholding = 0.05",public_transportation,public_transportation Lin,2000,-8.586802267643316e-4,0.048008643388823304,1,0.947
+"Ex ante, withholding = 0.05",spanish_speaking,spanish_speaking DIM,2000,2.4507333393667356e-4,0.055069294930870476,0.634,0.954
+"Ex ante, withholding = 0.05",spanish_speaking,spanish_speaking Lin,2000,2.781432521375055e-4,0.05268088407977599,0.6775,0.947
+"Forest, rho = 1",cnn,cnn DIM,2000,-0.0018018864788533057,0.0746516474294892,0.9995,0.9465
+"Forest, rho = 1",cnn,cnn Lin,2000,-0.001960238217200542,0.06648909572661853,1,0.949
+"Forest, rho = 1",muslim_teachers,muslim_teachers DIM,2000,-0.001179282774310405,0.05606591443303822,0.547,0.9555
+"Forest, rho = 1",muslim_teachers,muslim_teachers Lin,2000,-0.0012097233662972276,0.05425189453804779,0.568,0.957
+"Forest, rho = 1",nuclear_power,nuclear_power DIM,2000,-5.873226591767968e-4,0.06267340929009663,1,0.9525
+"Forest, rho = 1",nuclear_power,nuclear_power Lin,2000,-7.351363279509081e-4,0.06058628980026724,1,0.948
+"Forest, rho = 1",public_transportation,public_transportation DIM,2000,-6.389407129965172e-4,0.05297644116624812,1,0.9525
+"Forest, rho = 1",public_transportation,public_transportation Lin,2000,-1.5312377227489238e-4,0.05096233945013928,1,0.9425
+"Forest, rho = 1",spanish_speaking,spanish_speaking DIM,2000,-0.0011602417893574132,0.0555915186861952,0.31,0.9535
+"Forest, rho = 1",spanish_speaking,spanish_speaking Lin,2000,-0.0013631180048737604,0.054341794284400356,0.322,0.953

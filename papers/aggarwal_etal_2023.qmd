@@ -1,0 +1,137 @@
+---
+title: "Aggarwal et al. (2023)"
+subtitle: "A 2 million-person, campaign-wide field experiment shows how digital advertising affects voter turnout. *Nature Human Behaviour* 7, 332–341."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/aggarwal_etal_2023.html)
+
+```{r}
+source("R/site.R")
+study <- "aggarwal_etal_2023_study_1"
+output <- file.path("studies", study, "output")
+check <- read_csv(file.path(output, "real_data_check.csv"), show_col_types = FALSE)
+diagnosands <- read_csv(file.path(output, "diagnosands.csv"), show_col_types = FALSE)
+variations <- read_csv(file.path(output, "variations.csv"), show_col_types = FALSE)
+counts <- read_csv(file.path(output, "counts.csv"), show_col_types = FALSE)
+pick <- \(d, est, a = NULL, k = NULL) d |> filter(estimator == est, if (is.null(a)) TRUE else near(ate, a), if (is.null(k)) TRUE else near(dic, k))
+range_text <- \(x, digits = 2) if (round(min(x), digits) == round(max(x), digits)) format(round(min(x), digits), nsmall = digits) else str_c(format(round(min(x), digits), nsmall = digits), " to ", format(round(max(x), digits), nsmall = digits))
+grid <- diagnosands |> filter(!str_starts(design, "Ex post"))
+ate_row <- check |> filter(covariate == "ATE")
+```
+
+```{r}
+mde <-
+  variations |>
+  filter(is.na(holdout), estimator %in% c("IPW", "IPW DIC")) |>
+  transmute(
+    n = n_scale,
+    inquiry = inquiry,
+    estimand = if_else(inquiry == "ATE", "Average effect (ATE)", "Difference in CATEs (DIC)"),
+    mde = 2.8 * 100 * sd_estimate
+  )
+voters <- sum(counts$n)
+mde_at <- \(kind, size) mde$mde[mde$inquiry == kind & near(mde$n, size)]
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+voters_for <- \(kind, effect) signif(voters * mean((mde$mde * sqrt(mde$n))[mde$inquiry == kind])^2 / effect^2, 2)
+# Normal-approximation power of a two-sided 0.05 test for a true effect, from the SD of the estimates (points).
+power_at <- \(effect, sd_points) pnorm(abs(effect) / sd_points - qnorm(0.975))
+# Simulated power with the holdout as run, by multiple of the analysis set.
+sim_power <- \(est, s) sprintf("%.2f", variations$power[variations$estimator == est & is.na(variations$holdout) & near(variations$n_scale, s)])
+spread_power <- \(est) sprintf("%.2f", variations$power[variations$estimator == est & !is.na(variations$holdout) & near(variations$holdout, 0.144) & near(variations$n_scale, 1)])
+```
+
+**Abstract.** Aggarwal et al. (2023) withheld Acronym's 2020 digital advertising campaign from a random holdout of registered voters in Arizona, Michigan, North Carolina, Pennsylvania, and Wisconsin and measured turnout in an analysis set of `r format(voters, big.mark = ",")` of them. The declaration formalizes the overlapping holdout draws as simple random assignment within 18 strata at unequal probabilities, with the paper's inverse-probability-weighted regression as the answer strategy, and on counts it reproduces all `r nrow(check)` of the paper's unadjusted estimates. The diagnosis finds the weighted estimator unbiased with intervals that cover, the paper's equivalence test with a bit better than even odds of declaring a zero effect inside its bounds, and the unweighted difference in means biased by more than twice the equivalence bound. The redesign varies the holdout and the number of voters: spreading the same 14 percent holdout evenly raises the equivalence test's power from `r sim_power("Equivalence test", 1)` to `r spread_power("Equivalence test")`, because the unequal weights as run cost precision. The lesson for the next experiment is that the paper's headline heterogeneity is the demanding estimand: with the holdout as run, no simulated size detects a difference in CATEs of 0.7 points with power 0.8 (`r sim_power("IPW DIC", 2)` at twice the voters).
+
+## Study 1: Acronym's 2020 advertising holdout
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design is declared on counts, not on voters. The outcome is binary and every estimator the design diagnoses is a weighted regression on the arm alone, so its estimate and HC2 standard error depend only on how many voters in each stratum, subgroup, and arm did and did not vote. The 1,999,282 voters collapse to `r format(nrow(counts), big.mark = ",")` cells (`data.R`), and a simulation draws binomial counts per cell rather than two million labels. The paper's estimator on counts is `counts_estimator.R`.
+
+- **Model.** The 1,999,282 registered voters in Arizona, Michigan, North Carolina, Pennsylvania, and Wisconsin who met Acronym's targeting criteria and the archival subset's (the analysis set; 287,735 in the holdout). The outcome is turnout in 2020 from the TargetSmart voter file; voting early and in person are not declared. Each voter's control outcome is the observed one. The treatment effect varies by modelled Trump support: in the four buckets from 30 to 40 up to 60 to 70 it is `ate + dic * c`, with c from -1/2 to 1/2 in equal steps, and it stays on the binary support by moving a share of the voters who can move (non-voters for a positive effect, voters for a negative one). The ex post model takes the four observed bucket CATEs as the effects instead.
+- **Inquiry.** The average effect of the advertising program on turnout in the analysis set (ATE), and the difference between the CATE among voters with Trump support of 60 to 70 and the CATE among those at 30 to 40 (DIC), the paper's headline heterogeneity.
+- **Data strategy.** The holdout was drawn from all 31,146,729 eligible voters by six fixed-size random draws (`ORDER BY RANDOM() LIMIT`): 700,000 from everyone, then extra draws among 18 to 24 year olds, 25 to 34 year olds, Black voters, Latinx voters, and women. The overlapping draws give the 18 strata (gender by race by age) different holdout probabilities, from `r range_text(1 - range(counts |> summarize(p = sum(n[condition == "treat"]) / sum(n), .by = strata) |> pull(p)))`. The analysis set was cut from the assigned population afterwards on pre-treatment criteria, so the number of holdout voters within each stratum is not fixed: the declared assignment is simple random assignment within stratum at the realized share.
+- **Answer strategy.** The paper's unadjusted estimator: OLS of turnout on the arm with inverse-probability weights (the inverse of the realized share of the unit's arm in its stratum, computed on the whole analysis set and kept fixed for subgroups) and HC2 standard errors. For the ATE, also the paper's equivalence test (two one-sided tests against plus or minus one third of a percentage point, equivalently the 90 percent interval lying inside the bounds) and an unweighted difference in means for comparison. For the DIC, the paper's saturated regression of turnout on the arm by bucket, which equals the difference of the two bucket regressions with the variances added. The paper's two covariate-adjusted specifications (its pre-analysis plan's covariates, and the full vote history with party) use continuous scores and are not declared.
+
+#### The real data
+
+The counts estimator reproduces all `r nrow(check)` of the paper's unadjusted estimates (the ATE and 18 CATEs in Supplementary Table 1) against `lm_robust` refits on the 1,999,282 rows: largest gap `r format(max(check$estimate_gap), digits = 2)` in an estimate and `r format(max(check$se_gap), digits = 2)` in a standard error, and every one matches the table at its printed precision. Removing the leverage correction from the HC2 sum fails this check. The unadjusted ATE is `r round(100 * ate_row$estimate, 2)` points (SE `r round(100 * ate_row$std.error, 2)`). The text quotes the adjusted ATE, -0.06 points with SE 0.12, so the declared estimator is about 13 percent less precise than the one the text reports.
+
+```{r}
+check |> transmute(Covariate = covariate, Level = level, Estimate = round(estimate, 4), SE = round(std.error, 4), `Counts gap` = signif(pmax(estimate_gap, se_gap), 2)) |> knitr::kable()
+```
+
+### Diagnosis
+
+The model grid crosses the ATE (minus, zero, and plus the paper's equivalence bound of one third of a point) with the DIC (0, -0.35, -0.7, and -1.4 points; the published unadjusted estimate is -0.7), plus the ex post model. 1,000 simulations each.
+
+```{r}
+diagnosands |>
+  mutate(Model = if_else(str_starts(design, "Ex post"), "Ex post", str_c("ATE ", round(100 * ate, 2), ", DIC ", round(100 * dic, 2))), across(c(mean_estimand, bias, sd_estimate), \(x) round(100 * x, 3)), across(c(power, coverage), \(x) round(x, 2))) |>
+  select(Model, Inquiry = inquiry, Estimator = estimator, `Estimand (points)` = mean_estimand, `Bias (points)` = bias, `SD (points)` = sd_estimate, Power = power, Coverage = coverage) |>
+  knitr::kable()
+```
+
+- **The ATE.** The IPW estimator is unbiased under every model, with coverage `r range_text(pick(diagnosands, "IPW")$coverage)` and size `r range_text(pick(grid, "IPW", 0)$power)` when the ATE is zero. The paper's equivalence bound (plus or minus a third of a point) serves here as a stand-in effect size, not an estimate of the true effect. At that size its power is `r range_text(pick(grid, "IPW", 1/300)$power)` in one direction and `r range_text(pick(grid, "IPW", -1/300)$power)` in the other.
+- **The equivalence test.** When the true ATE is zero, the test declares the effect inside plus or minus a third of a point `r range_text(pick(grid, "Equivalence test", 0)$power)` of the time; when the true ATE sits on a bound, it does so `r range_text(pick(grid, "Equivalence test", 1/300)$power)` and `r range_text(pick(grid, "Equivalence test", -1/300)$power)` of the time, at or below its 0.05 size. The paper's null was declared with a design that had a bit better than even odds of declaring one. The adjusted estimator's smaller standard error would raise those odds; that specification is not declared here.
+- **The difference in CATEs.** Power at the published -0.7 points is `r range_text(pick(grid, "IPW DIC", k = -0.007)$power)`, and at twice that `r range_text(pick(grid, "IPW DIC", k = -0.014)$power)`, with size `r range_text(pick(grid, "IPW DIC", k = 0)$power)` and coverage `r range_text(pick(diagnosands, "IPW DIC")$coverage)`. The published p-value of 0.053 is what a design with about even odds produces.
+- **Ignoring the unequal probabilities.** The unweighted difference in means is biased by `r range_text(100 * pick(diagnosands, "Unweighted DIM")$bias)` points (more than twice the equivalence bound) and rejects the null in nearly every simulation under every model. The holdout draws heavily on the young, Black, and Latinx strata, and among them on strata that vote at 28 to 51 percent (Black voters of every age, young Latinx men), while the strata it draws least from (older voters who are neither Black nor Latinx) vote at 59 to 63 percent. The holdout's turnout is lower than the treated group's whether or not the ads did anything.
+
+
+### Redesign
+
+The campaign chose how many voters to withhold and how unevenly. The figure varies the holdout (as run, about 14 percent overall with stratum shares far from equal; one probability of 0.144 for everyone, the same total; 0.25; 0.5) and the number of voters (half, as run, double), under an ATE of zero and the published DIC.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power of the equivalence test to declare a zero ATE inside plus or minus a third of a point, and of the DIC test at the published -0.7 points, by the number of voters (a multiple of the analysis set) and the holdout. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  variations |>
+  filter(estimator %in% c("Equivalence test", "IPW DIC")) |>
+  mutate(holdout = if_else(is.na(holdout), "As run (14%, unequal)", str_c(round(100 * holdout), "%, equal")), panel = if_else(estimator == "IPW DIC", "Difference in CATEs at -0.7 points", "Equivalence test at ATE 0"))
+ggplot(gg_df, aes(n_scale, power, colour = holdout)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted") +
+  geom_line() +
+  geom_point() +
+  ggrepel::geom_text_repel(data = gg_df |> filter(n_scale == max(n_scale)), aes(label = holdout), hjust = 0, nudge_x = 0.1, direction = "y", size = 3, segment.colour = NA) +
+  facet_wrap(~panel) +
+  scale_x_continuous(trans = "log2", breaks = c(0.5, 1, 2), labels = c("0.5x", "1x", "2x"), expand = expansion(mult = c(0.05, 0.6))) +
+  coord_cartesian(ylim = c(0, 1)) +
+  labs(x = "Voters (multiple of the analysis set)", y = "Power") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+```{r}
+#| results: asis
+v <- \(est, h, s) variations |> filter(estimator == est, if (is.na(h)) is.na(holdout) else near(holdout, h), near(n_scale, s)) |> pull(power) |> round(2) |> format(nsmall = 2)
+cat(str_glue("Spreading the same 14 percent holdout evenly across voters moves the equivalence test's power from {v('Equivalence test', NA, 1)} to {v('Equivalence test', 0.144, 1)} and the DIC test's from {v('IPW DIC', NA, 1)} to {v('IPW DIC', 0.144, 1)}: unequal weights cost precision. A 50 percent holdout of the same voters gives {v('Equivalence test', 0.5, 1)} and {v('IPW DIC', 0.5, 1)}; doubling the voters at the holdout as run gives {v('Equivalence test', NA, 2)} and {v('IPW DIC', NA, 2)}. A campaign withholds ads from the holdout, so its size is a cost in persuasion as well as a gain in precision; the oversampling was for the subgroup CATEs (young, Black, and Latinx voters), which this figure does not show."))
+```
+
+### Lessons for the next experiment
+
+The advertising holdout says how large the next one has to be, and the answer depends on the estimand. With the analysis set as run (`r format(voters, big.mark = ",")` voters) and the holdout as run, a test of the average effect on turnout detects `r sprintf("%.2f", mde_at("ATE", 1))` points with power 0.8, and a test of the difference in CATEs detects `r sprintf("%.2f", mde_at("DIC", 1))` points, `r sprintf("%.1f", mde_at("DIC", 1) / mde_at("ATE", 1))` times as large. The variations hold the average effect at zero, so they place no sample size for detecting an average effect of a third of a point. That size is the paper's equivalence bound, used here as a stand-in effect size, not an estimate of the true effect; the figure of `r scales::label_comma()(voters_for("ATE", 1/3))` voters comes from the normal approximation alone, with no simulation at that size. They do place one for the paper's own equivalence test at a zero effect, whose simulated power is `r sim_power("Equivalence test", 1)` as run and first passes 0.8 at twice the voters (`r sim_power("Equivalence test", 2)`). No simulated size up to 4,000,000 voters detects a difference in CATEs of 0.7 points, the paper's estimate, with power 0.8: simulated power is `r sim_power("IPW DIC", 1)` as run and `r sim_power("IPW DIC", 2)` at twice the voters, the largest simulated (4,000,000 voters). The normal approximation crosses 0.8 near `r scales::label_comma()(voters_for("DIC", 0.7))` voters, beyond every simulated size.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in percentage points of turnout, by the number of voters (a multiple of the analysis set, log scale), with the holdout as run. One line per inquiry: the ATE and the difference in CATEs. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 1, x_label = "Voters (multiple of the analysis set)", y_label = "Minimum detectable effect (turnout, points)")
+```
+
+```{r}
+ipw_bound <- grid |> filter(estimator == "IPW", near(abs(ate), 1 / 300))
+dic_power <- variations |> filter(estimator == "IPW DIC", is.na(holdout), near(n_scale, 2))
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), for the weighted estimator and the weighted difference in CATEs under the one model the variations hold fixed (an ATE of zero and the published DIC), so there is nothing to average over. The simulated power agrees. At twice the voters the DIC's minimum detectable effect is `r sprintf("%.2f", mde_at("DIC", 2))` points, just above the published 0.7, and the simulated power at 0.7 is `r sprintf("%.2f", dic_power$power)` against `r sprintf("%.2f", power_at(0.7, 100 * dic_power$sd_estimate))` from the standard deviation. For the ATE, the weighted estimator's simulated power at a true effect of a third of a point is `r range_text(ipw_bound$power)` across the grid, against `r sprintf("%.2f", power_at(1 / 3, 100 * mean(ipw_bound$sd_estimate)))` from the standard deviation, below 0.8 because that stand-in size, the paper's equivalence bound, is below the minimum detectable effect of `r sprintf("%.2f", mde_at("ATE", 1))` points. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+### Source files
+
+`studies/aggarwal_etal_2023_study_1/`: `data.R` (the counts), `counts_estimator.R`, `real_data_check.R`, `design.R`, `diagnose.R`, `variations.R`. Known issues: the analysis data are the maintained reproduction's deposit (`active_maintenance/aggarwal_etal_2023/original/aggregated_analysis_set.rds`); the covariate-adjusted specifications and the early and in-person turnout outcomes are not declared.

@@ -1,0 +1,821 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+There were 50 or more warnings (use warnings() to see the first 50)
+# A tibble: 20 × 8
+   estimator                inquiry                  published_estimate
+   <chr>                    <chr>                                 <dbl>
+ 1 Democrats IPW            ate_democrat_lottery                0.0710 
+ 2 Democrats IPW            ate_democrat_accuracy               0.0610 
+ 3 Democrats IPW            ate_democrat_google                 0.0544 
+ 4 Democrats IPW            ate_democrat_direction              0.0328 
+ 5 Democrats IPW            ate_democrat_extratime             -0.00949
+ 6 Republicans IPW          ate_republican_lottery              0.0413 
+ 7 Republicans IPW          ate_republican_accuracy            -0.0530 
+ 8 Republicans IPW          ate_republican_google              -0.0372 
+ 9 Republicans IPW          ate_republican_direction           -0.0515 
+10 Republicans IPW          ate_republican_extratime           -0.0587 
+11 Democrats IPW adjusted   ate_democrat_lottery                0.0534 
+12 Democrats IPW adjusted   ate_democrat_accuracy               0.0420 
+13 Democrats IPW adjusted   ate_democrat_google                 0.0498 
+14 Democrats IPW adjusted   ate_democrat_direction              0.0134 
+15 Democrats IPW adjusted   ate_democrat_extratime             -0.0408 
+16 Republicans IPW adjusted ate_republican_lottery              0.0387 
+17 Republicans IPW adjusted ate_republican_accuracy            -0.0819 
+18 Republicans IPW adjusted ate_republican_google              -0.0709 
+19 Republicans IPW adjusted ate_republican_direction           -0.0398 
+20 Republicans IPW adjusted ate_republican_extratime           -0.0491 
+   declared_estimate published_se declared_se declared_df reproduces
+               <dbl>        <dbl>       <dbl>       <dbl> <lgl>     
+ 1           0.0710        0.0259      0.0259      192.   TRUE      
+ 2           0.0610        0.0249      0.0249      426.   TRUE      
+ 3           0.0544        0.0334      0.0334       90.7  TRUE      
+ 4           0.0328        0.0293      0.0293      136.   TRUE      
+ 5          -0.00949       0.133       0.133         4.49 TRUE      
+ 6           0.0413        0.0167      0.0167      477.   TRUE      
+ 7          -0.0530        0.0501      0.0501       10.3  TRUE      
+ 8          -0.0372        0.0592      0.0592        7.25 TRUE      
+ 9          -0.0515        0.0518      0.0518        8.04 TRUE      
+10          -0.0587        0.0814      0.0814        6.60 TRUE      
+11           0.0534        0.0249      0.0249      188.   TRUE      
+12           0.0420        0.0249      0.0249      340.   TRUE      
+13           0.0498        0.0359      0.0359       89.6  TRUE      
+14           0.0134        0.0262      0.0262      150.   TRUE      
+15          -0.0408        0.112       0.112         4.54 TRUE      
+16           0.0387        0.0172      0.0172      353.   TRUE      
+17          -0.0819        0.0479      0.0479       11.9  TRUE      
+18          -0.0709        0.0516      0.0516        9.31 TRUE      
+19          -0.0398        0.0400      0.0400        8.79 TRUE      
+20          -0.0491        0.0926      0.0926        6.94 TRUE      
+# A tibble: 2 × 3
+  pid        max_abs_difference mean_abs_difference
+  <chr>                   <dbl>               <dbl>
+1 democrat               0.0549             0.00733
+2 republican             0.0406             0.00609
+# A tibble: 11 × 2
+   design                                         off_support
+   <chr>                                                <int>
+ 1 Sharp null                                               0
+ 2 Constant, observed DIM                                   0
+ 3 Copula OLS, rho = 0                                      0
+ 4 Copula OLS, rho = 1                                      0
+ 5 Forest, rho = 0                                          0
+ 6 Forest, rho = 1                                          0
+ 7 Ex ante, effect = 0, slope = 0                           0
+ 8 Ex ante, effect = 0.05, slope = 0                        0
+ 9 Ex ante, effect = 0.1, slope = 0                         0
+10 Ex ante, lottery arm, effect = 0.05, slope = 0           0
+11 Ex ante, lottery arm, effect = 0.1, slope = 0            0
+# A tibble: 36 × 9
+   model             arm   party n_observed observed_sd imputed_sd observed_mean
+   <chr>             <chr> <chr>      <int>       <dbl>      <dbl>         <dbl>
+ 1 Copula OLS, rho … cont… demo…        293       0.886      0.823         1.51 
+ 2 Copula OLS, rho … cont… repu…        493       0.733      0.842         1.18 
+ 3 Copula OLS, rho … lott… demo…        339       0.904      0.871         1.66 
+ 4 Copula OLS, rho … lott… repu…        552       0.838      0.886         1.30 
+ 5 Copula OLS, rho … accu… demo…        319       0.858      0.902         1.63 
+ 6 Copula OLS, rho … accu… repu…         60       0.775      0.839         1.1  
+ 7 Copula OLS, rho … goog… demo…        148       0.850      0.836         1.57 
+ 8 Copula OLS, rho … goog… repu…         35       0.822      0.822         0.971
+ 9 Copula OLS, rho … dire… demo…        260       0.869      0.882         1.57 
+10 Copula OLS, rho … dire… repu…         81       0.816      0.898         1.10 
+11 Copula OLS, rho … extr… demo…         40       1.06       0.816         1.27 
+12 Copula OLS, rho … extr… repu…         37       0.913      0.827         1    
+13 Forest, rho = 0   cont… demo…        293       0.886      0.794         1.51 
+14 Forest, rho = 0   cont… repu…        493       0.733      0.824         1.18 
+15 Forest, rho = 0   lott… demo…        339       0.904      0.874         1.66 
+16 Forest, rho = 0   lott… repu…        552       0.838      0.861         1.30 
+17 Forest, rho = 0   accu… demo…        319       0.858      0.857         1.63 
+18 Forest, rho = 0   accu… repu…         60       0.775      0.865         1.1  
+19 Forest, rho = 0   goog… demo…        148       0.850      0.829         1.57 
+20 Forest, rho = 0   goog… repu…         35       0.822      0.854         0.971
+21 Forest, rho = 0   dire… demo…        260       0.869      0.845         1.57 
+22 Forest, rho = 0   dire… repu…         81       0.816      0.834         1.10 
+23 Forest, rho = 0   extr… demo…         40       1.06       0.824         1.27 
+24 Forest, rho = 0   extr… repu…         37       0.913      0.799         1    
+25 Constant, observ… cont… demo…        293       0.886      0.846         1.51 
+26 Constant, observ… cont… repu…        493       0.733      0.829         1.18 
+27 Constant, observ… lott… demo…        339       0.904      0.862         1.66 
+28 Constant, observ… lott… repu…        552       0.838      0.842         1.30 
+29 Constant, observ… accu… demo…        319       0.858      0.900         1.63 
+30 Constant, observ… accu… repu…         60       0.775      0.912         1.1  
+31 Constant, observ… goog… demo…        148       0.850      0.838         1.57 
+32 Constant, observ… goog… repu…         35       0.822      0.822         0.971
+33 Constant, observ… dire… demo…        260       0.869      0.892         1.57 
+34 Constant, observ… dire… repu…         81       0.816      0.856         1.10 
+35 Constant, observ… extr… demo…         40       1.06       0.836         1.27 
+36 Constant, observ… extr… repu…         37       0.913      0.824         1    
+# ℹ 2 more variables: imputed_mean <dbl>, sd_ratio <dbl>
+2026-12-13 08:02:30.113992 Sharp null
+2026-12-13 08:10:33.065153 Constant, observed DIM
+2026-12-13 08:18:34.157411 Copula OLS, rho = 0
+2026-12-13 08:26:34.271294 Copula OLS, rho = 1
+2026-12-13 08:34:32.601782 Forest, rho = 0
+2026-12-13 08:42:27.591512 Forest, rho = 1
+2026-12-13 08:50:22.005538 Ex ante, effect = 0, slope = 0
+2026-12-13 08:58:18.394728 Ex ante, effect = 0.05, slope = 0
+2026-12-13 09:06:13.433573 Ex ante, effect = 0.1, slope = 0
+2026-12-13 09:14:06.955179 Ex ante, lottery arm, effect = 0.05, slope = 0
+2026-12-13 09:22:08.003248 Ex ante, lottery arm, effect = 0.1, slope = 0
+# A tibble: 220 × 13
+    design                                         inquiry                 
+    <chr>                                          <chr>                   
+  1 Sharp null                                     ate_democrat_accuracy   
+  2 Sharp null                                     ate_democrat_accuracy   
+  3 Sharp null                                     ate_democrat_direction  
+  4 Sharp null                                     ate_democrat_direction  
+  5 Sharp null                                     ate_democrat_extratime  
+  6 Sharp null                                     ate_democrat_extratime  
+  7 Sharp null                                     ate_democrat_google     
+  8 Sharp null                                     ate_democrat_google     
+  9 Sharp null                                     ate_democrat_lottery    
+ 10 Sharp null                                     ate_democrat_lottery    
+ 11 Sharp null                                     ate_republican_accuracy 
+ 12 Sharp null                                     ate_republican_accuracy 
+ 13 Sharp null                                     ate_republican_direction
+ 14 Sharp null                                     ate_republican_direction
+ 15 Sharp null                                     ate_republican_extratime
+ 16 Sharp null                                     ate_republican_extratime
+ 17 Sharp null                                     ate_republican_google   
+ 18 Sharp null                                     ate_republican_google   
+ 19 Sharp null                                     ate_republican_lottery  
+ 20 Sharp null                                     ate_republican_lottery  
+ 21 Constant, observed DIM                         ate_democrat_accuracy   
+ 22 Constant, observed DIM                         ate_democrat_accuracy   
+ 23 Constant, observed DIM                         ate_democrat_direction  
+ 24 Constant, observed DIM                         ate_democrat_direction  
+ 25 Constant, observed DIM                         ate_democrat_extratime  
+ 26 Constant, observed DIM                         ate_democrat_extratime  
+ 27 Constant, observed DIM                         ate_democrat_google     
+ 28 Constant, observed DIM                         ate_democrat_google     
+ 29 Constant, observed DIM                         ate_democrat_lottery    
+ 30 Constant, observed DIM                         ate_democrat_lottery    
+ 31 Constant, observed DIM                         ate_republican_accuracy 
+ 32 Constant, observed DIM                         ate_republican_accuracy 
+ 33 Constant, observed DIM                         ate_republican_direction
+ 34 Constant, observed DIM                         ate_republican_direction
+ 35 Constant, observed DIM                         ate_republican_extratime
+ 36 Constant, observed DIM                         ate_republican_extratime
+ 37 Constant, observed DIM                         ate_republican_google   
+ 38 Constant, observed DIM                         ate_republican_google   
+ 39 Constant, observed DIM                         ate_republican_lottery  
+ 40 Constant, observed DIM                         ate_republican_lottery  
+ 41 Copula OLS, rho = 0                            ate_democrat_accuracy   
+ 42 Copula OLS, rho = 0                            ate_democrat_accuracy   
+ 43 Copula OLS, rho = 0                            ate_democrat_direction  
+ 44 Copula OLS, rho = 0                            ate_democrat_direction  
+ 45 Copula OLS, rho = 0                            ate_democrat_extratime  
+ 46 Copula OLS, rho = 0                            ate_democrat_extratime  
+ 47 Copula OLS, rho = 0                            ate_democrat_google     
+ 48 Copula OLS, rho = 0                            ate_democrat_google     
+ 49 Copula OLS, rho = 0                            ate_democrat_lottery    
+ 50 Copula OLS, rho = 0                            ate_democrat_lottery    
+ 51 Copula OLS, rho = 0                            ate_republican_accuracy 
+ 52 Copula OLS, rho = 0                            ate_republican_accuracy 
+ 53 Copula OLS, rho = 0                            ate_republican_direction
+ 54 Copula OLS, rho = 0                            ate_republican_direction
+ 55 Copula OLS, rho = 0                            ate_republican_extratime
+ 56 Copula OLS, rho = 0                            ate_republican_extratime
+ 57 Copula OLS, rho = 0                            ate_republican_google   
+ 58 Copula OLS, rho = 0                            ate_republican_google   
+ 59 Copula OLS, rho = 0                            ate_republican_lottery  
+ 60 Copula OLS, rho = 0                            ate_republican_lottery  
+ 61 Copula OLS, rho = 1                            ate_democrat_accuracy   
+ 62 Copula OLS, rho = 1                            ate_democrat_accuracy   
+ 63 Copula OLS, rho = 1                            ate_democrat_direction  
+ 64 Copula OLS, rho = 1                            ate_democrat_direction  
+ 65 Copula OLS, rho = 1                            ate_democrat_extratime  
+ 66 Copula OLS, rho = 1                            ate_democrat_extratime  
+ 67 Copula OLS, rho = 1                            ate_democrat_google     
+ 68 Copula OLS, rho = 1                            ate_democrat_google     
+ 69 Copula OLS, rho = 1                            ate_democrat_lottery    
+ 70 Copula OLS, rho = 1                            ate_democrat_lottery    
+ 71 Copula OLS, rho = 1                            ate_republican_accuracy 
+ 72 Copula OLS, rho = 1                            ate_republican_accuracy 
+ 73 Copula OLS, rho = 1                            ate_republican_direction
+ 74 Copula OLS, rho = 1                            ate_republican_direction
+ 75 Copula OLS, rho = 1                            ate_republican_extratime
+ 76 Copula OLS, rho = 1                            ate_republican_extratime
+ 77 Copula OLS, rho = 1                            ate_republican_google   
+ 78 Copula OLS, rho = 1                            ate_republican_google   
+ 79 Copula OLS, rho = 1                            ate_republican_lottery  
+ 80 Copula OLS, rho = 1                            ate_republican_lottery  
+ 81 Forest, rho = 0                                ate_democrat_accuracy   
+ 82 Forest, rho = 0                                ate_democrat_accuracy   
+ 83 Forest, rho = 0                                ate_democrat_direction  
+ 84 Forest, rho = 0                                ate_democrat_direction  
+ 85 Forest, rho = 0                                ate_democrat_extratime  
+ 86 Forest, rho = 0                                ate_democrat_extratime  
+ 87 Forest, rho = 0                                ate_democrat_google     
+ 88 Forest, rho = 0                                ate_democrat_google     
+ 89 Forest, rho = 0                                ate_democrat_lottery    
+ 90 Forest, rho = 0                                ate_democrat_lottery    
+ 91 Forest, rho = 0                                ate_republican_accuracy 
+ 92 Forest, rho = 0                                ate_republican_accuracy 
+ 93 Forest, rho = 0                                ate_republican_direction
+ 94 Forest, rho = 0                                ate_republican_direction
+ 95 Forest, rho = 0                                ate_republican_extratime
+ 96 Forest, rho = 0                                ate_republican_extratime
+ 97 Forest, rho = 0                                ate_republican_google   
+ 98 Forest, rho = 0                                ate_republican_google   
+ 99 Forest, rho = 0                                ate_republican_lottery  
+100 Forest, rho = 0                                ate_republican_lottery  
+101 Forest, rho = 1                                ate_democrat_accuracy   
+102 Forest, rho = 1                                ate_democrat_accuracy   
+103 Forest, rho = 1                                ate_democrat_direction  
+104 Forest, rho = 1                                ate_democrat_direction  
+105 Forest, rho = 1                                ate_democrat_extratime  
+106 Forest, rho = 1                                ate_democrat_extratime  
+107 Forest, rho = 1                                ate_democrat_google     
+108 Forest, rho = 1                                ate_democrat_google     
+109 Forest, rho = 1                                ate_democrat_lottery    
+110 Forest, rho = 1                                ate_democrat_lottery    
+111 Forest, rho = 1                                ate_republican_accuracy 
+112 Forest, rho = 1                                ate_republican_accuracy 
+113 Forest, rho = 1                                ate_republican_direction
+114 Forest, rho = 1                                ate_republican_direction
+115 Forest, rho = 1                                ate_republican_extratime
+116 Forest, rho = 1                                ate_republican_extratime
+117 Forest, rho = 1                                ate_republican_google   
+118 Forest, rho = 1                                ate_republican_google   
+119 Forest, rho = 1                                ate_republican_lottery  
+120 Forest, rho = 1                                ate_republican_lottery  
+121 Ex ante, effect = 0, slope = 0                 ate_democrat_accuracy   
+122 Ex ante, effect = 0, slope = 0                 ate_democrat_accuracy   
+123 Ex ante, effect = 0, slope = 0                 ate_democrat_direction  
+124 Ex ante, effect = 0, slope = 0                 ate_democrat_direction  
+125 Ex ante, effect = 0, slope = 0                 ate_democrat_extratime  
+126 Ex ante, effect = 0, slope = 0                 ate_democrat_extratime  
+127 Ex ante, effect = 0, slope = 0                 ate_democrat_google     
+128 Ex ante, effect = 0, slope = 0                 ate_democrat_google     
+129 Ex ante, effect = 0, slope = 0                 ate_democrat_lottery    
+130 Ex ante, effect = 0, slope = 0                 ate_democrat_lottery    
+131 Ex ante, effect = 0, slope = 0                 ate_republican_accuracy 
+132 Ex ante, effect = 0, slope = 0                 ate_republican_accuracy 
+133 Ex ante, effect = 0, slope = 0                 ate_republican_direction
+134 Ex ante, effect = 0, slope = 0                 ate_republican_direction
+135 Ex ante, effect = 0, slope = 0                 ate_republican_extratime
+136 Ex ante, effect = 0, slope = 0                 ate_republican_extratime
+137 Ex ante, effect = 0, slope = 0                 ate_republican_google   
+138 Ex ante, effect = 0, slope = 0                 ate_republican_google   
+139 Ex ante, effect = 0, slope = 0                 ate_republican_lottery  
+140 Ex ante, effect = 0, slope = 0                 ate_republican_lottery  
+141 Ex ante, effect = 0.05, slope = 0              ate_democrat_accuracy   
+142 Ex ante, effect = 0.05, slope = 0              ate_democrat_accuracy   
+143 Ex ante, effect = 0.05, slope = 0              ate_democrat_direction  
+144 Ex ante, effect = 0.05, slope = 0              ate_democrat_direction  
+145 Ex ante, effect = 0.05, slope = 0              ate_democrat_extratime  
+146 Ex ante, effect = 0.05, slope = 0              ate_democrat_extratime  
+147 Ex ante, effect = 0.05, slope = 0              ate_democrat_google     
+148 Ex ante, effect = 0.05, slope = 0              ate_democrat_google     
+149 Ex ante, effect = 0.05, slope = 0              ate_democrat_lottery    
+150 Ex ante, effect = 0.05, slope = 0              ate_democrat_lottery    
+151 Ex ante, effect = 0.05, slope = 0              ate_republican_accuracy 
+152 Ex ante, effect = 0.05, slope = 0              ate_republican_accuracy 
+153 Ex ante, effect = 0.05, slope = 0              ate_republican_direction
+154 Ex ante, effect = 0.05, slope = 0              ate_republican_direction
+155 Ex ante, effect = 0.05, slope = 0              ate_republican_extratime
+156 Ex ante, effect = 0.05, slope = 0              ate_republican_extratime
+157 Ex ante, effect = 0.05, slope = 0              ate_republican_google   
+158 Ex ante, effect = 0.05, slope = 0              ate_republican_google   
+159 Ex ante, effect = 0.05, slope = 0              ate_republican_lottery  
+160 Ex ante, effect = 0.05, slope = 0              ate_republican_lottery  
+161 Ex ante, effect = 0.1, slope = 0               ate_democrat_accuracy   
+162 Ex ante, effect = 0.1, slope = 0               ate_democrat_accuracy   
+163 Ex ante, effect = 0.1, slope = 0               ate_democrat_direction  
+164 Ex ante, effect = 0.1, slope = 0               ate_democrat_direction  
+165 Ex ante, effect = 0.1, slope = 0               ate_democrat_extratime  
+166 Ex ante, effect = 0.1, slope = 0               ate_democrat_extratime  
+167 Ex ante, effect = 0.1, slope = 0               ate_democrat_google     
+168 Ex ante, effect = 0.1, slope = 0               ate_democrat_google     
+169 Ex ante, effect = 0.1, slope = 0               ate_democrat_lottery    
+170 Ex ante, effect = 0.1, slope = 0               ate_democrat_lottery    
+171 Ex ante, effect = 0.1, slope = 0               ate_republican_accuracy 
+172 Ex ante, effect = 0.1, slope = 0               ate_republican_accuracy 
+173 Ex ante, effect = 0.1, slope = 0               ate_republican_direction
+174 Ex ante, effect = 0.1, slope = 0               ate_republican_direction
+175 Ex ante, effect = 0.1, slope = 0               ate_republican_extratime
+176 Ex ante, effect = 0.1, slope = 0               ate_republican_extratime
+177 Ex ante, effect = 0.1, slope = 0               ate_republican_google   
+178 Ex ante, effect = 0.1, slope = 0               ate_republican_google   
+179 Ex ante, effect = 0.1, slope = 0               ate_republican_lottery  
+180 Ex ante, effect = 0.1, slope = 0               ate_republican_lottery  
+181 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_accuracy   
+182 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_accuracy   
+183 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_direction  
+184 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_direction  
+185 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_extratime  
+186 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_extratime  
+187 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_google     
+188 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_google     
+189 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_lottery    
+190 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_democrat_lottery    
+191 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_accuracy 
+192 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_accuracy 
+193 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_direction
+194 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_direction
+195 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_extratime
+196 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_extratime
+197 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_google   
+198 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_google   
+199 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_lottery  
+200 Ex ante, lottery arm, effect = 0.05, slope = 0 ate_republican_lottery  
+201 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_accuracy   
+202 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_accuracy   
+203 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_direction  
+204 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_direction  
+205 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_extratime  
+206 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_extratime  
+207 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_google     
+208 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_google     
+209 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_lottery    
+210 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_democrat_lottery    
+211 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_accuracy 
+212 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_accuracy 
+213 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_direction
+214 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_direction
+215 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_extratime
+216 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_extratime
+217 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_google   
+218 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_google   
+219 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_lottery  
+220 Ex ante, lottery arm, effect = 0.1, slope = 0  ate_republican_lottery  
+    estimator                outcome term       n_sims mean_estimand
+    <chr>                    <chr>   <chr>       <int>         <dbl>
+  1 Democrats IPW            Y       Zaccuracy     500      0       
+  2 Democrats IPW adjusted   Y       Zaccuracy     500      0       
+  3 Democrats IPW            Y       Zdirection    500      0       
+  4 Democrats IPW adjusted   Y       Zdirection    500      0       
+  5 Democrats IPW            Y       Zextratime    500      0       
+  6 Democrats IPW adjusted   Y       Zextratime    500      0       
+  7 Democrats IPW            Y       Zgoogle       500      0       
+  8 Democrats IPW adjusted   Y       Zgoogle       500      0       
+  9 Democrats IPW            Y       Zlottery      500      0       
+ 10 Democrats IPW adjusted   Y       Zlottery      500      0       
+ 11 Republicans IPW          Y       Zaccuracy     500      0       
+ 12 Republicans IPW adjusted Y       Zaccuracy     500      0       
+ 13 Republicans IPW          Y       Zdirection    500      0       
+ 14 Republicans IPW adjusted Y       Zdirection    500      0       
+ 15 Republicans IPW          Y       Zextratime    500      0       
+ 16 Republicans IPW adjusted Y       Zextratime    500      0       
+ 17 Republicans IPW          Y       Zgoogle       500      0       
+ 18 Republicans IPW adjusted Y       Zgoogle       500      0       
+ 19 Republicans IPW          Y       Zlottery      500      0       
+ 20 Republicans IPW adjusted Y       Zlottery      500      0       
+ 21 Democrats IPW            Y       Zaccuracy     500      0.0622  
+ 22 Democrats IPW adjusted   Y       Zaccuracy     500      0.0622  
+ 23 Democrats IPW            Y       Zdirection    500      0.0338  
+ 24 Democrats IPW adjusted   Y       Zdirection    500      0.0338  
+ 25 Democrats IPW            Y       Zextratime    500     -0.00929 
+ 26 Democrats IPW adjusted   Y       Zextratime    500     -0.00929 
+ 27 Democrats IPW            Y       Zgoogle       500      0.0548  
+ 28 Democrats IPW adjusted   Y       Zgoogle       500      0.0548  
+ 29 Democrats IPW            Y       Zlottery      500      0.0717  
+ 30 Democrats IPW adjusted   Y       Zlottery      500      0.0717  
+ 31 Republicans IPW          Y       Zaccuracy     500     -0.0530  
+ 32 Republicans IPW adjusted Y       Zaccuracy     500     -0.0530  
+ 33 Republicans IPW          Y       Zdirection    500     -0.0517  
+ 34 Republicans IPW adjusted Y       Zdirection    500     -0.0517  
+ 35 Republicans IPW          Y       Zextratime    500     -0.0583  
+ 36 Republicans IPW adjusted Y       Zextratime    500     -0.0583  
+ 37 Republicans IPW          Y       Zgoogle       500     -0.0368  
+ 38 Republicans IPW adjusted Y       Zgoogle       500     -0.0368  
+ 39 Republicans IPW          Y       Zlottery      500      0.0416  
+ 40 Republicans IPW adjusted Y       Zlottery      500      0.0416  
+ 41 Democrats IPW            Y       Zaccuracy     500      0.0260  
+ 42 Democrats IPW adjusted   Y       Zaccuracy     500      0.0260  
+ 43 Democrats IPW            Y       Zdirection    500      0.000477
+ 44 Democrats IPW adjusted   Y       Zdirection    500      0.000477
+ 45 Democrats IPW            Y       Zextratime    500     -0.102   
+ 46 Democrats IPW adjusted   Y       Zextratime    500     -0.102   
+ 47 Democrats IPW            Y       Zgoogle       500      0.0286  
+ 48 Democrats IPW adjusted   Y       Zgoogle       500      0.0286  
+ 49 Democrats IPW            Y       Zlottery      500      0.0315  
+ 50 Democrats IPW adjusted   Y       Zlottery      500      0.0315  
+ 51 Republicans IPW          Y       Zaccuracy     500     -0.0397  
+ 52 Republicans IPW adjusted Y       Zaccuracy     500     -0.0397  
+ 53 Republicans IPW          Y       Zdirection    500     -0.0352  
+ 54 Republicans IPW adjusted Y       Zdirection    500     -0.0352  
+ 55 Republicans IPW          Y       Zextratime    500     -0.0376  
+ 56 Republicans IPW adjusted Y       Zextratime    500     -0.0376  
+ 57 Republicans IPW          Y       Zgoogle       500     -0.0305  
+ 58 Republicans IPW adjusted Y       Zgoogle       500     -0.0305  
+ 59 Republicans IPW          Y       Zlottery      500      0.0493  
+ 60 Republicans IPW adjusted Y       Zlottery      500      0.0493  
+ 61 Democrats IPW            Y       Zaccuracy     500      0.0365  
+ 62 Democrats IPW adjusted   Y       Zaccuracy     500      0.0365  
+ 63 Democrats IPW            Y       Zdirection    500      0.00619 
+ 64 Democrats IPW adjusted   Y       Zdirection    500      0.00619 
+ 65 Democrats IPW            Y       Zextratime    500     -0.0965  
+ 66 Democrats IPW adjusted   Y       Zextratime    500     -0.0965  
+ 67 Democrats IPW            Y       Zgoogle       500      0.0343  
+ 68 Democrats IPW adjusted   Y       Zgoogle       500      0.0343  
+ 69 Democrats IPW            Y       Zlottery      500      0.0488  
+ 70 Democrats IPW adjusted   Y       Zlottery      500      0.0488  
+ 71 Republicans IPW          Y       Zaccuracy     500     -0.0302  
+ 72 Republicans IPW adjusted Y       Zaccuracy     500     -0.0302  
+ 73 Republicans IPW          Y       Zdirection    500     -0.0220  
+ 74 Republicans IPW adjusted Y       Zdirection    500     -0.0220  
+ 75 Republicans IPW          Y       Zextratime    500     -0.0305  
+ 76 Republicans IPW adjusted Y       Zextratime    500     -0.0305  
+ 77 Republicans IPW          Y       Zgoogle       500     -0.0217  
+ 78 Republicans IPW adjusted Y       Zgoogle       500     -0.0217  
+ 79 Republicans IPW          Y       Zlottery      500      0.0472  
+ 80 Republicans IPW adjusted Y       Zlottery      500      0.0472  
+ 81 Democrats IPW            Y       Zaccuracy     500      0.0353  
+ 82 Democrats IPW adjusted   Y       Zaccuracy     500      0.0353  
+ 83 Democrats IPW            Y       Zdirection    500      0.000715
+ 84 Democrats IPW adjusted   Y       Zdirection    500      0.000715
+ 85 Democrats IPW            Y       Zextratime    500     -0.0815  
+ 86 Democrats IPW adjusted   Y       Zextratime    500     -0.0815  
+ 87 Democrats IPW            Y       Zgoogle       500      0.0262  
+ 88 Democrats IPW adjusted   Y       Zgoogle       500      0.0262  
+ 89 Democrats IPW            Y       Zlottery      500      0.0391  
+ 90 Democrats IPW adjusted   Y       Zlottery      500      0.0391  
+ 91 Republicans IPW          Y       Zaccuracy     500     -0.0400  
+ 92 Republicans IPW adjusted Y       Zaccuracy     500     -0.0400  
+ 93 Republicans IPW          Y       Zdirection    500     -0.0360  
+ 94 Republicans IPW adjusted Y       Zdirection    500     -0.0360  
+ 95 Republicans IPW          Y       Zextratime    500     -0.0617  
+ 96 Republicans IPW adjusted Y       Zextratime    500     -0.0617  
+ 97 Republicans IPW          Y       Zgoogle       500     -0.0702  
+ 98 Republicans IPW adjusted Y       Zgoogle       500     -0.0702  
+ 99 Republicans IPW          Y       Zlottery      500      0.0358  
+100 Republicans IPW adjusted Y       Zlottery      500      0.0358  
+101 Democrats IPW            Y       Zaccuracy     500      0.0429  
+102 Democrats IPW adjusted   Y       Zaccuracy     500      0.0429  
+103 Democrats IPW            Y       Zdirection    500      0.0272  
+104 Democrats IPW adjusted   Y       Zdirection    500      0.0272  
+105 Democrats IPW            Y       Zextratime    500     -0.0746  
+106 Democrats IPW adjusted   Y       Zextratime    500     -0.0746  
+107 Democrats IPW            Y       Zgoogle       500      0.0303  
+108 Democrats IPW adjusted   Y       Zgoogle       500      0.0303  
+109 Democrats IPW            Y       Zlottery      500      0.0543  
+110 Democrats IPW adjusted   Y       Zlottery      500      0.0543  
+111 Republicans IPW          Y       Zaccuracy     500     -0.0212  
+112 Republicans IPW adjusted Y       Zaccuracy     500     -0.0212  
+113 Republicans IPW          Y       Zdirection    500     -0.0350  
+114 Republicans IPW adjusted Y       Zdirection    500     -0.0350  
+115 Republicans IPW          Y       Zextratime    500     -0.0519  
+116 Republicans IPW adjusted Y       Zextratime    500     -0.0519  
+117 Republicans IPW          Y       Zgoogle       500     -0.0551  
+118 Republicans IPW adjusted Y       Zgoogle       500     -0.0551  
+119 Republicans IPW          Y       Zlottery      500      0.0411  
+120 Republicans IPW adjusted Y       Zlottery      500      0.0411  
+121 Democrats IPW            Y       Zaccuracy     500      0       
+122 Democrats IPW adjusted   Y       Zaccuracy     500      0       
+123 Democrats IPW            Y       Zdirection    500      0       
+124 Democrats IPW adjusted   Y       Zdirection    500      0       
+125 Democrats IPW            Y       Zextratime    500      0       
+126 Democrats IPW adjusted   Y       Zextratime    500      0       
+127 Democrats IPW            Y       Zgoogle       500      0       
+128 Democrats IPW adjusted   Y       Zgoogle       500      0       
+129 Democrats IPW            Y       Zlottery      500      0       
+130 Democrats IPW adjusted   Y       Zlottery      500      0       
+131 Republicans IPW          Y       Zaccuracy     500      0       
+132 Republicans IPW adjusted Y       Zaccuracy     500      0       
+133 Republicans IPW          Y       Zdirection    500      0       
+134 Republicans IPW adjusted Y       Zdirection    500      0       
+135 Republicans IPW          Y       Zextratime    500      0       
+136 Republicans IPW adjusted Y       Zextratime    500      0       
+137 Republicans IPW          Y       Zgoogle       500      0       
+138 Republicans IPW adjusted Y       Zgoogle       500      0       
+139 Republicans IPW          Y       Zlottery      500      0       
+140 Republicans IPW adjusted Y       Zlottery      500      0       
+141 Democrats IPW            Y       Zaccuracy     500      0.0524  
+142 Democrats IPW adjusted   Y       Zaccuracy     500      0.0524  
+143 Democrats IPW            Y       Zdirection    500      0.0527  
+144 Democrats IPW adjusted   Y       Zdirection    500      0.0527  
+145 Democrats IPW            Y       Zextratime    500      0.0524  
+146 Democrats IPW adjusted   Y       Zextratime    500      0.0524  
+147 Democrats IPW            Y       Zgoogle       500      0.0522  
+148 Democrats IPW adjusted   Y       Zgoogle       500      0.0522  
+149 Democrats IPW            Y       Zlottery      500      0.0524  
+150 Democrats IPW adjusted   Y       Zlottery      500      0.0524  
+151 Republicans IPW          Y       Zaccuracy     500      0.0535  
+152 Republicans IPW adjusted Y       Zaccuracy     500      0.0535  
+153 Republicans IPW          Y       Zdirection    500      0.0533  
+154 Republicans IPW adjusted Y       Zdirection    500      0.0533  
+155 Republicans IPW          Y       Zextratime    500      0.0535  
+156 Republicans IPW adjusted Y       Zextratime    500      0.0535  
+157 Republicans IPW          Y       Zgoogle       500      0.0535  
+158 Republicans IPW adjusted Y       Zgoogle       500      0.0535  
+159 Republicans IPW          Y       Zlottery      500      0.0535  
+160 Republicans IPW adjusted Y       Zlottery      500      0.0535  
+161 Democrats IPW            Y       Zaccuracy     500      0.100   
+162 Democrats IPW adjusted   Y       Zaccuracy     500      0.100   
+163 Democrats IPW            Y       Zdirection    500      0.100   
+164 Democrats IPW adjusted   Y       Zdirection    500      0.100   
+165 Democrats IPW            Y       Zextratime    500      0.101   
+166 Democrats IPW adjusted   Y       Zextratime    500      0.101   
+167 Democrats IPW            Y       Zgoogle       500      0.101   
+168 Democrats IPW adjusted   Y       Zgoogle       500      0.101   
+169 Democrats IPW            Y       Zlottery      500      0.100   
+170 Democrats IPW adjusted   Y       Zlottery      500      0.100   
+171 Republicans IPW          Y       Zaccuracy     500      0.106   
+172 Republicans IPW adjusted Y       Zaccuracy     500      0.106   
+173 Republicans IPW          Y       Zdirection    500      0.106   
+174 Republicans IPW adjusted Y       Zdirection    500      0.106   
+175 Republicans IPW          Y       Zextratime    500      0.106   
+176 Republicans IPW adjusted Y       Zextratime    500      0.106   
+177 Republicans IPW          Y       Zgoogle       500      0.106   
+178 Republicans IPW adjusted Y       Zgoogle       500      0.106   
+179 Republicans IPW          Y       Zlottery      500      0.106   
+180 Republicans IPW adjusted Y       Zlottery      500      0.106   
+181 Democrats IPW            Y       Zaccuracy     500      0       
+182 Democrats IPW adjusted   Y       Zaccuracy     500      0       
+183 Democrats IPW            Y       Zdirection    500      0       
+184 Democrats IPW adjusted   Y       Zdirection    500      0       
+185 Democrats IPW            Y       Zextratime    500      0       
+186 Democrats IPW adjusted   Y       Zextratime    500      0       
+187 Democrats IPW            Y       Zgoogle       500      0       
+188 Democrats IPW adjusted   Y       Zgoogle       500      0       
+189 Democrats IPW            Y       Zlottery      500      0.0474  
+190 Democrats IPW adjusted   Y       Zlottery      500      0.0474  
+191 Republicans IPW          Y       Zaccuracy     500      0       
+192 Republicans IPW adjusted Y       Zaccuracy     500      0       
+193 Republicans IPW          Y       Zdirection    500      0       
+194 Republicans IPW adjusted Y       Zdirection    500      0       
+195 Republicans IPW          Y       Zextratime    500      0       
+196 Republicans IPW adjusted Y       Zextratime    500      0       
+197 Republicans IPW          Y       Zgoogle       500      0       
+198 Republicans IPW adjusted Y       Zgoogle       500      0       
+199 Republicans IPW          Y       Zlottery      500      0.0548  
+200 Republicans IPW adjusted Y       Zlottery      500      0.0548  
+201 Democrats IPW            Y       Zaccuracy     500      0       
+202 Democrats IPW adjusted   Y       Zaccuracy     500      0       
+203 Democrats IPW            Y       Zdirection    500      0       
+204 Democrats IPW adjusted   Y       Zdirection    500      0       
+205 Democrats IPW            Y       Zextratime    500      0       
+206 Democrats IPW adjusted   Y       Zextratime    500      0       
+207 Democrats IPW            Y       Zgoogle       500      0       
+208 Democrats IPW adjusted   Y       Zgoogle       500      0       
+209 Democrats IPW            Y       Zlottery      500      0.105   
+210 Democrats IPW adjusted   Y       Zlottery      500      0.105   
+211 Republicans IPW          Y       Zaccuracy     500      0       
+212 Republicans IPW adjusted Y       Zaccuracy     500      0       
+213 Republicans IPW          Y       Zdirection    500      0       
+214 Republicans IPW adjusted Y       Zdirection    500      0       
+215 Republicans IPW          Y       Zextratime    500      0       
+216 Republicans IPW adjusted Y       Zextratime    500      0       
+217 Republicans IPW          Y       Zgoogle       500      0       
+218 Republicans IPW adjusted Y       Zgoogle       500      0       
+219 Republicans IPW          Y       Zlottery      500      0.102   
+220 Republicans IPW adjusted Y       Zlottery      500      0.102   
+    mean_estimate         bias sd_estimate   rmse power coverage
+            <dbl>        <dbl>       <dbl>  <dbl> <dbl>    <dbl>
+  1    -0.00538   -0.00538          0.0577 0.0579 0.042    0.958
+  2    -0.00480   -0.00480          0.0513 0.0515 0.04     0.96 
+  3    -0.00549   -0.00549          0.0556 0.0558 0.038    0.962
+  4    -0.00604   -0.00604          0.0504 0.0507 0.032    0.968
+  5    -0.00475   -0.00475          0.0522 0.0523 0.042    0.958
+  6    -0.00477   -0.00477          0.0466 0.0468 0.054    0.946
+  7    -0.00354   -0.00354          0.0500 0.0501 0.022    0.978
+  8    -0.00276   -0.00276          0.0432 0.0433 0.022    0.978
+  9    -0.00312   -0.00312          0.0510 0.0511 0.038    0.962
+ 10    -0.00429   -0.00429          0.0443 0.0445 0.036    0.964
+ 11    -0.000577  -0.000577         0.0485 0.0485 0.046    0.954
+ 12    -0.00135   -0.00135          0.0436 0.0436 0.054    0.946
+ 13    -0.00440   -0.00440          0.0466 0.0467 0.03     0.97 
+ 14    -0.00472   -0.00472          0.0446 0.0448 0.028    0.972
+ 15    -0.00318   -0.00318          0.0493 0.0494 0.04     0.96 
+ 16    -0.00375   -0.00375          0.0462 0.0463 0.042    0.958
+ 17     0.00119    0.00119          0.0532 0.0531 0.052    0.948
+ 18     0.000474   0.000474         0.0471 0.0470 0.054    0.946
+ 19    -0.00270   -0.00270          0.0547 0.0547 0.05     0.95 
+ 20    -0.00332   -0.00332          0.0513 0.0514 0.046    0.954
+ 21     0.0652     0.00301          0.0376 0.0377 0.602    0.968
+ 22     0.0643     0.00208          0.0334 0.0335 0.632    0.968
+ 23     0.0266    -0.00719          0.0746 0.0748 0.18     0.964
+ 24     0.0260    -0.00787          0.0668 0.0672 0.17     0.962
+ 25    -0.0163    -0.00702          0.111  0.111  0.06     0.938
+ 26    -0.0187    -0.00939          0.0909 0.0913 0.034    0.954
+ 27     0.0528    -0.00201          0.0548 0.0548 0.42     0.966
+ 28     0.0525    -0.00229          0.0491 0.0491 0.462    0.954
+ 29     0.0719     0.000230         0.0384 0.0383 0.728    0.952
+ 30     0.0713    -0.000464         0.0397 0.0396 0.752    0.94 
+ 31    -0.0600    -0.00704          0.0863 0.0865 0.116    0.962
+ 32    -0.0608    -0.00781          0.0769 0.0772 0.12     0.976
+ 33    -0.0613    -0.00960          0.0912 0.0916 0.086    0.974
+ 34    -0.0616    -0.00995          0.0788 0.0793 0.086    0.97 
+ 35    -0.0650    -0.00670          0.0969 0.0970 0.1      0.984
+ 36    -0.0683    -0.0100           0.0822 0.0828 0.106    0.98 
+ 37    -0.0405    -0.00371          0.0669 0.0670 0.082    0.966
+ 38    -0.0408    -0.00395          0.0606 0.0606 0.09     0.946
+ 39     0.0422     0.000570         0.0186 0.0186 0.622    0.958
+ 40     0.0424     0.000809         0.0183 0.0183 0.646    0.97 
+ 41     0.0234    -0.00253          0.0432 0.0432 0.14     0.974
+ 42     0.0229    -0.00311          0.0390 0.0391 0.152    0.984
+ 43    -0.00676   -0.00724          0.0848 0.0850 0.042    0.958
+ 44    -0.0110    -0.0115           0.0724 0.0732 0.042    0.958
+ 45    -0.127     -0.0248           0.140  0.142  0.38     0.93 
+ 46    -0.123     -0.0207           0.112  0.114  0.35     0.964
+ 47     0.0275    -0.00112          0.0327 0.0327 0.21     0.976
+ 48     0.0269    -0.00167          0.0313 0.0313 0.224    0.982
+ 49     0.0236    -0.00789          0.0601 0.0605 0.236    0.962
+ 50     0.0234    -0.00805          0.0510 0.0516 0.244    0.97 
+ 51    -0.0509    -0.0111           0.114  0.114  0.114    0.95 
+ 52    -0.0565    -0.0168           0.0858 0.0873 0.122    0.95 
+ 53    -0.0434    -0.00820          0.104  0.104  0.07     0.952
+ 54    -0.0476    -0.0123           0.0811 0.0820 0.078    0.956
+ 55    -0.0459    -0.00823          0.0980 0.0983 0.09     0.958
+ 56    -0.0524    -0.0147           0.0833 0.0845 0.092    0.948
+ 57    -0.0468    -0.0163           0.0920 0.0934 0.096    0.93 
+ 58    -0.0525    -0.0221           0.0843 0.0871 0.092    0.934
+ 59     0.0483    -0.000963         0.0136 0.0136 0.858    0.99 
+ 60     0.0491    -0.000208         0.0143 0.0143 0.828    0.986
+ 61     0.0313    -0.00511          0.0461 0.0463 0.27     0.968
+ 62     0.0320    -0.00442          0.0403 0.0405 0.294    0.972
+ 63    -0.00184   -0.00804          0.0927 0.0930 0.052    0.954
+ 64    -0.00380   -0.01000          0.0787 0.0793 0.038    0.96 
+ 65    -0.129     -0.0322           0.138  0.142  0.372    0.914
+ 66    -0.127     -0.0302           0.107  0.111  0.342    0.944
+ 67     0.0353     0.00103          0.0333 0.0333 0.296    0.968
+ 68     0.0359     0.00162          0.0326 0.0327 0.294    0.964
+ 69     0.0477    -0.00113          0.0532 0.0532 0.468    0.962
+ 70     0.0455    -0.00331          0.0465 0.0466 0.518    0.958
+ 71    -0.0400    -0.00977          0.0980 0.0984 0.084    0.94 
+ 72    -0.0469    -0.0167           0.0782 0.0798 0.088    0.942
+ 73    -0.0248    -0.00282          0.0794 0.0794 0.03     0.964
+ 74    -0.0231    -0.00112          0.0672 0.0671 0.036    0.954
+ 75    -0.0296     0.000878         0.0963 0.0962 0.07     0.956
+ 76    -0.0398    -0.00932          0.0797 0.0801 0.07     0.948
+ 77    -0.0306    -0.00886          0.0853 0.0856 0.048    0.958
+ 78    -0.0362    -0.0144           0.0818 0.0830 0.054    0.954
+ 79     0.0479     0.000711         0.0184 0.0184 0.754    0.956
+ 80     0.0480     0.000870         0.0186 0.0186 0.748    0.95 
+ 81     0.0345    -0.000722         0.0308 0.0308 0.286    0.978
+ 82     0.0344    -0.000899         0.0301 0.0301 0.282    0.97 
+ 83     0.00193    0.00121          0.0514 0.0513 0.026    0.978
+ 84    -0.00148   -0.00220          0.0475 0.0475 0.03     0.972
+ 85    -0.0859    -0.00439          0.121  0.121  0.112    0.962
+ 86    -0.0909    -0.00945          0.106  0.106  0.114    0.966
+ 87     0.0238    -0.00246          0.0405 0.0406 0.19     0.984
+ 88     0.0233    -0.00295          0.0396 0.0397 0.174    0.982
+ 89     0.0355    -0.00359          0.0587 0.0588 0.36     0.974
+ 90     0.0346    -0.00450          0.0531 0.0533 0.354    0.97 
+ 91    -0.0448    -0.00475          0.0760 0.0761 0.084    0.956
+ 92    -0.0466    -0.00656          0.0695 0.0698 0.098    0.95 
+ 93    -0.0325     0.00356          0.0531 0.0531 0.06     0.966
+ 94    -0.0358     0.000242         0.0495 0.0494 0.07     0.97 
+ 95    -0.0656    -0.00388          0.0778 0.0779 0.11     0.972
+ 96    -0.0686    -0.00687          0.0715 0.0718 0.136    0.976
+ 97    -0.0831    -0.0129           0.102  0.103  0.178    0.96 
+ 98    -0.0857    -0.0155           0.0950 0.0962 0.188    0.962
+ 99     0.0361     0.000315         0.0151 0.0151 0.538    0.982
+100     0.0361     0.000335         0.0155 0.0155 0.524    0.98 
+101     0.0372    -0.00565          0.0563 0.0566 0.358    0.964
+102     0.0370    -0.00588          0.0510 0.0513 0.396    0.962
+103     0.0206    -0.00657          0.0574 0.0578 0.158    0.958
+104     0.0216    -0.00558          0.0474 0.0477 0.162    0.962
+105    -0.0872    -0.0126           0.121  0.122  0.06     0.98 
+106    -0.0900    -0.0154           0.105  0.106  0.076    0.99 
+107     0.0276    -0.00263          0.0498 0.0498 0.156    0.974
+108     0.0248    -0.00547          0.0462 0.0465 0.164    0.97 
+109     0.0539    -0.000427         0.0313 0.0313 0.566    0.97 
+110     0.0539    -0.000423         0.0272 0.0271 0.602    0.96 
+111    -0.0266    -0.00544          0.0678 0.0680 0.038    0.97 
+112    -0.0273    -0.00610          0.0617 0.0619 0.042    0.96 
+113    -0.0407    -0.00576          0.0731 0.0733 0.048    0.972
+114    -0.0403    -0.00528          0.0670 0.0672 0.06     0.956
+115    -0.0540    -0.00209          0.0884 0.0883 0.1      0.96 
+116    -0.0577    -0.00579          0.0771 0.0772 0.106    0.97 
+117    -0.0568    -0.00171          0.0958 0.0958 0.084    0.982
+118    -0.0610    -0.00584          0.0778 0.0780 0.106    0.986
+119     0.0415     0.000438         0.0238 0.0238 0.59     0.954
+120     0.0408    -0.000276         0.0245 0.0244 0.586    0.956
+121     0.00119    0.00119          0.0461 0.0460 0.054    0.946
+122     0.000248   0.000248         0.0410 0.0409 0.056    0.944
+123    -0.00379   -0.00379          0.0504 0.0505 0.046    0.954
+124    -0.00370   -0.00370          0.0453 0.0454 0.054    0.946
+125     0.000629   0.000629         0.0485 0.0485 0.044    0.956
+126    -0.000423  -0.000423         0.0435 0.0435 0.052    0.948
+127    -0.00256   -0.00256          0.0570 0.0570 0.06     0.94 
+128    -0.00222   -0.00222          0.0464 0.0464 0.052    0.948
+129    -0.00226   -0.00226          0.0543 0.0542 0.044    0.956
+130    -0.00308   -0.00308          0.0470 0.0471 0.044    0.956
+131    -0.00229   -0.00229          0.0360 0.0361 0.04     0.96 
+132    -0.00257   -0.00257          0.0333 0.0334 0.028    0.972
+133    -0.00107   -0.00107          0.0341 0.0341 0.046    0.954
+134    -0.00241   -0.00241          0.0313 0.0313 0.054    0.946
+135    -0.00325   -0.00325          0.0375 0.0376 0.034    0.966
+136    -0.00401   -0.00401          0.0333 0.0335 0.038    0.962
+137     0.000549   0.000549         0.0321 0.0320 0.052    0.948
+138    -0.00141   -0.00141          0.0288 0.0288 0.032    0.968
+139    -0.00200   -0.00200          0.0356 0.0356 0.046    0.954
+140    -0.00250   -0.00250          0.0341 0.0341 0.028    0.972
+141     0.0460    -0.00637          0.0712 0.0715 0.4      0.944
+142     0.0451    -0.00728          0.0601 0.0605 0.428    0.946
+143     0.0530     0.000300         0.0633 0.0632 0.438    0.948
+144     0.0506    -0.00202          0.0514 0.0514 0.456    0.946
+145     0.0499    -0.00250          0.0620 0.0619 0.406    0.968
+146     0.0501    -0.00236          0.0525 0.0525 0.434    0.968
+147     0.0463    -0.00585          0.0696 0.0698 0.406    0.958
+148     0.0456    -0.00659          0.0565 0.0568 0.422    0.964
+149     0.0479    -0.00455          0.0641 0.0642 0.404    0.958
+150     0.0463    -0.00614          0.0541 0.0544 0.398    0.96 
+151     0.0533    -0.000226         0.0327 0.0326 0.528    0.968
+152     0.0529    -0.000595         0.0298 0.0298 0.546    0.958
+153     0.0536     0.000385         0.0341 0.0340 0.512    0.956
+154     0.0522    -0.00102          0.0320 0.0320 0.528    0.946
+155     0.0540     0.000440         0.0312 0.0312 0.538    0.956
+156     0.0538     0.000297         0.0301 0.0301 0.55     0.956
+157     0.0535    -0.0000673        0.0332 0.0332 0.514    0.962
+158     0.0533    -0.000214         0.0318 0.0318 0.53     0.954
+159     0.0531    -0.000414         0.0307 0.0307 0.566    0.962
+160     0.0535    -0.0000393        0.0275 0.0275 0.58     0.974
+161     0.0970    -0.00333          0.0533 0.0534 0.706    0.962
+162     0.0974    -0.00288          0.0469 0.0469 0.748    0.964
+163     0.0986    -0.00172          0.0532 0.0531 0.706    0.966
+164     0.0981    -0.00222          0.0456 0.0456 0.742    0.952
+165     0.0983    -0.00220          0.0598 0.0598 0.698    0.976
+166     0.0965    -0.00405          0.0533 0.0534 0.718    0.974
+167     0.0993    -0.00127          0.0495 0.0495 0.716    0.96 
+168     0.0988    -0.00172          0.0436 0.0436 0.758    0.964
+169     0.0925    -0.00777          0.0710 0.0714 0.67     0.948
+170     0.0941    -0.00623          0.0582 0.0585 0.71     0.952
+171     0.106     -0.000321         0.0311 0.0311 0.884    0.96 
+172     0.106      0.000000586      0.0296 0.0296 0.898    0.958
+173     0.106     -0.000428         0.0317 0.0316 0.88     0.95 
+174     0.105     -0.000959         0.0303 0.0303 0.888    0.944
+175     0.104     -0.00162          0.0320 0.0320 0.862    0.958
+176     0.104     -0.00217          0.0321 0.0321 0.888    0.954
+177     0.107      0.00177          0.0276 0.0276 0.9      0.974
+178     0.107      0.00109          0.0271 0.0271 0.924    0.968
+179     0.107      0.000778         0.0293 0.0293 0.894    0.968
+180     0.106     -0.0000798        0.0287 0.0287 0.9      0.968
+181    -0.00121   -0.00121          0.0782 0.0782 0.048    0.952
+182    -0.00528   -0.00528          0.0665 0.0666 0.046    0.954
+183    -0.00244   -0.00244          0.0830 0.0830 0.056    0.944
+184    -0.00260   -0.00260          0.0610 0.0610 0.046    0.954
+185     0.00135    0.00135          0.0824 0.0823 0.04     0.96 
+186    -0.00308   -0.00308          0.0671 0.0671 0.032    0.968
+187    -0.00885   -0.00885          0.0826 0.0830 0.038    0.962
+188    -0.00947   -0.00947          0.0697 0.0703 0.044    0.956
+189     0.0487     0.00130          0.0225 0.0225 0.654    0.97 
+190     0.0481     0.000647         0.0213 0.0213 0.672    0.958
+191    -0.000501  -0.000501         0.0551 0.0550 0.042    0.958
+192    -0.00278   -0.00278          0.0473 0.0473 0.044    0.956
+193     0.00275    0.00275          0.0574 0.0574 0.046    0.954
+194     0.000361   0.000361         0.0489 0.0488 0.046    0.954
+195    -0.00366   -0.00366          0.0547 0.0548 0.054    0.946
+196    -0.00387   -0.00387          0.0488 0.0489 0.042    0.958
+197     0.000852   0.000852         0.0517 0.0516 0.046    0.954
+198    -0.00114   -0.00114          0.0463 0.0463 0.038    0.962
+199     0.0541    -0.000707         0.0200 0.0200 0.806    0.952
+200     0.0536    -0.00124          0.0203 0.0203 0.82     0.94 
+201    -0.0348    -0.0348           0.134  0.138  0.074    0.926
+202    -0.0263    -0.0263           0.101  0.105  0.048    0.952
+203    -0.0281    -0.0281           0.137  0.139  0.078    0.922
+204    -0.0248    -0.0248           0.102  0.105  0.038    0.962
+205    -0.0350    -0.0350           0.142  0.147  0.102    0.898
+206    -0.0296    -0.0296           0.108  0.112  0.068    0.932
+207    -0.0299    -0.0299           0.141  0.144  0.094    0.906
+208    -0.0268    -0.0268           0.109  0.112  0.058    0.942
+209     0.105      0.000161         0.0171 0.0171 1        0.96 
+210     0.105      0.000406         0.0172 0.0172 1        0.956
+211     0.000370   0.000370         0.0845 0.0844 0.02     0.98 
+212    -0.00417   -0.00417          0.0681 0.0682 0.02     0.98 
+213    -0.000333  -0.000333         0.0842 0.0841 0.04     0.96 
+214    -0.00356   -0.00356          0.0719 0.0719 0.024    0.976
+215     0.00214    0.00214          0.0893 0.0892 0.036    0.964
+216     0.0000401  0.0000401        0.0746 0.0745 0.028    0.972
+217    -0.00414   -0.00414          0.0815 0.0815 0.048    0.952
+218    -0.00562   -0.00562          0.0691 0.0692 0.042    0.958
+219     0.103      0.000845         0.0151 0.0151 1        0.968
+220     0.102      0.000389         0.0154 0.0154 1        0.968
+# A tibble: 44 × 3
+   design                 estimator                    n
+   <chr>                  <chr>                    <int>
+ 1 Constant, observed DIM Democrats IPW                5
+ 2 Constant, observed DIM Democrats IPW adjusted       5
+ 3 Constant, observed DIM Republicans IPW              5
+ 4 Constant, observed DIM Republicans IPW adjusted     5
+ 5 Copula OLS, rho = 0    Democrats IPW                5
+ 6 Copula OLS, rho = 0    Democrats IPW adjusted       5
+ 7 Copula OLS, rho = 0    Republicans IPW              5
+ 8 Copula OLS, rho = 0    Republicans IPW adjusted     5
+ 9 Copula OLS, rho = 1    Democrats IPW                5
+10 Copula OLS, rho = 1    Democrats IPW adjusted       5
+# ℹ 34 more rows

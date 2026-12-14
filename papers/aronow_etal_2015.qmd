@@ -1,0 +1,643 @@
+---
+title: "Aronow, Coppock, Crawford, and Green (2015)"
+subtitle: "Combining List Experiment and Direct Question Estimates of Sensitive Behavior Prevalence. *Journal of Survey Statistics and Methodology* 3 (1)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/aronow_etal_2015.html)
+
+```{r}
+source("R/site.R")
+study <- "aronow_etal_2015_study_1"
+```
+
+```{r}
+#| message: false
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+dim_rows <-
+  variations |>
+  filter(method == "DIM", !blocked)
+mde <-
+  dim_rows |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(
+    estimand = "Prevalence",
+    inquiry = if_else(inquiry == "spanish_speaking", "Spanish-speaking", "Muslim teachers"),
+    mde = 100 * 2.8 * sd_estimate
+  )
+mde_range <- function(size) str_flatten(unique(sprintf("%.0f", range(mde$mde[mde$n == size]))), " to ")
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+n_for <- function(effect) signif(mean(mde$mde * sqrt(mde$n))^2 / effect^2, 2)
+n_label <- scales::label_comma()
+model_spread <-
+  dim_rows |>
+  summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = c(inquiry, n)) |>
+  pull(ratio)
+check <-
+  dim_rows |>
+  filter(model == "Ex ante, withholding = 0", n == 2000)
+# Simulated power of the difference in means under the paper's own process with no withholding, both items.
+dim_power <- function(size) str_flatten(unique(sprintf("%.2f", range(dim_rows$power[dim_rows$model == "Ex ante, withholding = 0" & dim_rows$n == size]))), " to ")
+prevalence_0 <- 100 * mean(dim_rows$mean_estimand[dim_rows$model == "Ex ante, withholding = 0"])
+# Study 1 prose numbers, read from the diagnosis and the variations.
+rng1 <- function(x, digits = 3) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x))), " to ")
+f3 <- function(x) sprintf("%.3f", x)
+dg1 <- read_study(study)
+high_items <- c("nuclear_power", "public_transportation", "cnn")
+sd_ea <- function(method_name, high) dg1$sd_estimate[dg1$family == "Ex ante" & dg1$method == method_name & (dg1$inquiry %in% high_items) == high]
+bias_ep <- function(family_name) dg1$bias[dg1$family == family_name & dg1$method == "Combined"]
+cov_ep_min <- sprintf("%.2f", min(dg1$coverage[dg1$family %in% c("Copula OLS", "Forest") & dg1$method == "Combined"]))
+v1 <- variations |> filter(!blocked) |> mutate(fam = case_when(str_starts(model, "Ex ante") ~ "Ex ante", str_starts(model, "Forest") ~ "Forest", .default = "Copula OLS"))
+v1_rows <- function(fam_name, method_name, size = c(1014, 2000, 4000, 8000)) filter(v1, fam == fam_name, method %in% method_name, n %in% size)
+rmse_ea <- function(method_name, size) mean(v1_rows("Ex ante", method_name, size)$rmse)
+sd_dim1 <- function(size) f3(mean(filter(v1, method == "DIM", n == size)$sd_estimate))
+lin_within <- variations |> filter(method %in% c("DIM", "Lin")) |> summarize(gap = abs(diff(rmse)), .by = c(model, n, blocked, inquiry)) |> pull(gap) |> max()
+```
+
+```{r}
+#| message: false
+study2 <- "aronow_etal_2015_study_2"
+out2 <- function(file) read_csv(file.path("studies", study2, "output", file), show_col_types = FALSE)
+assignment1 <- read_csv(file.path("studies", "aronow_etal_2015_study_1", "output", "assignment_check.csv"), show_col_types = FALSE)
+items2 <- c("nuclear_power", "public_transportation", "spanish_speaking", "muslim_teachers", "cnn")
+item_labels2 <- c("Nuclear power", "Public transportation", "Spanish-speaking", "Muslim teachers", "CNN")
+n_comma <- scales::label_comma()
+variations2 <- out2("variations.csv")
+check2 <- out2("real_data_check.csv") |> filter(order != "Pooled, declared sample")
+n_published <- nrow(check2)
+n_reproduce <- sum(check2$reproduces)
+n_printed <- sum(check2$matches_printed)
+sample2 <- out2("sample_check.csv")
+nrow_rep <- sample2$n_declared
+n_deposited <- sample2$n_deposited
+assignment2 <- out2("assignment_check.csv")
+a_lists <- filter(assignment2, str_detect(sizes, "^five lists"))
+a_joint <- filter(assignment2, str_detect(sizes, "^32 joint"))
+order_n <- tibble(n = c(sample2$n_directs_first, sample2$n_lists_first))
+order_sizes <- tibble(n = n_comma(c(sample2$n_lists_first, sample2$n_directs_first)))
+sizes_treated <- n_comma(filter(out2("list_sizes.csv"), arm == "treatment")$n)
+est_text <- function(order_name) {
+  check2 |>
+    filter(order == order_name, method == "Combined", quantity != "p.value") |>
+    select(item, quantity, declared) |>
+    pivot_wider(names_from = quantity, values_from = declared) |>
+    mutate(text = sprintf("%.3f (SE %.3f)", estimate, std.error)) |>
+    pull(text) |>
+    str_flatten_comma()
+}
+support2 <- out2("support_check.csv")
+off_sharp <- n_comma(support2$off_support[support2$design == "Sharp null"])
+off_const <- n_comma(support2$off_support[support2$design == "Constant, observed DIM"])
+dg2 <- function() {
+  read_study(study2) |>
+    mutate(item = str_extract(estimator, "^[a-z_]+?(?= (DIM|Lin|Combined|Placebo))"), method = str_remove(estimator, "^[a-z_]+ ")) |>
+    filter(inquiry %in% items2 | str_detect(method, "^Placebo"))
+}
+```
+
+```{r}
+recheck2 <- out2("coverage_recheck.csv") |> filter(inquiry %in% items2)
+rng3 <- function(x) str_flatten(sprintf("%.3f", range(x)), " to ")
+plac2 <- dg2() |> filter(str_detect(method, "^Placebo"))
+plac_post <-
+  inner_join(
+    dg2() |> filter(method == "Combined", inquiry == item, family %in% c("Copula OLS", "Forest")) |> select(design, item, bias),
+    plac2 |> filter(method == "Placebo I") |> select(design, item, power),
+    by = c("design", "item")
+  )
+plac_real <- function(test) {
+  method_name <- c(placebo_i = "Placebo I", placebo_ii = "Placebo II")[[test]]
+  rej <- check2 |> filter(method == method_name, quantity == "p.value", declared < 0.05)
+  if (nrow(rej) == 0) return("no item in either order")
+  str_flatten_comma(str_c(str_to_lower(rej$item), " in ", rej$order, " (p = ", sprintf("%.3f", rej$declared), ")"))
+}
+dim_v <- variations2 |> filter(method == "DIM", !blocked, model == "Ex ante, withholding = 0")
+power_rng <- function(size) str_flatten(sprintf("%.2f", range(variations2$power[variations2$n == size])), " to ")
+rmse_at <- function(method_name, size) {
+  sprintf("%.4f", mean(variations2$rmse[variations2$method == method_name & variations2$n == size & !variations2$blocked & str_starts(variations2$model, "Ex ante")]))
+}
+forest_rows <- function(item_name, size) filter(variations2, model == "Forest, rho = 0", inquiry == item_name, n == size, !blocked)
+forest_bias <- function(item_name) mean(forest_rows(item_name, 8000)$bias[forest_rows(item_name, 8000)$method == "Combined"])
+forest_rmse <- function(item_name, size) sprintf("%.3f", forest_rows(item_name, size)$rmse[forest_rows(item_name, size)$method == "Combined"])
+forest_rmse_dim <- function(item_name, size) sprintf("%.3f", forest_rows(item_name, size)$rmse[forest_rows(item_name, size)$method == "DIM"])
+forest_cov <- function(item_name, size) forest_rows(item_name, size)$coverage[forest_rows(item_name, size)$method == "Combined"]
+lin_gap <- variations2 |>
+  filter(method %in% c("DIM", "Lin")) |>
+  summarize(gap = abs(diff(range(sd_estimate))), .by = c(model, n, blocked, inquiry)) |>
+  pull(gap)
+block_gain <-
+  variations2 |>
+  filter(method == "DIM") |>
+  summarize(sd = mean(sd_estimate), .by = c(blocked, n)) |>
+  pivot_wider(names_from = blocked, values_from = sd) |>
+  mutate(gain = 1 - `TRUE` / `FALSE`) |>
+  pull(gain) |>
+  range()
+mde2 <-
+  variations2 |>
+  filter(method == "DIM", !blocked) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(estimand = "Prevalence", inquiry = if_else(inquiry == "spanish_speaking", "Spanish-speaking", "Muslim teachers"), mde = 100 * 2.8 * sd_estimate)
+mde_range2 <- function(size) str_flatten(unique(sprintf("%.0f", range(mde2$mde[mde2$n == size]))), " to ")
+n_for2 <- function(effect) signif(mean(mde2$mde * sqrt(mde2$n))^2 / effect^2, 2)
+model_spread2 <- variations2 |> filter(method == "DIM", !blocked) |> summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = c(inquiry, n)) |> pull(ratio)
+prev_each <- set_names(100 * dim_v$mean_estimand[dim_v$n == 1012], dim_v$inquiry[dim_v$n == 1012])
+prev_text <- str_c(sprintf("%.1f", prev_each["spanish_speaking"]), " points (Spanish-speaking) and ", sprintf("%.1f", prev_each["muslim_teachers"]), " points (Muslim teachers)")
+power_item <- function(item_name, size) dim_v$power[dim_v$inquiry == item_name & dim_v$n == size]
+power_text <- function(size) str_c(sprintf("%.2f", power_item("spanish_speaking", size)), " for Spanish-speaking and ", sprintf("%.2f", power_item("muslim_teachers", size)), " for Muslim teachers")
+first_pass <- function(item_name) {
+  rows <- dim_v |> filter(inquiry == item_name, power > 0.8) |> slice_min(n, n = 1)
+  tibble(n = rows$n, power = rows$power)
+}
+sd_at <- function(size) sprintf("%.3f", mean(variations2$sd_estimate[variations2$method == "DIM" & !variations2$blocked & variations2$n == size]))
+lin_gain <-
+  read_study(study2) |>
+  mutate(item = str_extract(estimator, "^[a-z_]+?(?= (DIM|Lin|Combined|Placebo))"), method = str_remove(estimator, "^[a-z_]+ ")) |>
+  filter(inquiry == item, method %in% c("DIM", "Lin"), family == "Ex ante") |>
+  summarize(sd = mean(sd_estimate), .by = c(item, method)) |>
+  pivot_wider(names_from = method, values_from = sd) |>
+  mutate(gain = 100 * (1 - Lin / DIM))
+lin_gain_text <- str_c(str_flatten_comma(str_c(sprintf("%.0f", lin_gain$gain[match(c("nuclear_power", "public_transportation", "cnn"), lin_gain$item)]), " percent")), " (nuclear power, public transportation, and CNN, under the ex ante models)")
+```
+
+**Abstract.** Aronow, Coppock, Crawford, and Green (2015) asked 1,014 Mechanical Turk respondents five list experiments and the five matching direct questions, and proposed a combined estimator that adds the direct admissions to the list estimate among those who deny the item directly. The declaration formalizes the five lists as independent simple random assignments with the direct answers held fixed, and on the real data the combined estimator reproduces the paper's Table 3 for Study A (500 respondents), while the declaration pools all 1,014. The diagnosis finds the combined estimator the most precise of the three when every direct "yes" carries the item on the list, and biased upward when that assumption fails; the difference in means and Lin are unbiased under every model. The redesign varies the sample size and blocking on the direct answer for the two items few respondents admit directly, and finds the combined estimator's gain a few thousandths of RMSE that shrinks with the sample, while its bias under a failed assumption does not shrink. The lesson for the next experiment is to buy precision with respondents rather than with the combined estimator: a prevalence of about `r sprintf("%.0f", prevalence_0)` points needs 4,000 respondents, the first simulated size at which the difference in means passes power 0.8 (`r dim_power(4000)`).
+
+A replication ten months later (1,012 respondents) repeats the design. The declared difference in means, combined estimator, and both placebo tests reproduce all 100 published numbers in Tables A2 to A7. The combined estimator again wins under its own assumption (SD 0.031 to 0.051 for the three high-prevalence items against 0.049 to 0.078 for the difference in means) and is biased upward under the ex post models (0.038 to 0.140 for four items, coverage as low as 0.08), which Placebo Test I flags in proportion to the bias (correlation 0.73). Under the paper's own process the difference in means first passes power 0.8 at 3,000 respondents for Muslim teachers (0.836) and at 8,000 for Spanish-speaking (0.980; 0.788 at 4,000).
+
+## Study 1: five list experiments with direct questions
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 1,014 Mechanical Turk respondents of the main experiment. Each answered five list experiments (control lists of four, three, four, three, and four items) and the five matching direct questions. The declaration holds every direct answer fixed, so it assumes list assignment does not move the direct answers (the paper's Placebo Test II).
+- **Inquiries.** Each item's prevalence: the average effect of adding the item to its list.
+- **Data strategy.** Five independent simple random assignments at one half, one per list (517, 497, 528, 514, and 492 to the long list). The deposit does not document the procedure; `assignment_procedure()` on the five lists' arm sizes gives chi-square `r sprintf("%.2f", assignment1$chi2[1])` on `r assignment1$df[1]` df, lower tail `r sprintf("%.2f", assignment1$p_lower[1])`, so the sizes are no less dispersed than independent draws give, and the 32 joint cells of the five assignments (chi-square `r sprintf("%.1f", assignment1$chi2[2])` on `r assignment1$df[2]` df, lower tail `r sprintf("%.2f", assignment1$p_lower[2])`) fit independent assignments. Question order was randomized too: lists first (the paper's Study B) or direct questions first (Study A). The declaration pools the two orders and holds each respondent's order fixed.
+- **Answer strategy.** For each item, the conventional difference in means; Lin's covariate adjustment for that item's direct answer, the demographics, and question order; and the paper's combined estimator (`list::combinedListDirect()`), which adds the direct "yes" share to the list estimate among those who said "no".
+
+On the real data the combined estimator in Study A returns 0.666 (SE 0.048), 0.627 (0.049), 0.042 (0.074), 0.187 (0.074), and 0.533 (0.070), matching the paper's Table 3. The reproduction covers Study A (n = 500) only; the declaration pools both question orders (n = 1,014).
+
+### Diagnosis
+
+The combined estimator is unbiased only if every respondent who says "yes" directly carries the item on the list. The ex ante models build that assumption in: a direct "yes" always carries the item, and a direct "no" carries it with probability equal to the withholding rate. The ex post models do not: they let the probability of carrying the item follow the fitted list effect, which depends on the direct answer without being tied to it.
+
+Every prevalence is large next to its standard error under most models, so power says little; the figure instead shows precision, the standard deviation of each estimator across 500 simulations.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.5
+#| fig-cap: "Standard deviation of the estimates by withholding rate, under the ex ante models."
+gg_df <-
+  read_study(study) |>
+  filter(family == "Ex ante") |>
+  mutate(inquiry = factor(inquiry,
+    levels = c("nuclear_power", "public_transportation", "spanish_speaking", "muslim_teachers", "cnn"),
+    labels = c("Nuclear power", "Public transportation", "Spanish-speaking", "Muslim teachers", "CNN")))
+label_df <- filter(gg_df, withhold == max(withhold), inquiry == "CNN")
+
+ggplot(gg_df, aes(withhold, sd_estimate, color = method)) +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text(data = label_df, aes(label = method), nudge_x = 0.02, hjust = 0, size = 3) +
+  scale_x_continuous(limits = c(0, 0.52), breaks = c(0, 0.1, 0.2, 0.3)) +
+  scale_y_continuous(limits = c(0, NA)) +
+  scale_color_manual(values = method_colors) +
+  facet_wrap(~inquiry, nrow = 1) +
+  labs(x = "Withholding rate among direct \"no\" answers", y = "SD of estimates") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+Under the ex ante models all three estimators are unbiased, and the combined estimator is the most precise: its SD is `r rng1(sd_ea("Combined", TRUE))` for the three items with high direct shares (nuclear power, public transportation, and CNN), against `r rng1(sd_ea("DIM", TRUE))` for the difference in means. For the two items about one in ten respondents admit directly, the gain is small (about `r f3(mean(sd_ea("Combined", FALSE)))` against `r f3(mean(sd_ea("DIM", FALSE)))`), because the combined estimator borrows strength only from direct "yes" answers. Lin, which adjusts for the same direct answer, sits between the two.
+
+The ex post models do not force a direct "yes" to carry the item, and there the combined estimator is biased upward: by `r rng1(bias_ep("Copula OLS"), 2)` under the copulas and `r rng1(bias_ep("Forest"), 2)` under the forests (largest for CNN), with coverage as low as `r cov_ep_min`. Under the sharp null and the constant-effect model, where direct answers carry no information about the list, its bias is far larger. Difference in means and Lin stay unbiased with coverage near 0.95 under every model. The combined estimator's precision is bought with the assumption that direct admissions are truthful on the list, which the paper's Placebo Test I checks.
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+ex_post_plot(study)
+```
+
+The ex post models are an exception to the folding below: the combined estimator is biased under them, and the figure shows it. The models behind the figure, and the table of diagnosands, are folded.
+
+<details><summary>The models, and the diagnosands under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each unit's control count against its treated count for the first list (nuclear power) under each ex post model, for 400 respondents; the dashed line is no effect.
+
+```{r}
+#| results: asis
+descriptions <- model_descriptions
+descriptions[["Copula OLS"]] <- "No design effect: adding the item raises a respondent's count by zero or one, so Y(1) = Y(0) + S with S the respondent's answer to the sensitive item. S is 1 with probability equal to the respondent's fitted effect (an OLS fit of the demographics, question order, and the item's direct answer in each arm, differenced), clipped to [0, 1]. rho sets how S is tied to the respondent's residual: at rho = 1 respondents who count more items than predicted carry the item; at rho = 0 S is drawn independently. A treated respondent counting zero must have S = 0, and one counting every item must have S = 1. Each list is built separately."
+descriptions[["Forest"]] <- "The same as the copula, with the cross-fitted generalized random forest effect in place of the OLS one."
+descriptions[["Ex ante"]] <- "The paper's own data-generating process. The control count is the rho = 0 copula's (an OLS fit on control units plus a control residual, rounded to the list's range), so no treated outcome enters. A direct \"yes\" always carries the item; a direct \"no\" carries it with probability equal to the withholding rate."
+iwalk(descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "list1N_Z1_control", treated = "list1N_Z1_treatment", axis_label = "Nuclear power list count", jitter = 0.15, ncol = 3)
+```
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+How should a future list experiment on a low-prevalence sensitive item be designed, and should it lean on the combined estimator? The variations keep the two sensitive lists (Spanish-speaking and Muslim teachers) and five models: the paper's own process at withholding rates of 0, 0.1, and 0.2, under which the combined estimator's assumption holds, and the rho = 0 copula and forest, under which it fails. They vary the sample size and whether each list's assignment is blocked on that item's direct answer. The realized sample is a finite population, so each variation resamples respondents from the completed schedule with replacement; `variations.R` has the code. Power to reject a zero prevalence is not at its ceiling at the smaller sizes: across the five models, both items, and the three estimators it is `r str_flatten(sprintf("%.2f", range(variations$power[variations$n == 1014])), " to ")` at 1,014 respondents, `r str_flatten(sprintf("%.2f", range(variations$power[variations$n == 2000])), " to ")` at 2,000, and `r str_flatten(sprintf("%.2f", range(variations$power[variations$n == 4000])), " to ")` at 4,000. The figure shows RMSE rather than power because RMSE separates the estimators at every size.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "RMSE by sample size (log scale), simple random assignment. The first three columns satisfy the combined estimator's assumption; the last two do not."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(!blocked) |>
+  mutate(
+    model = fct_relevel(str_remove(model, "Ex ante, "), "withholding = 0", "withholding = 0.1", "withholding = 0.2", "Copula OLS, rho = 0"),
+    inquiry = factor(inquiry, levels = c("spanish_speaking", "muslim_teachers"), labels = c("Spanish-speaking", "Muslim teachers"))
+  )
+variations_plot(gg_df, y = "rmse", y_label = "RMSE", cols = "model", rows = "inquiry", base_size = 10)
+```
+
+When the assumption holds, the combined estimator's advantage for these items is small and shrinks with N: about `r f3(rmse_ea("DIM", 1014) - rmse_ea("Combined", 1014))` in RMSE at the original 1,014 (roughly `r f3(rmse_ea("Combined", 1014))` against `r f3(rmse_ea("DIM", 1014))` for the difference in means), and `r f3(rmse_ea("DIM", 8000) - rmse_ea("Combined", 8000))` by 8,000. Few respondents admit these items directly, so there is little for it to borrow. When the assumption fails its bias does not shrink: about `r sprintf("%.2f", mean(v1_rows("Forest", "Combined")$bias))` under the forest and `r rng1(v1_rows("Copula OLS", "Combined")$bias)` under the copula at every size. Under the forest it is already the worst estimator at 1,014 (RMSE `r rng1(v1_rows("Forest", "Combined", 1014)$rmse, 2)` against `r rng1(v1_rows("Forest", c("DIM", "Lin"), 1014)$rmse)`), and by 8,000 its RMSE has only fallen to about `r sprintf("%.2f", mean(v1_rows("Forest", "Combined", 8000)$rmse))` while the others reach `r sprintf("%.2f", mean(v1_rows("Forest", c("DIM", "Lin"), 8000)$rmse))`; coverage of its intervals falls to `r rng1(v1_rows("Forest", "Combined", 8000)$coverage, 2)`. Difference in means and Lin are unbiased with coverage near 0.95 under all five models. Adjusting for the direct answer barely helps (Lin's RMSE is within `r f3(ceiling(1000 * lin_within) / 1000)` of the difference in means), and blocking on the direct answer changes nothing beyond simulation noise (table below).
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  mutate(inquiry = if_else(inquiry == "spanish_speaking", "Spanish-speaking", "Muslim teachers")) |>
+  select(Model = model, Respondents = n, Blocked = blocked, Inquiry = inquiry, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(Coverage, decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The list experiments say how large a follow-up has to be to tell the prevalence of a sensitive item from zero. With 1,014 respondents the difference in means detects a prevalence of `r mde_range(1014)` percentage points with power 0.8, on the two lists that keep the sensitive item rare among direct answers. Under the paper's own process with no withholding, which gives those two items a prevalence of `r sprintf("%.1f", prevalence_0)` points, the difference in means has simulated power `r dim_power(1014)` at 1,014 respondents and `r dim_power(2000)` at 2,000, and first passes 0.8 at 4,000, the next size simulated (`r dim_power(4000)`); the normal approximation puts the crossing near `r n_label(n_for(prevalence_0))`. No simulated model puts the prevalence as low as 5 points; the approximation puts the size needed near `r n_label(n_for(5))`, beyond the largest simulated size of 8,000.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| message: false
+#| fig-cap: "The smallest prevalence detected with power 0.8, in percentage points, by number of respondents (log scale), for the difference in means under simple random assignment. One panel per sensitive item. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 1014, y_label = "Minimum detectable prevalence (percentage points)", facet = "inquiry")
+```
+
+The minimum detectable prevalence is 2.8 times the standard deviation of the difference in means (the normal approximation for a two-sided test at 0.05), averaged over the five models the variations hold fixed, which agree on it to within `r round(100 * (max(model_spread) - 1))` percent. The simulated power agrees: at 2,000 respondents the paper's own process with no withholding gives a prevalence of `r str_flatten(sprintf("%.1f", range(100 * check$mean_estimand)), " to ")` points, just short of the minimum detectable prevalence of `r mde_range(2000)` points, and the difference in means detects it with power `r str_flatten(sprintf("%.2f", range(check$power)), " to ")`. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+The recommendation for a future design: buy precision with N, not with the combined estimator. The standard deviation of the estimates falls from about `r sd_dim1(1014)` at 1,014 to `r sd_dim1(2000)` at 2,000, `r sd_dim1(4000)` at 4,000, and `r sd_dim1(8000)` at 8,000. Report the difference in means or Lin as the primary estimate, and the combined estimator alongside it with Placebo Test I, since its gain is bounded at a few thousandths while its bias, if direct admissions are not all truthful on the list, is bounded only by the model. These conclusions apply to items admitted directly by about one respondent in ten; for items with high direct shares (nuclear power, public transportation, CNN), the diagnosis above shows a larger gain that these variations did not test.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`combined.R`</summary>
+
+```{r}
+design_source(study, "combined.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+## Study 2: the replication experiment, ten months later
+
+The replication experiment repeats the main experiment's design on a fresh Mechanical Turk sample: the same five list experiments and direct questions, crossed with the same question-order factor, analysed with the same estimators. `studies/aronow_etal_2015_study_2/` is Study 1's code with the sample, the assignment procedure, and the answer strategy changed where this section says so.
+
+### Declaration
+
+```{r}
+design_source(study2)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The `r n_comma(nrow_rep)` Mechanical Turk respondents of the replication experiment (`r n_comma(n_deposited)` in the deposit, `r n_deposited - nrow_rep` dropped by the maintained replication's complete-case filter for a blank list count or direct answer). Each answered five list experiments (control lists of four, three, four, three, and four items) and the five matching direct questions. The declaration holds every direct answer fixed, so it assumes list assignment does not move the direct answers (Placebo Test II checks this).
+- **Inquiry.** Each item's prevalence: the average effect of adding the item to its list. Each item also has two inquiries for the placebo tests: the average list effect among respondents who say "yes" directly (Placebo Test I tests it against 1), and the effect of list assignment on the direct answers, which is 0 because the direct answers are held fixed (Placebo Test II).
+- **Data strategy.** Five independent simple random assignments, one per list, each with probability one half (`r str_flatten_comma(sizes_treated)` assigned to the long list). The paper, the instrument, and the code are silent on the procedure, so `assignment_procedure()` decides: the five lists' arm sizes against one half give a chi-square of `r sprintf("%.2f", a_lists$chi2)` on `r a_lists$df` df (lower tail `r sprintf("%.3f", a_lists$p_lower)`), and the 32 joint cells of the five assignments against one thirty-second each give `r sprintf("%.1f", a_joint$chi2)` on `r a_joint$df` df (lower tail `r sprintf("%.3f", a_joint$p_lower)`). Both are consistent with independent draws, so the assignment is simple, and the five assignments are independent of one another. Question order (lists first, the paper's Study B, or direct questions first, Study A) was randomized as well: `r str_flatten(order_sizes$n, " and ")` respondents, an exact split. The declaration holds each respondent's order fixed (it enters the ex post models and Lin as a covariate), so the order factor is pooled and not assigned in the design.
+- **Answer strategy.** For each item, the conventional difference in means (the paper's "standard list" estimate); Lin's covariate adjustment for that item's direct answer, the demographics, and question order; and the paper's combined estimator (`list::combinedListDirect()`), which adds the direct "yes" share to the list estimate among those who said "no". Each item also carries the paper's two placebo tests, as the paper computes them: Placebo Test I, the list difference in means among direct "yes" respondents tested against 1, and Placebo Test II, the difference in the direct "yes" share between the long-list and short-list arms tested against 0.
+
+The paper publishes every estimate separately for the two question orders, Study A and Study B, with `r n_comma(order_n$n[1])` respondents each (Tables A2 to A7). The declared estimators, applied to each order's respondents, reproduce all `r n_published` published numbers (an estimate, its standard error, or a p-value, for the difference in means, the combined estimator, and the two placebo tests): `r n_reproduce` match the maintained replication's output to 1e-8 and `r n_printed` match the printed table at its three decimals. Study A's combined estimates are `r est_text("Study A")`, and Study B's are `r est_text("Study B")`. The declaration pools both orders (n = `r n_comma(nrow_rep)`), which no table reports; its estimates are in `real_data_check.csv` beside the published ones. Lin has no published counterpart.
+
+Known issues:
+
+- The deposit holds `r n_comma(n_deposited)` respondents; the maintained replication drops `r n_deposited - nrow_rep` with a blank list count or direct answer, leaving `r n_comma(nrow_rep)`, the count the paper's tables use.
+- The inventory row recorded the assignment procedure as unknown; it is simple (above). The same test on the main experiment's arm sizes also gives simple (chi-square 3.61 on 5 df, lower tail 0.393), which Study 1's declaration of complete assignment at the realized sizes does not follow.
+- Not declared: the question-order contrast the paper reports (Table A8, Study A minus Study B), because the order factor is pooled and held fixed; the comparison of the replication with the main experiment, which the paper makes in one sentence (the estimates "vary somewhat between the original experiments and the replication, but none of these differences are significant") and no published table reports, so there is no number to reproduce; and the paper's own placebo power simulations (Figures A1 and A2).
+- The sharp-null and constant-effect schedules hold observed counts as both potential outcomes, so a treated respondent who counted every item of a long list carries a control count above the short list's range (`r off_sharp` rows under the sharp null, `r off_const` under the constant-effect model, each counted over the five lists). Every other model has no value off its support, and no effect other than 0 or 1. The conclusions about estimator bias rest on the copula, forest, and ex ante models.
+
+### Diagnosis
+
+The combined estimator is unbiased only if every respondent who says "yes" directly carries the item on the list. The ex ante models build that assumption in: a direct "yes" always carries the item, and a direct "no" carries it with probability equal to the withholding rate (a withholder, in the paper's language), which the estimator handles because it estimates the list difference among those who said "no". The ex post models do not build it in: they let the probability of carrying the item follow the fitted list effect, which depends on the direct answer without being tied to it.
+
+```{r}
+rng3 <- function(x) str_flatten(sprintf("%.3f", range(x)), " to ")
+main2 <- dg2() |> filter(method %in% c("DIM", "Lin", "Combined"), inquiry == item)
+ex_ante2 <- filter(main2, family == "Ex ante")
+ex_post2 <- filter(main2, family %in% c("Copula OLS", "Forest"))
+sd_range <- function(items_vec, method_name) rng3(ex_ante2$sd_estimate[ex_ante2$item %in% items_vec & ex_ante2$method == method_name])
+high_items <- c("nuclear_power", "public_transportation", "cnn")
+low_items <- c("spanish_speaking", "muslim_teachers")
+bias_combined <- function(items_vec, fams) rng3(ex_post2$bias[ex_post2$item %in% items_vec & ex_post2$family %in% fams & ex_post2$method == "Combined"])
+```
+
+Every prevalence is large next to its standard error under most models, so power says little; the figure shows precision, the standard deviation of each estimator across `r unique(main2$n_sims)` simulations.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.5
+#| fig-cap: "Standard deviation of the estimates by withholding rate, under the ex ante models."
+gg_df <-
+  ex_ante2 |>
+  mutate(inquiry = factor(inquiry, levels = items2, labels = item_labels2))
+label_df <- filter(gg_df, withhold == max(withhold), inquiry == "CNN")
+
+ggplot(gg_df, aes(withhold, sd_estimate, color = method)) +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text(data = label_df, aes(label = method), nudge_x = 0.02, hjust = 0, size = 3) +
+  scale_x_continuous(limits = c(0, 0.52), breaks = c(0, 0.1, 0.2, 0.3)) +
+  scale_y_continuous(limits = c(0, NA)) +
+  scale_color_manual(values = method_colors) +
+  facet_wrap(~inquiry, nrow = 1) +
+  labs(x = "Withholding rate among direct \"no\" answers", y = "SD of estimates") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+Under the ex ante models all three estimators are unbiased (absolute bias at most `r sprintf("%.3f", max(abs(ex_ante2$bias)))`) with coverage `r rng3(ex_ante2$coverage)`, and the combined estimator is the most precise: its SD is `r sd_range(high_items, "Combined")` for the three items with high direct shares (nuclear power, public transportation, and CNN), against `r sd_range(high_items, "DIM")` for the difference in means and `r sd_range(high_items, "Lin")` for Lin. For the two items about one respondent in ten admits directly, the gain is small (`r sd_range(low_items, "Combined")` against `r sd_range(low_items, "DIM")`), because the combined estimator borrows strength only from direct "yes" answers.
+
+The ex post models do not force a direct "yes" to carry the item, and there the combined estimator is biased upward: by `r bias_combined(setdiff(items2, "muslim_teachers"), c("Copula OLS", "Forest"))` across four items (largest for CNN under the forests), with coverage as low as `r sprintf("%.2f", min(ex_post2$coverage[ex_post2$method == "Combined"]))`. For Muslim teachers, which few respondents admit directly, the bias is only `r bias_combined("muslim_teachers", c("Copula OLS", "Forest"))`. Under the sharp null, where direct answers carry no information about the list, its bias is far larger (`r rng3(main2$bias[main2$design == "Sharp null" & main2$method == "Combined"])`). The difference in means and Lin stay unbiased under every model, with coverage `r rng3(main2$coverage[main2$method != "Combined" & main2$family != "Sharp null"])` outside the sharp null (three Lin cells sat at 0.92 to 0.93 in the 500 simulations, so those three models were rerun at 2,000, where every difference-in-means and Lin coverage is `r rng3(recheck2$coverage)`; `recheck.R`). The combined estimator's precision is bought with the assumption that direct admissions are truthful on the list, which the paper's Placebo Test I checks.
+
+#### The placebo tests
+
+Each placebo test is declared as an estimator with its own inquiry, so its rejection rate is a diagnosand. Placebo Test II should reject at the test's size, because the declaration holds the direct answers fixed: its rejection rate is `r rng3(plac2$power[plac2$method == "Placebo II"])` under every model. Placebo Test I tests the average list effect among direct "yes" respondents against 1, so under the ex ante models, where a direct "yes" always carries the item, it too rejects at its size (`r rng3(plac2$power[plac2$method == "Placebo I" & plac2$family == "Ex ante"])`), and the rate does not rise with the withholding rate: withholders say "no", so the test never sees them, and the combined estimator does not need them to be absent. Under the copulas and forests the test rejects at rates from `r sprintf("%.2f", min(plac_post$power))` to `r sprintf("%.2f", max(plac_post$power))`, and across the `r nrow(plac_post)` item-by-model cells its rejection rate correlates `r sprintf("%.2f", cor(plac_post$power, plac_post$bias))` with the combined estimator's bias: it flags the items where the assumption fails (high rates for CNN and Spanish-speaking under the forests, and for the three large items under the copulas) and stays quiet for Muslim teachers, where the combined estimator's bias is small.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Rejection rate of each placebo test (500 simulations) under each model. The ex ante models are the ones where a direct yes carries the item."
+gg_df <-
+  dg2() |>
+  filter(str_detect(method, "^Placebo")) |>
+  mutate(
+    inquiry = factor(item, levels = items2, labels = item_labels2),
+    design = fct_rev(design)
+  )
+label_df <- filter(gg_df, inquiry == "Nuclear power", design == levels(design)[1])
+ggplot(gg_df, aes(power, design, color = method)) +
+  geom_vline(xintercept = 0.05, linetype = "dotted", color = "grey60") +
+  geom_point(size = 1.8) +
+  geom_text(data = label_df, aes(label = method), nudge_y = 0.55, hjust = 0.5, size = 3) +
+  scale_color_manual(values = method_colors[c(2, 1)]) +
+  scale_x_continuous(limits = c(0, 1), breaks = c(0, 0.5, 1)) +
+  facet_wrap(~inquiry, nrow = 1) +
+  labs(x = "Rejection rate (the test's size where its null is true)", y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+On the real data, Placebo Test II rejects at 0.05 for `r plac_real("placebo_ii")` and Placebo Test I for `r plac_real("placebo_i")` (the declared estimators' p-values in `real_data_check.csv`, which are the paper's Tables A3, A4, A6, and A7).
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of `r unique(main2$n_sims)` simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+ex_post_plot(study2, inquiries = items2)
+```
+
+The ex post models are an exception to the folding below: the combined estimator is biased under them, and the figure shows it. The models behind the figure, and the table of diagnosands, are folded.
+
+<details><summary>The models, and the diagnosands under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each unit's control count against its treated count for the first list (nuclear power) under each ex post model, for 400 respondents; the dashed line is no effect.
+
+```{r}
+#| results: asis
+descriptions <- model_descriptions
+descriptions[["Copula OLS"]] <- "No design effect: adding the item raises a respondent's count by zero or one, so Y(1) = Y(0) + S with S the respondent's answer to the sensitive item. S is 1 with probability equal to the respondent's fitted effect (an OLS fit of the demographics, question order, and the item's direct answer in each arm, differenced), clipped to [0, 1]. rho sets how S is tied to the respondent's residual: at rho = 1 respondents who count more items than predicted carry the item; at rho = 0 S is drawn independently. A treated respondent counting zero must have S = 0, and one counting every item must have S = 1. Each list is built separately."
+descriptions[["Forest"]] <- "The same as the copula, with the cross-fitted generalized random forest effect in place of the OLS one."
+descriptions[["Ex ante"]] <- "The paper's own data-generating process. The control count is the rho = 0 copula's (an OLS fit on control units plus a control residual, rounded to the list's range), so no treated outcome enters. A direct \"yes\" always carries the item; a direct \"no\" carries it with probability equal to the withholding rate."
+iwalk(descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study2, control = "list1N_Z1_control", treated = "list1N_Z1_treatment", axis_label = "Nuclear power list count", jitter = 0.15, ncol = 3)
+```
+
+```{r}
+diagnosand_table(study2, c("Sharp null", "Constant", "Copula OLS", "Forest"), inquiries = items2)
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study2, "Ex ante", inquiries = items2)
+```
+
+</details>
+
+<details><summary>The placebo tests under every model</summary>
+
+```{r}
+dg2() |>
+  filter(str_detect(method, "^Placebo")) |>
+  arrange(method, inquiry, design) |>
+  select(Test = method, Item = item, Model = design, Estimand = mean_estimand, Power = power, Coverage = coverage) |>
+  mutate(Model = as.character(Model), Item = str_replace_all(Item, "_", " ")) |>
+  gt() |>
+  fmt_number(Estimand, n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study2)
+```
+
+</details>
+
+### Redesign
+
+How should a future list experiment on a low-prevalence sensitive item be designed, and should it lean on the combined estimator? The variations keep the two sensitive lists (Spanish-speaking and Muslim teachers) and five models: the paper's own process at withholding rates of 0, 0.1, and 0.2, under which the combined estimator's assumption holds, and the rho = 0 copula and forest, under which it fails. They vary the sample size (`r str_flatten_comma(n_comma(sort(unique(variations2$n))))` respondents) and whether each list's assignment is blocked on that item's direct answer (complete random assignment within the two direct-answer blocks, against the as-run simple assignment, so the comparison bundles blocking with the move from simple to complete assignment). The realized sample is a finite population, so each variation resamples respondents from the completed schedule with replacement; `variations.R` has the code. The question-order factor is pooled in the declaration, so a variation that changes the order design is untested. Power to reject a zero prevalence is not at its ceiling at the smaller sizes: across the five models, both items, and the three estimators it is `r power_rng(1012)` at 1,012 respondents, `r power_rng(2000)` at 2,000, and `r power_rng(4000)` at 4,000. The figure shows RMSE rather than power because RMSE separates the estimators at every size.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "RMSE by sample size (log scale), simple random assignment as run. The first three columns satisfy the combined estimator's assumption; the last two do not."
+gg_df <-
+  variations2 |>
+  filter(!blocked) |>
+  mutate(
+    model = fct_relevel(str_remove(model, "Ex ante, "), "withholding = 0", "withholding = 0.1", "withholding = 0.2", "Copula OLS, rho = 0"),
+    inquiry = factor(inquiry, levels = c("spanish_speaking", "muslim_teachers"), labels = c("Spanish-speaking", "Muslim teachers"))
+  )
+variations_plot(gg_df, y = "rmse", y_label = "RMSE", cols = "model", rows = "inquiry", base_size = 10)
+```
+
+When the assumption holds, the combined estimator's advantage for these items is small and shrinks with N: its RMSE is `r rmse_at("Combined", 1012)` against `r rmse_at("DIM", 1012)` for the difference in means at the original 1,012 (averaged over the three ex ante models and both items), and `r rmse_at("Combined", 8000)` against `r rmse_at("DIM", 8000)` at 8,000. Few respondents admit these items directly, so there is little for it to borrow. When the assumption fails its bias does not shrink with N, and it is not uniform: under the forest the Spanish-speaking bias is about `r sprintf("%.3f", forest_bias("spanish_speaking"))` at every size, so its RMSE is `r forest_rmse("spanish_speaking", 1012)` at 1,012 and `r forest_rmse("spanish_speaking", 8000)` at 8,000 against `r forest_rmse_dim("spanish_speaking", 8000)` for the difference in means, and its coverage falls to `r sprintf("%.2f", forest_cov("spanish_speaking", 8000))`; for Muslim teachers the forest bias is only about `r sprintf("%.3f", forest_bias("muslim_teachers"))`. Difference in means and Lin are unbiased with coverage `r rng3(variations2$coverage[variations2$method != "Combined"])` under all five models. Adjusting for the direct answer barely helps (Lin's SD is within `r sprintf("%.4f", max(lin_gap))` of the difference in means), and blocking on the direct answer lowers the SD of the difference in means by `r str_flatten(sprintf("%.0f", 100 * block_gain), " to ")` percent across the sizes, a gain smaller than the sample-size steps (table below).
+
+<details><summary>All variations</summary>
+
+```{r}
+variations2 |>
+  mutate(inquiry = if_else(inquiry == "spanish_speaking", "Spanish-speaking", "Muslim teachers")) |>
+  select(Model = model, Respondents = n, Blocked = blocked, Inquiry = inquiry, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(Coverage, decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The replication says how large a follow-up has to be to tell the prevalence of a sensitive item from zero. With 1,012 respondents the difference in means detects a prevalence of `r mde_range2(1012)` percentage points with power 0.8, on the two lists that keep the sensitive item rare among direct answers. Under the paper's own process with no withholding, which gives the two items prevalences of `r prev_text`, the difference in means has simulated power `r power_text(1012)` at 1,012 respondents and `r power_text(2000)` at 2,000; Muslim teachers first passes 0.8 at `r n_comma(first_pass("muslim_teachers")$n)` (power `r sprintf("%.3f", first_pass("muslim_teachers")$power)`) and Spanish-speaking, whose prevalence is lower, at `r n_comma(first_pass("spanish_speaking")$n)` (power `r sprintf("%.3f", first_pass("spanish_speaking")$power)`; at 4,000 it is `r sprintf("%.3f", power_item("spanish_speaking", 4000))`, short of 0.8). The normal approximation puts the crossing near `r n_comma(n_for2(prev_each["muslim_teachers"]))` and `r n_comma(n_for2(prev_each["spanish_speaking"]))`. No simulated model puts either prevalence as low as 5 points; the approximation puts the size needed for 5 points near `r n_comma(n_for2(5))`, beyond the largest simulated size of 8,000.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| message: false
+#| fig-cap: "The smallest prevalence detected with power 0.8, in percentage points, by number of respondents (log scale), for the difference in means under simple random assignment. One panel per sensitive item. The dotted line marks the design as run."
+gg_df <- mde2
+mde_plot(gg_df, as_run = 1012, y_label = "Minimum detectable prevalence (percentage points)", facet = "inquiry")
+```
+
+The minimum detectable prevalence is 2.8 times the standard deviation of the difference in means (the normal approximation for a two-sided test at 0.05), averaged over the five models the variations hold fixed, which agree on it to within `r round(100 * (max(model_spread2) - 1))` percent. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+The recommendation for a future design: buy precision with N, not with the combined estimator. The standard deviation of the difference in means falls from about `r sd_at(1012)` at 1,012 to `r sd_at(2000)` at 2,000, `r sd_at(4000)` at 4,000, and `r sd_at(8000)` at 8,000. Report the difference in means or Lin as the primary estimate, and the combined estimator alongside it with Placebo Test I, since its gain for these items is bounded at a few thousandths of RMSE while its bias, if direct admissions are not all truthful on the list, is bounded only by the model, and Placebo Test I flags the failure where it is large (the diagnosis above). These conclusions apply to items admitted directly by about one respondent in ten; for the items with high direct shares (nuclear power, public transportation, and CNN) the diagnosis shows a larger gain that these variations did not test, and Lin's SD gain over the difference in means there is `r lin_gain_text`.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study2, "data.R")
+```
+
+</details>
+
+<details><summary>`combined.R`</summary>
+
+```{r}
+design_source(study2, "combined.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study2, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study2, "schedules.R")
+```
+
+</details>
+
+<details><summary>`recheck.R`</summary>
+
+```{r}
+design_source(study2, "recheck.R")
+```
+
+</details>
+
+<details><summary>`counts.R`</summary>
+
+```{r}
+design_source(study2, "counts.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study2, "variations.R")
+```
+
+</details>

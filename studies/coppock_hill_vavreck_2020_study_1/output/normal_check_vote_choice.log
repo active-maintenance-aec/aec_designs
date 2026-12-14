@@ -1,0 +1,49 @@
+# A tibble: 12 × 12
+   week       inquiry         model               mean_error sd_estimate
+   <date>     <chr>           <chr>                    <dbl>       <dbl>
+ 1 2016-07-04 2016-07-04_ad45 Sharp null          -0.0000220      0.0319
+ 2 2016-07-04 2016-07-04_ad44 Sharp null           0.000848       0.0343
+ 3 2016-07-04 2016-07-04_ad45 Average effect 0.02 -0.00225        0.0302
+ 4 2016-07-04 2016-07-04_ad44 Average effect 0.02 -0.000299       0.0318
+ 5 2016-09-19 2016-09-19_ad74 Sharp null           0.00168        0.0387
+ 6 2016-09-19 2016-09-19_ad75 Sharp null          -0.00202        0.0413
+ 7 2016-09-19 2016-09-19_ad74 Average effect 0.02 -0.00171        0.0412
+ 8 2016-09-19 2016-09-19_ad75 Average effect 0.02 -0.00116        0.0393
+ 9 2016-09-05 2016-09-05_ad60 Sharp null          -0.00205        0.0408
+10 2016-09-05 2016-09-05_ad99 Sharp null          -0.00179        0.0411
+11 2016-09-05 2016-09-05_ad60 Average effect 0.02  0.0000402      0.0421
+12 2016-09-05 2016-09-05_ad99 Average effect 0.02  0.000441       0.0411
+   mean_se_estimate  ks_p tail_two_sided published_se  sims sd_ratio se_ratio
+              <dbl> <dbl>          <dbl>        <dbl> <int>    <dbl>    <dbl>
+ 1           0.0321 0.920          0.05        0.0317   500    1.01     1.01 
+ 2           0.0325 0.770          0.082       0.0318   500    1.08     1.02 
+ 3           0.0321 0.917          0.04        0.0317   500    0.952    1.01 
+ 4           0.0325 0.999          0.062       0.0318   500    0.999    1.02 
+ 5           0.0390 0.885          0.052       0.0404   500    0.958    0.964
+ 6           0.0390 0.829          0.068       0.0385   500    1.07     1.01 
+ 7           0.0400 0.803          0.046       0.0404   500    1.02     0.989
+ 8           0.0394 0.910          0.052       0.0385   500    1.02     1.02 
+ 9           0.0410 0.859          0.044       0.0428   500    0.953    0.959
+10           0.0410 0.679          0.032       0.0414   500    0.994    0.992
+11           0.0414 0.796          0.048       0.0428   500    0.983    0.966
+12           0.0410 0.734          0.054       0.0414   500    0.994    0.990
+# A tibble: 6 × 4
+  week       model               simulated_corr  sims
+  <date>     <chr>                        <dbl> <int>
+1 2016-07-04 Sharp null                  -0.234   500
+2 2016-07-04 Average effect 0.02         -0.237   500
+3 2016-09-19 Sharp null                  -0.537   500
+4 2016-09-19 Average effect 0.02         -0.525   500
+5 2016-09-05 Sharp null                   0.493   500
+6 2016-09-05 Average effect 0.02          0.523   500
+# A tibble: 4 × 3
+  pair                                         weeks mean_corr
+  <chr>                                        <int>     <dbl>
+1 Trump and Clinton items, opposite directions     1     0.283
+2 Trump and Clinton items, same direction         10    -0.292
+3 Same item, opposite directions                   3    -0.551
+4 Same item, same direction                        3     0.476
+# A tibble: 1 × 1
+  se_ratio
+     <dbl>
+1    0.886

@@ -1,0 +1,311 @@
+---
+title: "Coppock, Gross, Porter, Thorson, and Wood (2023)"
+subtitle: "Fact-checks reduce belief in false claims, and the effect persists. 24 survey experiments in eight panels (2020)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_etal_2023.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_etal_2023_study_1"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(
+    n_experiments == 24, share == 1 / 3, method == "REML, covariates",
+    (inquiry == "control_pooled" & model == "Ex ante, misinformation arm, effect = 2, slope = 0") | (inquiry == "factcheck_pooled" & model == "Ex ante, factcheck arm, effect = -4, slope = 0")
+  ) |>
+  mutate(estimand = if_else(inquiry == "control_pooled", "Misinformation effect", "Correction effect"), mde = 2.8 * sd_estimate)
+mde_at <- function(kind, size) sprintf("%.2f", mde$mde[mde$estimand == kind & mde$n == size])
+power_at <- function(kind, size) sprintf("%.2f", mde$power[mde$estimand == kind & mde$n == size])
+first_pass <- function(kind) min(mde$n[mde$estimand == kind & mde$power > 0.8])
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+n_for <- function(kind, effect) signif(mean((mde$mde * sqrt(mde$n))[mde$estimand == kind])^2 / effect^2, 2)
+sd_ratio <-
+  variations |>
+  filter(n_experiments == 24, share == 1 / 3, method == "REML, covariates", n == 52887) |>
+  summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = inquiry)
+check <-
+  mde |>
+  filter(estimand == "Misinformation effect", n == 13222) |>
+  mutate(power_at_effect = pnorm(abs(mean_estimand) / sd_estimate - qnorm(0.975)))
+```
+
+**Abstract.** Coppock, Gross, Porter, Thorson, and Wood (2023) ran 24 fact-check experiments in eight panel surveys in 2020: 17,629 respondents each saw three false claims (52,887 respondent-topic rows), and each row was assigned to the claim alone (misinformation), the claim followed by its PolitiFact fact-check, or neither. The declaration formalizes the 24 experiments as run, with an independent draw over the three arms for every row and the paper's per-experiment regressions and random-effects pool as the answer strategy, and the declared estimators reproduce all 100 published estimates and standard errors. The diagnosis finds that every single experiment detects a correction of the size the paper reports, about 10 points, and, with the published estimator (the difference in means), none detects its misinformation effect of about 4 points with power 0.8, though with covariates three Panel 4 experiments do; in the pool, the random-effects estimator is conservative and the fixed-effects regression is biased when effects differ across experiments. The redesign varies the respondents, the number of experiments, and the control share, and finds that what matters is the number of respondent-topic rows, not how they divide into experiments. The lesson for the next experiment is about the smaller contrast: a pooled misinformation effect of 2 points needs `r scales::label_comma()(first_pass("Misinformation effect"))` rows (power `r power_at("Misinformation effect", first_pass("Misinformation effect"))`), half the as-run size, while a correction effect of 4 points is detected with power `r power_at("Correction effect", 13222)` at a quarter of it.
+
+## Study 1: 24 fact-check experiments
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `diagnose_each()`, which declares each model's design from `design.R` with only that model's schedule in scope, and holds everything else fixed.
+
+- **Model.** Eight panel surveys fielded on Lucid and MTurk in September to November 2020 (Panels 1 to 7, Panel 1 on both platforms) with 17,629 respondents. Each respondent saw three topics, so the 52,887 respondent-topic rows hold 24 experiments (a panel by topic) built on 21 distinct PolitiFact fact-checks (three topics ran on both platforms of Panel 1). The unit of the declaration is the respondent-topic row, and a respondent's three rows share their covariates and nothing else in the data. The outcome is belief certainty in the false claim, 0 to 100, piled at 0 (17 percent) and at 100 (5 percent); it is missing for 11 to 14 percent of rows on Lucid, 3 percent on MTurk, and 50 percent in Panel 6, and the models hold those non-responders fixed across arms (response rates are the same across arms, 0.88 each). The wave 2 and 3 outcomes are not declared. One model set covers all 24 experiments: the arms are fit separately on the paper's thirteen covariates, 23 experiment indicators (so each arm has its own level in each experiment, and each experiment its own effects), and the respondent's party times the claim's congeniality, because the paper's finding is that effects differ by party on congenial claims. A respondent's residuals across topics are correlated (an intraclass correlation of 0.29 after the covariate fit), and the models do not carry that correlation: the respondent effect is absent from every schedule (see the answer strategy for why it should not move the standard errors under this assignment, and the variations for where it would).
+- **Inquiries.** In each experiment, two contrasts with misinformation as the reference: the correction effect (misinformation followed by the fact-check, minus misinformation) and the misinformation effect, declared with the regression's sign, control minus misinformation, so it is the negative of the paper's printed misinformation effect. That is 48 per-experiment inquiries. The paper's headline is the pooled value of each contrast over the 24 experiments (a misinformation effect of 4.3 points and a correction effect of -10.5), from a random-effects meta-analysis, and the declared pooled inquiry is the average of the 24 experiments' effects, each experiment weighted equally. The per-experiment and pooled inquiries differ in what they average and not in what they mean: the pooled inquiry is a finite average of the per-experiment ones. A random-effects mean is also read as the mean of a population of experiments, a quantity the 24 experiments sample, and the design as run cannot ask about it (the variations resample respondents, not experiments).
+- **Data strategy.** Each respondent-topic row is assigned by an independent draw over the three arms, with probabilities 1/3 each in 23 experiments and 0.4, 0.2, and 0.4 (misinformation, control, fact-check) in Panel 5 topic 2. The procedure is not documented, so both the independence and the probabilities are decided from the realized arm sizes. The three topics of a respondent are independent draws: the share of respondents with the same arm on all three topics is 0.11 (1/9 under independence) and with three different arms 0.22 (2/9). Arm sizes within experiments vary as independent draws do (for example 751, 783, and 787 in Panel 1 Lucid topic 1); Panel 5 topic 2 is the exception, with 908 misinformation, 443 control, and 849 fact-check respondents, which fits the unequal probabilities and is declared as run (`output/experiment_check.csv` has every experiment's arm sizes). The outcome is measured immediately after treatment (wave 1 of the panel).
+- **Answer strategy.** The published estimators, in every experiment: the regression of belief certainty on the arm (misinformation is the reference) with HC2 standard errors, without covariates ("DIM") and with the paper's thirteen covariates ("Covariates", dropping rows with a missing covariate, as the paper does); each regression fits all three arms and the term picks the contrast. The pooled estimate is a random-effects meta-analysis (REML) of the 24 per-experiment estimates and standard errors ("REML, covariates" is the paper's headline, "REML, no covariates" its unadjusted version), a function because no stock estimator pools regressions fit to different subsets. Two alternatives are not in the paper: a pooled regression with experiment fixed effects, with HC2 standard errors and with standard errors clustered on the respondent ("CR0"). The published per-experiment standard errors are not clustered on the respondent. Under independent assignment over a respondent's topics the experiments' estimates are independent across the randomization, so the clustering changes nothing in the design-based diagnosis (the table below reports it as a check).
+
+#### The real data
+
+On the real data the declared estimators return every published per-experiment estimate and standard error (24 experiments, two contrasts, with and without covariates: 96 rows) and the four pooled rows, 100 of 100 (largest difference in an estimate or a standard error, 7e-15). The published values are the maintained reproduction's fits of Tables A2 to A4. The declared estimate is the regression's own coefficient, so the control contrast carries the opposite sign to the paper's printed misinformation effect.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  filter(experiment == "pooled") |>
+  mutate(contrast = if_else(contrast == "control", "Control minus misinformation", "Fact-check minus misinformation"), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Contrast = contrast, Estimator = method, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The random-effects standard errors (1.07 and 1.14 with covariates) are two and a half times those of the pooled fixed-effects regression (0.42 and 0.43), which treats the 24 experiments as the population and weights by precision. The regression is also what the clustering question is about: clustering on the respondent moves the standard error from 0.421 to 0.424 and from 0.426 to 0.433.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_pooled.csv"), show_col_types = FALSE) |>
+  select(Contrast = contrast, Estimator = method, Estimate = estimate, SE = std.error) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+<details><summary>All 96 per-experiment estimates</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  filter(experiment != "pooled") |>
+  mutate(reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Experiment = experiment, Contrast = contrast, Estimator = method, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Diagnosis
+
+The paper's finding is a pooled one: misinformation raises belief certainty by about 4 points, the fact-check lowers it by about 10.5 points relative to misinformation, and the second is more than twice the first. Individual experiments are noisier. The diagnosis asks how much each experiment could detect on its own, how the pooled estimators behave when the experiments are not homogeneous, and what the random-effects standard error buys over a fixed-effects one.
+
+The ex ante models hypothesize an effect of one arm at a time in every experiment, in points on the 100-point scale: misinformation raises belief certainty by 2, 4, or 6 points with the fact-check arm at control, or the fact-check arm lowers it by 4, 8, or 12 points with misinformation at control (so the correction effect is the fact-check arm's effect). Each contrast is read against the models that move its arm, and the zero-effect model is shared. The outcome piles at both ends of its support, so each ex ante model solves for the shift that delivers the stated average effect with every outcome kept inside 0 to 100: a 4-point effect of misinformation has an average estimand of 4.0 points and a 4-point effect of the fact-check arm has an average estimand of 4.0 points (the experiments' own estimands range from 3.7 to 4.2 and from 3.1 to 4.6). In the two power figures each panel is one experiment, and its two lines are two estimators of the same contrast, the regression without and with the covariates.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power to detect the misinformation effect in three experiments (Panel 1 Lucid topic 1, Panel 5 Lucid topic 2, and Panel 6 MTurk topic 1), by the hypothesized effect. One panel per experiment; the lines are the two estimators of its misinformation effect, the regression without covariates (DIM) and with them (Covariates). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "size", x_label = "Hypothesized effect of misinformation (points)", keep = slope == 0 & arm %in% c(NA, "misinformation"),
+  inquiries = c("control_p1L_1", "control_p5L_2", "control_p6M_1"))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power to detect the correction effect in the same three experiments, by the magnitude of the hypothesized effect of the fact-check arm. One panel per experiment; the lines are the two estimators (DIM and Covariates). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "size", x_label = "Magnitude of the hypothesized effect of the fact-check arm (points)", keep = slope == 0 & arm %in% c(NA, "factcheck"),
+  inquiries = c("factcheck_p1L_1", "factcheck_p5L_2", "factcheck_p6M_1"))
+```
+
+An experiment has about 2,200 respondents (700 to 900 per arm) and a standard error of 1.4 to 3.4 points on each contrast (median 2.1 without covariates and 1.8 with, most between 1.5 and 2.5; Panel 6 respondents are fewer and Panel 5 topic 2 has few controls). A 2-point effect of misinformation is detected with power 0.10 to 0.34 across the two estimators (0.10 to 0.28 for the difference in means, 0.12 to 0.34 with covariates) and a 4-point effect of the fact-check arm with power 0.20 to 0.80 for the difference in means (median 0.61) and 0.24 to 0.82 with covariates (median 0.68), depending on the experiment. At the effects the paper reports, under the constant-effect model at the observed difference in means, every experiment detects the correction (about 10 points, 9.5 to 11.6 by experiment) with power of at least 0.88 for the difference in means and 0.97 with covariates, and the difference in means, the published estimator, detects the misinformation effect (4.4 points) with power above 0.8 in no experiment: its power is below 0.8 in all 24 experiments and below 0.5 in six; with covariates three experiments pass (Panel 4 MTurk, all three topics, at 0.82 to 0.89) and three fall below 0.5. Covariates narrow the standard deviation of the per-experiment estimates by 7 percent at the median (mean 8, at most 34), which is worth about one respondent in seven.
+
+The pooled inquiries are different. At the lowest hypothesized effects the pooled estimators have power 1 (a 2-point misinformation effect has an estimand of 2.0 and a pooled standard deviation of 0.33 to 0.37), so power does not separate them, and the diagnosis reads their precision, bias, and coverage under the ex post models instead.
+
+The pooled estimators weight experiments differently, so the ex post models can catch one out: the fixed-effects regression is biased under the heterogeneous-effects models and the random-effects estimator is conservative. The per-experiment estimators rely only on random assignment, so for them the ex post models confirm unbiasedness and check the standard errors. Their models, figures, and tables are folded below the pooled results.
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. The pooled estimators are each experiment's regression combined: REML (the paper's) weights by the inverse of the within-experiment variance plus the estimated between-experiment variance, and the fixed-effects regression by the within-experiment precision, so the two weight experiments differently than the pooled inquiry (an equal-weighted average) does.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+ex_post_plot(study, inquiries = c("control_pooled", "factcheck_pooled"))
+```
+
+The pooled estimators differ. The fixed-effects regression, clustered or not, is biased by up to 0.39 points for the misinformation effect under the copula models (a tenth of the estimand), because it weights experiments by their precision and the pooled inquiry weights them equally, and its coverage there falls to 0.84 to 0.91. The random-effects estimator is biased by at most 0.15 and covers 0.97 to 1.00 under the copula and forest models (0.95 to 0.97 under the constant-effect model, where the experiments differ only by sampling noise): its standard error includes the estimated variation between experiments, which is large relative to the sampling error of the 24 estimates, so it is conservative for the finite-population inquiry of the average over these 24 experiments (and is the right standard error for the average over a population of experiments, which the design as run cannot test). Covariates narrow the pooled standard deviation by 10 percent (0.348 against 0.385) at no cost in coverage. Clustering on the respondent leaves the pooled standard deviation of the fixed-effects estimates unchanged and moves its coverage by at most 0.004: the correlation among a respondent's three topics does not enter, as the independent assignment implies.
+
+```{r}
+read_study(study) |>
+  filter(str_detect(inquiry, "pooled"), family %in% c("Sharp null", "Constant", "Copula OLS", "Forest")) |>
+  arrange(inquiry, design, method) |>
+  select(Inquiry = inquiry, Model = design, Estimator = method, Estimand = mean_estimand, Bias = bias,
+    `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  mutate(Model = as.character(Model), Inquiry = str_replace(Inquiry, "_", " ")) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, in all three arms of every row. The fits use the paper's thirteen covariates, 23 experiment indicators, and the respondent's party times the claim's congeniality, and the arms are fit separately. The figures plot each row's control outcome against its misinformation outcome and its fact-check outcome under each ex post model (400 rows).
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The outcome is three-part: a mass at 0, a mass at 100, and a continuous part between them, so every potential outcome lies in [0, 100] (the table counts zero off the support in every model). The constant-effect model moves the piles, because shifting every row by the same amount carries rows off the bounds: the fact-check arm has 29 percent at 0 against 22 percent observed, and the misinformation arm none at 0 and 14 percent at 100 against 6. The copula and forest models rebuild the piles (the shares at 0 and 100 are within 0.002 of the observed ones) but understate the spread: the standard deviation of the imputed outcomes is 0.83 to 0.85 of the observed one under the copula and forest models at rho = 0 (`output/fidelity_check.csv`), so the simulated standard errors under the ex post models are somewhat small. The models carry no respondent effect: a respondent's three rows are tied only through their shared covariates, whereas the observed residuals have an intraclass correlation of 0.29 and 99.7 percent of rows belong to a respondent with other rows. Assignment is independent across the three topics, so the randomization distribution of an estimator does not depend on how potential outcomes correlate across topics, and the diagnosis here is unaffected. A variation that resamples respondents would be.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "Y_Z_control", treated = "Y_Z_misinformation", axis_label = "Belief certainty", jitter = 0.5, ncol = 3)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "Y_Z_control", treated = "Y_Z_factcheck", axis_label = "Belief certainty", jitter = 0.5, ncol = 3)
+```
+
+#### Per-experiment estimators under the ex post models
+
+No estimator of a per-experiment contrast is biased under any model (the largest bias is 0.29 points, on a standard deviation of about 2). Under the sharp null the tests reject at 0.03 to 0.08 (0.05 on average), coverage of the per-experiment estimators is 0.95 on average and at least 0.92 for every model, estimator, and experiment, and under the constant-effect model it is 0.93 to 0.97. Under the heterogeneous-effects models it is 0.98 on average at rho = 0 and 0.95 to 0.96 at rho = 1, as expected from conservative Neyman standard errors.
+
+</details>
+
+<details><summary>All per-experiment diagnosands under the ex post models</summary>
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest")) 
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+A follow-up wants to pool fact-check experiments again, and asks how many respondents and experiments pin down the pooled misinformation effect (the smaller of the two), whether to adjust for covariates, and which pooled estimator to report. The variations hold four models fixed: ex ante effects of 2 points for misinformation (an estimand of 2.0) and -4 points for the fact-check arm (an estimand of -4.0), which trace out power for the two pooled inquiries, Copula OLS at rho = 0, a heterogeneous-effects model that checks the standard errors and the pooled estimators' weights, and the zero-effect model for size. The inquiries are the two pooled contrasts only: a follow-up pools, so the per-experiment inquiries are dropped. Every compared estimator relies only on random assignment (the REML pools and the fixed-effects regression), so no ex post model is chosen to break an assumption.
+
+The variations change one thing at a time from the design as run (17,629 respondents, 24 experiments, equal thirds): the number of respondents (a quarter, a half, one, and two times the as-run number, each respondent bringing all of their rows), the number of experiments pooled (6, 12, and 24, taking the first experiments in panel order and their respondents), and the control share (0.2, one third, and 0.5, the other two arms splitting the rest). The estimators are the paper's REML pools (with and without covariates) and the experiment fixed-effects regression, unclustered and clustered on the respondent; in the figures below, each color is one of these estimators. The realized respondents are a finite population, so each variation resamples respondents with replacement from the completed schedule, and a respondent drawn twice is two units. The as-run assignment (independent draws over three arms) is defined for any N, so the baseline is the design as run, except that Panel 5 topic 2 uses equal thirds. Untested: a population of experiments (resampling experiments rather than respondents, the question a random-effects mean answers), unequal experiment sizes, and wave 2 and wave 3 outcomes.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power for the pooled effects (the misinformation effect at an ex ante effect of 2 points, the correction effect at -4 points), by respondent-topic rows (log scale). Solid lines vary the respondents with 24 experiments; dashed lines vary the number of experiments (6, 12, 24) at the as-run respondents per experiment. Colors are the four pooled estimators of each inquiry. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(share == 1 / 3,
+    (model == "Ex ante, misinformation arm, effect = 2, slope = 0" & inquiry == "control_pooled") |
+    (model == "Ex ante, factcheck arm, effect = -4, slope = 0" & inquiry == "factcheck_pooled")) |>
+  mutate(
+    series = if_else(n_experiments == 24, "respondents", "experiments"),
+    inquiry = str_replace_all(inquiry, "_", " ")
+  )
+gg_df <- bind_rows(gg_df, filter(gg_df, n_experiments == 24, scale == 1) |> mutate(series = "experiments"))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", linetype = "series", x_label = "Respondent-topic rows", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Standard deviation of the pooled estimates (points) under the same models, by respondent-topic rows. Solid lines vary the respondents; dashed lines vary the number of experiments."
+variations_plot(gg_df, y = "sd_estimate", y_label = "SD of estimates (points)", cols = "inquiry", linetype = "series", x_label = "Respondent-topic rows", base_size = 10)
+```
+
+The sample size that matters is the number of respondent-topic rows, not how they divide into experiments: six experiments of 2,200 rows and 24 experiments of 550 give similar power (0.71 to 0.81 against 0.72 to 0.78 across the four estimators) and a pooled standard deviation within 10 percent (0.78 and 0.70 with the fixed-effects regression at 13,200 rows), and 12 experiments of 2,200 rows and 24 of 1,100 give the same standard deviation, 0.54, at 26,500 rows. For the pooled misinformation effect at 2 points (the effect of the weaker kind the paper reports for some topics, an estimand of 2.0), power is 0.71 to 0.81 at 13,200 rows depending on the estimator, 0.93 to 0.97 at 26,500, and 0.99 or more at 52,900. The correction effect is easier: at -4 points (an estimand of -4.0) power is 0.99 or more at 13,200 rows. Adjusting for the paper's covariates cuts the pooled standard deviation by 8 percent at the as-run size (0.342 against 0.371) and lifts power at 13,200 rows from 0.72 to 0.78 (24 experiments) or from 0.71 to 0.81 (6 experiments), so the recommendation is to field the covariates and adjust. For the misinformation effect equal thirds are close to optimal: a control share of 0.2 raises the standard deviation by 11 percent (0.413 against 0.371 for the regression) and 0.5 by 1 percent; for the correction effect a control share of 0.2 does slightly better (0.348 against 0.366) and 0.5 much worse (0.444).
+
+Coverage of the paper's REML pools is 0.93 to 0.98 under the ex ante models and 0.99 to 1.00 under Copula OLS at every size, conservative for the finite-population average, as in the diagnosis; the estimators' size under the zero-effect model is 0.03 to 0.07. The fixed-effects regression is the one to watch: its bias for the misinformation effect under Copula OLS (-0.31 to -0.37 on an estimand of -3.7, because it weights experiments by precision) does not shrink with N, so its unclustered coverage falls from 0.96 at 13,200 rows to 0.90 at 52,900 and 0.81 at 105,800; clustered on the respondent it stays at 0.93 to 0.96. In the diagnosis of the realized sample the clustered and unclustered regressions agreed, so the gap is a feature of the resampled variation (a respondent drawn twice is two units with identical covariates and potential outcomes in each experiment); the page does not establish the mechanism.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(!(str_detect(model, "misinformation arm") & inquiry == "factcheck_pooled"), !(str_detect(model, "factcheck arm") & inquiry == "control_pooled")) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " ")) |>
+  arrange(inquiry, model, method, n_experiments, share, scale) |>
+  select(Inquiry = inquiry, Model = model, Rows = n, Experiments = n_experiments, `Control share` = share, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Control share`, Coverage), decimals = 2) |>
+  fmt_integer(Rows) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The next experiment pools again, so its size is a number of respondent-topic rows, and the answer depends on the contrast. With the as-run 52,887 rows in 24 experiments, the paper's random-effects pool with covariates detects a misinformation effect of `r mde_at("Misinformation effect", 52887)` points and a correction effect of `r mde_at("Correction effect", 52887)` points on the 100-point scale, with power 0.8. For a misinformation effect of 2 points (an estimand of 2.0), simulated power is `r power_at("Misinformation effect", 13222)` at 13,222 rows and first passes 0.8 at `r scales::label_comma()(first_pass("Misinformation effect"))`, the next size simulated (`r power_at("Misinformation effect", first_pass("Misinformation effect"))`), and at 13,222 rows the simulated power falls short of the normal approximation, as the next paragraph shows. A correction effect of 4 points (an estimand of 4.0) is detected with power `r power_at("Correction effect", 13222)` at 13,222 rows, the smallest size simulated, so the grid does not bound the size needed from below. Each respondent contributes three rows, so a third as many respondents are needed.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest pooled effect detected with power 0.8, in points on the 100-point scale, by number of respondent-topic rows (log scale), for the random-effects pool with covariates over 24 experiments. One line per inquiry: the misinformation effect and the correction effect. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 52887, x_label = "Respondent-topic rows", y_label = "Minimum detectable effect (points)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the pooled estimates (the normal approximation for a two-sided test at 0.05), under the ex ante model that moves the contrast's own arm (2 points for misinformation, -4 for the fact-check arm); the models agree on it to within `r sprintf("%.0f", 100 * (max(sd_ratio$ratio) - 1))` percent at the as-run size. The simulated power is near 0.8 at that size: at `r scales::label_comma()(check$n)` rows a misinformation effect of `r sprintf("%.2f", abs(check$mean_estimand))` points (a minimum detectable effect of `r sprintf("%.2f", check$mde)`) is detected with power `r sprintf("%.2f", check$power)`, against `r sprintf("%.2f", check$power_at_effect)` from the normal approximation.
+
+The recommendation, from the ex ante models for power and the copula for standard errors: plan on `r scales::label_comma()(first_pass("Misinformation effect"))` respondent-topic rows, about `r scales::label_comma()(round(first_pass("Misinformation effect") / 3, -2))` respondents each seeing three topics, for a pooled misinformation effect of 2 points, and field the covariates and adjust. Both recommendations depend on the ex ante effects of 2 and -4 points, on the covariates predicting belief certainty as they do here, and on the 24 experiments' effects being representative of the follow-up's (the variations resample respondents, not experiments).
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory's counts are right (17,629 respondents, 52,887 respondent-topic rows, 24 experiments in 8 panels); the data are the maintained reproduction's `original/data/all_panels_long.rds`, and the published fits are its `maintained/output/fits`. The assignment procedure is not documented and is decided from the realized arm sizes (independent draws; equal thirds except Panel 5 topic 2). The maintained reproduction notes that the deposited code mis-specifies some persistence models and the thermometer target regressions; none enters Study 1's wave 1 estimators. Not declared: the wave 2 and wave 3 persistence outcomes (and the IV ratio estimator), the party-specific effects and meta-regression on traits (Figures 3 and 5), the feeling thermometers, the attrition analysis, and a population of experiments. The models carry no shared respondent effect (intraclass correlation 0.29 after the covariate fit), and they understate the outcome's spread by about 15 percent (the standard deviation of the imputed outcomes is 0.83 to 0.85 of the observed one).

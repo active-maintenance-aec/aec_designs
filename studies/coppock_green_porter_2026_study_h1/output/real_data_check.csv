@@ -1,0 +1,19 @@
+check,outcome,estimator,inquiry,declared_estimate,published_estimate,declared_se,published_se,declared_n,reproduces
+Post-treatment party identification,pid_7_post,Published,ATE_pro_dem,-0.04392904026171356,-0.04392904026171359,0.04256101647272478,0.0425610164727248,993,TRUE
+Post-treatment party identification,pid_7_post,Published,ATE_pro_rep,0.052583689832277195,0.05258368983227719,0.04464592289009324,0.04464592289009324,993,TRUE
+Post-treatment index,partisan_evaluation_index_post,Published,ATE_pro_dem,0.011356890161599105,0.0113568901615991,0.008543228761698898,0.0085432287616989,993,TRUE
+Post-treatment index,partisan_evaluation_index_post,Published,ATE_pro_rep,0.0022255654454081996,0.00222556544540819,0.008133008931377708,0.0081330089313777,993,TRUE
+Post-treatment index,partisan_identification_index_post,Published,ATE_pro_dem,0.010703913016936713,0.01070391301693672,0.007451949229891832,0.00745194922989183,993,TRUE
+Post-treatment index,partisan_identification_index_post,Published,ATE_pro_rep,-0.0034421565096349653,-0.00344215650963495,0.0072576640730638,0.00725766407306379,993,TRUE
+Hypothetical party identification,violence_hyp,Published,ATE_pro_dem,-0.42835973039803177,-0.42835973039803155,0.07701793941311105,0.07701793941311105,993,TRUE
+Hypothetical party identification,violence_hyp,Published,ATE_pro_rep,0.5426870267375247,0.5426870267375246,0.08012152038734131,0.08012152038734134,993,TRUE
+Hypothetical party identification,ukraine_hyp,Published,ATE_pro_dem,-0.4527341098609065,-0.4527341098609065,0.08521944637845527,0.08521944637845529,993,TRUE
+Hypothetical party identification,ukraine_hyp,Published,ATE_pro_rep,0.2833519348912842,0.2833519348912841,0.07256089338903397,0.072560893389034,993,TRUE
+Hypothetical party identification,economy_hyp,Published,ATE_pro_dem,-0.3967831692425265,-0.3967831692425262,0.07915154090264047,0.07915154090264047,993,TRUE
+Hypothetical party identification,economy_hyp,Published,ATE_pro_rep,0.577805938858101,0.577805938858101,0.07503785446982314,0.07503785446982314,993,TRUE
+Hypothetical party identification,medical_hyp,Published,ATE_pro_dem,-0.6739894361998381,-0.6739894361998376,0.082775927039515,0.08277592703951503,993,TRUE
+Hypothetical party identification,medical_hyp,Published,ATE_pro_rep,0.26127550712522524,0.2612755071252253,0.07809151793949,0.07809151793949,993,TRUE
+Hypothetical party identification,guns_hyp,Published,ATE_pro_dem,-0.36322316463810617,-0.36322316463810533,0.08062056011073053,0.08062056011073042,993,TRUE
+Hypothetical party identification,guns_hyp,Published,ATE_pro_rep,0.3285908921566771,0.32859089215667714,0.07162428690991793,0.07162428690991789,993,TRUE
+No published estimate,pid_7_post,Lin,ATE_pro_dem,-0.036354841108763886,NA,0.04458068764556096,NA,993,NA
+No published estimate,pid_7_post,Lin,ATE_pro_rep,0.051071692574330245,NA,0.04614569967681793,NA,993,NA

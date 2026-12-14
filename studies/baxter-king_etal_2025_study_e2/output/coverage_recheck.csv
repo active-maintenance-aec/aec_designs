@@ -1,0 +1,2 @@
+model,inquiry,estimator,mean_estimand,bias,sd_estimate,power,coverage,sims
+"Ex ante, effect = 0.1, slope = 0",ate_trumpfauci,"Lin, trumpfauci",0.1001900724804603,1.4738694864675837e-4,0.03641280181910294,0.8065,0.9405,2000

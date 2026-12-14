@@ -1,0 +1,23 @@
+study,pair_a,pair_b,context,correlation
+Gneezy and Rustichini (2000),B1,B2,lab,0.5792574094213004
+Gneezy and Rustichini (2000),B1,B2,field,0.5477158525492665
+"Valentino, Traugott, and Hutchings (2002)",C1,C2,lab,0.5320062802559705
+"Valentino, Traugott, and Hutchings (2002)",C1,C2,field,0.4550670078397975
+"Valentino, Traugott, and Hutchings (2002)",C1,C3,lab,0.5139343441318504
+"Valentino, Traugott, and Hutchings (2002)",C1,C3,field,0.41111941291454945
+"Valentino, Traugott, and Hutchings (2002)",C2,C3,lab,0.5326059416310502
+"Valentino, Traugott, and Hutchings (2002)",C2,C3,field,0.3687988506977192
+"Gneezy, Haruvy, and Yafe (2004)",E1,E2,lab,0.3326087362481199
+"Gneezy, Haruvy, and Yafe (2004)",E1,E2,field,0.2485244740241313
+Rondeau and List (2008),H1,H2,lab,0.40207533123716915
+Rondeau and List (2008),H1,H2,field,0.5223084393751823
+Rondeau and List (2008),H1,H3,lab,0.3911393062629459
+Rondeau and List (2008),H1,H3,field,0.5649764116103498
+Rondeau and List (2008),H2,H3,lab,0.4078850679282784
+Rondeau and List (2008),H2,H3,field,0.6903737571255362
+Armantier and Boly (2013),J1,J2,lab,0.49541970602367175
+Armantier and Boly (2013),J1,J2,field,0.5602992807984721
+Armantier and Boly (2013),J1,J3,lab,0.49541970602367175
+Armantier and Boly (2013),J1,J3,field,0.5433116551722382
+Armantier and Boly (2013),J2,J3,lab,0.5123762763279283
+Armantier and Boly (2013),J2,J3,field,0.5685968320097936

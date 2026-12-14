@@ -1,0 +1,1304 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1 19200   19200           0       1.11e-16
+Warning messages:
+1: In lm_robust_fit(y = outcome, X = X, weights = weights, cluster = cluster,  :
+  1 observation has a computed leverage at or near 1, which happens when the design is close to saturated and the observation is fitted exactly or nearly so. `se_type = "HC2"` divides by (1 - leverage), so it is dropped from the variance. The standard error is NA for Zchange, Zchange:republican_c, whose coefficient that observation alone identifies: dropping it leaves nothing to estimate that variance from. Every other standard error in this fit is the one the design without it gives. Use `se_type = "HC1"` or `"classical"`, or drop covariates, to use every observation.
+2: In lm_robust_fit(y = outcome, X = X, weights = weights, cluster = cluster,  :
+  1 observation has a computed leverage at or near 1, which happens when the design is close to saturated and the observation is fitted exactly or nearly so. `se_type = "HC2"` divides by (1 - leverage), so it is dropped from the variance. The standard error is NA for Zchange, Zchange:republican_c, whose coefficient that observation alone identifies: dropping it leaves nothing to estimate that variance from. Every other standard error in this fit is the one the design without it gives. Use `se_type = "HC1"` or `"classical"`, or drop covariates, to use every observation.
+3: In lm_robust_fit(y = outcome, X = X, weights = weights, cluster = cluster,  :
+  1 observation has a computed leverage at or near 1, which happens when the design is close to saturated and the observation is fitted exactly or nearly so. `se_type = "HC2"` divides by (1 - leverage), so it is dropped from the variance. The standard error is NA for (Intercept), Zchange, republican_c, Zchange:republican_c, whose coefficient that observation alone identifies: dropping it leaves nothing to estimate that variance from. Every other standard error in this fit is the one the design without it gives. Use `se_type = "HC1"` or `"classical"`, or drop covariates, to use every observation.
+4: In lm_robust_fit(y = outcome, X = X, weights = weights, cluster = cluster,  :
+  1 observation has a computed leverage at or near 1, which happens when the design is close to saturated and the observation is fitted exactly or nearly so. `se_type = "HC2"` divides by (1 - leverage), so it is dropped from the variance. The standard error is NA for (Intercept), Zchange, republican_c, Zchange:republican_c, whose coefficient that observation alone identifies: dropping it leaves nothing to estimate that variance from. Every other standard error in this fit is the one the design without it gives. Use `se_type = "HC1"` or `"classical"`, or drop covariates, to use every observation.
+# A tibble: 420 × 16
+    model                             family       rho effect slope     n share
+    <chr>                             <chr>      <dbl>  <dbl> <dbl> <dbl> <dbl>
+  1 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+  2 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+  3 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+  4 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+  5 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+  6 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+  7 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+  8 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+  9 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+ 10 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+ 11 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+ 12 Copula OLS, rho = 0               Copula OLS     0  NA       NA 19000  0.5 
+ 13 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 14 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 15 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 16 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 17 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 18 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 19 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 20 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 21 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 22 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 23 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 24 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2400  0.5 
+ 25 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 26 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 27 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 28 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 29 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 30 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 31 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 32 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 33 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 34 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 35 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 36 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+ 37 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 38 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 39 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 40 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 41 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 42 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 43 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 44 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 45 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 46 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 47 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 48 Copula OLS, rho = 0               Copula OLS     0  NA       NA  9500  0.5 
+ 49 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 50 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 51 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 52 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 53 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 54 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 55 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 56 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 57 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 58 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 59 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 60 Copula OLS, rho = 1               Copula OLS     1  NA       NA 19000  0.5 
+ 61 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 62 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 63 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 64 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 65 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 66 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 67 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 68 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 69 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 70 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 71 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 72 Copula OLS, rho = 1               Copula OLS     1  NA       NA  2400  0.5 
+ 73 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 74 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 75 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 76 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 77 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 78 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 79 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 80 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 81 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 82 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 83 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 84 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+ 85 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 86 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 87 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 88 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 89 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 90 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 91 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 92 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 93 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 94 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 95 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 96 Copula OLS, rho = 1               Copula OLS     1  NA       NA  9500  0.5 
+ 97 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+ 98 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+ 99 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+100 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+101 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+102 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+103 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+104 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+105 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+106 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+107 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+108 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0 19000  0.5 
+109 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+110 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+111 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+112 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+113 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+114 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+115 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+116 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+117 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+118 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+119 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+120 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  2400  0.5 
+121 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+122 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+123 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+124 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+125 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+126 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+127 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+128 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+129 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+130 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+131 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+132 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+133 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+134 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+135 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+136 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+137 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+138 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+139 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+140 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+141 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+142 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+143 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+144 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  9500  0.5 
+145 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+146 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+147 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+148 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+149 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+150 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+151 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+152 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+153 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+154 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+155 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+156 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 19000  0.5 
+157 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+158 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+159 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+160 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+161 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+162 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+163 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+164 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+165 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+166 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+167 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+168 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2400  0.5 
+169 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+170 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+171 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+172 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+173 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+174 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+175 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+176 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+177 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+178 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+179 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+180 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+181 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+182 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+183 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+184 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+185 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+186 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+187 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+188 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+189 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+190 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+191 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+192 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  9500  0.5 
+193 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+194 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+195 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+196 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+197 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+198 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+199 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+200 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+201 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+202 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+203 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+204 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 19000  0.5 
+205 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+206 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+207 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+208 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+209 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+210 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+211 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+212 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+213 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+214 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+215 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+216 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2400  0.5 
+217 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+218 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+219 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+220 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+221 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+222 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+223 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+224 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+225 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+226 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+227 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+228 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+229 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+230 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+231 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+232 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+233 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+234 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+235 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+236 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+237 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+238 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+239 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+240 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  9500  0.5 
+241 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+242 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+243 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+244 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+245 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+246 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+247 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+248 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+249 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+250 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+251 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+252 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.65
+253 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+254 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+255 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+256 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+257 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+258 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+259 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+260 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+261 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+262 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+263 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+264 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.8 
+265 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+266 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+267 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+268 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+269 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+270 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+271 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+272 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+273 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+274 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+275 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+276 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.65
+277 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+278 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+279 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+280 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+281 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+282 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+283 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+284 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+285 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+286 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+287 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+288 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.8 
+289 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+290 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+291 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+292 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+293 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+294 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+295 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+296 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+297 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+298 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+299 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+300 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.65
+301 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+302 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+303 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+304 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+305 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+306 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+307 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+308 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+309 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+310 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+311 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+312 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.8 
+313 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+314 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+315 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+316 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+317 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+318 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+319 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+320 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+321 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+322 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+323 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+324 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.65
+325 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+326 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+327 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+328 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+329 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+330 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+331 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+332 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+333 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+334 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+335 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+336 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.8 
+337 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+338 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+339 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+340 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+341 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+342 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+343 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+344 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+345 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+346 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+347 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+348 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.65
+349 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+350 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+351 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+352 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+353 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+354 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+355 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+356 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+357 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+358 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+359 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+360 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.8 
+361 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+362 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+363 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+364 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+365 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+366 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+367 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+368 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+369 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+370 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+371 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+372 Copula OLS, rho = 0               Copula OLS     0  NA       NA  4771  0.5 
+373 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+374 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+375 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+376 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+377 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+378 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+379 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+380 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+381 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+382 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+383 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+384 Copula OLS, rho = 1               Copula OLS     1  NA       NA  4771  0.5 
+385 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+386 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+387 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+388 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+389 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+390 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+391 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+392 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+393 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+394 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+395 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+396 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0  4771  0.5 
+397 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+398 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+399 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+400 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+401 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+402 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+403 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+404 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+405 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+406 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+407 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+408 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  4771  0.5 
+409 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+410 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+411 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+412 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+413 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+414 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+415 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+416 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+417 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+418 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+419 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+420 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  4771  0.5 
+    blocked inquiry         method mean_estimand         bias sd_estimate
+    <lgl>   <chr>           <chr>          <dbl>        <dbl>       <dbl>
+  1 FALSE   docs_democratic DIM        0.668     -0.000265        0.0116 
+  2 FALSE   docs_democratic Lin        0.668     -0.000508        0.0114 
+  3 FALSE   docs_neither    DIM        0.248      0.000850        0.0233 
+  4 FALSE   docs_neither    Lin        0.248      0.00111         0.0218 
+  5 FALSE   docs_republican DIM       -0.283      0.000134        0.0134 
+  6 FALSE   docs_republican Lin       -0.283      0.000380        0.0129 
+  7 FALSE   vote_democratic DIM       -0.511     -0.000416        0.0154 
+  8 FALSE   vote_democratic Lin       -0.511     -0.000161        0.0140 
+  9 FALSE   vote_neither    DIM       -0.119      0.000291        0.0221 
+ 10 FALSE   vote_neither    Lin       -0.119      0.000303        0.0193 
+ 11 FALSE   vote_republican DIM        0.304     -0.000165        0.0133 
+ 12 FALSE   vote_republican Lin        0.304     -0.000430        0.0129 
+ 13 FALSE   docs_democratic DIM        0.668     -0.00000346      0.0338 
+ 14 FALSE   docs_democratic Lin        0.668     -0.00151         0.0341 
+ 15 FALSE   docs_neither    DIM        0.247      0.000884        0.0601 
+ 16 FALSE   docs_neither    Lin        0.247      0.000423        0.0552 
+ 17 FALSE   docs_republican DIM       -0.283     -0.000664        0.0413 
+ 18 FALSE   docs_republican Lin       -0.283     -0.00141         0.0386 
+ 19 FALSE   vote_democratic DIM       -0.510     -0.00276         0.0422 
+ 20 FALSE   vote_democratic Lin       -0.510     -0.00309         0.0402 
+ 21 FALSE   vote_neither    DIM       -0.120     -0.00189         0.0646 
+ 22 FALSE   vote_neither    Lin       -0.120      0.000515        0.0576 
+ 23 FALSE   vote_republican DIM        0.306      0.000806        0.0381 
+ 24 FALSE   vote_republican Lin        0.306      0.00195         0.0366 
+ 25 FALSE   docs_democratic DIM        0.668      0.000111        0.0215 
+ 26 FALSE   docs_democratic Lin        0.668     -0.000639        0.0217 
+ 27 FALSE   docs_neither    DIM        0.248     -0.000126        0.0451 
+ 28 FALSE   docs_neither    Lin        0.248     -0.000777        0.0433 
+ 29 FALSE   docs_republican DIM       -0.283      0.000448        0.0276 
+ 30 FALSE   docs_republican Lin       -0.283      0.000279        0.0263 
+ 31 FALSE   vote_democratic DIM       -0.510     -0.00195         0.0307 
+ 32 FALSE   vote_democratic Lin       -0.510     -0.000974        0.0291 
+ 33 FALSE   vote_neither    DIM       -0.120     -0.0000123       0.0448 
+ 34 FALSE   vote_neither    Lin       -0.120      0.000368        0.0413 
+ 35 FALSE   vote_republican DIM        0.304     -0.000965        0.0287 
+ 36 FALSE   vote_republican Lin        0.304     -0.000656        0.0262 
+ 37 FALSE   docs_democratic DIM        0.668      0.000180        0.0159 
+ 38 FALSE   docs_democratic Lin        0.668     -0.000164        0.0158 
+ 39 FALSE   docs_neither    DIM        0.248      0.000309        0.0291 
+ 40 FALSE   docs_neither    Lin        0.248     -0.0000974       0.0277 
+ 41 FALSE   docs_republican DIM       -0.283      0.000145        0.0193 
+ 42 FALSE   docs_republican Lin       -0.283      0.000237        0.0182 
+ 43 FALSE   vote_democratic DIM       -0.510      0.000204        0.0211 
+ 44 FALSE   vote_democratic Lin       -0.510     -0.000201        0.0202 
+ 45 FALSE   vote_neither    DIM       -0.118      0.000346        0.0309 
+ 46 FALSE   vote_neither    Lin       -0.118      0.000308        0.0277 
+ 47 FALSE   vote_republican DIM        0.304     -0.000256        0.0205 
+ 48 FALSE   vote_republican Lin        0.304     -0.000276        0.0196 
+ 49 FALSE   docs_democratic DIM        0.627     -0.000414        0.0134 
+ 50 FALSE   docs_democratic Lin        0.627     -0.000456        0.0133 
+ 51 FALSE   docs_neither    DIM        0.229      0.000570        0.0198 
+ 52 FALSE   docs_neither    Lin        0.229      0.000474        0.0190 
+ 53 FALSE   docs_republican DIM       -0.282     -0.000215        0.0151 
+ 54 FALSE   docs_republican Lin       -0.282     -0.000159        0.0148 
+ 55 FALSE   vote_democratic DIM       -0.580     -0.00116         0.0148 
+ 56 FALSE   vote_democratic Lin       -0.580     -0.000956        0.0137 
+ 57 FALSE   vote_neither    DIM       -0.0864     0.0000660       0.0219 
+ 58 FALSE   vote_neither    Lin       -0.0864    -0.000224        0.0203 
+ 59 FALSE   vote_republican DIM        0.332     -0.000157        0.0141 
+ 60 FALSE   vote_republican Lin        0.332     -0.000423        0.0135 
+ 61 FALSE   docs_democratic DIM        0.626      0.00127         0.0398 
+ 62 FALSE   docs_democratic Lin        0.626      0.00109         0.0389 
+ 63 FALSE   docs_neither    DIM        0.228      0.00117         0.0595 
+ 64 FALSE   docs_neither    Lin        0.228      0.000982        0.0581 
+ 65 FALSE   docs_republican DIM       -0.281      0.000804        0.0441 
+ 66 FALSE   docs_republican Lin       -0.281      0.00185         0.0413 
+ 67 FALSE   vote_democratic DIM       -0.581     -0.00381         0.0416 
+ 68 FALSE   vote_democratic Lin       -0.581     -0.00483         0.0393 
+ 69 FALSE   vote_neither    DIM       -0.0859    -0.00217         0.0598 
+ 70 FALSE   vote_neither    Lin       -0.0859    -0.00294         0.0578 
+ 71 FALSE   vote_republican DIM        0.333     -0.000619        0.0413 
+ 72 FALSE   vote_republican Lin        0.333     -0.00148         0.0393 
+ 73 FALSE   docs_democratic DIM        0.626     -0.0000877       0.0286 
+ 74 FALSE   docs_democratic Lin        0.626      0.000272        0.0277 
+ 75 FALSE   docs_neither    DIM        0.228      0.000117        0.0397 
+ 76 FALSE   docs_neither    Lin        0.228     -0.000713        0.0383 
+ 77 FALSE   docs_republican DIM       -0.282      0.00171         0.0297 
+ 78 FALSE   docs_republican Lin       -0.282      0.00217         0.0283 
+ 79 FALSE   vote_democratic DIM       -0.580      0.00110         0.0288 
+ 80 FALSE   vote_democratic Lin       -0.580      0.000530        0.0274 
+ 81 FALSE   vote_neither    DIM       -0.0871    -0.00201         0.0443 
+ 82 FALSE   vote_neither    Lin       -0.0871    -0.000926        0.0413 
+ 83 FALSE   vote_republican DIM        0.332     -0.000212        0.0313 
+ 84 FALSE   vote_republican Lin        0.332     -0.000938        0.0301 
+ 85 FALSE   docs_democratic DIM        0.627      0.000394        0.0202 
+ 86 FALSE   docs_democratic Lin        0.627      0.000346        0.0198 
+ 87 FALSE   docs_neither    DIM        0.228      0.000460        0.0301 
+ 88 FALSE   docs_neither    Lin        0.228      0.000307        0.0290 
+ 89 FALSE   docs_republican DIM       -0.281      0.000342        0.0216 
+ 90 FALSE   docs_republican Lin       -0.281     -0.000202        0.0199 
+ 91 FALSE   vote_democratic DIM       -0.580      0.000337        0.0209 
+ 92 FALSE   vote_democratic Lin       -0.580     -0.00000457      0.0201 
+ 93 FALSE   vote_neither    DIM       -0.0840     0.000899        0.0322 
+ 94 FALSE   vote_neither    Lin       -0.0840     0.00133         0.0294 
+ 95 FALSE   vote_republican DIM        0.332     -0.00000234      0.0216 
+ 96 FALSE   vote_republican Lin        0.332      0.0000549       0.0210 
+ 97 FALSE   docs_democratic DIM        0.000190   0.0000547       0.00673
+ 98 FALSE   docs_democratic Lin        0.000190   0.0000777       0.00663
+ 99 FALSE   docs_neither    DIM        0.00180   -0.000293        0.0102 
+100 FALSE   docs_neither    Lin        0.00180   -0.000379        0.00976
+101 FALSE   docs_republican DIM        0.000530   0.000256        0.00634
+102 FALSE   docs_republican Lin        0.000530   0.000233        0.00626
+103 FALSE   vote_democratic DIM       -0.00116   -0.000386        0.00553
+104 FALSE   vote_democratic Lin       -0.00116   -0.000439        0.00532
+105 FALSE   vote_neither    DIM       -0.000859   0.000242        0.00995
+106 FALSE   vote_neither    Lin       -0.000859   0.000263        0.00976
+107 FALSE   vote_republican DIM       -0.000252   0.000177        0.00472
+108 FALSE   vote_republican Lin       -0.000252   0.000153        0.00470
+109 FALSE   docs_democratic DIM       -0.0000184 -0.00234         0.0183 
+110 FALSE   docs_democratic Lin       -0.0000184 -0.00229         0.0182 
+111 FALSE   docs_neither    DIM        0.00173    0.00264         0.0287 
+112 FALSE   docs_neither    Lin        0.00173    0.00250         0.0286 
+113 FALSE   docs_republican DIM        0.00112    0.000279        0.0176 
+114 FALSE   docs_republican Lin        0.00112    0.000555        0.0171 
+115 FALSE   vote_democratic DIM       -0.00169    0.000438        0.0157 
+116 FALSE   vote_democratic Lin       -0.00169    0.000504        0.0153 
+117 FALSE   vote_neither    DIM       -0.000754   0.000358        0.0287 
+118 FALSE   vote_neither    Lin       -0.000754   0.000481        0.0287 
+119 FALSE   vote_republican DIM       -0.000505   0.000312        0.0122 
+120 FALSE   vote_republican Lin       -0.000505   0.000119        0.0121 
+121 FALSE   docs_democratic DIM        0.000206  -0.000176        0.0132 
+122 FALSE   docs_democratic Lin        0.000206  -0.000506        0.0132 
+123 FALSE   docs_neither    DIM        0.00159   -0.000135        0.0199 
+124 FALSE   docs_neither    Lin        0.00159   -0.000439        0.0200 
+125 FALSE   docs_republican DIM        0.000989  -0.000279        0.0128 
+126 FALSE   docs_republican Lin        0.000989  -0.0000967       0.0126 
+127 FALSE   vote_democratic DIM       -0.000648  -0.000877        0.0111 
+128 FALSE   vote_democratic Lin       -0.000648  -0.00101         0.0105 
+129 FALSE   vote_neither    DIM        0.000170   0.0000313       0.0198 
+130 FALSE   vote_neither    Lin        0.000170   0.000196        0.0197 
+131 FALSE   vote_republican DIM       -0.000463  -0.000347        0.00884
+132 FALSE   vote_republican Lin       -0.000463  -0.000366        0.00892
+133 FALSE   docs_democratic DIM        0.000253  -0.000721        0.0102 
+134 FALSE   docs_democratic Lin        0.000253  -0.000752        0.0101 
+135 FALSE   docs_neither    DIM        0.00158    0.000389        0.0150 
+136 FALSE   docs_neither    Lin        0.00158    0.000433        0.0148 
+137 FALSE   docs_republican DIM        0.000447  -0.000113        0.00882
+138 FALSE   docs_republican Lin        0.000447  -0.000133        0.00870
+139 FALSE   vote_democratic DIM       -0.000844  -0.000659        0.00749
+140 FALSE   vote_democratic Lin       -0.000844  -0.000551        0.00736
+141 FALSE   vote_neither    DIM       -0.000518  -0.000599        0.0137 
+142 FALSE   vote_neither    Lin       -0.000518  -0.000389        0.0135 
+143 FALSE   vote_republican DIM       -0.000318  -0.0000617       0.00663
+144 FALSE   vote_republican Lin       -0.000318  -0.0000191       0.00656
+145 FALSE   docs_democratic DIM        0.0510     0.000124        0.00838
+146 FALSE   docs_democratic Lin        0.0510     0.0000857       0.00835
+147 FALSE   docs_neither    DIM        0.0501    -0.000345        0.00927
+148 FALSE   docs_neither    Lin        0.0501    -0.000335        0.00917
+149 FALSE   docs_republican DIM        0.0521     0.000183        0.00695
+150 FALSE   docs_republican Lin        0.0521     0.0000793       0.00686
+151 FALSE   vote_democratic DIM        0.0489     0.000102        0.00642
+152 FALSE   vote_democratic Lin        0.0489     0.0000890       0.00630
+153 FALSE   vote_neither    DIM        0.0518     0.000316        0.00935
+154 FALSE   vote_neither    Lin        0.0518     0.000313        0.00928
+155 FALSE   vote_republican DIM        0.0484     0.0000266       0.00504
+156 FALSE   vote_republican Lin        0.0484    -0.00000403      0.00501
+157 FALSE   docs_democratic DIM        0.0507    -0.000143        0.0224 
+158 FALSE   docs_democratic Lin        0.0507    -0.000104        0.0226 
+159 FALSE   docs_neither    DIM        0.0489     0.00130         0.0285 
+160 FALSE   docs_neither    Lin        0.0489     0.00203         0.0281 
+161 FALSE   docs_republican DIM        0.0513    -0.000142        0.0202 
+162 FALSE   docs_republican Lin        0.0513    -0.000216        0.0200 
+163 FALSE   vote_democratic DIM        0.0484     0.000204        0.0187 
+164 FALSE   vote_democratic Lin        0.0484     0.0000773       0.0184 
+165 FALSE   vote_neither    DIM        0.0513     0.000764        0.0276 
+166 FALSE   vote_neither    Lin        0.0513     0.000744        0.0282 
+167 FALSE   vote_republican DIM        0.0483    -0.000131        0.0149 
+168 FALSE   vote_republican Lin        0.0483    -0.000346        0.0147 
+169 FALSE   docs_democratic DIM        0.0511     0.000193        0.0163 
+170 FALSE   docs_democratic Lin        0.0511     0.000133        0.0161 
+171 FALSE   docs_neither    DIM        0.0501    -0.000726        0.0190 
+172 FALSE   docs_neither    Lin        0.0501    -0.000616        0.0188 
+173 FALSE   docs_republican DIM        0.0520    -0.000992        0.0142 
+174 FALSE   docs_republican Lin        0.0520    -0.000713        0.0142 
+175 FALSE   vote_democratic DIM        0.0486     0.000336        0.0130 
+176 FALSE   vote_democratic Lin        0.0486     0.000362        0.0129 
+177 FALSE   vote_neither    DIM        0.0518     0.000365        0.0184 
+178 FALSE   vote_neither    Lin        0.0518     0.000617        0.0182 
+179 FALSE   vote_republican DIM        0.0480     0.000885        0.0103 
+180 FALSE   vote_republican Lin        0.0480     0.000843        0.0101 
+181 FALSE   docs_democratic DIM        0.0505     0.000762        0.0111 
+182 FALSE   docs_democratic Lin        0.0505     0.000857        0.0109 
+183 FALSE   docs_neither    DIM        0.0506     0.000460        0.0131 
+184 FALSE   docs_neither    Lin        0.0506     0.000591        0.0129 
+185 FALSE   docs_republican DIM        0.0515    -0.000280        0.0101 
+186 FALSE   docs_republican Lin        0.0515    -0.000219        0.0101 
+187 FALSE   vote_democratic DIM        0.0491     0.000255        0.00869
+188 FALSE   vote_democratic Lin        0.0491     0.000302        0.00846
+189 FALSE   vote_neither    DIM        0.0517    -0.000178        0.0135 
+190 FALSE   vote_neither    Lin        0.0517    -0.000315        0.0134 
+191 FALSE   vote_republican DIM        0.0481     0.000231        0.00769
+192 FALSE   vote_republican Lin        0.0481     0.000255        0.00757
+193 FALSE   docs_democratic DIM        0.0992     0.0000468       0.00846
+194 FALSE   docs_democratic Lin        0.0992    -0.0000149       0.00835
+195 FALSE   docs_neither    DIM        0.0986    -0.000617        0.0120 
+196 FALSE   docs_neither    Lin        0.0986    -0.000480        0.0119 
+197 FALSE   docs_republican DIM        0.101      0.000494        0.00780
+198 FALSE   docs_republican Lin        0.101      0.000469        0.00774
+199 FALSE   vote_democratic DIM        0.101     -0.000314        0.00757
+200 FALSE   vote_democratic Lin        0.101     -0.000398        0.00736
+201 FALSE   vote_neither    DIM        0.0994    -0.000132        0.0137 
+202 FALSE   vote_neither    Lin        0.0994    -0.000126        0.0135 
+203 FALSE   vote_republican DIM        0.0995    -0.000117        0.00705
+204 FALSE   vote_republican Lin        0.0995    -0.000116        0.00706
+205 FALSE   docs_democratic DIM        0.0997    -0.000407        0.0235 
+206 FALSE   docs_democratic Lin        0.0997    -0.000515        0.0233 
+207 FALSE   docs_neither    DIM        0.0984    -0.000360        0.0329 
+208 FALSE   docs_neither    Lin        0.0984    -0.000160        0.0333 
+209 FALSE   docs_republican DIM        0.1000     0.000425        0.0224 
+210 FALSE   docs_republican Lin        0.1000    -0.0000894       0.0221 
+211 FALSE   vote_democratic DIM        0.100      0.00102         0.0211 
+212 FALSE   vote_democratic Lin        0.100      0.00114         0.0207 
+213 FALSE   vote_neither    DIM        0.0991     0.00167         0.0367 
+214 FALSE   vote_neither    Lin        0.0991     0.00213         0.0370 
+215 FALSE   vote_republican DIM        0.0987     0.000296        0.0207 
+216 FALSE   vote_republican Lin        0.0987    -0.000236        0.0205 
+217 FALSE   docs_democratic DIM        0.0985    -0.00105         0.0163 
+218 FALSE   docs_democratic Lin        0.0985    -0.000852        0.0162 
+219 FALSE   docs_neither    DIM        0.0998    -0.000388        0.0227 
+220 FALSE   docs_neither    Lin        0.0998    -0.000759        0.0225 
+221 FALSE   docs_republican DIM        0.100     -0.000198        0.0154 
+222 FALSE   docs_republican Lin        0.100     -0.000493        0.0153 
+223 FALSE   vote_democratic DIM        0.101      0.000311        0.0145 
+224 FALSE   vote_democratic Lin        0.101      0.000436        0.0141 
+225 FALSE   vote_neither    DIM        0.100      0.000255        0.0261 
+226 FALSE   vote_neither    Lin        0.100      0.000360        0.0262 
+227 FALSE   vote_republican DIM        0.100      0.000206        0.0145 
+228 FALSE   vote_republican Lin        0.100      0.000117        0.0147 
+229 FALSE   docs_democratic DIM        0.0992     0.0000487       0.0114 
+230 FALSE   docs_democratic Lin        0.0992    -0.0000114       0.0113 
+231 FALSE   docs_neither    DIM        0.0985     0.000118        0.0178 
+232 FALSE   docs_neither    Lin        0.0985     0.0000925       0.0174 
+233 FALSE   docs_republican DIM        0.100      0.0000559       0.0111 
+234 FALSE   docs_republican Lin        0.100     -0.0000124       0.0109 
+235 FALSE   vote_democratic DIM        0.100      0.000521        0.0110 
+236 FALSE   vote_democratic Lin        0.100      0.000331        0.0106 
+237 FALSE   vote_neither    DIM        0.100     -0.000455        0.0189 
+238 FALSE   vote_neither    Lin        0.100     -0.000460        0.0186 
+239 FALSE   vote_republican DIM        0.100      0.000327        0.00942
+240 FALSE   vote_republican Lin        0.100      0.000323        0.00935
+241 FALSE   docs_democratic DIM        0.669      0.000452        0.0201 
+242 FALSE   docs_democratic Lin        0.669      0.0000554       0.0200 
+243 FALSE   docs_neither    DIM        0.249      0.000918        0.0372 
+244 FALSE   docs_neither    Lin        0.249      0.000284        0.0358 
+245 FALSE   docs_republican DIM       -0.283      0.000569        0.0250 
+246 FALSE   docs_republican Lin       -0.283     -0.000125        0.0239 
+247 FALSE   vote_democratic DIM       -0.508     -0.000391        0.0270 
+248 FALSE   vote_democratic Lin       -0.508     -0.0000693       0.0255 
+249 FALSE   vote_neither    DIM       -0.116      0.000417        0.0409 
+250 FALSE   vote_neither    Lin       -0.116      0.00135         0.0390 
+251 FALSE   vote_republican DIM        0.305     -0.000161        0.0258 
+252 FALSE   vote_republican Lin        0.305      0.0000505       0.0251 
+253 FALSE   docs_democratic DIM        0.668      0.000112        0.0197 
+254 FALSE   docs_democratic Lin        0.668     -0.000400        0.0199 
+255 FALSE   docs_neither    DIM        0.249      0.000161        0.0353 
+256 FALSE   docs_neither    Lin        0.249      0.0000114       0.0352 
+257 FALSE   docs_republican DIM       -0.282      0.000355        0.0234 
+258 FALSE   docs_republican Lin       -0.282     -0.000104        0.0229 
+259 FALSE   vote_democratic DIM       -0.510     -0.000365        0.0263 
+260 FALSE   vote_democratic Lin       -0.510      0.000296        0.0254 
+261 FALSE   vote_neither    DIM       -0.119     -0.000624        0.0401 
+262 FALSE   vote_neither    Lin       -0.119     -0.000527        0.0395 
+263 FALSE   vote_republican DIM        0.303     -0.000566        0.0229 
+264 FALSE   vote_republican Lin        0.303     -0.0000593       0.0220 
+265 FALSE   docs_democratic DIM        0.626     -0.000688        0.0239 
+266 FALSE   docs_democratic Lin        0.626     -0.000667        0.0226 
+267 FALSE   docs_neither    DIM        0.230      0.0000151       0.0376 
+268 FALSE   docs_neither    Lin        0.230     -0.000380        0.0373 
+269 FALSE   docs_republican DIM       -0.281     -0.000516        0.0281 
+270 FALSE   docs_republican Lin       -0.281      0.0000552       0.0266 
+271 FALSE   vote_democratic DIM       -0.580      0.000191        0.0257 
+272 FALSE   vote_democratic Lin       -0.580     -0.000123        0.0244 
+273 FALSE   vote_neither    DIM       -0.0872     0.000199        0.0404 
+274 FALSE   vote_neither    Lin       -0.0872     0.000445        0.0378 
+275 FALSE   vote_republican DIM        0.332     -0.000128        0.0277 
+276 FALSE   vote_republican Lin        0.332     -0.000168        0.0268 
+277 FALSE   docs_democratic DIM        0.625      0.00146         0.0243 
+278 FALSE   docs_democratic Lin        0.625      0.00119         0.0241 
+279 FALSE   docs_neither    DIM        0.230     -0.000633        0.0349 
+280 FALSE   docs_neither    Lin        0.230     -0.000837        0.0347 
+281 FALSE   docs_republican DIM       -0.284      0.000160        0.0256 
+282 FALSE   docs_republican Lin       -0.284     -0.000105        0.0253 
+283 FALSE   vote_democratic DIM       -0.580      0.0000515       0.0234 
+284 FALSE   vote_democratic Lin       -0.580      0.000341        0.0229 
+285 FALSE   vote_neither    DIM       -0.0845    -0.000685        0.0376 
+286 FALSE   vote_neither    Lin       -0.0845     0.000237        0.0368 
+287 FALSE   vote_republican DIM        0.332     -0.000491        0.0260 
+288 FALSE   vote_republican Lin        0.332     -0.000506        0.0260 
+289 FALSE   docs_democratic DIM        0.0000136  0.000360        0.0130 
+290 FALSE   docs_democratic Lin        0.0000136  0.000191        0.0129 
+291 FALSE   docs_neither    DIM        0.00135   -0.000168        0.0212 
+292 FALSE   docs_neither    Lin        0.00135   -0.000348        0.0207 
+293 FALSE   docs_republican DIM        0.000651   0.0000558       0.0127 
+294 FALSE   docs_republican Lin        0.000651   0.000177        0.0123 
+295 FALSE   vote_democratic DIM       -0.000980   0.000340        0.0112 
+296 FALSE   vote_democratic Lin       -0.000980   0.000441        0.0110 
+297 FALSE   vote_neither    DIM       -0.000452  -0.000102        0.0192 
+298 FALSE   vote_neither    Lin       -0.000452  -0.0000375       0.0192 
+299 FALSE   vote_republican DIM       -0.000189   0.000416        0.00890
+300 FALSE   vote_republican Lin       -0.000189   0.000231        0.00874
+301 FALSE   docs_democratic DIM        0.000281  -0.000260        0.0126 
+302 FALSE   docs_democratic Lin        0.000281  -0.000404        0.0127 
+303 FALSE   docs_neither    DIM        0.00172    0.000163        0.0216 
+304 FALSE   docs_neither    Lin        0.00172    0.000341        0.0211 
+305 FALSE   docs_republican DIM        0.000178  -0.000549        0.0126 
+306 FALSE   docs_republican Lin        0.000178  -0.000177        0.0125 
+307 FALSE   vote_democratic DIM       -0.000894  -0.000189        0.0122 
+308 FALSE   vote_democratic Lin       -0.000894   0.000236        0.0116 
+309 FALSE   vote_neither    DIM       -0.000856  -0.000992        0.0205 
+310 FALSE   vote_neither    Lin       -0.000856  -0.000876        0.0205 
+311 FALSE   vote_republican DIM       -0.000545   0.000242        0.00980
+312 FALSE   vote_republican Lin       -0.000545   0.0000900       0.00960
+313 FALSE   docs_democratic DIM        0.0511    -0.000853        0.0154 
+314 FALSE   docs_democratic Lin        0.0511    -0.00106         0.0154 
+315 FALSE   docs_neither    DIM        0.0505     0.000256        0.0178 
+316 FALSE   docs_neither    Lin        0.0505    -0.000107        0.0177 
+317 FALSE   docs_republican DIM        0.0516    -0.0000161       0.0133 
+318 FALSE   docs_republican Lin        0.0516     0.0000649       0.0133 
+319 FALSE   vote_democratic DIM        0.0490     0.000780        0.0126 
+320 FALSE   vote_democratic Lin        0.0490     0.00105         0.0120 
+321 FALSE   vote_neither    DIM        0.0512    -0.000777        0.0175 
+322 FALSE   vote_neither    Lin        0.0512    -0.000773        0.0179 
+323 FALSE   vote_republican DIM        0.0481    -0.000743        0.00985
+324 FALSE   vote_republican Lin        0.0481    -0.000620        0.00988
+325 FALSE   docs_democratic DIM        0.0513    -0.000166        0.0155 
+326 FALSE   docs_democratic Lin        0.0513    -0.000242        0.0156 
+327 FALSE   docs_neither    DIM        0.0497     0.00000432      0.0183 
+328 FALSE   docs_neither    Lin        0.0497    -0.000264        0.0183 
+329 FALSE   docs_republican DIM        0.0519    -0.000828        0.0141 
+330 FALSE   docs_republican Lin        0.0519    -0.000792        0.0141 
+331 FALSE   vote_democratic DIM        0.0491    -0.000455        0.0140 
+332 FALSE   vote_democratic Lin        0.0491     0.000106        0.0132 
+333 FALSE   vote_neither    DIM        0.0513     0.000518        0.0188 
+334 FALSE   vote_neither    Lin        0.0513     0.000306        0.0191 
+335 FALSE   vote_republican DIM        0.0484    -0.0000728       0.0104 
+336 FALSE   vote_republican Lin        0.0484    -0.0000368       0.0105 
+337 FALSE   docs_democratic DIM        0.0992    -0.000817        0.0153 
+338 FALSE   docs_democratic Lin        0.0992    -0.000842        0.0152 
+339 FALSE   docs_neither    DIM        0.0993    -0.00144         0.0216 
+340 FALSE   docs_neither    Lin        0.0993    -0.00137         0.0212 
+341 FALSE   docs_republican DIM        0.101     -0.000222        0.0148 
+342 FALSE   docs_republican Lin        0.101     -0.000418        0.0150 
+343 FALSE   vote_democratic DIM        0.101     -0.0000262       0.0141 
+344 FALSE   vote_democratic Lin        0.101     -0.00000305      0.0136 
+345 FALSE   vote_neither    DIM        0.100      0.000337        0.0241 
+346 FALSE   vote_neither    Lin        0.100      0.000606        0.0240 
+347 FALSE   vote_republican DIM        0.0997    -0.000340        0.0129 
+348 FALSE   vote_republican Lin        0.0997    -0.000389        0.0128 
+349 FALSE   docs_democratic DIM        0.0998    -0.0000741       0.0159 
+350 FALSE   docs_democratic Lin        0.0998     0.0000522       0.0158 
+351 FALSE   docs_neither    DIM        0.0994     0.00125         0.0220 
+352 FALSE   docs_neither    Lin        0.0994     0.000700        0.0221 
+353 FALSE   docs_republican DIM        0.100     -0.000377        0.0152 
+354 FALSE   docs_republican Lin        0.100     -0.000186        0.0148 
+355 FALSE   vote_democratic DIM        0.101     -0.0000605       0.0141 
+356 FALSE   vote_democratic Lin        0.101      0.000720        0.0134 
+357 FALSE   vote_neither    DIM        0.0986     0.000863        0.0265 
+358 FALSE   vote_neither    Lin        0.0986     0.00116         0.0265 
+359 FALSE   vote_republican DIM        0.101      0.000520        0.0134 
+360 FALSE   vote_republican Lin        0.101      0.000465        0.0132 
+361 TRUE    docs_democratic DIM        0.668      0.000870        0.0221 
+362 TRUE    docs_democratic Lin        0.668     -0.000202        0.0220 
+363 TRUE    docs_neither    DIM        0.249     -0.00221         0.0428 
+364 TRUE    docs_neither    Lin        0.249     -0.00149         0.0425 
+365 TRUE    docs_republican DIM       -0.283      0.000658        0.0298 
+366 TRUE    docs_republican Lin       -0.283      0.00103         0.0287 
+367 TRUE    vote_democratic DIM       -0.510     -0.000900        0.0290 
+368 TRUE    vote_democratic Lin       -0.510     -0.000793        0.0278 
+369 TRUE    vote_neither    DIM       -0.123      0.00122         0.0415 
+370 TRUE    vote_neither    Lin       -0.123      0.00162         0.0401 
+371 TRUE    vote_republican DIM        0.304      0.000632        0.0270 
+372 TRUE    vote_republican Lin        0.304      0.000127        0.0267 
+373 TRUE    docs_democratic DIM        0.627      0.00227         0.0286 
+374 TRUE    docs_democratic Lin        0.627      0.00155         0.0277 
+375 TRUE    docs_neither    DIM        0.228      0.000429        0.0406 
+376 TRUE    docs_neither    Lin        0.228      0.000505        0.0395 
+377 TRUE    docs_republican DIM       -0.282      0.000000170     0.0279 
+378 TRUE    docs_republican Lin       -0.282     -0.000112        0.0275 
+379 TRUE    vote_democratic DIM       -0.581     -0.00177         0.0283 
+380 TRUE    vote_democratic Lin       -0.581     -0.00234         0.0273 
+381 TRUE    vote_neither    DIM       -0.0867     0.000694        0.0447 
+382 TRUE    vote_neither    Lin       -0.0867     0.000278        0.0426 
+383 TRUE    vote_republican DIM        0.332      0.000959        0.0288 
+384 TRUE    vote_republican Lin        0.332      0.00102         0.0278 
+385 TRUE    docs_democratic DIM        0.000290   0.000412        0.0132 
+386 TRUE    docs_democratic Lin        0.000290   0.000133        0.0132 
+387 TRUE    docs_neither    DIM        0.000883  -0.000862        0.0197 
+388 TRUE    docs_neither    Lin        0.000883  -0.00105         0.0197 
+389 TRUE    docs_republican DIM        0.000600   0.000726        0.0125 
+390 TRUE    docs_republican Lin        0.000600   0.000496        0.0124 
+391 TRUE    vote_democratic DIM       -0.000896   0.00000739      0.0110 
+392 TRUE    vote_democratic Lin       -0.000896  -0.0000767       0.0105 
+393 TRUE    vote_neither    DIM       -0.000718  -0.00162         0.0186 
+394 TRUE    vote_neither    Lin       -0.000718  -0.00162         0.0182 
+395 TRUE    vote_republican DIM       -0.000399  -0.0000638       0.00893
+396 TRUE    vote_republican Lin       -0.000399  -0.0000980       0.00896
+397 TRUE    docs_democratic DIM        0.0509     0.000131        0.0168 
+398 TRUE    docs_democratic Lin        0.0509     0.000142        0.0164 
+399 TRUE    docs_neither    DIM        0.0501    -0.000686        0.0189 
+400 TRUE    docs_neither    Lin        0.0501    -0.000725        0.0190 
+401 TRUE    docs_republican DIM        0.0518    -0.000253        0.0140 
+402 TRUE    docs_republican Lin        0.0518    -0.000369        0.0142 
+403 TRUE    vote_democratic DIM        0.0488     0.0000149       0.0136 
+404 TRUE    vote_democratic Lin        0.0488    -0.000125        0.0132 
+405 TRUE    vote_neither    DIM        0.0523     0.000694        0.0184 
+406 TRUE    vote_neither    Lin        0.0523     0.000506        0.0185 
+407 TRUE    vote_republican DIM        0.0481     0.000617        0.0105 
+408 TRUE    vote_republican Lin        0.0481     0.000547        0.0104 
+409 TRUE    docs_democratic DIM        0.0993    -0.000707        0.0161 
+410 TRUE    docs_democratic Lin        0.0993    -0.000677        0.0160 
+411 TRUE    docs_neither    DIM        0.0998    -0.00119         0.0226 
+412 TRUE    docs_neither    Lin        0.0998    -0.00111         0.0224 
+413 TRUE    docs_republican DIM        0.102     -0.000410        0.0167 
+414 TRUE    docs_republican Lin        0.102     -0.000410        0.0166 
+415 TRUE    vote_democratic DIM        0.100      0.000290        0.0157 
+416 TRUE    vote_democratic Lin        0.100      0.000250        0.0153 
+417 TRUE    vote_neither    DIM        0.100     -0.0000793       0.0273 
+418 TRUE    vote_neither    Lin        0.100      0.000192        0.0276 
+419 TRUE    vote_republican DIM        0.0993    -0.000306        0.0150 
+420 TRUE    vote_republican Lin        0.0993    -0.000508        0.0148 
+       rmse  power coverage
+      <dbl>  <dbl>    <dbl>
+  1 0.00838 1         0.988
+  2 0.00796 1         0.986
+  3 0.0152  1         0.994
+  4 0.0134  1         0.994
+  5 0.00959 1         0.996
+  6 0.00851 1         0.998
+  7 0.0106  1         0.986
+  8 0.00899 1         0.992
+  9 0.0161  1         0.996
+ 10 0.0127  1         0.992
+ 11 0.00942 1         0.994
+ 12 0.00884 1         0.994
+ 13 0.0234  1         0.992
+ 14 0.0231  1         0.998
+ 15 0.0429  0.984     0.984
+ 16 0.0385  0.994     0.986
+ 17 0.0297  1         0.988
+ 18 0.0255  1         0.992
+ 19 0.0303  1         0.986
+ 20 0.0270  1         0.978
+ 21 0.0441  0.504     0.998
+ 22 0.0371  0.632     0.998
+ 23 0.0301  1         0.988
+ 24 0.0274  1         0.992
+ 25 0.0155  1         0.998
+ 26 0.0155  1         0.994
+ 27 0.0329  1         0.984
+ 28 0.0298  1         0.986
+ 29 0.0195  1         0.996
+ 30 0.0167  1         0.996
+ 31 0.0215  1         0.992
+ 32 0.0194  1         0.996
+ 33 0.0319  0.762     0.994
+ 34 0.0267  0.878     0.992
+ 35 0.0217  1         0.992
+ 36 0.0189  1         0.99 
+ 37 0.0117  1         0.998
+ 38 0.0108  1         0.996
+ 39 0.0204  1         0.992
+ 40 0.0178  1         0.992
+ 41 0.0145  1         0.996
+ 42 0.0123  1         0.99 
+ 43 0.0153  1         0.99 
+ 44 0.0132  1         0.996
+ 45 0.0211  0.95      0.998
+ 46 0.0176  0.99      1    
+ 47 0.0143  1         0.992
+ 48 0.0131  1         0.986
+ 49 0.0104  1         0.996
+ 50 0.0100  1         0.988
+ 51 0.0163  1         0.98 
+ 52 0.0155  1         0.98 
+ 53 0.0115  1         0.99 
+ 54 0.0108  1         0.976
+ 55 0.0117  1         0.984
+ 56 0.0104  1         0.986
+ 57 0.0166  0.968     0.988
+ 58 0.0144  0.992     0.982
+ 59 0.0107  1         0.998
+ 60 0.00990 1         0.994
+ 61 0.0291  1         0.978
+ 62 0.0280  1         0.980
+ 63 0.0470  0.962     0.98 
+ 64 0.0447  0.968     0.978
+ 65 0.0347  1         0.972
+ 66 0.0309  1         0.976
+ 67 0.0324  1         0.992
+ 68 0.0291  1         0.988
+ 69 0.0455  0.286     0.994
+ 70 0.0405  0.426     0.992
+ 71 0.0327  1         0.974
+ 72 0.0301  1         0.98 
+ 73 0.0216  1         0.99 
+ 74 0.0204  1         0.978
+ 75 0.0320  1         0.99 
+ 76 0.0304  1         0.986
+ 77 0.0235  1         0.996
+ 78 0.0212  1         0.988
+ 79 0.0228  1         0.994
+ 80 0.0204  1         0.984
+ 81 0.0327  0.518     0.988
+ 82 0.0288  0.664     0.98 
+ 83 0.0231  1         0.986
+ 84 0.0211  1         0.986
+ 85 0.0147  1         0.992
+ 86 0.0139  1         0.988
+ 87 0.0239  1         0.984
+ 88 0.0227  1         0.98 
+ 89 0.0166  1         0.984
+ 90 0.0146  1         0.982
+ 91 0.0155  1         0.992
+ 92 0.0145  1         0.978
+ 93 0.0254  0.754     0.986
+ 94 0.0219  0.874     0.98 
+ 95 0.0159  1         0.988
+ 96 0.0151  1         0.98 
+ 97 0.00563 0.054     0.984
+ 98 0.00555 0.052     0.978
+ 99 0.00889 0.036     0.974
+100 0.00850 0.038     0.978
+101 0.00545 0.036     0.978
+102 0.00536 0.052     0.974
+103 0.00484 0.068     0.978
+104 0.00460 0.07      0.984
+105 0.00906 0.048     0.974
+106 0.00890 0.044     0.968
+107 0.00419 0.054     0.96 
+108 0.00416 0.062     0.962
+109 0.0157  0.052     0.97 
+110 0.0155  0.046     0.978
+111 0.0247  0.056     0.974
+112 0.0245  0.056     0.972
+113 0.0157  0.046     0.978
+114 0.0152  0.044     0.974
+115 0.0137  0.068     0.962
+116 0.0131  0.084     0.956
+117 0.0255  0.048     0.956
+118 0.0258  0.064     0.952
+119 0.0111  0.036     0.976
+120 0.0109  0.04      0.988
+121 0.0115  0.052     0.976
+122 0.0114  0.048     0.97 
+123 0.0176  0.04      0.978
+124 0.0176  0.05      0.976
+125 0.0105  0.048     0.984
+126 0.0104  0.042     0.978
+127 0.00991 0.048     0.964
+128 0.00929 0.058     0.966
+129 0.0174  0.058     0.966
+130 0.0173  0.058     0.966
+131 0.00819 0.034     0.978
+132 0.00830 0.04      0.97 
+133 0.00843 0.056     0.984
+134 0.00837 0.06      0.982
+135 0.0130  0.052     0.972
+136 0.0129  0.078     0.968
+137 0.00780 0.046     0.978
+138 0.00761 0.056     0.984
+139 0.00654 0.038     0.984
+140 0.00633 0.05      0.974
+141 0.0120  0.03      0.99 
+142 0.0118  0.042     0.986
+143 0.00586 0.054     0.96 
+144 0.00579 0.06      0.96 
+145 0.00686 1         0.978
+146 0.00679 1         0.976
+147 0.00806 1         0.98 
+148 0.00792 1         0.982
+149 0.00572 1         0.988
+150 0.00557 1         0.988
+151 0.00539 1         0.99 
+152 0.00520 1         0.988
+153 0.00790 1         0.98 
+154 0.00780 1         0.982
+155 0.00414 1         0.988
+156 0.00410 1         0.988
+157 0.0181  0.616     0.986
+158 0.0184  0.62      0.978
+159 0.0240  0.444     0.958
+160 0.0235  0.464     0.97 
+161 0.0158  0.748     0.99 
+162 0.0159  0.75      0.986
+163 0.0158  0.78      0.97 
+164 0.0155  0.818     0.974
+165 0.0229  0.486     0.976
+166 0.0236  0.49      0.972
+167 0.0117  0.924     0.986
+168 0.0117  0.93      0.98 
+169 0.0132  0.892     0.982
+170 0.0131  0.902     0.978
+171 0.0164  0.736     0.984
+172 0.0162  0.762     0.984
+173 0.0116  0.958     0.988
+174 0.0114  0.96      0.992
+175 0.0106  0.966     0.986
+176 0.0104  0.97      0.988
+177 0.0157  0.792     0.972
+178 0.0154  0.802     0.976
+179 0.00866 0.998     0.984
+180 0.00850 0.998     0.986
+181 0.00915 0.992     0.992
+182 0.00895 0.992     0.992
+183 0.0114  0.984     0.99 
+184 0.0112  0.984     0.984
+185 0.00791 1         0.99 
+186 0.00786 1         0.99 
+187 0.00708 1         0.986
+188 0.00687 1         0.98 
+189 0.0108  0.978     0.986
+190 0.0107  0.98      0.982
+191 0.00606 1         0.99 
+192 0.00591 1         0.99 
+193 0.00693 1         0.98 
+194 0.00676 1         0.978
+195 0.00903 1         0.978
+196 0.00891 1         0.986
+197 0.00595 1         0.996
+198 0.00585 1         0.992
+199 0.00619 1         0.986
+200 0.00582 1         0.988
+201 0.0120  1         0.964
+202 0.0119  1         0.958
+203 0.00561 1         0.982
+204 0.00561 1         0.98 
+205 0.0194  0.99      0.986
+206 0.0194  0.99      0.984
+207 0.0264  0.872     0.982
+208 0.0270  0.888     0.978
+209 0.0176  0.998     0.984
+210 0.0173  0.998     0.974
+211 0.0167  0.998     0.992
+212 0.0161  1         0.986
+213 0.0309  0.82      0.974
+214 0.0313  0.832     0.974
+215 0.0160  0.998     0.986
+216 0.0159  0.998     0.984
+217 0.0135  1         0.974
+218 0.0133  1         0.976
+219 0.0181  0.996     0.986
+220 0.0180  0.996     0.984
+221 0.0117  1         0.99 
+222 0.0116  1         0.996
+223 0.0119  1         0.99 
+224 0.0115  1         0.99 
+225 0.0222  0.976     0.972
+226 0.0225  0.972     0.97 
+227 0.0109  1         0.99 
+228 0.0111  1         0.988
+229 0.00924 1         0.99 
+230 0.00911 1         0.992
+231 0.0137  1         0.978
+232 0.0133  1         0.984
+233 0.00835 1         0.994
+234 0.00813 1         0.996
+235 0.00897 1         0.97 
+236 0.00854 1         0.98 
+237 0.0156  1         0.982
+238 0.0153  1         0.984
+239 0.00785 1         0.988
+240 0.00777 1         0.988
+241 0.0124  1         0.998
+242 0.0122  1         0.996
+243 0.0219  1         0.998
+244 0.0197  1         0.998
+245 0.0155  1         1    
+246 0.0132  1         1    
+247 0.0169  1         0.996
+248 0.0147  1         0.998
+249 0.0244  0.806     0.998
+250 0.0207  0.892     1    
+251 0.0155  1         0.998
+252 0.0143  1         1    
+253 0.0107  1         1    
+254 0.0108  1         1    
+255 0.0198  1         1    
+256 0.0189  1         1    
+257 0.0128  1         1    
+258 0.0114  1         1    
+259 0.0135  1         1    
+260 0.0121  1         1    
+261 0.0220  0.862     1    
+262 0.0205  0.92      0.998
+263 0.0123  1         1    
+264 0.0113  1         1    
+265 0.0178  1         0.988
+266 0.0164  1         0.99 
+267 0.0263  1         0.994
+268 0.0260  1         0.988
+269 0.0198  1         0.994
+270 0.0178  1         0.994
+271 0.0184  1         0.996
+272 0.0160  1         0.992
+273 0.0274  0.588     0.994
+274 0.0240  0.738     0.992
+275 0.0190  1         0.994
+276 0.0175  1         0.988
+277 0.0152  1         0.998
+278 0.0151  1         0.996
+279 0.0245  1         0.998
+280 0.0241  1         0.99 
+281 0.0157  1         0.998
+282 0.0151  1         0.998
+283 0.0157  1         1    
+284 0.0149  1         0.998
+285 0.0234  0.63      0.998
+286 0.0226  0.728     0.992
+287 0.0152  1         1    
+288 0.0145  1         1    
+289 0.0109  0.054     0.978
+290 0.0108  0.056     0.976
+291 0.0179  0.078     0.964
+292 0.0177  0.072     0.964
+293 0.0107  0.064     0.976
+294 0.0101  0.06      0.978
+295 0.00965 0.056     0.976
+296 0.00924 0.068     0.97 
+297 0.0165  0.05      0.97 
+298 0.0165  0.056     0.962
+299 0.00777 0.056     0.968
+300 0.00755 0.058     0.976
+301 0.0104  0.03      0.99 
+302 0.0104  0.0341    0.986
+303 0.0192  0.048     0.976
+304 0.0185  0.056     0.966
+305 0.0106  0.042     0.986
+306 0.0105  0.038     0.982
+307 0.0107  0.062     0.968
+308 0.0101  0.0681    0.964
+309 0.0178  0.062     0.972
+310 0.0181  0.056     0.97 
+311 0.00916 0.052     0.974
+312 0.00891 0.05      0.976
+313 0.0121  0.902     0.99 
+314 0.0122  0.906     0.988
+315 0.0144  0.83      0.98 
+316 0.0143  0.832     0.978
+317 0.0104  0.974     0.99 
+318 0.0105  0.974     0.99 
+319 0.0103  0.976     0.984
+320 0.00987 0.984     0.988
+321 0.0141  0.808     0.988
+322 0.0145  0.822     0.984
+323 0.00768 1         0.988
+324 0.00765 1         0.984
+325 0.0121  0.894     0.994
+326 0.0122  0.898     0.984
+327 0.0155  0.764     0.982
+328 0.0156  0.778     0.98 
+329 0.0107  0.964     0.988
+330 0.0107  0.966     0.986
+331 0.0114  0.912     0.986
+332 0.0105  0.932     0.982
+333 0.0154  0.8       0.972
+334 0.0157  0.78      0.976
+335 0.00858 0.998     0.984
+336 0.00864 0.998     0.986
+337 0.0123  1         0.986
+338 0.0120  1         0.984
+339 0.0172  0.998     0.982
+340 0.0169  1         0.98 
+341 0.0106  1         0.992
+342 0.0107  1         0.992
+343 0.0103  1         0.998
+344 0.00963 1         0.996
+345 0.0201  0.99      0.986
+346 0.0200  0.996     0.988
+347 0.01000 1         0.988
+348 0.00992 1         0.986
+349 0.0127  1         0.986
+350 0.0126  1         0.984
+351 0.0169  0.998     0.994
+352 0.0169  0.996     0.99 
+353 0.0114  1         0.986
+354 0.0109  1         0.988
+355 0.0108  1         0.994
+356 0.00994 1         0.994
+357 0.0223  0.944     0.978
+358 0.0223  0.95      0.972
+359 0.00999 1         0.992
+360 0.00993 1         0.992
+361 0.0160  1         0.996
+362 0.0159  1         0.996
+363 0.0288  1         0.996
+364 0.0275  1         0.992
+365 0.0189  1         1    
+366 0.0178  1         0.994
+367 0.0205  1         0.996
+368 0.0192  1         0.986
+369 0.0284  0.79      0.996
+370 0.0258  0.894     0.99 
+371 0.0191  1         0.998
+372 0.0184  1         0.998
+373 0.0218  1         0.988
+374 0.0208  1         0.978
+375 0.0315  1         0.99 
+376 0.0307  1         0.986
+377 0.0212  1         0.992
+378 0.0202  1         0.988
+379 0.0215  1         0.992
+380 0.0206  1         0.984
+381 0.0322  0.492     0.99 
+382 0.0300  0.622     0.976
+383 0.0214  1         0.994
+384 0.0206  1         0.992
+385 0.0112  0.052     0.986
+386 0.0112  0.058     0.976
+387 0.0171  0.034     0.986
+388 0.0168  0.044     0.98 
+389 0.0106  0.046     0.974
+390 0.0105  0.06      0.97 
+391 0.00964 0.044     0.978
+392 0.00914 0.05      0.972
+393 0.0172  0.038     0.978
+394 0.0169  0.042     0.974
+395 0.00818 0.04      0.976
+396 0.00821 0.052     0.968
+397 0.0136  0.894     0.974
+398 0.0133  0.892     0.982
+399 0.0155  0.762     0.98 
+400 0.0155  0.764     0.982
+401 0.0111  0.954     0.984
+402 0.0111  0.96      0.984
+403 0.0114  0.96      0.972
+404 0.0111  0.968     0.968
+405 0.0152  0.836     0.98 
+406 0.0154  0.836     0.984
+407 0.00882 1         0.98 
+408 0.00868 1         0.982
+409 0.0139  1         0.978
+410 0.0138  1         0.978
+411 0.0183  0.998     0.98 
+412 0.0181  0.996     0.978
+413 0.0128  1         0.982
+414 0.0125  1         0.984
+415 0.0119  1         0.984
+416 0.0115  1         0.984
+417 0.0230  0.964     0.976
+418 0.0234  0.972     0.978
+419 0.0114  1         0.982
+420 0.0112  1         0.986

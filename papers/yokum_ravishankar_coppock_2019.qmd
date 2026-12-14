@@ -1,0 +1,213 @@
+---
+title: "Yokum, Ravishankar, and Coppock (2019)"
+subtitle: "A randomized control trial evaluating the effects of police body-worn cameras. *PNAS* 116 (21)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/yokum_ravishankar_coppock_2019.html)
+
+```{r}
+source("R/site.R")
+study <- "yokum_ravishankar_coppock_2019_study_1"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+effects <-
+  variations |>
+  filter(str_detect(model, "^Ex ante"), !str_detect(model, "effect = 0,"), method == "DIM") |>
+  mutate(effect = as.numeric(str_extract(model, "-?[0-9.]+")))
+control_mean <- summarize(effects, control_mean = mean(mean_estimand / effect), .by = inquiry)
+mde <-
+  effects |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  left_join(control_mean, by = "inquiry") |>
+  mutate(
+    estimand = factor(inquiry, levels = c("ATE_use_of_force", "ATE_complaints", "ATE_disorderly_conduct"), labels = c("Use of force", "Complaints", "Disorderly conduct")),
+    mde = 2.8 * 100 * sd_estimate / control_mean
+  )
+mde_at <- function(kind, size) sprintf("%.0f", mde$mde[mde$estimand == kind & mde$n == size])
+# The SD of the estimates falls with the square root of the number of officers, so mde * sqrt(n) is nearly constant for an inquiry.
+officers_for <- function(kind, effect) scales::label_comma()(signif(mean((mde$mde * sqrt(mde$n))[mde$estimand == kind])^2 / effect^2, 2))
+model_gap <- effects |> summarize(gap = max(sd_estimate) / min(sd_estimate) - 1, .by = c(inquiry, n)) |> pull(gap)
+check <-
+  effects |>
+  mutate(mde = 2.8 * sd_estimate, z = abs(mean_estimand) / sd_estimate) |>
+  slice_min(abs(z - 2.8), n = 1)
+# The first simulated size at which the difference in means passes power 0.8.
+first_pass <- function(inquiry, effect) effects |> filter(inquiry == .env$inquiry, near(effect, .env$effect), power > 0.8) |> slice_min(n)
+pass_n <- function(inquiry, effect) scales::label_comma()(first_pass(inquiry, effect)$n)
+pass_power <- function(inquiry, effect) sprintf("%.2f", first_pass(inquiry, effect)$power)
+diagnosands <- read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE)
+diagnosis_power <- function(inquiry) str_flatten(unique(sprintf("%.2f", range(diagnosands$power[diagnosands$design == "Ex ante, effect = -0.2, slope = 0, multiplicative" & diagnosands$inquiry == inquiry]))), " to ")
+```
+
+**Abstract.** Yokum, Ravishankar, and Coppock (2019) randomized body-worn cameras among 1,922 Metropolitan Police Department officers in Washington, DC, and measured three rates: uses of force, civilian complaints, and disorderly conduct arrests. The declaration formalizes the block random assignment as fielded, with inverse-probability-weighted estimators as the answer strategy, and on the deposited data its inverse-probability-weighted differences in means are 73.6, 57.3, and -127.7. The diagnosis finds the estimators unbiased up to simulation error (the one exception is OLS on the pre-period rate for disorderly conduct under the slope -0.1 model, with a bias of about 34 on an estimand of -258, 3.8 simulation standard errors), with standard errors that cover, and power of `r diagnosis_power("ATE_use_of_force")` for a 20 percent reduction in use of force, `r diagnosis_power("ATE_complaints")` in complaints, and `r diagnosis_power("ATE_disorderly_conduct")` in disorderly conduct arrests. The redesign varies the number of officers under complete random assignment and finds that adjusting for the pre-period rate helps only for disorderly conduct. The lesson for the next experiment is that the answer depends on the outcome: a 20 percent reduction needs about `r pass_n("ATE_use_of_force", -0.2)` officers for use of force and about `r pass_n("ATE_complaints", -0.2)` for complaints and disorderly conduct, and a 10 percent reduction in complaints or disorderly conduct needs more than the largest trial simulated, 16,000 officers.
+
+## Study 1: DC body-worn cameras
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 1,922 Metropolitan Police Department officers in the seven patrol districts. Outcomes are the paper's Figure 1 rates per 1,000 officers per year: uses of force, civilian complaints, and disorderly conduct arrests. Covariates are the pretreatment rate of each outcome and district indicators.
+- **Inquiry.** The average effect of a camera on each of the three rates.
+- **Data strategy.** Block random assignment within the fielded blocks (mostly pairs, plus two large blocks in 5D and 7D and three singletons, 1D_143, 1D_18, and 6D_153) at block-specific probabilities. Some pairs are recorded at assignment probability 0.498 and occasionally draw zero treated units, unlike the fielded pairs.
+- **Answer strategy.** Inverse-probability-weighted difference in means, and IPW OLS on the pretreatment rate of the same outcome, each with HC2 standard errors. Officer race, gender, and length of service are not in the deposit, so the paper's full covariate set cannot be used.
+
+On the deposited data the inverse-probability-weighted differences in means are 73.6, 57.3, and -127.7 for use of force, complaints, and disorderly conduct.
+
+### Diagnosis
+
+Ex ante effects are proportional reductions in each officer's rate. Most officers have zero complaints, so a flat additive reduction cannot be applied to them: the additive row solves for the shift that makes the average effect exactly 20 percent of the control mean, which loads the reduction onto the officers with positive rates. A proportional reduction leaves a zero at zero.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.5
+#| fig-cap: "Power by proportional ex ante effect. One panel per outcome; the two lines are the two estimators of that outcome's average effect (DIM and OLS pre). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Proportional effect on each officer's rate", keep = slope == 0 & type == "multiplicative")
+```
+
+The two lines in a panel are the two estimators, the inverse-probability-weighted difference in means and IPW OLS on the pre-period rate. The design detects a 30 percent reduction in use of force with power 0.93 and in complaints with power 0.66. A 20 percent reduction is detected with power 0.6 on use of force, 0.35 on complaints, and 0.26 to 0.32 on disorderly conduct.
+
+Both estimators rely only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each unit's control outcome against its treated outcome under each ex post model (Use of force, for 400 officers.); the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "use_of_force_Z_control", treated = "use_of_force_Z_treatment", axis_label = "Use of force rate", ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+ex_post_plot(study)
+```
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+How many officers would a future body-worn camera trial need, say one pooled across several departments? The variations hold four ex ante models fixed (no effect, and proportional reductions of 10, 20, and 30 percent in each officer's rate) and vary the number of officers. They also keep the rho = 0 copula, which checks the standard errors: both estimators rely only on random assignment, so there is no ex post model under which one estimator's assumption fails and the other's holds. Blocking is not varied, because in the diagnosis adjusting for the pre-period rates cut the standard deviation of the estimates by at most 18 percent (disorderly conduct; under 5 percent for the other two outcomes), and blocking on the same rates would buy no more. The realized officers are a finite population, so each variation resamples officers from the completed schedule with replacement and assigns half to cameras by complete random assignment; the as-run pair blocks and their weights do not survive resampling. `variations.R` has the code.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+#| fig-cap: "Power by number of officers (log scale), complete random assignment. One panel per outcome and effect; the two lines are the two estimators (DIM and OLS pre). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(str_detect(model, "^Ex ante")) |>
+  mutate(
+    effect = as.numeric(str_extract(model, "-?[0-9.]+")),
+    effect = fct_reorder(if_else(effect == 0, "No effect (size)", str_glue("{-100 * effect} percent reduction")), -effect),
+    inquiry = factor(inquiry, levels = c("ATE_use_of_force", "ATE_complaints", "ATE_disorderly_conduct"),
+      labels = c("Use of force", "Complaints", "Disorderly conduct"))
+  )
+variations_plot(gg_df, cols = "effect", rows = "inquiry", x_label = "Officers", base_size = 10)
+```
+
+The answer depends on the effect a future trial wants to detect. The lines in each panel are the two estimators, the difference in means and OLS on the pre-period rate. A 30 percent reduction is within reach of a trial this size on use of force (power 0.93), and first passes 0.8 at 4,000 officers, the next size simulated, for complaints (0.94) and disorderly conduct (0.89 to 0.93). A 20 percent reduction first passes 0.8 at 4,000 officers for use of force (0.89) and at 8,000 for complaints (0.90 to 0.91) and disorderly conduct (0.87 to 0.92). A 10 percent reduction first passes 0.8 at 16,000 officers for use of force (0.82 to 0.85), and no simulated size reaches it for the other two (power at 16,000 is 0.55 for complaints and 0.48 to 0.59 for disorderly conduct). These figures hold the dispersion of each rate at what DC officers showed; a pooled trial across departments with different base rates would add variance between departments that blocking on department could remove.
+
+Adjusting for the pre-period rate helps only for disorderly conduct, where it shrinks the standard deviation of the estimates by 7 to 14 percent; for use of force the gain is under 4 percent and for complaints under 1 percent. Size holds throughout (rejection rates of 0.03 to 0.06 under no effect), and coverage under the ex ante models is 0.93 to 0.97. Under the rho = 0 copula, whose effects vary from officer to officer, coverage is 0.98 to 1.00: the standard errors are conservative, as they should be when effects are heterogeneous, so a future trial's intervals will be no narrower than this.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  mutate(inquiry = str_replace_all(str_remove(inquiry, "^ATE_"), "_", " "), model = str_remove(model, ", slope = 0, multiplicative")) |>
+  arrange(inquiry, model, method, n) |>
+  select(Inquiry = inquiry, Model = model, Officers = n, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Officers) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+A future body-worn camera trial needs to know how large a reduction in each rate it can detect, and the answer depends on the outcome. The effects are proportional reductions in each officer's rate, so the minimum detectable effect is a percentage of the control mean. With the 1,922 officers of the DC trial, completely randomized, the design detects a reduction of `r mde_at("Use of force", 1922)` percent in use of force with power 0.8, `r mde_at("Complaints", 1922)` percent in complaints, and `r mde_at("Disorderly conduct", 1922)` percent in disorderly conduct arrests. For a 20 percent reduction, simulated power for the difference in means first passes 0.8 at `r pass_n("ATE_use_of_force", -0.2)` officers for use of force (`r pass_power("ATE_use_of_force", -0.2)`), and at `r pass_n("ATE_complaints", -0.2)` for complaints (`r pass_power("ATE_complaints", -0.2)`) and at `r pass_n("ATE_disorderly_conduct", -0.2)` for disorderly conduct (`r pass_power("ATE_disorderly_conduct", -0.2)`); the normal approximation puts the crossings between simulated sizes, near `r officers_for("Use of force", 20)`, `r officers_for("Complaints", 20)`, and `r officers_for("Disorderly conduct", 20)`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest proportional reduction detected with power 0.8, as a percentage of the control mean, by number of officers (log scale), for the difference in means under complete random assignment. The dotted line marks the number of officers in the trial."
+gg_df <- mde
+mde_plot(gg_df, as_run = 1922, x_label = "Officers", y_label = "Minimum detectable reduction (percent of control mean)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05) divided by the control mean, for the difference in means, averaged over the three ex ante models with a reduction. Their standard deviations for an outcome and size differ by a median of `r scales::percent(median(model_gap), accuracy = 1)` (at most `r scales::percent(max(model_gap), accuracy = 1)`). The simulated power agrees: `r str_remove(check$inquiry, "^ATE_") |> str_replace_all("_", " ")` under a `r sprintf("%.0f", -100 * check$effect)` percent reduction at `r scales::label_comma()(check$n)` officers has a true effect of `r sprintf("%.0f", abs(check$mean_estimand))` against a minimum detectable effect of `r sprintf("%.0f", check$mde)` (rates per 1,000 officers per year), and a simulated power of `r sprintf("%.2f", check$power)`. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>

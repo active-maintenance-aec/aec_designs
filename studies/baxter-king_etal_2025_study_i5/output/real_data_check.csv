@@ -1,0 +1,4 @@
+quantity,inquiry,method,sample,published_estimate,published_se,published_p,declared_estimate,declared_se,declared_p,reproduces
+"Table 3, treatment",ate,Lin,"deposit rows and estimation sample (1,711)",0.05733106818649236,0.03427430319620025,0.09457035624334996,0.05733106818649236,0.03427430319620025,0.09457035624334995,TRUE
+"Table 3, treatment by party ID",ate,Lin,"deposit rows and estimation sample (1,711)",-7.669140107118604e-4,0.0165638925157401,0.963076373524891,-7.669140107118604e-4,0.0165638925157401,0.963076373524891,TRUE
+"Figure S22, difference in means",ate,DIM,"deposit rows and estimation sample (1,711)",0.06739162328502947,0.03732109731305782,0.07113726293376103,0.06739162328502947,0.03732109731305782,0.07113726293376103,TRUE

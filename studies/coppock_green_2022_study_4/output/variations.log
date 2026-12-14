@@ -1,0 +1,515 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1 15600   15600           0       2.22e-16
+# A tibble: 160 × 17
+    model                             family       rho effect slope     n share
+    <chr>                             <chr>      <dbl>  <dbl> <dbl> <dbl> <dbl>
+  1 Constant, observed DIM            Constant      NA  NA       NA  1000   0.5
+  2 Constant, observed DIM            Constant      NA  NA       NA  1000   0.5
+  3 Constant, observed DIM            Constant      NA  NA       NA  1000   0.5
+  4 Constant, observed DIM            Constant      NA  NA       NA  1000   0.5
+  5 Constant, observed DIM            Constant      NA  NA       NA 12000   0.5
+  6 Constant, observed DIM            Constant      NA  NA       NA 12000   0.5
+  7 Constant, observed DIM            Constant      NA  NA       NA 12000   0.5
+  8 Constant, observed DIM            Constant      NA  NA       NA 12000   0.5
+  9 Constant, observed DIM            Constant      NA  NA       NA 24000   0.5
+ 10 Constant, observed DIM            Constant      NA  NA       NA 24000   0.5
+ 11 Constant, observed DIM            Constant      NA  NA       NA 24000   0.5
+ 12 Constant, observed DIM            Constant      NA  NA       NA 24000   0.5
+ 13 Constant, observed DIM            Constant      NA  NA       NA  2952   0.5
+ 14 Constant, observed DIM            Constant      NA  NA       NA  2952   0.5
+ 15 Constant, observed DIM            Constant      NA  NA       NA  2952   0.5
+ 16 Constant, observed DIM            Constant      NA  NA       NA  2952   0.5
+ 17 Constant, observed DIM            Constant      NA  NA       NA  6000   0.5
+ 18 Constant, observed DIM            Constant      NA  NA       NA  6000   0.5
+ 19 Constant, observed DIM            Constant      NA  NA       NA  6000   0.5
+ 20 Constant, observed DIM            Constant      NA  NA       NA  6000   0.5
+ 21 Copula OLS, rho = 0               Copula OLS     0  NA       NA  1000   0.5
+ 22 Copula OLS, rho = 0               Copula OLS     0  NA       NA  1000   0.5
+ 23 Copula OLS, rho = 0               Copula OLS     0  NA       NA  1000   0.5
+ 24 Copula OLS, rho = 0               Copula OLS     0  NA       NA  1000   0.5
+ 25 Copula OLS, rho = 0               Copula OLS     0  NA       NA 12000   0.5
+ 26 Copula OLS, rho = 0               Copula OLS     0  NA       NA 12000   0.5
+ 27 Copula OLS, rho = 0               Copula OLS     0  NA       NA 12000   0.5
+ 28 Copula OLS, rho = 0               Copula OLS     0  NA       NA 12000   0.5
+ 29 Copula OLS, rho = 0               Copula OLS     0  NA       NA 24000   0.5
+ 30 Copula OLS, rho = 0               Copula OLS     0  NA       NA 24000   0.5
+ 31 Copula OLS, rho = 0               Copula OLS     0  NA       NA 24000   0.5
+ 32 Copula OLS, rho = 0               Copula OLS     0  NA       NA 24000   0.5
+ 33 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.5
+ 34 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.5
+ 35 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.5
+ 36 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.5
+ 37 Copula OLS, rho = 0               Copula OLS     0  NA       NA  6000   0.5
+ 38 Copula OLS, rho = 0               Copula OLS     0  NA       NA  6000   0.5
+ 39 Copula OLS, rho = 0               Copula OLS     0  NA       NA  6000   0.5
+ 40 Copula OLS, rho = 0               Copula OLS     0  NA       NA  6000   0.5
+ 41 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  1000   0.5
+ 42 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  1000   0.5
+ 43 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  1000   0.5
+ 44 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  1000   0.5
+ 45 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 12000   0.5
+ 46 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 12000   0.5
+ 47 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 12000   0.5
+ 48 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 12000   0.5
+ 49 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 24000   0.5
+ 50 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 24000   0.5
+ 51 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 24000   0.5
+ 52 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0 24000   0.5
+ 53 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.5
+ 54 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.5
+ 55 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.5
+ 56 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.5
+ 57 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  6000   0.5
+ 58 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  6000   0.5
+ 59 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  6000   0.5
+ 60 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  6000   0.5
+ 61 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  1000   0.5
+ 62 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  1000   0.5
+ 63 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  1000   0.5
+ 64 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  1000   0.5
+ 65 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 12000   0.5
+ 66 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 12000   0.5
+ 67 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 12000   0.5
+ 68 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 12000   0.5
+ 69 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 24000   0.5
+ 70 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 24000   0.5
+ 71 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 24000   0.5
+ 72 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0 24000   0.5
+ 73 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.5
+ 74 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.5
+ 75 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.5
+ 76 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.5
+ 77 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  6000   0.5
+ 78 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  6000   0.5
+ 79 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  6000   0.5
+ 80 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  6000   0.5
+ 81 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  1000   0.5
+ 82 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  1000   0.5
+ 83 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  1000   0.5
+ 84 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  1000   0.5
+ 85 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0 12000   0.5
+ 86 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0 12000   0.5
+ 87 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0 12000   0.5
+ 88 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0 12000   0.5
+ 89 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0 24000   0.5
+ 90 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0 24000   0.5
+ 91 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0 24000   0.5
+ 92 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0 24000   0.5
+ 93 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.5
+ 94 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.5
+ 95 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.5
+ 96 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.5
+ 97 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  6000   0.5
+ 98 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  6000   0.5
+ 99 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  6000   0.5
+100 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  6000   0.5
+101 Constant, observed DIM            Constant      NA  NA       NA  2952   0.3
+102 Constant, observed DIM            Constant      NA  NA       NA  2952   0.3
+103 Constant, observed DIM            Constant      NA  NA       NA  2952   0.3
+104 Constant, observed DIM            Constant      NA  NA       NA  2952   0.3
+105 Constant, observed DIM            Constant      NA  NA       NA  2952   0.7
+106 Constant, observed DIM            Constant      NA  NA       NA  2952   0.7
+107 Constant, observed DIM            Constant      NA  NA       NA  2952   0.7
+108 Constant, observed DIM            Constant      NA  NA       NA  2952   0.7
+109 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.3
+110 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.3
+111 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.3
+112 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.3
+113 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.7
+114 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.7
+115 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.7
+116 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.7
+117 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.3
+118 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.3
+119 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.3
+120 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.3
+121 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.7
+122 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.7
+123 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.7
+124 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.7
+125 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.3
+126 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.3
+127 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.3
+128 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.3
+129 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.7
+130 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.7
+131 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.7
+132 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.7
+133 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.3
+134 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.3
+135 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.3
+136 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.3
+137 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.7
+138 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.7
+139 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.7
+140 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.7
+141 Constant, observed DIM            Constant      NA  NA       NA  2952   0.5
+142 Constant, observed DIM            Constant      NA  NA       NA  2952   0.5
+143 Constant, observed DIM            Constant      NA  NA       NA  2952   0.5
+144 Constant, observed DIM            Constant      NA  NA       NA  2952   0.5
+145 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.5
+146 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.5
+147 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.5
+148 Copula OLS, rho = 0               Copula OLS     0  NA       NA  2952   0.5
+149 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.5
+150 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.5
+151 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.5
+152 Ex ante, effect = 0.05, slope = 0 Ex ante        0   0.05     0  2952   0.5
+153 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.5
+154 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.5
+155 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.5
+156 Ex ante, effect = 0.1, slope = 0  Ex ante        0   0.1      0  2952   0.5
+157 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.5
+158 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.5
+159 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.5
+160 Ex ante, effect = 0.2, slope = 0  Ex ante        0   0.2      0  2952   0.5
+    screen_first subgroup_n inquiry           method mean_estimand        bias
+    <lgl>             <dbl> <chr>             <chr>          <dbl>       <dbl>
+  1 FALSE              37.6 replication_large DIM           0.0771 -0.00825   
+  2 FALSE              37.6 replication_large Lin           0.0771 -0.00911   
+  3 FALSE             206.  replication_small DIM          -0.153  -0.000543  
+  4 FALSE             206.  replication_small Lin          -0.153   0.000203  
+  5 FALSE             451.  replication_large DIM           0.0772 -0.00411   
+  6 FALSE             451.  replication_large Lin           0.0772 -0.00347   
+  7 FALSE            2476.  replication_small DIM          -0.153   0.000459  
+  8 FALSE            2476.  replication_small Lin          -0.153   0.000482  
+  9 FALSE             902.  replication_large DIM           0.0772 -0.00117   
+ 10 FALSE             902.  replication_large Lin           0.0772 -0.00109   
+ 11 FALSE            4951.  replication_small DIM          -0.153  -0.000298  
+ 12 FALSE            4951.  replication_small Lin          -0.153  -0.000426  
+ 13 FALSE             111   replication_large DIM           0.0773  0.00306   
+ 14 FALSE             111   replication_large Lin           0.0773  0.00374   
+ 15 FALSE             609   replication_small DIM          -0.153  -0.000401  
+ 16 FALSE             609   replication_small Lin          -0.153  -0.000438  
+ 17 FALSE             226.  replication_large DIM           0.0772  0.000275  
+ 18 FALSE             226.  replication_large Lin           0.0772  0.000118  
+ 19 FALSE            1238.  replication_small DIM          -0.153   0.000909  
+ 20 FALSE            1238.  replication_small Lin          -0.153   0.000895  
+ 21 FALSE              37.6 replication_large DIM           0.102   0.00225   
+ 22 FALSE              37.6 replication_large Lin           0.102  -0.000773  
+ 23 FALSE             206.  replication_small DIM          -0.150  -0.00245   
+ 24 FALSE             206.  replication_small Lin          -0.150  -0.00217   
+ 25 FALSE             451.  replication_large DIM           0.107   0.000871  
+ 26 FALSE             451.  replication_large Lin           0.107   0.00116   
+ 27 FALSE            2476.  replication_small DIM          -0.149   0.00000928
+ 28 FALSE            2476.  replication_small Lin          -0.149  -0.0000820 
+ 29 FALSE             902.  replication_large DIM           0.104   0.00142   
+ 30 FALSE             902.  replication_large Lin           0.104   0.00151   
+ 31 FALSE            4951.  replication_small DIM          -0.149  -0.000250  
+ 32 FALSE            4951.  replication_small Lin          -0.149  -0.000264  
+ 33 FALSE             111   replication_large DIM           0.108  -0.00519   
+ 34 FALSE             111   replication_large Lin           0.108  -0.00496   
+ 35 FALSE             609   replication_small DIM          -0.149   0.000363  
+ 36 FALSE             609   replication_small Lin          -0.149   0.000278  
+ 37 FALSE             226.  replication_large DIM           0.103   0.000600  
+ 38 FALSE             226.  replication_large Lin           0.103   0.000914  
+ 39 FALSE            1238.  replication_small DIM          -0.149  -0.000945  
+ 40 FALSE            1238.  replication_small Lin          -0.149  -0.000804  
+ 41 FALSE              37.6 replication_large DIM           0.0500  0.00167   
+ 42 FALSE              37.6 replication_large Lin           0.0500  0.00309   
+ 43 FALSE             206.  replication_small DIM          -0.05    0.000448  
+ 44 FALSE             206.  replication_small Lin          -0.05   -0.0000776 
+ 45 FALSE             451.  replication_large DIM           0.0500 -0.000134  
+ 46 FALSE             451.  replication_large Lin           0.0500 -0.000183  
+ 47 FALSE            2476.  replication_small DIM          -0.05    0.000778  
+ 48 FALSE            2476.  replication_small Lin          -0.05    0.000687  
+ 49 FALSE             902.  replication_large DIM           0.0500  0.000608  
+ 50 FALSE             902.  replication_large Lin           0.0500  0.000485  
+ 51 FALSE            4951.  replication_small DIM          -0.05   -0.000468  
+ 52 FALSE            4951.  replication_small Lin          -0.05   -0.000524  
+ 53 FALSE             111   replication_large DIM           0.0501 -0.00238   
+ 54 FALSE             111   replication_large Lin           0.0501 -0.00216   
+ 55 FALSE             609   replication_small DIM          -0.05   -0.00282   
+ 56 FALSE             609   replication_small Lin          -0.05   -0.00242   
+ 57 FALSE             226.  replication_large DIM           0.0500  0.00300   
+ 58 FALSE             226.  replication_large Lin           0.0500  0.00302   
+ 59 FALSE            1238.  replication_small DIM          -0.05   -0.000804  
+ 60 FALSE            1238.  replication_small Lin          -0.05   -0.000692  
+ 61 FALSE              37.6 replication_large DIM           0.100  -0.00135   
+ 62 FALSE              37.6 replication_large Lin           0.100   0.00163   
+ 63 FALSE             206.  replication_small DIM          -0.1000  0.00396   
+ 64 FALSE             206.  replication_small Lin          -0.1000  0.00378   
+ 65 FALSE             451.  replication_large DIM           0.100   0.000351  
+ 66 FALSE             451.  replication_large Lin           0.100  -0.000104  
+ 67 FALSE            2476.  replication_small DIM          -0.1000 -0.0000528 
+ 68 FALSE            2476.  replication_small Lin          -0.1000 -0.0000345 
+ 69 FALSE             902.  replication_large DIM           0.100  -0.000208  
+ 70 FALSE             902.  replication_large Lin           0.100  -0.000262  
+ 71 FALSE            4951.  replication_small DIM          -0.1000  0.000496  
+ 72 FALSE            4951.  replication_small Lin          -0.1000  0.000472  
+ 73 FALSE             111   replication_large DIM           0.1000 -0.000491  
+ 74 FALSE             111   replication_large Lin           0.1000 -0.000417  
+ 75 FALSE             609   replication_small DIM          -0.100  -0.000956  
+ 76 FALSE             609   replication_small Lin          -0.100  -0.00108   
+ 77 FALSE             226.  replication_large DIM           0.1000  0.00276   
+ 78 FALSE             226.  replication_large Lin           0.1000  0.00217   
+ 79 FALSE            1238.  replication_small DIM          -0.100   0.000643  
+ 80 FALSE            1238.  replication_small Lin          -0.100   0.000491  
+ 81 FALSE              37.6 replication_large DIM           0.200   0.00219   
+ 82 FALSE              37.6 replication_large Lin           0.200   0.00270   
+ 83 FALSE             206.  replication_small DIM          -0.200   0.00410   
+ 84 FALSE             206.  replication_small Lin          -0.200   0.00368   
+ 85 FALSE             451.  replication_large DIM           0.200  -0.00137   
+ 86 FALSE             451.  replication_large Lin           0.200  -0.00156   
+ 87 FALSE            2476.  replication_small DIM          -0.200  -0.000524  
+ 88 FALSE            2476.  replication_small Lin          -0.200  -0.000534  
+ 89 FALSE             902.  replication_large DIM           0.200  -0.000783  
+ 90 FALSE             902.  replication_large Lin           0.200  -0.000661  
+ 91 FALSE            4951.  replication_small DIM          -0.200  -0.000268  
+ 92 FALSE            4951.  replication_small Lin          -0.200  -0.000305  
+ 93 FALSE             111   replication_large DIM           0.200  -0.00520   
+ 94 FALSE             111   replication_large Lin           0.200  -0.00440   
+ 95 FALSE             609   replication_small DIM          -0.200   0.000458  
+ 96 FALSE             609   replication_small Lin          -0.200   0.000491  
+ 97 FALSE             226.  replication_large DIM           0.200   0.00108   
+ 98 FALSE             226.  replication_large Lin           0.200   0.000716  
+ 99 FALSE            1238.  replication_small DIM          -0.200  -0.000593  
+100 FALSE            1238.  replication_small Lin          -0.200  -0.000624  
+101 FALSE             111   replication_large DIM           0.0771 -0.00593   
+102 FALSE             111   replication_large Lin           0.0771 -0.00677   
+103 FALSE             609   replication_small DIM          -0.153   0.00200   
+104 FALSE             609   replication_small Lin          -0.153   0.00197   
+105 FALSE             111   replication_large DIM           0.0772 -0.00194   
+106 FALSE             111   replication_large Lin           0.0772 -0.00205   
+107 FALSE             609   replication_small DIM          -0.153   0.000548  
+108 FALSE             609   replication_small Lin          -0.153   0.000870  
+109 FALSE             111   replication_large DIM           0.103  -0.00479   
+110 FALSE             111   replication_large Lin           0.103  -0.00458   
+111 FALSE             609   replication_small DIM          -0.150   0.000329  
+112 FALSE             609   replication_small Lin          -0.150   0.000223  
+113 FALSE             111   replication_large DIM           0.102   0.00428   
+114 FALSE             111   replication_large Lin           0.102   0.00512   
+115 FALSE             609   replication_small DIM          -0.150  -0.0000814 
+116 FALSE             609   replication_small Lin          -0.150   0.000325  
+117 FALSE             111   replication_large DIM           0.0500  0.00165   
+118 FALSE             111   replication_large Lin           0.0500  0.00221   
+119 FALSE             609   replication_small DIM          -0.05    0.00148   
+120 FALSE             609   replication_small Lin          -0.05    0.00133   
+121 FALSE             111   replication_large DIM           0.0500 -0.00146   
+122 FALSE             111   replication_large Lin           0.0500 -0.00268   
+123 FALSE             609   replication_small DIM          -0.05   -0.00204   
+124 FALSE             609   replication_small Lin          -0.05   -0.00184   
+125 FALSE             111   replication_large DIM           0.1000 -0.00316   
+126 FALSE             111   replication_large Lin           0.1000 -0.00323   
+127 FALSE             609   replication_small DIM          -0.1000 -0.00175   
+128 FALSE             609   replication_small Lin          -0.1000 -0.00211   
+129 FALSE             111   replication_large DIM           0.100   0.000511  
+130 FALSE             111   replication_large Lin           0.100   0.00154   
+131 FALSE             609   replication_small DIM          -0.100   0.00123   
+132 FALSE             609   replication_small Lin          -0.100   0.00123   
+133 FALSE             111   replication_large DIM           0.200  -0.00140   
+134 FALSE             111   replication_large Lin           0.200  -0.00259   
+135 FALSE             609   replication_small DIM          -0.200   0.000611  
+136 FALSE             609   replication_small Lin          -0.200   0.000334  
+137 FALSE             111   replication_large DIM           0.200   0.00132   
+138 FALSE             111   replication_large Lin           0.200   0.00172   
+139 FALSE             609   replication_small DIM          -0.200   0.000514  
+140 FALSE             609   replication_small Lin          -0.200   0.000749  
+141 TRUE              111   replication_large DIM           0.0772  0.00148   
+142 TRUE              111   replication_large Lin           0.0772  0.00131   
+143 TRUE              609   replication_small DIM          -0.153   0.000350  
+144 TRUE              609   replication_small Lin          -0.153   0.000224  
+145 TRUE              111   replication_large DIM           0.107  -0.00102   
+146 TRUE              111   replication_large Lin           0.107   0.000381  
+147 TRUE              609   replication_small DIM          -0.148   0.000147  
+148 TRUE              609   replication_small Lin          -0.148   0.000109  
+149 TRUE              111   replication_large DIM           0.0500  0.00206   
+150 TRUE              111   replication_large Lin           0.0500  0.00202   
+151 TRUE              609   replication_small DIM          -0.05    0.00168   
+152 TRUE              609   replication_small Lin          -0.05    0.00182   
+153 TRUE              111   replication_large DIM           0.100  -0.000178  
+154 TRUE              111   replication_large Lin           0.100   0.00129   
+155 TRUE              609   replication_small DIM          -0.1000 -0.00140   
+156 TRUE              609   replication_small Lin          -0.1000 -0.00116   
+157 TRUE              111   replication_large DIM           0.200   0.00426   
+158 TRUE              111   replication_large Lin           0.200   0.00306   
+159 TRUE              609   replication_small DIM          -0.200  -0.000157  
+160 TRUE              609   replication_small Lin          -0.200  -0.000227  
+    sd_estimate    rmse power coverage
+          <dbl>   <dbl> <dbl>    <dbl>
+  1     0.128   0.128   0.068    0.96 
+  2     0.133   0.133   0.08     0.95 
+  3     0.0494  0.0493  0.836    0.956
+  4     0.0484  0.0484  0.842    0.96 
+  5     0.0337  0.0339  0.514    0.966
+  6     0.0336  0.0338  0.526    0.962
+  7     0.0146  0.0146  1        0.956
+  8     0.0144  0.0144  1        0.946
+  9     0.0265  0.0265  0.816    0.95 
+ 10     0.0263  0.0263  0.828    0.948
+ 11     0.0102  0.0102  1        0.956
+ 12     0.0101  0.0101  1        0.958
+ 13     0.0736  0.0736  0.2      0.952
+ 14     0.0724  0.0725  0.198    0.952
+ 15     0.0295  0.0295  1        0.954
+ 16     0.0288  0.0288  1        0.954
+ 17     0.0505  0.0504  0.31     0.962
+ 18     0.0504  0.0503  0.316    0.96 
+ 19     0.0214  0.0214  1        0.936
+ 20     0.0209  0.0209  1        0.934
+ 21     0.122   0.0816  0.132    0.994
+ 22     0.129   0.0886  0.15     0.99 
+ 23     0.0537  0.0383  0.812    0.996
+ 24     0.0532  0.0377  0.826    0.99 
+ 25     0.0351  0.0238  0.864    0.998
+ 26     0.0347  0.0231  0.87     0.998
+ 27     0.0147  0.0107  1        0.994
+ 28     0.0145  0.0103  1        0.996
+ 29     0.0239  0.0161  0.982    0.998
+ 30     0.0239  0.0160  0.98     0.996
+ 31     0.0104  0.00759 1        0.996
+ 32     0.0104  0.00746 1        0.998
+ 33     0.0747  0.0489  0.28     0.992
+ 34     0.0742  0.0487  0.288    0.996
+ 35     0.0318  0.0227  1        0.992
+ 36     0.0312  0.0221  1        0.994
+ 37     0.0519  0.0335  0.542    0.994
+ 38     0.0519  0.0335  0.568    0.994
+ 39     0.0211  0.0149  1        0.998
+ 40     0.0210  0.0145  1        1    
+ 41     0.116   0.116   0.07     0.96 
+ 42     0.117   0.117   0.082    0.948
+ 43     0.0504  0.0503  0.162    0.944
+ 44     0.0503  0.0502  0.176    0.94 
+ 45     0.0319  0.0318  0.35     0.97 
+ 46     0.0318  0.0317  0.374    0.954
+ 47     0.0148  0.0148  0.924    0.94 
+ 48     0.0145  0.0145  0.932    0.948
+ 49     0.0217  0.0217  0.594    0.968
+ 50     0.0212  0.0212  0.616    0.968
+ 51     0.0102  0.0102  1        0.938
+ 52     0.00999 0.01000 1        0.946
+ 53     0.0670  0.0670  0.13     0.934
+ 54     0.0659  0.0659  0.132    0.934
+ 55     0.0287  0.0288  0.41     0.956
+ 56     0.0285  0.0286  0.422    0.954
+ 57     0.0457  0.0458  0.216    0.946
+ 58     0.0447  0.0448  0.212    0.948
+ 59     0.0223  0.0223  0.688    0.922
+ 60     0.0220  0.0220  0.692    0.928
+ 61     0.120   0.120   0.118    0.966
+ 62     0.121   0.121   0.124    0.952
+ 63     0.0511  0.0512  0.468    0.94 
+ 64     0.0505  0.0506  0.482    0.952
+ 65     0.0340  0.0340  0.814    0.964
+ 66     0.0323  0.0323  0.846    0.96 
+ 67     0.0153  0.0153  1        0.924
+ 68     0.0153  0.0153  1        0.924
+ 69     0.0247  0.0247  0.978    0.94 
+ 70     0.0235  0.0235  0.992    0.942
+ 71     0.0104  0.0104  1        0.938
+ 72     0.0102  0.0102  1        0.946
+ 73     0.0712  0.0711  0.28     0.95 
+ 74     0.0690  0.0689  0.3      0.94 
+ 75     0.0274  0.0274  0.938    0.964
+ 76     0.0271  0.0271  0.942    0.964
+ 77     0.0481  0.0482  0.536    0.952
+ 78     0.0470  0.0470  0.58     0.936
+ 79     0.0205  0.0205  0.998    0.946
+ 80     0.0203  0.0203  0.998    0.95 
+ 81     0.114   0.114   0.4      0.952
+ 82     0.115   0.115   0.388    0.952
+ 83     0.0516  0.0517  0.968    0.934
+ 84     0.0514  0.0514  0.968    0.936
+ 85     0.0320  0.0320  1        0.946
+ 86     0.0316  0.0316  1        0.948
+ 87     0.0147  0.0147  1        0.948
+ 88     0.0146  0.0146  1        0.954
+ 89     0.0233  0.0233  1        0.942
+ 90     0.0230  0.0230  1        0.936
+ 91     0.0100  0.0100  1        0.962
+ 92     0.00987 0.00986 1        0.966
+ 93     0.0655  0.0656  0.85     0.948
+ 94     0.0654  0.0655  0.848    0.952
+ 95     0.0309  0.0309  1        0.936
+ 96     0.0305  0.0305  1        0.942
+ 97     0.0455  0.0456  0.992    0.948
+ 98     0.0450  0.0450  0.99     0.944
+ 99     0.0202  0.0202  1        0.96 
+100     0.0200  0.0200  1        0.966
+101     0.0822  0.0823  0.158    0.956
+102     0.0814  0.0816  0.152    0.96 
+103     0.0328  0.0329  0.994    0.936
+104     0.0319  0.0319  0.998    0.95 
+105     0.0789  0.0788  0.13     0.964
+106     0.0795  0.0795  0.142    0.952
+107     0.0347  0.0347  0.994    0.942
+108     0.0345  0.0344  0.99     0.934
+109     0.0796  0.0594  0.248    0.996
+110     0.0788  0.0595  0.266    0.992
+111     0.0323  0.0257  0.992    0.99 
+112     0.0317  0.0250  0.996    0.99 
+113     0.0799  0.0568  0.286    0.988
+114     0.0808  0.0584  0.302    0.986
+115     0.0347  0.0256  0.988    0.99 
+116     0.0345  0.0252  0.992    0.988
+117     0.0745  0.0744  0.136    0.944
+118     0.0743  0.0743  0.144    0.944
+119     0.0326  0.0326  0.32     0.938
+120     0.0326  0.0326  0.334    0.942
+121     0.0723  0.0722  0.116    0.95 
+122     0.0729  0.0728  0.12     0.932
+123     0.0333  0.0334  0.384    0.948
+124     0.0328  0.0329  0.384    0.954
+125     0.0817  0.0816  0.248    0.934
+126     0.0785  0.0784  0.266    0.93 
+127     0.0306  0.0306  0.908    0.962
+128     0.0305  0.0306  0.91     0.954
+129     0.0798  0.0797  0.268    0.928
+130     0.0788  0.0787  0.292    0.942
+131     0.0307  0.0307  0.888    0.954
+132     0.0306  0.0306  0.894    0.952
+133     0.0723  0.0722  0.798    0.928
+134     0.0727  0.0726  0.78     0.936
+135     0.0313  0.0313  1        0.954
+136     0.0306  0.0305  1        0.956
+137     0.0676  0.0675  0.816    0.966
+138     0.0671  0.0671  0.806    0.964
+139     0.0331  0.0331  1        0.942
+140     0.0334  0.0334  1        0.946
+141     0.0715  0.0714  0.158    0.952
+142     0.0715  0.0714  0.172    0.952
+143     0.0308  0.0308  1        0.942
+144     0.0304  0.0304  1        0.944
+145     0.0726  0.0450  0.32     0.996
+146     0.0731  0.0454  0.332    0.994
+147     0.0291  0.0205  0.998    0.996
+148     0.0291  0.0204  0.998    0.992
+149     0.0662  0.0662  0.144    0.95 
+150     0.0651  0.0650  0.136    0.946
+151     0.0300  0.0301  0.38     0.942
+152     0.0295  0.0295  0.392    0.938
+153     0.0731  0.0730  0.31     0.926
+154     0.0691  0.0691  0.302    0.946
+155     0.0281  0.0281  0.948    0.952
+156     0.0279  0.0279  0.94     0.948
+157     0.0655  0.0654  0.87     0.944
+158     0.0653  0.0651  0.87     0.942
+159     0.0285  0.0284  1        0.964
+160     0.0281  0.0281  1        0.964

@@ -1,0 +1,155 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1  9600    9600           0              0
+# A tibble: 40 × 14
+   model                            family       rho effect slope     n
+   <chr>                            <chr>      <dbl>  <dbl> <dbl> <dbl>
+ 1 Copula OLS, rho = 0              Copula OLS     0   NA      NA 12230
+ 2 Copula OLS, rho = 0              Copula OLS     0   NA      NA 12230
+ 3 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1500
+ 4 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1500
+ 5 Copula OLS, rho = 0              Copula OLS     0   NA      NA 24000
+ 6 Copula OLS, rho = 0              Copula OLS     0   NA      NA 24000
+ 7 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3000
+ 8 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3000
+ 9 Copula OLS, rho = 0              Copula OLS     0   NA      NA  6000
+10 Copula OLS, rho = 0              Copula OLS     0   NA      NA  6000
+11 Copula OLS, rho = 1              Copula OLS     1   NA      NA 12230
+12 Copula OLS, rho = 1              Copula OLS     1   NA      NA 12230
+13 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1500
+14 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1500
+15 Copula OLS, rho = 1              Copula OLS     1   NA      NA 24000
+16 Copula OLS, rho = 1              Copula OLS     1   NA      NA 24000
+17 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3000
+18 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3000
+19 Copula OLS, rho = 1              Copula OLS     1   NA      NA  6000
+20 Copula OLS, rho = 1              Copula OLS     1   NA      NA  6000
+21 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0 12230
+22 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0 12230
+23 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1500
+24 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1500
+25 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0 24000
+26 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0 24000
+27 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3000
+28 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3000
+29 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  6000
+30 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  6000
+31 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0 12230
+32 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0 12230
+33 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1500
+34 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1500
+35 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0 24000
+36 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0 24000
+37 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3000
+38 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3000
+39 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  6000
+40 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  6000
+   inquiry        method mean_estimand        bias sd_estimate    rmse power
+   <chr>          <chr>          <dbl>       <dbl>       <dbl>   <dbl> <dbl>
+ 1 wording_effect DIM            0.428  0.00160         0.0179 0.0126  1    
+ 2 wording_effect Lin            0.428  0.00146         0.0177 0.0123  1    
+ 3 wording_effect DIM            0.426  0.00274         0.0507 0.0387  1    
+ 4 wording_effect Lin            0.426  0.00193         0.0490 0.0366  1    
+ 5 wording_effect DIM            0.429 -0.000265        0.0128 0.00919 1    
+ 6 wording_effect Lin            0.429 -0.000264        0.0124 0.00870 1    
+ 7 wording_effect DIM            0.430  0.000253        0.0359 0.0262  1    
+ 8 wording_effect Lin            0.430  0.000552        0.0342 0.0241  1    
+ 9 wording_effect DIM            0.426 -0.000103        0.0256 0.0176  1    
+10 wording_effect Lin            0.426  0.000332        0.0250 0.0170  1    
+11 wording_effect DIM            0.434 -0.000350        0.0193 0.0178  1    
+12 wording_effect Lin            0.434 -0.000204        0.0188 0.0172  1    
+13 wording_effect DIM            0.435 -0.000883        0.0547 0.0491  1    
+14 wording_effect Lin            0.435 -0.000973        0.0537 0.0482  1    
+15 wording_effect DIM            0.435  0.000298        0.0127 0.0118  1    
+16 wording_effect Lin            0.435  0.000274        0.0122 0.0113  1    
+17 wording_effect DIM            0.435  0.00224         0.0366 0.0344  1    
+18 wording_effect Lin            0.435  0.00167         0.0351 0.0327  1    
+19 wording_effect DIM            0.435  0.000122        0.0256 0.0239  1    
+20 wording_effect Lin            0.435  0.00000434      0.0252 0.0235  1    
+21 wording_effect DIM            0     -0.00106         0.0180 0.0181  0.042
+22 wording_effect Lin            0     -0.00120         0.0175 0.0176  0.048
+23 wording_effect DIM            0     -0.0000660       0.0570 0.0569  0.056
+24 wording_effect Lin            0     -0.00111         0.0552 0.0551  0.052
+25 wording_effect DIM            0      0.000247        0.0136 0.0136  0.052
+26 wording_effect Lin            0      0.000314        0.0131 0.0131  0.058
+27 wording_effect DIM            0     -0.000180        0.0391 0.0390  0.052
+28 wording_effect Lin            0     -0.000678        0.0376 0.0376  0.052
+29 wording_effect DIM            0     -0.00114         0.0272 0.0272  0.038
+30 wording_effect Lin            0     -0.00111         0.0263 0.0263  0.04 
+31 wording_effect DIM            0.136 -0.000916        0.0192 0.0185  1    
+32 wording_effect Lin            0.136 -0.000951        0.0186 0.0178  1    
+33 wording_effect DIM            0.137  0.00344         0.0538 0.0532  0.714
+34 wording_effect Lin            0.137  0.00360         0.0518 0.0514  0.75 
+35 wording_effect DIM            0.136 -0.00130         0.0137 0.0136  1    
+36 wording_effect Lin            0.136 -0.00108         0.0131 0.0129  1    
+37 wording_effect DIM            0.137  0.00222         0.0403 0.0395  0.946
+38 wording_effect Lin            0.137  0.00224         0.0389 0.0381  0.958
+39 wording_effect DIM            0.137 -0.00141         0.0250 0.0243  1    
+40 wording_effect Lin            0.137 -0.00152         0.0245 0.0238  1    
+   coverage
+      <dbl>
+ 1    0.998
+ 2    0.996
+ 3    0.998
+ 4    0.996
+ 5    0.994
+ 6    0.994
+ 7    0.996
+ 8    0.996
+ 9    0.996
+10    0.998
+11    0.948
+12    0.956
+13    0.956
+14    0.958
+15    0.972
+16    0.972
+17    0.958
+18    0.968
+19    0.962
+20    0.952
+21    0.958
+22    0.952
+23    0.944
+24    0.948
+25    0.948
+26    0.942
+27    0.948
+28    0.948
+29    0.962
+30    0.96 
+31    0.948
+32    0.956
+33    0.962
+34    0.966
+35    0.946
+36    0.948
+37    0.938
+38    0.944
+39    0.972
+40    0.966

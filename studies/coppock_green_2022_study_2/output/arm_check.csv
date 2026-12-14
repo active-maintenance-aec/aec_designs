@@ -1,0 +1,5 @@
+sample,Z,rows,answered_employers,answered_officials,answered_ssm_amend,answered_prayer,answered_prayer_amend
+original,control,563,563,562,563,563,562
+original,exemption,524,524,524,524,524,523
+replication,control,1493,1481,1479,1481,1478,1481
+replication,exemption,1483,1473,1471,1472,1472,1472

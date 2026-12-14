@@ -1,0 +1,1905 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+   saved matched na_mismatch max_difference
+   <int>   <int>       <int>          <dbl>
+1 112000  112000           0              0
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: za_c:zs_c:black_c. za_c:zs_c:black_c is a linear combination of (Intercept), za_c, zs_c, black_c, za_c:zs_c, za_c:black_c, and zs_c:black_c.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: za_c:zs_c:black_c. za_c:zs_c:black_c is a linear combination of (Intercept), za_c, zs_c, black_c, za_c:zs_c, za_c:black_c, and zs_c:black_c.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: za_c:zs_c:black_c. za_c:zs_c:black_c is a linear combination of (Intercept), za_c, zs_c, black_c, za_c:zs_c, za_c:black_c, and zs_c:black_c.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: za_c:zs_c:black_c. za_c:zs_c:black_c is a linear combination of (Intercept), za_c, zs_c, black_c, za_c:zs_c, za_c:black_c, and zs_c:black_c.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: za_c:zs_c:black_c. za_c:zs_c:black_c is a linear combination of (Intercept), za_c, zs_c, black_c, za_c:zs_c, za_c:black_c, and zs_c:black_c.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: za_c:zs_c:black_c. za_c:zs_c:black_c is a linear combination of (Intercept), za_c, zs_c, black_c, za_c:zs_c, za_c:black_c, and zs_c:black_c.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: za_c:zs_c:black_c. za_c:zs_c:black_c is a linear combination of (Intercept), za_c, zs_c, black_c, za_c:zs_c, za_c:black_c, and zs_c:black_c.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: za_c:zs_c:black_c. za_c:zs_c:black_c is a linear combination of (Intercept), za_c, zs_c, black_c, za_c:zs_c, za_c:black_c, and zs_c:black_c.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: za_c:zs_c:black_c. za_c:zs_c:black_c is a linear combination of (Intercept), za_c, zs_c, black_c, za_c:zs_c, za_c:black_c, and zs_c:black_c.
+There were 50 or more warnings (use warnings() to see the first 50)
+# A tibble: 620 × 15
+    model                            family       rho effect slope     n
+    <chr>                            <chr>      <dbl>  <dbl> <dbl> <dbl>
+  1 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+  2 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+  3 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+  4 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+  5 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+  6 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+  7 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+  8 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+  9 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 10 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 11 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 12 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 13 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 14 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 15 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 16 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 17 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 18 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 19 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 20 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 21 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 22 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 23 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+ 24 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 25 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 26 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 27 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 28 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 29 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 30 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 31 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 32 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 33 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 34 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 35 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 36 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 37 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 38 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 39 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 40 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 41 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 42 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 43 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 44 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 45 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 46 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+ 47 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 48 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 49 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 50 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 51 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 52 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 53 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 54 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 55 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 56 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 57 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 58 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 59 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 60 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 61 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 62 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 63 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 64 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 65 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 66 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 67 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 68 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 69 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+ 70 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 71 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 72 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 73 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 74 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 75 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 76 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 77 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 78 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 79 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 80 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 81 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 82 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 83 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 84 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 85 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 86 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 87 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 88 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 89 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 90 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 91 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 92 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+ 93 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+ 94 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+ 95 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+ 96 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+ 97 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+ 98 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+ 99 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+100 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+101 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+102 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+103 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+104 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+105 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+106 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+107 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+108 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+109 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+110 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+111 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+112 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+113 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+114 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+115 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+116 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+117 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+118 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+119 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+120 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+121 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+122 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+123 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+124 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+125 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+126 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+127 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+128 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+129 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+130 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+131 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+132 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+133 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+134 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+135 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+136 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+137 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+138 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+139 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+140 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+141 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+142 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+143 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+144 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+145 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+146 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+147 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+148 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+149 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+150 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+151 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+152 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+153 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+154 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+155 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+156 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+157 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+158 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+159 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+160 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+161 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+162 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+163 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+164 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+165 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+166 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+167 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+168 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+169 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+170 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+171 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+172 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+173 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+174 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+175 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+176 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+177 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+178 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+179 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+180 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+181 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+182 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+183 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+184 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+185 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+186 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+187 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+188 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+189 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+190 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+191 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+192 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+193 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+194 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+195 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+196 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+197 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+198 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+199 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+200 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+201 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+202 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+203 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+204 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+205 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+206 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+207 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+208 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+209 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+210 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+211 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+212 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+213 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+214 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+215 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+216 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+217 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+218 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+219 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+220 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+221 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+222 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+223 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+224 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+225 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+226 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+227 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+228 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+229 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+230 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+231 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+232 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+233 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+234 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+235 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+236 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+237 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+238 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+239 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+240 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+241 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+242 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+243 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+244 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+245 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+246 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+247 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+248 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+249 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+250 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+251 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+252 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+253 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+254 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+255 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+256 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+257 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+258 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+259 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+260 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+261 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+262 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+263 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+264 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+265 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+266 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+267 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+268 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+269 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+270 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+271 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+272 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+273 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+274 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+275 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+276 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+277 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+278 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+279 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+280 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+281 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+282 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+283 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+284 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+285 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+286 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+287 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+288 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+289 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+290 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+291 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+292 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+293 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+294 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+295 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+296 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+297 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+298 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+299 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+300 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+301 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+302 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+303 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+304 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+305 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+306 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+307 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+308 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+309 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+310 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+311 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+312 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+313 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+314 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+315 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+316 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+317 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+318 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+319 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+320 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+321 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+322 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+323 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+324 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+325 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+326 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+327 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+328 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+329 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+330 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+331 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+332 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+333 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+334 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+335 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+336 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+337 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+338 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+339 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+340 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+341 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+342 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+343 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+344 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+345 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+346 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+347 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+348 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+349 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+350 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+351 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+352 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+353 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+354 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+355 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+356 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+357 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+358 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+359 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+360 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+361 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+362 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+363 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+364 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+365 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+366 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+367 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+368 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+369 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+370 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+371 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+372 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+373 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+374 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+375 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+376 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+377 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+378 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+379 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+380 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+381 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+382 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+383 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+384 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+385 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+386 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+387 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+388 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+389 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+390 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+391 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+392 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+393 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+394 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+395 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+396 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+397 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+398 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+399 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+400 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+401 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+402 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+403 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+404 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+405 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+406 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+407 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+408 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+409 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+410 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+411 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+412 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+413 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+414 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+415 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+416 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+417 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+418 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+419 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+420 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+421 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+422 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+423 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+424 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+425 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+426 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+427 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+428 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+429 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+430 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+431 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+432 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+433 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+434 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+435 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+436 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+437 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+438 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+439 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+440 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+441 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+442 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+443 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+444 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+445 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+446 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+447 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+448 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+449 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+450 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+451 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+452 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+453 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+454 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+455 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+456 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+457 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+458 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+459 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+460 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+461 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+462 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+463 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+464 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+465 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+466 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+467 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+468 Copula OLS, rho = 0              Copula OLS     0   NA      NA  1862
+469 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+470 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+471 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+472 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+473 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+474 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+475 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+476 Copula OLS, rho = 0              Copula OLS     0   NA      NA  3700
+477 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+478 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+479 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+480 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+481 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+482 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+483 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+484 Copula OLS, rho = 0              Copula OLS     0   NA      NA  7400
+485 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+486 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+487 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+488 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+489 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+490 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+491 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+492 Copula OLS, rho = 0              Copula OLS     0   NA      NA   930
+493 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+494 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+495 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+496 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+497 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+498 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+499 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+500 Copula OLS, rho = 1              Copula OLS     1   NA      NA  1862
+501 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+502 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+503 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+504 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+505 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+506 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+507 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+508 Copula OLS, rho = 1              Copula OLS     1   NA      NA  3700
+509 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+510 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+511 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+512 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+513 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+514 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+515 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+516 Copula OLS, rho = 1              Copula OLS     1   NA      NA  7400
+517 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+518 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+519 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+520 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+521 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+522 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+523 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+524 Copula OLS, rho = 1              Copula OLS     1   NA      NA   930
+525 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+526 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+527 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+528 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+529 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+530 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+531 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+532 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  1862
+533 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+534 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+535 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+536 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+537 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+538 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+539 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+540 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  3700
+541 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+542 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+543 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+544 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+545 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+546 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+547 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+548 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0  7400
+549 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+550 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+551 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+552 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+553 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+554 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+555 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+556 Ex ante, effect = 0, slope = 0   Ex ante        0    0       0   930
+557 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+558 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+559 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+560 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+561 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+562 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+563 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+564 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  1862
+565 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+566 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+567 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+568 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+569 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+570 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+571 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+572 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  3700
+573 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+574 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+575 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+576 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+577 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+578 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+579 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+580 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0  7400
+581 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+582 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+583 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+584 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+585 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+586 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+587 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+588 Ex ante, effect = 0.1, slope = 0 Ex ante        0    0.1     0   930
+589 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+590 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+591 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+592 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+593 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+594 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+595 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+596 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  1862
+597 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+598 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+599 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+600 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+601 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+602 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+603 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+604 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  3700
+605 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+606 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+607 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+608 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+609 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+610 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+611 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+612 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0  7400
+613 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+614 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+615 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+616 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+617 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+618 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+619 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+620 Ex ante, effect = 0.2, slope = 0 Ex ante        0    0.2     0   930
+    factorial inquiry                method     mean_estimand         bias
+    <lgl>     <chr>                  <chr>              <dbl>        <dbl>
+  1 TRUE      ad_cares               Additive       0.0525    -0.000752   
+  2 TRUE      ad_cares               Saturated     0.0525    -0.000754   
+  3 TRUE      ad_cares               Lin            0.0525    -0.000844   
+  4 TRUE      ad_confidence          Additive       0.0845    -0.00175    
+  5 TRUE      ad_confidence          Saturated     0.0845    -0.00175    
+  6 TRUE      ad_confidence          Lin            0.0845    -0.00196    
+  7 TRUE      ad_general             Additive       0.0592    -0.000978   
+  8 TRUE      ad_general             Saturated     0.0592    -0.000982   
+  9 TRUE      ad_general             Lin            0.0592    -0.000840   
+ 10 TRUE      ad_like                Additive       0.107     -0.00631    
+ 11 TRUE      ad_like                Saturated     0.107     -0.00631    
+ 12 TRUE      ad_like                Lin            0.107     -0.00684    
+ 13 TRUE      interaction_cares      Saturated     0.00770    0.000296   
+ 14 TRUE      interaction_cares      Lin            0.00770    0.0000883  
+ 15 TRUE      interaction_confidence Saturated    -0.111      0.00258    
+ 16 TRUE      interaction_confidence Lin           -0.111      0.00223    
+ 17 TRUE      interaction_general    Saturated    -0.0141    -0.00102    
+ 18 TRUE      interaction_general    Lin           -0.0141    -0.00117    
+ 19 TRUE      interaction_like       Saturated    -0.181     -0.00330    
+ 20 TRUE      interaction_like       Lin           -0.181     -0.00418    
+ 21 TRUE      survey_linked_fate     Additive       0.230     -0.000155   
+ 22 TRUE      survey_linked_fate     Saturated     0.230     -0.000137   
+ 23 TRUE      survey_linked_fate     Lin            0.230      0.000222   
+ 24 TRUE      ad_cares               Additive       0.0527    -0.000922   
+ 25 TRUE      ad_cares               Saturated     0.0527    -0.000921   
+ 26 TRUE      ad_cares               Lin            0.0527    -0.00112    
+ 27 TRUE      ad_confidence          Additive       0.0841    -0.000912   
+ 28 TRUE      ad_confidence          Saturated     0.0841    -0.000909   
+ 29 TRUE      ad_confidence          Lin            0.0841    -0.000877   
+ 30 TRUE      ad_general             Additive       0.0593    -0.0000797  
+ 31 TRUE      ad_general             Saturated     0.0593    -0.0000763  
+ 32 TRUE      ad_general             Lin            0.0593     0.0000266  
+ 33 TRUE      ad_like                Additive       0.108      0.00327    
+ 34 TRUE      ad_like                Saturated     0.108      0.00327    
+ 35 TRUE      ad_like                Lin            0.108      0.00303    
+ 36 TRUE      interaction_cares      Saturated     0.00791   -0.000593   
+ 37 TRUE      interaction_cares      Lin            0.00791   -0.000348   
+ 38 TRUE      interaction_confidence Saturated    -0.108     -0.00247    
+ 39 TRUE      interaction_confidence Lin           -0.108     -0.00176    
+ 40 TRUE      interaction_general    Saturated    -0.0147    -0.0000422  
+ 41 TRUE      interaction_general    Lin           -0.0147     0.000493   
+ 42 TRUE      interaction_like       Saturated    -0.182      0.00113    
+ 43 TRUE      interaction_like       Lin           -0.182      0.00170    
+ 44 TRUE      survey_linked_fate     Additive       0.232     -0.000651   
+ 45 TRUE      survey_linked_fate     Saturated     0.232     -0.000642   
+ 46 TRUE      survey_linked_fate     Lin            0.232     -0.000823   
+ 47 TRUE      ad_cares               Additive       0.0528    -0.000510   
+ 48 TRUE      ad_cares               Saturated     0.0528    -0.000509   
+ 49 TRUE      ad_cares               Lin            0.0528    -0.000474   
+ 50 TRUE      ad_confidence          Additive       0.0844     0.000666   
+ 51 TRUE      ad_confidence          Saturated     0.0844     0.000666   
+ 52 TRUE      ad_confidence          Lin            0.0844     0.000890   
+ 53 TRUE      ad_general             Additive       0.0590    -0.000841   
+ 54 TRUE      ad_general             Saturated     0.0590    -0.000841   
+ 55 TRUE      ad_general             Lin            0.0590    -0.000599   
+ 56 TRUE      ad_like                Additive       0.107     -0.00167    
+ 57 TRUE      ad_like                Saturated     0.107     -0.00167    
+ 58 TRUE      ad_like                Lin            0.107     -0.00123    
+ 59 TRUE      interaction_cares      Saturated     0.00761    0.000249   
+ 60 TRUE      interaction_cares      Lin            0.00761    0.000406   
+ 61 TRUE      interaction_confidence Saturated    -0.108     -0.00133    
+ 62 TRUE      interaction_confidence Lin           -0.108     -0.00141    
+ 63 TRUE      interaction_general    Saturated    -0.0139    -0.000168   
+ 64 TRUE      interaction_general    Lin           -0.0139     0.000122   
+ 65 TRUE      interaction_like       Saturated    -0.183      0.000701   
+ 66 TRUE      interaction_like       Lin           -0.183      0.000359   
+ 67 TRUE      survey_linked_fate     Additive       0.231     -0.000458   
+ 68 TRUE      survey_linked_fate     Saturated     0.231     -0.000445   
+ 69 TRUE      survey_linked_fate     Lin            0.231     -0.000458   
+ 70 TRUE      ad_cares               Additive       0.0536    -0.00201    
+ 71 TRUE      ad_cares               Saturated     0.0536    -0.00201    
+ 72 TRUE      ad_cares               Lin            0.0536    -0.00236    
+ 73 TRUE      ad_confidence          Additive       0.0874     0.00377    
+ 74 TRUE      ad_confidence          Saturated     0.0874     0.00377    
+ 75 TRUE      ad_confidence          Lin            0.0874     0.00395    
+ 76 TRUE      ad_general             Additive       0.0592    -0.00152    
+ 77 TRUE      ad_general             Saturated     0.0592    -0.00153    
+ 78 TRUE      ad_general             Lin            0.0592    -0.00124    
+ 79 TRUE      ad_like                Additive       0.106      0.00176    
+ 80 TRUE      ad_like                Saturated     0.106      0.00177    
+ 81 TRUE      ad_like                Lin            0.106      0.00154    
+ 82 TRUE      interaction_cares      Saturated     0.00810   -0.000921   
+ 83 TRUE      interaction_cares      Lin            0.00810   -0.00134    
+ 84 TRUE      interaction_confidence Saturated    -0.111      0.00196    
+ 85 TRUE      interaction_confidence Lin           -0.111     -0.00153    
+ 86 TRUE      interaction_general    Saturated    -0.0162    -0.00433    
+ 87 TRUE      interaction_general    Lin           -0.0162    -0.00440    
+ 88 TRUE      interaction_like       Saturated    -0.179      0.0121     
+ 89 TRUE      interaction_like       Lin           -0.179      0.0113     
+ 90 TRUE      survey_linked_fate     Additive       0.231      0.00111    
+ 91 TRUE      survey_linked_fate     Saturated     0.231      0.00107    
+ 92 TRUE      survey_linked_fate     Lin            0.231      0.000663   
+ 93 TRUE      ad_cares               Additive       0.0375     0.000602   
+ 94 TRUE      ad_cares               Saturated     0.0375     0.000603   
+ 95 TRUE      ad_cares               Lin            0.0375     0.000620   
+ 96 TRUE      ad_confidence          Additive       0.0731    -0.0000504  
+ 97 TRUE      ad_confidence          Saturated     0.0731    -0.0000541  
+ 98 TRUE      ad_confidence          Lin            0.0731    -0.000139   
+ 99 TRUE      ad_general             Additive       0.0489    -0.0000359  
+100 TRUE      ad_general             Saturated     0.0489    -0.0000390  
+101 TRUE      ad_general             Lin            0.0489     0.000128   
+102 TRUE      ad_like                Additive       0.184     -0.00116    
+103 TRUE      ad_like                Saturated     0.184     -0.00117    
+104 TRUE      ad_like                Lin            0.184     -0.00126    
+105 TRUE      interaction_cares      Saturated     0.00887    0.000632   
+106 TRUE      interaction_cares      Lin            0.00887    0.000411   
+107 TRUE      interaction_confidence Saturated    -0.125     -0.000278   
+108 TRUE      interaction_confidence Lin           -0.125     -0.00117    
+109 TRUE      interaction_general    Saturated    -0.0108     0.00202    
+110 TRUE      interaction_general    Lin           -0.0108     0.00251    
+111 TRUE      interaction_like       Saturated    -0.176      0.00111    
+112 TRUE      interaction_like       Lin           -0.176     -0.000184   
+113 TRUE      survey_linked_fate     Additive       0.232      0.000569   
+114 TRUE      survey_linked_fate     Saturated     0.232      0.000518   
+115 TRUE      survey_linked_fate     Lin            0.232     -0.0000406  
+116 TRUE      ad_cares               Additive       0.0376    -0.000523   
+117 TRUE      ad_cares               Saturated     0.0376    -0.000522   
+118 TRUE      ad_cares               Lin            0.0376    -0.000229   
+119 TRUE      ad_confidence          Additive       0.0731     0.000448   
+120 TRUE      ad_confidence          Saturated     0.0731     0.000449   
+121 TRUE      ad_confidence          Lin            0.0731     0.000981   
+122 TRUE      ad_general             Additive       0.0489     0.000182   
+123 TRUE      ad_general             Saturated     0.0489     0.000185   
+124 TRUE      ad_general             Lin            0.0489     0.000523   
+125 TRUE      ad_like                Additive       0.184     -0.00169    
+126 TRUE      ad_like                Saturated     0.184     -0.00169    
+127 TRUE      ad_like                Lin            0.184     -0.000689   
+128 TRUE      interaction_cares      Saturated     0.00889   -0.00128    
+129 TRUE      interaction_cares      Lin            0.00889   -0.00153    
+130 TRUE      interaction_confidence Saturated    -0.125     -0.00304    
+131 TRUE      interaction_confidence Lin           -0.125     -0.00365    
+132 TRUE      interaction_general    Saturated    -0.0115    -0.000214   
+133 TRUE      interaction_general    Lin           -0.0115    -0.0000226  
+134 TRUE      interaction_like       Saturated    -0.177      0.000773   
+135 TRUE      interaction_like       Lin           -0.177      0.0000173  
+136 TRUE      survey_linked_fate     Additive       0.232     -0.000686   
+137 TRUE      survey_linked_fate     Saturated     0.232     -0.000716   
+138 TRUE      survey_linked_fate     Lin            0.232     -0.000799   
+139 TRUE      ad_cares               Additive       0.0377     0.0000910  
+140 TRUE      ad_cares               Saturated     0.0377     0.0000915  
+141 TRUE      ad_cares               Lin            0.0377     0.0000598  
+142 TRUE      ad_confidence          Additive       0.0731     0.0000953  
+143 TRUE      ad_confidence          Saturated     0.0731     0.0000955  
+144 TRUE      ad_confidence          Lin            0.0731     0.000141   
+145 TRUE      ad_general             Additive       0.0491     0.000981   
+146 TRUE      ad_general             Saturated     0.0491     0.000982   
+147 TRUE      ad_general             Lin            0.0491     0.00110    
+148 TRUE      ad_like                Additive       0.184      0.00111    
+149 TRUE      ad_like                Saturated     0.184      0.00111    
+150 TRUE      ad_like                Lin            0.184      0.00109    
+151 TRUE      interaction_cares      Saturated     0.00891    0.00260    
+152 TRUE      interaction_cares      Lin            0.00891    0.00252    
+153 TRUE      interaction_confidence Saturated    -0.124      0.00282    
+154 TRUE      interaction_confidence Lin           -0.124      0.00274    
+155 TRUE      interaction_general    Saturated    -0.0109     0.000335   
+156 TRUE      interaction_general    Lin           -0.0109     0.000579   
+157 TRUE      interaction_like       Saturated    -0.177      0.00833    
+158 TRUE      interaction_like       Lin           -0.177      0.00778    
+159 TRUE      survey_linked_fate     Additive       0.232     -0.000120   
+160 TRUE      survey_linked_fate     Saturated     0.232     -0.000124   
+161 TRUE      survey_linked_fate     Lin            0.232     -0.000121   
+162 TRUE      ad_cares               Additive       0.0376     0.000449   
+163 TRUE      ad_cares               Saturated     0.0376     0.000452   
+164 TRUE      ad_cares               Lin            0.0376    -0.0000686  
+165 TRUE      ad_confidence          Additive       0.0735     0.00474    
+166 TRUE      ad_confidence          Saturated     0.0735     0.00475    
+167 TRUE      ad_confidence          Lin            0.0735     0.00429    
+168 TRUE      ad_general             Additive       0.0488     0.000293   
+169 TRUE      ad_general             Saturated     0.0488     0.000298   
+170 TRUE      ad_general             Lin            0.0488     0.000823   
+171 TRUE      ad_like                Additive       0.184      0.00212    
+172 TRUE      ad_like                Saturated     0.184      0.00214    
+173 TRUE      ad_like                Lin            0.184      0.00191    
+174 TRUE      interaction_cares      Saturated     0.00877   -0.000742   
+175 TRUE      interaction_cares      Lin            0.00877   -0.000618   
+176 TRUE      interaction_confidence Saturated    -0.123     -0.00261    
+177 TRUE      interaction_confidence Lin           -0.123     -0.000279   
+178 TRUE      interaction_general    Saturated    -0.0120     0.00388    
+179 TRUE      interaction_general    Lin           -0.0120     0.00504    
+180 TRUE      interaction_like       Saturated    -0.177     -0.00813    
+181 TRUE      interaction_like       Lin           -0.177     -0.00601    
+182 TRUE      survey_linked_fate     Additive       0.232     -0.000726   
+183 TRUE      survey_linked_fate     Saturated     0.232     -0.000674   
+184 TRUE      survey_linked_fate     Lin            0.232     -0.00128    
+185 TRUE      ad_cares               Additive       0          0.000331   
+186 TRUE      ad_cares               Saturated     0          0.000330   
+187 TRUE      ad_cares               Lin            0          0.000395   
+188 TRUE      ad_confidence          Additive       0          0.000824   
+189 TRUE      ad_confidence          Saturated     0          0.000826   
+190 TRUE      ad_confidence          Lin            0          0.000706   
+191 TRUE      ad_general             Additive       0          0.000986   
+192 TRUE      ad_general             Saturated     0          0.000986   
+193 TRUE      ad_general             Lin            0          0.00113    
+194 TRUE      ad_like                Additive       0         -0.00154    
+195 TRUE      ad_like                Saturated     0         -0.00153    
+196 TRUE      ad_like                Lin            0         -0.00155    
+197 TRUE      interaction_cares      Saturated     0          0.00172    
+198 TRUE      interaction_cares      Lin            0          0.00183    
+199 TRUE      interaction_confidence Saturated     0         -0.00237    
+200 TRUE      interaction_confidence Lin            0         -0.00127    
+201 TRUE      interaction_general    Saturated     0          0.000711   
+202 TRUE      interaction_general    Lin            0          0.000974   
+203 TRUE      interaction_like       Saturated     0          0.000448   
+204 TRUE      interaction_like       Lin            0          0.000708   
+205 TRUE      survey_linked_fate     Additive       0          0.000545   
+206 TRUE      survey_linked_fate     Saturated     0          0.000501   
+207 TRUE      survey_linked_fate     Lin            0         -0.0000130  
+208 TRUE      ad_cares               Additive       0         -0.00119    
+209 TRUE      ad_cares               Saturated     0         -0.00119    
+210 TRUE      ad_cares               Lin            0         -0.00126    
+211 TRUE      ad_confidence          Additive       0         -0.00293    
+212 TRUE      ad_confidence          Saturated     0         -0.00293    
+213 TRUE      ad_confidence          Lin            0         -0.00285    
+214 TRUE      ad_general             Additive       0         -0.000387   
+215 TRUE      ad_general             Saturated     0         -0.000388   
+216 TRUE      ad_general             Lin            0         -0.000348   
+217 TRUE      ad_like                Additive       0         -0.00165    
+218 TRUE      ad_like                Saturated     0         -0.00165    
+219 TRUE      ad_like                Lin            0         -0.00174    
+220 TRUE      interaction_cares      Saturated     0         -0.00134    
+221 TRUE      interaction_cares      Lin            0         -0.00116    
+222 TRUE      interaction_confidence Saturated     0          0.00100    
+223 TRUE      interaction_confidence Lin            0          0.00155    
+224 TRUE      interaction_general    Saturated     0          0.0000940  
+225 TRUE      interaction_general    Lin            0         -0.0000581  
+226 TRUE      interaction_like       Saturated     0          0.00222    
+227 TRUE      interaction_like       Lin            0          0.00269    
+228 TRUE      survey_linked_fate     Additive       0          0.000395   
+229 TRUE      survey_linked_fate     Saturated     0          0.000398   
+230 TRUE      survey_linked_fate     Lin            0          0.000581   
+231 TRUE      ad_cares               Additive       0          0.000308   
+232 TRUE      ad_cares               Saturated     0          0.000308   
+233 TRUE      ad_cares               Lin            0          0.000275   
+234 TRUE      ad_confidence          Additive       0          0.00000308 
+235 TRUE      ad_confidence          Saturated     0          0.00000293 
+236 TRUE      ad_confidence          Lin            0         -0.0000938  
+237 TRUE      ad_general             Additive       0         -0.000570   
+238 TRUE      ad_general             Saturated     0         -0.000570   
+239 TRUE      ad_general             Lin            0         -0.000547   
+240 TRUE      ad_like                Additive       0         -0.000451   
+241 TRUE      ad_like                Saturated     0         -0.000452   
+242 TRUE      ad_like                Lin            0         -0.000557   
+243 TRUE      interaction_cares      Saturated     0         -0.000433   
+244 TRUE      interaction_cares      Lin            0         -0.000347   
+245 TRUE      interaction_confidence Saturated     0          0.000434   
+246 TRUE      interaction_confidence Lin            0          0.000261   
+247 TRUE      interaction_general    Saturated     0          0.00186    
+248 TRUE      interaction_general    Lin            0          0.00196    
+249 TRUE      interaction_like       Saturated     0         -0.00151    
+250 TRUE      interaction_like       Lin            0         -0.00176    
+251 TRUE      survey_linked_fate     Additive       0          0.00213    
+252 TRUE      survey_linked_fate     Saturated     0          0.00214    
+253 TRUE      survey_linked_fate     Lin            0          0.00211    
+254 TRUE      ad_cares               Additive       0          0.000471   
+255 TRUE      ad_cares               Saturated     0          0.000468   
+256 TRUE      ad_cares               Lin            0          0.000978   
+257 TRUE      ad_confidence          Additive       0         -0.00297    
+258 TRUE      ad_confidence          Saturated     0         -0.00298    
+259 TRUE      ad_confidence          Lin            0         -0.00164    
+260 TRUE      ad_general             Additive       0          0.000439   
+261 TRUE      ad_general             Saturated     0          0.000441   
+262 TRUE      ad_general             Lin            0          0.000563   
+263 TRUE      ad_like                Additive       0          0.000665   
+264 TRUE      ad_like                Saturated     0          0.000679   
+265 TRUE      ad_like                Lin            0          0.00183    
+266 TRUE      interaction_cares      Saturated     0         -0.000649   
+267 TRUE      interaction_cares      Lin            0         -0.00106    
+268 TRUE      interaction_confidence Saturated     0         -0.00200    
+269 TRUE      interaction_confidence Lin            0         -0.00145    
+270 TRUE      interaction_general    Saturated     0          0.00243    
+271 TRUE      interaction_general    Lin            0          0.00185    
+272 TRUE      interaction_like       Saturated     0          0.00483    
+273 TRUE      interaction_like       Lin            0          0.00640    
+274 TRUE      survey_linked_fate     Additive       0         -0.000317   
+275 TRUE      survey_linked_fate     Saturated     0         -0.000493   
+276 TRUE      survey_linked_fate     Lin            0         -0.00106    
+277 TRUE      ad_cares               Additive       0.0444     0.000476   
+278 TRUE      ad_cares               Saturated     0.0444     0.000476   
+279 TRUE      ad_cares               Lin            0.0444     0.000714   
+280 TRUE      ad_confidence          Additive       0.0875    -0.000984   
+281 TRUE      ad_confidence          Saturated     0.0875    -0.000988   
+282 TRUE      ad_confidence          Lin            0.0875    -0.000688   
+283 TRUE      ad_general             Additive       0.0495     0.000159   
+284 TRUE      ad_general             Saturated     0.0495     0.000165   
+285 TRUE      ad_general             Lin            0.0495    -0.000000203
+286 TRUE      ad_like                Additive       0.155      0.00281    
+287 TRUE      ad_like                Saturated     0.155      0.00281    
+288 TRUE      ad_like                Lin            0.155      0.00278    
+289 TRUE      interaction_cares      Saturated     0.000265  -0.00486    
+290 TRUE      interaction_cares      Lin            0.000265  -0.00468    
+291 TRUE      interaction_confidence Saturated    -0.000142  -0.00416    
+292 TRUE      interaction_confidence Lin           -0.000142  -0.00474    
+293 TRUE      interaction_general    Saturated     0.0000685 -0.00204    
+294 TRUE      interaction_general    Lin            0.0000685 -0.00227    
+295 TRUE      interaction_like       Saturated    -0.000767  -0.0104     
+296 TRUE      interaction_like       Lin           -0.000767  -0.00982    
+297 TRUE      survey_linked_fate     Additive       0.0956    -0.000204   
+298 TRUE      survey_linked_fate     Saturated     0.0956    -0.000148   
+299 TRUE      survey_linked_fate     Lin            0.0956     0.0000518  
+300 TRUE      ad_cares               Additive       0.0440    -0.000182   
+301 TRUE      ad_cares               Saturated     0.0440    -0.000183   
+302 TRUE      ad_cares               Lin            0.0440    -0.0000726  
+303 TRUE      ad_confidence          Additive       0.0875    -0.00123    
+304 TRUE      ad_confidence          Saturated     0.0875    -0.00123    
+305 TRUE      ad_confidence          Lin            0.0875    -0.00103    
+306 TRUE      ad_general             Additive       0.0496     0.000995   
+307 TRUE      ad_general             Saturated     0.0496     0.000994   
+308 TRUE      ad_general             Lin            0.0496     0.00105    
+309 TRUE      ad_like                Additive       0.155      0.000195   
+310 TRUE      ad_like                Saturated     0.155      0.000195   
+311 TRUE      ad_like                Lin            0.155      0.000510   
+312 TRUE      interaction_cares      Saturated     0.000280   0.00198    
+313 TRUE      interaction_cares      Lin            0.000280   0.00192    
+314 TRUE      interaction_confidence Saturated    -0.0000692 -0.000502   
+315 TRUE      interaction_confidence Lin           -0.0000692 -0.000762   
+316 TRUE      interaction_general    Saturated    -0.0000325 -0.00280    
+317 TRUE      interaction_general    Lin           -0.0000325 -0.00305    
+318 TRUE      interaction_like       Saturated    -0.000692   0.00226    
+319 TRUE      interaction_like       Lin           -0.000692   0.00221    
+320 TRUE      survey_linked_fate     Additive       0.0956     0.00136    
+321 TRUE      survey_linked_fate     Saturated     0.0956     0.00139    
+322 TRUE      survey_linked_fate     Lin            0.0956     0.000476   
+323 TRUE      ad_cares               Additive       0.0441     0.0000125  
+324 TRUE      ad_cares               Saturated     0.0441     0.0000121  
+325 TRUE      ad_cares               Lin            0.0441     0.000133   
+326 TRUE      ad_confidence          Additive       0.0878    -0.00115    
+327 TRUE      ad_confidence          Saturated     0.0878    -0.00115    
+328 TRUE      ad_confidence          Lin            0.0878    -0.000959   
+329 TRUE      ad_general             Additive       0.0498     0.000191   
+330 TRUE      ad_general             Saturated     0.0498     0.000192   
+331 TRUE      ad_general             Lin            0.0498     0.000333   
+332 TRUE      ad_like                Additive       0.155      0.00239    
+333 TRUE      ad_like                Saturated     0.155      0.00239    
+334 TRUE      ad_like                Lin            0.155      0.00254    
+335 TRUE      interaction_cares      Saturated    -0.0000246  0.00144    
+336 TRUE      interaction_cares      Lin           -0.0000246  0.00144    
+337 TRUE      interaction_confidence Saturated    -0.000117   0.000712   
+338 TRUE      interaction_confidence Lin           -0.000117   0.000651   
+339 TRUE      interaction_general    Saturated    -0.0000901 -0.00181    
+340 TRUE      interaction_general    Lin           -0.0000901 -0.00151    
+341 TRUE      interaction_like       Saturated    -0.000537   0.00294    
+342 TRUE      interaction_like       Lin           -0.000537   0.00331    
+343 TRUE      survey_linked_fate     Additive       0.0956    -0.000395   
+344 TRUE      survey_linked_fate     Saturated     0.0956    -0.000390   
+345 TRUE      survey_linked_fate     Lin            0.0956    -0.000640   
+346 TRUE      ad_cares               Additive       0.0443     0.00209    
+347 TRUE      ad_cares               Saturated     0.0443     0.00208    
+348 TRUE      ad_cares               Lin            0.0443     0.00264    
+349 TRUE      ad_confidence          Additive       0.0874    -0.00231    
+350 TRUE      ad_confidence          Saturated     0.0874    -0.00232    
+351 TRUE      ad_confidence          Lin            0.0874    -0.00231    
+352 TRUE      ad_general             Additive       0.0498    -0.00167    
+353 TRUE      ad_general             Saturated     0.0498    -0.00166    
+354 TRUE      ad_general             Lin            0.0498    -0.00155    
+355 TRUE      ad_like                Additive       0.155      0.00201    
+356 TRUE      ad_like                Saturated     0.155      0.00200    
+357 TRUE      ad_like                Lin            0.155      0.00152    
+358 TRUE      interaction_cares      Saturated     0.000183   0.00295    
+359 TRUE      interaction_cares      Lin            0.000183   0.00269    
+360 TRUE      interaction_confidence Saturated    -0.000509   0.00648    
+361 TRUE      interaction_confidence Lin           -0.000509   0.00531    
+362 TRUE      interaction_general    Saturated    -0.000505   0.000861   
+363 TRUE      interaction_general    Lin           -0.000505   0.00143    
+364 TRUE      interaction_like       Saturated    -0.00144    0.00299    
+365 TRUE      interaction_like       Lin           -0.00144    0.00408    
+366 TRUE      survey_linked_fate     Additive       0.0955     0.00345    
+367 TRUE      survey_linked_fate     Saturated     0.0955     0.00348    
+368 TRUE      survey_linked_fate     Lin            0.0955     0.00374    
+369 TRUE      ad_cares               Additive       0.0882     0.000879   
+370 TRUE      ad_cares               Saturated     0.0882     0.000879   
+371 TRUE      ad_cares               Lin            0.0882     0.000887   
+372 TRUE      ad_confidence          Additive       0.175     -0.00117    
+373 TRUE      ad_confidence          Saturated     0.175     -0.00118    
+374 TRUE      ad_confidence          Lin            0.175     -0.000885   
+375 TRUE      ad_general             Additive       0.0996     0.000620   
+376 TRUE      ad_general             Saturated     0.0996     0.000622   
+377 TRUE      ad_general             Lin            0.0996     0.000444   
+378 TRUE      ad_like                Additive       0.310      0.00200    
+379 TRUE      ad_like                Saturated     0.310      0.00201    
+380 TRUE      ad_like                Lin            0.310      0.00192    
+381 TRUE      interaction_cares      Saturated    -0.000127  -0.000251   
+382 TRUE      interaction_cares      Lin           -0.000127   0.000168   
+383 TRUE      interaction_confidence Saturated     0.000732   0.00218    
+384 TRUE      interaction_confidence Lin            0.000732   0.00223    
+385 TRUE      interaction_general    Saturated    -0.000790  -0.000957   
+386 TRUE      interaction_general    Lin           -0.000790  -0.000742   
+387 TRUE      interaction_like       Saturated    -0.000907   0.00298    
+388 TRUE      interaction_like       Lin           -0.000907   0.00457    
+389 TRUE      survey_linked_fate     Additive       0.190     -0.00217    
+390 TRUE      survey_linked_fate     Saturated     0.190     -0.00214    
+391 TRUE      survey_linked_fate     Lin            0.190     -0.00222    
+392 TRUE      ad_cares               Additive       0.0881    -0.00153    
+393 TRUE      ad_cares               Saturated     0.0881    -0.00153    
+394 TRUE      ad_cares               Lin            0.0881    -0.00139    
+395 TRUE      ad_confidence          Additive       0.175      0.00174    
+396 TRUE      ad_confidence          Saturated     0.175      0.00174    
+397 TRUE      ad_confidence          Lin            0.175      0.00206    
+398 TRUE      ad_general             Additive       0.0997    -0.000301   
+399 TRUE      ad_general             Saturated     0.0997    -0.000300   
+400 TRUE      ad_general             Lin            0.0997    -0.000483   
+401 TRUE      ad_like                Additive       0.310      0.00360    
+402 TRUE      ad_like                Saturated     0.310      0.00360    
+403 TRUE      ad_like                Lin            0.310      0.00373    
+404 TRUE      interaction_cares      Saturated     0.000392   0.000798   
+405 TRUE      interaction_cares      Lin            0.000392   0.000809   
+406 TRUE      interaction_confidence Saturated    -0.0000453  0.00136    
+407 TRUE      interaction_confidence Lin           -0.0000453  0.00141    
+408 TRUE      interaction_general    Saturated    -0.000488   0.000288   
+409 TRUE      interaction_general    Lin           -0.000488   0.000156   
+410 TRUE      interaction_like       Saturated    -0.000230  -0.00312    
+411 TRUE      interaction_like       Lin           -0.000230  -0.00337    
+412 TRUE      survey_linked_fate     Additive       0.190      0.00230    
+413 TRUE      survey_linked_fate     Saturated     0.190      0.00231    
+414 TRUE      survey_linked_fate     Lin            0.190      0.00222    
+415 TRUE      ad_cares               Additive       0.0882     0.0000268  
+416 TRUE      ad_cares               Saturated     0.0882     0.0000269  
+417 TRUE      ad_cares               Lin            0.0882     0.0000221  
+418 TRUE      ad_confidence          Additive       0.175     -0.000565   
+419 TRUE      ad_confidence          Saturated     0.175     -0.000565   
+420 TRUE      ad_confidence          Lin            0.175     -0.000438   
+421 TRUE      ad_general             Additive       0.0994     0.00121    
+422 TRUE      ad_general             Saturated     0.0994     0.00121    
+423 TRUE      ad_general             Lin            0.0994     0.00114    
+424 TRUE      ad_like                Additive       0.310      0.00146    
+425 TRUE      ad_like                Saturated     0.310      0.00146    
+426 TRUE      ad_like                Lin            0.310      0.00125    
+427 TRUE      interaction_cares      Saturated    -0.0000380  0.00141    
+428 TRUE      interaction_cares      Lin           -0.0000380  0.00146    
+429 TRUE      interaction_confidence Saturated    -0.0000297 -0.000704   
+430 TRUE      interaction_confidence Lin           -0.0000297 -0.000755   
+431 TRUE      interaction_general    Saturated    -0.000409  -0.000370   
+432 TRUE      interaction_general    Lin           -0.000409  -0.000244   
+433 TRUE      interaction_like       Saturated     0.000121   0.00111    
+434 TRUE      interaction_like       Lin            0.000121   0.00136    
+435 TRUE      survey_linked_fate     Additive       0.190      0.00154    
+436 TRUE      survey_linked_fate     Saturated     0.190      0.00154    
+437 TRUE      survey_linked_fate     Lin            0.190      0.00155    
+438 TRUE      ad_cares               Additive       0.0892    -0.0000804  
+439 TRUE      ad_cares               Saturated     0.0892    -0.0000756  
+440 TRUE      ad_cares               Lin            0.0892     0.000206   
+441 TRUE      ad_confidence          Additive       0.175      0.00191    
+442 TRUE      ad_confidence          Saturated     0.175      0.00191    
+443 TRUE      ad_confidence          Lin            0.175      0.00200    
+444 TRUE      ad_general             Additive       0.0997     0.000643   
+445 TRUE      ad_general             Saturated     0.0997     0.000632   
+446 TRUE      ad_general             Lin            0.0997     0.00112    
+447 TRUE      ad_like                Additive       0.309     -0.00893    
+448 TRUE      ad_like                Saturated     0.309     -0.00894    
+449 TRUE      ad_like                Lin            0.309     -0.00738    
+450 TRUE      interaction_cares      Saturated     0.000370   0.000744   
+451 TRUE      interaction_cares      Lin            0.000370   0.000195   
+452 TRUE      interaction_confidence Saturated    -0.000805  -0.00267    
+453 TRUE      interaction_confidence Lin           -0.000805  -0.00244    
+454 TRUE      interaction_general    Saturated    -0.000158   0.00290    
+455 TRUE      interaction_general    Lin           -0.000158   0.00270    
+456 TRUE      interaction_like       Saturated    -0.000181  -0.0110     
+457 TRUE      interaction_like       Lin           -0.000181  -0.00987    
+458 TRUE      survey_linked_fate     Additive       0.190      0.00167    
+459 TRUE      survey_linked_fate     Saturated     0.190      0.00161    
+460 TRUE      survey_linked_fate     Lin            0.190      0.00124    
+461 FALSE     ad_cares               Additive       0.0486     0.000420   
+462 FALSE     ad_cares               Lin            0.0486     0.000456   
+463 FALSE     ad_confidence          Additive       0.140     -0.00123    
+464 FALSE     ad_confidence          Lin            0.140     -0.00118    
+465 FALSE     ad_general             Additive       0.0668     0.000860   
+466 FALSE     ad_general             Lin            0.0668     0.000952   
+467 FALSE     ad_like                Additive       0.203      0.000422   
+468 FALSE     ad_like                Lin            0.203      0.000699   
+469 FALSE     ad_cares               Additive       0.0496    -0.0000347  
+470 FALSE     ad_cares               Lin            0.0496     0.000107   
+471 FALSE     ad_confidence          Additive       0.139      0.00124    
+472 FALSE     ad_confidence          Lin            0.139      0.00132    
+473 FALSE     ad_general             Additive       0.0667    -0.000512   
+474 FALSE     ad_general             Lin            0.0667    -0.000443   
+475 FALSE     ad_like                Additive       0.198      0.000160   
+476 FALSE     ad_like                Lin            0.198      0.000447   
+477 FALSE     ad_cares               Additive       0.0493     0.000456   
+478 FALSE     ad_cares               Lin            0.0493     0.000465   
+479 FALSE     ad_confidence          Additive       0.140     -0.000395   
+480 FALSE     ad_confidence          Lin            0.140     -0.000297   
+481 FALSE     ad_general             Additive       0.0661    -0.000480   
+482 FALSE     ad_general             Lin            0.0661    -0.000432   
+483 FALSE     ad_like                Additive       0.200     -0.000183   
+484 FALSE     ad_like                Lin            0.200     -0.0000910  
+485 FALSE     ad_cares               Additive       0.0494    -0.000176   
+486 FALSE     ad_cares               Lin            0.0494    -0.000224   
+487 FALSE     ad_confidence          Additive       0.139      0.00166    
+488 FALSE     ad_confidence          Lin            0.139      0.00140    
+489 FALSE     ad_general             Additive       0.0662     0.00109    
+490 FALSE     ad_general             Lin            0.0662     0.00106    
+491 FALSE     ad_like                Additive       0.198      0.00612    
+492 FALSE     ad_like                Lin            0.198      0.00620    
+493 FALSE     ad_cares               Additive       0.0335     0.00236    
+494 FALSE     ad_cares               Lin            0.0335     0.00216    
+495 FALSE     ad_confidence          Additive       0.136      0.0000826  
+496 FALSE     ad_confidence          Lin            0.136     -0.000286   
+497 FALSE     ad_general             Additive       0.0546     0.000528   
+498 FALSE     ad_general             Lin            0.0546     0.000498   
+499 FALSE     ad_like                Additive       0.271      0.000732   
+500 FALSE     ad_like                Lin            0.271      0.000223   
+501 FALSE     ad_cares               Additive       0.0337    -0.000735   
+502 FALSE     ad_cares               Lin            0.0337    -0.000527   
+503 FALSE     ad_confidence          Additive       0.135      0.00158    
+504 FALSE     ad_confidence          Lin            0.135      0.00195    
+505 FALSE     ad_general             Additive       0.0545    -0.00105    
+506 FALSE     ad_general             Lin            0.0545    -0.00101    
+507 FALSE     ad_like                Additive       0.272      0.00247    
+508 FALSE     ad_like                Lin            0.272      0.00299    
+509 FALSE     ad_cares               Additive       0.0333     0.0000673  
+510 FALSE     ad_cares               Lin            0.0333     0.000107   
+511 FALSE     ad_confidence          Additive       0.135      0.00177    
+512 FALSE     ad_confidence          Lin            0.135      0.00169    
+513 FALSE     ad_general             Additive       0.0546     0.000376   
+514 FALSE     ad_general             Lin            0.0546     0.000293   
+515 FALSE     ad_like                Additive       0.272      0.00230    
+516 FALSE     ad_like                Lin            0.272      0.00229    
+517 FALSE     ad_cares               Additive       0.0331     0.000114   
+518 FALSE     ad_cares               Lin            0.0331    -0.000176   
+519 FALSE     ad_confidence          Additive       0.136      0.000981   
+520 FALSE     ad_confidence          Lin            0.136      0.000885   
+521 FALSE     ad_general             Additive       0.0542    -0.00283    
+522 FALSE     ad_general             Lin            0.0542    -0.00259    
+523 FALSE     ad_like                Additive       0.271     -0.000485   
+524 FALSE     ad_like                Lin            0.271     -0.000759   
+525 FALSE     ad_cares               Additive       0         -0.000543   
+526 FALSE     ad_cares               Lin            0         -0.000560   
+527 FALSE     ad_confidence          Additive       0         -0.00128    
+528 FALSE     ad_confidence          Lin            0         -0.00133    
+529 FALSE     ad_general             Additive       0         -0.00117    
+530 FALSE     ad_general             Lin            0         -0.00114    
+531 FALSE     ad_like                Additive       0          0.00626    
+532 FALSE     ad_like                Lin            0          0.00611    
+533 FALSE     ad_cares               Additive       0         -0.0000335  
+534 FALSE     ad_cares               Lin            0          0.0000728  
+535 FALSE     ad_confidence          Additive       0         -0.00304    
+536 FALSE     ad_confidence          Lin            0         -0.00282    
+537 FALSE     ad_general             Additive       0         -0.000298   
+538 FALSE     ad_general             Lin            0         -0.000197   
+539 FALSE     ad_like                Additive       0         -0.00356    
+540 FALSE     ad_like                Lin            0         -0.00331    
+541 FALSE     ad_cares               Additive       0          0.0000631  
+542 FALSE     ad_cares               Lin            0          0.000126   
+543 FALSE     ad_confidence          Additive       0          0.0000733  
+544 FALSE     ad_confidence          Lin            0          0.000121   
+545 FALSE     ad_general             Additive       0          0.000896   
+546 FALSE     ad_general             Lin            0          0.000922   
+547 FALSE     ad_like                Additive       0          0.00112    
+548 FALSE     ad_like                Lin            0          0.00110    
+549 FALSE     ad_cares               Additive       0         -0.00157    
+550 FALSE     ad_cares               Lin            0         -0.00141    
+551 FALSE     ad_confidence          Additive       0         -0.00157    
+552 FALSE     ad_confidence          Lin            0         -0.00157    
+553 FALSE     ad_general             Additive       0         -0.00298    
+554 FALSE     ad_general             Lin            0         -0.00258    
+555 FALSE     ad_like                Additive       0         -0.00399    
+556 FALSE     ad_like                Lin            0         -0.00402    
+557 FALSE     ad_cares               Additive       0.0442     0.000675   
+558 FALSE     ad_cares               Lin            0.0442     0.000614   
+559 FALSE     ad_confidence          Additive       0.0881    -0.00155    
+560 FALSE     ad_confidence          Lin            0.0881    -0.00167    
+561 FALSE     ad_general             Additive       0.0496     0.00132    
+562 FALSE     ad_general             Lin            0.0496     0.00116    
+563 FALSE     ad_like                Additive       0.155      0.00236    
+564 FALSE     ad_like                Lin            0.155      0.00209    
+565 FALSE     ad_cares               Additive       0.0440    -0.00139    
+566 FALSE     ad_cares               Lin            0.0440    -0.00126    
+567 FALSE     ad_confidence          Additive       0.0876    -0.00285    
+568 FALSE     ad_confidence          Lin            0.0876    -0.00234    
+569 FALSE     ad_general             Additive       0.0499    -0.00123    
+570 FALSE     ad_general             Lin            0.0499    -0.00113    
+571 FALSE     ad_like                Additive       0.155     -0.000468   
+572 FALSE     ad_like                Lin            0.155      0.000152   
+573 FALSE     ad_cares               Additive       0.0439     0.000608   
+574 FALSE     ad_cares               Lin            0.0439     0.000594   
+575 FALSE     ad_confidence          Additive       0.0875     0.000528   
+576 FALSE     ad_confidence          Lin            0.0875     0.000476   
+577 FALSE     ad_general             Additive       0.0497    -0.00169    
+578 FALSE     ad_general             Lin            0.0497    -0.00160    
+579 FALSE     ad_like                Additive       0.155     -0.000785   
+580 FALSE     ad_like                Lin            0.155     -0.000626   
+581 FALSE     ad_cares               Additive       0.0439     0.000394   
+582 FALSE     ad_cares               Lin            0.0439     0.000450   
+583 FALSE     ad_confidence          Additive       0.0881     0.000576   
+584 FALSE     ad_confidence          Lin            0.0881     0.000674   
+585 FALSE     ad_general             Additive       0.0498     0.000930   
+586 FALSE     ad_general             Lin            0.0498     0.000995   
+587 FALSE     ad_like                Additive       0.156      0.00707    
+588 FALSE     ad_like                Lin            0.156      0.00791    
+589 FALSE     ad_cares               Additive       0.0881    -0.00152    
+590 FALSE     ad_cares               Lin            0.0881    -0.00154    
+591 FALSE     ad_confidence          Additive       0.174      0.000383   
+592 FALSE     ad_confidence          Lin            0.174      0.000620   
+593 FALSE     ad_general             Additive       0.0992     0.000602   
+594 FALSE     ad_general             Lin            0.0992     0.000719   
+595 FALSE     ad_like                Additive       0.310     -0.00205    
+596 FALSE     ad_like                Lin            0.310     -0.00194    
+597 FALSE     ad_cares               Additive       0.0883    -0.000373   
+598 FALSE     ad_cares               Lin            0.0883    -0.000521   
+599 FALSE     ad_confidence          Additive       0.174     -0.00105    
+600 FALSE     ad_confidence          Lin            0.174     -0.00112    
+601 FALSE     ad_general             Additive       0.0995    -0.0000737  
+602 FALSE     ad_general             Lin            0.0995    -0.000133   
+603 FALSE     ad_like                Additive       0.310      0.00190    
+604 FALSE     ad_like                Lin            0.310      0.00190    
+605 FALSE     ad_cares               Additive       0.0884    -0.0000410  
+606 FALSE     ad_cares               Lin            0.0884    -0.00000645 
+607 FALSE     ad_confidence          Additive       0.175     -0.000372   
+608 FALSE     ad_confidence          Lin            0.175     -0.000448   
+609 FALSE     ad_general             Additive       0.0996     0.000727   
+610 FALSE     ad_general             Lin            0.0996     0.000770   
+611 FALSE     ad_like                Additive       0.310      0.00186    
+612 FALSE     ad_like                Lin            0.310      0.00197    
+613 FALSE     ad_cares               Additive       0.0883    -0.00109    
+614 FALSE     ad_cares               Lin            0.0883    -0.00143    
+615 FALSE     ad_confidence          Additive       0.175     -0.00162    
+616 FALSE     ad_confidence          Lin            0.175     -0.00211    
+617 FALSE     ad_general             Additive       0.0994     0.00109    
+618 FALSE     ad_general             Lin            0.0994     0.00118    
+619 FALSE     ad_like                Additive       0.310     -0.00410    
+620 FALSE     ad_like                Lin            0.310     -0.00428    
+    sd_estimate    rmse  power coverage
+          <dbl>   <dbl>  <dbl>    <dbl>
+  1     0.0209  0.0183  0.696     0.97 
+  2     0.0209  0.0183  0.698     0.968
+  3     0.0204  0.0179  0.718     0.972
+  4     0.0401  0.0347  0.518     0.98 
+  5     0.0401  0.0347  0.518     0.98 
+  6     0.0396  0.0339  0.514     0.982
+  7     0.0230  0.0197  0.7       0.98 
+  8     0.0230  0.0197  0.702     0.98 
+  9     0.0230  0.0196  0.716     0.982
+ 10     0.0759  0.0655  0.258     0.982
+ 11     0.0759  0.0655  0.258     0.982
+ 12     0.0753  0.0651  0.268     0.98 
+ 13     0.0407  0.0351  0.056     0.97 
+ 14     0.0405  0.0353  0.052     0.976
+ 15     0.0874  0.0768  0.26      0.968
+ 16     0.0864  0.0761  0.268     0.974
+ 17     0.0463  0.0383  0.068     0.986
+ 18     0.0466  0.0390  0.076     0.982
+ 19     0.149   0.134   0.23      0.976
+ 20     0.149   0.135   0.232     0.976
+ 21     0.0408  0.0335  0.998     0.982
+ 22     0.0408  0.0335  0.998     0.982
+ 23     0.0399  0.0328  1         0.982
+ 24     0.0137  0.0122  0.962     0.98 
+ 25     0.0137  0.0122  0.962     0.98 
+ 26     0.0136  0.0120  0.962     0.984
+ 27     0.0291  0.0256  0.818     0.97 
+ 28     0.0291  0.0256  0.818     0.97 
+ 29     0.0291  0.0255  0.82      0.972
+ 30     0.0169  0.0140  0.942     0.974
+ 31     0.0169  0.0140  0.942     0.974
+ 32     0.0166  0.0138  0.952     0.978
+ 33     0.0522  0.0456  0.534     0.972
+ 34     0.0521  0.0456  0.534     0.972
+ 35     0.0520  0.0455  0.544     0.978
+ 36     0.0291  0.0254  0.058     0.974
+ 37     0.0287  0.0251  0.062     0.978
+ 38     0.0622  0.0535  0.454     0.97 
+ 39     0.0620  0.0530  0.462     0.964
+ 40     0.0332  0.0284  0.058     0.974
+ 41     0.0331  0.0285  0.066     0.974
+ 42     0.108   0.0939  0.4       0.98 
+ 43     0.108   0.0936  0.396     0.972
+ 44     0.0289  0.0248  1         0.982
+ 45     0.0289  0.0248  1         0.982
+ 46     0.0284  0.0244  1         0.98 
+ 47     0.00997 0.00894 1         0.97 
+ 48     0.00997 0.00894 1         0.97 
+ 49     0.00985 0.00876 1         0.974
+ 50     0.0211  0.0189  0.982     0.972
+ 51     0.0211  0.0189  0.982     0.972
+ 52     0.0212  0.0189  0.986     0.962
+ 53     0.0112  0.00976 1         0.986
+ 54     0.0112  0.00976 1         0.986
+ 55     0.0113  0.00978 1         0.986
+ 56     0.0385  0.0344  0.79      0.968
+ 57     0.0385  0.0344  0.79      0.968
+ 58     0.0386  0.0343  0.788     0.966
+ 59     0.0208  0.0180  0.076     0.98 
+ 60     0.0205  0.0178  0.08      0.972
+ 61     0.0442  0.0372  0.752     0.98 
+ 62     0.0437  0.0366  0.746     0.972
+ 63     0.0222  0.0199  0.08      0.976
+ 64     0.0219  0.0196  0.082     0.978
+ 65     0.0808  0.0701  0.694     0.968
+ 66     0.0797  0.0690  0.696     0.968
+ 67     0.0195  0.0173  1         0.978
+ 68     0.0195  0.0173  1         0.978
+ 69     0.0188  0.0166  1         0.988
+ 70     0.0278  0.0243  0.436     0.972
+ 71     0.0278  0.0243  0.436     0.974
+ 72     0.0276  0.0243  0.433     0.980
+ 73     0.0559  0.0488  0.336     0.982
+ 74     0.0559  0.0488  0.338     0.982
+ 75     0.0560  0.0487  0.347     0.980
+ 76     0.0328  0.0279  0.398     0.992
+ 77     0.0328  0.0279  0.398     0.992
+ 78     0.0331  0.0283  0.411     0.984
+ 79     0.106   0.0914  0.158     0.986
+ 80     0.106   0.0914  0.158     0.986
+ 81     0.106   0.0912  0.184     0.986
+ 82     0.0591  0.0507  0.056     0.978
+ 83     0.0574  0.0490  0.0461    0.980
+ 84     0.106   0.0942  0.128     0.984
+ 85     0.107   0.0942  0.140     0.988
+ 86     0.0682  0.0607  0.06      0.968
+ 87     0.0692  0.0618  0.0842    0.964
+ 88     0.211   0.191   0.114     0.97 
+ 89     0.210   0.190   0.116     0.972
+ 90     0.0610  0.0534  0.982     0.956
+ 91     0.0610  0.0533  0.982     0.958
+ 92     0.0606  0.0528  0.984     0.962
+ 93     0.0198  0.0195  0.44      0.96 
+ 94     0.0198  0.0195  0.44      0.96 
+ 95     0.0196  0.0193  0.464     0.962
+ 96     0.0416  0.0412  0.436     0.952
+ 97     0.0416  0.0412  0.436     0.952
+ 98     0.0410  0.0406  0.422     0.952
+ 99     0.0237  0.0230  0.554     0.942
+100     0.0237  0.0230  0.556     0.942
+101     0.0233  0.0225  0.572     0.952
+102     0.0717  0.0719  0.708     0.958
+103     0.0717  0.0719  0.71      0.958
+104     0.0704  0.0705  0.708     0.962
+105     0.0399  0.0391  0.054     0.96 
+106     0.0400  0.0392  0.056     0.962
+107     0.0843  0.0828  0.332     0.952
+108     0.0838  0.0822  0.342     0.952
+109     0.0443  0.0439  0.036     0.968
+110     0.0435  0.0430  0.04      0.972
+111     0.144   0.143   0.22      0.962
+112     0.143   0.143   0.224     0.954
+113     0.0398  0.0389  1         0.964
+114     0.0397  0.0388  1         0.966
+115     0.0394  0.0385  1         0.954
+116     0.0150  0.0147  0.724     0.946
+117     0.0150  0.0147  0.724     0.946
+118     0.0146  0.0143  0.74      0.952
+119     0.0281  0.0280  0.742     0.956
+120     0.0281  0.0280  0.742     0.956
+121     0.0278  0.0277  0.748     0.948
+122     0.0165  0.0159  0.836     0.956
+123     0.0165  0.0159  0.836     0.956
+124     0.0165  0.0159  0.86      0.958
+125     0.0531  0.0530  0.934     0.94 
+126     0.0531  0.0530  0.934     0.94 
+127     0.0526  0.0525  0.934     0.94 
+128     0.0277  0.0273  0.048     0.96 
+129     0.0277  0.0273  0.054     0.964
+130     0.0570  0.0573  0.588     0.96 
+131     0.0575  0.0579  0.614     0.948
+132     0.0317  0.0308  0.054     0.958
+133     0.0317  0.0308  0.054     0.958
+134     0.105   0.104   0.392     0.954
+135     0.105   0.104   0.384     0.958
+136     0.0294  0.0289  1         0.948
+137     0.0294  0.0289  1         0.948
+138     0.0295  0.0290  1         0.95 
+139     0.0101  0.00991 0.952     0.96 
+140     0.0101  0.00991 0.952     0.96 
+141     0.00982 0.00967 0.96      0.956
+142     0.0208  0.0208  0.938     0.946
+143     0.0208  0.0208  0.94      0.946
+144     0.0205  0.0205  0.942     0.946
+145     0.0113  0.0113  0.992     0.962
+146     0.0113  0.0113  0.992     0.962
+147     0.0112  0.0112  0.992     0.962
+148     0.0373  0.0371  1         0.948
+149     0.0373  0.0371  1         0.948
+150     0.0370  0.0368  1         0.954
+151     0.0203  0.0198  0.092     0.95 
+152     0.0202  0.0197  0.098     0.946
+153     0.0417  0.0413  0.836     0.936
+154     0.0418  0.0412  0.83      0.944
+155     0.0242  0.0235  0.094     0.952
+156     0.0239  0.0233  0.086     0.948
+157     0.0745  0.0737  0.608     0.952
+158     0.0745  0.0736  0.622     0.95 
+159     0.0210  0.0207  1         0.946
+160     0.0210  0.0207  1         0.946
+161     0.0203  0.0200  1         0.944
+162     0.0275  0.0268  0.264     0.966
+163     0.0275  0.0268  0.262     0.966
+164     0.0274  0.0266  0.269     0.972
+165     0.0587  0.0581  0.262     0.956
+166     0.0587  0.0581  0.262     0.956
+167     0.0579  0.0574  0.267     0.958
+168     0.0341  0.0329  0.344     0.948
+169     0.0341  0.0329  0.344     0.948
+170     0.0334  0.0324  0.343     0.947
+171     0.104   0.104   0.426     0.954
+172     0.104   0.104   0.426     0.954
+173     0.104   0.103   0.414     0.958
+174     0.0609  0.0594  0.07      0.944
+175     0.0610  0.0597  0.0626    0.952
+176     0.115   0.113   0.186     0.96 
+177     0.115   0.113   0.174     0.966
+178     0.0691  0.0669  0.066     0.948
+179     0.0687  0.0666  0.0646    0.949
+180     0.213   0.208   0.126     0.948
+181     0.213   0.209   0.133     0.945
+182     0.0559  0.0556  0.982     0.952
+183     0.0557  0.0554  0.982     0.954
+184     0.0563  0.0560  0.984     0.945
+185     0.0212  0.0212  0.058     0.942
+186     0.0212  0.0212  0.058     0.942
+187     0.0212  0.0211  0.058     0.942
+188     0.0385  0.0385  0.044     0.956
+189     0.0385  0.0385  0.044     0.956
+190     0.0379  0.0379  0.036     0.964
+191     0.0234  0.0234  0.056     0.944
+192     0.0234  0.0234  0.056     0.944
+193     0.0235  0.0235  0.048     0.952
+194     0.0761  0.0760  0.066     0.934
+195     0.0761  0.0760  0.066     0.934
+196     0.0757  0.0756  0.068     0.932
+197     0.0403  0.0403  0.04      0.96 
+198     0.0401  0.0401  0.046     0.954
+199     0.0818  0.0817  0.048     0.952
+200     0.0797  0.0796  0.044     0.956
+201     0.0472  0.0472  0.05      0.95 
+202     0.0470  0.0470  0.046     0.954
+203     0.146   0.146   0.054     0.946
+204     0.146   0.145   0.044     0.956
+205     0.0419  0.0419  0.038     0.962
+206     0.0419  0.0419  0.038     0.962
+207     0.0418  0.0418  0.04      0.96 
+208     0.0139  0.0140  0.046     0.954
+209     0.0139  0.0140  0.046     0.954
+210     0.0137  0.0138  0.05      0.95 
+211     0.0283  0.0285  0.048     0.952
+212     0.0283  0.0285  0.048     0.952
+213     0.0279  0.0280  0.056     0.944
+214     0.0165  0.0165  0.062     0.938
+215     0.0165  0.0165  0.062     0.938
+216     0.0163  0.0163  0.046     0.954
+217     0.0485  0.0485  0.03      0.97 
+218     0.0485  0.0485  0.03      0.97 
+219     0.0483  0.0483  0.032     0.968
+220     0.0292  0.0292  0.042     0.958
+221     0.0285  0.0285  0.036     0.964
+222     0.0576  0.0575  0.052     0.948
+223     0.0569  0.0569  0.06      0.94 
+224     0.0313  0.0313  0.038     0.962
+225     0.0316  0.0316  0.044     0.956
+226     0.102   0.102   0.048     0.952
+227     0.101   0.101   0.054     0.946
+228     0.0309  0.0308  0.038     0.962
+229     0.0308  0.0308  0.038     0.962
+230     0.0307  0.0306  0.046     0.954
+231     0.00999 0.00999 0.042     0.958
+232     0.00999 0.00999 0.042     0.958
+233     0.00979 0.00979 0.044     0.956
+234     0.0206  0.0206  0.058     0.942
+235     0.0206  0.0206  0.058     0.942
+236     0.0203  0.0203  0.056     0.944
+237     0.0119  0.0119  0.064     0.936
+238     0.0119  0.0119  0.062     0.938
+239     0.0118  0.0118  0.068     0.932
+240     0.0394  0.0394  0.07      0.93 
+241     0.0394  0.0394  0.07      0.93 
+242     0.0391  0.0391  0.072     0.928
+243     0.0215  0.0215  0.07      0.93 
+244     0.0213  0.0213  0.068     0.932
+245     0.0359  0.0359  0.03      0.97 
+246     0.0353  0.0353  0.034     0.966
+247     0.0241  0.0242  0.056     0.944
+248     0.0241  0.0241  0.058     0.942
+249     0.0682  0.0682  0.04      0.96 
+250     0.0674  0.0674  0.042     0.958
+251     0.0225  0.0226  0.05      0.95 
+252     0.0225  0.0226  0.05      0.95 
+253     0.0220  0.0220  0.068     0.932
+254     0.0297  0.0297  0.058     0.942
+255     0.0297  0.0297  0.058     0.942
+256     0.0298  0.0297  0.0586    0.941
+257     0.0589  0.0589  0.054     0.946
+258     0.0589  0.0589  0.054     0.946
+259     0.0586  0.0585  0.0667    0.933
+260     0.0325  0.0325  0.044     0.956
+261     0.0325  0.0325  0.044     0.956
+262     0.0331  0.0331  0.0404    0.960
+263     0.104   0.104   0.062     0.938
+264     0.104   0.104   0.062     0.938
+265     0.105   0.105   0.0646    0.935
+266     0.0573  0.0573  0.042     0.958
+267     0.0571  0.0570  0.0545    0.945
+268     0.111   0.111   0.052     0.948
+269     0.110   0.110   0.0444    0.956
+270     0.0652  0.0652  0.052     0.948
+271     0.0651  0.0651  0.0505    0.949
+272     0.212   0.212   0.052     0.948
+273     0.211   0.211   0.0545    0.945
+274     0.0645  0.0644  0.048     0.952
+275     0.0645  0.0644  0.048     0.952
+276     0.0630  0.0629  0.0465    0.954
+277     0.0206  0.0203  0.594     0.946
+278     0.0206  0.0203  0.594     0.946
+279     0.0202  0.0199  0.62      0.948
+280     0.0407  0.0407  0.534     0.962
+281     0.0407  0.0407  0.534     0.962
+282     0.0407  0.0407  0.542     0.962
+283     0.0235  0.0234  0.564     0.948
+284     0.0235  0.0234  0.564     0.948
+285     0.0236  0.0235  0.562     0.952
+286     0.0691  0.0691  0.578     0.962
+287     0.0691  0.0691  0.576     0.962
+288     0.0691  0.0691  0.588     0.96 
+289     0.0412  0.0406  0.054     0.948
+290     0.0408  0.0401  0.058     0.948
+291     0.0847  0.0838  0.05      0.95 
+292     0.0825  0.0816  0.044     0.96 
+293     0.0457  0.0448  0.044     0.962
+294     0.0449  0.0439  0.03      0.974
+295     0.141   0.141   0.046     0.954
+296     0.141   0.140   0.038     0.96 
+297     0.0412  0.0412  0.57      0.968
+298     0.0412  0.0412  0.568     0.968
+299     0.0417  0.0417  0.58      0.958
+300     0.0140  0.0137  0.87      0.96 
+301     0.0140  0.0137  0.87      0.96 
+302     0.0139  0.0136  0.878     0.958
+303     0.0273  0.0271  0.86      0.966
+304     0.0273  0.0271  0.86      0.966
+305     0.0270  0.0268  0.872     0.97 
+306     0.0170  0.0164  0.858     0.942
+307     0.0170  0.0164  0.856     0.942
+308     0.0167  0.0162  0.864     0.958
+309     0.0497  0.0494  0.854     0.964
+310     0.0497  0.0494  0.854     0.964
+311     0.0492  0.0489  0.864     0.964
+312     0.0282  0.0277  0.066     0.942
+313     0.0282  0.0276  0.064     0.942
+314     0.0608  0.0603  0.05      0.946
+315     0.0592  0.0587  0.044     0.954
+316     0.0320  0.0316  0.05      0.958
+317     0.0314  0.0311  0.04      0.96 
+318     0.104   0.103   0.052     0.95 
+319     0.103   0.102   0.052     0.946
+320     0.0317  0.0316  0.868     0.938
+321     0.0318  0.0317  0.864     0.938
+322     0.0315  0.0313  0.856     0.95 
+323     0.0102  0.0101  0.992     0.95 
+324     0.0102  0.0101  0.992     0.95 
+325     0.0101  0.0100  0.992     0.938
+326     0.0206  0.0206  0.982     0.956
+327     0.0206  0.0206  0.982     0.956
+328     0.0204  0.0204  0.988     0.954
+329     0.0115  0.0113  0.988     0.946
+330     0.0115  0.0113  0.988     0.946
+331     0.0113  0.0112  0.988     0.958
+332     0.0387  0.0385  0.988     0.938
+333     0.0387  0.0385  0.988     0.938
+334     0.0385  0.0383  0.992     0.938
+335     0.0198  0.0194  0.054     0.95 
+336     0.0195  0.0191  0.058     0.968
+337     0.0433  0.0430  0.062     0.94 
+338     0.0424  0.0421  0.056     0.942
+339     0.0235  0.0233  0.048     0.958
+340     0.0230  0.0229  0.048     0.964
+341     0.0749  0.0747  0.054     0.948
+342     0.0751  0.0749  0.054     0.948
+343     0.0211  0.0210  0.998     0.962
+344     0.0211  0.0210  0.998     0.964
+345     0.0207  0.0205  1         0.972
+346     0.0284  0.0277  0.378     0.95 
+347     0.0284  0.0277  0.378     0.952
+348     0.0281  0.0275  0.376     0.962
+349     0.0622  0.0622  0.322     0.934
+350     0.0622  0.0622  0.322     0.934
+351     0.0620  0.0618  0.315     0.941
+352     0.0339  0.0335  0.324     0.956
+353     0.0339  0.0335  0.326     0.956
+354     0.0332  0.0328  0.335     0.956
+355     0.102   0.101   0.324     0.954
+356     0.102   0.101   0.324     0.954
+357     0.102   0.102   0.315     0.958
+358     0.0558  0.0553  0.052     0.954
+359     0.0563  0.0558  0.0404    0.958
+360     0.115   0.114   0.046     0.954
+361     0.115   0.114   0.0525    0.945
+362     0.0719  0.0708  0.068     0.934
+363     0.0728  0.0717  0.0768    0.931
+364     0.211   0.210   0.048     0.95 
+365     0.209   0.208   0.0444    0.954
+366     0.0629  0.0621  0.338     0.954
+367     0.0629  0.0621  0.338     0.954
+368     0.0627  0.0620  0.349     0.947
+369     0.0199  0.0188  0.994     0.962
+370     0.0199  0.0188  0.994     0.962
+371     0.0199  0.0187  0.996     0.962
+372     0.0408  0.0410  0.992     0.95 
+373     0.0408  0.0410  0.992     0.95 
+374     0.0407  0.0408  0.994     0.958
+375     0.0231  0.0229  0.994     0.944
+376     0.0231  0.0229  0.994     0.944
+377     0.0229  0.0226  0.994     0.952
+378     0.0718  0.0713  0.988     0.956
+379     0.0718  0.0713  0.988     0.956
+380     0.0720  0.0715  0.99      0.95 
+381     0.0379  0.0368  0.052     0.956
+382     0.0366  0.0355  0.046     0.952
+383     0.0840  0.0830  0.066     0.938
+384     0.0835  0.0824  0.062     0.936
+385     0.0442  0.0431  0.038     0.97 
+386     0.0439  0.0429  0.032     0.968
+387     0.139   0.137   0.032     0.97 
+388     0.139   0.137   0.04      0.962
+389     0.0443  0.0439  0.996     0.946
+390     0.0443  0.0439  0.996     0.944
+391     0.0439  0.0435  0.998     0.952
+392     0.0135  0.0129  1         0.964
+393     0.0135  0.0129  1         0.964
+394     0.0133  0.0127  1         0.97 
+395     0.0287  0.0282  1         0.966
+396     0.0287  0.0282  1         0.966
+397     0.0282  0.0277  1         0.962
+398     0.0159  0.0155  1         0.956
+399     0.0159  0.0155  1         0.956
+400     0.0159  0.0154  1         0.956
+401     0.0516  0.0513  1         0.954
+402     0.0516  0.0513  1         0.954
+403     0.0514  0.0512  1         0.944
+404     0.0268  0.0261  0.052     0.95 
+405     0.0264  0.0258  0.056     0.952
+406     0.0589  0.0581  0.046     0.956
+407     0.0582  0.0575  0.046     0.952
+408     0.0320  0.0313  0.05      0.956
+409     0.0321  0.0314  0.052     0.956
+410     0.102   0.103   0.054     0.94 
+411     0.103   0.103   0.064     0.936
+412     0.0323  0.0318  1         0.948
+413     0.0323  0.0318  1         0.948
+414     0.0317  0.0313  1         0.954
+415     0.00996 0.00936 1         0.954
+416     0.00996 0.00936 1         0.954
+417     0.00994 0.00933 1         0.962
+418     0.0207  0.0204  1         0.948
+419     0.0207  0.0204  1         0.948
+420     0.0206  0.0204  1         0.946
+421     0.0120  0.0117  1         0.94 
+422     0.0120  0.0117  1         0.94 
+423     0.0120  0.0117  1         0.936
+424     0.0347  0.0343  1         0.948
+425     0.0347  0.0343  1         0.948
+426     0.0347  0.0343  1         0.954
+427     0.0192  0.0187  0.046     0.948
+428     0.0186  0.0181  0.03      0.964
+429     0.0380  0.0379  0.044     0.954
+430     0.0378  0.0376  0.044     0.962
+431     0.0239  0.0235  0.052     0.954
+432     0.0236  0.0232  0.05      0.96 
+433     0.0675  0.0668  0.03      0.97 
+434     0.0674  0.0666  0.04      0.966
+435     0.0220  0.0216  1         0.958
+436     0.0220  0.0216  1         0.958
+437     0.0218  0.0214  1         0.95 
+438     0.0262  0.0250  0.91      0.964
+439     0.0262  0.0250  0.91      0.964
+440     0.0259  0.0249  0.922     0.970
+441     0.0625  0.0612  0.822     0.938
+442     0.0625  0.0612  0.822     0.936
+443     0.0616  0.0603  0.835     0.936
+444     0.0314  0.0308  0.868     0.964
+445     0.0314  0.0308  0.868     0.964
+446     0.0317  0.0312  0.873     0.960
+447     0.105   0.105   0.824     0.944
+448     0.105   0.105   0.824     0.944
+449     0.107   0.106   0.823     0.944
+450     0.0510  0.0497  0.044     0.966
+451     0.0516  0.0504  0.0402    0.954
+452     0.111   0.110   0.044     0.962
+453     0.111   0.110   0.0463    0.962
+454     0.0686  0.0672  0.07      0.936
+455     0.0682  0.0668  0.0604    0.950
+456     0.204   0.203   0.05      0.95 
+457     0.205   0.205   0.0423    0.958
+458     0.0609  0.0602  0.896     0.952
+459     0.0607  0.0600  0.896     0.958
+460     0.0608  0.0600  0.881     0.954
+461     0.0206  0.0153  0.69      0.988
+462     0.0199  0.0146  0.71      0.992
+463     0.0432  0.0309  0.914     0.998
+464     0.0427  0.0306  0.912     0.994
+465     0.0231  0.0160  0.812     1    
+466     0.0231  0.0160  0.826     1    
+467     0.0750  0.0543  0.798     0.994
+468     0.0752  0.0538  0.804     0.996
+469     0.0135  0.00956 0.952     0.998
+470     0.0134  0.00937 0.954     0.998
+471     0.0313  0.0212  0.99      0.998
+472     0.0314  0.0210  0.99      0.996
+473     0.0161  0.0117  0.982     0.988
+474     0.0159  0.0115  0.982     0.988
+475     0.0522  0.0367  0.968     0.99 
+476     0.0518  0.0361  0.97      0.992
+477     0.00967 0.00733 0.998     0.988
+478     0.00947 0.00702 1         0.986
+479     0.0202  0.0138  1         1    
+480     0.0200  0.0135  1         1    
+481     0.0117  0.00795 1         0.996
+482     0.0116  0.00791 1         0.996
+483     0.0368  0.0255  1         0.994
+484     0.0368  0.0255  1         0.99 
+485     0.0265  0.0200  0.39      0.994
+486     0.0261  0.0196  0.416     0.994
+487     0.0587  0.0412  0.666     0.996
+488     0.0582  0.0401  0.682     0.998
+489     0.0330  0.0232  0.558     0.998
+490     0.0328  0.0231  0.554     0.996
+491     0.111   0.0784  0.502     0.996
+492     0.111   0.0772  0.51      0.992
+493     0.0204  0.0198  0.414     0.94 
+494     0.0200  0.0194  0.432     0.946
+495     0.0442  0.0433  0.892     0.948
+496     0.0434  0.0423  0.884     0.95 
+497     0.0229  0.0219  0.672     0.962
+498     0.0227  0.0217  0.674     0.96 
+499     0.0729  0.0720  0.97      0.952
+500     0.0721  0.0714  0.972     0.952
+501     0.0137  0.0134  0.662     0.97 
+502     0.0137  0.0133  0.678     0.968
+503     0.0296  0.0290  0.998     0.946
+504     0.0297  0.0290  0.996     0.936
+505     0.0174  0.0165  0.892     0.956
+506     0.0174  0.0165  0.888     0.95 
+507     0.0523  0.0506  1         0.954
+508     0.0526  0.0509  1         0.948
+509     0.00965 0.00931 0.926     0.964
+510     0.00956 0.00923 0.936     0.968
+511     0.0202  0.0199  1         0.96 
+512     0.0203  0.0200  1         0.958
+513     0.0108  0.0107  0.998     0.964
+514     0.0108  0.0108  0.998     0.968
+515     0.0364  0.0360  1         0.958
+516     0.0361  0.0357  1         0.954
+517     0.0285  0.0271  0.224     0.962
+518     0.0279  0.0266  0.22      0.96 
+519     0.0585  0.0574  0.644     0.944
+520     0.0579  0.0566  0.65      0.942
+521     0.0326  0.0320  0.35      0.962
+522     0.0326  0.0321  0.368     0.954
+523     0.103   0.102   0.75      0.934
+524     0.102   0.0999  0.756     0.956
+525     0.0211  0.0210  0.056     0.944
+526     0.0208  0.0208  0.052     0.948
+527     0.0384  0.0384  0.034     0.966
+528     0.0379  0.0378  0.032     0.968
+529     0.0241  0.0241  0.066     0.934
+530     0.0239  0.0239  0.058     0.942
+531     0.0717  0.0719  0.06      0.94 
+532     0.0710  0.0712  0.06      0.94 
+533     0.0147  0.0147  0.05      0.95 
+534     0.0145  0.0144  0.058     0.942
+535     0.0301  0.0302  0.064     0.936
+536     0.0300  0.0301  0.072     0.928
+537     0.0177  0.0177  0.068     0.932
+538     0.0177  0.0177  0.072     0.928
+539     0.0513  0.0514  0.044     0.956
+540     0.0509  0.0509  0.044     0.956
+541     0.0107  0.0107  0.058     0.942
+542     0.0105  0.0105  0.056     0.944
+543     0.0209  0.0208  0.06      0.94 
+544     0.0205  0.0205  0.066     0.934
+545     0.0119  0.0119  0.05      0.95 
+546     0.0118  0.0118  0.052     0.948
+547     0.0348  0.0348  0.048     0.952
+548     0.0349  0.0349  0.046     0.954
+549     0.0292  0.0292  0.05      0.95 
+550     0.0294  0.0294  0.054     0.946
+551     0.0559  0.0559  0.042     0.958
+552     0.0550  0.0549  0.038     0.962
+553     0.0334  0.0335  0.054     0.946
+554     0.0335  0.0336  0.058     0.942
+555     0.100   0.100   0.046     0.954
+556     0.100   0.100   0.044     0.956
+557     0.0199  0.0190  0.616     0.96 
+558     0.0198  0.0190  0.626     0.952
+559     0.0420  0.0416  0.534     0.958
+560     0.0412  0.0407  0.568     0.958
+561     0.0235  0.0230  0.574     0.96 
+562     0.0234  0.0229  0.586     0.954
+563     0.0733  0.0727  0.566     0.942
+564     0.0721  0.0715  0.572     0.948
+565     0.0141  0.0136  0.848     0.966
+566     0.0137  0.0132  0.87      0.96 
+567     0.0290  0.0286  0.802     0.962
+568     0.0288  0.0284  0.83      0.956
+569     0.0159  0.0155  0.852     0.966
+570     0.0157  0.0153  0.86      0.968
+571     0.0536  0.0536  0.834     0.944
+572     0.0540  0.0540  0.844     0.942
+573     0.00970 0.00958 0.996     0.956
+574     0.00950 0.00935 0.998     0.962
+575     0.0216  0.0212  0.982     0.95 
+576     0.0215  0.0211  0.988     0.944
+577     0.0110  0.0111  0.992     0.944
+578     0.0110  0.0111  0.992     0.948
+579     0.0363  0.0360  0.998     0.962
+580     0.0363  0.0360  0.998     0.96 
+581     0.0264  0.0257  0.354     0.964
+582     0.0262  0.0254  0.374     0.964
+583     0.0569  0.0556  0.316     0.96 
+584     0.0566  0.0553  0.332     0.96 
+585     0.0330  0.0321  0.338     0.948
+586     0.0326  0.0318  0.352     0.946
+587     0.104   0.103   0.344     0.94 
+588     0.104   0.103   0.342     0.938
+589     0.0206  0.0191  0.992     0.956
+590     0.0203  0.0189  0.994     0.954
+591     0.0421  0.0408  0.99      0.944
+592     0.0414  0.0401  0.998     0.944
+593     0.0236  0.0226  0.992     0.958
+594     0.0233  0.0223  0.992     0.964
+595     0.0751  0.0747  0.992     0.946
+596     0.0751  0.0747  0.996     0.94 
+597     0.0135  0.0127  1         0.952
+598     0.0133  0.0125  1         0.956
+599     0.0296  0.0292  1         0.962
+600     0.0293  0.0289  1         0.958
+601     0.0168  0.0158  1         0.958
+602     0.0167  0.0157  1         0.962
+603     0.0511  0.0503  1         0.948
+604     0.0512  0.0503  1         0.946
+605     0.00955 0.00889 1         0.96 
+606     0.00942 0.00877 1         0.964
+607     0.0207  0.0200  1         0.96 
+608     0.0204  0.0196  1         0.964
+609     0.0120  0.0112  1         0.954
+610     0.0119  0.0112  1         0.95 
+611     0.0367  0.0361  1         0.94 
+612     0.0365  0.0359  1         0.942
+613     0.0264  0.0245  0.898     0.966
+614     0.0260  0.0242  0.9       0.972
+615     0.0609  0.0588  0.846     0.948
+616     0.0604  0.0583  0.834     0.95 
+617     0.0322  0.0315  0.868     0.968
+618     0.0320  0.0314  0.868     0.962
+619     0.0951  0.0935  0.872     0.962
+620     0.0943  0.0927  0.876     0.964

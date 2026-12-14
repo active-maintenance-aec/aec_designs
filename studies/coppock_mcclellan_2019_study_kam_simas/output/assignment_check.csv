@@ -1,0 +1,3 @@
+n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason,sample
+1,0.27071823204419887,1,0.39714961731937887,FALSE,0.01,simple,sizes consistent with independent draws,"declared, 1,629"
+1,0.17110716400236828,1,0.320870295242373,FALSE,0.01,simple,sizes consistent with independent draws,"all who answered the outcome, 1,689"

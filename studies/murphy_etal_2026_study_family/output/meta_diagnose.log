@@ -1,0 +1,568 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+23:33:13 models: Favorability | positive_index done
+23:38:20 models: Favorability | negative_index done
+23:43:27 models: Favorability | intended done
+23:46:24 models: Vote Choice | positive_index done
+23:49:19 models: Vote Choice | negative_index done
+23:52:20 models: Vote Choice | intended done
+23:54:06 models: Turnout Intentions | positive_index done
+23:55:50 models: Turnout Intentions | negative_index done
+23:57:35 models: Turnout Intentions | intended done
+00:00:32 models: Target Issue Support | positive_index done
+00:03:28 models: Target Issue Support | negative_index done
+00:06:21 models: Target Issue Support | intended done
+# A tibble: 513 × 20
+    cell       dv    index        a        b     tau slope_model published_slope
+    <chr>      <chr> <chr>    <dbl>    <dbl>   <dbl> <chr>                 <dbl>
+  1 Favorabil… Favo… posi…  7.03e-3  0       0       zero                0.00806
+  2 Favorabil… Favo… posi…  7.03e-3  0       0       zero                0.00806
+  3 Favorabil… Favo… posi…  7.03e-3  0       0       zero                0.00806
+  4 Favorabil… Favo… posi…  7.03e-3  0       0       zero                0.00806
+  5 Favorabil… Favo… posi…  7.03e-3  0       0       zero                0.00806
+  6 Favorabil… Favo… posi…  7.03e-3  0       0       zero                0.00806
+  7 Favorabil… Favo… posi…  7.03e-3  0       0       zero                0.00806
+  8 Favorabil… Favo… posi…  7.03e-3  0       0       zero                0.00806
+  9 Favorabil… Favo… posi…  7.03e-3  0       0       zero                0.00806
+ 10 Favorabil… Favo… posi…  7.03e-3  0       0.00353 zero                0.00806
+ 11 Favorabil… Favo… posi…  7.03e-3  0       0.00353 zero                0.00806
+ 12 Favorabil… Favo… posi…  7.03e-3  0       0.00353 zero                0.00806
+ 13 Favorabil… Favo… posi…  7.03e-3  0       0.00353 zero                0.00806
+ 14 Favorabil… Favo… posi…  7.03e-3  0       0.00353 zero                0.00806
+ 15 Favorabil… Favo… posi…  7.03e-3  0       0.00353 zero                0.00806
+ 16 Favorabil… Favo… posi…  7.03e-3  0       0.00353 zero                0.00806
+ 17 Favorabil… Favo… posi…  7.03e-3  0       0.00353 zero                0.00806
+ 18 Favorabil… Favo… posi…  7.03e-3  0       0.00353 zero                0.00806
+ 19 Favorabil… Favo… posi…  7.03e-3  0.00806 0       published           0.00806
+ 20 Favorabil… Favo… posi…  7.03e-3  0.00806 0       published           0.00806
+ 21 Favorabil… Favo… posi…  7.03e-3  0.00806 0       published           0.00806
+ 22 Favorabil… Favo… posi…  7.03e-3  0.00806 0       published           0.00806
+ 23 Favorabil… Favo… posi…  7.03e-3  0.00806 0       published           0.00806
+ 24 Favorabil… Favo… posi…  7.03e-3  0.00806 0       published           0.00806
+ 25 Favorabil… Favo… posi…  7.03e-3  0.00806 0       published           0.00806
+ 26 Favorabil… Favo… posi…  7.03e-3  0.00806 0       published           0.00806
+ 27 Favorabil… Favo… posi…  7.03e-3  0.00806 0       published           0.00806
+ 28 Favorabil… Favo… posi…  7.03e-3  0.00806 0.00353 published           0.00806
+ 29 Favorabil… Favo… posi…  7.03e-3  0.00806 0.00353 published           0.00806
+ 30 Favorabil… Favo… posi…  7.03e-3  0.00806 0.00353 published           0.00806
+ 31 Favorabil… Favo… posi…  7.03e-3  0.00806 0.00353 published           0.00806
+ 32 Favorabil… Favo… posi…  7.03e-3  0.00806 0.00353 published           0.00806
+ 33 Favorabil… Favo… posi…  7.03e-3  0.00806 0.00353 published           0.00806
+ 34 Favorabil… Favo… posi…  7.03e-3  0.00806 0.00353 published           0.00806
+ 35 Favorabil… Favo… posi…  7.03e-3  0.00806 0.00353 published           0.00806
+ 36 Favorabil… Favo… posi…  7.03e-3  0.00806 0.00353 published           0.00806
+ 37 Favorabil… Favo… posi…  7.03e-3  0.0415  0       meaningful          0.00806
+ 38 Favorabil… Favo… posi…  7.03e-3  0.0415  0       meaningful          0.00806
+ 39 Favorabil… Favo… posi…  7.03e-3  0.0415  0       meaningful          0.00806
+ 40 Favorabil… Favo… posi…  7.03e-3  0.0415  0       meaningful          0.00806
+ 41 Favorabil… Favo… posi…  7.03e-3  0.0415  0       meaningful          0.00806
+ 42 Favorabil… Favo… posi…  7.03e-3  0.0415  0       meaningful          0.00806
+ 43 Favorabil… Favo… posi…  7.03e-3  0.0415  0       meaningful          0.00806
+ 44 Favorabil… Favo… posi…  7.03e-3  0.0415  0       meaningful          0.00806
+ 45 Favorabil… Favo… posi…  7.03e-3  0.0415  0       meaningful          0.00806
+ 46 Favorabil… Favo… posi…  7.03e-3  0.0415  0.00353 meaningful          0.00806
+ 47 Favorabil… Favo… posi…  7.03e-3  0.0415  0.00353 meaningful          0.00806
+ 48 Favorabil… Favo… posi…  7.03e-3  0.0415  0.00353 meaningful          0.00806
+ 49 Favorabil… Favo… posi…  7.03e-3  0.0415  0.00353 meaningful          0.00806
+ 50 Favorabil… Favo… posi…  7.03e-3  0.0415  0.00353 meaningful          0.00806
+ 51 Favorabil… Favo… posi…  7.03e-3  0.0415  0.00353 meaningful          0.00806
+ 52 Favorabil… Favo… posi…  7.03e-3  0.0415  0.00353 meaningful          0.00806
+ 53 Favorabil… Favo… posi…  7.03e-3  0.0415  0.00353 meaningful          0.00806
+ 54 Favorabil… Favo… posi…  7.03e-3  0.0415  0.00353 meaningful          0.00806
+ 55 Favorabil… Favo… nega…  4.37e-3  0       0       zero                0.0142 
+ 56 Favorabil… Favo… nega…  4.37e-3  0       0       zero                0.0142 
+ 57 Favorabil… Favo… nega…  4.37e-3  0       0       zero                0.0142 
+ 58 Favorabil… Favo… nega…  4.37e-3  0       0       zero                0.0142 
+ 59 Favorabil… Favo… nega…  4.37e-3  0       0       zero                0.0142 
+ 60 Favorabil… Favo… nega…  4.37e-3  0       0       zero                0.0142 
+ 61 Favorabil… Favo… nega…  4.37e-3  0       0       zero                0.0142 
+ 62 Favorabil… Favo… nega…  4.37e-3  0       0       zero                0.0142 
+ 63 Favorabil… Favo… nega…  4.37e-3  0       0       zero                0.0142 
+ 64 Favorabil… Favo… nega…  4.37e-3  0.0142  0       published           0.0142 
+ 65 Favorabil… Favo… nega…  4.37e-3  0.0142  0       published           0.0142 
+ 66 Favorabil… Favo… nega…  4.37e-3  0.0142  0       published           0.0142 
+ 67 Favorabil… Favo… nega…  4.37e-3  0.0142  0       published           0.0142 
+ 68 Favorabil… Favo… nega…  4.37e-3  0.0142  0       published           0.0142 
+ 69 Favorabil… Favo… nega…  4.37e-3  0.0142  0       published           0.0142 
+ 70 Favorabil… Favo… nega…  4.37e-3  0.0142  0       published           0.0142 
+ 71 Favorabil… Favo… nega…  4.37e-3  0.0142  0       published           0.0142 
+ 72 Favorabil… Favo… nega…  4.37e-3  0.0142  0       published           0.0142 
+ 73 Favorabil… Favo… nega…  4.37e-3  0.0443  0       meaningful          0.0142 
+ 74 Favorabil… Favo… nega…  4.37e-3  0.0443  0       meaningful          0.0142 
+ 75 Favorabil… Favo… nega…  4.37e-3  0.0443  0       meaningful          0.0142 
+ 76 Favorabil… Favo… nega…  4.37e-3  0.0443  0       meaningful          0.0142 
+ 77 Favorabil… Favo… nega…  4.37e-3  0.0443  0       meaningful          0.0142 
+ 78 Favorabil… Favo… nega…  4.37e-3  0.0443  0       meaningful          0.0142 
+ 79 Favorabil… Favo… nega…  4.37e-3  0.0443  0       meaningful          0.0142 
+ 80 Favorabil… Favo… nega…  4.37e-3  0.0443  0       meaningful          0.0142 
+ 81 Favorabil… Favo… nega…  4.37e-3  0.0443  0       meaningful          0.0142 
+ 82 Favorabil… Favo… inte…  1.03e-2 -0.00431 0       published          -0.00431
+ 83 Favorabil… Favo… inte…  1.03e-2 -0.00431 0       published          -0.00431
+ 84 Favorabil… Favo… inte…  1.03e-2 -0.00431 0       published          -0.00431
+ 85 Favorabil… Favo… inte…  1.03e-2 -0.00431 0       published          -0.00431
+ 86 Favorabil… Favo… inte…  1.03e-2 -0.00431 0       published          -0.00431
+ 87 Favorabil… Favo… inte…  1.03e-2 -0.00431 0       published          -0.00431
+ 88 Favorabil… Favo… inte…  1.03e-2 -0.00431 0       published          -0.00431
+ 89 Favorabil… Favo… inte…  1.03e-2 -0.00431 0       published          -0.00431
+ 90 Favorabil… Favo… inte…  1.03e-2 -0.00431 0       published          -0.00431
+ 91 Favorabil… Favo… inte…  1.03e-2  0       0       zero               -0.00431
+ 92 Favorabil… Favo… inte…  1.03e-2  0       0       zero               -0.00431
+ 93 Favorabil… Favo… inte…  1.03e-2  0       0       zero               -0.00431
+ 94 Favorabil… Favo… inte…  1.03e-2  0       0       zero               -0.00431
+ 95 Favorabil… Favo… inte…  1.03e-2  0       0       zero               -0.00431
+ 96 Favorabil… Favo… inte…  1.03e-2  0       0       zero               -0.00431
+ 97 Favorabil… Favo… inte…  1.03e-2  0       0       zero               -0.00431
+ 98 Favorabil… Favo… inte…  1.03e-2  0       0       zero               -0.00431
+ 99 Favorabil… Favo… inte…  1.03e-2  0       0       zero               -0.00431
+100 Favorabil… Favo… inte…  1.03e-2  0.0224  0       meaningful         -0.00431
+101 Favorabil… Favo… inte…  1.03e-2  0.0224  0       meaningful         -0.00431
+102 Favorabil… Favo… inte…  1.03e-2  0.0224  0       meaningful         -0.00431
+103 Favorabil… Favo… inte…  1.03e-2  0.0224  0       meaningful         -0.00431
+104 Favorabil… Favo… inte…  1.03e-2  0.0224  0       meaningful         -0.00431
+105 Favorabil… Favo… inte…  1.03e-2  0.0224  0       meaningful         -0.00431
+106 Favorabil… Favo… inte…  1.03e-2  0.0224  0       meaningful         -0.00431
+107 Favorabil… Favo… inte…  1.03e-2  0.0224  0       meaningful         -0.00431
+108 Favorabil… Favo… inte…  1.03e-2  0.0224  0       meaningful         -0.00431
+109 Vote Choi… Vote… posi… -1.13e-3  0       0       zero                0.0220 
+110 Vote Choi… Vote… posi… -1.13e-3  0       0       zero                0.0220 
+111 Vote Choi… Vote… posi… -1.13e-3  0       0       zero                0.0220 
+112 Vote Choi… Vote… posi… -1.13e-3  0       0       zero                0.0220 
+113 Vote Choi… Vote… posi… -1.13e-3  0       0       zero                0.0220 
+114 Vote Choi… Vote… posi… -1.13e-3  0       0       zero                0.0220 
+115 Vote Choi… Vote… posi… -1.13e-3  0       0       zero                0.0220 
+116 Vote Choi… Vote… posi… -1.13e-3  0       0       zero                0.0220 
+117 Vote Choi… Vote… posi… -1.13e-3  0       0       zero                0.0220 
+118 Vote Choi… Vote… posi… -1.13e-3  0       0.0175  zero                0.0220 
+119 Vote Choi… Vote… posi… -1.13e-3  0       0.0175  zero                0.0220 
+120 Vote Choi… Vote… posi… -1.13e-3  0       0.0175  zero                0.0220 
+121 Vote Choi… Vote… posi… -1.13e-3  0       0.0175  zero                0.0220 
+122 Vote Choi… Vote… posi… -1.13e-3  0       0.0175  zero                0.0220 
+123 Vote Choi… Vote… posi… -1.13e-3  0       0.0175  zero                0.0220 
+124 Vote Choi… Vote… posi… -1.13e-3  0       0.0175  zero                0.0220 
+125 Vote Choi… Vote… posi… -1.13e-3  0       0.0175  zero                0.0220 
+126 Vote Choi… Vote… posi… -1.13e-3  0       0.0175  zero                0.0220 
+127 Vote Choi… Vote… posi… -1.13e-3  0.0220  0       published           0.0220 
+128 Vote Choi… Vote… posi… -1.13e-3  0.0220  0       published           0.0220 
+129 Vote Choi… Vote… posi… -1.13e-3  0.0220  0       published           0.0220 
+130 Vote Choi… Vote… posi… -1.13e-3  0.0220  0       published           0.0220 
+131 Vote Choi… Vote… posi… -1.13e-3  0.0220  0       published           0.0220 
+132 Vote Choi… Vote… posi… -1.13e-3  0.0220  0       published           0.0220 
+133 Vote Choi… Vote… posi… -1.13e-3  0.0220  0       published           0.0220 
+134 Vote Choi… Vote… posi… -1.13e-3  0.0220  0       published           0.0220 
+135 Vote Choi… Vote… posi… -1.13e-3  0.0220  0       published           0.0220 
+136 Vote Choi… Vote… posi… -1.13e-3  0.0220  0.0175  published           0.0220 
+137 Vote Choi… Vote… posi… -1.13e-3  0.0220  0.0175  published           0.0220 
+138 Vote Choi… Vote… posi… -1.13e-3  0.0220  0.0175  published           0.0220 
+139 Vote Choi… Vote… posi… -1.13e-3  0.0220  0.0175  published           0.0220 
+140 Vote Choi… Vote… posi… -1.13e-3  0.0220  0.0175  published           0.0220 
+141 Vote Choi… Vote… posi… -1.13e-3  0.0220  0.0175  published           0.0220 
+142 Vote Choi… Vote… posi… -1.13e-3  0.0220  0.0175  published           0.0220 
+143 Vote Choi… Vote… posi… -1.13e-3  0.0220  0.0175  published           0.0220 
+144 Vote Choi… Vote… posi… -1.13e-3  0.0220  0.0175  published           0.0220 
+145 Vote Choi… Vote… posi… -1.13e-3  0.0429  0       meaningful          0.0220 
+146 Vote Choi… Vote… posi… -1.13e-3  0.0429  0       meaningful          0.0220 
+147 Vote Choi… Vote… posi… -1.13e-3  0.0429  0       meaningful          0.0220 
+148 Vote Choi… Vote… posi… -1.13e-3  0.0429  0       meaningful          0.0220 
+149 Vote Choi… Vote… posi… -1.13e-3  0.0429  0       meaningful          0.0220 
+150 Vote Choi… Vote… posi… -1.13e-3  0.0429  0       meaningful          0.0220 
+151 Vote Choi… Vote… posi… -1.13e-3  0.0429  0       meaningful          0.0220 
+152 Vote Choi… Vote… posi… -1.13e-3  0.0429  0       meaningful          0.0220 
+153 Vote Choi… Vote… posi… -1.13e-3  0.0429  0       meaningful          0.0220 
+154 Vote Choi… Vote… posi… -1.13e-3  0.0429  0.0175  meaningful          0.0220 
+155 Vote Choi… Vote… posi… -1.13e-3  0.0429  0.0175  meaningful          0.0220 
+156 Vote Choi… Vote… posi… -1.13e-3  0.0429  0.0175  meaningful          0.0220 
+157 Vote Choi… Vote… posi… -1.13e-3  0.0429  0.0175  meaningful          0.0220 
+158 Vote Choi… Vote… posi… -1.13e-3  0.0429  0.0175  meaningful          0.0220 
+159 Vote Choi… Vote… posi… -1.13e-3  0.0429  0.0175  meaningful          0.0220 
+160 Vote Choi… Vote… posi… -1.13e-3  0.0429  0.0175  meaningful          0.0220 
+161 Vote Choi… Vote… posi… -1.13e-3  0.0429  0.0175  meaningful          0.0220 
+162 Vote Choi… Vote… posi… -1.13e-3  0.0429  0.0175  meaningful          0.0220 
+163 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0       published          -0.00521
+164 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0       published          -0.00521
+165 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0       published          -0.00521
+166 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0       published          -0.00521
+167 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0       published          -0.00521
+168 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0       published          -0.00521
+169 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0       published          -0.00521
+170 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0       published          -0.00521
+171 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0       published          -0.00521
+172 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0.0178  published          -0.00521
+173 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0.0178  published          -0.00521
+174 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0.0178  published          -0.00521
+175 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0.0178  published          -0.00521
+176 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0.0178  published          -0.00521
+177 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0.0178  published          -0.00521
+178 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0.0178  published          -0.00521
+179 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0.0178  published          -0.00521
+180 Vote Choi… Vote… nega…  6.03e-3 -0.00521 0.0178  published          -0.00521
+181 Vote Choi… Vote… nega…  6.03e-3  0       0       zero               -0.00521
+182 Vote Choi… Vote… nega…  6.03e-3  0       0       zero               -0.00521
+183 Vote Choi… Vote… nega…  6.03e-3  0       0       zero               -0.00521
+184 Vote Choi… Vote… nega…  6.03e-3  0       0       zero               -0.00521
+185 Vote Choi… Vote… nega…  6.03e-3  0       0       zero               -0.00521
+186 Vote Choi… Vote… nega…  6.03e-3  0       0       zero               -0.00521
+187 Vote Choi… Vote… nega…  6.03e-3  0       0       zero               -0.00521
+188 Vote Choi… Vote… nega…  6.03e-3  0       0       zero               -0.00521
+189 Vote Choi… Vote… nega…  6.03e-3  0       0       zero               -0.00521
+190 Vote Choi… Vote… nega…  6.03e-3  0       0.0178  zero               -0.00521
+191 Vote Choi… Vote… nega…  6.03e-3  0       0.0178  zero               -0.00521
+192 Vote Choi… Vote… nega…  6.03e-3  0       0.0178  zero               -0.00521
+193 Vote Choi… Vote… nega…  6.03e-3  0       0.0178  zero               -0.00521
+194 Vote Choi… Vote… nega…  6.03e-3  0       0.0178  zero               -0.00521
+195 Vote Choi… Vote… nega…  6.03e-3  0       0.0178  zero               -0.00521
+196 Vote Choi… Vote… nega…  6.03e-3  0       0.0178  zero               -0.00521
+197 Vote Choi… Vote… nega…  6.03e-3  0       0.0178  zero               -0.00521
+198 Vote Choi… Vote… nega…  6.03e-3  0       0.0178  zero               -0.00521
+199 Vote Choi… Vote… nega…  6.03e-3  0.0569  0       meaningful         -0.00521
+200 Vote Choi… Vote… nega…  6.03e-3  0.0569  0       meaningful         -0.00521
+201 Vote Choi… Vote… nega…  6.03e-3  0.0569  0       meaningful         -0.00521
+202 Vote Choi… Vote… nega…  6.03e-3  0.0569  0       meaningful         -0.00521
+203 Vote Choi… Vote… nega…  6.03e-3  0.0569  0       meaningful         -0.00521
+204 Vote Choi… Vote… nega…  6.03e-3  0.0569  0       meaningful         -0.00521
+205 Vote Choi… Vote… nega…  6.03e-3  0.0569  0       meaningful         -0.00521
+206 Vote Choi… Vote… nega…  6.03e-3  0.0569  0       meaningful         -0.00521
+207 Vote Choi… Vote… nega…  6.03e-3  0.0569  0       meaningful         -0.00521
+208 Vote Choi… Vote… nega…  6.03e-3  0.0569  0.0178  meaningful         -0.00521
+209 Vote Choi… Vote… nega…  6.03e-3  0.0569  0.0178  meaningful         -0.00521
+210 Vote Choi… Vote… nega…  6.03e-3  0.0569  0.0178  meaningful         -0.00521
+211 Vote Choi… Vote… nega…  6.03e-3  0.0569  0.0178  meaningful         -0.00521
+212 Vote Choi… Vote… nega…  6.03e-3  0.0569  0.0178  meaningful         -0.00521
+213 Vote Choi… Vote… nega…  6.03e-3  0.0569  0.0178  meaningful         -0.00521
+214 Vote Choi… Vote… nega…  6.03e-3  0.0569  0.0178  meaningful         -0.00521
+215 Vote Choi… Vote… nega…  6.03e-3  0.0569  0.0178  meaningful         -0.00521
+216 Vote Choi… Vote… nega…  6.03e-3  0.0569  0.0178  meaningful         -0.00521
+217 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0       published          -0.0228 
+218 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0       published          -0.0228 
+219 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0       published          -0.0228 
+220 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0       published          -0.0228 
+221 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0       published          -0.0228 
+222 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0       published          -0.0228 
+223 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0       published          -0.0228 
+224 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0       published          -0.0228 
+225 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0       published          -0.0228 
+226 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0.0169  published          -0.0228 
+227 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0.0169  published          -0.0228 
+228 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0.0169  published          -0.0228 
+229 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0.0169  published          -0.0228 
+230 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0.0169  published          -0.0228 
+231 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0.0169  published          -0.0228 
+232 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0.0169  published          -0.0228 
+233 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0.0169  published          -0.0228 
+234 Vote Choi… Vote… inte…  8.97e-3 -0.0228  0.0169  published          -0.0228 
+235 Vote Choi… Vote… inte…  8.97e-3  0       0       zero               -0.0228 
+236 Vote Choi… Vote… inte…  8.97e-3  0       0       zero               -0.0228 
+237 Vote Choi… Vote… inte…  8.97e-3  0       0       zero               -0.0228 
+238 Vote Choi… Vote… inte…  8.97e-3  0       0       zero               -0.0228 
+239 Vote Choi… Vote… inte…  8.97e-3  0       0       zero               -0.0228 
+240 Vote Choi… Vote… inte…  8.97e-3  0       0       zero               -0.0228 
+241 Vote Choi… Vote… inte…  8.97e-3  0       0       zero               -0.0228 
+242 Vote Choi… Vote… inte…  8.97e-3  0       0       zero               -0.0228 
+243 Vote Choi… Vote… inte…  8.97e-3  0       0       zero               -0.0228 
+244 Vote Choi… Vote… inte…  8.97e-3  0       0.0169  zero               -0.0228 
+245 Vote Choi… Vote… inte…  8.97e-3  0       0.0169  zero               -0.0228 
+246 Vote Choi… Vote… inte…  8.97e-3  0       0.0169  zero               -0.0228 
+247 Vote Choi… Vote… inte…  8.97e-3  0       0.0169  zero               -0.0228 
+248 Vote Choi… Vote… inte…  8.97e-3  0       0.0169  zero               -0.0228 
+249 Vote Choi… Vote… inte…  8.97e-3  0       0.0169  zero               -0.0228 
+250 Vote Choi… Vote… inte…  8.97e-3  0       0.0169  zero               -0.0228 
+251 Vote Choi… Vote… inte…  8.97e-3  0       0.0169  zero               -0.0228 
+252 Vote Choi… Vote… inte…  8.97e-3  0       0.0169  zero               -0.0228 
+253 Vote Choi… Vote… inte…  8.97e-3  0.0207  0       meaningful         -0.0228 
+254 Vote Choi… Vote… inte…  8.97e-3  0.0207  0       meaningful         -0.0228 
+255 Vote Choi… Vote… inte…  8.97e-3  0.0207  0       meaningful         -0.0228 
+256 Vote Choi… Vote… inte…  8.97e-3  0.0207  0       meaningful         -0.0228 
+257 Vote Choi… Vote… inte…  8.97e-3  0.0207  0       meaningful         -0.0228 
+258 Vote Choi… Vote… inte…  8.97e-3  0.0207  0       meaningful         -0.0228 
+259 Vote Choi… Vote… inte…  8.97e-3  0.0207  0       meaningful         -0.0228 
+260 Vote Choi… Vote… inte…  8.97e-3  0.0207  0       meaningful         -0.0228 
+261 Vote Choi… Vote… inte…  8.97e-3  0.0207  0       meaningful         -0.0228 
+262 Vote Choi… Vote… inte…  8.97e-3  0.0207  0.0169  meaningful         -0.0228 
+263 Vote Choi… Vote… inte…  8.97e-3  0.0207  0.0169  meaningful         -0.0228 
+264 Vote Choi… Vote… inte…  8.97e-3  0.0207  0.0169  meaningful         -0.0228 
+265 Vote Choi… Vote… inte…  8.97e-3  0.0207  0.0169  meaningful         -0.0228 
+266 Vote Choi… Vote… inte…  8.97e-3  0.0207  0.0169  meaningful         -0.0228 
+267 Vote Choi… Vote… inte…  8.97e-3  0.0207  0.0169  meaningful         -0.0228 
+268 Vote Choi… Vote… inte…  8.97e-3  0.0207  0.0169  meaningful         -0.0228 
+269 Vote Choi… Vote… inte…  8.97e-3  0.0207  0.0169  meaningful         -0.0228 
+270 Vote Choi… Vote… inte…  8.97e-3  0.0207  0.0169  meaningful         -0.0228 
+271 Turnout I… Turn… posi… -1.66e-2  0       0       zero                0.0644 
+272 Turnout I… Turn… posi… -1.66e-2  0       0       zero                0.0644 
+273 Turnout I… Turn… posi… -1.66e-2  0       0       zero                0.0644 
+274 Turnout I… Turn… posi… -1.66e-2  0       0       zero                0.0644 
+275 Turnout I… Turn… posi… -1.66e-2  0       0       zero                0.0644 
+276 Turnout I… Turn… posi… -1.66e-2  0       0       zero                0.0644 
+277 Turnout I… Turn… posi… -1.66e-2  0       0       zero                0.0644 
+278 Turnout I… Turn… posi… -1.66e-2  0       0       zero                0.0644 
+279 Turnout I… Turn… posi… -1.66e-2  0       0       zero                0.0644 
+280 Turnout I… Turn… posi… -1.66e-2  0.0429  0       meaningful          0.0644 
+281 Turnout I… Turn… posi… -1.66e-2  0.0429  0       meaningful          0.0644 
+282 Turnout I… Turn… posi… -1.66e-2  0.0429  0       meaningful          0.0644 
+283 Turnout I… Turn… posi… -1.66e-2  0.0429  0       meaningful          0.0644 
+284 Turnout I… Turn… posi… -1.66e-2  0.0429  0       meaningful          0.0644 
+285 Turnout I… Turn… posi… -1.66e-2  0.0429  0       meaningful          0.0644 
+286 Turnout I… Turn… posi… -1.66e-2  0.0429  0       meaningful          0.0644 
+287 Turnout I… Turn… posi… -1.66e-2  0.0429  0       meaningful          0.0644 
+288 Turnout I… Turn… posi… -1.66e-2  0.0429  0       meaningful          0.0644 
+289 Turnout I… Turn… posi… -1.66e-2  0.0644  0       published           0.0644 
+290 Turnout I… Turn… posi… -1.66e-2  0.0644  0       published           0.0644 
+291 Turnout I… Turn… posi… -1.66e-2  0.0644  0       published           0.0644 
+292 Turnout I… Turn… posi… -1.66e-2  0.0644  0       published           0.0644 
+293 Turnout I… Turn… posi… -1.66e-2  0.0644  0       published           0.0644 
+294 Turnout I… Turn… posi… -1.66e-2  0.0644  0       published           0.0644 
+295 Turnout I… Turn… posi… -1.66e-2  0.0644  0       published           0.0644 
+296 Turnout I… Turn… posi… -1.66e-2  0.0644  0       published           0.0644 
+297 Turnout I… Turn… posi… -1.66e-2  0.0644  0       published           0.0644 
+298 Turnout I… Turn… nega…  4.31e-3 -0.0169  0       published          -0.0169 
+299 Turnout I… Turn… nega…  4.31e-3 -0.0169  0       published          -0.0169 
+300 Turnout I… Turn… nega…  4.31e-3 -0.0169  0       published          -0.0169 
+301 Turnout I… Turn… nega…  4.31e-3 -0.0169  0       published          -0.0169 
+302 Turnout I… Turn… nega…  4.31e-3 -0.0169  0       published          -0.0169 
+303 Turnout I… Turn… nega…  4.31e-3 -0.0169  0       published          -0.0169 
+304 Turnout I… Turn… nega…  4.31e-3 -0.0169  0       published          -0.0169 
+305 Turnout I… Turn… nega…  4.31e-3 -0.0169  0       published          -0.0169 
+306 Turnout I… Turn… nega…  4.31e-3 -0.0169  0       published          -0.0169 
+307 Turnout I… Turn… nega…  4.31e-3  0       0       zero               -0.0169 
+308 Turnout I… Turn… nega…  4.31e-3  0       0       zero               -0.0169 
+309 Turnout I… Turn… nega…  4.31e-3  0       0       zero               -0.0169 
+310 Turnout I… Turn… nega…  4.31e-3  0       0       zero               -0.0169 
+311 Turnout I… Turn… nega…  4.31e-3  0       0       zero               -0.0169 
+312 Turnout I… Turn… nega…  4.31e-3  0       0       zero               -0.0169 
+313 Turnout I… Turn… nega…  4.31e-3  0       0       zero               -0.0169 
+314 Turnout I… Turn… nega…  4.31e-3  0       0       zero               -0.0169 
+315 Turnout I… Turn… nega…  4.31e-3  0       0       zero               -0.0169 
+316 Turnout I… Turn… nega…  4.31e-3  0.0569  0       meaningful         -0.0169 
+317 Turnout I… Turn… nega…  4.31e-3  0.0569  0       meaningful         -0.0169 
+318 Turnout I… Turn… nega…  4.31e-3  0.0569  0       meaningful         -0.0169 
+319 Turnout I… Turn… nega…  4.31e-3  0.0569  0       meaningful         -0.0169 
+320 Turnout I… Turn… nega…  4.31e-3  0.0569  0       meaningful         -0.0169 
+321 Turnout I… Turn… nega…  4.31e-3  0.0569  0       meaningful         -0.0169 
+322 Turnout I… Turn… nega…  4.31e-3  0.0569  0       meaningful         -0.0169 
+323 Turnout I… Turn… nega…  4.31e-3  0.0569  0       meaningful         -0.0169 
+324 Turnout I… Turn… nega…  4.31e-3  0.0569  0       meaningful         -0.0169 
+325 Turnout I… Turn… inte… -9.34e-4 -0.00700 0       published          -0.00700
+326 Turnout I… Turn… inte… -9.34e-4 -0.00700 0       published          -0.00700
+327 Turnout I… Turn… inte… -9.34e-4 -0.00700 0       published          -0.00700
+328 Turnout I… Turn… inte… -9.34e-4 -0.00700 0       published          -0.00700
+329 Turnout I… Turn… inte… -9.34e-4 -0.00700 0       published          -0.00700
+330 Turnout I… Turn… inte… -9.34e-4 -0.00700 0       published          -0.00700
+331 Turnout I… Turn… inte… -9.34e-4 -0.00700 0       published          -0.00700
+332 Turnout I… Turn… inte… -9.34e-4 -0.00700 0       published          -0.00700
+333 Turnout I… Turn… inte… -9.34e-4 -0.00700 0       published          -0.00700
+334 Turnout I… Turn… inte… -9.34e-4  0       0       zero               -0.00700
+335 Turnout I… Turn… inte… -9.34e-4  0       0       zero               -0.00700
+336 Turnout I… Turn… inte… -9.34e-4  0       0       zero               -0.00700
+337 Turnout I… Turn… inte… -9.34e-4  0       0       zero               -0.00700
+338 Turnout I… Turn… inte… -9.34e-4  0       0       zero               -0.00700
+339 Turnout I… Turn… inte… -9.34e-4  0       0       zero               -0.00700
+340 Turnout I… Turn… inte… -9.34e-4  0       0       zero               -0.00700
+341 Turnout I… Turn… inte… -9.34e-4  0       0       zero               -0.00700
+342 Turnout I… Turn… inte… -9.34e-4  0       0       zero               -0.00700
+343 Turnout I… Turn… inte… -9.34e-4  0.0207  0       meaningful         -0.00700
+344 Turnout I… Turn… inte… -9.34e-4  0.0207  0       meaningful         -0.00700
+345 Turnout I… Turn… inte… -9.34e-4  0.0207  0       meaningful         -0.00700
+346 Turnout I… Turn… inte… -9.34e-4  0.0207  0       meaningful         -0.00700
+347 Turnout I… Turn… inte… -9.34e-4  0.0207  0       meaningful         -0.00700
+348 Turnout I… Turn… inte… -9.34e-4  0.0207  0       meaningful         -0.00700
+349 Turnout I… Turn… inte… -9.34e-4  0.0207  0       meaningful         -0.00700
+350 Turnout I… Turn… inte… -9.34e-4  0.0207  0       meaningful         -0.00700
+351 Turnout I… Turn… inte… -9.34e-4  0.0207  0       meaningful         -0.00700
+352 Target Is… Targ… posi…  1.00e-2 -0.0386  0       published          -0.0386 
+353 Target Is… Targ… posi…  1.00e-2 -0.0386  0       published          -0.0386 
+354 Target Is… Targ… posi…  1.00e-2 -0.0386  0       published          -0.0386 
+355 Target Is… Targ… posi…  1.00e-2 -0.0386  0       published          -0.0386 
+356 Target Is… Targ… posi…  1.00e-2 -0.0386  0       published          -0.0386 
+357 Target Is… Targ… posi…  1.00e-2 -0.0386  0       published          -0.0386 
+358 Target Is… Targ… posi…  1.00e-2 -0.0386  0       published          -0.0386 
+359 Target Is… Targ… posi…  1.00e-2 -0.0386  0       published          -0.0386 
+360 Target Is… Targ… posi…  1.00e-2 -0.0386  0       published          -0.0386 
+361 Target Is… Targ… posi…  1.00e-2 -0.0386  0.0196  published          -0.0386 
+362 Target Is… Targ… posi…  1.00e-2 -0.0386  0.0196  published          -0.0386 
+363 Target Is… Targ… posi…  1.00e-2 -0.0386  0.0196  published          -0.0386 
+364 Target Is… Targ… posi…  1.00e-2 -0.0386  0.0196  published          -0.0386 
+365 Target Is… Targ… posi…  1.00e-2 -0.0386  0.0196  published          -0.0386 
+366 Target Is… Targ… posi…  1.00e-2 -0.0386  0.0196  published          -0.0386 
+367 Target Is… Targ… posi…  1.00e-2 -0.0386  0.0196  published          -0.0386 
+368 Target Is… Targ… posi…  1.00e-2 -0.0386  0.0196  published          -0.0386 
+369 Target Is… Targ… posi…  1.00e-2 -0.0386  0.0196  published          -0.0386 
+370 Target Is… Targ… posi…  1.00e-2  0       0       zero               -0.0386 
+371 Target Is… Targ… posi…  1.00e-2  0       0       zero               -0.0386 
+372 Target Is… Targ… posi…  1.00e-2  0       0       zero               -0.0386 
+373 Target Is… Targ… posi…  1.00e-2  0       0       zero               -0.0386 
+374 Target Is… Targ… posi…  1.00e-2  0       0       zero               -0.0386 
+375 Target Is… Targ… posi…  1.00e-2  0       0       zero               -0.0386 
+376 Target Is… Targ… posi…  1.00e-2  0       0       zero               -0.0386 
+377 Target Is… Targ… posi…  1.00e-2  0       0       zero               -0.0386 
+378 Target Is… Targ… posi…  1.00e-2  0       0       zero               -0.0386 
+379 Target Is… Targ… posi…  1.00e-2  0       0.0196  zero               -0.0386 
+380 Target Is… Targ… posi…  1.00e-2  0       0.0196  zero               -0.0386 
+381 Target Is… Targ… posi…  1.00e-2  0       0.0196  zero               -0.0386 
+382 Target Is… Targ… posi…  1.00e-2  0       0.0196  zero               -0.0386 
+383 Target Is… Targ… posi…  1.00e-2  0       0.0196  zero               -0.0386 
+384 Target Is… Targ… posi…  1.00e-2  0       0.0196  zero               -0.0386 
+385 Target Is… Targ… posi…  1.00e-2  0       0.0196  zero               -0.0386 
+386 Target Is… Targ… posi…  1.00e-2  0       0.0196  zero               -0.0386 
+387 Target Is… Targ… posi…  1.00e-2  0       0.0196  zero               -0.0386 
+388 Target Is… Targ… posi…  1.00e-2  0.0496  0       meaningful         -0.0386 
+389 Target Is… Targ… posi…  1.00e-2  0.0496  0       meaningful         -0.0386 
+390 Target Is… Targ… posi…  1.00e-2  0.0496  0       meaningful         -0.0386 
+391 Target Is… Targ… posi…  1.00e-2  0.0496  0       meaningful         -0.0386 
+392 Target Is… Targ… posi…  1.00e-2  0.0496  0       meaningful         -0.0386 
+393 Target Is… Targ… posi…  1.00e-2  0.0496  0       meaningful         -0.0386 
+394 Target Is… Targ… posi…  1.00e-2  0.0496  0       meaningful         -0.0386 
+395 Target Is… Targ… posi…  1.00e-2  0.0496  0       meaningful         -0.0386 
+396 Target Is… Targ… posi…  1.00e-2  0.0496  0       meaningful         -0.0386 
+397 Target Is… Targ… posi…  1.00e-2  0.0496  0.0196  meaningful         -0.0386 
+398 Target Is… Targ… posi…  1.00e-2  0.0496  0.0196  meaningful         -0.0386 
+399 Target Is… Targ… posi…  1.00e-2  0.0496  0.0196  meaningful         -0.0386 
+400 Target Is… Targ… posi…  1.00e-2  0.0496  0.0196  meaningful         -0.0386 
+401 Target Is… Targ… posi…  1.00e-2  0.0496  0.0196  meaningful         -0.0386 
+402 Target Is… Targ… posi…  1.00e-2  0.0496  0.0196  meaningful         -0.0386 
+403 Target Is… Targ… posi…  1.00e-2  0.0496  0.0196  meaningful         -0.0386 
+404 Target Is… Targ… posi…  1.00e-2  0.0496  0.0196  meaningful         -0.0386 
+405 Target Is… Targ… posi…  1.00e-2  0.0496  0.0196  meaningful         -0.0386 
+406 Target Is… Targ… nega… -2.01e-2  0       0       zero                0.0523 
+407 Target Is… Targ… nega… -2.01e-2  0       0       zero                0.0523 
+408 Target Is… Targ… nega… -2.01e-2  0       0       zero                0.0523 
+409 Target Is… Targ… nega… -2.01e-2  0       0       zero                0.0523 
+410 Target Is… Targ… nega… -2.01e-2  0       0       zero                0.0523 
+411 Target Is… Targ… nega… -2.01e-2  0       0       zero                0.0523 
+412 Target Is… Targ… nega… -2.01e-2  0       0       zero                0.0523 
+413 Target Is… Targ… nega… -2.01e-2  0       0       zero                0.0523 
+414 Target Is… Targ… nega… -2.01e-2  0       0       zero                0.0523 
+415 Target Is… Targ… nega… -2.01e-2  0       0.0203  zero                0.0523 
+416 Target Is… Targ… nega… -2.01e-2  0       0.0203  zero                0.0523 
+417 Target Is… Targ… nega… -2.01e-2  0       0.0203  zero                0.0523 
+418 Target Is… Targ… nega… -2.01e-2  0       0.0203  zero                0.0523 
+419 Target Is… Targ… nega… -2.01e-2  0       0.0203  zero                0.0523 
+420 Target Is… Targ… nega… -2.01e-2  0       0.0203  zero                0.0523 
+421 Target Is… Targ… nega… -2.01e-2  0       0.0203  zero                0.0523 
+422 Target Is… Targ… nega… -2.01e-2  0       0.0203  zero                0.0523 
+423 Target Is… Targ… nega… -2.01e-2  0       0.0203  zero                0.0523 
+424 Target Is… Targ… nega… -2.01e-2  0.0523  0       published           0.0523 
+425 Target Is… Targ… nega… -2.01e-2  0.0523  0       published           0.0523 
+426 Target Is… Targ… nega… -2.01e-2  0.0523  0       published           0.0523 
+427 Target Is… Targ… nega… -2.01e-2  0.0523  0       published           0.0523 
+428 Target Is… Targ… nega… -2.01e-2  0.0523  0       published           0.0523 
+429 Target Is… Targ… nega… -2.01e-2  0.0523  0       published           0.0523 
+430 Target Is… Targ… nega… -2.01e-2  0.0523  0       published           0.0523 
+431 Target Is… Targ… nega… -2.01e-2  0.0523  0       published           0.0523 
+432 Target Is… Targ… nega… -2.01e-2  0.0523  0       published           0.0523 
+433 Target Is… Targ… nega… -2.01e-2  0.0523  0.0203  published           0.0523 
+434 Target Is… Targ… nega… -2.01e-2  0.0523  0.0203  published           0.0523 
+435 Target Is… Targ… nega… -2.01e-2  0.0523  0.0203  published           0.0523 
+436 Target Is… Targ… nega… -2.01e-2  0.0523  0.0203  published           0.0523 
+437 Target Is… Targ… nega… -2.01e-2  0.0523  0.0203  published           0.0523 
+438 Target Is… Targ… nega… -2.01e-2  0.0523  0.0203  published           0.0523 
+439 Target Is… Targ… nega… -2.01e-2  0.0523  0.0203  published           0.0523 
+440 Target Is… Targ… nega… -2.01e-2  0.0523  0.0203  published           0.0523 
+441 Target Is… Targ… nega… -2.01e-2  0.0523  0.0203  published           0.0523 
+442 Target Is… Targ… nega… -2.01e-2  0.0599  0       meaningful          0.0523 
+443 Target Is… Targ… nega… -2.01e-2  0.0599  0       meaningful          0.0523 
+444 Target Is… Targ… nega… -2.01e-2  0.0599  0       meaningful          0.0523 
+445 Target Is… Targ… nega… -2.01e-2  0.0599  0       meaningful          0.0523 
+446 Target Is… Targ… nega… -2.01e-2  0.0599  0       meaningful          0.0523 
+447 Target Is… Targ… nega… -2.01e-2  0.0599  0       meaningful          0.0523 
+448 Target Is… Targ… nega… -2.01e-2  0.0599  0       meaningful          0.0523 
+449 Target Is… Targ… nega… -2.01e-2  0.0599  0       meaningful          0.0523 
+450 Target Is… Targ… nega… -2.01e-2  0.0599  0       meaningful          0.0523 
+451 Target Is… Targ… nega… -2.01e-2  0.0599  0.0203  meaningful          0.0523 
+452 Target Is… Targ… nega… -2.01e-2  0.0599  0.0203  meaningful          0.0523 
+453 Target Is… Targ… nega… -2.01e-2  0.0599  0.0203  meaningful          0.0523 
+454 Target Is… Targ… nega… -2.01e-2  0.0599  0.0203  meaningful          0.0523 
+455 Target Is… Targ… nega… -2.01e-2  0.0599  0.0203  meaningful          0.0523 
+456 Target Is… Targ… nega… -2.01e-2  0.0599  0.0203  meaningful          0.0523 
+457 Target Is… Targ… nega… -2.01e-2  0.0599  0.0203  meaningful          0.0523 
+458 Target Is… Targ… nega… -2.01e-2  0.0599  0.0203  meaningful          0.0523 
+459 Target Is… Targ… nega… -2.01e-2  0.0599  0.0203  meaningful          0.0523 
+460 Target Is… Targ… inte…  7.74e-5  0       0       zero                0.00893
+461 Target Is… Targ… inte…  7.74e-5  0       0       zero                0.00893
+462 Target Is… Targ… inte…  7.74e-5  0       0       zero                0.00893
+463 Target Is… Targ… inte…  7.74e-5  0       0       zero                0.00893
+464 Target Is… Targ… inte…  7.74e-5  0       0       zero                0.00893
+465 Target Is… Targ… inte…  7.74e-5  0       0       zero                0.00893
+466 Target Is… Targ… inte…  7.74e-5  0       0       zero                0.00893
+467 Target Is… Targ… inte…  7.74e-5  0       0       zero                0.00893
+468 Target Is… Targ… inte…  7.74e-5  0       0       zero                0.00893
+469 Target Is… Targ… inte…  7.74e-5  0       0.0225  zero                0.00893
+470 Target Is… Targ… inte…  7.74e-5  0       0.0225  zero                0.00893
+471 Target Is… Targ… inte…  7.74e-5  0       0.0225  zero                0.00893
+472 Target Is… Targ… inte…  7.74e-5  0       0.0225  zero                0.00893
+473 Target Is… Targ… inte…  7.74e-5  0       0.0225  zero                0.00893
+474 Target Is… Targ… inte…  7.74e-5  0       0.0225  zero                0.00893
+475 Target Is… Targ… inte…  7.74e-5  0       0.0225  zero                0.00893
+476 Target Is… Targ… inte…  7.74e-5  0       0.0225  zero                0.00893
+477 Target Is… Targ… inte…  7.74e-5  0       0.0225  zero                0.00893
+478 Target Is… Targ… inte…  7.74e-5  0.00893 0       published           0.00893
+479 Target Is… Targ… inte…  7.74e-5  0.00893 0       published           0.00893
+480 Target Is… Targ… inte…  7.74e-5  0.00893 0       published           0.00893
+481 Target Is… Targ… inte…  7.74e-5  0.00893 0       published           0.00893
+482 Target Is… Targ… inte…  7.74e-5  0.00893 0       published           0.00893
+483 Target Is… Targ… inte…  7.74e-5  0.00893 0       published           0.00893
+484 Target Is… Targ… inte…  7.74e-5  0.00893 0       published           0.00893
+485 Target Is… Targ… inte…  7.74e-5  0.00893 0       published           0.00893
+486 Target Is… Targ… inte…  7.74e-5  0.00893 0       published           0.00893
+487 Target Is… Targ… inte…  7.74e-5  0.00893 0.0225  published           0.00893
+488 Target Is… Targ… inte…  7.74e-5  0.00893 0.0225  published           0.00893
+489 Target Is… Targ… inte…  7.74e-5  0.00893 0.0225  published           0.00893
+490 Target Is… Targ… inte…  7.74e-5  0.00893 0.0225  published           0.00893
+491 Target Is… Targ… inte…  7.74e-5  0.00893 0.0225  published           0.00893
+492 Target Is… Targ… inte…  7.74e-5  0.00893 0.0225  published           0.00893
+493 Target Is… Targ… inte…  7.74e-5  0.00893 0.0225  published           0.00893
+494 Target Is… Targ… inte…  7.74e-5  0.00893 0.0225  published           0.00893
+495 Target Is… Targ… inte…  7.74e-5  0.00893 0.0225  published           0.00893
+496 Target Is… Targ… inte…  7.74e-5  0.0220  0       meaningful          0.00893
+497 Target Is… Targ… inte…  7.74e-5  0.0220  0       meaningful          0.00893
+498 Target Is… Targ… inte…  7.74e-5  0.0220  0       meaningful          0.00893
+499 Target Is… Targ… inte…  7.74e-5  0.0220  0       meaningful          0.00893
+500 Target Is… Targ… inte…  7.74e-5  0.0220  0       meaningful          0.00893
+501 Target Is… Targ… inte…  7.74e-5  0.0220  0       meaningful          0.00893
+502 Target Is… Targ… inte…  7.74e-5  0.0220  0       meaningful          0.00893
+503 Target Is… Targ… inte…  7.74e-5  0.0220  0       meaningful          0.00893
+504 Target Is… Targ… inte…  7.74e-5  0.0220  0       meaningful          0.00893
+505 Target Is… Targ… inte…  7.74e-5  0.0220  0.0225  meaningful          0.00893
+506 Target Is… Targ… inte…  7.74e-5  0.0220  0.0225  meaningful          0.00893
+507 Target Is… Targ… inte…  7.74e-5  0.0220  0.0225  meaningful          0.00893
+508 Target Is… Targ… inte…  7.74e-5  0.0220  0.0225  meaningful          0.00893
+509 Target Is… Targ… inte…  7.74e-5  0.0220  0.0225  meaningful          0.00893
+510 Target Is… Targ… inte…  7.74e-5  0.0220  0.0225  meaningful          0.00893
+511 Target Is… Targ… inte…  7.74e-5  0.0220  0.0225  meaningful          0.00893
+512 Target Is… Targ… inte…  7.74e-5  0.0220  0.0225  meaningful          0.00893
+513 Target Is… Targ… inte…  7.74e-5  0.0220  0.0225  meaningful          0.00893
+# ℹ 12 more variables: published_tau <dbl>, meaningful_slope <dbl>,
+#   estimator <chr>, inquiry <chr>, mean_estimand <dbl>, mean_estimate <dbl>,
+#   bias <dbl>, sd_estimate <dbl>, rmse <dbl>, power <dbl>, coverage <dbl>,
+#   sims <dbl>
+00:13:17 curve: Favorability | positive_index done
+00:20:21 curve: Favorability | negative_index done
+00:27:24 curve: Favorability | intended done
+00:29:05 curve: Vote Choice | positive_index done
+00:30:43 curve: Vote Choice | negative_index done
+00:32:26 curve: Vote Choice | intended done
+01:06:33 variations: Favorability | positive_index done
+01:43:49 variations: Favorability | negative_index done
+02:20:33 variations: Favorability | intended done
+02:25:48 variations: Vote Choice | positive_index done
+02:31:00 variations: Vote Choice | negative_index done
+02:36:13 variations: Vote Choice | intended done

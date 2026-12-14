@@ -1,0 +1,196 @@
+design,inquiry,estimator,estimand,mean_estimate,q025,q975
+Sharp null,original_welfare_good,original_welfare_good DIM,0,-3.3155661918176835e-4,-0.10084193022639582,0.09689670278636822
+Sharp null,original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,0.004318570232038731,-0.25792914367035524,0.23089267481764386
+Sharp null,original_medicaid_good,original_medicaid_good DIM,0,0.0010960365615556523,-0.04229245805920229,0.04811024878950969
+Sharp null,replication_welfare_good,replication_welfare_good DIM,0,-1.4735513231556841e-5,-0.05500124349553574,0.05665844667554249
+Sharp null,replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,0.0015408855079901858,-0.15904806470582766,0.13255708515677683
+Sharp null,replication_medicaid_good,replication_medicaid_good DIM,0,9.010463855760757e-4,-0.031367190658039654,0.029165466947546733
+Sharp null,diff_welfare_good,diff_welfare_good DIM,0,3.16821105953016e-4,-0.11200220227126628,0.11899627333634538
+Sharp null,diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,-0.002777684724041783,-0.2719210731048167,0.2952324960043113
+Sharp null,diff_medicaid_good,diff_medicaid_good DIM,0,-1.9499017597969122e-4,-0.05398394526116952,0.05255136604209257
+Sharp null,original_welfare_good,original_welfare_good Lin,0,-7.749446036960688e-4,-0.09745306568235501,0.08994513644665525
+Sharp null,original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,0.002740052334045335,-0.23658734312848517,0.2324544423681607
+Sharp null,original_medicaid_good,original_medicaid_good Lin,0,0.001050610127337864,-0.04284278298263941,0.046325515829634636
+Sharp null,replication_welfare_good,replication_welfare_good Lin,0,2.3526207756592186e-4,-0.05638070130903906,0.05466323972658822
+Sharp null,replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,0.0022491357630885014,-0.14263244736683048,0.12213805368798919
+Sharp null,replication_medicaid_good,replication_medicaid_good Lin,0,9.960240532054174e-4,-0.029707035766380965,0.028088948809266663
+"Constant, observed DIM",original_welfare_good,original_welfare_good DIM,-0.593376264949402,-0.5904898133765543,-0.6711165400155283,-0.5174935245068467
+"Constant, observed DIM",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,-0.2412523020257828,-0.2406858445967574,-0.4791527171363057,0.025224236679353567
+"Constant, observed DIM",original_medicaid_good,original_medicaid_good DIM,-0.001845018450184513,5.28742335864258e-6,-0.040637915457181165,0.042107178354367183
+"Constant, observed DIM",replication_welfare_good,replication_welfare_good DIM,-0.45734597156398077,-0.45824187613846706,-0.5049151152572005,-0.4161533905940564
+"Constant, observed DIM",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,-0.12364498644986446,-0.12525136045275378,-0.2476962525435873,0.01987633002111456
+"Constant, observed DIM",replication_medicaid_good,replication_medicaid_good DIM,-0.017293997965411943,-0.01789687884282826,-0.04386159915155188,0.008937754031408292
+"Constant, observed DIM",diff_welfare_good,diff_welfare_good DIM,0.13603029338542122,0.13224793723809025,0.05012394988314041,0.2245475088918344
+"Constant, observed DIM",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0.11760731557591833,0.11543448414400823,-0.1827467602088079,0.3778638799720049
+"Constant, observed DIM",diff_medicaid_good,diff_medicaid_good DIM,-0.01544897951522743,-0.01790216626618709,-0.06945926613064904,0.030947995251171263
+"Constant, observed DIM",original_welfare_good,original_welfare_good Lin,-0.593376264949402,-0.5915556675117293,-0.6693636878173388,-0.5237585064474087
+"Constant, observed DIM",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,-0.2412523020257828,-0.2439802542137769,-0.46967954952865987,0.009198408011308393
+"Constant, observed DIM",original_medicaid_good,original_medicaid_good Lin,-0.001845018450184513,-4.7894947879917413e-4,-0.039977150348404406,0.0421848649114475
+"Constant, observed DIM",replication_welfare_good,replication_welfare_good Lin,-0.45734597156398077,-0.4577916762805157,-0.5096340882295486,-0.4173560841517707
+"Constant, observed DIM",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,-0.12364498644986446,-0.12370842272715454,-0.2485207360193093,0.008066443256428298
+"Constant, observed DIM",replication_medicaid_good,replication_medicaid_good Lin,-0.017293997965411943,-0.017741491619429506,-0.04322341411803883,0.00619556113582123
+"Copula OLS, rho = 0",original_welfare_good,original_welfare_good DIM,-0.5998160073597054,-0.6021884880946707,-0.6690204880196506,-0.5366540013022193
+"Copula OLS, rho = 0",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,-0.23020257826887797,-0.23754759473645118,-0.42682476323278734,-0.06141740382814899
+"Copula OLS, rho = 0",original_medicaid_good,original_medicaid_good DIM,0.0018450184501843131,0.0017126591679678521,-0.03105668482432094,0.03815789145148092
+"Copula OLS, rho = 0",replication_welfare_good,replication_welfare_good DIM,-0.44786729857819907,-0.4479527812470935,-0.486654711626892,-0.4064517271800675
+"Copula OLS, rho = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,-0.1239837398373976,-0.12872125520511551,-0.23866520836727106,-0.025129042595902408
+"Copula OLS, rho = 0",replication_medicaid_good,replication_medicaid_good DIM,-0.016954899966090304,-0.0168033548747474,-0.03673653684201798,0.00393508952329063
+"Copula OLS, rho = 0",diff_welfare_good,diff_welfare_good DIM,0.15194870878150635,0.15423570684757815,0.07383728533328363,0.23357638581681242
+"Copula OLS, rho = 0",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0.10621883843148036,0.10882633953134499,-0.11812467292555079,0.3437048005866895
+"Copula OLS, rho = 0",diff_medicaid_good,diff_medicaid_good DIM,-0.018799918416274618,-0.01851601404271508,-0.06159839572482347,0.02549183061740798
+"Copula OLS, rho = 0",original_welfare_good,original_welfare_good Lin,-0.5998160073597054,-0.602092448761698,-0.6569659808980177,-0.5399194875419093
+"Copula OLS, rho = 0",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,-0.23020257826887797,-0.23664731889671203,-0.3953010124009244,-0.07907077482209729
+"Copula OLS, rho = 0",original_medicaid_good,original_medicaid_good Lin,0.0018450184501843131,0.0017802483278658032,-0.029809629386800925,0.037043273797413276
+"Copula OLS, rho = 0",replication_welfare_good,replication_welfare_good Lin,-0.44786729857819907,-0.4472830138589246,-0.482650673327771,-0.41349808866494153
+"Copula OLS, rho = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,-0.1239837398373976,-0.12643892686546304,-0.22221969394515984,-0.039822929450234454
+"Copula OLS, rho = 0",replication_medicaid_good,replication_medicaid_good Lin,-0.016954899966090304,-0.016557057572130354,-0.03601774717149071,0.002119150773559179
+"Copula OLS, rho = 1",original_welfare_good,original_welfare_good DIM,-0.5906163753449863,-0.5899494573695032,-0.6769463791644856,-0.49700033457972326
+"Copula OLS, rho = 1",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,-0.2615101289134439,-0.2600660177383727,-0.5062274113249347,-0.01607787960190115
+"Copula OLS, rho = 1",original_medicaid_good,original_medicaid_good DIM,-0.0036900369003690183,-0.004263859678876296,-0.05202377593848377,0.043313084222920364
+"Copula OLS, rho = 1",replication_welfare_good,replication_welfare_good DIM,-0.44041976980365605,-0.44075526010308635,-0.48623552486471977,-0.394313011109904
+"Copula OLS, rho = 1",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,-0.09823848238482381,-0.09421630357064367,-0.2311383412949249,0.04972879120818233
+"Copula OLS, rho = 1",replication_medicaid_good,replication_medicaid_good DIM,-0.025093251949813253,-0.02459312566713135,-0.05151890361658691,0.002395804004703945
+"Copula OLS, rho = 1",diff_welfare_good,diff_welfare_good DIM,0.1501966055413303,0.14919419726641978,0.04907849143347365,0.2507888197957122
+"Copula OLS, rho = 1",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0.16327164652862008,0.16584971416773384,-0.09371068261241616,0.45995430166532264
+"Copula OLS, rho = 1",diff_medicaid_good,diff_medicaid_good DIM,-0.021403215049444233,-0.02032926598825512,-0.07383474728635867,0.03636003328657517
+"Copula OLS, rho = 1",original_welfare_good,original_welfare_good Lin,-0.5906163753449863,-0.5909466010727299,-0.6748240735511282,-0.5118382806637795
+"Copula OLS, rho = 1",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,-0.2615101289134439,-0.2629536299010917,-0.5012843337980315,-0.04365276372639665
+"Copula OLS, rho = 1",original_medicaid_good,original_medicaid_good Lin,-0.0036900369003690183,-0.0045110461013939274,-0.050357775109523516,0.041059149914443746
+"Copula OLS, rho = 1",replication_welfare_good,replication_welfare_good Lin,-0.44041976980365605,-0.44125026222088143,-0.48904283424592615,-0.3972636788354438
+"Copula OLS, rho = 1",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,-0.09823848238482381,-0.09577149124767025,-0.21116388674429395,0.035503467231181786
+"Copula OLS, rho = 1",replication_medicaid_good,replication_medicaid_good Lin,-0.025093251949813253,-0.024807254211534995,-0.05111121709073747,2.7754684623732754e-4
+"Forest, rho = 0",original_welfare_good,original_welfare_good DIM,-0.5814167433302669,-0.5814767572265407,-0.6454019503364431,-0.5142512803967176
+"Forest, rho = 0",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,-0.24585635359116048,-0.24449356935562205,-0.4358740035763113,-0.06596003510735082
+"Forest, rho = 0",original_medicaid_good,original_medicaid_good DIM,-0.00553505535055364,-0.0066286518358427545,-0.03868037410286043,0.02987142640714152
+"Forest, rho = 0",replication_welfare_good,replication_welfare_good DIM,-0.45294515910629585,-0.4526679217526106,-0.49054132298845166,-0.41948706747185427
+"Forest, rho = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,-0.04742547425474261,-0.04388451210617532,-0.1571355596013393,0.0700631913204629
+"Forest, rho = 0",replication_medicaid_good,replication_medicaid_good DIM,-0.027466937945066185,-0.027416698069715785,-0.047747694817933194,-0.008235309836856868
+"Forest, rho = 0",diff_welfare_good,diff_welfare_good DIM,0.1284715842239711,0.12880883547392943,0.051064431815448785,0.20492029382482313
+"Forest, rho = 0",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0.19843087933641787,0.20060905724945752,-0.0017282258806325754,0.4221411848371467
+"Forest, rho = 0",diff_medicaid_good,diff_medicaid_good DIM,-0.021931882594512547,-0.020788046233873286,-0.05671002685543531,0.0170959399698106
+"Forest, rho = 0",original_welfare_good,original_welfare_good Lin,-0.5814167433302669,-0.5823554715731527,-0.6424160465404173,-0.5221956029211648
+"Forest, rho = 0",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,-0.24585635359116048,-0.2469370878043799,-0.4108353740247815,-0.08415588026365861
+"Forest, rho = 0",original_medicaid_good,original_medicaid_good Lin,-0.00553505535055364,-0.0068786061857023075,-0.03936352760688988,0.026874249860405795
+"Forest, rho = 0",replication_welfare_good,replication_welfare_good Lin,-0.45294515910629585,-0.45252244321030116,-0.48801679669273895,-0.41850978118914683
+"Forest, rho = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,-0.04742547425474261,-0.043431466191880715,-0.13853356667194203,0.054872783903505945
+"Forest, rho = 0",replication_medicaid_good,replication_medicaid_good Lin,-0.027466937945066185,-0.02733719431702763,-0.0479474619773913,-0.00997988008942187
+"Forest, rho = 1",original_welfare_good,original_welfare_good DIM,-0.5988960441582335,-0.5980761794565145,-0.68531699065089,-0.5079484756682193
+"Forest, rho = 1",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,-0.23480662983425427,-0.23621655287761975,-0.48172644670555415,-0.009506089283198516
+"Forest, rho = 1",original_medicaid_good,original_medicaid_good DIM,0.006457564575645707,0.004826308618199997,-0.042234145126402195,0.04875295995618395
+"Forest, rho = 1",replication_welfare_good,replication_welfare_good DIM,-0.4536222071767092,-0.4530627610904354,-0.5035222394208544,-0.4034383509437256
+"Forest, rho = 1",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,-0.12296747967479703,-0.1248341383924307,-0.2624479024995007,0.014076012996245935
+"Forest, rho = 1",replication_medicaid_good,replication_medicaid_good DIM,-0.01695489996609031,-0.016675254112671737,-0.041994562014620984,0.009078577635308248
+"Forest, rho = 1",diff_welfare_good,diff_welfare_good DIM,0.1452738369815243,0.14501341836608217,0.031902674325662184,0.24779645608832046
+"Forest, rho = 1",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0.11183915015945724,0.11138241448519656,-0.18372468333240638,0.4024735089597865
+"Forest, rho = 1",diff_medicaid_good,diff_medicaid_good DIM,-0.023412464541736018,-0.021501562730871948,-0.07414533752559814,0.03247648561784347
+"Forest, rho = 1",original_welfare_good,original_welfare_good Lin,-0.5988960441582335,-0.5976488569665053,-0.6749383802834428,-0.5122105735892392
+"Forest, rho = 1",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,-0.23480662983425427,-0.23408602350144778,-0.4837691278992995,-0.0043593557507549075
+"Forest, rho = 1",original_medicaid_good,original_medicaid_good Lin,0.006457564575645707,0.005049211489924555,-0.04089238420416515,0.04658564909551228
+"Forest, rho = 1",replication_welfare_good,replication_welfare_good Lin,-0.4536222071767092,-0.45269401100731615,-0.49985542998808624,-0.40879084011140954
+"Forest, rho = 1",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,-0.12296747967479703,-0.12364386752037484,-0.260224643331821,1.882288000699424e-4
+"Forest, rho = 1",replication_medicaid_good,replication_medicaid_good Lin,-0.01695489996609031,-0.016541681838658992,-0.041717518619405494,0.009562705960672645
+"Ex ante, effect = 0, slope = 0",original_welfare_good,original_welfare_good DIM,0,-7.814229146586106e-5,-0.09753200154520009,0.09082606664572473
+"Ex ante, effect = 0, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,0.004163309669610068,-0.2417080621916991,0.2527262101186174
+"Ex ante, effect = 0, slope = 0",original_medicaid_good,original_medicaid_good DIM,0,-3.140753014885493e-4,-0.04944487617735008,0.04239321547248963
+"Ex ante, effect = 0, slope = 0",replication_welfare_good,replication_welfare_good DIM,0,-3.3138958031325834e-5,-0.05226407316326621,0.04234360769536245
+"Ex ante, effect = 0, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,-0.0013096086790864905,-0.15037515232822646,0.14676727571652554
+"Ex ante, effect = 0, slope = 0",replication_medicaid_good,replication_medicaid_good DIM,0,4.3104616791653726e-4,-0.028634678592792902,0.028584516325662775
+"Ex ante, effect = 0, slope = 0",diff_welfare_good,diff_welfare_good DIM,0,4.500333343581221e-5,-0.10967513481964147,0.10939698827530123
+"Ex ante, effect = 0, slope = 0",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,-0.005472918348690773,-0.3039236396233074,0.300565677604117
+"Ex ante, effect = 0, slope = 0",diff_medicaid_good,diff_medicaid_good DIM,0,7.451214694049462e-4,-0.051964586710178666,0.05515704990711477
+"Ex ante, effect = 0, slope = 0",original_welfare_good,original_welfare_good Lin,0,4.073571306868944e-4,-0.09165496267110607,0.08708935332742476
+"Ex ante, effect = 0, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,0.004705439780892651,-0.2168493845574623,0.2356310623478141
+"Ex ante, effect = 0, slope = 0",original_medicaid_good,original_medicaid_good Lin,0,-2.714360457997934e-4,-0.04685385995734336,0.042246705538799924
+"Ex ante, effect = 0, slope = 0",replication_welfare_good,replication_welfare_good Lin,0,4.817839994241787e-6,-0.05197466060117377,0.043964596756407334
+"Ex ante, effect = 0, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,-0.001558674723300971,-0.13543659638785707,0.12978408080504225
+"Ex ante, effect = 0, slope = 0",replication_medicaid_good,replication_medicaid_good Lin,0,3.065240318250246e-4,-0.027542212596336112,0.026703314170644622
+"Ex ante, effect = 0.1, slope = 0",original_welfare_good,original_welfare_good DIM,-0.06991720331186764,-0.07170937527330394,-0.14756587613831884,0.010009964170885583
+"Ex ante, effect = 0.1, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,0.005512851409306698,-0.22533846365873034,0.25024502065136695
+"Ex ante, effect = 0.1, slope = 0",original_medicaid_good,original_medicaid_good DIM,0,3.878828597945941e-4,-0.046347128074749486,0.0475221697069589
+"Ex ante, effect = 0.1, slope = 0",replication_welfare_good,replication_welfare_good DIM,-0.06939742721733257,-0.06864328658197298,-0.11545771795465642,-0.022072382404603817
+"Ex ante, effect = 0.1, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,-0.0048984959654736855,-0.14457648533297535,0.13489657649878273
+"Ex ante, effect = 0.1, slope = 0",replication_medicaid_good,replication_medicaid_good DIM,0,-8.914413463184463e-4,-0.023781599792047456,0.026632501269583525
+"Ex ante, effect = 0.1, slope = 0",diff_welfare_good,diff_welfare_good DIM,5.197760945350738e-4,0.0030660886913329204,-0.100469909946375,0.09963200007290372
+"Ex ante, effect = 0.1, slope = 0",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,-0.0104113473747855,-0.2879874514108163,0.28151264125054565
+"Ex ante, effect = 0.1, slope = 0",diff_medicaid_good,diff_medicaid_good DIM,0,-0.0012793242061132021,-0.05791543180800476,0.05421838882600315
+"Ex ante, effect = 0.1, slope = 0",original_welfare_good,original_welfare_good Lin,-0.06991720331186764,-0.0715996144263443,-0.146818188052722,0.00128696884842187
+"Ex ante, effect = 0.1, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,0.006390125403202747,-0.2140771300542553,0.2252747455508931
+"Ex ante, effect = 0.1, slope = 0",original_medicaid_good,original_medicaid_good Lin,0,3.889412128276578e-4,-0.04790282033600138,0.045688838060648745
+"Ex ante, effect = 0.1, slope = 0",replication_welfare_good,replication_welfare_good Lin,-0.06939742721733257,-0.06856328912188953,-0.11698662911219154,-0.021128019443563704
+"Ex ante, effect = 0.1, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,-0.004081700308677439,-0.13159670581913271,0.11401610836501616
+"Ex ante, effect = 0.1, slope = 0",replication_medicaid_good,replication_medicaid_good Lin,0,-6.088503445319636e-4,-0.024087798335741838,0.02487298381727846
+"Ex ante, effect = 0.2, slope = 0",original_welfare_good,original_welfare_good DIM,-0.13799448022079108,-0.1376933951002434,-0.23079793257980075,-0.05232845185122441
+"Ex ante, effect = 0.2, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,0.0064054783776597195,-0.25332008018768326,0.2620097462898196
+"Ex ante, effect = 0.2, slope = 0",original_medicaid_good,original_medicaid_good DIM,0,-4.523634824355601e-4,-0.04287780163396341,0.04245386448757266
+"Ex ante, effect = 0.2, slope = 0",replication_welfare_good,replication_welfare_good DIM,-0.13811780636425186,-0.13606460395091247,-0.18643607474222695,-0.08700075465185259
+"Ex ante, effect = 0.2, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,0.004672980485620615,-0.14624504990115547,0.15578311615851476
+"Ex ante, effect = 0.2, slope = 0",replication_medicaid_good,replication_medicaid_good DIM,0,-0.0016256401359350707,-0.029811433837693736,0.02816255251794015
+"Ex ante, effect = 0.2, slope = 0",diff_welfare_good,diff_welfare_good DIM,-1.2332614346077797e-4,0.0016287911493269216,-0.09781892639186998,0.1062810196884551
+"Ex ante, effect = 0.2, slope = 0",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,-0.0017324978920388444,-0.3015158908617346,0.30933902316952366
+"Ex ante, effect = 0.2, slope = 0",diff_medicaid_good,diff_medicaid_good DIM,0,-0.001173276653499334,-0.05246085504487731,0.04787707238651384
+"Ex ante, effect = 0.2, slope = 0",original_welfare_good,original_welfare_good Lin,-0.13799448022079108,-0.1393346980125526,-0.2302163687586182,-0.060680251729605075
+"Ex ante, effect = 0.2, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,8.752805906889871e-4,-0.24416338587083866,0.22972879622196976
+"Ex ante, effect = 0.2, slope = 0",original_medicaid_good,original_medicaid_good Lin,0,-0.0011361955653907173,-0.04357008998621017,0.04333877998036688
+"Ex ante, effect = 0.2, slope = 0",replication_welfare_good,replication_welfare_good Lin,-0.13811780636425186,-0.1366074015563931,-0.1795405560829621,-0.08866043324794004
+"Ex ante, effect = 0.2, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,0.0024515745589220625,-0.12724429632923256,0.12810161852355345
+"Ex ante, effect = 0.2, slope = 0",replication_medicaid_good,replication_medicaid_good Lin,0,-0.001965171482883335,-0.0301666296027469,0.026824290730153834
+"Ex ante, effect = 0.3, slope = 0",original_welfare_good,original_welfare_good DIM,-0.20699172033118665,-0.2038234124491893,-0.28840017426280273,-0.12281225369655832
+"Ex ante, effect = 0.3, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,0.007385859165020815,-0.248758675673306,0.243895488908499
+"Ex ante, effect = 0.3, slope = 0",original_medicaid_good,original_medicaid_good DIM,0,7.505966621818408e-4,-0.04524602001491895,0.05460136754773845
+"Ex ante, effect = 0.3, slope = 0",replication_welfare_good,replication_welfare_good DIM,-0.20717670954637787,-0.20492763180604065,-0.2551926959999595,-0.15838402980357913
+"Ex ante, effect = 0.3, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,0.0011993735383007587,-0.14744868657000235,0.13733508981060008
+"Ex ante, effect = 0.3, slope = 0",replication_medicaid_good,replication_medicaid_good DIM,0,6.04760449833352e-4,-0.02500107527989083,0.02528035750829695
+"Ex ante, effect = 0.3, slope = 0",diff_welfare_good,diff_welfare_good DIM,-1.8498921519122247e-4,-0.001104219356855501,-0.09700194655992944,0.09261894685675716
+"Ex ante, effect = 0.3, slope = 0",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,-0.006186485626706502,-0.28109650814094944,0.24453542281323318
+"Ex ante, effect = 0.3, slope = 0",diff_medicaid_good,diff_medicaid_good DIM,0,-1.4583621234819184e-4,-0.05851094435281344,0.05359172461912054
+"Ex ante, effect = 0.3, slope = 0",original_welfare_good,original_welfare_good Lin,-0.20699172033118665,-0.20443914153389214,-0.28269757094478887,-0.12858623402508015
+"Ex ante, effect = 0.3, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,0.005967949514085037,-0.23912458666942155,0.2361511021886128
+"Ex ante, effect = 0.3, slope = 0",original_medicaid_good,original_medicaid_good Lin,0,5.4638517758509e-4,-0.04703180319541572,0.05024373796513157
+"Ex ante, effect = 0.3, slope = 0",replication_welfare_good,replication_welfare_good Lin,-0.20717670954637787,-0.20567785837777539,-0.2507750444972396,-0.16015380247714325
+"Ex ante, effect = 0.3, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,-0.0013069606448661971,-0.1360475995406503,0.12004299421930428
+"Ex ante, effect = 0.3, slope = 0",replication_medicaid_good,replication_medicaid_good Lin,0,4.7850883657437053e-4,-0.02542144912216922,0.025838821298315856
+"Ex ante, effect = 0.5, slope = 0",original_welfare_good,original_welfare_good DIM,-0.34590616375345,-0.3453012239689905,-0.433266189718286,-0.2557288249058051
+"Ex ante, effect = 0.5, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,-0.006283604095986137,-0.23367470250415923,0.25728776580924834
+"Ex ante, effect = 0.5, slope = 0",original_medicaid_good,original_medicaid_good DIM,0,2.618929227133016e-4,-0.042431155185956984,0.0486867982468398
+"Ex ante, effect = 0.5, slope = 0",replication_welfare_good,replication_welfare_good DIM,-0.3456330399458365,-0.3452349633942578,-0.3957934877976146,-0.30041112113703405
+"Ex ante, effect = 0.5, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,0.0014518437160960383,-0.14321791894160973,0.15130645091797373
+"Ex ante, effect = 0.5, slope = 0",replication_medicaid_good,replication_medicaid_good DIM,0,3.6895657831006605e-4,-0.026734256789923513,0.02871988832374501
+"Ex ante, effect = 0.5, slope = 0",diff_welfare_good,diff_welfare_good DIM,2.7312380761351784e-4,6.626057473380085e-5,-0.10396271547018696,0.10147168393069575
+"Ex ante, effect = 0.5, slope = 0",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,0.007735447812075649,-0.27796414475491055,0.31181748997022873
+"Ex ante, effect = 0.5, slope = 0",diff_medicaid_good,diff_medicaid_good DIM,0,1.0706365559709605e-4,-0.055386581291250306,0.05778012595449904
+"Ex ante, effect = 0.5, slope = 0",original_welfare_good,original_welfare_good Lin,-0.34590616375345,-0.34512997934471146,-0.4234495857863394,-0.25950822787634437
+"Ex ante, effect = 0.5, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,-0.00591727303260259,-0.22483675661183825,0.2468121900957505
+"Ex ante, effect = 0.5, slope = 0",original_medicaid_good,original_medicaid_good Lin,0,2.6416415706275603e-4,-0.04425991773723856,0.04783520566364695
+"Ex ante, effect = 0.5, slope = 0",replication_welfare_good,replication_welfare_good Lin,-0.3456330399458365,-0.3452815856391311,-0.39134446886405794,-0.30234082615068586
+"Ex ante, effect = 0.5, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,0.0012219331014905637,-0.1294962019821231,0.1318082694770818
+"Ex ante, effect = 0.5, slope = 0",replication_medicaid_good,replication_medicaid_good Lin,0,3.36404066394054e-4,-0.026831995688938244,0.028079390370910735
+"Ex ante, effect = 0.8, slope = 0",original_welfare_good,original_welfare_good DIM,-0.5528978840846368,-0.5534246495879703,-0.6426738438621453,-0.47636807384409097
+"Ex ante, effect = 0.8, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,-0.0023502931232237964,-0.2684277818464286,0.2311482342263127
+"Ex ante, effect = 0.8, slope = 0",original_medicaid_good,original_medicaid_good DIM,0,-0.0012101265089379226,-0.04658332717546345,0.04604959441661369
+"Ex ante, effect = 0.8, slope = 0",replication_welfare_good,replication_welfare_good DIM,-0.5528097494922141,-0.5520643468824443,-0.6019218732705006,-0.5050187201006286
+"Ex ante, effect = 0.8, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,-0.001673259450071385,-0.14120823120501602,0.14873456173344013
+"Ex ante, effect = 0.8, slope = 0",replication_medicaid_good,replication_medicaid_good DIM,0,1.0216770760727074e-4,-0.02793508665457984,0.02773701486910485
+"Ex ante, effect = 0.8, slope = 0",diff_welfare_good,diff_welfare_good DIM,8.813459242273947e-5,0.001360302705522184,-0.08668468547048294,0.10865200629024829
+"Ex ante, effect = 0.8, slope = 0",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,6.770336731529752e-4,-0.276782445043505,0.31151824697088376
+"Ex ante, effect = 0.8, slope = 0",diff_medicaid_good,diff_medicaid_good DIM,0,0.0013122942165451291,-0.056314444570667394,0.055778145928161785
+"Ex ante, effect = 0.8, slope = 0",original_welfare_good,original_welfare_good Lin,-0.5528978840846368,-0.5521478021570394,-0.635534141894312,-0.4783790135377209
+"Ex ante, effect = 0.8, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,0.0013003146690968989,-0.2456409066980825,0.23092828259452033
+"Ex ante, effect = 0.8, slope = 0",original_medicaid_good,original_medicaid_good Lin,0,-8.349810631123549e-4,-0.046403866482734035,0.04640336921457703
+"Ex ante, effect = 0.8, slope = 0",replication_welfare_good,replication_welfare_good Lin,-0.5528097494922141,-0.5524760464660045,-0.5961264066087333,-0.5082132550825731
+"Ex ante, effect = 0.8, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,-0.003231280849486172,-0.12371820950301246,0.12847758926561087
+"Ex ante, effect = 0.8, slope = 0",replication_medicaid_good,replication_medicaid_good Lin,0,-6.054493706927044e-5,-0.02792582263238807,0.027733454095117245
+"Ex ante, effect = 0.2, slope = 0.1",original_welfare_good,original_welfare_good DIM,-0.13799448022079122,-0.1319799315402358,-0.22226314078468856,-0.053721866142416114
+"Ex ante, effect = 0.2, slope = 0.1",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,0.008574981702593618,-0.2511158844259826,0.2522870575489165
+"Ex ante, effect = 0.2, slope = 0.1",original_medicaid_good,original_medicaid_good DIM,0,0.0018455779309501444,-0.04762190752953517,0.04819250632428987
+"Ex ante, effect = 0.2, slope = 0.1",replication_welfare_good,replication_welfare_good DIM,-0.13811780636425192,-0.138802422645651,-0.18585658901044771,-0.09196761084494512
+"Ex ante, effect = 0.2, slope = 0.1",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,-0.00100034236652552,-0.14552129384377216,0.12890590968913324
+"Ex ante, effect = 0.2, slope = 0.1",replication_medicaid_good,replication_medicaid_good DIM,0,3.914373119330925e-4,-0.024767550430332574,0.026076124854387518
+"Ex ante, effect = 0.2, slope = 0.1",diff_welfare_good,diff_welfare_good DIM,-1.233261434606947e-4,-0.006822491105419487,-0.1078504196054415,0.09825940680501372
+"Ex ante, effect = 0.2, slope = 0.1",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,-0.009575324069115586,-0.2929219311233102,0.2682033811783706
+"Ex ante, effect = 0.2, slope = 0.1",diff_medicaid_good,diff_medicaid_good DIM,0,-0.0014541406190167927,-0.05627561447880483,0.05950959421342977
+"Ex ante, effect = 0.2, slope = 0.1",original_welfare_good,original_welfare_good Lin,-0.13799448022079122,-0.13180038509368727,-0.2138067578384545,-0.05961938867457032
+"Ex ante, effect = 0.2, slope = 0.1",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,0.008954298943339666,-0.2384053341020443,0.22171551575224993
+"Ex ante, effect = 0.2, slope = 0.1",original_medicaid_good,original_medicaid_good Lin,0,0.0019193154880718368,-0.045387092824263855,0.049112246960049684
+"Ex ante, effect = 0.2, slope = 0.1",replication_welfare_good,replication_welfare_good Lin,-0.13811780636425192,-0.13940625076796626,-0.18073791082504354,-0.09388652685001359
+"Ex ante, effect = 0.2, slope = 0.1",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,-0.0033478133937486767,-0.13180777209681807,0.1294518664856952
+"Ex ante, effect = 0.2, slope = 0.1",replication_medicaid_good,replication_medicaid_good Lin,0,1.820346118173068e-4,-0.025262186574827414,0.026131558146072223

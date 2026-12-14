@@ -1,0 +1,12 @@
+notes/
+.Rproj.user
+.Rhistory
+.RData
+_site/
+studies/*/output/*.rds
+studies/*/*/output/*.rds
+
+/.quarto/
+**/*.quarto_ipynb
+studies/*/output/cells/
+studies/*/output/*/cells/

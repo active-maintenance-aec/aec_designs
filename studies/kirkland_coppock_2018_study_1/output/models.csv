@@ -1,0 +1,12 @@
+design,family,rho,effect,partisan_ratio,slope
+Sharp null,Sharp null,NA,NA,NA,NA
+"Observed, pooled",Observed,NA,NA,NA,NA
+"Observed, by party",Observed,NA,NA,NA,NA
+"Observed, random scale",Observed,NA,NA,NA,NA
+"Ex ante, effect = 0.01, partisan ratio = 1",Ex ante,0,0.01,1,0
+"Ex ante, effect = 0.02, partisan ratio = 1",Ex ante,0,0.02,1,0
+"Ex ante, effect = 0.03, partisan ratio = 1",Ex ante,0,0.03,1,0
+"Ex ante, effect = 0.05, partisan ratio = 1",Ex ante,0,0.05,1,0
+"Ex ante, effect = 0.1, partisan ratio = 1",Ex ante,0,0.1,1,0
+"Ex ante, effect = 0.05, partisan ratio = 0.5",Ex ante,0,0.05,0.5,0
+"Ex ante, effect = 0.1, partisan ratio = 0.5",Ex ante,0,0.1,0.5,0

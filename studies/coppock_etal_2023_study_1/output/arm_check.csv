@@ -1,0 +1,25 @@
+panel,Z,rows,respondents,answered
+Panel 1 (Lucid),control,2316,1641,2047
+Panel 1 (Lucid),misinformation,2280,1637,1971
+Panel 1 (Lucid),factcheck,2367,1663,2095
+Panel 1 (MTurk),control,2069,1472,2012
+Panel 1 (MTurk),misinformation,2157,1512,2104
+Panel 1 (MTurk),factcheck,2044,1445,1986
+Panel 2 (MTurk),control,2061,1447,2028
+Panel 2 (MTurk),misinformation,2060,1454,1998
+Panel 2 (MTurk),factcheck,2056,1445,2006
+Panel 3 (Lucid),control,2399,1670,2078
+Panel 3 (Lucid),misinformation,2401,1678,2071
+Panel 3 (Lucid),factcheck,2370,1664,2027
+Panel 4 (MTurk),control,2569,1818,2491
+Panel 4 (MTurk),misinformation,2556,1809,2493
+Panel 4 (MTurk),factcheck,2621,1828,2554
+Panel 5 (Lucid),control,1929,1416,1695
+Panel 5 (Lucid),misinformation,2305,1588,1993
+Panel 5 (Lucid),factcheck,2366,1618,2038
+Panel 6 (MTurk),control,1622,1129,819
+Panel 6 (MTurk),misinformation,1614,1118,805
+Panel 6 (MTurk),factcheck,1561,1096,789
+Panel 7 (Lucid),control,2426,1697,2164
+Panel 7 (Lucid),misinformation,2360,1643,2097
+Panel 7 (Lucid),factcheck,2378,1653,2087

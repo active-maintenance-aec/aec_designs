@@ -1,0 +1,20 @@
+design,off_support
+Sharp null,0
+"Constant, observed DIM",0
+"Copula OLS, rho = 0",0
+"Copula OLS, rho = 1",0
+"Forest, rho = 0",0
+"Forest, rho = 1",0
+"Ex ante, effect = 0, slope = 0",0
+"Ex ante, ProYoung_ProOld arm, effect = 0.1, slope = 0",0
+"Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0",0
+"Ex ante, ProYoung_ProOld arm, effect = 0.3, slope = 0",0
+"Ex ante, ConYoung_ConOld arm, effect = -0.1, slope = 0",0
+"Ex ante, ConYoung_ConOld arm, effect = -0.2, slope = 0",0
+"Ex ante, ConYoung_ConOld arm, effect = -0.3, slope = 0",0
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.1, slope = 0",0
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0",0
+"Ex ante, own spread, ProYoung_ProOld arm, effect = 0.3, slope = 0",0
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.1, slope = 0",0
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.2, slope = 0",0
+"Ex ante, own spread, ConYoung_ConOld arm, effect = -0.3, slope = 0",0

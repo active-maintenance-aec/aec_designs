@@ -1,0 +1,229 @@
+---
+title: "Coppock, Green, and Porter (2022)"
+subtitle: "Does digital advertising affect vote choice? Evidence from a randomized field experiment. *Research & Politics* 9 (1)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_green_porter_2022.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_green_porter_2022_study_1"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(family == "Ex ante", method == "Pair FE") |>
+  summarize(sd_estimate = mean(sd_estimate), .by = k_zips) |>
+  transmute(n = k_zips, inquiry = "ATE_any", estimand = "Average effect of either ad", mde = 2.8 * 100 * sd_estimate)
+mde_at <- \(size) sprintf("%.1f", mde$mde[mde$n == size])
+# Normal-approximation power of a two-sided 0.05 test for a true effect, from the SD of the estimates (points).
+power_at <- \(effect, sd_points) pnorm(abs(effect) / sd_points - qnorm(0.975))
+sd_spread <-
+  variations |>
+  filter(family == "Ex ante", method == "Pair FE") |>
+  summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = k_zips) |>
+  summarize(spread = round(100 * (max(ratio) - 1))) |>
+  pull(spread)
+check <- variations |> filter(family == "Ex ante", method == "Pair FE", k_zips == 154, near(effect, 0.02))
+ols <- variations |> filter(family == "Ex ante", method == "OLS", k_zips == 154, near(effect, 0.02))
+# The first simulated size at which an estimator passes power 0.8 under an ex ante effect.
+first_pass <- function(estimator, effect) variations |> filter(family == "Ex ante", method == estimator, near(.data$effect, .env$effect), power > 0.8) |> slice_min(k_zips)
+pair_300 <- variations |> filter(family == "Ex ante", method == "Pair FE", k_zips == 300, near(effect, 0.01))
+diagnosands <- read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE)
+diagnosis_power <- function(effect) str_flatten(unique(sprintf("%.2f", range(diagnosands$power[diagnosands$design == str_glue("Ex ante ZIP, effect = {effect}") & diagnosands$inquiry == "ATE_any" & !str_starts(diagnosands$estimator, "DIM")]))), " to ")
+```
+
+**Abstract.** Coppock, Green, and Porter (2022) randomized pre-roll video ads on Facebook and Instagram to 106 of 210 Florida ZIP codes, within matched sets, before the 2018 election, then measured the Democratic two-party vote share in the 853 precincts that lie wholly inside the 154 ZIPs with a qualifying result. The declaration formalizes the assignment of ZIPs within the pairs the deposit records, with the paper's precinct-level regressions as the answer strategy, and the declared estimators reproduce the paper's Table 4 to machine precision. The diagnosis, with control outcomes correlated within a ZIP, finds the estimators unbiased with standard errors that cover or are conservative, and the adjusted estimators detect a 2 point effect of either ad with power `r diagnosis_power(0.02)` and the authors' prior of 1 point with power `r diagnosis_power(0.01)`. The redesign varies the number of ZIP clusters under pairing on the 2016 Democratic share and finds that an analysis that ignores the pairs wastes them: the pair fixed effects estimator has the highest power wherever power is below 0.95. The lesson for the next experiment is that a 2 point effect is within reach of the as-run 154 clusters with pair fixed effects (simulated power `r sprintf("%.2f", check$power)`), and a 1 point effect needs about `r first_pass("Pair FE", 0.01)$k_zips` ZIP clusters.
+
+## Study 1: pre-roll ads on Facebook and Instagram, Florida 2018
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 853 Florida precincts that fall wholly inside a study ZIP code and have a 2018 result. They sit in 154 of the 210 randomized ZIP codes; the other 56 ZIPs contain no precinct that qualifies. The outcome is the Democratic two-party vote share (a proportion, so 0.01 is one point). Covariates are the 2012, 2014, and 2016 Democratic two-party shares and indicators for elections with no result. Precincts are nested in ZIP codes, the unit of assignment. Precincts in study ZIPs with no 2018 result (243 of 1,096) are dropped, so the responders are held fixed across arms: the responders are the population.
+- **Inquiry.** The average effect of an ad on a precinct's Democratic two-party share, taking each precinct's Y(ad) minus Y(control): for either ad (the half-and-half mix of the two, matching the 53 and 53 split of treated ZIPs), and for each ad separately. Precincts count equally, so large ZIPs weigh more; a ZIP-weighted average is a different quantity.
+- **Data strategy.** ZIP codes are paired within `block_id` and one ZIP of each pair is treated, then the treated ZIPs are split evenly between the two ads (104 control, 53 and 53 treated). The assignment runs over all 210 ZIPs, as in the authors' randomization inference script, and all of a ZIP's precincts inherit its arm. The paper describes 70 matched trios of ZIPs; the deposit carries only the pair identifier `block_id` (103 complete pairs and 4 singletons), so the as-run procedure declared here is the pair version the maintained reproduction uses.
+- **Answer strategy.** The published estimators, each a precinct-level regression with ZIP-clustered CR2 errors: the difference in means (Table 4, Model 1) and OLS adjusting for the three earlier vote shares and their missingness indicators (Model 2), for either ad, and the same two with one coefficient per ad (Models 3 and 4). Lin's fully interacted adjustment on the same covariates is added for the either-ad inquiry. Every declared estimator, Lin's included, clusters on ZIP with CR2 standard errors and Satterthwaite degrees of freedom (`lm_robust(..., clusters = vb_tsmart_zip)`). None of the published models includes pair fixed effects. The paper's one-tailed randomization inference p-values are not declared.
+
+#### The real data
+
+On the real data each declared estimator reproduces Table 4 of the maintained reproduction to machine precision (estimates and standard errors), and Lin's adjustment gives -0.0004 (SE 0.0085) against OLS's -0.0004 (SE 0.0085).
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(reproduces = case_when(reproduces ~ "yes", !reproduces ~ "no", .default = "not in paper")) |>
+  select(Estimator = estimator, Term = term, `Table 4` = table4_model, `Declared estimate` = declared_estimate,
+    `Published estimate` = published_estimate, `Declared SE` = declared_se, `Published SE` = published_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), n_sigfig = 3) |>
+  sub_missing() |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The observed effect is near zero (0.2 points, SE 2.3 unadjusted; -0.04 points, SE 0.85 adjusted), so the question is what the design could have detected. The ex ante models hypothesize a constant effect of either ad on top of control outcomes. The ZIP versions build the control outcomes with a shared ZIP effect, so the Democratic share of an unobserved precinct is as correlated with its ZIP's other precincts as real results are (about 28 percent of the variance left after the covariates lies between ZIPs). The standard ex ante models draw each missing control outcome independently across precincts, which understates the cluster-level variance; the figure uses the ZIP versions.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.5
+#| fig-cap: "Power by ex ante effect, in points of Democratic share (0.01 is one point), with ZIP-correlated control outcomes. One panel per inquiry; the lines are the estimators of that inquiry (DIM and OLS, and Lin for either ad). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Effect of the ad on Democratic two-party share", keep = zip_effects)
+```
+
+The lines in a panel are the estimators of that panel's effect: the published difference in means and adjusted OLS, and Lin's adjustment for either ad. The adjusted estimators detect a 2 point effect of either ad with power 0.71 and a 3 point effect with power 0.98, and a 3 point effect of a single ad with power 0.84 to 0.86. A 1 point effect, the size of the authors' prior, is detected with power 0.17. The unadjusted difference in means has power 0.21 at 3 points and does not reach 0.8 in the grid at 5 points (0.59). The earlier vote shares explain about 84 percent of the variance in the outcome, which is why adjustment cuts the standard deviation of the estimates by about two thirds (0.022 to 0.0075) under the ZIP model. Size holds: under the sharp null the either-ad estimators reject at 0.05, 0.04, and 0.02 (Lin and OLS are conservative). The standard ex ante models give the adjusted estimators a standard deviation of 0.0063 against 0.0069 to 0.0077 here, so they overstate power by a modest margin.
+
+Every estimator here relies only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each precinct's control outcome against its video 1 outcome under each ex post model; the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**Copula ZIP.** Study-specific. A precinct's missing potential outcome in each arm is that arm's OLS prediction from the covariates, plus a ZIP effect shared by the ZIP's precincts and by both unobserved arms (a draw from the ZIP's posterior given its observed residuals and the estimated between-ZIP and within-ZIP variances), plus independent precinct noise. Observed outcomes never move. The ZIP version of the ex ante models starts from this schedule's control outcomes, and the ex ante effect is clipped to [0, 1]. Fifteen of the imputed outcomes fell outside [0, 1] and were clipped. The standard copulas (rho = 0 and 1) and forests impute each precinct independently of its ZIP, so their sampling variance across ZIP assignments is well below the ZIP model's at rho = 0 and about the same at rho = 1 (adjusted estimators, 0.0050 to 0.0082 against 0.0079), and the ZIP model is the one the conclusions rest on.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+po_plot(study, control = "dem_share_treatment_control", treated = "dem_share_treatment_video_1", axis_label = "Democratic share", ncol = 4)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+ex_post_plot(study)
+```
+
+Under the sharp null the standard deviation of the unadjusted estimate is 0.022 and of the adjusted estimates 0.008, matching the published standard errors (0.0225 and 0.0085). Coverage is 0.93 to 0.99 across the ex post models, near nominal or conservative, and size holds.
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Copula ZIP", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+
+### Redesign
+
+How many ZIP clusters would a follow-up need? The variations hold four ex ante ZIP models fixed (effects of 0, 1, 2, and 3 points for either ad) and the ZIP copula, which checks the cluster-robust standard errors under heterogeneous effects. The resampling unit is the cluster: each variation draws whole ZIP codes, with all their precincts, with replacement from the completed schedule, so 154 clusters is the as-run number of ZIPs with precincts and the realized ZIPs are treated as the population. The authors' as-run assignment (pairs of ZIPs from their matching, defined only for the 210 realized ZIPs) cannot survive resampling and is an untested variation. The nearest assignment defined for any number of clusters stands in for it: ZIPs sorted on their mean 2016 Democratic share, paired with a neighbor, one ZIP per pair treated with either ad. The estimator comparison is the published difference in means and adjusted OLS against Lin's adjustment and a pair fixed effects estimator (which clusters on the pair, with the CR0 standard errors that estimatr uses when fixed effects and clusters are combined, because ZIP-clustered errors are far too small with two ZIPs per pair). Every estimator relies only on random assignment. `variations.R` has the code.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.5
+#| fig-cap: "Power by number of ZIP clusters (log scale), matched-pair assignment. One panel per effect; the lines are the four estimators of the average effect of either ad (DIM, OLS, Lin, and Pair FE). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(family == "Ex ante") |>
+  mutate(n = k_zips, effect = factor(if_else(effect == 0, "No effect (size)", str_glue("{100 * effect} point effect")), levels = c("No effect (size)", "1 point effect", "2 point effect", "3 point effect")))
+variations_plot(gg_df, cols = "effect", x_label = "ZIP clusters", base_size = 10)
+```
+
+The answer depends on the effect a follow-up wants to detect. The lines in a panel are the four estimators, not four effects. For a 1 point effect of either ad, the adjusted estimators first pass power 0.8 at 600 ZIP clusters (0.87, against 0.23 at the as-run 154), and so does the pair fixed effects estimator (1.00 at 600, 0.74 at 300). A 2 point effect is detected with power 0.76 at 154 clusters by the adjusted estimators and 0.81 by pair fixed effects; the unadjusted difference in means needs about 1,000 clusters. These counts are clusters, not precincts: each resampled ZIP brings its 5.5 precincts on average, and the precincts within a ZIP are highly correlated, so adding precincts inside the same ZIPs buys little.
+
+Matching ZIPs on their 2016 Democratic share and then ignoring the pairs is wasteful. Every ZIP-clustered estimator has coverage of 0.97 to 1.00 under the ex ante and ZIP models (the pairing shrinks the true sampling variance but the clustered standard errors do not know it), while pair fixed effects with pair-clustered errors has coverage 0.93 to 0.97 under the ex ante models and the highest power wherever power is below 0.95. The paper's analysis (Table 4) includes no pair terms, so the published standard errors are conservative if the authors' pairs were matched on something prognostic. The unadjusted standard deviation of the estimates is 0.012 at 154 clusters under pairing on the 2016 share, against 0.022 under the authors' as-run pairs, so the as-run matching was far less prognostic than this stand-in; the recommendation depends on a follow-up pairing on a strong pre-treatment covariate, and the as-run assignment is untested. All of it rests on the ZIP-correlated ex ante models; under the ZIP copula the adjusted estimators reach power of only 0.32 to 0.34 at 1,000 clusters, because that model's average effect (0.5 points) is small.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  arrange(model, method, k_zips) |>
+  select(Model = model, `ZIP clusters` = k_zips, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(`ZIP clusters`) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+A follow-up to the Florida experiment is limited by its number of ZIP clusters, and the variations declare one estimand, the average effect of either ad. With ZIPs paired on their 2016 Democratic share and the pair fixed effects estimator, the design detects an effect of `r mde_at(154)` points with power 0.8 at the as-run 154 ZIP clusters, `r mde_at(300)` points at 300, and `r mde_at(600)` points at 600. An effect of 2 points is within reach of the as-run number of clusters. The authors' prior of 1 point needs more than `r max(mde$n[mde$mde > 1])` and no more than `r min(mde$n[mde$mde <= 1])` ZIP clusters, at the sizes the variations try: simulated power for the pair fixed effects estimator first passes 0.8 at `r first_pass("Pair FE", 0.01)$k_zips` (`r sprintf("%.2f", first_pass("Pair FE", 0.01)$power)`), against `r sprintf("%.2f", pair_300$power)` at 300.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in points of Democratic two-party share, by number of ZIP clusters (log scale), for the pair fixed effects estimator under matched-pair assignment. The dotted line marks the as-run 154 clusters."
+gg_df <- mde
+mde_plot(gg_df, as_run = 154, x_label = "ZIP clusters", y_label = "Minimum detectable effect (points of Democratic share)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the four ex ante ZIP models the variations hold fixed, whose standard deviations differ by at most `r sd_spread` percent at any size. The pair fixed effects estimator is plotted because its pair-clustered standard errors are accurate, so its simulated power matches the standard deviation: at 154 clusters an effect of 2 points has simulated power `r sprintf("%.2f", check$power)` against `r sprintf("%.2f", power_at(0.02 * 100, 100 * check$sd_estimate))` from the normal approximation, and the minimum detectable effect is `r mde_at(154)` points. The adjusted OLS estimator has a smaller standard deviation (a minimum detectable effect of `r sprintf("%.1f", 2.8 * 100 * ols$sd_estimate)` points) but its ZIP-clustered standard errors are conservative under pairing, so its simulated power at 2 points is only `r sprintf("%.2f", ols$power)` against `r sprintf("%.2f", power_at(2, 100 * ols$sd_estimate))` from the normal approximation. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on. For the published OLS estimator, the minimum detectable effect that its simulated power implies is about 2.1 points at 154 clusters and about 1.4 at 300, so its standard-deviation figure is optimistic.
+
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory row should read "ZIP pairs (`block_id`: 103 pairs and 4 singletons), 154 ZIPs in the analysis".

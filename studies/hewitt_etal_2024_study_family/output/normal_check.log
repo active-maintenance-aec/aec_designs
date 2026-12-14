@@ -1,0 +1,48 @@
+# A tibble: 8 × 5
+  label                 outcome        ads largest_estimate_gap largest_se_gap
+  <chr>                 <chr>        <int>                <dbl>          <dbl>
+1 small_2020_downballot favorability     3             2.22e-16       0       
+2 small_2020_downballot votechoice       3             0              0       
+3 downballot_2020       favorability     5             2.22e-16       0       
+4 downballot_2020       votechoice       5             0              2.22e-16
+5 clustered_2018        favorability     3             0              4.44e-16
+6 clustered_2018        votechoice       3             0              8.88e-16
+7 presidential_2020     favorability     4             0              0       
+8 presidential_2020     votechoice       4             1.11e-16       0       
+# A tibble: 16 × 10
+   label                 outcome      model             ads sd_ratio se_ratio
+   <chr>                 <chr>        <chr>           <int>    <dbl>    <dbl>
+ 1 small_2020_downballot favorability Sharp null          3    1.02     1.00 
+ 2 small_2020_downballot favorability Constant effect     3    0.993    1.00 
+ 3 small_2020_downballot votechoice   Sharp null          3    1.03     1.01 
+ 4 small_2020_downballot votechoice   Constant effect     3    1.02     1.01 
+ 5 downballot_2020       favorability Sharp null          5    1.00     1.00 
+ 6 downballot_2020       favorability Constant effect     5    0.961    0.997
+ 7 downballot_2020       votechoice   Sharp null          5    1.01     1.00 
+ 8 downballot_2020       votechoice   Constant effect     5    0.981    0.997
+ 9 clustered_2018        favorability Sharp null          3    1.04     1.05 
+10 clustered_2018        favorability Constant effect     3    1.11     1.04 
+11 clustered_2018        votechoice   Sharp null          3    1.06     1.02 
+12 clustered_2018        votechoice   Constant effect     3    0.983    1.01 
+13 presidential_2020     favorability Sharp null          4    1.02     1.00 
+14 presidential_2020     favorability Constant effect     4    0.994    0.997
+15 presidential_2020     votechoice   Sharp null          4    1.00     1.00 
+16 presidential_2020     votechoice   Constant effect     4    1.00     0.994
+   skewness excess_kurtosis tail_two_sided min_ks_p
+      <dbl>           <dbl>          <dbl>    <dbl>
+ 1 -0.0390          0.0480          0.06      0.558
+ 2  0.0557         -0.286           0.0493    0.448
+ 3 -0.0219         -0.0508          0.058     0.557
+ 4 -0.0802         -0.101           0.0593    0.761
+ 5  0.0288         -0.0713          0.0532    0.822
+ 6 -0.00522        -0.0181          0.0392    0.438
+ 7  0.00733        -0.0846          0.0556    0.535
+ 8 -0.0397         -0.0833          0.0416    0.828
+ 9  0.00722        -0.0498          0.0607    0.610
+10  0.0282         -0.225           0.0793    0.805
+11  0.0166          0.0970          0.0607    0.732
+12 -0.0394          0.225           0.0447    0.377
+13 -0.0558          0.140           0.056     0.219
+14 -0.0729         -0.143           0.045     0.280
+15  0.00362        -0.0843          0.0455    0.780
+16  0.0358         -0.00936         0.046     0.786

@@ -1,0 +1,26 @@
+design,off_support
+Sharp null,0
+"Constant, observed DIM",0
+"Copula OLS, rho = 0",0
+"Copula OLS, rho = 1",0
+"Forest, rho = 0",0
+"Forest, rho = 1",0
+"Constant, sample-specific DIM",0
+"Ex ante, expert, same, effect = 0.1",0
+"Ex ante, expert, same, effect = 0.2",0
+"Ex ante, expert, same, effect = 0.3",0
+"Ex ante, valence, same, effect = 0.1",0
+"Ex ante, valence, same, effect = 0.2",0
+"Ex ante, valence, same, effect = 0.3",0
+"Ex ante, both factors, same, effect = 0.1",0
+"Ex ante, both factors, same, effect = 0.2",0
+"Ex ante, both factors, same, effect = 0.3",0
+"Ex ante, expert, differs, effect = 0.1",0
+"Ex ante, expert, differs, effect = 0.2",0
+"Ex ante, expert, differs, effect = 0.3",0
+"Ex ante, valence, differs, effect = 0.1",0
+"Ex ante, valence, differs, effect = 0.2",0
+"Ex ante, valence, differs, effect = 0.3",0
+"Ex ante, both factors, differs, effect = 0.1",0
+"Ex ante, both factors, differs, effect = 0.2",0
+"Ex ante, both factors, differs, effect = 0.3",0

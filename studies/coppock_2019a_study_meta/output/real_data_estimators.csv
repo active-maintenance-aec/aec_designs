@@ -1,0 +1,10 @@
+term,inquiry,estimate,std.error,p.value,conf.low,conf.high,estimator
+correlation,correlation,0.8512379191513737,NA,NA,NA,NA,Pearson (the paper's)
+significance_agreement,significance_agreement,0.725,NA,NA,NA,NA,Replication rate (the paper's)
+b,b,0.7835394288849136,0.07763942765874779,NA,0.626366624643079,0.9407122331267481,Figure 3 line (the paper's)
+b,b,0.9827113472143734,0.218568623473315,NA,0.6121006254029907,1.4397305320630156,"Moments, study bootstrap"
+sigma_delta,sigma_delta,0.05035997934539805,0.03567417348534797,NA,0,0.10382930702790823,"Moments, study bootstrap"
+reverse_slope,reverse_slope,1.0342258082758575,0.15491581375180963,NA,0.7512389640565506,1.3591486804880262,"Moments, study bootstrap"
+sd_ratio,sd_ratio,1.0081395922066756,0.17356971839096016,NA,0.6881687775452693,1.3403475058970242,"Moments, study bootstrap"
+correlation,correlation,0.9747770594579631,0.07197298753921094,NA,0.8058135212781098,1.100561596549366,"Moments, study bootstrap"
+b,b,0.9337429839579887,0.07413314673065521,NA,0.7639038318079,1.1035821361080773,"Deming, all pairs"

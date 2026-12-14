@@ -1,0 +1,2 @@
+n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason
+1,2.164111423018787,2,0.6611018677202882,FALSE,0.01,simple,sizes consistent with independent draws

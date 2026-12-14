@@ -1,0 +1,9 @@
+study,estimate_1,estimate_2,simulated_corr
+cheeseman,religious message,religious gloss,0.5393666552968043
+demora,religious message,religious endorsement,-0.4815742951110305
+mcdaniel,religious message (study 1),religious gloss (study 1),0.5488301521834491
+mcdaniel,religious message (study 1),religious message (study 2),-0.42761518276304356
+mcdaniel,religious message (study 1),religious gloss (study 2),0.0478102127541964
+mcdaniel,religious gloss (study 1),religious message (study 2),0.06795040368408031
+mcdaniel,religious gloss (study 1),religious gloss (study 2),0.0657921061299035
+mcdaniel,religious message (study 2),religious gloss (study 2),0.46710642503844335

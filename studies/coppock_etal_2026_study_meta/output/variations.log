@@ -1,0 +1,265 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 10
+  cell                se    tau    sims power_at_mean_integral
+  <chr>            <dbl>  <dbl>   <dbl>                  <dbl>
+1 young_vs_middle 0.0136 0.0269 2000000                  0.129
+  power_at_mean_simulated power_over_effects_integral
+                    <dbl>                       <dbl>
+1                   0.129                       0.409
+  power_over_effects_simulated share_2_8_integral share_2_8_simulated
+                         <dbl>              <dbl>               <dbl>
+1                        0.408              0.192               0.192
+13:14:29 inparty_vs_outparty done
+13:19:34 young_vs_middle done
+13:25:17 ba_vs_no_ba done
+13:34:10 military_vs_prof done
+# A tibble: 224 × 7
+    cell                k_papers n_multiplier estimator power sd_estimate failed
+    <chr>                  <dbl>        <dbl> <chr>     <dbl>       <dbl>  <dbl>
+  1 inparty_vs_outparty       29          0.5 DL        0.45      0.0147       0
+  2 inparty_vs_outparty       29          0.5 Nested m… 0.383     0.0145       0
+  3 inparty_vs_outparty       29          0.5 Plain me… 0.38      0.0147       0
+  4 inparty_vs_outparty       29          0.5 REML (th… 0.45      0.0147       0
+  5 inparty_vs_outparty       29          1   DL        0.483     0.0138       0
+  6 inparty_vs_outparty       29          1   Nested m… 0.397     0.0138       0
+  7 inparty_vs_outparty       29          1   Plain me… 0.39      0.0139       0
+  8 inparty_vs_outparty       29          1   REML (th… 0.473     0.0138       0
+  9 inparty_vs_outparty       29          2   DL        0.47      0.0144       0
+ 10 inparty_vs_outparty       29          2   Nested m… 0.367     0.0143       0
+ 11 inparty_vs_outparty       29          2   Plain me… 0.34      0.0143       0
+ 12 inparty_vs_outparty       29          2   REML (th… 0.46      0.0144       0
+ 13 inparty_vs_outparty       29          4   DL        0.473     0.0133       0
+ 14 inparty_vs_outparty       29          4   Nested m… 0.4       0.0132       0
+ 15 inparty_vs_outparty       29          4   Plain me… 0.397     0.0134       0
+ 16 inparty_vs_outparty       29          4   REML (th… 0.47      0.0133       0
+ 17 inparty_vs_outparty       58          0.5 DL        0.743     0.0105       0
+ 18 inparty_vs_outparty       58          0.5 Nested m… 0.7       0.0104       0
+ 19 inparty_vs_outparty       58          0.5 Plain me… 0.653     0.0107       0
+ 20 inparty_vs_outparty       58          0.5 REML (th… 0.737     0.0105       0
+ 21 inparty_vs_outparty       58          1   DL        0.737     0.0102       0
+ 22 inparty_vs_outparty       58          1   Nested m… 0.66      0.00984      0
+ 23 inparty_vs_outparty       58          1   Plain me… 0.66      0.0102       0
+ 24 inparty_vs_outparty       58          1   REML (th… 0.743     0.0102       0
+ 25 inparty_vs_outparty       58          2   DL        0.747     0.0104       0
+ 26 inparty_vs_outparty       58          2   Nested m… 0.717     0.0101       0
+ 27 inparty_vs_outparty       58          2   Plain me… 0.693     0.0105       0
+ 28 inparty_vs_outparty       58          2   REML (th… 0.76      0.0104       0
+ 29 inparty_vs_outparty       58          4   DL        0.723     0.0105       0
+ 30 inparty_vs_outparty       58          4   Nested m… 0.66      0.0102       0
+ 31 inparty_vs_outparty       58          4   Plain me… 0.637     0.0105       0
+ 32 inparty_vs_outparty       58          4   REML (th… 0.723     0.0105       0
+ 33 inparty_vs_outparty      116          0.5 DL        0.96      0.00736      0
+ 34 inparty_vs_outparty      116          0.5 Nested m… 0.943     0.00719      0
+ 35 inparty_vs_outparty      116          0.5 Plain me… 0.927     0.00741      0
+ 36 inparty_vs_outparty      116          0.5 REML (th… 0.963     0.00736      0
+ 37 inparty_vs_outparty      116          1   DL        0.96      0.00730      0
+ 38 inparty_vs_outparty      116          1   Nested m… 0.943     0.00719      0
+ 39 inparty_vs_outparty      116          1   Plain me… 0.94      0.00735      0
+ 40 inparty_vs_outparty      116          1   REML (th… 0.963     0.00730      0
+ 41 inparty_vs_outparty      116          2   DL        0.95      0.00731      0
+ 42 inparty_vs_outparty      116          2   Nested m… 0.94      0.00724      0
+ 43 inparty_vs_outparty      116          2   Plain me… 0.92      0.00734      0
+ 44 inparty_vs_outparty      116          2   REML (th… 0.957     0.00731      0
+ 45 inparty_vs_outparty      116          4   DL        0.963     0.00679      0
+ 46 inparty_vs_outparty      116          4   Nested m… 0.957     0.00676      0
+ 47 inparty_vs_outparty      116          4   Plain me… 0.953     0.00678      0
+ 48 inparty_vs_outparty      116          4   REML (th… 0.963     0.00679      0
+ 49 young_vs_middle           36          0.5 DL        0.997     0.00626      0
+ 50 young_vs_middle           36          0.5 Nested m… 1         0.00495      0
+ 51 young_vs_middle           36          0.5 Plain me… 0.903     0.00726      0
+ 52 young_vs_middle           36          0.5 REML (th… 0.997     0.00627      0
+ 53 young_vs_middle           36          1   DL        0.993     0.00675      0
+ 54 young_vs_middle           36          1   Nested m… 0.997     0.00496      0
+ 55 young_vs_middle           36          1   Plain me… 0.93      0.00722      0
+ 56 young_vs_middle           36          1   REML (th… 0.997     0.00676      0
+ 57 young_vs_middle           36          2   DL        0.993     0.00675      0
+ 58 young_vs_middle           36          2   Nested m… 1         0.00463      0
+ 59 young_vs_middle           36          2   Plain me… 0.95      0.00710      0
+ 60 young_vs_middle           36          2   REML (th… 0.993     0.00676      0
+ 61 young_vs_middle           36          4   DL        0.99      0.00622      0
+ 62 young_vs_middle           36          4   Nested m… 1         0.00422      0
+ 63 young_vs_middle           36          4   Plain me… 0.967     0.00639      0
+ 64 young_vs_middle           36          4   REML (th… 0.99      0.00622      0
+ 65 young_vs_middle           71          0.5 DL        1         0.00486      0
+ 66 young_vs_middle           71          0.5 Nested m… 1         0.00368      0
+ 67 young_vs_middle           71          0.5 Plain me… 0.987     0.00558      0
+ 68 young_vs_middle           71          0.5 REML (th… 1         0.00488      0
+ 69 young_vs_middle           71          1   DL        1         0.00504      0
+ 70 young_vs_middle           71          1   Nested m… 1         0.00349      0
+ 71 young_vs_middle           71          1   Plain me… 0.983     0.00540      0
+ 72 young_vs_middle           71          1   REML (th… 1         0.00505      0
+ 73 young_vs_middle           71          2   DL        1         0.00516      0
+ 74 young_vs_middle           71          2   Nested m… 1         0.00336      0
+ 75 young_vs_middle           71          2   Plain me… 0.967     0.00531      0
+ 76 young_vs_middle           71          2   REML (th… 1         0.00516      0
+ 77 young_vs_middle           71          4   DL        1         0.00481      0
+ 78 young_vs_middle           71          4   Nested m… 1         0.00333      0
+ 79 young_vs_middle           71          4   Plain me… 0.99      0.00483      0
+ 80 young_vs_middle           71          4   REML (th… 1         0.00481      0
+ 81 young_vs_middle          142          0.5 DL        1         0.00311      0
+ 82 young_vs_middle          142          0.5 Nested m… 1         0.00248      0
+ 83 young_vs_middle          142          0.5 Plain me… 1         0.00362      0
+ 84 young_vs_middle          142          0.5 REML (th… 1         0.00311      0
+ 85 young_vs_middle          142          1   DL        1         0.00348      0
+ 86 young_vs_middle          142          1   Nested m… 1         0.00266      0
+ 87 young_vs_middle          142          1   Plain me… 1         0.00376      0
+ 88 young_vs_middle          142          1   REML (th… 1         0.00348      0
+ 89 young_vs_middle          142          2   DL        1         0.00331      0
+ 90 young_vs_middle          142          2   Nested m… 1         0.00222      0
+ 91 young_vs_middle          142          2   Plain me… 1         0.00344      0
+ 92 young_vs_middle          142          2   REML (th… 1         0.00331      0
+ 93 young_vs_middle          142          4   DL        1         0.00339      0
+ 94 young_vs_middle          142          4   Nested m… 1         0.00224      0
+ 95 young_vs_middle          142          4   Plain me… 1         0.00340      0
+ 96 young_vs_middle          142          4   REML (th… 1         0.00339      0
+ 97 ba_vs_no_ba               18          0.5 DL        0.62      0.0144       0
+ 98 ba_vs_no_ba               18          0.5 Nested m… 0.443     0.0135       0
+ 99 ba_vs_no_ba               18          0.5 Plain me… 0.427     0.0149       0
+100 ba_vs_no_ba               18          0.5 REML (th… 0.603     0.0144       0
+101 ba_vs_no_ba               18          1   DL        0.583     0.0151       0
+102 ba_vs_no_ba               18          1   Nested m… 0.457     0.0141       0
+103 ba_vs_no_ba               18          1   Plain me… 0.45      0.0154       0
+104 ba_vs_no_ba               18          1   REML (th… 0.597     0.0151       0
+105 ba_vs_no_ba               18          2   DL        0.653     0.0137       0
+106 ba_vs_no_ba               18          2   Nested m… 0.487     0.0130       0
+107 ba_vs_no_ba               18          2   Plain me… 0.467     0.0138       0
+108 ba_vs_no_ba               18          2   REML (th… 0.653     0.0137       0
+109 ba_vs_no_ba               18          4   DL        0.62      0.0142       0
+110 ba_vs_no_ba               18          4   Nested m… 0.443     0.0135       0
+111 ba_vs_no_ba               18          4   Plain me… 0.413     0.0144       0
+112 ba_vs_no_ba               18          4   REML (th… 0.6       0.0142       0
+113 ba_vs_no_ba               37          0.5 DL        0.833     0.0104       0
+114 ba_vs_no_ba               37          0.5 Nested m… 0.747     0.00978      0
+115 ba_vs_no_ba               37          0.5 Plain me… 0.673     0.0103       0
+116 ba_vs_no_ba               37          0.5 REML (th… 0.823     0.0103       0
+117 ba_vs_no_ba               37          1   DL        0.837     0.00968      0
+118 ba_vs_no_ba               37          1   Nested m… 0.723     0.00915      0
+119 ba_vs_no_ba               37          1   Plain me… 0.667     0.00980      0
+120 ba_vs_no_ba               37          1   REML (th… 0.823     0.00970      0
+121 ba_vs_no_ba               37          2   DL        0.82      0.00948      0
+122 ba_vs_no_ba               37          2   Nested m… 0.76      0.00869      0
+123 ba_vs_no_ba               37          2   Plain me… 0.667     0.00955      0
+124 ba_vs_no_ba               37          2   REML (th… 0.82      0.00948      0
+125 ba_vs_no_ba               37          4   DL        0.867     0.00901      0
+126 ba_vs_no_ba               37          4   Nested m… 0.783     0.00852      0
+127 ba_vs_no_ba               37          4   Plain me… 0.703     0.00902      0
+128 ba_vs_no_ba               37          4   REML (th… 0.877     0.00901      0
+129 ba_vs_no_ba               74          0.5 DL        0.97      0.00701      0
+130 ba_vs_no_ba               74          0.5 Nested m… 0.957     0.00656      0
+131 ba_vs_no_ba               74          0.5 Plain me… 0.937     0.00722      0
+132 ba_vs_no_ba               74          0.5 REML (th… 0.967     0.00701      0
+133 ba_vs_no_ba               74          1   DL        0.973     0.00706      0
+134 ba_vs_no_ba               74          1   Nested m… 0.96      0.00659      0
+135 ba_vs_no_ba               74          1   Plain me… 0.923     0.00714      0
+136 ba_vs_no_ba               74          1   REML (th… 0.97      0.00706      0
+137 ba_vs_no_ba               74          2   DL        0.993     0.00679      0
+138 ba_vs_no_ba               74          2   Nested m… 0.983     0.00631      0
+139 ba_vs_no_ba               74          2   Plain me… 0.95      0.00688      0
+140 ba_vs_no_ba               74          2   REML (th… 0.993     0.00679      0
+141 ba_vs_no_ba               74          4   DL        0.963     0.00724      0
+142 ba_vs_no_ba               74          4   Nested m… 0.963     0.00645      0
+143 ba_vs_no_ba               74          4   Plain me… 0.937     0.00717      0
+144 ba_vs_no_ba               74          4   REML (th… 0.96      0.00723      0
+145 ba_vs_no_ba              148          0.5 DL        1         0.00460      0
+146 ba_vs_no_ba              148          0.5 Nested m… 0.997     0.00444      0
+147 ba_vs_no_ba              148          0.5 Plain me… 0.997     0.00474      0
+148 ba_vs_no_ba              148          0.5 REML (th… 1         0.00461      0
+149 ba_vs_no_ba              148          1   DL        1         0.00507      0
+150 ba_vs_no_ba              148          1   Nested m… 1         0.00480      0
+151 ba_vs_no_ba              148          1   Plain me… 0.993     0.00520      0
+152 ba_vs_no_ba              148          1   REML (th… 1         0.00508      0
+153 ba_vs_no_ba              148          2   DL        1         0.00489      0
+154 ba_vs_no_ba              148          2   Nested m… 1         0.00445      0
+155 ba_vs_no_ba              148          2   Plain me… 1         0.00495      0
+156 ba_vs_no_ba              148          2   REML (th… 1         0.00489      0
+157 ba_vs_no_ba              148          4   DL        1         0.00494      0
+158 ba_vs_no_ba              148          4   Nested m… 1         0.00462      0
+159 ba_vs_no_ba              148          4   Plain me… 1         0.00495      0
+160 ba_vs_no_ba              148          4   REML (th… 1         0.00494      0
+161 military_vs_prof           5          0.5 DL        0.477     0.0163       0
+162 military_vs_prof           5          0.5 Nested m… 0.193     0.0160       0
+163 military_vs_prof           5          0.5 Plain me… 0.183     0.0249       0
+164 military_vs_prof           5          0.5 REML (th… 0.503     0.0163       0
+165 military_vs_prof           5          1   DL        0.673     0.0130       0
+166 military_vs_prof           5          1   Nested m… 0.28      0.0126       0
+167 military_vs_prof           5          1   Plain me… 0.237     0.0178       0
+168 military_vs_prof           5          1   REML (th… 0.673     0.0129       0
+169 military_vs_prof           5          2   DL        0.707     0.0120       0
+170 military_vs_prof           5          2   Nested m… 0.39      0.0118       0
+171 military_vs_prof           5          2   Plain me… 0.383     0.0151       0
+172 military_vs_prof           5          2   REML (th… 0.703     0.0120       0
+173 military_vs_prof           5          4   DL        0.81      0.0101       0
+174 military_vs_prof           5          4   Nested m… 0.487     0.00977      0
+175 military_vs_prof           5          4   Plain me… 0.493     0.0121       0
+176 military_vs_prof           5          4   REML (th… 0.827     0.0101       0
+177 military_vs_prof          10          0.5 DL        0.797     0.0117       0
+178 military_vs_prof          10          0.5 Nested m… 0.543     0.0115       0
+179 military_vs_prof          10          0.5 Plain me… 0.347     0.0174       0
+180 military_vs_prof          10          0.5 REML (th… 0.79      0.0117       0
+181 military_vs_prof          10          1   DL        0.873     0.00960      0
+182 military_vs_prof          10          1   Nested m… 0.697     0.00912      0
+183 military_vs_prof          10          1   Plain me… 0.473     0.0140       0
+184 military_vs_prof          10          1   REML (th… 0.887     0.00963      0
+185 military_vs_prof          10          2   DL        0.93      0.00823      0
+186 military_vs_prof          10          2   Nested m… 0.813     0.00755      0
+187 military_vs_prof          10          2   Plain me… 0.623     0.0108       0
+188 military_vs_prof          10          2   REML (th… 0.93      0.00820      0
+189 military_vs_prof          10          4   DL        0.96      0.00766      0
+190 military_vs_prof          10          4   Nested m… 0.9       0.00688      0
+191 military_vs_prof          10          4   Plain me… 0.76      0.00864      0
+192 military_vs_prof          10          4   REML (th… 0.953     0.00761      0
+193 military_vs_prof          20          0.5 DL        0.947     0.00778      0
+194 military_vs_prof          20          0.5 Nested m… 0.927     0.00737      0
+195 military_vs_prof          20          0.5 Plain me… 0.573     0.0127       0
+196 military_vs_prof          20          0.5 REML (th… 0.957     0.00776      0
+197 military_vs_prof          20          1   DL        0.983     0.00662      0
+198 military_vs_prof          20          1   Nested m… 0.967     0.00636      0
+199 military_vs_prof          20          1   Plain me… 0.74      0.00896      0
+200 military_vs_prof          20          1   REML (th… 0.983     0.00662      0
+201 military_vs_prof          20          2   DL        0.993     0.00637      0
+202 military_vs_prof          20          2   Nested m… 0.997     0.00563      0
+203 military_vs_prof          20          2   Plain me… 0.89      0.00724      0
+204 military_vs_prof          20          2   REML (th… 0.993     0.00634      0
+205 military_vs_prof          20          4   DL        0.997     0.00520      0
+206 military_vs_prof          20          4   Nested m… 1         0.00470      0
+207 military_vs_prof          20          4   Plain me… 0.963     0.00616      0
+208 military_vs_prof          20          4   REML (th… 0.997     0.00518      0
+209 military_vs_prof          40          0.5 DL        0.997     0.00527      0
+210 military_vs_prof          40          0.5 Nested m… 0.997     0.00490      0
+211 military_vs_prof          40          0.5 Plain me… 0.763     0.00928      0
+212 military_vs_prof          40          0.5 REML (th… 0.997     0.00525      0
+213 military_vs_prof          40          1   DL        1         0.00464      0
+214 military_vs_prof          40          1   Nested m… 1         0.00439      0
+215 military_vs_prof          40          1   Plain me… 0.94      0.00646      0
+216 military_vs_prof          40          1   REML (th… 1         0.00463      0
+217 military_vs_prof          40          2   DL        1         0.00394      0
+218 military_vs_prof          40          2   Nested m… 1         0.00354      0
+219 military_vs_prof          40          2   Plain me… 1         0.00510      0
+220 military_vs_prof          40          2   REML (th… 1         0.00394      0
+221 military_vs_prof          40          4   DL        1         0.00353      0
+222 military_vs_prof          40          4   Nested m… 1         0.00329      0
+223 military_vs_prof          40          4   Plain me… 1         0.00434      0
+224 military_vs_prof          40          4   REML (th… 1         0.00353      0

@@ -1,0 +1,592 @@
+---
+title: "Peyton, Huber, and Coppock (2022)"
+subtitle: "The generalizability of online experiments conducted during the COVID-19 pandemic. *Journal of Experimental Political Science* 9 (3)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/peyton_huber_coppock_2022.html)
+
+```{r}
+source("R/site.R")
+study <- "peyton_huber_coppock_2022_study_4"
+```
+
+```{r}
+study_3 <- "peyton_huber_coppock_2022_study_3"
+s3_out <- file.path("studies", study_3, "output")
+s3_var <- read_csv(file.path(s3_out, "variations.csv"), show_col_types = FALSE)
+s3_check <- read_csv(file.path(s3_out, "real_data_check.csv"), show_col_types = FALSE)
+s3_pooled <- s3_check |> filter(scale == "Glass's delta", str_starts(summary, "Pooled"))
+s3_raw <- s3_check |> filter(scale == "Raw", str_starts(summary, "Pooled"))
+s3_assign <- read_csv(file.path(s3_out, "assignment_check.csv"), show_col_types = FALSE)
+s3_arm <- read_csv(file.path(s3_out, "arm_check.csv"), show_col_types = FALSE)
+s3_diag <- read_study(study_3)
+s3_models <- read_csv(file.path(s3_out, "models.csv"), show_col_types = FALSE)
+s3_ex_post <- s3_diag |> filter(family %in% c("Copula OLS", "Forest"))
+s3_pct <- function(x) sprintf("%.0f", 100 * x)
+s3_rng <- function(x, digits = 2) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x))), " to ")
+s3_meaningful <- 0.05
+s3_mde <-
+  s3_var |>
+  filter(method == "DIM") |>
+  summarize(sd_estimate = mean(sd_estimate), .by = n) |>
+  mutate(mde = 2.8 * sd_estimate, inquiry = "framing effect", estimand = "Framing effect")
+s3_mde_at <- function(size) sprintf("%.2f", s3_mde$mde[s3_mde$n == size])
+s3_power <- function(size, method = "DIM", model = "Ex ante, effect = 0.05, slope = 0") s3_var$power[s3_var$method == method & s3_var$model == model & s3_var$n == size]
+s3_first <- function(method = "DIM") {
+  d <- s3_var |> filter(method == .env$method, model == "Ex ante, effect = 0.05, slope = 0", power > 0.8) |> arrange(n)
+  d$n[1]
+}
+s3_delta <- mean(s3_var$mean_estimand[s3_var$model == "Ex ante, effect = 0.05, slope = 0"])
+s3_n <- sum(s3_arm$assigned)
+s3_answered <- sum(s3_arm$answered)
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(method == "DIM") |>
+  summarize(sd_estimate = mean(sd_estimate), .by = n) |>
+  mutate(mde = 2.8 * sd_estimate, inquiry = "wording effect", estimand = "Wording effect")
+mde_at <- function(size) sprintf("%.2f", mde$mde[mde$n == size])
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant.
+n_for <- function(effect) signif(mean(mde$mde * sqrt(mde$n))^2 / effect^2, 2)
+ex_ante_delta <- mean(variations$mean_estimand[str_starts(variations$model, "Ex ante, effect = 0.1")])
+check <-
+  variations |>
+  filter(method == "DIM", str_starts(model, "Ex ante, effect = 0.1")) |>
+  mutate(normal_power = pnorm(mean_estimand / sd_estimate - qnorm(0.975)))
+sd_gap <- variations |> filter(method == "DIM") |> summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = n)
+power_at <- function(size) str_flatten(unique(sprintf("%.2f", range(variations$power[str_starts(variations$model, "Ex ante, effect = 0.1") & variations$n == size]))), " to ")
+pooled <- read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |> filter(str_starts(summary, "Pooled"))
+```
+
+```{r}
+pm_study <- "peyton_huber_coppock_2022_study_meta"
+pm_out <- file.path("studies", pm_study, "output")
+pm_pairs <- read_csv(file.path(pm_out, "pairs.csv"), show_col_types = FALSE)
+pm_check <- read_csv(file.path(pm_out, "real_data_check.csv"), show_col_types = FALSE)
+pm_seeded <- read_csv(file.path(pm_out, "real_data_check_seeded_failure.csv"), show_col_types = FALSE)
+pm_real <- read_csv(file.path(pm_out, "real_estimators.csv"), show_col_types = FALSE)
+pm_par <- read_csv(file.path(pm_out, "parameters.csv"), show_col_types = FALSE)
+pm_models <- read_csv(file.path(pm_out, "diagnosands.csv"), show_col_types = FALSE)
+pm_var <- read_csv(file.path(pm_out, "variations.csv"), show_col_types = FALSE)
+pm_ec <- read_csv(file.path(pm_out, "error_covariance.csv"), show_col_types = FALSE)
+pm_f2 <- \(x) sprintf("%.2f", x)
+pm_pct <- \(x) sprintf("%.0f percent", 100 * x)
+e_ratio <- "Mean ratio, pairs signed alike (the paper's)"
+e_rom <- "Ratio of mean estimates"
+e_mom <- "Moments net of error covariance, group bootstrap"
+e_sig <- "Significant differences (the paper's)"
+e_bh <- "Significant differences, BH (the paper's)"
+panel_names <- c(nonconjoint = "Non-conjoint (Figure 2)", conjoint = "Conjoint (Figure 3)")
+pm_dg <- \(p, model_prefix, est, inq) diagnosand_row(pm_models, model_prefix, est, inq, panel = p)
+pm_r <- \(p, est, inq) {
+  out <- pm_real |> filter(panel == p, estimator == est, inquiry == inq)
+  stopifnot(nrow(out) == 1)
+  out
+}
+pm_v <- \(p, model_label, est, inq, mult) pm_var |> filter(panel == p, model == model_label, estimator == est, inquiry == inq, abs(respondent_multiplier - mult) < 1e-9)
+pm_ci <- \(x) str_c("[", pm_f2(x$conf.low), ", ", pm_f2(x$conf.high), "]")
+pm_offdiag <- pm_ec |> filter(effect_a != effect_b, correlation != 0)
+```
+
+**Abstract.** Peyton, Huber, and Coppock (2022) replicated twelve classic survey experiments on weekly Lucid samples during 2020. Two of them are declared here as individual experiments: Study 3, gain versus loss framing, and Study 4, welfare wording.
+
+Study 3 is the Asian disease problem framed in lives saved or in deaths, for `r scales::label_comma()(s3_n)` respondents in five weeks. They are the no-cue cell of Study 5, which crosses the frame with a party cue, so the two studies share respondents. The declaration takes the framing effect in standard deviations of the gain-frame answers (Glass's delta) as the inquiry, and the paper's inverse-variance pooling of the weekly estimates reproduces the pooled effect of `r sprintf("%.3f", s3_pooled$published_estimate)` (SE `r sprintf("%.3f", s3_pooled$published_se)`). The diagnosis finds the three estimators (the blocked difference in means, Lin, and the paper's pooling) interchangeable, with power of 1 for a raw effect of 0.1. The lesson for the next experiment is that a raw effect of 0.05, a third of the one found, first passes power 0.8 in the simulated grid at `r scales::label_comma()(s3_first("DIM"))` respondents (`r sprintf("%.2f", s3_power(s3_first("DIM")))`).
+
+Study 4 is the wording experiment that asks about spending on "welfare" or on "assistance to the poor": 12,230 respondents in ten weeks, each assigned a wording by coin flip. The declaration formalizes the paper's inquiry, the wording effect in standard deviations of the welfare-wording answers (Glass's delta) pooled over weeks, with the blocked difference in means as the answer strategy, and it reproduces the pooled estimate (`r sprintf("%.3f", pooled$declared_estimate)`, SE `r sprintf("%.3f", pooled$declared_se)`) and every weekly estimate. The diagnosis finds both estimators unbiased under every model, with standard errors that cover or are conservative, and power of 1 at the effect the study found. The redesign varies only the number of respondents, and Lin adjustment gains a few percent at any size. The lesson for the next experiment is that a wording effect of this kind needs few respondents: a raw effect of 0.1, a third of the one found, is detected with simulated power `r power_at(3000)` at 3,000 respondents, the first simulated size past 0.8.
+
+Each of the twelve is compared with its original and benchmark estimates, and that comparison, the paper's own meta-study, is declared in [the last section](#the-papers-comparison-69-pre-covid-and-covid-era-pairs). The paper's average, that COVID-era effects were 73 percent as large as pre-COVID ones, is a mean of ratios of estimates and runs high: the ratio of mean effects is `r pm_f2(pm_r("nonconjoint", e_rom, "ratio_of_means")$estimate)` in the non-conjoint panel and `r pm_f2(pm_r("conjoint", e_rom, "ratio_of_means")$estimate)` in the conjoint panel, against the paper's `r pm_f2(pm_r("nonconjoint", e_ratio, "ratio_of_means")$estimate)` and `r pm_f2(pm_r("conjoint", e_ratio, "ratio_of_means")$estimate)`. The significant differences the paper counts are far more than unchanged effects would produce.
+
+## Study 3: gain versus loss framing (the Asian disease problem)
+
+### Declaration
+
+```{r}
+design_source(study_3)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The `r scales::label_comma()(s3_n)` respondents in five weekly Lucid waves (weeks 1, 3, 7, 8, and 13) who were assigned a frame and, in weeks 7, 8, and 13, no party cue; `r scales::label_comma()(s3_answered)` of them answered. The outcome is 1 for the risky program and 0 for the sure-thing program. Item nonresponse (`r scales::label_comma()(s3_n - s3_answered)` respondents, 35 percent of week 3 and 1 to 23 percent of the other weeks) is held fixed across frames: the responders are the population, and the response rates are 0.83 in both frames. The inventory row's 5,920 respondents is the total over all cells of the five weeks, cue cells included; the paper's Study 3 keeps the no-cue cell only, so 5,920 does not describe this experiment. Covariates are the week and demographics (age, sex, race, region, education, and seven-point party identification), all pre-treatment.
+- **Inquiry.** The paper estimates the framing effect (loss frame minus gain frame) within each week, divides it by the standard deviation of the gain-frame answers in that week (Glass's delta), and pools the five weeks by inverse-variance weights. The published pooled summary is on that scale (`r sprintf("%.3f", s3_pooled$published_estimate)`, SE `r sprintf("%.3f", s3_pooled$published_se)`), so the declared inquiry is that quantity: each respondent's framing effect divided by their week's standard deviation of the gain-frame outcome, averaged over respondents. The paper also reports each week's raw difference (the table below includes them), and the raw pooled effect is `r sprintf("%.3f", s3_raw$published_estimate)`. Inverse-variance weights are close to sample-size weights, so a respondent-weighted average is the pooled quantity.
+- **Data strategy.** One independent coin flip per respondent at 0.5, pooled over the five weeks. The deposit does not document the platform's procedure, so `assignment_procedure()` decides it from the frame as run (weeks 1 and 3 randomized the frame alone, weeks 7, 8, and 13 randomized frame and party cue jointly into six cells): the realized sizes give a chi-square of `r sprintf("%.1f", s3_assign$chi2[1])` on `r s3_assign$df[1]` df, lower tail `r sprintf("%.3f", s3_assign$p_lower[1])`, consistent with independent draws, so assignment is simple. The no-cue cell alone gives `r sprintf("%.2f", s3_assign$chi2[2])` on `r s3_assign$df[2]` df, lower tail `r sprintf("%.4f", s3_assign$p_lower[2])`, which is just under the 0.01 threshold; the page treats that as a chance feature of a subsample cut on the cue (a cut on a randomized variable leaves the frame's counts random) and declares the assignment as run. Study 3's rows in weeks 7, 8, and 13 are the no-cue cell of Study 5 (the same frame crossed with a Democratic, Republican, or no party cue on the sure-thing program): one randomization, the same respondents (1,283 of them), and the same answers (the deposit's `AD_Y_pfp` is one minus Study 5's `AD_Y_sure_thing`), not a separate experiment, so Studies 3 and 5 are not independent. Measurement puts the outcome on the Glass's delta scale: each answer is divided by the standard deviation of the gain-frame answers in its week, as the paper does.
+- **Answer strategy.** Three estimators of the one framing effect on the Glass's delta scale, all with HC2 standard errors. The difference in means blocked on week (`difference_in_means(..., blocks = week)`) weights each week by its size, which is the respondent-weighted inquiry. The paper's own pooling (`pooled_by_weeks`, a custom estimator: a regression per week combined by inverse-variance weights, with the normal interval the paper reports) is the published estimator. Lin's covariate adjustment of the same outcome on week and demographics (`lm_lin()`) is the alternative.
+
+#### The real data
+
+The paper's pooling reproduces the published pooled summary and every weekly estimate and standard error, raw and in Glass's delta units, to the printed precision. The stock blocked difference in means weights the weeks by size instead and returns `r sprintf("%.3f", s3_pooled$dim_estimate)` (SE `r sprintf("%.3f", s3_pooled$dim_se)`) against the published `r sprintf("%.3f", s3_pooled$published_estimate)` (`r sprintf("%.3f", s3_pooled$published_se)`): the two weightings differ in the third decimal, which is why the published estimator is declared as well.
+
+```{r}
+s3_check |>
+  mutate(reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Scale = scale, Summary = summary, Respondents = n, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces,
+    `DIM estimate` = dim_estimate, `DIM SE` = dim_se, `Lin estimate` = lin_estimate, `Lin SE` = lin_se) |>
+  gt() |>
+  fmt_number(c(`Published estimate`, `Declared estimate`, `Published SE`, `Declared SE`, `DIM estimate`, `DIM SE`, `Lin estimate`, `Lin SE`), decimals = 3) |>
+  fmt_integer(Respondents) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The effect is `r sprintf("%.1f", s3_pooled$published_estimate / s3_pooled$published_se)` standard errors from zero, so power at the realized effect is 1 under every ex post model and the diagnosis is about size, coverage, and the ex ante effects. Ex ante effects are added to the gain-frame outcome on the raw 0 to 1 scale and each result is rounded at random onto 0 or 1, so the average raw effect holds in expectation; a nominal 0.05 gives an estimand of `r sprintf("%.2f", s3_delta)` in Glass's delta units (the table gives each estimand). The lines in the figure are the three estimators of the one framing effect.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power by ex ante framing effect, raw scale. The three lines are three estimators of the one framing effect (DIM, Lin, and Pooled by weeks). Dotted lines mark 0.05 and 0.8."
+power_plot(study_3, x = "effect", x_label = "Framing effect (loss minus gain frame), raw 0 to 1 scale", keep = slope == 0)
+```
+
+```{r}
+s3_null <- s3_diag |> filter(design %in% c("Sharp null", "Ex ante, effect = 0, slope = 0"))
+s3_cover_hom <- s3_diag |> filter(family %in% c("Constant", "Sharp null") | (family == "Ex ante" & slope == 0))
+```
+
+Size holds under the sharp null and the zero ex ante effect (rejection rates `r s3_rng(s3_null$power, 3)` in `r s3_diag$n_sims[1]` simulations, all three estimators). A raw effect of 0.05 is detected with power `r s3_rng(s3_diag$power[s3_diag$design == "Ex ante, effect = 0.05, slope = 0"])` at the realized N, and 0.1 or more with power 1. Coverage is `r s3_rng(s3_cover_hom$coverage)` under the sharp null, the constant effect, and the ex ante models with no heterogeneity. The pooling and the blocked difference in means differ by at most `r sprintf("%.3f", max(abs(s3_diag$bias[s3_diag$method == "Pooled by weeks"] - s3_diag$bias[s3_diag$method == "DIM"])))` in bias under any model.
+
+Every estimator relies only on random assignment, so the ex post models cannot catch one out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each respondent's gain-frame answer against their loss-frame answer under each ex post model, for 400 respondents (jittered); the dashed line is no effect. Control is the gain frame and treated is the loss frame.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The answer is 0 or 1 in both frames, so imputed answers must be 0 or 1. Copula OLS fits a logit on the covariates within each frame, and Forest a probability forest; a respondent's draw is tied across frames by rho, at rho = 0 independently given the covariates and at rho = 1 with the same rank in both frames, so effects are never negative. The constant-effect model and the ex ante shifts round each target onto 0 and 1. The table counts potential outcomes that are not 0 or 1 under every model: there are none.
+
+```{r}
+read_csv(file.path(s3_out, "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Not 0 or 1` = off_support) |>
+  gt() |>
+  fmt_integer(`Not 0 or 1`) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study_3, control = "Y_Z_gain", treated = "Y_Z_loss", axis_label = "Risky program", jitter = 0.08, ncol = 4)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+ex_post_plot(study_3)
+```
+
+Neither estimator is biased under any model (the largest absolute bias is `r sprintf("%.3f", max(abs(s3_ex_post$bias)))` in Glass's delta units). Coverage is `r s3_rng(s3_ex_post$coverage[s3_ex_post$rho == 0])` under the models that tie a respondent's two answers loosely (rho = 0) and `r s3_rng(s3_ex_post$coverage[s3_ex_post$rho == 1])` at rho = 1: the Neyman standard errors are conservative when effects vary across respondents, as they should be. Lin adjustment changes the standard deviation of the estimates by at most `r s3_pct(max(abs(1 - s3_ex_post$sd_estimate[s3_ex_post$method == "Lin"] / s3_ex_post$sd_estimate[s3_ex_post$method == "DIM"])))` percent. The paper's standard error (`r sprintf("%.3f", s3_pooled$published_se)`) is close to the standard deviation of the estimates under the rho = 1 models (`r s3_rng(s3_ex_post$sd_estimate[s3_ex_post$rho == 1 & s3_ex_post$method == "DIM"], 3)`) and conservative against the rho = 0 models (`r s3_rng(s3_ex_post$sd_estimate[s3_ex_post$rho == 0 & s3_ex_post$method == "DIM"], 3)`).
+
+```{r}
+diagnosand_table(study_3, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study_3, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study_3)
+```
+
+</details>
+
+### Redesign
+
+A follow-up framing experiment would ask how many respondents detect a modest effect, and whether adjustment helps. The variations hold four models fixed: ex ante effects of 0 and 0.05 on the raw scale (a third of the effect found, `r sprintf("%.2f", s3_delta)` in Glass's delta units), and Copula OLS at rho = 0 and 1, under which both frames keep their values and effects vary across respondents. All three estimators rely only on random assignment, so the Copula OLS models serve to check standard errors rather than an estimator's assumption.
+
+The only parameter varied is the number of respondents (1,000 to 24,000, the realized 3,413 included). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement. The resampling keeps the five weeks in their realized proportions. Untested, because pooling the weeks fixes them: the number of waves, week-to-week variation in the effect (the published fixed-effect pooling assumes none), and the share assigned to each frame, which stays at the as-run 0.5. Blocking is not varied: the weeks are already blocked in the estimators, and Lin adjustment on week and demographics changes the standard deviation by at most `r s3_pct(max(abs(1 - s3_ex_post$sd_estimate[s3_ex_post$method == "Lin"] / s3_ex_post$sd_estimate[s3_ex_post$method == "DIM"])))` percent. The as-run assignment, independent coin flips, is defined for any N, so the baseline is the design as run. The cue arms of Study 5 are not varied: this declaration is the no-cue cell.
+
+Power is the quantity at issue at the meaningful effect, so the figure plots power under the two ex ante models, one line per estimator.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "Power by number of respondents (log scale) under the ex ante models. The three lines are three estimators of the one framing effect (DIM, Lin, and Pooled by weeks). Dotted lines mark 0.05 and 0.8."
+gg_df <- s3_var |> filter(family == "Ex ante")
+variations_plot(gg_df, y = "power", cols = "model", x_label = "Respondents", base_size = 11)
+```
+
+Size holds at every size (rejection rates `r s3_rng(s3_var$power[s3_var$model == "Ex ante, effect = 0, slope = 0"])` under no effect, coverage `r s3_rng(s3_var$coverage[s3_var$model == "Ex ante, effect = 0, slope = 0"])`). At the meaningful effect, power for the blocked difference in means is `r sprintf("%.2f", s3_power(2000))` at 2,000 respondents, `r sprintf("%.2f", s3_power(3413))` at the realized 3,413, and `r sprintf("%.2f", s3_power(5000))` at 5,000. Coverage under the Copula OLS models is `r s3_rng(s3_var$coverage[str_starts(s3_var$model, "Copula")])`. Neither estimator is materially biased at any size: the largest absolute bias is `r sprintf("%.3f", max(abs(s3_var$bias)))` in Glass's delta units, at a standard deviation of `r sprintf("%.2f", s3_var$sd_estimate[which.max(abs(s3_var$bias))])`.
+
+<details><summary>All variations</summary>
+
+```{r}
+s3_var |>
+  arrange(model, method, n) |>
+  select(Model = model, Respondents = n, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The paper names no meaningful framing effect, so this page takes a third of the effect found: a raw effect of 0.05 (`r sprintf("%.2f", s3_delta)` in Glass's delta units, standard deviations of the gain-frame answers), because a replication whose effect has shrunk to that size would still be a framing effect worth detecting, and the weekly raw estimates run from 0.12 to 0.19. The minimum detectable effect (2.8 times the standard deviation of the blocked difference in means, averaged over the four held models) is `r s3_mde_at(3413)` at the paper's 3,413 respondents, `r s3_mde_at(5000)` at 5,000, and `r s3_mde_at(12000)` at 12,000.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "The smallest framing effect detected with power 0.8, in standard deviations of the gain-frame answers (Glass's delta), by number of respondents (log scale), for the blocked difference in means. The dotted line marks the design as run."
+gg_df <- s3_mde
+mde_plot(gg_df, as_run = 3413, y_label = "Minimum detectable effect (gain-frame SD)")
+```
+
+At the meaningful effect the blocked difference in means has simulated power `r sprintf("%.2f", s3_power(3413))` at the realized 3,413 respondents, just under 0.8, and first passes 0.8 at `r scales::label_comma()(s3_first("DIM"))` respondents (power `r sprintf("%.2f", s3_power(s3_first("DIM")))`), the next size simulated; Lin adjustment and the paper's pooling first pass at `r scales::label_comma()(s3_first("Lin"))` (`r sprintf("%.2f", s3_power(s3_first("Lin"), "Lin"))`) and `r scales::label_comma()(s3_first("Pooled by weeks"))` (`r sprintf("%.2f", s3_power(s3_first("Pooled by weeks"), "Pooled by weeks"))`). A follow-up of this contrast should plan on about `r scales::label_comma()(s3_first("DIM"))` respondents for an effect of 0.05 on the raw scale, while the realized 3,413 already has power 1 at raw effects of 0.1 or more (Diagnosis), an effect near the one found (`r sprintf("%.2f", s3_raw$published_estimate)` raw). The three estimators do not differ materially, so the blocked difference in means is adequate; the advice depends on the Copula OLS models and the ex ante effects of 0 and 0.05.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study_3, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study_3, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study_3, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study_3, "variations.R")
+```
+
+</details>
+
+**Known issues.** The analysis-ready data are the deposit's `phc_replications.rds`, read from the maintained replication repository's `original/` folder, and the published estimates are that repository's `appendix_study_estimates.csv`, `phc_summary_clean.csv`, and `text_pooled_benchmarks.csv`. The inventory's 5,920 respondents is the five weeks' total over all cells including the party-cue cells; the declared sample is the 3,413 in the no-cue cell (2,821 with an answer). The paper's comparison with pre-COVID samples (Kahneman and Tversky, Coppock and McClellan, and Many Labs) is not declared.
+
+## Study 4: "welfare" versus "assistance to the poor"
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 12,230 respondents in ten weekly Lucid waves (weeks 1 to 4, 6 to 8, and 11 to 13) with a recorded wording. Weeks 5 and 9 asked everyone both wordings, so the paper calls them observational and leaves them out of the experimental summary, as does this declaration. Respondents with no recorded wording (192 in week 1, 75 in week 4, 103 in week 13) were not in the experiment. The outcome is the wish for federal spending on the program: increased (1), kept the same (0), or decreased (-1). Item nonresponse (1,075 respondents, 9 percent) is held fixed across arms: the responders are the population. The answered samples are 11,155 respondents, not the 11,030 in the inventory row (which the maintained code does not reproduce); the weekly Ns in `output/real_data_check.csv` are the ones the published estimates use. Covariates are the week and demographics (age, sex, race, region, education, and seven-point party identification), all pre-treatment.
+- **Inquiry.** The paper estimates the wording effect within each week, divides by the standard deviation of the welfare-wording answers in that week (Glass's delta), and pools the ten weeks by inverse-variance weights. The declared inquiry is that quantity: each respondent's effect of "assistance to the poor" over "welfare" wording divided by their week's standard deviation of the welfare-wording outcome, averaged over respondents. Inverse-variance weights are close to sample-size weights, so a respondent-weighted average is the pooled quantity; the pooling is part of the inquiry rather than a model of week-to-week variation in the effect.
+- **Data strategy.** One independent coin flip per respondent at 0.5, pooled over the ten weeks. Weekly arm sizes (for example 540 and 493 in week 1, 637 and 703 in week 4) differ by more than complete randomization would give, so simple random assignment is the best reading; the platform's procedure is not documented. In week 13 everyone answered both wordings in a random order and the paper uses only the one asked first, so the order is the assignment. Week is not a block of the assignment. Measurement puts the outcome on the Glass's delta scale: each answer is divided by the standard deviation of the welfare-wording answers in its week, as the paper does.
+- **Answer strategy.** The difference in means on the Glass's delta scale, blocked on week (`difference_in_means(..., blocks = week)`). It weights each week's difference by the week's size, which is the respondent-weighted inquiry. The paper pools the weekly differences by inverse-variance weights instead; on the real data the two agree to the printed precision, so no bespoke estimator is declared. The alternative is Lin's covariate adjustment of the same standardized outcome on week and demographics (`lm_lin()`).
+
+#### The real data
+
+On the real data the blocked difference in means returns the paper's pooled summary (0.434, SE 0.018), and each week's difference in means on the measured scale returns that week's published estimate and standard error, to the printed precision.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Summary = summary, Respondents = n, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces,
+    `Lin estimate` = lin_estimate, `Lin SE` = lin_se) |>
+  gt() |>
+  fmt_number(c(`Published estimate`, `Declared estimate`, `Published SE`, `Declared SE`, `Lin estimate`, `Lin SE`), decimals = 3) |>
+  fmt_integer(Respondents) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The effect is about 24 standard errors from zero, so power to detect it is 1 under every ex post model and the diagnosis is about precision and the standard errors. Ex ante effects are added to the welfare-wording outcome on the raw [-1, 1] scale and each result is rounded at random onto -1, 0, or 1, so the average raw effect holds in expectation and a nominal 0.3 gives an estimand of 0.41 in Glass's delta units (the table gives each estimand). The two lines in the figure are the two estimators (the blocked difference in means and Lin), not two inquiries.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power by ex ante wording effect, raw scale. The two lines are the two estimators of the one wording effect (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Wording effect (assistance to the poor minus welfare), raw [-1, 1] scale", keep = slope == 0)
+```
+
+Size holds under the sharp null (rejection rates 0.054 and 0.066 in 500 simulations). A raw effect of 0.05 (0.068 in Glass's delta units) is detected with power 0.93 to 0.94 and anything larger with power 1. Coverage is 0.93 to 0.97 under the ex ante and sharp null models. Under the constant effect model it is 0.97.
+
+Both estimators rely only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each respondent's welfare-wording answer against their assistance-to-the-poor answer under each ex post model, for 400 respondents (jittered); the dashed line is no effect. Control is the welfare wording and treated is assistance to the poor.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The answer is -1, 0, or 1 in both wordings, so imputed answers must be one of the three. Copula OLS fits an ordered logit on the covariates within each wording, and Forest a probability forest. A respondent's draw falls inside the interval of their own category, and the imputed answer is the category whose predicted probabilities contain the draw; rho ties the draws across wordings, at rho = 0 independently given the covariates and at rho = 1 with the same rank in both wordings, so effects are never negative. The constant-effect model and the ex ante shifts round each target onto the two categories that bracket it. The table counts potential outcomes that are not -1, 0, or 1 under every model: there are none.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Not -1, 0, or 1` = off_support) |>
+  gt() |>
+  fmt_integer(`Not -1, 0, or 1`) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "Y_Z_welfare", treated = "Y_Z_poor", axis_label = "Support", jitter = 0.08, ncol = 4)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+ex_post_plot(study)
+```
+
+Neither estimator is biased under any model (the largest bias is 0.002 in Glass's delta units, about a ninth of a standard deviation). Coverage is 0.99 to 1.00 under the models that tie a respondent's two answers loosely (Copula OLS and Forest at rho = 0) and 0.96 to 0.97 at rho = 1: the Neyman standard errors are conservative when effects vary across respondents, as they should be. Lin adjustment narrows the standard deviation of the estimates by 3 to 5 percent under the Copula OLS and Forest models. The paper's standard error (0.018) is close to the standard deviation of the estimates under the constant effect and rho = 1 models (0.016 to 0.017) and conservative against the rho = 0 models (0.012 to 0.014).
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+A follow-up wording experiment would ask how many respondents pin down the effect, and whether adjustment helps. The variations hold four models fixed. Two are ex ante effects of 0 and 0.1 on the raw scale, added to the welfare-wording outcome. Two are Copula OLS at rho = 0 and 1, under which both wordings keep their three values and effects vary across respondents. Both estimators rely only on random assignment, so the Copula OLS models serve to check the standard errors rather than an estimator's assumption.
+
+The only parameter varied is the number of respondents (1,500 to 24,000, the realized 12,230 included). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement. The resampling keeps the ten weeks in their realized proportions. Untested, because pooling the weeks fixes them: the number of waves, week-to-week variation in the effect (the published fixed-effect pooling assumes none), and the share assigned to each wording, which stays at the as-run 0.5. Blocking is not varied: Lin adjustment on week and demographics gains 3 to 5 percent in the standard deviation under the Copula OLS and Forest models, under the 10 percent threshold. The as-run assignment, independent coin flips, is defined for any N, so the baseline is the design as run.
+
+Power is 1 at the effect the study found at every size, so the figure shows precision, the standard deviation of the estimates, at the realized effect (the Copula OLS models, with both estimators, the blocked difference in means and Lin).
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "Standard deviation of the estimates (Glass's delta units) by number of respondents (log scale), under the Copula OLS models. The two lines are the two estimators (DIM and Lin)."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(str_detect(model, "^Copula OLS"))
+variations_plot(gg_df, y = "sd_estimate", y_label = "SD of estimates", cols = "model", x_label = "Respondents", base_size = 11)
+```
+
+The standard deviation here is a new sample's precision: each resample is a new population, so it includes the variation in the population's own effect and is larger than RMSE, which measures error against each resample's own effect. At the realized N it is 0.018 to 0.019, matching the paper's standard error of 0.018. Precision scales with the square root of the sample: across the four models and both estimators, 3,000 respondents give 0.034 to 0.040 and 24,000 give 0.012 to 0.014. For power at smaller effects, a raw effect of 0.1 (0.14 in Glass's delta units) is detected with power 0.71 to 0.75 at 1,500 respondents, 0.95 to 0.96 at 3,000, and 1 at 6,000. Size holds (rejection rates 0.04 to 0.06 under no effect, coverage 0.94 to 0.97 across sizes), and coverage under the Copula OLS models is 0.95 to 1.00. Neither estimator is materially biased at any size: the largest bias is 0.004 in Glass's delta units, at 1,500 respondents, against a standard deviation of 0.05.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  arrange(model, method, n) |>
+  select(Model = model, Respondents = n, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The wording experiment says how large the next one has to be, and the answer is small. The effect is measured in Glass's delta units, standard deviations of the welfare-wording answers, so the minimum detectable effect reads in standard deviations of the control wording. With the paper's 12,230 respondents it is `r mde_at(12230)`; at 3,000 respondents it is `r mde_at(3000)`, and at 1,500 it is `r mde_at(1500)`. For an effect of 0.1 on the raw [-1, 1] scale, which is `r sprintf("%.2f", ex_ante_delta)` in delta units, simulated power is `r power_at(1500)` at 1,500 respondents and first passes 0.8 at 3,000, the next size simulated (`r power_at(3000)`); the normal approximation puts the crossing near `r scales::label_comma()(n_for(ex_ante_delta))`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "The smallest wording effect detected with power 0.8, in standard deviations of the welfare-wording answers (Glass's delta), by number of respondents (log scale), for the blocked difference in means. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 12230, y_label = "Minimum detectable effect (control-wording SD)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), for the blocked difference in means, averaged over the four models the variations hold fixed, whose standard deviations differ by at most `r sprintf("%.0f", 100 * (max(sd_gap$ratio) - 1))` percent at any size. The simulated power agrees: under the ex ante effect of 0.1, the normal-approximation power implied by each size's standard deviation and estimand is within `r sprintf("%.2f", max(abs(check$normal_power - check$power)))` of the simulated power at every size, and at 1,500 respondents, where the minimum detectable effect `r mde_at(1500)` is above the estimand, it is `r sprintf("%.2f", check$normal_power[check$n == 1500])` against a simulated `r sprintf("%.2f", check$power[check$n == 1500])`. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+A follow-up of this wording contrast can be planned at about 3,000 respondents for a raw effect of 0.1 and 1,500, the smallest size simulated, already gives power 1 for an effect near the observed 0.32 (0.43 in Glass's delta units); anything smaller rests on the normal approximation. Lin adjustment is optional (it gains a few percent) and the blocked difference in means is adequate at 3,000 or more respondents; this advice depends on the Copula OLS models and the ex ante effects of 0 and 0.1.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The analysis-ready data are the deposit's `phc_replications.rds`, read from the maintained replication repository's `original/` folder, and the published estimates are that repository's `appendix_study_estimates.csv` and `phc_summary_clean.csv`. The inventory's 11,030 respondents in 9 weeks does not match the ten weeks and 11,155 answered respondents the paper's code uses.
+
+## The paper's comparison: 69 pre-COVID and COVID-era pairs
+
+The paper's central comparison sets each replicated effect's pre-COVID summary (the original study, pooled with pre-pandemic replications where they exist) beside its COVID-era summary (the Lucid weeks that carried it): `r sum(pm_pairs$panel == "nonconjoint")` non-conjoint effects in Figure 2 and `r sum(pm_pairs$panel == "conjoint")` AMCEs of the Hainmueller and Hopkins immigration conjoint in Figure 3. The paper summarizes them in three ways: the COVID-era estimates were "on average, 73% as large" as the pre-COVID ones (`r pm_f2(pm_r("nonconjoint", e_ratio, "ratio_of_means")$estimate)` non-conjoint, `r pm_f2(pm_r("conjoint", e_ratio, "ratio_of_means")$estimate)` conjoint), `r sum(pm_real$estimate[pm_real$inquiry == "same_sign"])` of `r nrow(pm_pairs)` pairs are signed alike, and `r pm_r("nonconjoint", e_sig, "significant_differences")$estimate` of 28 and `r pm_r("conjoint", e_sig, "significant_differences")$estimate` of 41 differences are significant at 0.05 (`r pm_r("nonconjoint", e_bh, "significant_differences")$estimate` and `r pm_r("conjoint", e_bh, "significant_differences")$estimate` after the Benjamini-Hochberg correction). The question this section asks is what those numbers estimate, and how they would come out if nothing had changed.
+
+**Summary.** The paper's average is a mean of ratios of estimates, and a ratio with a noisy denominator is pulled up: when a pre-COVID estimate lands low by chance, its ratio is large, and the pairs signed alike are the ones whose estimates did not cross zero. The ratio of the mean COVID-era effect to the mean pre-COVID effect is `r pm_f2(pm_r("nonconjoint", e_rom, "ratio_of_means")$estimate)` `r pm_ci(pm_r("nonconjoint", e_mom, "ratio_of_means"))` in the non-conjoint panel and `r pm_f2(pm_r("conjoint", e_rom, "ratio_of_means")$estimate)` `r pm_ci(pm_r("conjoint", e_mom, "ratio_of_means"))` in the conjoint panel, against the paper's `r pm_f2(pm_r("nonconjoint", e_ratio, "ratio_of_means")$estimate)` and `r pm_f2(pm_r("conjoint", e_ratio, "ratio_of_means")$estimate)`. The COVID-era effects were smaller than the paper's average says. The significance counts, by contrast, are far beyond what unchanged effects produce, so the paper's conclusion that the effects shrank stands.
+
+### Declaration
+
+The unit is a point of Figure 2 or 3: one effect's pre-COVID summary and its COVID-era summary, each an inverse-variance fixed-effect pool of per-survey estimates (Glass's delta in the non-conjoint panel, AMCEs in probability points in the conjoint panel). The two panels are on different scales and are declared separately, as the paper presents them. Effects are grouped by study in the non-conjoint panel (`r n_distinct(pm_pairs$cluster[pm_pairs$panel == "nonconjoint"])` studies) and by attribute in the conjoint panel (`r n_distinct(pm_pairs$attribute, na.rm = TRUE)` attributes).
+
+```{r}
+design_source(pm_study, "meta_design.R")
+```
+
+- **Model.** In each panel, an effect's true pre-COVID value is a mean, plus a group effect, plus a departure of its own; its true COVID-era value is `a + b` times that, plus a departure `delta` with SD `sigma_delta`. In the fitted model the parameters are moment estimates from the real data, net of sampling error. In the unchanged model `a` is 0, `b` is 1, and `sigma_delta` is 0, so every effect is the same in both periods.
+- **Inquiry.** The ratio of the mean true COVID-era effect to the mean true pre-COVID effect, which is what "on average, X% as large" describes; the slope `b`; the correlation of true effects; and two properties of the drawn pairs, the expected number signed alike and the expected number of significant differences (the sum over pairs of the power of the paper's z test at the true difference). The paper's wording can also be read as the mean over pairs of the ratio of true effects; that inquiry is declared too, and it is long-tailed, because a true pre-COVID effect near zero makes its ratio arbitrarily large.
+- **Data strategy.** Each estimate is its true value plus a normal error at its published summary SE, times `se_scale`. A pair's two estimates come from different respondents, so their errors are independent. Effects of one study share respondents within a sample (several outcomes of one treatment, several arms against one control, and all 41 AMCEs of one conjoint regression), and their errors are drawn with the covariance of the published pools (`error_cov.R`: per-survey HC2 score cross-products, or the conjoint fit's CR2 covariance, pooled with the published weights). The covariances reproduce every published summary SE to 1e-13; the `r scales::label_comma()(nrow(pm_offdiag))` nonzero correlations across the two samples range from `r pm_f2(min(pm_offdiag$correlation))` to `r pm_f2(max(pm_offdiag$correlation))`. Model 3 sets them to zero.
+- **Answer strategy.** The paper's four summaries (mean ratio over pairs signed alike, pairs signed alike, and significant differences with and without the Benjamini-Hochberg correction); the ratio of mean estimates; moments net of the error covariance, with a percentile interval from 200 bootstraps of whole groups; and Deming regression. In the conjoint panel every AMCE shares respondents, so the attribute bootstrap resamples units whose errors are correlated across as well as within attributes.
+
+#### The real data
+
+The declared estimators on the `r nrow(pm_pairs)` pairs reproduce all `r nrow(pm_check)` of the paper's summaries against the maintained reproduction (ratios at its three decimals, counts exactly). Against the printed text, `r sum(pm_check$pass_printed)` match; the one that does not is the non-conjoint 49 percent, which the pipeline gives as 48.3 (erratum 4 of the maintained edition). The significance counts are the 2023 corrigendum's. Moving one non-conjoint COVID-era estimate up five SEs makes `r sum(!pm_seeded$pass_maintained)` of the `r nrow(pm_seeded)` fail, so the check can fail.
+
+```{r}
+pm_real |>
+  filter(estimator != "Moments net of error variance only, group bootstrap", !(estimator == e_ratio & inquiry == "mean_true_ratio")) |>
+  mutate(panel = factor(panel_names[panel], panel_names)) |>
+  arrange(panel) |>
+  transmute(Panel = panel, Estimator = estimator, Inquiry = recode(inquiry, ratio_of_means = "Ratio of means", b = "Slope", correlation = "Correlation", same_sign = "Pairs signed alike", significant_differences = "Significant differences"), Estimate = estimate, Interval = if_else(is.na(conf.low), NA_character_, str_c("[", pm_f2(conf.low), ", ", pm_f2(conf.high), "]"))) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(Estimate, n_sigfig = 3) |>
+  fmt_number(Estimate, rows = Inquiry %in% c("Pairs signed alike", "Significant differences"), decimals = 0) |>
+  tab_options(table.font.size = "small")
+```
+
+Net of sampling error, the slopes of COVID-era on pre-COVID effects are `r pm_f2(pm_r("nonconjoint", e_mom, "b")$estimate)` and `r pm_f2(pm_r("conjoint", e_mom, "b")$estimate)`, with intercepts near zero, and the correlations of true effects are `r pm_f2(pm_r("nonconjoint", e_mom, "correlation")$estimate)` and `r pm_f2(pm_r("conjoint", e_mom, "correlation")$estimate)`: the conjoint's AMCEs shrank almost in proportion, while the non-conjoint effects shrank more, and less uniformly.
+
+### Diagnosis
+
+Three models in each panel, 500 simulations each: the fitted model, unchanged effects, and the fitted model with independent errors.
+
+**The paper's mean ratio is biased upward.** Under the fitted model, where the true ratio of means is `r pm_f2(pm_dg("nonconjoint", "1.", e_ratio, "ratio_of_means")$mean_estimand)` (non-conjoint) and `r pm_f2(pm_dg("conjoint", "1.", e_ratio, "ratio_of_means")$mean_estimand)` (conjoint), the paper's estimator has a median of `r pm_f2(pm_dg("nonconjoint", "1.", e_ratio, "ratio_of_means")$median_estimate)` and `r pm_f2(pm_dg("conjoint", "1.", e_ratio, "ratio_of_means")$median_estimate)`, and a long upper tail (95th percentiles `r pm_f2(pm_dg("nonconjoint", "1.", e_ratio, "ratio_of_means")$q95_estimate)` and `r pm_f2(pm_dg("conjoint", "1.", e_ratio, "ratio_of_means")$q95_estimate)`). Under unchanged effects its medians are `r pm_f2(pm_dg("nonconjoint", "2.", e_ratio, "ratio_of_means")$median_estimate)` and `r pm_f2(pm_dg("conjoint", "2.", e_ratio, "ratio_of_means")$median_estimate)` where the truth is 1. The ratio of mean estimates has none of this: its median is within `r pm_f2(max(abs(pm_models$median_error[pm_models$estimator == e_rom & pm_models$inquiry == "ratio_of_means" & str_starts(pm_models$model, "1.|2.")])))` of the truth in both panels and models, and the moment interval covers `r pm_f2(pm_dg("nonconjoint", "1.", e_mom, "ratio_of_means")$coverage)` and `r pm_f2(pm_dg("conjoint", "1.", e_mom, "ratio_of_means")$coverage)` of the time. Read as the mean of true ratios, the paper's estimator is closer on average but no better: that inquiry varies from draw to draw with whichever true effects land near zero.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3
+#| fig-cap: "The paper's mean ratio and the ratio of mean estimates under the fitted model and under unchanged effects. Bars: the middle 90 percent of 500 simulated estimates; points: medians; dotted lines: the true ratio of means. Open circles: the values on the real data."
+gg_df <-
+  crossing(panel = names(panel_names), model = c("1.", "2."), estimator = c(e_ratio, e_rom)) |>
+  mutate(
+    d = pmap(list(panel, model, estimator), \(p, m, e) pm_dg(p, m, e, "ratio_of_means")),
+    q05 = map_dbl(d, "q05_estimate"), q95 = map_dbl(d, "q95_estimate"), median = map_dbl(d, "median_estimate"), truth = map_dbl(d, "mean_estimand"),
+    real = map2_dbl(panel, estimator, \(p, e) pm_r(p, e, "ratio_of_means")$estimate),
+    model = if_else(model == "1.", "Fitted model", "Unchanged effects"),
+    label = if_else(estimator == e_ratio, "Mean ratio (the paper's)", "Ratio of mean estimates"),
+    panel = factor(panel_names[panel], panel_names))
+ggplot(gg_df, aes(y = label, color = label)) +
+  geom_vline(aes(xintercept = truth), linetype = "dotted", color = "grey40") +
+  geom_linerange(aes(xmin = q05, xmax = q95), linewidth = 3, alpha = 0.35) +
+  geom_point(aes(x = median), size = 2.2) +
+  geom_point(data = \(d) filter(d, model == "Fitted model"), aes(x = real), shape = 21, fill = "white", size = 2.4, stroke = 1) +
+  facet_grid(panel ~ model) +
+  scale_color_manual(values = method_colors[1:2]) +
+  coord_cartesian(xlim = c(0.2, 2.6)) +
+  scale_x_continuous(breaks = seq(0.5, 2.5, 0.5)) +
+  labs(x = "Ratio of COVID-era to pre-COVID effects", y = NULL) +
+  theme_minimal(base_size = 9) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), panel.grid.major.y = element_blank())
+```
+
+**The significant differences are real.** If nothing had changed, the paper's z tests would find a median of `r pm_dg("nonconjoint", "2.", e_sig, "significant_differences")$median_estimate` of 28 significant differences (95th percentile `r pm_dg("nonconjoint", "2.", e_sig, "significant_differences")$q95_estimate`) and `r pm_dg("conjoint", "2.", e_sig, "significant_differences")$median_estimate` of 41 (95th percentile `r pm_dg("conjoint", "2.", e_sig, "significant_differences")$q95_estimate`), against the `r pm_r("nonconjoint", e_sig, "significant_differences")$estimate` and `r pm_r("conjoint", e_sig, "significant_differences")$estimate` found. Under the fitted model the expected counts are `r sprintf("%.1f", pm_dg("nonconjoint", "1.", e_sig, "significant_differences")$mean_estimand)` and `r sprintf("%.1f", pm_dg("conjoint", "1.", e_sig, "significant_differences")$mean_estimand)`, and the unadjusted count is unbiased for them; the non-conjoint panel's `r pm_r("nonconjoint", e_sig, "significant_differences")$estimate` is low for that model (5th percentile `r pm_dg("nonconjoint", "1.", e_sig, "significant_differences")$q05_estimate`), a sign that its normal spread of departures overstates how far the largest effects fell; a heavier-tailed or mixture model of the departures would fit the count better and is not declared. The Benjamini-Hochberg count is a test count, not an estimate of how many effects changed, and it runs below the expected count by `r sprintf("%.1f", -pm_dg("nonconjoint", "1.", e_bh, "significant_differences")$bias)` and `r sprintf("%.1f", -pm_dg("conjoint", "1.", e_bh, "significant_differences")$bias)` pairs.
+
+**The other estimators.** The moment slope is unbiased in every model; Deming's is high by `r pm_f2(pm_dg("nonconjoint", "1.", "Deming", "b")$bias)` in the non-conjoint panel under the fitted model, where the departures `sigma_delta` are real and Deming treats them as error. Moment intervals cover `r pm_f2(min(pm_models$coverage[pm_models$estimator == e_mom], na.rm = TRUE))` to `r pm_f2(max(pm_models$coverage[pm_models$estimator == e_mom], na.rm = TRUE))`, lowest for the conjoint correlation, whose truth sits near the boundary of 1. Independent errors (model 3) change none of this materially: the error correlations matter for the intervals, not the averages.
+
+<details><summary>All models</summary>
+
+```{r}
+pm_models |>
+  mutate(panel = factor(panel_names[panel], panel_names)) |>
+  arrange(panel, model, inquiry, estimator) |>
+  transmute(Panel = panel, Model = model, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, `Mean estimate` = mean_estimate, `Median estimate` = median_estimate, Bias = bias, RMSE = rmse, Coverage = coverage, `5th pct` = q05_estimate, `95th pct` = q95_estimate, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(Estimand, `Mean estimate`, `Median estimate`, Bias, RMSE, `5th pct`, `95th pct`), n_sigfig = 3) |>
+  fmt_number(Coverage, decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+The variations multiply the respondents in both samples by 2, 4, and 8. Under unchanged effects, the paper's mean ratio approaches 1 as the pre-COVID estimates sharpen (median `r pm_f2(pm_v("nonconjoint", "variations, unchanged effects", e_ratio, "ratio_of_means", 8)$median_estimate)` and `r pm_f2(pm_v("conjoint", "variations, unchanged effects", e_ratio, "ratio_of_means", 8)$median_estimate)` at eight times the respondents). Under the fitted model it does not reach the ratio of means at any size (median `r pm_f2(pm_v("nonconjoint", "variations, fitted model", e_ratio, "ratio_of_means", 8)$median_estimate)` against `r pm_f2(pm_v("nonconjoint", "variations, fitted model", e_ratio, "ratio_of_means", 8)$mean_estimand)` non-conjoint at eight times), because once sampling error is gone, a mean of ratios still weights the smallest true effects most heavily: it estimates a different quantity, not a noisier one.
+
+### Lessons for the next study
+
+To say how much a set of effects shrank in replication, report the ratio of mean effects (or the slope net of sampling error), not the mean of per-effect ratios. The mean of ratios is pulled up by sampling error in the denominators, and by the selection of pairs signed alike, and even without either it answers to the smallest true effects. The same caution applies to any average of replication ratios, as in the persistence ratios of [Coppock (2022)](coppock_2022.qmd).
+
+**Not declared.** The individual experiments other than Studies 3 and 4 (the paper is ruled a meta-study, so its remaining experiments are declared only through this comparison); the attention-check and device analyses; Figure 4's trends in meta-data; and Figure 5's trust replication, a within-study question.

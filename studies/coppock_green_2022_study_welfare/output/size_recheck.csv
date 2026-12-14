@@ -1,0 +1,31 @@
+design,inquiry,estimator,mean_estimand,bias,sd_estimate,power,coverage,sims
+"Ex ante, effect = 0.2, slope = 0",diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,-0.0059757820589826476,0.1472888530218547,0.044,0.956,2000
+"Ex ante, effect = 0.2, slope = 0",diff_medicaid_good,diff_medicaid_good DIM,0,1.4313068665879606e-4,0.0273236833816442,0.0485,0.9515,2000
+"Ex ante, effect = 0.2, slope = 0",diff_welfare_good,diff_welfare_good DIM,-1.2332614346077797e-4,-0.001279756731419411,0.05137727157007048,0.042,0.958,2000
+"Ex ante, effect = 0.2, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,0.0022194936923336044,0.12877131895105906,0.048,0.952,2000
+"Ex ante, effect = 0.2, slope = 0",original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,-1.8563286443794627e-4,0.12144758547625645,0.051,0.949,2000
+"Ex ante, effect = 0.2, slope = 0",original_medicaid_good,original_medicaid_good DIM,0,5.755758844628326e-5,0.024087318260590698,0.048,0.952,2000
+"Ex ante, effect = 0.2, slope = 0",original_medicaid_good,original_medicaid_good Lin,0,-2.7187608356472214e-4,0.023386181779813966,0.049,0.951,2000
+"Ex ante, effect = 0.2, slope = 0",original_welfare_good,original_welfare_good DIM,-0.13799448022079108,2.1456199620076925e-4,0.04435429516634853,0.848,0.9625,2000
+"Ex ante, effect = 0.2, slope = 0",original_welfare_good,original_welfare_good Lin,-0.13799448022079108,-5.19677500966366e-4,0.042505014708649286,0.8865,0.9625,2000
+"Ex ante, effect = 0.2, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,-0.0037562883666497154,0.0743029394436045,0.049,0.951,2000
+"Ex ante, effect = 0.2, slope = 0",replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,-0.002405994936215598,0.06863289818075763,0.0555,0.9445,2000
+"Ex ante, effect = 0.2, slope = 0",replication_medicaid_good,replication_medicaid_good DIM,0,2.006882751049784e-4,0.013842264245001023,0.0445,0.9555,2000
+"Ex ante, effect = 0.2, slope = 0",replication_medicaid_good,replication_medicaid_good Lin,0,3.725569821105019e-4,0.013483139730427675,0.0445,0.9555,2000
+"Ex ante, effect = 0.2, slope = 0",replication_welfare_good,replication_welfare_good DIM,-0.13811780636425186,-0.0010651947352145882,0.025142571577207153,1,0.9555,2000
+"Ex ante, effect = 0.2, slope = 0",replication_welfare_good,replication_welfare_good Lin,-0.13811780636425186,-7.683426210592677e-4,0.023891731266303277,1,0.9575,2000
+Sharp null,diff_gov_reduce_ineq,diff_gov_reduce_ineq DIM,0,-5.685051020102573e-4,0.147133484193368,0.0475,0.9525,2000
+Sharp null,diff_medicaid_good,diff_medicaid_good DIM,0,4.388621028170618e-4,0.02780041065930002,0.045,0.955,2000
+Sharp null,diff_welfare_good,diff_welfare_good DIM,0,0.0022052860883190095,0.05532286223274655,0.0515,0.9485,2000
+Sharp null,original_gov_reduce_ineq,original_gov_reduce_ineq DIM,0,7.848333479603385e-4,0.1285420780757686,0.0435,0.9565,2000
+Sharp null,original_gov_reduce_ineq,original_gov_reduce_ineq Lin,0,0.0010257083615255022,0.12213943095500038,0.0495,0.9505,2000
+Sharp null,original_medicaid_good,original_medicaid_good DIM,0,-6.293787333255368e-5,0.02324366687146233,0.0445,0.9555,2000
+Sharp null,original_medicaid_good,original_medicaid_good Lin,0,1.0359964521142706e-6,0.022865994477650985,0.049,0.951,2000
+Sharp null,original_welfare_good,original_welfare_good DIM,0,-0.0019760071807507443,0.04787380596782768,0.0435,0.9565,2000
+Sharp null,original_welfare_good,original_welfare_good Lin,0,-0.0017784365627585973,0.045688923707802385,0.0475,0.9525,2000
+Sharp null,replication_gov_reduce_ineq,replication_gov_reduce_ineq DIM,0,2.163282459435937e-4,0.07466818613247557,0.052,0.948,2000
+Sharp null,replication_gov_reduce_ineq,replication_gov_reduce_ineq Lin,0,5.40990108654282e-4,0.06839318717417965,0.047,0.953,2000
+Sharp null,replication_medicaid_good,replication_medicaid_good DIM,0,3.7592422948457704e-4,0.01500861754059611,0.0635,0.9365,2000
+Sharp null,replication_medicaid_good,replication_medicaid_good Lin,0,4.2061617679959657e-4,0.014573951333066111,0.0645,0.9355,2000
+Sharp null,replication_welfare_good,replication_welfare_good DIM,0,2.2927890756563568e-4,0.02789467715861232,0.059,0.941,2000
+Sharp null,replication_welfare_good,replication_welfare_good Lin,0,2.7661632915110756e-4,0.026499844134011203,0.0535,0.9465,2000

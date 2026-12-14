@@ -1,0 +1,21 @@
+group,term,method,printed_estimate,declared_estimate,from_table,matches_printed
+moderate,neg,Covariates,-0.93,-0.9267798728383112,Table 6 (repeats Table 5),TRUE
+moderate,pos,Covariates,1.51,1.506524707217455,Table 6 (repeats Table 5),TRUE
+moderate,neg,Unadjusted,-0.83,-0.8313704271212409,Table 6 (repeats Table 5),TRUE
+moderate,pos,Unadjusted,1.88,1.8775265132974315,Table 6 (repeats Table 5),TRUE
+opponent,neg,Covariates,-0.7,-0.6961495399521109,Table 5,TRUE
+opponent,neg,Covariates,-0.7,-0.6961495399521109,Table 6 (repeats Table 5),TRUE
+opponent,pos,Covariates,0.6,0.6014470408145272,Table 5,TRUE
+opponent,pos,Covariates,0.6,0.6014470408145272,Table 6 (repeats Table 5),TRUE
+opponent,neg,Unadjusted,-0.61,-0.6107564347532872,Table 5,TRUE
+opponent,neg,Unadjusted,-0.61,-0.6107564347532872,Table 6 (repeats Table 5),TRUE
+opponent,pos,Unadjusted,0.43,0.43375576036866315,Table 5,TRUE
+opponent,pos,Unadjusted,0.43,0.43375576036866315,Table 6 (repeats Table 5),TRUE
+proponent,neg,Covariates,-1.7,-1.6987409040650607,Table 5,TRUE
+proponent,neg,Covariates,-1.7,-1.6987409040650607,Table 6 (repeats Table 5),TRUE
+proponent,pos,Covariates,1.4,1.3972277894914777,Table 5,TRUE
+proponent,pos,Covariates,1.4,1.3972277894914777,Table 6 (repeats Table 5),TRUE
+proponent,neg,Unadjusted,-1.93,-1.928974729241878,Table 5,TRUE
+proponent,neg,Unadjusted,-1.93,-1.928974729241878,Table 6 (repeats Table 5),TRUE
+proponent,pos,Unadjusted,1.31,1.3145808263136816,Table 5,TRUE
+proponent,pos,Unadjusted,1.31,1.3145808263136816,Table 6 (repeats Table 5),TRUE

@@ -1,0 +1,125 @@
+cell,message,estimand,study_id,paper,estimate,std.error,outcome,n
+Religious message | Average effect,rm,Religious message,blair_etal_2021_study_1,blair_etal_2021,0.10234301206430156,0.02563861606887207,male_fighter_stay_A,1366
+Religious message | Average effect,rm,Religious message,blair_etal_2021_study_2,blair_etal_2021,0.12364715087798397,0.12349884608781125,male_fighter_stay_A,82
+Religious message | Average effect,rm,Religious message,chauchard_badrinathan_2025_study_1,chauchard_badrinathan_2025,0.1108493053727937,0.023050187455260645,Y_conspiracy_accuracy,979
+Religious message | Average effect,rm,Religious message,cheeseman_peiffer_2023_study_1,cheeseman_peiffer_2023,-0.0021228984648063664,0.0193308571551025,Y,852
+Religious message | Average effect,rm,Religious message,demora_etal_2024_study_1,demora_etal_2024,-0.044663097480169306,0.024912809351407203,Y,460
+Religious message | Average effect,rm,Religious message,demora_etal_2024_study_2,demora_etal_2024,0.05312062898603474,0.02681712629024994,Y,679
+Religious message | Average effect,rm,Religious message,djupe_gwiasda_2010_study_1,djupe_gwiasda_2010,-0.02146694052961967,0.01646900516266102,Y,944
+Religious message | Average effect,rm,Religious message,eom_etal_2021_study_1,eom_etal_2021,0.007499558817604073,0.018471900095723737,Y,445
+Religious message | Average effect,rm,Religious message,glazier_2013_study_1,glazier_2013,-0.13540732028762123,0.060440785115912825,Y,152
+Religious message | Average effect,rm,Religious message,glazier_2013_study_2,glazier_2013,-0.01139479000497967,0.06270636654322,Y,160
+Religious message | Average effect,rm,Religious message,goldberg_etal_2019_study_1,goldberg_etal_2019,0.016801709991040303,0.005068907003890749,Y,1720
+Religious message | Average effect,rm,Religious message,grossman_nomikos_siddiqui_2023_study_1,grossman_nomikos_siddiqui_2023,-0.007880784045333824,0.00777078593113758,Y_violence_not_justified,848
+Religious message | Average effect,rm,Religious message,hager_sharma_2023_study_1,hager_sharma_2023,-0.006523630470618067,0.0477876992671837,Y,143
+Religious message | Average effect,rm,Religious message,hager_sharma_2023_study_2,hager_sharma_2023,0.015940700505839806,0.03419045700719173,Y,144
+Religious message | Average effect,rm,Religious message,hager_sharma_2023_study_3,hager_sharma_2023,-0.03828572854343272,0.025786015471148456,Y,144
+Religious message | Average effect,rm,Religious message,hager_sharma_2023_study_4,hager_sharma_2023,-0.015470887507286745,0.014347388441138937,Y,144
+Religious message | Average effect,rm,Religious message,kane_perry_2024_study_1,kane_perry_2024,-0.004109778868992885,0.013548840619070952,Y_index,2009
+Religious message | Average effect,rm,Religious message,margolis_2018_study_1,margolis_2018,0.04438055674073589,0.027105623854238887,Y,636
+Religious message | Average effect,rm,Religious message,masoud_jamal_nugent_2016_study_1,masoud_jamal_nugent_2016,0.07797909536509201,0.03037940699066957,Y_yeswomenleaders,1003
+Religious message | Average effect,rm,Religious message,masoud_jamal_nugent_2016_study_2,masoud_jamal_nugent_2016,-0.03648720270820518,0.02996753005326543,Y_nowomenleaders,999
+Religious message | Average effect,rm,Religious message,masoud_jamal_nugent_2016_study_3,masoud_jamal_nugent_2016,0.010281100626973716,0.027822721379652922,Y_yeswagecap,1004
+Religious message | Average effect,rm,Religious message,masoud_jamal_nugent_2016_study_4,masoud_jamal_nugent_2016,-0.02375009575182916,0.027460043415699246,Y_nowagecap,1003
+Religious message | Average effect,rm,Religious message,mcdaniel_miller_2018_study_1,mcdaniel_miller_2018,0.0137628610407357,0.018290271293157086,redistribution_index,278
+Religious message | Average effect,rm,Religious message,mcdaniel_miller_2018_study_2,mcdaniel_miller_2018,0.0035719369203590723,0.018943162325612776,-1 * redistribution_index,276
+Religious message | Average effect,rm,Religious message,nyonzo_etal_2025_study_1,nyonzo_etal_2025,-0.024420626255757666,0.03925206915671463,Y,405
+Religious message | Average effect,rm,Religious message,rahmani_etal_2025_study_1,rahmani_etal_2025,-0.04189718470815492,0.06018218774011676,Y,209
+Religious message | Average effect,rm,Religious message,rahmani_etal_2025_study_2,rahmani_etal_2025,-0.013989499950284291,0.018354398445531363,Y,1931
+Religious message | Average effect,rm,Religious message,rahmani_etal_2025_study_3,rahmani_etal_2025,-0.008760093442290477,0.033460209456785905,Y,804
+Religious message | Average effect,rm,Religious message,rahmani_etal_2025_study_4,rahmani_etal_2025,0.09793753800843262,0.035710131088609785,Y,792
+Religious message | Average effect,rm,Religious message,severson_coleman_2015_study_1,severson_coleman_2015,0.05422360108715322,0.047322715373880574,Y,100
+Religious message | Average effect,rm,Religious message,wallsten_nteta_2016_study_1,wallsten_nteta_2016,0.04166666666666664,0.1816207893141947,Y,7
+Religious message | Average effect,rm,Religious message,wallsten_nteta_2016_study_2,wallsten_nteta_2016,6.532532009407008e-4,0.056023490939679656,Y,175
+Religious message | Average effect,rm,Religious message,wallsten_nteta_2016_study_3,wallsten_nteta_2016,0.3051948051948052,0.09643377402911672,Y,50
+Religious message | Average effect,rm,Religious message,wallsten_nteta_2016_study_4,wallsten_nteta_2016,-0.10714285714285703,0.20308002510990447,Y,14
+Religious message | Average effect,rm,Religious message,wallsten_nteta_2016_study_5,wallsten_nteta_2016,-0.03985507246376809,0.12171376603377136,Y,44
+Religious message | Average effect,rm,Religious message,wallsten_nteta_2016_study_6,wallsten_nteta_2016,0.2777777777777778,0.12108052620946316,Y,36
+Religious message | Difference by religiosity,rm,dic_rp,blair_etal_2021_study_1,blair_etal_2021,0.05078413665475652,0.05376023643656786,male_fighter_stay_A,NA
+Religious message | Difference by religiosity,rm,dic_rp,chauchard_badrinathan_2025_study_1,chauchard_badrinathan_2025,-0.016808045881138253,0.07465347921344845,Y_conspiracy_accuracy,NA
+Religious message | Difference by religiosity,rm,dic_rp,demora_etal_2024_study_1,demora_etal_2024,0.05092155218852433,0.04183758873589729,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,djupe_gwiasda_2010_study_1,djupe_gwiasda_2010,0.054487952269389885,0.03454230015833051,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,glazier_2013_study_1,glazier_2013,-0.05130752736023041,0.1315744550468527,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,glazier_2013_study_2,glazier_2013,0.1623512517550622,0.12085302369088771,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,goldberg_etal_2019_study_1,goldberg_etal_2019,0.0041538356871269975,0.011127702805241977,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,grossman_nomikos_siddiqui_2023_study_1,grossman_nomikos_siddiqui_2023,-0.010020170473030018,0.06741947919494462,Y_violence_not_justified,NA
+Religious message | Difference by religiosity,rm,dic_rp,hager_sharma_2023_study_1,hager_sharma_2023,0.13961764836651908,0.16264785884399513,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,hager_sharma_2023_study_2,hager_sharma_2023,0.0847937293395042,0.07598866466782567,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,hager_sharma_2023_study_3,hager_sharma_2023,-0.011388091901061593,0.06180302645170479,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,hager_sharma_2023_study_4,hager_sharma_2023,-0.007536134824323779,0.035984428133816845,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,margolis_2018_study_1,margolis_2018,-0.019756197434743966,0.12016563310029117,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,masoud_jamal_nugent_2016_study_1,masoud_jamal_nugent_2016,-0.0543043461732857,0.0612680778486083,Y_yeswomenleaders,NA
+Religious message | Difference by religiosity,rm,dic_rp,masoud_jamal_nugent_2016_study_2,masoud_jamal_nugent_2016,-0.004550973734581094,0.0609038304393043,Y_nowomenleaders,NA
+Religious message | Difference by religiosity,rm,dic_rp,masoud_jamal_nugent_2016_study_3,masoud_jamal_nugent_2016,0.04763051826321782,0.056222233223950056,Y_yeswagecap,NA
+Religious message | Difference by religiosity,rm,dic_rp,masoud_jamal_nugent_2016_study_4,masoud_jamal_nugent_2016,-0.06628114168493048,0.05579438079402864,Y_nowagecap,NA
+Religious message | Difference by religiosity,rm,dic_rp,mcdaniel_miller_2018_study_1,mcdaniel_miller_2018,-0.07151842431224757,0.04568862482591112,redistribution_index,NA
+Religious message | Difference by religiosity,rm,dic_rp,mcdaniel_miller_2018_study_2,mcdaniel_miller_2018,-0.0027672655893126383,0.04815835177945916,-1 * redistribution_index,NA
+Religious message | Difference by religiosity,rm,dic_rp,nyonzo_etal_2025_study_1,nyonzo_etal_2025,0.0636032324027042,0.08590817478446418,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,rahmani_etal_2025_study_1,rahmani_etal_2025,-0.07477909251964521,0.15063788662508076,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,rahmani_etal_2025_study_2,rahmani_etal_2025,0.10008224339029309,0.06562851150772421,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,rahmani_etal_2025_study_3,rahmani_etal_2025,0.13673797401796006,0.09629877733589126,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,rahmani_etal_2025_study_4,rahmani_etal_2025,-0.1172386362257555,0.10237440062480699,Y,NA
+Religious message | Difference by religiosity,rm,dic_rp,severson_coleman_2015_study_1,severson_coleman_2015,0.47531612067840656,0.31402655924442807,Y,NA
+Religious message | Difference by affiliation,rm,dic_ra,demora_etal_2024_study_2,demora_etal_2024,-0.008997381377294562,0.0645645441089418,Y,NA
+Religious message | Difference by affiliation,rm,dic_ra,djupe_gwiasda_2010_study_1,djupe_gwiasda_2010,0.006751278939694912,0.03969909003089937,Y,NA
+Religious message | Difference by affiliation,rm,dic_ra,grossman_nomikos_siddiqui_2023_study_1,grossman_nomikos_siddiqui_2023,-0.002535578285280545,0.016050680189069393,Y_violence_not_justified,NA
+Religious message | Difference by affiliation,rm,dic_ra,margolis_2018_study_1,margolis_2018,0.08338755855572745,0.06426734155848407,Y,NA
+Religious message | Difference by affiliation,rm,dic_ra,mcdaniel_miller_2018_study_1,mcdaniel_miller_2018,-0.04959914595180286,0.03868280741162156,redistribution_index,NA
+Religious message | Difference by affiliation,rm,dic_ra,mcdaniel_miller_2018_study_2,mcdaniel_miller_2018,0.08842329442845812,0.040253393469488294,-1 * redistribution_index,NA
+Religious message | Difference by affiliation,rm,dic_ra,rahmani_etal_2025_study_1,rahmani_etal_2025,0.031230189103598267,0.15596458661084675,Y,NA
+Religious message | Difference by affiliation,rm,dic_ra,rahmani_etal_2025_study_2,rahmani_etal_2025,0.0690049718060336,0.03664361938164565,Y,NA
+Religious message | Difference by affiliation,rm,dic_ra,rahmani_etal_2025_study_3,rahmani_etal_2025,-0.1816726177944322,0.07447048250172572,Y,NA
+Religious message | Difference by affiliation,rm,dic_ra,rahmani_etal_2025_study_4,rahmani_etal_2025,0.14604071889519815,0.081113773714584,Y,NA
+Religious message | Difference by affiliation,rm,dic_ra,severson_coleman_2015_study_1,severson_coleman_2015,-0.050082830547808925,0.0943417618390715,Y,NA
+Religious gloss | Average effect,rg,all_ate,chauchard_badrinathan_2025_study_1,chauchard_badrinathan_2025,0.028664928477964893,0.02475835975867608,Y_conspiracy_accuracy,962
+Religious gloss | Average effect,rg,all_ate,cheeseman_peiffer_2023_study_1,cheeseman_peiffer_2023,0.015597516172040188,0.020005673405459962,Y,849
+Religious gloss | Average effect,rg,all_ate,glazier_2013_study_1,glazier_2013,-0.09643641912316742,0.06828866347717752,Y,151
+Religious gloss | Average effect,rg,all_ate,glazier_2013_study_2,glazier_2013,0.08776699348098412,0.05748152777035885,Y,172
+Religious gloss | Average effect,rg,all_ate,margolis_2018_study_1,margolis_2018,0.07002463892841793,0.027317470343333972,Y,621
+Religious gloss | Average effect,rg,all_ate,masoud_jamal_nugent_2016_study_1,masoud_jamal_nugent_2016,0.06131766690601525,0.03072782409940052,Y_yeswomenleaders,994
+Religious gloss | Average effect,rg,all_ate,masoud_jamal_nugent_2016_study_2,masoud_jamal_nugent_2016,-0.013194001049186952,0.030398559763123216,Y_nowomenleaders,995
+Religious gloss | Average effect,rg,all_ate,masoud_jamal_nugent_2016_study_3,masoud_jamal_nugent_2016,0.03573314861223313,0.028382781302128318,Y_yeswagecap,992
+Religious gloss | Average effect,rg,all_ate,masoud_jamal_nugent_2016_study_4,masoud_jamal_nugent_2016,-0.004545384699742656,0.027018138194317743,Y_nowagecap,998
+Religious gloss | Average effect,rg,all_ate,mcclendon_riedl_2015_study_1,mcclendon_riedl_2015,-0.024157681940700865,0.03348864389993934,Y_support_for_redistribution,211
+Religious gloss | Average effect,rg,all_ate,mcclendon_riedl_2015_study_2,mcclendon_riedl_2015,-0.03934069351578298,0.036615952146368494,Y_support_for_redistribution_reversed,227
+Religious gloss | Average effect,rg,all_ate,mcdaniel_miller_2018_study_1,mcdaniel_miller_2018,0.017178880251072788,0.01883102509247857,redistribution_index,282
+Religious gloss | Average effect,rg,all_ate,mcdaniel_miller_2018_study_2,mcdaniel_miller_2018,-0.03717411469110375,0.018477395338639683,-1 * redistribution_index,285
+Religious gloss | Average effect,rg,all_ate,severson_coleman_2015_study_1,severson_coleman_2015,-0.011010924543013702,0.0462349120520285,Y,105
+Religious gloss | Difference by religiosity,rg,dic_rp,chauchard_badrinathan_2025_study_1,chauchard_badrinathan_2025,0.10831383536167885,0.07079448239778617,Y_conspiracy_accuracy,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,glazier_2013_study_1,glazier_2013,0.015064108927759404,0.14138310163320975,Y,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,glazier_2013_study_2,glazier_2013,-0.04664389783662988,0.12222343602475409,Y,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,margolis_2018_study_1,margolis_2018,-0.060360876562345026,0.12113805501019637,Y,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,masoud_jamal_nugent_2016_study_1,masoud_jamal_nugent_2016,-0.08358273526654175,0.06191924833140449,Y_yeswomenleaders,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,masoud_jamal_nugent_2016_study_2,masoud_jamal_nugent_2016,-0.004457440640047227,0.061701589782897914,Y_nowomenleaders,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,masoud_jamal_nugent_2016_study_3,masoud_jamal_nugent_2016,-0.011717462213842546,0.057805858355365045,Y_yeswagecap,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,masoud_jamal_nugent_2016_study_4,masoud_jamal_nugent_2016,-0.045789191065458694,0.055061044053909936,Y_nowagecap,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,mcclendon_riedl_2015_study_1,mcclendon_riedl_2015,0.05048076923076905,0.09047222289662722,Y_support_for_redistribution,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,mcclendon_riedl_2015_study_2,mcclendon_riedl_2015,-0.04935515873015879,0.1506657731908583,Y_support_for_redistribution_reversed,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,mcdaniel_miller_2018_study_1,mcdaniel_miller_2018,-0.06459682882042289,0.04767364089839215,redistribution_index,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,mcdaniel_miller_2018_study_2,mcdaniel_miller_2018,0.013231010705645427,0.04686050142684982,-1 * redistribution_index,NA
+Religious gloss | Difference by religiosity,rg,dic_rp,severson_coleman_2015_study_1,severson_coleman_2015,0.5123639210173447,0.14565030902606857,Y,NA
+Religious gloss | Difference by affiliation,rg,dic_ra,margolis_2018_study_1,margolis_2018,0.09433386898310625,0.06219253355942882,Y,NA
+Religious gloss | Difference by affiliation,rg,dic_ra,mcclendon_riedl_2015_study_1,mcclendon_riedl_2015,-0.043215856723921295,0.06717772235084375,Y_support_for_redistribution,NA
+Religious gloss | Difference by affiliation,rg,dic_ra,mcclendon_riedl_2015_study_2,mcclendon_riedl_2015,0.010956358551663211,0.0799816852224464,Y_support_for_redistribution_reversed,NA
+Religious gloss | Difference by affiliation,rg,dic_ra,mcdaniel_miller_2018_study_1,mcdaniel_miller_2018,-0.05805172643279652,0.04167064779250853,redistribution_index,NA
+Religious gloss | Difference by affiliation,rg,dic_ra,mcdaniel_miller_2018_study_2,mcdaniel_miller_2018,0.06313163258413165,0.038441534698865146,-1 * redistribution_index,NA
+Religious gloss | Difference by affiliation,rg,dic_ra,severson_coleman_2015_study_1,severson_coleman_2015,-0.10476020250976711,0.10103815073871487,Y,NA
+Religious endorsement | Average effect,re,all_ate,adida_etal_2023_study_1,adida_etal_2023,0.03236523517357967,0.01492318818281682,therm_01,1130
+Religious endorsement | Average effect,re,all_ate,bush_jamal_2015_study_1,bush_jamal_2015,-0.03051523542511269,0.015696311660996987,Y,1064
+Religious endorsement | Average effect,re,all_ate,demora_etal_2024_study_1,demora_etal_2024,0.010181958056280154,0.025470449690105902,Y,448
+Religious endorsement | Average effect,re,all_ate,demora_etal_2024_study_2,demora_etal_2024,-0.04161398048205416,0.027864277446346324,Y,653
+Religious endorsement | Average effect,re,all_ate,djupe_gwiasda_2010_study_1,djupe_gwiasda_2010,0.011819305542975153,0.01645702361147754,Y,944
+Religious endorsement | Average effect,re,all_ate,grossman_nomikos_siddiqui_2023_study_2,grossman_nomikos_siddiqui_2023,-0.006326386170519894,0.017340510911031774,Y_index,584
+Religious endorsement | Average effect,re,all_ate,harrison_michelson_2015_study_1,harrison_michelson_2015,0.07023207642552792,0.024929450251473032,Y,500
+Religious endorsement | Average effect,re,all_ate,viskupic_wiltse_2022_study_1,viskupic_wiltse_2022,0.04919127275938281,0.03327116436207531,Y_01,297
+Religious endorsement | Difference by religiosity,re,dic_rp,adida_etal_2023_study_1,adida_etal_2023,-0.033728387681110035,0.03217661690052036,therm_01,NA
+Religious endorsement | Difference by religiosity,re,dic_rp,bush_jamal_2015_study_1,bush_jamal_2015,-0.04405032219024307,0.03182236672086695,Y,NA
+Religious endorsement | Difference by religiosity,re,dic_rp,demora_etal_2024_study_1,demora_etal_2024,-0.05873688814264783,0.04164856863290893,Y,NA
+Religious endorsement | Difference by religiosity,re,dic_rp,djupe_gwiasda_2010_study_1,djupe_gwiasda_2010,0.012947513532043431,0.03496784817360087,Y,NA
+Religious endorsement | Difference by religiosity,re,dic_rp,grossman_nomikos_siddiqui_2023_study_2,grossman_nomikos_siddiqui_2023,-0.08097740597740594,0.07461840375508998,Y_index,NA
+Religious endorsement | Difference by religiosity,re,dic_rp,harrison_michelson_2015_study_1,harrison_michelson_2015,0.1416924094671218,0.09304403840288465,Y,NA
+Religious endorsement | Difference by affiliation,re,dic_ra,demora_etal_2024_study_2,demora_etal_2024,0.06724083968710294,0.06172957696137352,Y,NA
+Religious endorsement | Difference by affiliation,re,dic_ra,djupe_gwiasda_2010_study_1,djupe_gwiasda_2010,-0.038822182544848344,0.039728110195651256,Y,NA
+Religious endorsement | Difference by affiliation,re,dic_ra,grossman_nomikos_siddiqui_2023_study_2,grossman_nomikos_siddiqui_2023,-0.02191777091971422,0.040289834537377354,Y_index,NA
+Religious endorsement | Difference by affiliation,re,dic_ra,harrison_michelson_2015_study_1,harrison_michelson_2015,0.07285525673487939,0.05020287155859534,Y,NA
+Religious endorsement | Difference by affiliation,re,dic_ra,viskupic_wiltse_2022_study_1,viskupic_wiltse_2022,0.021157274068468804,0.07150791231030647,Y_01,NA

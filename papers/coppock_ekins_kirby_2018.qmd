@@ -1,0 +1,259 @@
+---
+title: "Coppock, Ekins, and Kirby (2018)"
+subtitle: "The long-lasting effects of newspaper op-eds on public opinion. *Quarterly Journal of Political Science* 13 (1)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_ekins_kirby_2018.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_ekins_kirby_2018_study_mturk"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+as_run <- filter(variations, abs(share - 1 / 6) < 1e-8, str_starts(inquiry, "mturk"), method == "Published")
+mde <-
+  as_run |>
+  mutate(wave = str_extract(inquiry, "[123]$"), estimand = str_c("Wave ", wave, " effect")) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, estimand, wave, n)) |>
+  mutate(mde = 2.8 * sd_estimate)
+# The effect at each wave, as a share of the wave 1 effect, under the ex ante models.
+persistence <-
+  as_run |>
+  filter(family == "Ex ante", effect == 0.3, n == 3571) |>
+  mutate(wave = str_extract(inquiry, "[123]$")) |>
+  summarize(share = mean(mean_estimand), .by = wave) |>
+  mutate(share = share / share[wave == "1"])
+mde_range <- function(w, size) str_flatten(unique(sprintf("%.2f", range(mde$mde[mde$wave == w & mde$n == size]))), " to ")
+# The SD of the estimates falls with the square root of n, so mde * sqrt(n) is constant for an inquiry.
+n_for <- function(w, effect) signif(mean((mde$mde * sqrt(mde$n))[mde$wave == w])^2 / effect^2, 2)
+model_spread <- as_run |> summarize(r = max(sd_estimate) / min(sd_estimate), .by = c(inquiry, n)) |> pull(r) |> max()
+power_check <-
+  as_run |>
+  filter(family == "Ex ante", n == 3571) |>
+  mutate(mde = 2.8 * sd_estimate, ratio = mean_estimand / mde) |>
+  slice_min(abs(ratio - 1))
+# Simulated power for the published estimator, by wave, ex ante wave 1 effect, and subjects enrolled, as a range over the five issues and as their average.
+grid <-
+  as_run |>
+  filter(family == "Ex ante") |>
+  mutate(wave = str_extract(inquiry, "[123]$")) |>
+  summarize(effect_at_wave = mean(mean_estimand), low = min(power), high = max(power), power = mean(power), .by = c(wave, effect, n))
+grid_at <- function(w, e, size) filter(grid, wave == w, effect == e, n == size)
+# The first simulated size at which the average power passes 0.8.
+first_n <- function(w, e) min(filter(grid, wave == w, effect == e, power > 0.8)$n)
+power_range <- function(w, e, size) with(grid_at(w, e, size), str_flatten(unique(sprintf("%.2f", c(low, high))), " to "))
+comma <- scales::label_comma()
+diagnosed <-
+  read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE) |>
+  filter(design == "Ex ante, effect = 0.2, slope = 0", str_starts(inquiry, "mturk"), str_ends(estimator, "Published")) |>
+  mutate(wave = str_extract(inquiry, "[123]$"))
+diagnosed_power <- function(w) str_flatten(sprintf("%.2f", range(diagnosed$power[diagnosed$wave == w])), " to ")
+```
+
+**Abstract.** Coppock, Ekins, and Kirby (2018) assigned 3,571 MTurk subjects to read one of five newspaper op-eds or none, and measured opinion on each op-ed's issue right afterward, 10 days later, and 30 days later; 2,181 subjects from an elite email list repeated the protocol for two waves. The declaration formalizes both samples as one design, with each wave's effect defined on the subjects who answered it and the paper's regressions as the answer strategy, and the declared estimators reproduce every published on-target estimate and standard error. The diagnosis finds the estimators unbiased under every model, with standard errors that cover, and finds power eroding as the effect decays and the panel thins: a wave 1 effect of 0.2 control standard deviations is detected with power `r diagnosed_power("1")` at wave 1 and `r diagnosed_power("3")` at wave 3 for the published estimator (0.92 to 0.97 and 0.27 to 0.35 with Lin's adjustment). The redesign varies the number enrolled and the share assigned to control, and finds enrollment the lever and the 30-day wave the one that sets it. The lesson for the next experiment is that an op-ed effect of 0.3 at wave 1, which decays to `r sprintf("%.2f", grid_at("3", 0.3, 3571)$effect_at_wave)` at 30 days, needs `r comma(first_n("3", 0.3))` subjects enrolled to be detected at wave 3 with power 0.8, about twice the original sample, while for a wave 1 effect of 0.2 no size simulated, up to 14,000, gives the published estimator power 0.8 at wave 3.
+
+## Study MTurk: op-eds and their persistence (with the elite replication)
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed. One declaration holds both experiments: the MTurk experiment (3,571 subjects) and the elite experiment (2,181 subjects), the same protocol on a second sample, so the cross-sample differences are inquiries of the same design.
+
+- **Model.** The MTurk subjects (622 control, 597 Amtrak, 570 climate, 587 flat tax, 592 veterans, and 603 Wall Street) and the elite subjects (448 control, 407 Amtrak, 463 flat tax, 438 veterans, and 425 Wall Street, with no climate op-ed), whose email list reached policy professionals. Each subject has a composite attitude scale on each issue (standardized on the wave 1 control group) measured right after the op-ed (wave 1), 10 days later (wave 2), and for MTurk 30 days later (wave 3). Wave 2 reached 2,998 MTurk and 1,358 elite subjects, and wave 3 reached 2,451 MTurk subjects, so attrition is held fixed across arms: a subject who did not answer a wave has NA in every column of that wave's outcomes, and each wave's inquiry is the effect among the subjects who answered it. Recontact rates differ somewhat by arm (MTurk wave 2: 0.82 to 0.87, chi-square p = 0.10; wave 3: 0.66 to 0.70, p = 0.61; elite wave 2: 0.58 to 0.64, p = 0.23), so the fixed responders are an assumption. The climate scale and wave 3 do not exist for the elite sample. The deposit holds no pre-treatment measure of the outcomes, and every outcome is post-treatment, so the covariates are demographics and party (party, sex, education, age, white or not, and ideology). Each model fills in every sample's potential outcomes on every issue and wave from those covariates, arm by arm, within the sample. The outcomes of a subject are tied across waves and issues only through the covariates (a subject's wave 1 answer is itself post-treatment, so it enters no later wave's model).
+- **Inquiries.** The paper asks whether an op-ed moves opinion on its own issue and whether the movement lasts. The declared inquiries are each op-ed's effect on its own issue's scale, one per sample, issue, and wave: 15 for MTurk (five op-eds at three waves), 8 for the elite sample (four op-eds at two waves), and the 8 elite-minus-MTurk differences for the issues and waves both samples were asked. Each wave's effect is its own inquiry, defined on the subjects who answered that wave, so the effect at wave 3 is not a ratio to wave 1 and the subjects behind each wave differ. The off-diagonal effects (an op-ed on another issue), the main 7-point items, and the party heterogeneity of the paper's Table 9 are not declared inquiries.
+- **Data strategy.** Subjects are assigned in wave 1 by independent draws over the arms of their sample, with equal probabilities (one sixth in the MTurk sample, one fifth in the elite sample). The procedure is not documented. The arm sizes are what independent draws produce (the standard deviation of an arm's size is 22 for MTurk and 19 for the elite sample, and the arms deviate from equal shares by at most 29 subjects); complete random assignment would give equal arms. Wave 1 follows the op-ed within the same survey, and waves 2 and 3 are recontacts 10 and 30 days later. A subset of subjects in wave 2 saw a distraction task (the paper's distractor experiment), which is not declared.
+- **Answer strategy.** The published estimators: for each sample, issue, and wave, an HC2 regression of the scale on the arm (the MTurk fit uses all six arms, as in Table 4, and the elite fit its five, as in Table 7), whose coefficient on the issue's own op-ed estimates the inquiry; and, for the difference between samples, the arm-by-sample interaction of a regression on the five arms both samples share (Table 8). Waves 2 and 3 apply the same regression to each wave's responders. The alternative adjusts for the covariates with Lin's estimator on the two arms an inquiry compares, for the 23 sample-specific inquiries; the differences are not adjusted. The paper's waves 2 and 3 estimates are the group means of its Figure 2, taken among the panel (the subjects who answered every wave, so that the same people contribute at each wave).
+
+#### The real data
+
+On the real data the declared estimators return every published on-target estimate and standard error. Wave 1 effects are Table 4 (MTurk) and Table 7 (elite), and the cross-sample differences and their standard errors are Table 8's interaction coefficients. The paper reports waves 2 and 3 only as the arm means of Figure 2, which it draws among the panel; the declared estimators, fit to the panel subjects, return each arm's mean difference from control and the standard error that follows from the figure's two intervals (the square root of the sum of the two squared standard errors, which a regression on the arm gives exactly). The 23 Figure 2 rows are checked on the panel; the inquiries themselves are defined on everyone who answered the wave (`output/real_data_waves.csv` has both), and the two differ by up to 0.10 in the effect (the panel is 2,269 MTurk subjects who answered waves 2 and 3, and 1,358 elite subjects who answered wave 2).
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(
+    source = case_when(
+      str_detect(source, "table_4") ~ "Table 4",
+      str_detect(source, "table_7") ~ "Table 7",
+      str_detect(source, "table_8") ~ "Table 8",
+      .default = "Figure 2"
+    ),
+    inquiry = str_replace_all(inquiry, "_", " "),
+    reproduces = if_else(reproduces, "yes", "no")
+  ) |>
+  select(Source = source, Sample = sample_used, Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The arm counts match Tables 1 and 5, and the samples' recontact rates are in `output/attrition_check.csv`.
+
+### Diagnosis
+
+The op-eds moved their own issues at wave 1 (0.28 to 0.70 scale standard deviations on MTurk, 0.10 to 0.57 in the elite sample) and the effects shrank by about half after 10 days and stayed there at 30 days: the sum of the five MTurk effects is 0.53 of its wave 1 size at wave 2 and 0.47 at wave 3. The diagnosis asks how much power each wave has, how that power erodes with persistence, and whether the estimators are honest about the cross-sample differences.
+
+The ex ante models give every op-ed the same hypothesized effect on its own issue at wave 1, in wave 1 control standard deviations (about 1), and carry it to later waves at the observed persistence: an ex ante effect of 0.3 is 0.16 at wave 2 and 0.14 at wave 3. The same effect applies in both samples, so the cross-sample differences are zero under every ex ante model and their power is their size. Power is read against the wave 1 effect. In the figures, each panel is one inquiry and its two lines are two estimators of it, the published regression and Lin's.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+#| fig-cap: "Power to detect each op-ed's effect on its own issue in the MTurk sample, by the ex ante wave 1 effect, at waves 1, 2, and 3 (the effect shrinks to 0.53 and 0.47 of its size at waves 2 and 3). One panel per inquiry; the lines are the two estimators of that inquiry (the published regression and Lin's). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Ex ante wave 1 effect (control standard deviations)", keep = slope == 0,
+  inquiries = str_c("mturk_", rep(c("amtrak", "climate", "flat", "vets", "wall"), each = 3), "_w", rep(1:3, times = 5)))
+```
+
+At 3,571 subjects, for the published estimator, an ex ante wave 1 effect of 0.2 is detected at wave 1 with power 0.92 to 0.94, at wave 2 with power 0.37 to 0.43, and at wave 3 with power 0.25 to 0.29. An effect of 0.3 reaches 1.00, 0.63 to 0.76, and 0.47 to 0.58; an effect of 0.5 (close to the observed average of 0.52) reaches 1.00, 0.97 to 1.00, and 0.91 to 0.92. Lin's adjustment raises the upper ends: for an effect of 0.2 to 0.92 to 0.97, 0.37 to 0.52, and 0.27 to 0.35, for 0.3 to 1.00, 0.64 to 0.84, and 0.52 to 0.66, and for 0.5 to 0.91 to 0.96 at wave 3. The observed effects, which persist at about half size, are therefore detectable at 30 days, and effects half the size of the observed ones are not. The elite sample, with 2,181 subjects at wave 1 and 1,358 at wave 2, has power 0.82 to 0.85 at wave 1 and 0.21 to 0.25 at wave 2 for an effect of 0.2 (0.85 to 0.97 and 0.22 to 0.43 with Lin's adjustment).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power to detect each op-ed's effect on its own issue in the elite sample, at waves 1 and 2. One panel per inquiry; the lines are the two estimators of that inquiry (the published regression and Lin's). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Ex ante wave 1 effect (control standard deviations)", keep = slope == 0,
+  inquiries = str_c("elite_", rep(c("amtrak", "flat", "vets", "wall"), each = 2), "_w", rep(1:2, times = 4)))
+```
+
+Both estimators rely only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, sample by sample. The figures plot each subject's control outcome against their outcome under the veterans op-ed on the veterans scale, at wave 1 (for 400 subjects of both samples) and at wave 3 (MTurk subjects who answered; the elite rows are NA); the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The scales are factor scores with no pile at an end (at most 3 percent of imputed values in any arm sit at a bound, against 0.7 percent of observed values), so the outcomes are continuous and the draws are kept within the range of each issue's scale across both samples and all waves. The MTurk and elite samples are fit separately, so the ex post models carry each sample's own effects and the cross-sample differences are not zero under them (from -0.03 to -0.49 across waves 1 and 2; Table 8, wave 1 only, runs from -0.13 to -0.49); the ex ante and sharp null models carry no difference. The climate scale is NA for every elite subject and wave 3 for every elite subject, and any subject who did not answer a wave is NA at it.
+
+The table counts potential outcomes off their scale's range in every model.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each arm's observed distribution, compared within sample (`output/fidelity_check.csv`): the standard deviation ratios of the imputed to the observed outcomes run from 0.91 to 1.08, and the means differ by at most 0.09.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "scale_vets_w1_Z_control", treated = "scale_vets_w1_Z_veterans", axis_label = "Veterans scale, wave 1", jitter = 0, ncol = 3)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "scale_vets_w3_Z_control", treated = "scale_vets_w3_Z_veterans", axis_label = "Veterans scale, wave 3", jitter = 0, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability. The first figure is MTurk at the three waves, the second the cross-sample differences.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 14
+ex_post_plot(study, inquiries = str_c("mturk_", rep(c("amtrak", "climate", "flat", "vets", "wall"), each = 3), "_w", rep(1:3, times = 5)))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 8
+ex_post_plot(study, inquiries = str_c("diff_", rep(c("amtrak", "flat", "vets", "wall"), each = 2), "_w", rep(1:2, times = 4)))
+```
+
+Neither estimator is biased under any model (the largest bias is 0.012). The sharp null's rejection rate is 0.03 to 0.07 for both estimators (0.05 on average). Coverage is 0.92 to 0.98 under every model but one cell: the veterans cross-sample difference at wave 1 under the constant-effect model covers 0.90 in 500 simulations. Under rho = 0, where subjects' answers across arms are independent and effects are most heterogeneous, coverage runs a little above nominal (0.94 to 0.98 for the copula and 0.95 to 0.98 for the forest), as Neyman standard errors are conservative. Lin's adjustment for the covariates narrows the standard deviation of the MTurk estimates by 6 percent on average (from -1 to 17 percent) and the elite estimates by 12 percent on average (0.2 to 33 percent): the demographics and party predict a subject's attitude on the issue only modestly. The standard deviation of the MTurk estimates grows from 0.05 to 0.06 at wave 1 to 0.06 to 0.07 at wave 3, as fewer subjects answer.
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"), inquiries = c("mturk_vets_w1", "mturk_vets_w2", "mturk_vets_w3", "diff_vets_w1", "diff_vets_w2"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante", inquiries = c("mturk_vets_w1", "mturk_vets_w2", "mturk_vets_w3", "elite_vets_w1", "elite_vets_w2"))
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+A follow-up persistence study would field the MTurk protocol again and ask how many subjects pin down an effect that survives at about half its size 30 days later. The variations keep the 15 MTurk inquiries (five op-eds, each at three waves) and drop the elite sample and the cross-sample differences. They hold four models fixed: ex ante wave 1 effects of 0.1, 0.2, and 0.3 control standard deviations (which trace out power; the effect decays to 0.53 of its size at wave 2 and 0.47 at wave 3), and Copula OLS at rho = 0 (heterogeneous effects, to check the standard errors). Every compared estimator relies only on random assignment, so no ex post model is chosen to break an assumption.
+
+The variations change one thing at a time from the design as run (3,571 subjects, one sixth to control): the number of subjects enrolled in wave 1 (3,571, 7,000, and 14,000) and the control share (0.25 and 0.35, the five op-eds splitting the rest equally). The estimators are the published regression and Lin's adjustment for the covariates, each fit to its own inquiry. The realized subjects are a finite population, so each variation resamples subjects from the completed schedule with replacement, carrying each subject's recontact pattern with the row, so the share who answer wave 3 stays at 0.69 and the number answering is 0.69 times the number enrolled. The as-run assignment (independent draws over the six arms) is defined for any N, so the baseline is the design as run. Blocking on party is not varied: Lin's adjustment for party and the other demographics narrows the standard deviation of the MTurk estimates by 6 percent on average, under the 10 percent at which blocking could pay. Untested: the elite sample, a design that keeps subjects at a higher recontact rate than the 0.69 observed (the schedules hold no outcome for a subject who was lost, so retention above the observed cannot be simulated), a pre-treatment measure of each issue (the deposit has none), and fewer op-eds (each op-ed answers its own issue's inquiries).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect an op-ed's effect on its own issue, by number of subjects enrolled in wave 1 (log scale), at each wave, averaged over the five issues, for ex ante wave 1 effects of 0.1, 0.2, and 0.3 (the effect is 0.53 and 0.47 of its size at waves 2 and 3). The two lines in each panel are the two estimators, the published regression and Lin's. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(family == "Ex ante", abs(share - 1 / 6) < 1e-8) |>
+  mutate(wave = str_c("wave ", str_extract(inquiry, "[123]$")), effect = str_c("wave 1 effect ", effect)) |>
+  summarize(power = mean(power), .by = c(effect, wave, method, n))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "wave", rows = "effect", x_label = "Subjects enrolled in wave 1", base_size = 10)
+```
+
+Enrollment is the lever, and the third wave is what sets it. The two lines in each panel of the figure are the two estimators, not two inquiries. Power to detect the effect of 0.2 averaged over the issues is 0.93 to 0.96 at wave 1 at the original N, 0.41 to 0.46 at wave 2, and 0.27 to 0.29 at wave 3 (the published estimator and Lin's, respectively). Doubling to 7,000 subjects lifts wave 3 to 0.46 to 0.52 and wave 2 to 0.66 to 0.71, and 14,000 subjects lift them to 0.76 to 0.81 and 0.91 to 0.94. An effect of 0.3, a little over half the observed average of 0.52, reaches 0.80 at wave 3 with 7,000 subjects, averaged over the five issues (0.80 published, 0.85 Lin; 0.78 to 0.82 across the issues for the published estimator), about 4,800 of whom answer wave 3, and at the original N it reaches 0.54 to 0.59. An effect of 0.1 is out of reach: 14,000 subjects give wave 3 power of 0.27 to 0.30.
+
+Lin's adjustment buys a few points of power (0.02 to 0.05 at the original N for effects of 0.2 and 0.3 at waves 2 and 3; wave 3 power 0.27 to 0.29 for the effect of 0.2) for covariates the survey collects anyway, and it is worth fielding. Raising the control share from one sixth to one quarter narrows the standard deviation of the estimates by about 6 percent at every wave (0.068 to 0.064 at wave 3 for the published estimator), because five comparisons share the control arm; one third to 0.35 buys nothing more. Coverage is 0.92 to 0.99 across the variations and the largest bias is 0.008. The recommendations depend on the ex ante effects and the observed persistence ratio (0.53 and 0.47), which the wave 2 and wave 3 effects of the five op-eds supply: a design that expected more decay would need more subjects.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(inquiry %in% c("mturk_vets_w1", "mturk_vets_w2", "mturk_vets_w3")) |>
+  arrange(inquiry, model, method, n, share) |>
+  select(Inquiry = inquiry, Model = model, Subjects = n, `Control share` = share, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(`Control share`, Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The op-ed experiment says how many subjects a follow-up needs, and the answer depends on the wave, because the effect shrinks while the sample does too. With 3,571 subjects enrolled, the MTurk design detects an op-ed's effect on its own issue of `r mde_range("1", 3571)` control standard deviations at wave 1 with power 0.8, `r mde_range("2", 3571)` at wave 2, and `r mde_range("3", 3571)` at wave 3, where the estimate comes from only the subjects who answered. At the observed persistence (the effect is `r sprintf("%.2f", persistence$share[persistence$wave == "2"])` of its wave 1 size at wave 2 and `r sprintf("%.2f", persistence$share[persistence$wave == "3"])` at wave 3), the wave 3 minimum detectable effect corresponds to a wave 1 effect of `r sprintf("%.2f", mean(mde$mde[mde$wave == "3" & mde$n == 3571]) / persistence$share[persistence$wave == "3"])`. In the simulated grid (the published estimator, power averaged over the five issues), a wave 1 effect of 0.3, which persists to `r sprintf("%.2f", grid_at("3", 0.3, 3571)$effect_at_wave)` at wave 3, first passes power 0.8 at wave 3 with `r comma(first_n("3", 0.3))` subjects enrolled, the next size simulated (`r sprintf("%.2f", grid_at("3", 0.3, first_n("3", 0.3))$power)`, `r power_range("3", 0.3, first_n("3", 0.3))` across the issues, against `r sprintf("%.2f", grid_at("3", 0.3, 3571)$power)` at 3,571); the normal approximation puts the crossing near `r comma(n_for("3", grid_at("3", 0.3, 3571)$effect_at_wave))`. A wave 1 effect of 0.2, which persists to `r sprintf("%.2f", grid_at("3", 0.2, 3571)$effect_at_wave)` at wave 3, passes 0.8 at wave 3 at no size simulated: power is `r sprintf("%.2f", grid_at("3", 0.2, 14000)$power)` at 14,000, the largest, and the approximation puts the crossing near `r comma(n_for("3", grid_at("3", 0.2, 3571)$effect_at_wave))`. An effect of about that size measured at wave 1 is within reach: a wave 1 effect of 0.1 first passes 0.8 at `r comma(first_n("1", 0.1))` (`r sprintf("%.2f", grid_at("1", 0.1, first_n("1", 0.1))$power)`), with the crossing near `r comma(n_for("1", grid_at("1", 0.1, 3571)$effect_at_wave))`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in wave 1 control standard deviations, by number of subjects enrolled in wave 1 (log scale). One line per op-ed and wave (five issues at each of three waves), colored by wave. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 3571, x_label = "Subjects enrolled in wave 1", y_label = "Minimum detectable effect (control SD)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), for the published estimator at the as-run control share of one sixth, averaged over the four models the variations hold fixed, which agree on it to within `r sprintf("%.0f", 100 * (model_spread - 1))` percent. The effect at a later wave is the effect carried at the observed persistence, so a wave 1 effect that persists is smaller where it is measured. The simulated power agrees: under the ex ante model with an effect of `r power_check$effect`, the effect in the `r str_replace_all(str_remove(power_check$inquiry, "^mturk_"), "_", " ")` inquiry is `r sprintf("%.3f", power_check$mean_estimand)` against a minimum detectable effect of `r sprintf("%.3f", power_check$mde)`, and power is `r sprintf("%.2f", power_check$power)`.
+
+A follow-up that wants power 0.8 at 30 days for a wave 1 effect of 0.3 (a little over half the observed average, persisting to 0.14) should enroll 7,000 subjects, about 4,800 of whom answer wave 3: power is `r sprintf("%.2f", grid_at("3", 0.3, 7000)$power)` averaged over the five issues, `r power_range("3", 0.3, 7000)` across them (climate and veterans fall below 0.8), and 0.85 with Lin's adjustment. For a wave 1 effect of 0.2, no simulated size passes for the published estimator (`r sprintf("%.2f", grid_at("3", 0.2, 14000)$power)` at 14,000); with Lin's adjustment 14,000 does (0.81, about 9,600 of whom answer wave 3). No simulated cell sits at half the observed size, so no size is recommended for it. The observed size needs no more than the original 3,571 at wave 3 (power 0.91 to 0.92 for the published estimator, 0.91 to 0.96 with Lin's). Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+### Known issues
+
+The paper's text says 3,567 subjects (p. 66) while Table 1 and the deposit have 3,571, which the declaration uses. The inventory's two rows for this paper (MTurk, 3,571; elite, 2,181) are one design here, with the elite sample declared as a replication, and the same subjects appear in the inventory's Coppock and Green (2022) Study 1 and Coppock (2022) rows. Not declared: the 7-point main items (Tables 3 and 6; the maintained reproduction notes that Table 3 prints 0.078 for the Wall Street op-ed's effect on the veterans item where the data give 0.084), the off-diagonal cross-effects, the party heterogeneity (Table 9 and Figure 1), the distractor experiment, the compliance and reading-time analyses, and the agreement items.
+
+**Source files** (`studies/coppock_ekins_kirby_2018_study_mturk/`): `data.R`, `schedules.R`, `design.R`, `diagnose.R`, `variations.R`, and `output/`.

@@ -1,0 +1,384 @@
+---
+title: "Blair, Coppock, and Moor (2020)"
+subtitle: "When to worry about sensitivity bias: A social reference theory and evidence from 30 years of list experiments. *American Political Science Review* 114 (4)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/blair_coppock_moor_2020.html)
+
+```{r}
+source("R/site.R")
+study <- "blair_coppock_moor_2020_study_meta"
+output <- file.path("studies", study, "output")
+estimator_colors <- c("Bayesian (paper)" = "#0072B2", "Plain mean" = "#009E73", "DL" = "#D55E00", "REML" = "#CC79A7", "Nested multilevel, CR2" = "#E69F00")
+cell_order <- c("All results, underreporting", "All results, overreporting", "Vote buying, underreporting", "Turnout, overreporting", "Racial prejudice, underreporting", "Religious prejudice, underreporting", "Sexual orientation, underreporting", "Sexual orientation, overreporting", "Authoritarian regimes, underreporting", "Authoritarian regimes, overreporting")
+fig_cells <- c("All results, underreporting", "Vote buying, underreporting", "Turnout, overreporting", "Authoritarian regimes, overreporting")
+check <- read_csv(file.path(output, "real_data_check.csv"), show_col_types = FALSE)
+broken <- read_csv(file.path(output, "real_data_check_broken.csv"), show_col_types = FALSE)
+nested <- read_csv(file.path(output, "nested_icc.csv"), show_col_types = FALSE)
+corpus <- read_csv(file.path(output, "corpus_summary.csv"), show_col_types = FALSE)
+cells <- read_csv(file.path(output, "meta_cells.csv"), show_col_types = FALSE)
+diagnosands <- read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE)
+variations <- read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE)
+new_experiment <- read_csv(file.path(output, "new_experiment.csv"), show_col_types = FALSE)
+new_check <- read_csv(file.path(output, "new_experiment_check.csv"), show_col_types = FALSE)
+tau_ends <- read_csv(file.path(output, "tau_interval.csv"), show_col_types = FALSE)
+all_est <- read_csv(file.path(output, "real_data_all_estimators.csv"), show_col_types = FALSE)
+f2 <- function(x) sprintf("%.2f", x)
+f3 <- function(x) sprintf("%.3f", x)
+rng <- function(x, f = f2) str_flatten(unique(c(f(min(x, na.rm = TRUE)), f(max(x, na.rm = TRUE)))), " to ")
+pts <- function(x) sprintf("%.1f", 100 * x)
+```
+
+```{r}
+est <- read_csv(file.path(output, "estimates.csv"), show_col_types = FALSE)
+est_all <- est |> filter(str_starts(cell, "All results"))
+dg <- function(cell_, est_, inq_, mu_ = "published", icc_ = 0, tau_ = 1, error_cor_ = 0, selection_ = 1, col) {
+  x <- diagnosands |> filter(cell == cell_, estimator == est_, inquiry == inq_, tau_multiple == tau_, error_cor == error_cor_, selection == selection_, se_slope == 0)
+  x <- if (mu_ == "published") filter(x, mu == published_mu) else filter(x, mu == 0)
+  x <- if (icc_ == 0) filter(x, icc == 0) else filter(x, icc > 0)
+  x[[col]]
+}
+icc_of <- function(cell_) nested$icc_used[nested$cell == cell_]
+nested <- nested |> left_join(check |> select(cell, k_papers), by = "cell")
+mv_fail <- diagnosands |> filter(estimator == "Nested multilevel, CR2", inquiry == "mu")
+mv <- "Nested multilevel, CR2"
+rec <-
+  variations |>
+  filter(inquiry == "mu", mu_basis == "meaningful", estimator == mv, n_multiplier == 1) |>
+  arrange(cell, k_multiple) |>
+  summarize(
+    first = if (any(power > 0.8)) k_papers[which(power > 0.8)[1]] else NA_real_, power_first = if (any(power > 0.8)) power[which(power > 0.8)[1]] else NA_real_,
+    expected = if (any(power > 0.8)) expected_estimates[which(power > 0.8)[1]] else NA_real_, top = max(k_papers), top_power = power[which.max(k_papers)], .by = cell)
+rec_text <- function(cell_) {
+  x <- rec[rec$cell == cell_, ]
+  if (is.na(x$first)) str_glue("no simulated size up to {x$top} papers passes (power {f2(x$top_power)} at {x$top})") else str_glue("{x$first} papers, about {round(x$expected)} experiments (power {f2(x$power_first)})")
+}
+rec_n <-
+  variations |>
+  filter(inquiry == "mu", mu_basis == "meaningful", estimator == mv, k_multiple == 1) |>
+  arrange(cell, n_multiplier) |>
+  summarize(
+    first = if (any(power > 0.8)) n_multiplier[which(power > 0.8)[1]] else NA_real_, top_power = power[which.max(n_multiplier)], .by = cell)
+sel <- diagnosands |> filter(estimator == "Bayesian (paper)", inquiry == "mu", block == "selection", mu == published_mu)
+sel_away <- sum(sign(sel$bias) == sign(sel$mu))
+sel_larger <- sel |> summarize(a = abs(bias[icc > 0]) > abs(bias[icc == 0]), .by = cell) |> pull(a) |> sum()
+```
+
+**Abstract.** Blair, Coppock, and Moor (2020) gather `r nrow(est_all)` list experiments in `r n_distinct(est_all$paper)` papers and estimate sensitivity bias (the direct estimate minus the list estimate) in ten cells, a domain by predicted polarity plus all results by polarity, with a Bayesian random-effects model that returns a posterior for the mean bias mu and the SD of bias across experiments, tau. The declaration formalizes each cell as a meta-analysis: true effects are drawn around mu with SD tau, each estimate is its true effect plus a normal error at its published SE, and the inquiries are mu and tau. The paper's posterior reproduces the published mu and its SD in all ten cells. The diagnosis finds that the paper's model is calibrated when experiments are independent (the credible interval for mu covers at `r rng(diagnosands$coverage[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$icc == 0 & diagnosands$mu == diagnosands$published_mu & diagnosands$tau_multiple == 1 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0])`), but experiments are nested in papers, and when part of the variation in effects is between papers it covers at only `r f2(dg("All results, underreporting", "Bayesian (paper)", "mu", icc_ = 1, col = "coverage"))` in the largest cell and rejects mu = 0 at `r f2(dg("All results, underreporting", "Bayesian (paper)", "mu", mu_ = "zero", icc_ = 1, col = "power"))` when mu is zero. The nested multilevel model with CR2 standard errors covers at `r rng(diagnosands$coverage[diagnosands$estimator == "Nested multilevel, CR2" & diagnosands$inquiry == "mu" & diagnosands$mu == diagnosands$published_mu & diagnosands$icc > 0 & diagnosands$tau_multiple == 1 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0])` with size `r rng(diagnosands$power[diagnosands$estimator == "Nested multilevel, CR2" & diagnosands$inquiry == "mu" & diagnosands$mu == 0 & diagnosands$icc > 0 & diagnosands$tau_multiple == 1 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0])`, and the hypothetical selection of non-significant results moves mu by at most `r f3(max(abs(diagnosands$bias[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$block == "selection" & diagnosands$mu == diagnosands$published_mu])))`. To detect a mean bias of 5 points with power above 0.8 under nesting, a new literature needs `r rec_text("Vote buying, underreporting")` in the vote buying cell, and `r rec_text("All results, overreporting")` for all overreporting results; in turnout and authoritarian overreporting, `r str_to_lower(rec_text("Turnout, overreporting"))` and `r str_to_lower(rec_text("Authoritarian regimes, overreporting"))`, respectively; more respondents per experiment do not substitute for papers. A single list experiment of typical size detects a bias of `r pts(new_experiment$minimum_detectable[new_experiment$se_quantile == 0.5][1])` points with power 0.8, which the paper's own figures put at 12 to 17 points for 1,000 to 2,000 respondents.
+
+## The meta-analysis of 264 list experiments
+
+### Declaration
+
+A literature of experiments is declared as a meta-analysis: the unit is an experiment's published estimate, not a respondent, and the inquiries are the mean and SD of the distribution the true effects come from (a superpopulation). The inclusion rule is the paper's (published and unpublished list experiments, 1984 to 2018, that the authors found and could code); the page does not change it.
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** Each of the paper's ten cells (a domain by predicted polarity, and all results by polarity) is its own corpus. Cells hold between `r min(check$k_estimates)` and `r max(check$k_estimates)` list experiments, from `r min(nested$papers)` to `r max(nested$papers)` papers (the table below gives each cell's counts); the two all-results cells partition the 264 experiments, so every experiment is in one of them and in at most one domain cell. The sensitivity bias estimate is the direct estimate minus the list estimate, so a negative mean in an underreporting cell is the predicted direction. True effects come from a normal distribution with mean mu and SD tau. Experiments are nested in papers: the paper's model treats them as independent draws, so the declaration carries both that version (`icc` = 0) and a nested one in which a share `icc` of tau^2 is a paper effect shared by the paper's experiments, with the same total tau. The share is estimated in each cell from the published estimates (`rma.mv` with a paper effect and an experiment effect; `r sum(!nested$icc_hypothesized)` of ten cells have an estimate above 0.01, and the other `r sum(nested$icc_hypothesized)` take the hypothesized 0.5). Several cells have very few papers (`r str_flatten(str_c(nested$papers[nested$icc_used > 0.99], " in ", str_to_lower(nested$cell[nested$icc_used > 0.99])), "; ")`), so a share of 1.0 there is a boundary estimate (the within-paper SD is estimated at zero), not a measurement. Sampling errors are normal at the published SE. One survey often holds several list experiments and the microdata are not deposited, so the errors of one paper's experiments may be correlated; the diagnosis draws them at a within-paper correlation of 0 and of 0.5 and treats neither as the truth. In `r str_flatten(cells$cell[abs(cells$cor_estimate_se) > 0.3], "; ")` the estimates correlate with their SEs by more than 0.3 in absolute value (`r str_flatten(f2(cells$cor_estimate_se[abs(cells$cor_estimate_se) > 0.3]), ", ")`), so a model with the true effect varying with the SE at the fitted slope is added there. The published SEs are taken as known and the sampling distributions as normal; neither can be checked from the deposit, which has no respondent-level data. The two experiments with their own pages on this site, [Aronow et al. (2015)](aronow_etal_2015.html) and [Coppock (2017)](coppock_2017a.html), are in the corpus and are not redeclared here.
+- **Inquiry.** `mu` and `tau` of the cell's superpopulation, the mean and SD of true sensitivity bias across experiments, not the mean and SD of the realized experiments. The paper reports the posterior mean of mu with its SD and 95 percent credible interval, and predictive intervals built from mu and tau (Table 4). A contrast between cells is not declared: the paper tests none, and comparing two intervals is not a test.
+- **Data strategy.** Each cell's experiments are the published estimates (`estimates_df.RDS`) and SEs; the design draws no respondents. When the number of papers K differs from the published number, whole papers are resampled with replacement, with all their experiments, and each copy gets its own paper label: K counts papers, and the expected number of experiments is K times the cell's experiments per paper. The respondents per experiment vary through `se_scale` (a multiplier m on the respondents is `se_scale = 1 / sqrt(m)`). One ex ante model is a hypothetical, labelled as one: selection acts on the paper, so a paper is accepted with probability equal to the mean of its estimates' entry probabilities (1 for an estimate significant at 0.05, two-sided, and 0.5 for one that is not), a rejected paper is redrawn whole with its shared effect, K is held at the published value, and mu and tau stay the parameters of the distribution before selection. The paper estimates no selection probability, so none is estimated here.
+- **Answer strategy.** The paper's estimator, labelled "Bayesian (paper)": normal study effects, flat priors on mu and tau, a Stan fit with the posterior mean and SD reported (the simulations use the posterior with the study effects and mu integrated out, a one-dimensional integral over tau computed by quadrature, which agrees with the Stan output as shown below). Its "power" is the share of simulations whose 95 percent credible interval excludes zero, and its "coverage" is the credible interval's frequentist coverage of mu. Alternatives: DerSimonian-Laird (DL) and REML with normal quantiles, the plain mean with its SE clustered on the paper (t quantiles on the number of papers minus one), and the nested multilevel model (`rma.mv` with a paper effect and an experiment effect) with CR2 standard errors clustered on the paper. The paper's own estimator is a weighted one, and the plain mean is the only estimator that targets the equal-weighted mean exactly; the real corpus has estimate-SE correlations of `r rng(cells$cor_estimate_se)` across the cells.
+
+#### The real data
+
+```{r}
+gg_df <-
+  check |>
+  left_join(nested |> select(cell, papers, icc_estimate, icc_used, icc_hypothesized), by = "cell") |>
+  mutate(cell = factor(cell, levels = cell_order)) |>
+  arrange(cell) |>
+  transmute(Cell = cell, Experiments = k_estimates, Papers = papers, `Published mu` = published_mu, `Declared mu` = declared_mu, `Published SD` = published_se, `Declared SD` = declared_se, `Published tau` = published_tau, `Declared tau` = declared_tau, `Share of tau^2 between papers` = icc_used, Hypothesized = if_else(icc_hypothesized, "yes", "no"), Reproduces = if_else(reproduces, "yes", "no"))
+gg_df |>
+  gt() |>
+  fmt_number(c(`Published mu`, `Declared mu`, `Published SD`, `Declared SD`, `Published tau`, `Declared tau`, `Share of tau^2 between papers`), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+The declared posterior reproduces the published posterior mean of mu and its SD in all ten cells (agreement within 0.002, and to the two printed decimals of Table 4; the published values are the maintained reproduction's Stan summaries, `meta_analysis_summaries.rds`). Tau agrees within `r f3(max(abs(check$tau_gap[check$cell != "Racial prejudice, underreporting"])))` in nine cells; in racial prejudice (`r check$k_estimates[check$cell == "Racial prejudice, underreporting"]` experiments) it is `r f3(check$declared_tau[check$cell == "Racial prejudice, underreporting"])` here and `r f3(check$published_tau[check$cell == "Racial prejudice, underreporting"])` in Stan. An adaptive integration of the same posterior gives 0.041, so the quadrature is right and the Stan run is the one off, where the posterior piles up near tau = 0. The check fails when it should: moving the most precise estimate in each cell by one SE breaks the reproduction in `r sum(broken$fails)` of the ten cells (the exception is all results, overreporting, where one of 68 experiments moves mu by `r sprintf("%.4f", broken$mu_gap[broken$cell == "All results, overreporting"])`). The other estimators on the real data follow.
+
+```{r}
+all_est |>
+  filter(term == "mu") |>
+  mutate(cell = factor(cell, levels = cell_order), method = factor(method, levels = names(estimator_colors))) |>
+  select(Cell = cell, Estimator = method, mu = estimate, `SE` = std.error) |>
+  arrange(Cell) |>
+  pivot_wider(names_from = Estimator, values_from = c(mu, SE), names_vary = "slowest") |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_spanner_delim(delim = "_") |>
+  tab_options(table.font.size = "x-small")
+```
+
+### Diagnosis
+
+The models cross mu (0 and the published posterior mean) with tau (0, the published posterior mean, and twice it) and `icc` (0, the paper's model, and the cell's share, or 0.5 where it could not be estimated), then add, at the published tau, the selection hypothetical and the error-correlation model (and the effect-varies-with-SE model in three cells). Each model runs `r unique(diagnosands$sims)` simulations in all ten cells. The four cells on the figures span the range of K (`r str_flatten(str_c(check$k_estimates[match(fig_cells, check$cell)], " experiments"), ", ")`, in the order drawn); the rest are in the folded table.
+
+**Gate: the paper's model under its own assumptions.** With independent effects, no selection, and independent errors, at the published tau and mu equal to zero, the credible interval excludes zero in `r rng(diagnosands$power[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$mu == 0 & diagnosands$icc == 0 & diagnosands$tau_multiple == 1 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0])` of simulations across the ten cells (nominal 0.05), and its coverage of mu at the published mu is `r rng(diagnosands$coverage[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$mu == diagnosands$published_mu & diagnosands$icc == 0 & diagnosands$tau_multiple == 1 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0])` (nominal 0.95; with 1,000 simulations the Monte Carlo SE of a rate near 0.05 is 0.007). The small cells are conservative, not liberal: the flat prior on tau spreads the posterior toward larger tau, which widens the interval for mu when K is 5 to 10 (coverage `r f2(dg("Racial prejudice, underreporting", "Bayesian (paper)", "mu", col = "coverage"))` in racial prejudice, K = `r check$k_estimates[check$cell == "Racial prejudice, underreporting"]`, and `r f2(dg("Sexual orientation, overreporting", "Bayesian (paper)", "mu", col = "coverage"))` in sexual orientation overreporting, K = `r check$k_estimates[check$cell == "Sexual orientation, overreporting"]`). The DL and REML intervals use normal quantiles and undercover where K is small (`r rng(c(dg("Sexual orientation, overreporting", "DL", "mu", col = "coverage"), dg("Turnout, overreporting", "DL", "mu", col = "coverage")))` with 5 to 10 experiments), which is a finding about those estimators, not a failed gate.
+
+```{r}
+gg_df <-
+  diagnosands |>
+  filter(inquiry == "mu", mu == published_mu, tau_multiple == 1, error_cor == 0, selection == 1, se_slope == 0, cell %in% fig_cells) |>
+  mutate(
+    cell = factor(str_c(cell, " (", check$k_estimates[match(cell, check$cell)], " experiments)"), levels = str_c(fig_cells, " (", check$k_estimates[match(fig_cells, check$cell)], " experiments)")),
+    effects = if_else(icc == 0, "Independent\n(paper's model)", "Nested"))
+label_df <- gg_df |> filter(effects == "Nested", cell == levels(cell)[1])
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Coverage of mu by the 95 percent interval of each estimator, at the published mu and tau, when experiments are independent (the paper's model) and when a share of the variation in effects is between papers (the cell's own share, or 0.5). The dotted line marks 0.95."
+ggplot(gg_df, aes(effects, coverage, color = estimator, group = estimator)) +
+  geom_hline(yintercept = 0.95, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = estimator), direction = "y", hjust = 0, nudge_x = 0.1, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = estimator_colors) +
+  scale_x_discrete(expand = expansion(mult = c(0.1, 0.9))) +
+  facet_wrap(~cell) +
+  labs(x = NULL, y = "Coverage of mu") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+**Nesting.** When part of tau^2 is between papers, the paper's model and DL and REML overstate the information in the experiments: the paper's credible interval covers mu at `r rng(diagnosands$coverage[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$mu == diagnosands$published_mu & diagnosands$icc > 0 & diagnosands$tau_multiple == 1 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0])` across the cells (`r f2(dg("All results, underreporting", "Bayesian (paper)", "mu", icc_ = 1, col = "coverage"))` and `r f2(dg("All results, overreporting", "Bayesian (paper)", "mu", icc_ = 1, col = "coverage"))` in the two all-results cells, whose estimated shares are `r f2(icc_of("All results, underreporting"))` and `r f2(icc_of("All results, overreporting"))`), and at mu = 0 it excludes zero in `r f2(dg("All results, underreporting", "Bayesian (paper)", "mu", mu_ = "zero", icc_ = 1, col = "power"))` and `r f2(dg("All results, overreporting", "Bayesian (paper)", "mu", mu_ = "zero", icc_ = 1, col = "power"))` of simulations. A significant mean is therefore weaker evidence than the paper's interval says: a nominal 95 percent interval for the overall mean of underreporting covers `r f2(dg("All results, underreporting", "Bayesian (paper)", "mu", icc_ = 1, col = "coverage"))` of the time when the cell's estimated share of between-paper variation is the truth. The nested multilevel model with CR2 clusters on the paper and covers at `r rng(diagnosands$coverage[diagnosands$estimator == "Nested multilevel, CR2" & diagnosands$inquiry == "mu" & diagnosands$mu == diagnosands$published_mu & diagnosands$icc > 0 & diagnosands$tau_multiple == 1 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0])` with size `r rng(diagnosands$power[diagnosands$estimator == "Nested multilevel, CR2" & diagnosands$inquiry == "mu" & diagnosands$mu == 0 & diagnosands$icc > 0 & diagnosands$tau_multiple == 1 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0])`. The plain mean clustered on the paper lands in between (size `r rng(diagnosands$power[diagnosands$estimator == "Plain mean" & diagnosands$inquiry == "mu" & diagnosands$mu == 0 & diagnosands$icc > 0 & diagnosands$tau_multiple == 1 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0])`), because t quantiles on a handful of papers cannot be both valid and short. The cells with few papers show the limit of any such estimate: the shares of 1.0 in turnout and racial prejudice rest on 5 papers each.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Rejection rate of mu = 0 at mu = 0, at the published tau, when experiments are independent (the paper's model) and nested in papers. The dotted line marks 0.05."
+gg_df <-
+  diagnosands |>
+  filter(inquiry == "mu", mu == 0, tau_multiple == 1, error_cor == 0, selection == 1, se_slope == 0, cell %in% fig_cells) |>
+  mutate(
+    cell = factor(str_c(cell, " (", check$k_estimates[match(cell, check$cell)], " experiments)"), levels = str_c(fig_cells, " (", check$k_estimates[match(fig_cells, check$cell)], " experiments)")),
+    effects = if_else(icc == 0, "Independent\n(paper's model)", "Nested"))
+label_df <- gg_df |> filter(effects == "Nested", cell == levels(cell)[1])
+ggplot(gg_df, aes(effects, power, color = estimator, group = estimator)) +
+  geom_hline(yintercept = 0.05, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = estimator), direction = "y", hjust = 0, nudge_x = 0.1, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = estimator_colors) +
+  scale_x_discrete(expand = expansion(mult = c(0.1, 0.9))) +
+  facet_wrap(~cell) +
+  labs(x = NULL, y = "Rejection rate at mu = 0") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+**Heterogeneity.** The paper's posterior mean of tau is biased upward when true tau is zero (a standard deviation cannot go below zero, and the flat prior adds to it): `r rng(diagnosands$bias[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "tau" & diagnosands$tau_multiple == 0 & diagnosands$mu == diagnosands$published_mu])` across the cells, largest where K is smallest (`r f3(dg("Sexual orientation, overreporting", "Bayesian (paper)", "tau", tau_ = 0, col = "bias"))` for K = 5 and `r f3(dg("Racial prejudice, underreporting", "Bayesian (paper)", "tau", tau_ = 0, col = "bias"))` for K = 9, against `r f3(dg("All results, underreporting", "Bayesian (paper)", "tau", tau_ = 0, col = "bias"))` for K = 196). At the published tau the bias is `r rng(diagnosands$bias[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "tau" & diagnosands$tau_multiple == 1 & diagnosands$mu == diagnosands$published_mu & diagnosands$icc == 0 & diagnosands$error_cor == 0 & diagnosands$selection == 1 & diagnosands$se_slope == 0], f3)` (`r f3(dg("Sexual orientation, overreporting", "Bayesian (paper)", "tau", col = "bias"))` at K = 5 and `r f3(dg("Racial prejudice, underreporting", "Bayesian (paper)", "tau", col = "bias"))` at K = 9, against published taus of `r f3(check$published_tau[check$cell == "Sexual orientation, overreporting"])` and `r f3(check$published_tau[check$cell == "Racial prejudice, underreporting"])`). The predictive intervals in the paper's Table 4 are built from the posterior mean of tau, so they inherit this.
+
+**Selection (a hypothetical).** If an estimate that is not significant enters the corpus half as often as a significant one, with selection acting on the paper, the paper's mean of mu is biased by `r rng(abs(diagnosands$bias[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$block == "selection" & diagnosands$mu == diagnosands$published_mu & diagnosands$icc == 0]), f3)` in absolute value at the published mu when experiments are independent, and `r rng(abs(diagnosands$bias[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$block == "selection" & diagnosands$mu == diagnosands$published_mu & diagnosands$icc > 0]), f3)` when they are nested (the bias is away from zero in `r sel_away` of 20 model-and-cell combinations, and larger when nested than independent in `r sel_larger` of 10 cells). At mu = 0 the selection is symmetric and the mean stays unbiased (`r rng(abs(diagnosands$bias[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$block == "selection" & diagnosands$mu == 0]), f3)`), and the paper's interval rejects mu = 0 in `r rng(diagnosands$power[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$block == "selection" & diagnosands$mu == 0 & diagnosands$icc == 0])` of simulations when experiments are independent and `r rng(diagnosands$power[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$block == "selection" & diagnosands$mu == 0 & diagnosands$icc > 0])` when they are nested, which is the nesting problem again and not a selection effect. In the largest cell the bias at the published mu is `r f3(dg("All results, underreporting", "Bayesian (paper)", "mu", selection_ = 0.5, col = "bias"))` independent and `r f3(dg("All results, underreporting", "Bayesian (paper)", "mu", icc_ = 1, selection_ = 0.5, col = "bias"))` nested, against a published mu of `r f3(check$published_mu[check$cell == "All results, underreporting"])`. The rule is checked in `selection_check.R`: among papers with one estimate the mean accepted estimate is `r f3(read_csv(file.path(output, "selection_check.csv"), show_col_types = FALSE)$mean_accepted_single_estimate_papers[1])` at `icc` 0 and `r f3(read_csv(file.path(output, "selection_check.csv"), show_col_types = FALSE)$mean_accepted_single_estimate_papers[2])` at the cell's share, as it must be.
+
+**Correlated errors (a hypothetical).** When the errors of one paper's experiments are correlated at 0.5 (a shared survey), the paper's interval covers mu at `r rng(diagnosands$coverage[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$mu == diagnosands$published_mu & diagnosands$icc == 0 & diagnosands$error_cor == 0.5])` with independent effects and `r rng(diagnosands$coverage[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$mu == diagnosands$published_mu & diagnosands$icc > 0 & diagnosands$error_cor == 0.5])` with nested ones, against `r rng(diagnosands$coverage[diagnosands$estimator == "Nested multilevel, CR2" & diagnosands$inquiry == "mu" & diagnosands$mu == diagnosands$published_mu & diagnosands$error_cor == 0.5])` for the nested model with CR2, whose cluster-robust SE absorbs the correlation. The corpus does not tell us which correlation holds, and 0.5 is a hypothesis.
+
+**Effects that vary with their SE.** In the three cells with estimate-SE correlations above 0.3, adding a true effect that varies with the SE at the fitted slope changes little for mu: the paper's coverage is `r rng(diagnosands$coverage[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$block == "effect varies with SE"])`, and the plain mean is the least biased (`r rng(abs(diagnosands$bias[diagnosands$estimator == "Plain mean" & diagnosands$inquiry == "mu" & diagnosands$block == "effect varies with SE"]), f3)` against `r rng(abs(diagnosands$bias[diagnosands$estimator == "Bayesian (paper)" & diagnosands$inquiry == "mu" & diagnosands$block == "effect varies with SE"]), f3)` for the paper's estimator), because it does not weight by precision.
+
+**Every estimator returned.** All five estimators returned in every model of all ten cells, checked in a parallel run (`r n_distinct(diagnosands$estimator)` estimators in each of `r n_distinct(diagnosands$cell)` cells). Four converged in every simulation. The nested multilevel model failed to return an estimate in `r sum(mv_fail$na_share > 0)` of `r nrow(mv_fail)` models, in `r f3(mean(mv_fail$na_share))` of simulations on average and at most `r f3(max(mv_fail$na_share))` (the largest in `r mv_fail$cell[which.max(mv_fail$na_share)]`, where K is smallest); the cells and models with a failure share above zero are in the folded table (column Share failed), and power and coverage are computed over the simulations that returned.
+
+<details><summary>All models</summary>
+
+```{r}
+diagnosands |>
+  mutate(Cell = factor(cell, levels = cell_order), mu = round(mu, 3), tau = round(tau, 3), icc = round(icc, 2)) |>
+  arrange(Cell, block, mu, tau, icc, error_cor, selection, inquiry, estimator) |>
+  select(Cell, Block = block, mu, tau, icc, `Error correlation` = error_cor, Selection = selection, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage, `Share failed` = na_share) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Share failed`), decimals = 3) |>
+  tab_options(table.font.size = "xx-small")
+```
+
+</details>
+
+### Redesign
+
+A future literature has two questions, and the variations answer the first under the nested model. In four cells (vote buying, turnout, authoritarian overreporting, and all results overreporting) true effects are nested in papers at the cell's own share, tau is the published posterior mean, and mu is a bias named in advance on the corpus's own scale: 5 points (0.05) in the predicted direction, about two thirds of the median SE of a list experiment's estimate (`r pts(new_experiment$se[new_experiment$se_quantile == 0.5][1])` points) and under half of what a list experiment of 2,000 respondents is 80 percent likely to detect in the paper's Figure 2b (11.9 points). The published mu is run along K at one times the respondents. The grid crosses the number of papers K (half, as published, double, and four times; whole papers are resampled with replacement and given their own labels, so the realized papers are treated as the population) with the respondents per experiment (0.5, 1, 2, and 4 times, through `se_scale`), 500 simulations each, for the paper's estimator, the plain mean clustered on the paper, and the nested multilevel model with CR2. K counts papers: the expected number of experiments is K times the cell's experiments per paper (`r str_flatten(str_c(round(check$k_estimates[match(c("Vote buying, underreporting", "Turnout, overreporting", "Authoritarian regimes, overreporting", "All results, overreporting"), check$cell)] / nested$papers[match(c("Vote buying, underreporting", "Turnout, overreporting", "Authoritarian regimes, overreporting", "All results, overreporting"), nested$cell)], 1), " in ", str_to_lower(c("vote buying", "turnout", "authoritarian overreporting", "all results overreporting"))), "; ")`). The two largest cells are not varied: the nested model takes about ten seconds a fit at 768 experiments. Untested: a corpus that adds experiments inside existing papers, other shares of between-paper variance, and unequal respondents across experiments.
+
+```{r}
+var_cells <- c("Vote buying, underreporting", "Turnout, overreporting", "Authoritarian regimes, overreporting", "All results, overreporting")
+mv <- "Nested multilevel, CR2"
+power_k <-
+  variations |>
+  filter(inquiry == "mu", mu_basis == "meaningful", n_multiplier == 1) |>
+  mutate(cell = factor(cell, levels = var_cells))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-cap: "Power to reject mu = 0 (the credible interval excludes zero for the paper's estimator; the interval's p-value for the others) at a true mean bias of 5 points in the predicted direction, by the number of papers (a multiple of the published number, log scale) at the published respondents per experiment, when effects are nested in papers. The paper's estimator rejects too often under nesting (see the diagnosis), so its line is not a power. The dotted lines mark 0.05 and 0.8."
+gg_df <- power_k
+label_df <- gg_df |> filter(cell == var_cells[1], k_multiple == 4)
+ggplot(gg_df, aes(k_multiple, power, color = estimator, group = estimator)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = estimator), direction = "y", hjust = 0, nudge_x = 0.1, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = estimator_colors) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4), expand = expansion(mult = c(0.05, 0.9))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  facet_wrap(~cell, nrow = 1) +
+  labs(x = "Papers (multiple of the published number)", y = "Power at a bias of 5 points") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-cap: "Power of the nested multilevel model at a true mean bias of 5 points, by respondents per experiment (a multiple of the published sizes, log scale), one line for each number of papers (a multiple of the published number). The dotted lines mark 0.05 and 0.8."
+gg_df <-
+  variations |>
+  filter(inquiry == "mu", mu_basis == "meaningful", estimator == mv) |>
+  mutate(cell = factor(cell, levels = var_cells), k_label = str_c(k_multiple, "x papers"), k_label = fct_reorder(k_label, k_multiple))
+label_df <- gg_df |> filter(cell == var_cells[1], n_multiplier == 4)
+ggplot(gg_df, aes(n_multiplier, power, color = k_label, group = k_label)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = k_label), direction = "y", hjust = 0, nudge_x = 0.05, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = method_colors[1:4]) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4), expand = expansion(mult = c(0.05, 0.5))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  facet_wrap(~cell, nrow = 1) +
+  labs(x = "Respondents per experiment (multiple of published)", y = "Power at a bias of 5 points") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+```{r}
+equal_total <-
+  variations |>
+  filter(inquiry == "mu", mu_basis == "meaningful", estimator == mv, (k_multiple == 2 & n_multiplier == 1) | (k_multiple == 1 & n_multiplier == 2)) |>
+  mutate(design = if_else(k_multiple == 2, "double the papers", "double the respondents")) |>
+  select(cell, design, power, sd_estimate) |>
+  pivot_wider(names_from = design, values_from = c(power, sd_estimate))
+tau_var <- variations |> filter(inquiry == "tau", mu_basis == "meaningful", estimator == "Bayesian (paper)", n_multiplier == 1)
+sd_one <- variations |> filter(inquiry == "mu", mu_basis == "meaningful", estimator == mv, k_multiple == 1, n_multiplier == 1) |> transmute(cell, sd1 = sd_estimate) |> right_join(equal_total |> select(cell), by = "cell")
+```
+
+More experiments and more respondents are not substitutes once tau is large. At equal total respondents, doubling the number of papers at the published size per experiment raises the power of the nested model at a 5-point bias to `r str_flatten(str_c(f3(equal_total[["power_double the papers"]]), " (", str_to_lower(equal_total$cell), ")"), ", ")`, while doubling the respondents per experiment at the published K gives `r str_flatten(str_c(f3(equal_total[["power_double the respondents"]]), " (", str_to_lower(equal_total$cell), ")"), ", ")`. The SD of the nested model's estimate of mu falls to `r rng(equal_total[["sd_estimate_double the papers"]] / sd_one$sd1)` of its published-design value with double the papers and only to `r rng(equal_total[["sd_estimate_double the respondents"]] / sd_one$sd1)` with double the respondents, because the between-paper variance does not shrink with respondents: a more precise experiment is still one draw from its paper's effect. The paper's own estimator is already unbiased for tau at the published K in these cells (bias `r rng(tau_var$bias[tau_var$k_multiple >= 1], f3)`), and at half the published papers its bias is `r rng(tau_var$bias[tau_var$k_multiple == 0.5], f3)` (the flat prior, with 3 to 13 papers). Coverage of the nested model's interval for mu stays at `r rng(variations$coverage[variations$inquiry == "mu" & variations$estimator == mv & variations$mu_basis == "meaningful"])` across the grid, while the paper's interval covers at `r rng(variations$coverage[variations$inquiry == "mu" & variations$estimator == "Bayesian (paper)" & variations$mu_basis == "meaningful"])`.
+
+<details><summary>All variations</summary>
+
+```{r}
+variations |>
+  mutate(Cell = factor(cell, levels = var_cells), mu = round(mu, 3), tau = round(tau, 3), icc = round(icc, 2), expected_estimates = round(expected_estimates, 1)) |>
+  arrange(Cell, mu_basis, inquiry, estimator, k_multiple, n_multiplier) |>
+  select(Cell, `mu basis` = mu_basis, mu, tau, icc, `Papers` = k_papers, `Expected experiments` = expected_estimates, `Respondent multiple` = n_multiplier, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage, `Share failed` = na_share) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Share failed`), decimals = 3) |>
+  tab_options(table.font.size = "xx-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+**How large a literature?** A future synthesis of list experiments should be sized for the nested model, not the paper's. The recommended size is the first simulated number of papers, at the published respondents per experiment, at which the nested multilevel model's power to detect a mean bias of 5 points is strictly above 0.8, quoted from the variations.
+
+
+At a mean bias of 5 points the nested model's recommended size is: vote buying, `r rec_text("Vote buying, underreporting")` (the cell has 8 papers as published); all results overreporting, `r rec_text("All results, overreporting")` (25 papers as published); turnout, `r rec_text("Turnout, overreporting")`; authoritarian overreporting, `r rec_text("Authoritarian regimes, overreporting")`. Respondents do not substitute for papers: with the published number of papers, `r str_flatten(str_c(str_to_lower(rec_n$cell), ": ", if_else(is.na(rec_n$first), str_c("no size up to 4 times the respondents passes (power ", f2(rec_n$top_power), ")"), str_c(rec_n$first, " times the respondents")), ""), "; ")`. At the published mu the nested model's power is `r str_flatten(str_c(f2(variations$power[variations$inquiry == "mu" & variations$mu_basis == "published" & variations$estimator == mv & variations$k_multiple == 1]), " (", str_to_lower(variations$cell[variations$inquiry == "mu" & variations$mu_basis == "published" & variations$estimator == mv & variations$k_multiple == 1]), ")"), ", ")` at the published number of papers. The meaningful bias is named in advance on this literature's scale; a different threshold changes the sizes, which the folded variations table lets a reader read off.
+
+**What should one new experiment expect?** A new list experiment's true bias is a draw from N(mu, tau), so a single experiment can find a large effect even when mu is small, and its power depends on the draw. For the 25th, 50th, and 75th percentile SE of the 264 experiments (`r str_flatten(pts(sort(unique(new_experiment$se))), ", ")` points; the corpus's SEs are the direct-minus-list SEs), the table gives, at the published mu and tau of the four cells shown, the power of a two-sided 0.05 test at the average effect, the power averaged over the distribution of true effects (numerical integration), and the share of true effects at least 2.8 SEs from zero (the effects a test detects with power 0.8 or more). The row for all results overreporting at the median SE is checked by simulation: `r f3(new_check$power_at_average_integrated)`, `r f3(new_check$power_averaged_integrated)`, and `r f3(new_check$share_detectable_integrated)` by integration against `r f3(new_check$power_at_average_simulated)`, `r f3(new_check$power_averaged_simulated)`, and `r f3(new_check$share_detectable_simulated)` in `r format(new_check$draws, big.mark = ",")` simulated draws.
+
+```{r}
+new_experiment |>
+  filter(mu_basis == "published", tau_end == "published tau", cell %in% fig_cells) |>
+  mutate(Cell = factor(cell, levels = fig_cells), `SE (points)` = pts(se), Percentile = str_c(100 * se_quantile, "th")) |>
+  arrange(Cell, se_quantile) |>
+  select(Cell, Percentile, `SE (points)`, mu, tau, `Power at the average effect` = power_at_average, `Power averaged over effects` = power_averaged, `Share of effects 2.8 SEs from zero` = share_detectable) |>
+  gt() |>
+  fmt_number(c(mu, tau), decimals = 3) |>
+  fmt_number(c(`Power at the average effect`, `Power averaged over effects`, `Share of effects 2.8 SEs from zero`), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+tau_sens <-
+  new_experiment |>
+  filter(mu_basis == "published", se_quantile == 0.5, cell %in% fig_cells) |>
+  mutate(cell = factor(cell, levels = fig_cells), tau_end = factor(tau_end, levels = c("lower end", "published tau", "upper end"))) |>
+  arrange(cell, tau_end)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Share of true effects at least 2.8 SEs from zero (the effects a single list experiment of median size detects with power 0.8 or more), and the power of a test averaged over the distribution of true effects, by the cell's tau (the lower end of its 95 percent credible interval, the posterior mean, and the upper end), at the cell's published mu. The dotted line marks 0.8."
+gg_df <-
+  tau_sens |>
+  select(cell, tau_end, `Share detectable (2.8 SEs)` = share_detectable, `Power averaged over effects` = power_averaged) |>
+  pivot_longer(c(`Share detectable (2.8 SEs)`, `Power averaged over effects`), names_to = "quantity", values_to = "value")
+label_df <- gg_df |> filter(cell == fig_cells[1], tau_end == "upper end")
+ggplot(gg_df, aes(tau_end, value, color = quantity, group = quantity)) +
+  geom_hline(yintercept = 0.8, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = quantity), direction = "y", hjust = 0, nudge_x = 0.1, size = 2.8, segment.color = NA, seed = 343) +
+  scale_color_manual(values = c("#0072B2", "#D55E00")) +
+  scale_x_discrete(expand = expansion(mult = c(0.1, 1.2))) +
+  scale_y_continuous(limits = c(0, 1)) +
+  facet_wrap(~cell, nrow = 1) +
+  labs(x = "tau", y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), axis.text.x = element_text(angle = 30, hjust = 1))
+```
+
+A list experiment of median size has a standard error of `r pts(new_experiment$se[new_experiment$se_quantile == 0.5][1])` points, so it detects a bias of `r pts(new_experiment$minimum_detectable[new_experiment$se_quantile == 0.5][1])` points (2.8 SEs) with power 0.8. The paper's Figure 2b puts the bias a direct-minus-list comparison detects with power 0.8 at 16.8 points with 1,000 respondents and 11.9 points with 2,000; the median experiment in the corpus is thus about as informative as a study of fewer than 1,000 respondents per the paper's figure, and a bias of 5 points is detected with power `r f2(new_experiment$power_at_average[new_experiment$mu_basis == "meaningful" & new_experiment$se_quantile == 0.5 & new_experiment$tau_end == "published tau" & new_experiment$cell == "All results, overreporting"])` at the median SE even when it is the true effect. At the published mu and tau of the largest underreporting cell, the share of true effects a median-size experiment can detect is `r f2(new_experiment$share_detectable[new_experiment$cell == "All results, underreporting" & new_experiment$mu_basis == "published" & new_experiment$se_quantile == 0.5 & new_experiment$tau_end == "published tau"])`, and in all results overreporting `r f2(new_experiment$share_detectable[new_experiment$cell == "All results, overreporting" & new_experiment$mu_basis == "published" & new_experiment$se_quantile == 0.5 & new_experiment$tau_end == "published tau"])`. The recommendation for one new experiment: do not read a null list experiment of this size as an absence of sensitivity bias, and do not expect a published significant one to estimate the typical bias: the true effects it can find are the large ones in the tail of the distribution.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`meta_design.R`</summary>
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`selection_check.R`</summary>
+
+```{r}
+design_source(study, "selection_check.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The data are the deposit's `estimates_df.RDS` (264 list experiments in 92 papers) and the maintained reproduction's Stan summaries; the published values the check reads are from `maintained/output/meta_analysis_summaries.rds`, and the maintained reproduction's Stan run for racial prejudice gives a tau of 0.046 against 0.041 by quadrature. The deposit's published Table 4 reports 8 domain cells and 2 all-results cells; the 87-estimate, 27-paper non-political row in the planning notes is not one of them and is not declared. Not declared: the paper's theory and design power figures (Figures 2 and 3), the comparison of direct and list estimates by domain, the mode comparison (Table H.8), the contrasts between cells (the paper tests none), and the Stan model itself (the simulations use its posterior by quadrature). The error correlation within a paper, the paper-level share in cells with few papers, and the selection probability are hypotheses, not estimates. The nested multilevel model with CR2 standard errors is not the paper's, and its intervals rest on a small number of papers in most cells.

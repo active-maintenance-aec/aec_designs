@@ -1,0 +1,34 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+12:18:16 Religious endorsement | Average effect selection rows replaced
+12:19:29 Religious endorsement | Difference by affiliation selection rows replaced
+12:20:48 Religious endorsement | Difference by religiosity selection rows replaced
+12:22:17 Religious gloss | Average effect selection rows replaced
+12:23:45 Religious gloss | Difference by affiliation selection rows replaced
+12:25:22 Religious gloss | Difference by religiosity selection rows replaced
+12:27:03 Religious message | Average effect selection rows replaced
+12:28:35 Religious message | Difference by affiliation selection rows replaced
+12:30:28 Religious message | Difference by religiosity selection rows replaced
+There were 50 or more warnings (use warnings() to see the first 50)

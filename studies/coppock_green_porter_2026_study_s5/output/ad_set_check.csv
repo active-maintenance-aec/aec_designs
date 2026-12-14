@@ -1,0 +1,2 @@
+dose,sets,n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason
+3,20,1,12.456790123456791,19,0.1348167927500283,FALSE,0.01,simple,sizes consistent with independent draws

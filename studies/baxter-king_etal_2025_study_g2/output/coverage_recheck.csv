@@ -1,0 +1,59 @@
+model,inquiry,estimator,mean_estimand,bias,sd_estimate,power,coverage,sims
+Sharp null,ate_concert,ate_concert DIM,0,-1.1993021990818626e-4,0.02472642668369334,0.0505,0.9495,2000
+Sharp null,ate_concert,ate_concert Lin,0,1.4428871183388043e-4,0.02320557182151606,0.053,0.947,2000
+Sharp null,ate_concert_friend,ate_concert_friend Lin,0,-2.8881042474901766e-4,0.0330544714686027,0.068,0.932,2000
+Sharp null,ate_concert_solo,ate_concert_solo Lin,0,2.586825937308329e-4,0.033342279888108416,0.0695,0.9305,2000
+Sharp null,ate_restaurant,ate_restaurant DIM,0,4.955638146369389e-4,0.02467904464981813,0.0475,0.9525,2000
+Sharp null,ate_restaurant,ate_restaurant Lin,0,4.45248496940767e-4,0.02309472358982653,0.0445,0.9555,2000
+Sharp null,ate_restaurant_friend,ate_restaurant_friend Lin,0,-1.2881411915688097e-4,0.03293156170972452,0.066,0.934,2000
+Sharp null,ate_restaurant_solo,ate_restaurant_solo Lin,0,7.968347733162332e-4,0.033359795953785305,0.0705,0.9295,2000
+Sharp null,ate_team,ate_team DIM,0,5.690164382316915e-4,0.024726696621293974,0.051,0.949,2000
+Sharp null,ate_team,ate_team Lin,0,6.759074211215168e-4,0.023318877804002908,0.058,0.942,2000
+Sharp null,ate_team_friend,ate_team_friend Lin,0,8.065919996143396e-4,0.0333664776838843,0.064,0.936,2000
+Sharp null,ate_team_solo,ate_team_solo Lin,0,5.416232403601678e-4,0.03248459953338404,0.0595,0.9405,2000
+Sharp null,ate_trip,ate_trip DIM,0,-3.5047921844013355e-4,0.0250559810479042,0.051,0.949,2000
+Sharp null,ate_trip,ate_trip Lin,0,-4.5815129341979737e-4,0.023850035555803104,0.062,0.938,2000
+Sharp null,ate_trip_friend,ate_trip_friend Lin,0,-9.205856446044571e-4,0.03265759789093422,0.0625,0.9375,2000
+Sharp null,ate_trip_solo,ate_trip_solo Lin,0,-6.077320207385955e-6,0.033557796505337474,0.07,0.93,2000
+Sharp null,sate_concert,sate_concert Lin unweighted,0,1.1952506314977275e-5,0.014795403303192867,0.044,0.956,2000
+Sharp null,sate_concert_friend,sate_concert_friend Lin unweighted,0,7.125434234823787e-5,0.02145933912428077,0.047,0.953,2000
+Sharp null,sate_concert_solo,sate_concert_solo Lin unweighted,0,-9.040710253587046e-5,0.02132255148889835,0.053,0.947,2000
+Sharp null,sate_restaurant,sate_restaurant Lin unweighted,0,-1.3973532588565572e-4,0.015208729955712779,0.047,0.953,2000
+Sharp null,sate_restaurant_friend,sate_restaurant_friend Lin unweighted,0,-5.419040595650819e-4,0.021369593571670193,0.0455,0.9545,2000
+Sharp null,sate_restaurant_solo,sate_restaurant_solo Lin unweighted,0,1.6597126171562015e-4,0.021852171693726222,0.051,0.949,2000
+Sharp null,sate_team,sate_team Lin unweighted,0,6.435419216219514e-4,0.014834307510817421,0.048,0.952,2000
+Sharp null,sate_team_friend,sate_team_friend Lin unweighted,0,8.667145554176239e-4,0.02128667737758761,0.0475,0.9525,2000
+Sharp null,sate_team_solo,sate_team_solo Lin unweighted,0,3.2766681687844076e-4,0.021357189234335695,0.048,0.952,2000
+Sharp null,sate_trip,sate_trip Lin unweighted,0,7.196134273638437e-5,0.015134490404064043,0.0485,0.9515,2000
+Sharp null,sate_trip_friend,sate_trip_friend Lin unweighted,0,-5.598740487162176e-4,0.021250980669048146,0.0455,0.9545,2000
+Sharp null,sate_trip_solo,sate_trip_solo Lin unweighted,0,6.488080574363224e-4,0.021822707657858785,0.0545,0.9455,2000
+Sharp null,sd_activity,sd_activity Wald test,0,NA,NA,0.0475,NA,2000
+"Ex ante, effect = 0, slope = 0",ate_concert,ate_concert DIM,0,-6.657622339012512e-4,0.02438763971216263,0.049,0.951,2000
+"Ex ante, effect = 0, slope = 0",ate_concert,ate_concert Lin,0,-5.47513017232405e-4,0.02222907825302622,0.0615,0.9385,2000
+"Ex ante, effect = 0, slope = 0",ate_concert_friend,ate_concert_friend Lin,0,-7.78631372320461e-4,0.03176031123558718,0.0735,0.9265,2000
+"Ex ante, effect = 0, slope = 0",ate_concert_solo,ate_concert_solo Lin,0,-3.975549995343779e-4,0.0317040444423576,0.0585,0.9415,2000
+"Ex ante, effect = 0, slope = 0",ate_restaurant,ate_restaurant DIM,0,5.003658099577867e-4,0.024699148476373913,0.0545,0.9455,2000
+"Ex ante, effect = 0, slope = 0",ate_restaurant,ate_restaurant Lin,0,4.328151505384188e-4,0.022222256638165107,0.058,0.942,2000
+"Ex ante, effect = 0, slope = 0",ate_restaurant_friend,ate_restaurant_friend Lin,0,3.4974888765353557e-4,0.031679582526503325,0.0665,0.9335,2000
+"Ex ante, effect = 0, slope = 0",ate_restaurant_solo,ate_restaurant_solo Lin,0,4.909074847497279e-4,0.03243579644355469,0.071,0.929,2000
+"Ex ante, effect = 0, slope = 0",ate_team,ate_team DIM,0,6.514097151695187e-4,0.024334967864236168,0.0495,0.9505,2000
+"Ex ante, effect = 0, slope = 0",ate_team,ate_team Lin,0,3.806512740152237e-4,0.022309008255383466,0.064,0.936,2000
+"Ex ante, effect = 0, slope = 0",ate_team_friend,ate_team_friend Lin,0,4.2887396164654074e-4,0.03101708454776826,0.0545,0.9455,2000
+"Ex ante, effect = 0, slope = 0",ate_team_solo,ate_team_solo Lin,0,3.119836884257624e-4,0.03156653811845566,0.074,0.926,2000
+"Ex ante, effect = 0, slope = 0",ate_trip,ate_trip DIM,0,6.235971844369463e-4,0.024506542184889225,0.0515,0.9485,2000
+"Ex ante, effect = 0, slope = 0",ate_trip,ate_trip Lin,0,3.008188915858075e-4,0.02245494474427817,0.06,0.94,2000
+"Ex ante, effect = 0, slope = 0",ate_trip_friend,ate_trip_friend Lin,0,1.769297499225365e-4,0.03191802534198802,0.0655,0.9345,2000
+"Ex ante, effect = 0, slope = 0",ate_trip_solo,ate_trip_solo Lin,0,5.131988299561356e-4,0.03180631150141618,0.063,0.937,2000
+"Ex ante, effect = 0, slope = 0",sate_concert,sate_concert Lin unweighted,0,4.4337113452984975e-5,0.014523502299807327,0.0415,0.9585,2000
+"Ex ante, effect = 0, slope = 0",sate_concert_friend,sate_concert_friend Lin unweighted,0,1.8440608349563537e-4,0.02080203943957976,0.051,0.949,2000
+"Ex ante, effect = 0, slope = 0",sate_concert_solo,sate_concert_solo Lin unweighted,0,-1.8644714565537148e-4,0.020725121850862973,0.0435,0.9565,2000
+"Ex ante, effect = 0, slope = 0",sate_restaurant,sate_restaurant Lin unweighted,0,-5.063084841936208e-5,0.015289106837992832,0.0495,0.9505,2000
+"Ex ante, effect = 0, slope = 0",sate_restaurant_friend,sate_restaurant_friend Lin unweighted,0,8.641491595785418e-5,0.02152316173918893,0.0525,0.9475,2000
+"Ex ante, effect = 0, slope = 0",sate_restaurant_solo,sate_restaurant_solo Lin unweighted,0,-1.8227289174885041e-4,0.02170690275824769,0.0565,0.9435,2000
+"Ex ante, effect = 0, slope = 0",sate_team,sate_team Lin unweighted,0,2.928892594472708e-5,0.01496856489750481,0.052,0.948,2000
+"Ex ante, effect = 0, slope = 0",sate_team_friend,sate_team_friend Lin unweighted,0,1.285591462589075e-4,0.02130648187147897,0.049,0.951,2000
+"Ex ante, effect = 0, slope = 0",sate_team_solo,sate_team_solo Lin unweighted,0,-1.6993047326397079e-4,0.020857314915449034,0.0455,0.9545,2000
+"Ex ante, effect = 0, slope = 0",sate_trip,sate_trip Lin unweighted,0,-4.022589302725352e-5,0.015119463356032,0.05,0.95,2000
+"Ex ante, effect = 0, slope = 0",sate_trip_friend,sate_trip_friend Lin unweighted,0,-1.415677104760948e-4,0.021373265492527004,0.045,0.955,2000
+"Ex ante, effect = 0, slope = 0",sate_trip_solo,sate_trip_solo Lin unweighted,0,9.759752308325319e-5,0.02148441525702148,0.052,0.948,2000
+"Ex ante, effect = 0, slope = 0",sd_activity,sd_activity Wald test,0,NA,NA,0.048,NA,2000

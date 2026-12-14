@@ -1,0 +1,9 @@
+label,outcome,ads,largest_estimate_gap,largest_se_gap
+small_2020_downballot,favorability,3,2.220446049250313e-16,0
+small_2020_downballot,votechoice,3,0,0
+downballot_2020,favorability,5,2.220446049250313e-16,0
+downballot_2020,votechoice,5,0,2.220446049250313e-16
+clustered_2018,favorability,3,0,4.440892098500626e-16
+clustered_2018,votechoice,3,0,8.881784197001252e-16
+presidential_2020,favorability,4,0,0
+presidential_2020,votechoice,4,1.1102230246251565e-16,0

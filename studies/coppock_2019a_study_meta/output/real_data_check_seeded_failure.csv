@@ -1,0 +1,10 @@
+claim_id,quantity,value,printed,digits,maintained,matches_printed,matches_maintained,reproduces
+intro_correlation,"Pearson correlation, MTurk and original, 40 pairs",0.8547081279074862,0.85,2,0.8512379191513737,TRUE,FALSE,FALSE
+results_cor_mt_orig_gfk,"Pearson correlation, MTurk and original, 10 with GfK",0.9016972174899104,0.9,2,0.9016972174899104,TRUE,TRUE,TRUE
+results_cor_gfk_mt,"Pearson correlation, GfK and MTurk",0.9582250489553377,0.96,2,0.9582250489553378,TRUE,TRUE,TRUE
+results_cor_gfk_orig,"Pearson correlation, GfK and original",0.8517252588643587,0.85,2,0.8517252588643588,TRUE,TRUE,TRUE
+results_orig_sig,Significant in the original,25,25,0,25,TRUE,TRUE,TRUE
+results_replicated,"Of those, significant on MTurk",18,18,0,18,TRUE,TRUE,TRUE
+results_orig_nonsig,Not significant in the original,15,15,0,15,TRUE,TRUE,TRUE
+results_nonsig_maintained,"Of those, not significant on MTurk",11,11,0,11,TRUE,TRUE,TRUE
+results_replication_rate,Replication rate (percent),72.5,72.5,1,72.5,TRUE,TRUE,TRUE

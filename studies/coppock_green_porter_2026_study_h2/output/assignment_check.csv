@@ -1,0 +1,3 @@
+level,n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason
+overall,1,0.44131147540983606,2,0.19800727137165167,FALSE,0.01,simple,sizes consistent with independent draws
+within batch,3,1.89610480105916,6,0.0709985944712628,FALSE,0.01,simple,sizes consistent with independent draws

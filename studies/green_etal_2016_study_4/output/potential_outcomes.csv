@@ -1,0 +1,2905 @@
+design,unit,column,value
+Sharp null,1,share_arm_Control,0.6194690265486725
+Sharp null,1,share_arm_Treated,0.6194690265486725
+Sharp null,1,share_arm_Adjacent,0.6194690265486725
+Sharp null,2,share_arm_Control,0.5663716814159292
+Sharp null,2,share_arm_Treated,0.5663716814159292
+Sharp null,2,share_arm_Adjacent,0.5663716814159292
+Sharp null,3,share_arm_Control,0.5364806866952789
+Sharp null,3,share_arm_Treated,0.5364806866952789
+Sharp null,3,share_arm_Adjacent,0.5364806866952789
+Sharp null,4,share_arm_Control,0.48504273504273504
+Sharp null,4,share_arm_Treated,0.48504273504273504
+Sharp null,4,share_arm_Adjacent,0.48504273504273504
+Sharp null,5,share_arm_Control,0.5622641509433962
+Sharp null,5,share_arm_Treated,0.5622641509433962
+Sharp null,5,share_arm_Adjacent,0.5622641509433962
+Sharp null,6,share_arm_Control,0.5803108808290155
+Sharp null,6,share_arm_Treated,0.5803108808290155
+Sharp null,6,share_arm_Adjacent,0.5803108808290155
+Sharp null,7,share_arm_Control,0.5658263305322129
+Sharp null,7,share_arm_Treated,0.5658263305322129
+Sharp null,7,share_arm_Adjacent,0.5658263305322129
+Sharp null,8,share_arm_Control,0.5526315789473685
+Sharp null,8,share_arm_Treated,0.5526315789473685
+Sharp null,8,share_arm_Adjacent,0.5526315789473685
+Sharp null,9,share_arm_Control,0.5201938610662359
+Sharp null,9,share_arm_Treated,0.5201938610662359
+Sharp null,9,share_arm_Adjacent,0.5201938610662359
+Sharp null,10,share_arm_Control,0.5249343832020997
+Sharp null,10,share_arm_Treated,0.5249343832020997
+Sharp null,10,share_arm_Adjacent,0.5249343832020997
+Sharp null,11,share_arm_Control,0.5171102661596958
+Sharp null,11,share_arm_Treated,0.5171102661596958
+Sharp null,11,share_arm_Adjacent,0.5171102661596958
+Sharp null,12,share_arm_Control,0.43636363636363634
+Sharp null,12,share_arm_Treated,0.43636363636363634
+Sharp null,12,share_arm_Adjacent,0.43636363636363634
+Sharp null,13,share_arm_Control,0.7378640776699029
+Sharp null,13,share_arm_Treated,0.7378640776699029
+Sharp null,13,share_arm_Adjacent,0.7378640776699029
+Sharp null,14,share_arm_Control,0.7056672760511883
+Sharp null,14,share_arm_Treated,0.7056672760511883
+Sharp null,14,share_arm_Adjacent,0.7056672760511883
+Sharp null,15,share_arm_Control,0.6738197424892703
+Sharp null,15,share_arm_Treated,0.6738197424892703
+Sharp null,15,share_arm_Adjacent,0.6738197424892703
+Sharp null,16,share_arm_Control,0.6067415730337079
+Sharp null,16,share_arm_Treated,0.6067415730337079
+Sharp null,16,share_arm_Adjacent,0.6067415730337079
+Sharp null,17,share_arm_Control,0.6618705035971223
+Sharp null,17,share_arm_Treated,0.6618705035971223
+Sharp null,17,share_arm_Adjacent,0.6618705035971223
+Sharp null,18,share_arm_Control,0.6534839924670434
+Sharp null,18,share_arm_Treated,0.6534839924670434
+Sharp null,18,share_arm_Adjacent,0.6534839924670434
+Sharp null,19,share_arm_Control,0.418848167539267
+Sharp null,19,share_arm_Treated,0.418848167539267
+Sharp null,19,share_arm_Adjacent,0.418848167539267
+Sharp null,20,share_arm_Control,0.6436781609195402
+Sharp null,20,share_arm_Treated,0.6436781609195402
+Sharp null,20,share_arm_Adjacent,0.6436781609195402
+Sharp null,21,share_arm_Control,0.5214285714285715
+Sharp null,21,share_arm_Treated,0.5214285714285715
+Sharp null,21,share_arm_Adjacent,0.5214285714285715
+Sharp null,22,share_arm_Control,0.6157303370786517
+Sharp null,22,share_arm_Treated,0.6157303370786517
+Sharp null,22,share_arm_Adjacent,0.6157303370786517
+Sharp null,23,share_arm_Control,0.6230366492146597
+Sharp null,23,share_arm_Treated,0.6230366492146597
+Sharp null,23,share_arm_Adjacent,0.6230366492146597
+Sharp null,24,share_arm_Control,0.5188679245283019
+Sharp null,24,share_arm_Treated,0.5188679245283019
+Sharp null,24,share_arm_Adjacent,0.5188679245283019
+Sharp null,25,share_arm_Control,0.4930232558139535
+Sharp null,25,share_arm_Treated,0.4930232558139535
+Sharp null,25,share_arm_Adjacent,0.4930232558139535
+Sharp null,26,share_arm_Control,0.4765258215962441
+Sharp null,26,share_arm_Treated,0.4765258215962441
+Sharp null,26,share_arm_Adjacent,0.4765258215962441
+Sharp null,27,share_arm_Control,0.39080459770114945
+Sharp null,27,share_arm_Treated,0.39080459770114945
+Sharp null,27,share_arm_Adjacent,0.39080459770114945
+Sharp null,28,share_arm_Control,0.5295138888888888
+Sharp null,28,share_arm_Treated,0.5295138888888888
+Sharp null,28,share_arm_Adjacent,0.5295138888888888
+Sharp null,29,share_arm_Control,0.48218029350104824
+Sharp null,29,share_arm_Treated,0.48218029350104824
+Sharp null,29,share_arm_Adjacent,0.48218029350104824
+Sharp null,30,share_arm_Control,0.43646408839779005
+Sharp null,30,share_arm_Treated,0.43646408839779005
+Sharp null,30,share_arm_Adjacent,0.43646408839779005
+Sharp null,31,share_arm_Control,0.652317880794702
+Sharp null,31,share_arm_Treated,0.652317880794702
+Sharp null,31,share_arm_Adjacent,0.652317880794702
+Sharp null,32,share_arm_Control,0.5408163265306123
+Sharp null,32,share_arm_Treated,0.5408163265306123
+Sharp null,32,share_arm_Adjacent,0.5408163265306123
+Sharp null,33,share_arm_Control,0.5919732441471572
+Sharp null,33,share_arm_Treated,0.5919732441471572
+Sharp null,33,share_arm_Adjacent,0.5919732441471572
+Sharp null,34,share_arm_Control,0.6468401486988847
+Sharp null,34,share_arm_Treated,0.6468401486988847
+Sharp null,34,share_arm_Adjacent,0.6468401486988847
+Sharp null,35,share_arm_Control,0.48214285714285715
+Sharp null,35,share_arm_Treated,0.48214285714285715
+Sharp null,35,share_arm_Adjacent,0.48214285714285715
+Sharp null,36,share_arm_Control,0.43010752688172044
+Sharp null,36,share_arm_Treated,0.43010752688172044
+Sharp null,36,share_arm_Adjacent,0.43010752688172044
+Sharp null,37,share_arm_Control,0.391304347826087
+Sharp null,37,share_arm_Treated,0.391304347826087
+Sharp null,37,share_arm_Adjacent,0.391304347826087
+Sharp null,38,share_arm_Control,0.5325301204819277
+Sharp null,38,share_arm_Treated,0.5325301204819277
+Sharp null,38,share_arm_Adjacent,0.5325301204819277
+Sharp null,39,share_arm_Control,0.4664429530201342
+Sharp null,39,share_arm_Treated,0.4664429530201342
+Sharp null,39,share_arm_Adjacent,0.4664429530201342
+Sharp null,40,share_arm_Control,0.45190839694656487
+Sharp null,40,share_arm_Treated,0.45190839694656487
+Sharp null,40,share_arm_Adjacent,0.45190839694656487
+Sharp null,41,share_arm_Control,0.3917910447761194
+Sharp null,41,share_arm_Treated,0.3917910447761194
+Sharp null,41,share_arm_Adjacent,0.3917910447761194
+Sharp null,42,share_arm_Control,0.48026315789473684
+Sharp null,42,share_arm_Treated,0.48026315789473684
+Sharp null,42,share_arm_Adjacent,0.48026315789473684
+Sharp null,43,share_arm_Control,0.7302325581395349
+Sharp null,43,share_arm_Treated,0.7302325581395349
+Sharp null,43,share_arm_Adjacent,0.7302325581395349
+Sharp null,44,share_arm_Control,0.45305514157973176
+Sharp null,44,share_arm_Treated,0.45305514157973176
+Sharp null,44,share_arm_Adjacent,0.45305514157973176
+Sharp null,45,share_arm_Control,0.48329853862212946
+Sharp null,45,share_arm_Treated,0.48329853862212946
+Sharp null,45,share_arm_Adjacent,0.48329853862212946
+Sharp null,46,share_arm_Control,0.4261501210653753
+Sharp null,46,share_arm_Treated,0.4261501210653753
+Sharp null,46,share_arm_Adjacent,0.4261501210653753
+Sharp null,47,share_arm_Control,0.4490566037735849
+Sharp null,47,share_arm_Treated,0.4490566037735849
+Sharp null,47,share_arm_Adjacent,0.4490566037735849
+Sharp null,48,share_arm_Control,0.43287937743190663
+Sharp null,48,share_arm_Treated,0.43287937743190663
+Sharp null,48,share_arm_Adjacent,0.43287937743190663
+Sharp null,49,share_arm_Control,0.4775510204081633
+Sharp null,49,share_arm_Treated,0.4775510204081633
+Sharp null,49,share_arm_Adjacent,0.4775510204081633
+Sharp null,50,share_arm_Control,0.41679160419790107
+Sharp null,50,share_arm_Treated,0.41679160419790107
+Sharp null,50,share_arm_Adjacent,0.41679160419790107
+Sharp null,51,share_arm_Control,0.48120300751879697
+Sharp null,51,share_arm_Treated,0.48120300751879697
+Sharp null,51,share_arm_Adjacent,0.48120300751879697
+Sharp null,52,share_arm_Control,0.5043859649122807
+Sharp null,52,share_arm_Treated,0.5043859649122807
+Sharp null,52,share_arm_Adjacent,0.5043859649122807
+Sharp null,53,share_arm_Control,0.42962962962962964
+Sharp null,53,share_arm_Treated,0.42962962962962964
+Sharp null,53,share_arm_Adjacent,0.42962962962962964
+Sharp null,54,share_arm_Control,0.5352798053527981
+Sharp null,54,share_arm_Treated,0.5352798053527981
+Sharp null,54,share_arm_Adjacent,0.5352798053527981
+Sharp null,55,share_arm_Control,0.6390134529147982
+Sharp null,55,share_arm_Treated,0.6390134529147982
+Sharp null,55,share_arm_Adjacent,0.6390134529147982
+Sharp null,56,share_arm_Control,0.6814516129032258
+Sharp null,56,share_arm_Treated,0.6814516129032258
+Sharp null,56,share_arm_Adjacent,0.6814516129032258
+Sharp null,57,share_arm_Control,0.6340694006309149
+Sharp null,57,share_arm_Treated,0.6340694006309149
+Sharp null,57,share_arm_Adjacent,0.6340694006309149
+Sharp null,58,share_arm_Control,0.6463157894736842
+Sharp null,58,share_arm_Treated,0.6463157894736842
+Sharp null,58,share_arm_Adjacent,0.6463157894736842
+Sharp null,59,share_arm_Control,0.6328828828828829
+Sharp null,59,share_arm_Treated,0.6328828828828829
+Sharp null,59,share_arm_Adjacent,0.6328828828828829
+Sharp null,60,share_arm_Control,0.6151761517615176
+Sharp null,60,share_arm_Treated,0.6151761517615176
+Sharp null,60,share_arm_Adjacent,0.6151761517615176
+Sharp null,61,share_arm_Control,0.618595825426945
+Sharp null,61,share_arm_Treated,0.618595825426945
+Sharp null,61,share_arm_Adjacent,0.618595825426945
+Sharp null,62,share_arm_Control,0.5700636942675159
+Sharp null,62,share_arm_Treated,0.5700636942675159
+Sharp null,62,share_arm_Adjacent,0.5700636942675159
+Sharp null,63,share_arm_Control,0.6145833333333334
+Sharp null,63,share_arm_Treated,0.6145833333333334
+Sharp null,63,share_arm_Adjacent,0.6145833333333334
+Sharp null,64,share_arm_Control,0.4175824175824176
+Sharp null,64,share_arm_Treated,0.4175824175824176
+Sharp null,64,share_arm_Adjacent,0.4175824175824176
+Sharp null,65,share_arm_Control,0.5037593984962406
+Sharp null,65,share_arm_Treated,0.5037593984962406
+Sharp null,65,share_arm_Adjacent,0.5037593984962406
+Sharp null,66,share_arm_Control,0.36666666666666664
+Sharp null,66,share_arm_Treated,0.36666666666666664
+Sharp null,66,share_arm_Adjacent,0.36666666666666664
+Sharp null,67,share_arm_Control,0.35340314136125656
+Sharp null,67,share_arm_Treated,0.35340314136125656
+Sharp null,67,share_arm_Adjacent,0.35340314136125656
+Sharp null,68,share_arm_Control,0.4723926380368098
+Sharp null,68,share_arm_Treated,0.4723926380368098
+Sharp null,68,share_arm_Adjacent,0.4723926380368098
+Sharp null,69,share_arm_Control,0.5668789808917197
+Sharp null,69,share_arm_Treated,0.5668789808917197
+Sharp null,69,share_arm_Adjacent,0.5668789808917197
+Sharp null,70,share_arm_Control,0.47368421052631576
+Sharp null,70,share_arm_Treated,0.47368421052631576
+Sharp null,70,share_arm_Adjacent,0.47368421052631576
+Sharp null,71,share_arm_Control,0.5470383275261324
+Sharp null,71,share_arm_Treated,0.5470383275261324
+Sharp null,71,share_arm_Adjacent,0.5470383275261324
+Sharp null,72,share_arm_Control,0.5135869565217391
+Sharp null,72,share_arm_Treated,0.5135869565217391
+Sharp null,72,share_arm_Adjacent,0.5135869565217391
+Sharp null,73,share_arm_Control,0.5130597014925373
+Sharp null,73,share_arm_Treated,0.5130597014925373
+Sharp null,73,share_arm_Adjacent,0.5130597014925373
+Sharp null,74,share_arm_Control,0.65
+Sharp null,74,share_arm_Treated,0.65
+Sharp null,74,share_arm_Adjacent,0.65
+Sharp null,75,share_arm_Control,0.6
+Sharp null,75,share_arm_Treated,0.6
+Sharp null,75,share_arm_Adjacent,0.6
+Sharp null,76,share_arm_Control,0.4620253164556962
+Sharp null,76,share_arm_Treated,0.4620253164556962
+Sharp null,76,share_arm_Adjacent,0.4620253164556962
+Sharp null,77,share_arm_Control,0.43478260869565216
+Sharp null,77,share_arm_Treated,0.43478260869565216
+Sharp null,77,share_arm_Adjacent,0.43478260869565216
+Sharp null,78,share_arm_Control,0.5
+Sharp null,78,share_arm_Treated,0.5
+Sharp null,78,share_arm_Adjacent,0.5
+Sharp null,79,share_arm_Control,0.588
+Sharp null,79,share_arm_Treated,0.588
+Sharp null,79,share_arm_Adjacent,0.588
+Sharp null,80,share_arm_Control,0.5723905723905723
+Sharp null,80,share_arm_Treated,0.5723905723905723
+Sharp null,80,share_arm_Adjacent,0.5723905723905723
+Sharp null,81,share_arm_Control,0.5964285714285714
+Sharp null,81,share_arm_Treated,0.5964285714285714
+Sharp null,81,share_arm_Adjacent,0.5964285714285714
+Sharp null,82,share_arm_Control,0.5403225806451613
+Sharp null,82,share_arm_Treated,0.5403225806451613
+Sharp null,82,share_arm_Adjacent,0.5403225806451613
+Sharp null,83,share_arm_Control,0.4973544973544973
+Sharp null,83,share_arm_Treated,0.4973544973544973
+Sharp null,83,share_arm_Adjacent,0.4973544973544973
+Sharp null,84,share_arm_Control,0.5223880597014925
+Sharp null,84,share_arm_Treated,0.5223880597014925
+Sharp null,84,share_arm_Adjacent,0.5223880597014925
+Sharp null,85,share_arm_Control,0.549407114624506
+Sharp null,85,share_arm_Treated,0.549407114624506
+Sharp null,85,share_arm_Adjacent,0.549407114624506
+Sharp null,86,share_arm_Control,0.41975308641975306
+Sharp null,86,share_arm_Treated,0.41975308641975306
+Sharp null,86,share_arm_Adjacent,0.41975308641975306
+Sharp null,87,share_arm_Control,0.6204819277108434
+Sharp null,87,share_arm_Treated,0.6204819277108434
+Sharp null,87,share_arm_Adjacent,0.6204819277108434
+Sharp null,88,share_arm_Control,0.6043956043956044
+Sharp null,88,share_arm_Treated,0.6043956043956044
+Sharp null,88,share_arm_Adjacent,0.6043956043956044
+"Constant, observed DIM",1,share_arm_Control,0.632894456581877
+"Constant, observed DIM",1,share_arm_Treated,0.6194690265486725
+"Constant, observed DIM",1,share_arm_Adjacent,0.6094055058715991
+"Constant, observed DIM",2,share_arm_Control,0.5898606321262071
+"Constant, observed DIM",2,share_arm_Treated,0.5764352020930026
+"Constant, observed DIM",2,share_arm_Adjacent,0.5663716814159292
+"Constant, observed DIM",3,share_arm_Control,0.5499061167284834
+"Constant, observed DIM",3,share_arm_Treated,0.5364806866952789
+"Constant, observed DIM",3,share_arm_Adjacent,0.5264171660182055
+"Constant, observed DIM",4,share_arm_Control,0.49846816507593955
+"Constant, observed DIM",4,share_arm_Treated,0.48504273504273504
+"Constant, observed DIM",4,share_arm_Adjacent,0.47497921436566165
+"Constant, observed DIM",5,share_arm_Control,0.5857531016536741
+"Constant, observed DIM",5,share_arm_Treated,0.5723276716204696
+"Constant, observed DIM",5,share_arm_Adjacent,0.5622641509433962
+"Constant, observed DIM",6,share_arm_Control,0.6037998315392934
+"Constant, observed DIM",6,share_arm_Treated,0.5903744015060889
+"Constant, observed DIM",6,share_arm_Adjacent,0.5803108808290155
+"Constant, observed DIM",7,share_arm_Control,0.5893152812424908
+"Constant, observed DIM",7,share_arm_Treated,0.5758898512092863
+"Constant, observed DIM",7,share_arm_Adjacent,0.5658263305322129
+"Constant, observed DIM",8,share_arm_Control,0.5761205296576464
+"Constant, observed DIM",8,share_arm_Treated,0.5626950996244419
+"Constant, observed DIM",8,share_arm_Adjacent,0.5526315789473685
+"Constant, observed DIM",9,share_arm_Control,0.5201938610662359
+"Constant, observed DIM",9,share_arm_Treated,0.5067684310330314
+"Constant, observed DIM",9,share_arm_Adjacent,0.496704910355958
+"Constant, observed DIM",10,share_arm_Control,0.5249343832020997
+"Constant, observed DIM",10,share_arm_Treated,0.5115089531688952
+"Constant, observed DIM",10,share_arm_Adjacent,0.5014454324918218
+"Constant, observed DIM",11,share_arm_Control,0.5405992168699737
+"Constant, observed DIM",11,share_arm_Treated,0.5271737868367692
+"Constant, observed DIM",11,share_arm_Adjacent,0.5171102661596958
+"Constant, observed DIM",12,share_arm_Control,0.45985258707391424
+"Constant, observed DIM",12,share_arm_Treated,0.44642715704070973
+"Constant, observed DIM",12,share_arm_Adjacent,0.43636363636363634
+"Constant, observed DIM",13,share_arm_Control,0.7613530283801808
+"Constant, observed DIM",13,share_arm_Treated,0.7479275983469763
+"Constant, observed DIM",13,share_arm_Adjacent,0.7378640776699029
+"Constant, observed DIM",14,share_arm_Control,0.7190927060843928
+"Constant, observed DIM",14,share_arm_Treated,0.7056672760511883
+"Constant, observed DIM",14,share_arm_Adjacent,0.6956037553741149
+"Constant, observed DIM",15,share_arm_Control,0.6973086931995482
+"Constant, observed DIM",15,share_arm_Treated,0.6838832631663437
+"Constant, observed DIM",15,share_arm_Adjacent,0.6738197424892703
+"Constant, observed DIM",16,share_arm_Control,0.6067415730337079
+"Constant, observed DIM",16,share_arm_Treated,0.5933161430005034
+"Constant, observed DIM",16,share_arm_Adjacent,0.58325262232343
+"Constant, observed DIM",17,share_arm_Control,0.6618705035971223
+"Constant, observed DIM",17,share_arm_Treated,0.6484450735639178
+"Constant, observed DIM",17,share_arm_Adjacent,0.6383815528868444
+"Constant, observed DIM",18,share_arm_Control,0.6769729431773213
+"Constant, observed DIM",18,share_arm_Treated,0.6635475131441168
+"Constant, observed DIM",18,share_arm_Adjacent,0.6534839924670434
+"Constant, observed DIM",19,share_arm_Control,0.4423371182495449
+"Constant, observed DIM",19,share_arm_Treated,0.4289116882163404
+"Constant, observed DIM",19,share_arm_Adjacent,0.418848167539267
+"Constant, observed DIM",20,share_arm_Control,0.6571035909527447
+"Constant, observed DIM",20,share_arm_Treated,0.6436781609195402
+"Constant, observed DIM",20,share_arm_Adjacent,0.6336146402424668
+"Constant, observed DIM",21,share_arm_Control,0.534854001461776
+"Constant, observed DIM",21,share_arm_Treated,0.5214285714285715
+"Constant, observed DIM",21,share_arm_Adjacent,0.5113650507514981
+"Constant, observed DIM",22,share_arm_Control,0.6392192877889296
+"Constant, observed DIM",22,share_arm_Treated,0.625793857755725
+"Constant, observed DIM",22,share_arm_Adjacent,0.6157303370786517
+"Constant, observed DIM",23,share_arm_Control,0.6465255999249376
+"Constant, observed DIM",23,share_arm_Treated,0.6331001698917331
+"Constant, observed DIM",23,share_arm_Adjacent,0.6230366492146597
+"Constant, observed DIM",24,share_arm_Control,0.5423568752385798
+"Constant, observed DIM",24,share_arm_Treated,0.5289314452053753
+"Constant, observed DIM",24,share_arm_Adjacent,0.5188679245283019
+"Constant, observed DIM",25,share_arm_Control,0.506448685847158
+"Constant, observed DIM",25,share_arm_Treated,0.4930232558139535
+"Constant, observed DIM",25,share_arm_Adjacent,0.4829597351368801
+"Constant, observed DIM",26,share_arm_Control,0.500014772306522
+"Constant, observed DIM",26,share_arm_Treated,0.4865893422733175
+"Constant, observed DIM",26,share_arm_Adjacent,0.4765258215962441
+"Constant, observed DIM",27,share_arm_Control,0.41429354841142735
+"Constant, observed DIM",27,share_arm_Treated,0.40086811837822284
+"Constant, observed DIM",27,share_arm_Adjacent,0.39080459770114945
+"Constant, observed DIM",28,share_arm_Control,0.5530028395991667
+"Constant, observed DIM",28,share_arm_Treated,0.5395774095659622
+"Constant, observed DIM",28,share_arm_Adjacent,0.5295138888888888
+"Constant, observed DIM",29,share_arm_Control,0.5056692442113262
+"Constant, observed DIM",29,share_arm_Treated,0.49224381417812163
+"Constant, observed DIM",29,share_arm_Adjacent,0.48218029350104824
+"Constant, observed DIM",30,share_arm_Control,0.43646408839779005
+"Constant, observed DIM",30,share_arm_Treated,0.42303865836458554
+"Constant, observed DIM",30,share_arm_Adjacent,0.41297513768751215
+"Constant, observed DIM",31,share_arm_Control,0.652317880794702
+"Constant, observed DIM",31,share_arm_Treated,0.6388924507614975
+"Constant, observed DIM",31,share_arm_Adjacent,0.6288289300844241
+"Constant, observed DIM",32,share_arm_Control,0.5408163265306123
+"Constant, observed DIM",32,share_arm_Treated,0.5273908964974078
+"Constant, observed DIM",32,share_arm_Adjacent,0.5173273758203344
+"Constant, observed DIM",33,share_arm_Control,0.5919732441471572
+"Constant, observed DIM",33,share_arm_Treated,0.5785478141139527
+"Constant, observed DIM",33,share_arm_Adjacent,0.5684842934368793
+"Constant, observed DIM",34,share_arm_Control,0.6468401486988847
+"Constant, observed DIM",34,share_arm_Treated,0.6334147186656802
+"Constant, observed DIM",34,share_arm_Adjacent,0.6233511979886068
+"Constant, observed DIM",35,share_arm_Control,0.48214285714285715
+"Constant, observed DIM",35,share_arm_Treated,0.46871742710965264
+"Constant, observed DIM",35,share_arm_Adjacent,0.45865390643257925
+"Constant, observed DIM",36,share_arm_Control,0.44353295691492495
+"Constant, observed DIM",36,share_arm_Treated,0.43010752688172044
+"Constant, observed DIM",36,share_arm_Adjacent,0.42004400620464705
+"Constant, observed DIM",37,share_arm_Control,0.4147932985363649
+"Constant, observed DIM",37,share_arm_Treated,0.40136786850316036
+"Constant, observed DIM",37,share_arm_Adjacent,0.391304347826087
+"Constant, observed DIM",38,share_arm_Control,0.5560190711922056
+"Constant, observed DIM",38,share_arm_Treated,0.5425936411590011
+"Constant, observed DIM",38,share_arm_Adjacent,0.5325301204819277
+"Constant, observed DIM",39,share_arm_Control,0.4664429530201342
+"Constant, observed DIM",39,share_arm_Treated,0.4530175229869297
+"Constant, observed DIM",39,share_arm_Adjacent,0.4429540023098563
+"Constant, observed DIM",40,share_arm_Control,0.45190839694656487
+"Constant, observed DIM",40,share_arm_Treated,0.43848296691336036
+"Constant, observed DIM",40,share_arm_Adjacent,0.42841944623628697
+"Constant, observed DIM",41,share_arm_Control,0.40521647480932393
+"Constant, observed DIM",41,share_arm_Treated,0.3917910447761194
+"Constant, observed DIM",41,share_arm_Adjacent,0.38172752409904603
+"Constant, observed DIM",42,share_arm_Control,0.49368858792794135
+"Constant, observed DIM",42,share_arm_Treated,0.48026315789473684
+"Constant, observed DIM",42,share_arm_Adjacent,0.47019963721766345
+"Constant, observed DIM",43,share_arm_Control,0.7436579881727394
+"Constant, observed DIM",43,share_arm_Treated,0.7302325581395349
+"Constant, observed DIM",43,share_arm_Adjacent,0.7201690374624615
+"Constant, observed DIM",44,share_arm_Control,0.47654409229000966
+"Constant, observed DIM",44,share_arm_Treated,0.46311866225680515
+"Constant, observed DIM",44,share_arm_Adjacent,0.45305514157973176
+"Constant, observed DIM",45,share_arm_Control,0.5067874893324074
+"Constant, observed DIM",45,share_arm_Treated,0.49336205929920285
+"Constant, observed DIM",45,share_arm_Adjacent,0.48329853862212946
+"Constant, observed DIM",46,share_arm_Control,0.4395755510985798
+"Constant, observed DIM",46,share_arm_Treated,0.4261501210653753
+"Constant, observed DIM",46,share_arm_Adjacent,0.4160866003883019
+"Constant, observed DIM",47,share_arm_Control,0.46248203380678943
+"Constant, observed DIM",47,share_arm_Treated,0.4490566037735849
+"Constant, observed DIM",47,share_arm_Adjacent,0.4389930830965115
+"Constant, observed DIM",48,share_arm_Control,0.45636832814218453
+"Constant, observed DIM",48,share_arm_Treated,0.44294289810898
+"Constant, observed DIM",48,share_arm_Adjacent,0.43287937743190663
+"Constant, observed DIM",49,share_arm_Control,0.4775510204081633
+"Constant, observed DIM",49,share_arm_Treated,0.46412559037495876
+"Constant, observed DIM",49,share_arm_Adjacent,0.4540620696978854
+"Constant, observed DIM",50,share_arm_Control,0.44028055490817897
+"Constant, observed DIM",50,share_arm_Treated,0.42685512487497446
+"Constant, observed DIM",50,share_arm_Adjacent,0.41679160419790107
+"Constant, observed DIM",51,share_arm_Control,0.5046919582290749
+"Constant, observed DIM",51,share_arm_Treated,0.49126652819587036
+"Constant, observed DIM",51,share_arm_Adjacent,0.48120300751879697
+"Constant, observed DIM",52,share_arm_Control,0.5043859649122807
+"Constant, observed DIM",52,share_arm_Treated,0.4909605348790762
+"Constant, observed DIM",52,share_arm_Adjacent,0.4808970142020028
+"Constant, observed DIM",53,share_arm_Control,0.45311858033990754
+"Constant, observed DIM",53,share_arm_Treated,0.43969315030670303
+"Constant, observed DIM",53,share_arm_Adjacent,0.42962962962962964
+"Constant, observed DIM",54,share_arm_Control,0.5352798053527981
+"Constant, observed DIM",54,share_arm_Treated,0.5218543753195936
+"Constant, observed DIM",54,share_arm_Adjacent,0.5117908546425202
+"Constant, observed DIM",55,share_arm_Control,0.6390134529147982
+"Constant, observed DIM",55,share_arm_Treated,0.6255880228815937
+"Constant, observed DIM",55,share_arm_Adjacent,0.6155245022045203
+"Constant, observed DIM",56,share_arm_Control,0.6814516129032258
+"Constant, observed DIM",56,share_arm_Treated,0.6680261828700212
+"Constant, observed DIM",56,share_arm_Adjacent,0.6579626621929479
+"Constant, observed DIM",57,share_arm_Control,0.6575583513411928
+"Constant, observed DIM",57,share_arm_Treated,0.6441329213079883
+"Constant, observed DIM",57,share_arm_Adjacent,0.6340694006309149
+"Constant, observed DIM",58,share_arm_Control,0.6698047401839621
+"Constant, observed DIM",58,share_arm_Treated,0.6563793101507576
+"Constant, observed DIM",58,share_arm_Adjacent,0.6463157894736842
+"Constant, observed DIM",59,share_arm_Control,0.6563718335931608
+"Constant, observed DIM",59,share_arm_Treated,0.6429464035599562
+"Constant, observed DIM",59,share_arm_Adjacent,0.6328828828828829
+"Constant, observed DIM",60,share_arm_Control,0.6286015817947221
+"Constant, observed DIM",60,share_arm_Treated,0.6151761517615176
+"Constant, observed DIM",60,share_arm_Adjacent,0.6051126310844442
+"Constant, observed DIM",61,share_arm_Control,0.6420847761372229
+"Constant, observed DIM",61,share_arm_Treated,0.6286593461040184
+"Constant, observed DIM",61,share_arm_Adjacent,0.618595825426945
+"Constant, observed DIM",62,share_arm_Control,0.5935526449777938
+"Constant, observed DIM",62,share_arm_Treated,0.5801272149445893
+"Constant, observed DIM",62,share_arm_Adjacent,0.5700636942675159
+"Constant, observed DIM",63,share_arm_Control,0.6145833333333334
+"Constant, observed DIM",63,share_arm_Treated,0.6011579033001289
+"Constant, observed DIM",63,share_arm_Adjacent,0.5910943826230555
+"Constant, observed DIM",64,share_arm_Control,0.4310078476156221
+"Constant, observed DIM",64,share_arm_Treated,0.4175824175824176
+"Constant, observed DIM",64,share_arm_Adjacent,0.4075188969053442
+"Constant, observed DIM",65,share_arm_Control,0.5272483492065185
+"Constant, observed DIM",65,share_arm_Treated,0.513822919173314
+"Constant, observed DIM",65,share_arm_Adjacent,0.5037593984962406
+"Constant, observed DIM",66,share_arm_Control,0.36666666666666664
+"Constant, observed DIM",66,share_arm_Treated,0.35324123663346213
+"Constant, observed DIM",66,share_arm_Adjacent,0.34317771595638874
+"Constant, observed DIM",67,share_arm_Control,0.37689209207153446
+"Constant, observed DIM",67,share_arm_Treated,0.36346666203832995
+"Constant, observed DIM",67,share_arm_Adjacent,0.35340314136125656
+"Constant, observed DIM",68,share_arm_Control,0.4958815887470877
+"Constant, observed DIM",68,share_arm_Treated,0.4824561587138832
+"Constant, observed DIM",68,share_arm_Adjacent,0.4723926380368098
+"Constant, observed DIM",69,share_arm_Control,0.5803044109249242
+"Constant, observed DIM",69,share_arm_Treated,0.5668789808917197
+"Constant, observed DIM",69,share_arm_Adjacent,0.5568154602146463
+"Constant, observed DIM",70,share_arm_Control,0.47368421052631576
+"Constant, observed DIM",70,share_arm_Treated,0.46025878049311125
+"Constant, observed DIM",70,share_arm_Adjacent,0.45019525981603786
+"Constant, observed DIM",71,share_arm_Control,0.5604637575593369
+"Constant, observed DIM",71,share_arm_Treated,0.5470383275261324
+"Constant, observed DIM",71,share_arm_Adjacent,0.536974806849059
+"Constant, observed DIM",72,share_arm_Control,0.5270123865549436
+"Constant, observed DIM",72,share_arm_Treated,0.5135869565217391
+"Constant, observed DIM",72,share_arm_Adjacent,0.5035234358446657
+"Constant, observed DIM",73,share_arm_Control,0.5365486522028152
+"Constant, observed DIM",73,share_arm_Treated,0.5231232221696107
+"Constant, observed DIM",73,share_arm_Adjacent,0.5130597014925373
+"Constant, observed DIM",74,share_arm_Control,0.6734889507102779
+"Constant, observed DIM",74,share_arm_Treated,0.6600635206770734
+"Constant, observed DIM",74,share_arm_Adjacent,0.65
+"Constant, observed DIM",75,share_arm_Control,0.6234889507102779
+"Constant, observed DIM",75,share_arm_Treated,0.6100635206770734
+"Constant, observed DIM",75,share_arm_Adjacent,0.6
+"Constant, observed DIM",76,share_arm_Control,0.4620253164556962
+"Constant, observed DIM",76,share_arm_Treated,0.4485998864224917
+"Constant, observed DIM",76,share_arm_Adjacent,0.4385363657454183
+"Constant, observed DIM",77,share_arm_Control,0.45827155940593006
+"Constant, observed DIM",77,share_arm_Treated,0.44484612937272555
+"Constant, observed DIM",77,share_arm_Adjacent,0.43478260869565216
+"Constant, observed DIM",78,share_arm_Control,0.5234889507102779
+"Constant, observed DIM",78,share_arm_Treated,0.5100635206770734
+"Constant, observed DIM",78,share_arm_Adjacent,0.5
+"Constant, observed DIM",79,share_arm_Control,0.588
+"Constant, observed DIM",79,share_arm_Treated,0.5745745699667955
+"Constant, observed DIM",79,share_arm_Adjacent,0.5645110492897221
+"Constant, observed DIM",80,share_arm_Control,0.5723905723905723
+"Constant, observed DIM",80,share_arm_Treated,0.5589651423573678
+"Constant, observed DIM",80,share_arm_Adjacent,0.5489016216802944
+"Constant, observed DIM",81,share_arm_Control,0.6199175221388493
+"Constant, observed DIM",81,share_arm_Treated,0.6064920921056448
+"Constant, observed DIM",81,share_arm_Adjacent,0.5964285714285714
+"Constant, observed DIM",82,share_arm_Control,0.5403225806451613
+"Constant, observed DIM",82,share_arm_Treated,0.5268971506119567
+"Constant, observed DIM",82,share_arm_Adjacent,0.5168336299348834
+"Constant, observed DIM",83,share_arm_Control,0.5107799273877018
+"Constant, observed DIM",83,share_arm_Treated,0.4973544973544973
+"Constant, observed DIM",83,share_arm_Adjacent,0.48729097667742394
+"Constant, observed DIM",84,share_arm_Control,0.5458770104117704
+"Constant, observed DIM",84,share_arm_Treated,0.5324515803785659
+"Constant, observed DIM",84,share_arm_Adjacent,0.5223880597014925
+"Constant, observed DIM",85,share_arm_Control,0.5728960653347839
+"Constant, observed DIM",85,share_arm_Treated,0.5594706353015794
+"Constant, observed DIM",85,share_arm_Adjacent,0.549407114624506
+"Constant, observed DIM",86,share_arm_Control,0.44324203713003096
+"Constant, observed DIM",86,share_arm_Treated,0.42981660709682645
+"Constant, observed DIM",86,share_arm_Adjacent,0.41975308641975306
+"Constant, observed DIM",87,share_arm_Control,0.6339073577440479
+"Constant, observed DIM",87,share_arm_Treated,0.6204819277108434
+"Constant, observed DIM",87,share_arm_Adjacent,0.61041840703377
+"Constant, observed DIM",88,share_arm_Control,0.6278845551058823
+"Constant, observed DIM",88,share_arm_Treated,0.6144591250726777
+"Constant, observed DIM",88,share_arm_Adjacent,0.6043956043956044
+"Copula OLS, rho = 0",1,share_arm_Control,0.6937035333082184
+"Copula OLS, rho = 0",1,share_arm_Treated,0.6194690265486725
+"Copula OLS, rho = 0",1,share_arm_Adjacent,0.4890040804818716
+"Copula OLS, rho = 0",2,share_arm_Control,0.6559891955555911
+"Copula OLS, rho = 0",2,share_arm_Treated,0.43748670533380923
+"Copula OLS, rho = 0",2,share_arm_Adjacent,0.5663716814159292
+"Copula OLS, rho = 0",3,share_arm_Control,0.4017003616793928
+"Copula OLS, rho = 0",3,share_arm_Treated,0.5364806866952789
+"Copula OLS, rho = 0",3,share_arm_Adjacent,0.5992599499945923
+"Copula OLS, rho = 0",4,share_arm_Control,0.5623545093969797
+"Copula OLS, rho = 0",4,share_arm_Treated,0.48504273504273504
+"Copula OLS, rho = 0",4,share_arm_Adjacent,0.4882915862346548
+"Copula OLS, rho = 0",5,share_arm_Control,0.6592949730456309
+"Copula OLS, rho = 0",5,share_arm_Treated,0.615647515708565
+"Copula OLS, rho = 0",5,share_arm_Adjacent,0.5622641509433962
+"Copula OLS, rho = 0",6,share_arm_Control,0.607244754541389
+"Copula OLS, rho = 0",6,share_arm_Treated,0.5388444775714503
+"Copula OLS, rho = 0",6,share_arm_Adjacent,0.5803108808290155
+"Copula OLS, rho = 0",7,share_arm_Control,0.5768561498945706
+"Copula OLS, rho = 0",7,share_arm_Treated,0.55068955851108
+"Copula OLS, rho = 0",7,share_arm_Adjacent,0.5658263305322129
+"Copula OLS, rho = 0",8,share_arm_Control,0.5165745962530259
+"Copula OLS, rho = 0",8,share_arm_Treated,0.714170723037224
+"Copula OLS, rho = 0",8,share_arm_Adjacent,0.5526315789473685
+"Copula OLS, rho = 0",9,share_arm_Control,0.5201938610662359
+"Copula OLS, rho = 0",9,share_arm_Treated,0.4855643099543468
+"Copula OLS, rho = 0",9,share_arm_Adjacent,0.4896161427814868
+"Copula OLS, rho = 0",10,share_arm_Control,0.5249343832020997
+"Copula OLS, rho = 0",10,share_arm_Treated,0.6026024270267798
+"Copula OLS, rho = 0",10,share_arm_Adjacent,0.44101903681033566
+"Copula OLS, rho = 0",11,share_arm_Control,0.5286338096915548
+"Copula OLS, rho = 0",11,share_arm_Treated,0.608459065383515
+"Copula OLS, rho = 0",11,share_arm_Adjacent,0.5171102661596958
+"Copula OLS, rho = 0",12,share_arm_Control,0.6911631672234009
+"Copula OLS, rho = 0",12,share_arm_Treated,0.5378474809053719
+"Copula OLS, rho = 0",12,share_arm_Adjacent,0.43636363636363634
+"Copula OLS, rho = 0",13,share_arm_Control,0.5522532112017633
+"Copula OLS, rho = 0",13,share_arm_Treated,0.5644390902453631
+"Copula OLS, rho = 0",13,share_arm_Adjacent,0.7378640776699029
+"Copula OLS, rho = 0",14,share_arm_Control,0.5283529734139135
+"Copula OLS, rho = 0",14,share_arm_Treated,0.7056672760511883
+"Copula OLS, rho = 0",14,share_arm_Adjacent,0.6074187442348498
+"Copula OLS, rho = 0",15,share_arm_Control,0.4944001293616359
+"Copula OLS, rho = 0",15,share_arm_Treated,0.5948145927441373
+"Copula OLS, rho = 0",15,share_arm_Adjacent,0.6738197424892703
+"Copula OLS, rho = 0",16,share_arm_Control,0.6067415730337079
+"Copula OLS, rho = 0",16,share_arm_Treated,0.6392090518394856
+"Copula OLS, rho = 0",16,share_arm_Adjacent,0.6621545506933382
+"Copula OLS, rho = 0",17,share_arm_Control,0.6618705035971223
+"Copula OLS, rho = 0",17,share_arm_Treated,0.5680132897244758
+"Copula OLS, rho = 0",17,share_arm_Adjacent,0.4756814096880704
+"Copula OLS, rho = 0",18,share_arm_Control,0.4509098684696368
+"Copula OLS, rho = 0",18,share_arm_Treated,0.5076218456770785
+"Copula OLS, rho = 0",18,share_arm_Adjacent,0.6534839924670434
+"Copula OLS, rho = 0",19,share_arm_Control,0.46136631259732347
+"Copula OLS, rho = 0",19,share_arm_Treated,0.47807963541514403
+"Copula OLS, rho = 0",19,share_arm_Adjacent,0.418848167539267
+"Copula OLS, rho = 0",20,share_arm_Control,0.6301562341426321
+"Copula OLS, rho = 0",20,share_arm_Treated,0.6436781609195402
+"Copula OLS, rho = 0",20,share_arm_Adjacent,0.5753148182067637
+"Copula OLS, rho = 0",21,share_arm_Control,0.4845635469920694
+"Copula OLS, rho = 0",21,share_arm_Treated,0.5214285714285715
+"Copula OLS, rho = 0",21,share_arm_Adjacent,0.5838714704538313
+"Copula OLS, rho = 0",22,share_arm_Control,0.46230376626646924
+"Copula OLS, rho = 0",22,share_arm_Treated,0.5691100965694297
+"Copula OLS, rho = 0",22,share_arm_Adjacent,0.6157303370786517
+"Copula OLS, rho = 0",23,share_arm_Control,0.5913352017090603
+"Copula OLS, rho = 0",23,share_arm_Treated,0.4745314847258565
+"Copula OLS, rho = 0",23,share_arm_Adjacent,0.6230366492146597
+"Copula OLS, rho = 0",24,share_arm_Control,0.5107407620247657
+"Copula OLS, rho = 0",24,share_arm_Treated,0.49500133338494046
+"Copula OLS, rho = 0",24,share_arm_Adjacent,0.5188679245283019
+"Copula OLS, rho = 0",25,share_arm_Control,0.595671852607834
+"Copula OLS, rho = 0",25,share_arm_Treated,0.4930232558139535
+"Copula OLS, rho = 0",25,share_arm_Adjacent,0.5432883821321604
+"Copula OLS, rho = 0",26,share_arm_Control,0.561503736492025
+"Copula OLS, rho = 0",26,share_arm_Treated,0.47000812140772524
+"Copula OLS, rho = 0",26,share_arm_Adjacent,0.4765258215962441
+"Copula OLS, rho = 0",27,share_arm_Control,0.5113608772374404
+"Copula OLS, rho = 0",27,share_arm_Treated,0.40493539538807805
+"Copula OLS, rho = 0",27,share_arm_Adjacent,0.39080459770114945
+"Copula OLS, rho = 0",28,share_arm_Control,0.6043204705856559
+"Copula OLS, rho = 0",28,share_arm_Treated,0.4798301643658274
+"Copula OLS, rho = 0",28,share_arm_Adjacent,0.5295138888888888
+"Copula OLS, rho = 0",29,share_arm_Control,0.5802092677626087
+"Copula OLS, rho = 0",29,share_arm_Treated,0.5351037570825742
+"Copula OLS, rho = 0",29,share_arm_Adjacent,0.48218029350104824
+"Copula OLS, rho = 0",30,share_arm_Control,0.43646408839779005
+"Copula OLS, rho = 0",30,share_arm_Treated,0.4798329833673642
+"Copula OLS, rho = 0",30,share_arm_Adjacent,0.4326758326411733
+"Copula OLS, rho = 0",31,share_arm_Control,0.652317880794702
+"Copula OLS, rho = 0",31,share_arm_Treated,0.5562060704567726
+"Copula OLS, rho = 0",31,share_arm_Adjacent,0.6220467701169494
+"Copula OLS, rho = 0",32,share_arm_Control,0.5408163265306123
+"Copula OLS, rho = 0",32,share_arm_Treated,0.4477615782882795
+"Copula OLS, rho = 0",32,share_arm_Adjacent,0.6652912592940544
+"Copula OLS, rho = 0",33,share_arm_Control,0.5919732441471572
+"Copula OLS, rho = 0",33,share_arm_Treated,0.5259338029747802
+"Copula OLS, rho = 0",33,share_arm_Adjacent,0.6165658952192634
+"Copula OLS, rho = 0",34,share_arm_Control,0.6468401486988847
+"Copula OLS, rho = 0",34,share_arm_Treated,0.41295914147669216
+"Copula OLS, rho = 0",34,share_arm_Adjacent,0.5353680421765722
+"Copula OLS, rho = 0",35,share_arm_Control,0.48214285714285715
+"Copula OLS, rho = 0",35,share_arm_Treated,0.45822889484655976
+"Copula OLS, rho = 0",35,share_arm_Adjacent,0.5808092318722836
+"Copula OLS, rho = 0",36,share_arm_Control,0.47117548092280986
+"Copula OLS, rho = 0",36,share_arm_Treated,0.43010752688172044
+"Copula OLS, rho = 0",36,share_arm_Adjacent,0.49765335983420766
+"Copula OLS, rho = 0",37,share_arm_Control,0.4739257440507903
+"Copula OLS, rho = 0",37,share_arm_Treated,0.29432233507037514
+"Copula OLS, rho = 0",37,share_arm_Adjacent,0.391304347826087
+"Copula OLS, rho = 0",38,share_arm_Control,0.4289810444611217
+"Copula OLS, rho = 0",38,share_arm_Treated,0.47153618705614375
+"Copula OLS, rho = 0",38,share_arm_Adjacent,0.5325301204819277
+"Copula OLS, rho = 0",39,share_arm_Control,0.4664429530201342
+"Copula OLS, rho = 0",39,share_arm_Treated,0.5113897626144599
+"Copula OLS, rho = 0",39,share_arm_Adjacent,0.5154338538849459
+"Copula OLS, rho = 0",40,share_arm_Control,0.45190839694656487
+"Copula OLS, rho = 0",40,share_arm_Treated,0.4546034756891452
+"Copula OLS, rho = 0",40,share_arm_Adjacent,0.5546444912198665
+"Copula OLS, rho = 0",41,share_arm_Control,0.4605092275344926
+"Copula OLS, rho = 0",41,share_arm_Treated,0.3917910447761194
+"Copula OLS, rho = 0",41,share_arm_Adjacent,0.5773171373941182
+"Copula OLS, rho = 0",42,share_arm_Control,0.4624364528816958
+"Copula OLS, rho = 0",42,share_arm_Treated,0.48026315789473684
+"Copula OLS, rho = 0",42,share_arm_Adjacent,0.46372902504923186
+"Copula OLS, rho = 0",43,share_arm_Control,0.5903801006607613
+"Copula OLS, rho = 0",43,share_arm_Treated,0.7302325581395349
+"Copula OLS, rho = 0",43,share_arm_Adjacent,0.5685188373596939
+"Copula OLS, rho = 0",44,share_arm_Control,0.5589525077457472
+"Copula OLS, rho = 0",44,share_arm_Treated,0.4568218470312361
+"Copula OLS, rho = 0",44,share_arm_Adjacent,0.45305514157973176
+"Copula OLS, rho = 0",45,share_arm_Control,0.5513631126980475
+"Copula OLS, rho = 0",45,share_arm_Treated,0.4820400767932762
+"Copula OLS, rho = 0",45,share_arm_Adjacent,0.48329853862212946
+"Copula OLS, rho = 0",46,share_arm_Control,0.5768841118929826
+"Copula OLS, rho = 0",46,share_arm_Treated,0.4261501210653753
+"Copula OLS, rho = 0",46,share_arm_Adjacent,0.4785527747181739
+"Copula OLS, rho = 0",47,share_arm_Control,0.6374352895543071
+"Copula OLS, rho = 0",47,share_arm_Treated,0.4490566037735849
+"Copula OLS, rho = 0",47,share_arm_Adjacent,0.37242576025031415
+"Copula OLS, rho = 0",48,share_arm_Control,0.39443858344832294
+"Copula OLS, rho = 0",48,share_arm_Treated,0.4192815161076575
+"Copula OLS, rho = 0",48,share_arm_Adjacent,0.43287937743190663
+"Copula OLS, rho = 0",49,share_arm_Control,0.4775510204081633
+"Copula OLS, rho = 0",49,share_arm_Treated,0.45600467108010145
+"Copula OLS, rho = 0",49,share_arm_Adjacent,0.5544952681353925
+"Copula OLS, rho = 0",50,share_arm_Control,0.6244366834618446
+"Copula OLS, rho = 0",50,share_arm_Treated,0.5578195596984985
+"Copula OLS, rho = 0",50,share_arm_Adjacent,0.41679160419790107
+"Copula OLS, rho = 0",51,share_arm_Control,0.4595003917522551
+"Copula OLS, rho = 0",51,share_arm_Treated,0.5046962348376682
+"Copula OLS, rho = 0",51,share_arm_Adjacent,0.48120300751879697
+"Copula OLS, rho = 0",52,share_arm_Control,0.5043859649122807
+"Copula OLS, rho = 0",52,share_arm_Treated,0.48582831754883765
+"Copula OLS, rho = 0",52,share_arm_Adjacent,0.7078402644620558
+"Copula OLS, rho = 0",53,share_arm_Control,0.4810978798083445
+"Copula OLS, rho = 0",53,share_arm_Treated,0.5440657151267095
+"Copula OLS, rho = 0",53,share_arm_Adjacent,0.42962962962962964
+"Copula OLS, rho = 0",54,share_arm_Control,0.5352798053527981
+"Copula OLS, rho = 0",54,share_arm_Treated,0.5010273058966797
+"Copula OLS, rho = 0",54,share_arm_Adjacent,0.5559574614863221
+"Copula OLS, rho = 0",55,share_arm_Control,0.6390134529147982
+"Copula OLS, rho = 0",55,share_arm_Treated,0.4948636666180686
+"Copula OLS, rho = 0",55,share_arm_Adjacent,0.5929094406501549
+"Copula OLS, rho = 0",56,share_arm_Control,0.6814516129032258
+"Copula OLS, rho = 0",56,share_arm_Treated,0.6242152613550267
+"Copula OLS, rho = 0",56,share_arm_Adjacent,0.6210561526878983
+"Copula OLS, rho = 0",57,share_arm_Control,0.5721493030441165
+"Copula OLS, rho = 0",57,share_arm_Treated,0.6337215338853924
+"Copula OLS, rho = 0",57,share_arm_Adjacent,0.6340694006309149
+"Copula OLS, rho = 0",58,share_arm_Control,0.43107241742524344
+"Copula OLS, rho = 0",58,share_arm_Treated,0.4086557006060832
+"Copula OLS, rho = 0",58,share_arm_Adjacent,0.6463157894736842
+"Copula OLS, rho = 0",59,share_arm_Control,0.6132901174332458
+"Copula OLS, rho = 0",59,share_arm_Treated,0.5908363905505247
+"Copula OLS, rho = 0",59,share_arm_Adjacent,0.6328828828828829
+"Copula OLS, rho = 0",60,share_arm_Control,0.6428514117987172
+"Copula OLS, rho = 0",60,share_arm_Treated,0.6151761517615176
+"Copula OLS, rho = 0",60,share_arm_Adjacent,0.5913072677954427
+"Copula OLS, rho = 0",61,share_arm_Control,0.5904919366597945
+"Copula OLS, rho = 0",61,share_arm_Treated,0.5778015586636868
+"Copula OLS, rho = 0",61,share_arm_Adjacent,0.618595825426945
+"Copula OLS, rho = 0",62,share_arm_Control,0.5772094437298354
+"Copula OLS, rho = 0",62,share_arm_Treated,0.6706551730658412
+"Copula OLS, rho = 0",62,share_arm_Adjacent,0.5700636942675159
+"Copula OLS, rho = 0",63,share_arm_Control,0.6145833333333334
+"Copula OLS, rho = 0",63,share_arm_Treated,0.6497548130845985
+"Copula OLS, rho = 0",63,share_arm_Adjacent,0.5321932712851607
+"Copula OLS, rho = 0",64,share_arm_Control,0.538483949809239
+"Copula OLS, rho = 0",64,share_arm_Treated,0.4175824175824176
+"Copula OLS, rho = 0",64,share_arm_Adjacent,0.5318242730197124
+"Copula OLS, rho = 0",65,share_arm_Control,0.47433745389815524
+"Copula OLS, rho = 0",65,share_arm_Treated,0.4588289166676936
+"Copula OLS, rho = 0",65,share_arm_Adjacent,0.5037593984962406
+"Copula OLS, rho = 0",66,share_arm_Control,0.36666666666666664
+"Copula OLS, rho = 0",66,share_arm_Treated,0.4238522905547532
+"Copula OLS, rho = 0",66,share_arm_Adjacent,0.5584213248861037
+"Copula OLS, rho = 0",67,share_arm_Control,0.4844255136798154
+"Copula OLS, rho = 0",67,share_arm_Treated,0.4281026215537395
+"Copula OLS, rho = 0",67,share_arm_Adjacent,0.35340314136125656
+"Copula OLS, rho = 0",68,share_arm_Control,0.7018268948077382
+"Copula OLS, rho = 0",68,share_arm_Treated,0.5411731472638492
+"Copula OLS, rho = 0",68,share_arm_Adjacent,0.4723926380368098
+"Copula OLS, rho = 0",69,share_arm_Control,0.517108171874749
+"Copula OLS, rho = 0",69,share_arm_Treated,0.5668789808917197
+"Copula OLS, rho = 0",69,share_arm_Adjacent,0.5563954625316392
+"Copula OLS, rho = 0",70,share_arm_Control,0.47368421052631576
+"Copula OLS, rho = 0",70,share_arm_Treated,0.6917736911318488
+"Copula OLS, rho = 0",70,share_arm_Adjacent,0.5638132768665193
+"Copula OLS, rho = 0",71,share_arm_Control,0.7197013491498828
+"Copula OLS, rho = 0",71,share_arm_Treated,0.5470383275261324
+"Copula OLS, rho = 0",71,share_arm_Adjacent,0.6836443155749956
+"Copula OLS, rho = 0",72,share_arm_Control,0.6382386597962724
+"Copula OLS, rho = 0",72,share_arm_Treated,0.5135869565217391
+"Copula OLS, rho = 0",72,share_arm_Adjacent,0.5651784393181302
+"Copula OLS, rho = 0",73,share_arm_Control,0.5971652744303049
+"Copula OLS, rho = 0",73,share_arm_Treated,0.6188104553392644
+"Copula OLS, rho = 0",73,share_arm_Adjacent,0.5130597014925373
+"Copula OLS, rho = 0",74,share_arm_Control,0.6602821627052649
+"Copula OLS, rho = 0",74,share_arm_Treated,0.43311014802522446
+"Copula OLS, rho = 0",74,share_arm_Adjacent,0.65
+"Copula OLS, rho = 0",75,share_arm_Control,0.6101171743299751
+"Copula OLS, rho = 0",75,share_arm_Treated,0.5185091379943572
+"Copula OLS, rho = 0",75,share_arm_Adjacent,0.6
+"Copula OLS, rho = 0",76,share_arm_Control,0.4620253164556962
+"Copula OLS, rho = 0",76,share_arm_Treated,0.47601421727692755
+"Copula OLS, rho = 0",76,share_arm_Adjacent,0.5739360736581934
+"Copula OLS, rho = 0",77,share_arm_Control,0.43019419881055365
+"Copula OLS, rho = 0",77,share_arm_Treated,0.644633197410765
+"Copula OLS, rho = 0",77,share_arm_Adjacent,0.43478260869565216
+"Copula OLS, rho = 0",78,share_arm_Control,0.45733028826941197
+"Copula OLS, rho = 0",78,share_arm_Treated,0.6765460613139275
+"Copula OLS, rho = 0",78,share_arm_Adjacent,0.5
+"Copula OLS, rho = 0",79,share_arm_Control,0.588
+"Copula OLS, rho = 0",79,share_arm_Treated,0.44194399640156656
+"Copula OLS, rho = 0",79,share_arm_Adjacent,0.5482940538786916
+"Copula OLS, rho = 0",80,share_arm_Control,0.5723905723905723
+"Copula OLS, rho = 0",80,share_arm_Treated,0.4459745197269453
+"Copula OLS, rho = 0",80,share_arm_Adjacent,0.5733010900955912
+"Copula OLS, rho = 0",81,share_arm_Control,1
+"Copula OLS, rho = 0",81,share_arm_Treated,0.814244190515062
+"Copula OLS, rho = 0",81,share_arm_Adjacent,0.5964285714285714
+"Copula OLS, rho = 0",82,share_arm_Control,0.5403225806451613
+"Copula OLS, rho = 0",82,share_arm_Treated,0.6852564735723469
+"Copula OLS, rho = 0",82,share_arm_Adjacent,0.44063075383202366
+"Copula OLS, rho = 0",83,share_arm_Control,0
+"Copula OLS, rho = 0",83,share_arm_Treated,0.4973544973544973
+"Copula OLS, rho = 0",83,share_arm_Adjacent,0.5357017541469744
+"Copula OLS, rho = 0",84,share_arm_Control,0.46491088878641834
+"Copula OLS, rho = 0",84,share_arm_Treated,0.8321920161447612
+"Copula OLS, rho = 0",84,share_arm_Adjacent,0.5223880597014925
+"Copula OLS, rho = 0",85,share_arm_Control,1
+"Copula OLS, rho = 0",85,share_arm_Treated,0.5928018995444615
+"Copula OLS, rho = 0",85,share_arm_Adjacent,0.549407114624506
+"Copula OLS, rho = 0",86,share_arm_Control,0.5295749704848635
+"Copula OLS, rho = 0",86,share_arm_Treated,0.6955347158489991
+"Copula OLS, rho = 0",86,share_arm_Adjacent,0.41975308641975306
+"Copula OLS, rho = 0",87,share_arm_Control,0.5036881861297928
+"Copula OLS, rho = 0",87,share_arm_Treated,0.6204819277108434
+"Copula OLS, rho = 0",87,share_arm_Adjacent,0.6176058312413109
+"Copula OLS, rho = 0",88,share_arm_Control,0.5216130296522598
+"Copula OLS, rho = 0",88,share_arm_Treated,0.5838484055941058
+"Copula OLS, rho = 0",88,share_arm_Adjacent,0.6043956043956044
+"Copula OLS, rho = 1",1,share_arm_Control,0.6482733265604069
+"Copula OLS, rho = 1",1,share_arm_Treated,0.6194690265486725
+"Copula OLS, rho = 1",1,share_arm_Adjacent,0.6146487095480133
+"Copula OLS, rho = 1",2,share_arm_Control,0.6456031206373878
+"Copula OLS, rho = 1",2,share_arm_Treated,0.5853220030465993
+"Copula OLS, rho = 1",2,share_arm_Adjacent,0.5663716814159292
+"Copula OLS, rho = 1",3,share_arm_Control,0.5125436873341305
+"Copula OLS, rho = 1",3,share_arm_Treated,0.5364806866952789
+"Copula OLS, rho = 1",3,share_arm_Adjacent,0.6016993022290815
+"Copula OLS, rho = 1",4,share_arm_Control,0.5264467058002396
+"Copula OLS, rho = 1",4,share_arm_Treated,0.48504273504273504
+"Copula OLS, rho = 1",4,share_arm_Adjacent,0.4882915862346548
+"Copula OLS, rho = 1",5,share_arm_Control,0.6121104424720557
+"Copula OLS, rho = 1",5,share_arm_Treated,0.5810783491379534
+"Copula OLS, rho = 1",5,share_arm_Adjacent,0.5622641509433962
+"Copula OLS, rho = 1",6,share_arm_Control,0.633007322789609
+"Copula OLS, rho = 1",6,share_arm_Treated,0.6115545653020618
+"Copula OLS, rho = 1",6,share_arm_Adjacent,0.5803108808290155
+"Copula OLS, rho = 1",7,share_arm_Control,0.6136977927385882
+"Copula OLS, rho = 1",7,share_arm_Treated,0.5965124439792009
+"Copula OLS, rho = 1",7,share_arm_Adjacent,0.5658263305322129
+"Copula OLS, rho = 1",8,share_arm_Control,0.5718675059571049
+"Copula OLS, rho = 1",8,share_arm_Treated,0.5661337858941505
+"Copula OLS, rho = 1",8,share_arm_Adjacent,0.5526315789473685
+"Copula OLS, rho = 1",9,share_arm_Control,0.5201938610662359
+"Copula OLS, rho = 1",9,share_arm_Treated,0.4855643099543468
+"Copula OLS, rho = 1",9,share_arm_Adjacent,0.4896161427814868
+"Copula OLS, rho = 1",10,share_arm_Control,0.5249343832020997
+"Copula OLS, rho = 1",10,share_arm_Treated,0.47024896449517484
+"Copula OLS, rho = 1",10,share_arm_Adjacent,0.4415903517202251
+"Copula OLS, rho = 1",11,share_arm_Control,0.558024106346899
+"Copula OLS, rho = 1",11,share_arm_Treated,0.44486704315166803
+"Copula OLS, rho = 1",11,share_arm_Adjacent,0.5171102661596958
+"Copula OLS, rho = 1",12,share_arm_Control,0.5580829828461302
+"Copula OLS, rho = 1",12,share_arm_Treated,0.5027474591472049
+"Copula OLS, rho = 1",12,share_arm_Adjacent,0.43636363636363634
+"Copula OLS, rho = 1",13,share_arm_Control,0.6017147517394543
+"Copula OLS, rho = 1",13,share_arm_Treated,0.660081732152786
+"Copula OLS, rho = 1",13,share_arm_Adjacent,0.7378640776699029
+"Copula OLS, rho = 1",14,share_arm_Control,0.6502451474556565
+"Copula OLS, rho = 1",14,share_arm_Treated,0.7056672760511883
+"Copula OLS, rho = 1",14,share_arm_Adjacent,0.6304937238012157
+"Copula OLS, rho = 1",15,share_arm_Control,0.5391582823925528
+"Copula OLS, rho = 1",15,share_arm_Treated,0.5948145927441373
+"Copula OLS, rho = 1",15,share_arm_Adjacent,0.6738197424892703
+"Copula OLS, rho = 1",16,share_arm_Control,0.6067415730337079
+"Copula OLS, rho = 1",16,share_arm_Treated,0.5931706747989527
+"Copula OLS, rho = 1",16,share_arm_Adjacent,0.5857445566205792
+"Copula OLS, rho = 1",17,share_arm_Control,0.6618705035971223
+"Copula OLS, rho = 1",17,share_arm_Treated,0.6479369073812354
+"Copula OLS, rho = 1",17,share_arm_Adjacent,0.5856791796360917
+"Copula OLS, rho = 1",18,share_arm_Control,0.6109025622352254
+"Copula OLS, rho = 1",18,share_arm_Treated,0.6712138679089255
+"Copula OLS, rho = 1",18,share_arm_Adjacent,0.6534839924670434
+"Copula OLS, rho = 1",19,share_arm_Control,0.4102980727831485
+"Copula OLS, rho = 1",19,share_arm_Treated,0.41439607164278947
+"Copula OLS, rho = 1",19,share_arm_Adjacent,0.418848167539267
+"Copula OLS, rho = 1",20,share_arm_Control,0.6047029380273974
+"Copula OLS, rho = 1",20,share_arm_Treated,0.6436781609195402
+"Copula OLS, rho = 1",20,share_arm_Adjacent,0.6496168113801476
+"Copula OLS, rho = 1",21,share_arm_Control,0.5283787429299077
+"Copula OLS, rho = 1",21,share_arm_Treated,0.5214285714285715
+"Copula OLS, rho = 1",21,share_arm_Adjacent,0.5252563250122901
+"Copula OLS, rho = 1",22,share_arm_Control,0.5534190830029947
+"Copula OLS, rho = 1",22,share_arm_Treated,0.5691100965694297
+"Copula OLS, rho = 1",22,share_arm_Adjacent,0.6157303370786517
+"Copula OLS, rho = 1",23,share_arm_Control,0.5418736611713693
+"Copula OLS, rho = 1",23,share_arm_Treated,0.6064893407441468
+"Copula OLS, rho = 1",23,share_arm_Adjacent,0.6230366492146597
+"Copula OLS, rho = 1",24,share_arm_Control,0.48906281886593483
+"Copula OLS, rho = 1",24,share_arm_Treated,0.5301013551431075
+"Copula OLS, rho = 1",24,share_arm_Adjacent,0.5188679245283019
+"Copula OLS, rho = 1",25,share_arm_Control,0.5514278774704815
+"Copula OLS, rho = 1",25,share_arm_Treated,0.4930232558139535
+"Copula OLS, rho = 1",25,share_arm_Adjacent,0.5260881117351399
+"Copula OLS, rho = 1",26,share_arm_Control,0.5167547013069094
+"Copula OLS, rho = 1",26,share_arm_Treated,0.47000812140772524
+"Copula OLS, rho = 1",26,share_arm_Adjacent,0.4765258215962441
+"Copula OLS, rho = 1",27,share_arm_Control,0.5123061578306951
+"Copula OLS, rho = 1",27,share_arm_Treated,0.4668512141231107
+"Copula OLS, rho = 1",27,share_arm_Adjacent,0.39080459770114945
+"Copula OLS, rho = 1",28,share_arm_Control,0.5638721215177839
+"Copula OLS, rho = 1",28,share_arm_Treated,0.5637581449925466
+"Copula OLS, rho = 1",28,share_arm_Adjacent,0.5295138888888888
+"Copula OLS, rho = 1",29,share_arm_Control,0.5309926290136882
+"Copula OLS, rho = 1",29,share_arm_Treated,0.47728664419899386
+"Copula OLS, rho = 1",29,share_arm_Adjacent,0.48218029350104824
+"Copula OLS, rho = 1",30,share_arm_Control,0.43646408839779005
+"Copula OLS, rho = 1",30,share_arm_Treated,0.49752958832444155
+"Copula OLS, rho = 1",30,share_arm_Adjacent,0.5253888930355076
+"Copula OLS, rho = 1",31,share_arm_Control,0.652317880794702
+"Copula OLS, rho = 1",31,share_arm_Treated,0.6342004776161123
+"Copula OLS, rho = 1",31,share_arm_Adjacent,0.6443766881343427
+"Copula OLS, rho = 1",32,share_arm_Control,0.5408163265306123
+"Copula OLS, rho = 1",32,share_arm_Treated,0.5602882747007464
+"Copula OLS, rho = 1",32,share_arm_Adjacent,0.6375061559721373
+"Copula OLS, rho = 1",33,share_arm_Control,0.5919732441471572
+"Copula OLS, rho = 1",33,share_arm_Treated,0.555835074710915
+"Copula OLS, rho = 1",33,share_arm_Adjacent,0.5738693516665968
+"Copula OLS, rho = 1",34,share_arm_Control,0.6468401486988847
+"Copula OLS, rho = 1",34,share_arm_Treated,0.5607944391894821
+"Copula OLS, rho = 1",34,share_arm_Adjacent,0.5557797561892299
+"Copula OLS, rho = 1",35,share_arm_Control,0.48214285714285715
+"Copula OLS, rho = 1",35,share_arm_Treated,0.3361222126682864
+"Copula OLS, rho = 1",35,share_arm_Adjacent,0.4640047741799831
+"Copula OLS, rho = 1",36,share_arm_Control,0.4135742826245113
+"Copula OLS, rho = 1",36,share_arm_Treated,0.43010752688172044
+"Copula OLS, rho = 1",36,share_arm_Adjacent,0.39517072219348087
+"Copula OLS, rho = 1",37,share_arm_Control,0.30213892076287774
+"Copula OLS, rho = 1",37,share_arm_Treated,0.29432233507037514
+"Copula OLS, rho = 1",37,share_arm_Adjacent,0.391304347826087
+"Copula OLS, rho = 1",38,share_arm_Control,0.5020374466785871
+"Copula OLS, rho = 1",38,share_arm_Treated,0.5156484620750774
+"Copula OLS, rho = 1",38,share_arm_Adjacent,0.5325301204819277
+"Copula OLS, rho = 1",39,share_arm_Control,0.4664429530201342
+"Copula OLS, rho = 1",39,share_arm_Treated,0.5794244422663081
+"Copula OLS, rho = 1",39,share_arm_Adjacent,0.6441685347561765
+"Copula OLS, rho = 1",40,share_arm_Control,0.45190839694656487
+"Copula OLS, rho = 1",40,share_arm_Treated,0.40771119685638574
+"Copula OLS, rho = 1",40,share_arm_Adjacent,0.4045428994923493
+"Copula OLS, rho = 1",41,share_arm_Control,0.4731957729007916
+"Copula OLS, rho = 1",41,share_arm_Treated,0.3917910447761194
+"Copula OLS, rho = 1",41,share_arm_Adjacent,0.46279927354756617
+"Copula OLS, rho = 1",42,share_arm_Control,0.5239885827328591
+"Copula OLS, rho = 1",42,share_arm_Treated,0.48026315789473684
+"Copula OLS, rho = 1",42,share_arm_Adjacent,0.5041976198028258
+"Copula OLS, rho = 1",43,share_arm_Control,0.639176923771
+"Copula OLS, rho = 1",43,share_arm_Treated,0.7302325581395349
+"Copula OLS, rho = 1",43,share_arm_Adjacent,0.6344867980641716
+"Copula OLS, rho = 1",44,share_arm_Control,0.44879821654601276
+"Copula OLS, rho = 1",44,share_arm_Treated,0.4568218470312361
+"Copula OLS, rho = 1",44,share_arm_Adjacent,0.45305514157973176
+"Copula OLS, rho = 1",45,share_arm_Control,0.4860650124459631
+"Copula OLS, rho = 1",45,share_arm_Treated,0.4910529629178317
+"Copula OLS, rho = 1",45,share_arm_Adjacent,0.48329853862212946
+"Copula OLS, rho = 1",46,share_arm_Control,0.40252947334117134
+"Copula OLS, rho = 1",46,share_arm_Treated,0.4261501210653753
+"Copula OLS, rho = 1",46,share_arm_Adjacent,0.4367701662134201
+"Copula OLS, rho = 1",47,share_arm_Control,0.47781945781688157
+"Copula OLS, rho = 1",47,share_arm_Treated,0.4490566037735849
+"Copula OLS, rho = 1",47,share_arm_Adjacent,0.4286504940612077
+"Copula OLS, rho = 1",48,share_arm_Control,0.25883099613335375
+"Copula OLS, rho = 1",48,share_arm_Treated,0.3269376074463173
+"Copula OLS, rho = 1",48,share_arm_Adjacent,0.43287937743190663
+"Copula OLS, rho = 1",49,share_arm_Control,0.4775510204081633
+"Copula OLS, rho = 1",49,share_arm_Treated,0.4020412222211508
+"Copula OLS, rho = 1",49,share_arm_Adjacent,0.43111141056703356
+"Copula OLS, rho = 1",50,share_arm_Control,0.47314500873923493
+"Copula OLS, rho = 1",50,share_arm_Treated,0.46156846680963154
+"Copula OLS, rho = 1",50,share_arm_Adjacent,0.41679160419790107
+"Copula OLS, rho = 1",51,share_arm_Control,0.4226587489082375
+"Copula OLS, rho = 1",51,share_arm_Treated,0.38842992154341355
+"Copula OLS, rho = 1",51,share_arm_Adjacent,0.48120300751879697
+"Copula OLS, rho = 1",52,share_arm_Control,0.5043859649122807
+"Copula OLS, rho = 1",52,share_arm_Treated,0.42281308750701385
+"Copula OLS, rho = 1",52,share_arm_Adjacent,0.48988433702697054
+"Copula OLS, rho = 1",53,share_arm_Control,0.48204316040159917
+"Copula OLS, rho = 1",53,share_arm_Treated,0.42357706957834057
+"Copula OLS, rho = 1",53,share_arm_Adjacent,0.42962962962962964
+"Copula OLS, rho = 1",54,share_arm_Control,0.5352798053527981
+"Copula OLS, rho = 1",54,share_arm_Treated,0.4509487398847855
+"Copula OLS, rho = 1",54,share_arm_Adjacent,0.5217473280395479
+"Copula OLS, rho = 1",55,share_arm_Control,0.6390134529147982
+"Copula OLS, rho = 1",55,share_arm_Treated,0.6911322374035486
+"Copula OLS, rho = 1",55,share_arm_Adjacent,0.6739165845854869
+"Copula OLS, rho = 1",56,share_arm_Control,0.6814516129032258
+"Copula OLS, rho = 1",56,share_arm_Treated,0.7878072835868737
+"Copula OLS, rho = 1",56,share_arm_Adjacent,0.6648892151030866
+"Copula OLS, rho = 1",57,share_arm_Control,0.6507784034537571
+"Copula OLS, rho = 1",57,share_arm_Treated,0.7064316216160039
+"Copula OLS, rho = 1",57,share_arm_Adjacent,0.6340694006309149
+"Copula OLS, rho = 1",58,share_arm_Control,0.591065111190832
+"Copula OLS, rho = 1",58,share_arm_Treated,0.6644586267554361
+"Copula OLS, rho = 1",58,share_arm_Adjacent,0.6463157894736842
+"Copula OLS, rho = 1",59,share_arm_Control,0.7186352946076806
+"Copula OLS, rho = 1",59,share_arm_Treated,0.6864003926234821
+"Copula OLS, rho = 1",59,share_arm_Adjacent,0.6328828828828829
+"Copula OLS, rho = 1",60,share_arm_Control,0.6342288547746489
+"Copula OLS, rho = 1",60,share_arm_Treated,0.6151761517615176
+"Copula OLS, rho = 1",60,share_arm_Adjacent,0.5641078869813779
+"Copula OLS, rho = 1",61,share_arm_Control,0.610461511002929
+"Copula OLS, rho = 1",61,share_arm_Treated,0.6960757222898271
+"Copula OLS, rho = 1",61,share_arm_Adjacent,0.618595825426945
+"Copula OLS, rho = 1",62,share_arm_Control,0.610029313677848
+"Copula OLS, rho = 1",62,share_arm_Treated,0.6248322875977204
+"Copula OLS, rho = 1",62,share_arm_Adjacent,0.5700636942675159
+"Copula OLS, rho = 1",63,share_arm_Control,0.6145833333333334
+"Copula OLS, rho = 1",63,share_arm_Treated,0.6039319276164776
+"Copula OLS, rho = 1",63,share_arm_Adjacent,0.5675341401110388
+"Copula OLS, rho = 1",64,share_arm_Control,0.41264557120186407
+"Copula OLS, rho = 1",64,share_arm_Treated,0.4175824175824176
+"Copula OLS, rho = 1",64,share_arm_Adjacent,0.4081675192684834
+"Copula OLS, rho = 1",65,share_arm_Control,0.5738494240414349
+"Copula OLS, rho = 1",65,share_arm_Treated,0.4588289166676936
+"Copula OLS, rho = 1",65,share_arm_Adjacent,0.5037593984962406
+"Copula OLS, rho = 1",66,share_arm_Control,0.36666666666666664
+"Copula OLS, rho = 1",66,share_arm_Treated,0.386926006879173
+"Copula OLS, rho = 1",66,share_arm_Adjacent,0.3492348674922692
+"Copula OLS, rho = 1",67,share_arm_Control,0.39126779080154356
+"Copula OLS, rho = 1",67,share_arm_Treated,0.34395088761330406
+"Copula OLS, rho = 1",67,share_arm_Adjacent,0.35340314136125656
+"Copula OLS, rho = 1",68,share_arm_Control,0.5863212201893433
+"Copula OLS, rho = 1",68,share_arm_Treated,0.5067793562299236
+"Copula OLS, rho = 1",68,share_arm_Adjacent,0.4723926380368098
+"Copula OLS, rho = 1",69,share_arm_Control,0.5724010815788281
+"Copula OLS, rho = 1",69,share_arm_Treated,0.5668789808917197
+"Copula OLS, rho = 1",69,share_arm_Adjacent,0.6325341569922951
+"Copula OLS, rho = 1",70,share_arm_Control,0.47368421052631576
+"Copula OLS, rho = 1",70,share_arm_Treated,0.555192112316568
+"Copula OLS, rho = 1",70,share_arm_Adjacent,0.42694882422117625
+"Copula OLS, rho = 1",71,share_arm_Control,0.588817777315608
+"Copula OLS, rho = 1",71,share_arm_Treated,0.5470383275261324
+"Copula OLS, rho = 1",71,share_arm_Adjacent,0.5354636882444136
+"Copula OLS, rho = 1",72,share_arm_Control,0.5580250075804224
+"Copula OLS, rho = 1",72,share_arm_Treated,0.5135869565217391
+"Copula OLS, rho = 1",72,share_arm_Adjacent,0.43550712261929286
+"Copula OLS, rho = 1",73,share_arm_Control,0.5501157687970935
+"Copula OLS, rho = 1",73,share_arm_Treated,0.48828325472507256
+"Copula OLS, rho = 1",73,share_arm_Adjacent,0.5130597014925373
+"Copula OLS, rho = 1",74,share_arm_Control,0.7200262508430179
+"Copula OLS, rho = 1",74,share_arm_Treated,0.6269838227785475
+"Copula OLS, rho = 1",74,share_arm_Adjacent,0.65
+"Copula OLS, rho = 1",75,share_arm_Control,0.7157054154284133
+"Copula OLS, rho = 1",75,share_arm_Treated,0.6207042204957144
+"Copula OLS, rho = 1",75,share_arm_Adjacent,0.6
+"Copula OLS, rho = 1",76,share_arm_Control,0.4620253164556962
+"Copula OLS, rho = 1",76,share_arm_Treated,0.5104080083108531
+"Copula OLS, rho = 1",76,share_arm_Adjacent,0.5824405947908547
+"Copula OLS, rho = 1",77,share_arm_Control,0.30908901096082575
+"Copula OLS, rho = 1",77,share_arm_Treated,0.4132652377309068
+"Copula OLS, rho = 1",77,share_arm_Adjacent,0.43478260869565216
+"Copula OLS, rho = 1",78,share_arm_Control,0.5518695948011234
+"Copula OLS, rho = 1",78,share_arm_Treated,0.5081933316758931
+"Copula OLS, rho = 1",78,share_arm_Adjacent,0.5
+"Copula OLS, rho = 1",79,share_arm_Control,0.588
+"Copula OLS, rho = 1",79,share_arm_Treated,0.5756130936331221
+"Copula OLS, rho = 1",79,share_arm_Adjacent,0.6160223560632114
+"Copula OLS, rho = 1",80,share_arm_Control,0.5723905723905723
+"Copula OLS, rho = 1",80,share_arm_Treated,0.5767947791864239
+"Copula OLS, rho = 1",80,share_arm_Adjacent,0.5919578073870042
+"Copula OLS, rho = 1",81,share_arm_Control,1
+"Copula OLS, rho = 1",81,share_arm_Treated,0.696215477699704
+"Copula OLS, rho = 1",81,share_arm_Adjacent,0.5964285714285714
+"Copula OLS, rho = 1",82,share_arm_Control,0.5403225806451613
+"Copula OLS, rho = 1",82,share_arm_Treated,0.5429670036429468
+"Copula OLS, rho = 1",82,share_arm_Adjacent,0.49193447397837353
+"Copula OLS, rho = 1",83,share_arm_Control,0.023380117165599106
+"Copula OLS, rho = 1",83,share_arm_Treated,0.4973544973544973
+"Copula OLS, rho = 1",83,share_arm_Adjacent,0.5929408343824865
+"Copula OLS, rho = 1",84,share_arm_Control,0.5068279996770765
+"Copula OLS, rho = 1",84,share_arm_Treated,0.5763890899954083
+"Copula OLS, rho = 1",84,share_arm_Adjacent,0.5223880597014925
+"Copula OLS, rho = 1",85,share_arm_Control,1
+"Copula OLS, rho = 1",85,share_arm_Treated,0.6168640766672775
+"Copula OLS, rho = 1",85,share_arm_Adjacent,0.549407114624506
+"Copula OLS, rho = 1",86,share_arm_Control,0.40511734313166115
+"Copula OLS, rho = 1",86,share_arm_Treated,0.43719929705799154
+"Copula OLS, rho = 1",86,share_arm_Adjacent,0.41975308641975306
+"Copula OLS, rho = 1",87,share_arm_Control,0.6382745695838548
+"Copula OLS, rho = 1",87,share_arm_Treated,0.6204819277108434
+"Copula OLS, rho = 1",87,share_arm_Adjacent,0.6306446758508163
+"Copula OLS, rho = 1",88,share_arm_Control,0.4475575721884538
+"Copula OLS, rho = 1",88,share_arm_Treated,0.48828440352114844
+"Copula OLS, rho = 1",88,share_arm_Adjacent,0.6043956043956044
+"Forest, rho = 0",1,share_arm_Control,0.534691300061342
+"Forest, rho = 0",1,share_arm_Treated,0.6194690265486725
+"Forest, rho = 0",1,share_arm_Adjacent,0.6470586523373913
+"Forest, rho = 0",2,share_arm_Control,0.6072135821971216
+"Forest, rho = 0",2,share_arm_Treated,0.5139253391193077
+"Forest, rho = 0",2,share_arm_Adjacent,0.5663716814159292
+"Forest, rho = 0",3,share_arm_Control,0.4662357343619908
+"Forest, rho = 0",3,share_arm_Treated,0.5364806866952789
+"Forest, rho = 0",3,share_arm_Adjacent,0.512002514801238
+"Forest, rho = 0",4,share_arm_Control,0.4874866594477711
+"Forest, rho = 0",4,share_arm_Treated,0.48504273504273504
+"Forest, rho = 0",4,share_arm_Adjacent,0.4427000942193091
+"Forest, rho = 0",5,share_arm_Control,0.660110670344954
+"Forest, rho = 0",5,share_arm_Treated,0.6257357053598444
+"Forest, rho = 0",5,share_arm_Adjacent,0.5622641509433962
+"Forest, rho = 0",6,share_arm_Control,0.36357553394993675
+"Forest, rho = 0",6,share_arm_Treated,0.4301149601965759
+"Forest, rho = 0",6,share_arm_Adjacent,0.5803108808290155
+"Forest, rho = 0",7,share_arm_Control,0.4278871732649877
+"Forest, rho = 0",7,share_arm_Treated,0.4861827070015315
+"Forest, rho = 0",7,share_arm_Adjacent,0.5658263305322129
+"Forest, rho = 0",8,share_arm_Control,0.5864527258407339
+"Forest, rho = 0",8,share_arm_Treated,0.6355118952265425
+"Forest, rho = 0",8,share_arm_Adjacent,0.5526315789473685
+"Forest, rho = 0",9,share_arm_Control,0.5201938610662359
+"Forest, rho = 0",9,share_arm_Treated,0.48233014288516535
+"Forest, rho = 0",9,share_arm_Adjacent,0.40211355499901075
+"Forest, rho = 0",10,share_arm_Control,0.5249343832020997
+"Forest, rho = 0",10,share_arm_Treated,0.5346837288199638
+"Forest, rho = 0",10,share_arm_Adjacent,0.6617973210359267
+"Forest, rho = 0",11,share_arm_Control,0.5315787539277127
+"Forest, rho = 0",11,share_arm_Treated,0.7234732743265524
+"Forest, rho = 0",11,share_arm_Adjacent,0.5171102661596958
+"Forest, rho = 0",12,share_arm_Control,0.5931297017713908
+"Forest, rho = 0",12,share_arm_Treated,0.42937316168886835
+"Forest, rho = 0",12,share_arm_Adjacent,0.43636363636363634
+"Forest, rho = 0",13,share_arm_Control,0.6686317630031742
+"Forest, rho = 0",13,share_arm_Treated,0.4887815407622479
+"Forest, rho = 0",13,share_arm_Adjacent,0.7378640776699029
+"Forest, rho = 0",14,share_arm_Control,0.6034604066371959
+"Forest, rho = 0",14,share_arm_Treated,0.7056672760511883
+"Forest, rho = 0",14,share_arm_Adjacent,0.6471580473497975
+"Forest, rho = 0",15,share_arm_Control,0.5482276576932875
+"Forest, rho = 0",15,share_arm_Treated,0.4306745508449156
+"Forest, rho = 0",15,share_arm_Adjacent,0.6738197424892703
+"Forest, rho = 0",16,share_arm_Control,0.6067415730337079
+"Forest, rho = 0",16,share_arm_Treated,0.5091219054624712
+"Forest, rho = 0",16,share_arm_Adjacent,0.5807670085607491
+"Forest, rho = 0",17,share_arm_Control,0.6618705035971223
+"Forest, rho = 0",17,share_arm_Treated,0.5383269693078776
+"Forest, rho = 0",17,share_arm_Adjacent,0.543843417419746
+"Forest, rho = 0",18,share_arm_Control,0.46207030457800996
+"Forest, rho = 0",18,share_arm_Treated,0.5326411605552775
+"Forest, rho = 0",18,share_arm_Adjacent,0.6534839924670434
+"Forest, rho = 0",19,share_arm_Control,0.6418836716017429
+"Forest, rho = 0",19,share_arm_Treated,0.47131233458110283
+"Forest, rho = 0",19,share_arm_Adjacent,0.418848167539267
+"Forest, rho = 0",20,share_arm_Control,0.4679345828534623
+"Forest, rho = 0",20,share_arm_Treated,0.6436781609195402
+"Forest, rho = 0",20,share_arm_Adjacent,0.6740076430955639
+"Forest, rho = 0",21,share_arm_Control,0.5379745516094602
+"Forest, rho = 0",21,share_arm_Treated,0.5214285714285715
+"Forest, rho = 0",21,share_arm_Adjacent,0.47340468580653056
+"Forest, rho = 0",22,share_arm_Control,0.651630011031598
+"Forest, rho = 0",22,share_arm_Treated,0.6193985380722481
+"Forest, rho = 0",22,share_arm_Adjacent,0.6157303370786517
+"Forest, rho = 0",23,share_arm_Control,0.578136584979688
+"Forest, rho = 0",23,share_arm_Treated,0.6226492271128804
+"Forest, rho = 0",23,share_arm_Adjacent,0.6230366492146597
+"Forest, rho = 0",24,share_arm_Control,0.6597399305055089
+"Forest, rho = 0",24,share_arm_Treated,0.5463919263729177
+"Forest, rho = 0",24,share_arm_Adjacent,0.5188679245283019
+"Forest, rho = 0",25,share_arm_Control,0.6552800368997237
+"Forest, rho = 0",25,share_arm_Treated,0.4930232558139535
+"Forest, rho = 0",25,share_arm_Adjacent,0.4243848315726195
+"Forest, rho = 0",26,share_arm_Control,0.45393427653647017
+"Forest, rho = 0",26,share_arm_Treated,0.553906351809277
+"Forest, rho = 0",26,share_arm_Adjacent,0.4765258215962441
+"Forest, rho = 0",27,share_arm_Control,0.6426383067587983
+"Forest, rho = 0",27,share_arm_Treated,0.6297135253883215
+"Forest, rho = 0",27,share_arm_Adjacent,0.39080459770114945
+"Forest, rho = 0",28,share_arm_Control,0.4221992537894489
+"Forest, rho = 0",28,share_arm_Treated,0.7239809291858764
+"Forest, rho = 0",28,share_arm_Adjacent,0.5295138888888888
+"Forest, rho = 0",29,share_arm_Control,0.6020882741738669
+"Forest, rho = 0",29,share_arm_Treated,0.6169580567897739
+"Forest, rho = 0",29,share_arm_Adjacent,0.48218029350104824
+"Forest, rho = 0",30,share_arm_Control,0.43646408839779005
+"Forest, rho = 0",30,share_arm_Treated,0.5396387802676916
+"Forest, rho = 0",30,share_arm_Adjacent,0.6523745560494729
+"Forest, rho = 0",31,share_arm_Control,0.652317880794702
+"Forest, rho = 0",31,share_arm_Treated,0.5054534656224486
+"Forest, rho = 0",31,share_arm_Adjacent,0.48056925092722824
+"Forest, rho = 0",32,share_arm_Control,0.5408163265306123
+"Forest, rho = 0",32,share_arm_Treated,0.7390548865514063
+"Forest, rho = 0",32,share_arm_Adjacent,0.42693032065018854
+"Forest, rho = 0",33,share_arm_Control,0.5919732441471572
+"Forest, rho = 0",33,share_arm_Treated,0.4906546296668182
+"Forest, rho = 0",33,share_arm_Adjacent,0.6225670352479574
+"Forest, rho = 0",34,share_arm_Control,0.6468401486988847
+"Forest, rho = 0",34,share_arm_Treated,0.49099599912534053
+"Forest, rho = 0",34,share_arm_Adjacent,0.4797764157044405
+"Forest, rho = 0",35,share_arm_Control,0.48214285714285715
+"Forest, rho = 0",35,share_arm_Treated,0.6233521994575504
+"Forest, rho = 0",35,share_arm_Adjacent,0.4832065367640169
+"Forest, rho = 0",36,share_arm_Control,0.652451703483047
+"Forest, rho = 0",36,share_arm_Treated,0.43010752688172044
+"Forest, rho = 0",36,share_arm_Adjacent,0.5185087320769347
+"Forest, rho = 0",37,share_arm_Control,0.6541452663235262
+"Forest, rho = 0",37,share_arm_Treated,0.48252814515203196
+"Forest, rho = 0",37,share_arm_Adjacent,0.391304347826087
+"Forest, rho = 0",38,share_arm_Control,0.7037422953104978
+"Forest, rho = 0",38,share_arm_Treated,0.43183849507844563
+"Forest, rho = 0",38,share_arm_Adjacent,0.5325301204819277
+"Forest, rho = 0",39,share_arm_Control,0.4664429530201342
+"Forest, rho = 0",39,share_arm_Treated,0.45744484427833776
+"Forest, rho = 0",39,share_arm_Adjacent,0.44147745410574823
+"Forest, rho = 0",40,share_arm_Control,0.45190839694656487
+"Forest, rho = 0",40,share_arm_Treated,0.43160899924311624
+"Forest, rho = 0",40,share_arm_Adjacent,0.5948774547172792
+"Forest, rho = 0",41,share_arm_Control,0.45333117954401286
+"Forest, rho = 0",41,share_arm_Treated,0.3917910447761194
+"Forest, rho = 0",41,share_arm_Adjacent,0.47648592342890767
+"Forest, rho = 0",42,share_arm_Control,0.6006731023779931
+"Forest, rho = 0",42,share_arm_Treated,0.48026315789473684
+"Forest, rho = 0",42,share_arm_Adjacent,0.5626197955508914
+"Forest, rho = 0",43,share_arm_Control,0.4610547186357414
+"Forest, rho = 0",43,share_arm_Treated,0.7302325581395349
+"Forest, rho = 0",43,share_arm_Adjacent,0.5238695499726783
+"Forest, rho = 0",44,share_arm_Control,0.45680405477396085
+"Forest, rho = 0",44,share_arm_Treated,0.4200578270156872
+"Forest, rho = 0",44,share_arm_Adjacent,0.45305514157973176
+"Forest, rho = 0",45,share_arm_Control,0.6184534752852691
+"Forest, rho = 0",45,share_arm_Treated,0.5168070919890045
+"Forest, rho = 0",45,share_arm_Adjacent,0.48329853862212946
+"Forest, rho = 0",46,share_arm_Control,0.5284680040213349
+"Forest, rho = 0",46,share_arm_Treated,0.4261501210653753
+"Forest, rho = 0",46,share_arm_Adjacent,0.6422386097281296
+"Forest, rho = 0",47,share_arm_Control,0.5275907385676355
+"Forest, rho = 0",47,share_arm_Treated,0.4490566037735849
+"Forest, rho = 0",47,share_arm_Adjacent,0.4815353600442556
+"Forest, rho = 0",48,share_arm_Control,0.5690492401834303
+"Forest, rho = 0",48,share_arm_Treated,0.5036138369767488
+"Forest, rho = 0",48,share_arm_Adjacent,0.43287937743190663
+"Forest, rho = 0",49,share_arm_Control,0.4775510204081633
+"Forest, rho = 0",49,share_arm_Treated,0.3989477655451161
+"Forest, rho = 0",49,share_arm_Adjacent,0.6369476625545039
+"Forest, rho = 0",50,share_arm_Control,0.47955939690940125
+"Forest, rho = 0",50,share_arm_Treated,0.43002752979670816
+"Forest, rho = 0",50,share_arm_Adjacent,0.41679160419790107
+"Forest, rho = 0",51,share_arm_Control,0.6419710581603773
+"Forest, rho = 0",51,share_arm_Treated,0.5084158785328081
+"Forest, rho = 0",51,share_arm_Adjacent,0.48120300751879697
+"Forest, rho = 0",52,share_arm_Control,0.5043859649122807
+"Forest, rho = 0",52,share_arm_Treated,0.6176813625777229
+"Forest, rho = 0",52,share_arm_Adjacent,0.4775356998841894
+"Forest, rho = 0",53,share_arm_Control,0.6072608635580508
+"Forest, rho = 0",53,share_arm_Treated,0.4868509190747945
+"Forest, rho = 0",53,share_arm_Adjacent,0.42962962962962964
+"Forest, rho = 0",54,share_arm_Control,0.5352798053527981
+"Forest, rho = 0",54,share_arm_Treated,0.3932586951387858
+"Forest, rho = 0",54,share_arm_Adjacent,0.5223826947624765
+"Forest, rho = 0",55,share_arm_Control,0.6390134529147982
+"Forest, rho = 0",55,share_arm_Treated,0.6260886715443214
+"Forest, rho = 0",55,share_arm_Adjacent,0.4989848195775254
+"Forest, rho = 0",56,share_arm_Control,0.6814516129032258
+"Forest, rho = 0",56,share_arm_Treated,0.6879251671905643
+"Forest, rho = 0",56,share_arm_Adjacent,0.41736417066049303
+"Forest, rho = 0",57,share_arm_Control,0.6519281925532626
+"Forest, rho = 0",57,share_arm_Treated,0.7284726562543467
+"Forest, rho = 0",57,share_arm_Adjacent,0.6340694006309149
+"Forest, rho = 0",58,share_arm_Control,0.4595554242033691
+"Forest, rho = 0",58,share_arm_Treated,0.6174879313769895
+"Forest, rho = 0",58,share_arm_Adjacent,0.6463157894736842
+"Forest, rho = 0",59,share_arm_Control,0.658926122956772
+"Forest, rho = 0",59,share_arm_Treated,0.7016927146130943
+"Forest, rho = 0",59,share_arm_Adjacent,0.6328828828828829
+"Forest, rho = 0",60,share_arm_Control,0.5342010600488716
+"Forest, rho = 0",60,share_arm_Treated,0.6151761517615176
+"Forest, rho = 0",60,share_arm_Adjacent,0.566591125658471
+"Forest, rho = 0",61,share_arm_Control,0.42838788610926204
+"Forest, rho = 0",61,share_arm_Treated,0.5067606826323522
+"Forest, rho = 0",61,share_arm_Adjacent,0.618595825426945
+"Forest, rho = 0",62,share_arm_Control,0.5313295890359622
+"Forest, rho = 0",62,share_arm_Treated,0.5061592701834188
+"Forest, rho = 0",62,share_arm_Adjacent,0.5700636942675159
+"Forest, rho = 0",63,share_arm_Control,0.6145833333333334
+"Forest, rho = 0",63,share_arm_Treated,0.4906479800910938
+"Forest, rho = 0",63,share_arm_Adjacent,0.4857240790230577
+"Forest, rho = 0",64,share_arm_Control,0.5252679248236908
+"Forest, rho = 0",64,share_arm_Treated,0.4175824175824176
+"Forest, rho = 0",64,share_arm_Adjacent,0.5391304651226778
+"Forest, rho = 0",65,share_arm_Control,0.581804081077228
+"Forest, rho = 0",65,share_arm_Treated,0.4250829679543621
+"Forest, rho = 0",65,share_arm_Adjacent,0.5037593984962406
+"Forest, rho = 0",66,share_arm_Control,0.36666666666666664
+"Forest, rho = 0",66,share_arm_Treated,0.7351657893208048
+"Forest, rho = 0",66,share_arm_Adjacent,0.6180367547937449
+"Forest, rho = 0",67,share_arm_Control,0.5104419901572652
+"Forest, rho = 0",67,share_arm_Treated,0.4873054594232905
+"Forest, rho = 0",67,share_arm_Adjacent,0.35340314136125656
+"Forest, rho = 0",68,share_arm_Control,0.6550174874372741
+"Forest, rho = 0",68,share_arm_Treated,0.4048089932328259
+"Forest, rho = 0",68,share_arm_Adjacent,0.4723926380368098
+"Forest, rho = 0",69,share_arm_Control,0.6102955338206058
+"Forest, rho = 0",69,share_arm_Treated,0.5668789808917197
+"Forest, rho = 0",69,share_arm_Adjacent,0.5348166741186895
+"Forest, rho = 0",70,share_arm_Control,0.47368421052631576
+"Forest, rho = 0",70,share_arm_Treated,0.49073544879137626
+"Forest, rho = 0",70,share_arm_Adjacent,0.6647719947713697
+"Forest, rho = 0",71,share_arm_Control,0.4851419795951473
+"Forest, rho = 0",71,share_arm_Treated,0.5470383275261324
+"Forest, rho = 0",71,share_arm_Adjacent,0.6445386217414879
+"Forest, rho = 0",72,share_arm_Control,0.4681438995352624
+"Forest, rho = 0",72,share_arm_Treated,0.5135869565217391
+"Forest, rho = 0",72,share_arm_Adjacent,0.5610071613221663
+"Forest, rho = 0",73,share_arm_Control,0.5365030434615647
+"Forest, rho = 0",73,share_arm_Treated,0.4926587152532204
+"Forest, rho = 0",73,share_arm_Adjacent,0.5130597014925373
+"Forest, rho = 0",74,share_arm_Control,0.36737208509060654
+"Forest, rho = 0",74,share_arm_Treated,0.6277237768697204
+"Forest, rho = 0",74,share_arm_Adjacent,0.65
+"Forest, rho = 0",75,share_arm_Control,0.5944449451637223
+"Forest, rho = 0",75,share_arm_Treated,0.5218279321415843
+"Forest, rho = 0",75,share_arm_Adjacent,0.6
+"Forest, rho = 0",76,share_arm_Control,0.4620253164556962
+"Forest, rho = 0",76,share_arm_Treated,0.41493761521765266
+"Forest, rho = 0",76,share_arm_Adjacent,0.5279132161670691
+"Forest, rho = 0",77,share_arm_Control,0.4434009637145103
+"Forest, rho = 0",77,share_arm_Treated,0.5032964542308369
+"Forest, rho = 0",77,share_arm_Adjacent,0.43478260869565216
+"Forest, rho = 0",78,share_arm_Control,0.45507268945151863
+"Forest, rho = 0",78,share_arm_Treated,0.48685111516367496
+"Forest, rho = 0",78,share_arm_Adjacent,0.5
+"Forest, rho = 0",79,share_arm_Control,0.588
+"Forest, rho = 0",79,share_arm_Treated,0.5033360955938407
+"Forest, rho = 0",79,share_arm_Adjacent,0.40157542506902966
+"Forest, rho = 0",80,share_arm_Control,0.5723905723905723
+"Forest, rho = 0",80,share_arm_Treated,0.4841648922718713
+"Forest, rho = 0",80,share_arm_Adjacent,0.5129475783789371
+"Forest, rho = 0",81,share_arm_Control,0.48576303917218994
+"Forest, rho = 0",81,share_arm_Treated,0.7351198123619075
+"Forest, rho = 0",81,share_arm_Adjacent,0.5964285714285714
+"Forest, rho = 0",82,share_arm_Control,0.5403225806451613
+"Forest, rho = 0",82,share_arm_Treated,0.5174325608423183
+"Forest, rho = 0",82,share_arm_Adjacent,0.46940867522027735
+"Forest, rho = 0",83,share_arm_Control,0.48263919173749475
+"Forest, rho = 0",83,share_arm_Treated,0.4973544973544973
+"Forest, rho = 0",83,share_arm_Adjacent,0.6228542714234105
+"Forest, rho = 0",84,share_arm_Control,0.6526919183854295
+"Forest, rho = 0",84,share_arm_Treated,0.4893893531488051
+"Forest, rho = 0",84,share_arm_Adjacent,0.5223880597014925
+"Forest, rho = 0",85,share_arm_Control,0.5198461549326299
+"Forest, rho = 0",85,share_arm_Treated,0.49670962419865516
+"Forest, rho = 0",85,share_arm_Adjacent,0.549407114624506
+"Forest, rho = 0",86,share_arm_Control,0.7062424009708
+"Forest, rho = 0",86,share_arm_Treated,0.4059062265185393
+"Forest, rho = 0",86,share_arm_Adjacent,0.41975308641975306
+"Forest, rho = 0",87,share_arm_Control,0.5289875451343283
+"Forest, rho = 0",87,share_arm_Treated,0.6204819277108434
+"Forest, rho = 0",87,share_arm_Adjacent,0.6465377879963687
+"Forest, rho = 0",88,share_arm_Control,0.48423585756511617
+"Forest, rho = 0",88,share_arm_Treated,0.4340649769222775
+"Forest, rho = 0",88,share_arm_Adjacent,0.6043956043956044
+"Forest, rho = 1",1,share_arm_Control,0.6071406487800354
+"Forest, rho = 1",1,share_arm_Treated,0.6194690265486725
+"Forest, rho = 1",1,share_arm_Adjacent,0.5942386191487999
+"Forest, rho = 1",2,share_arm_Control,0.5793607423259892
+"Forest, rho = 1",2,share_arm_Treated,0.5474417501589698
+"Forest, rho = 1",2,share_arm_Adjacent,0.5663716814159292
+"Forest, rho = 1",3,share_arm_Control,0.5467167098081096
+"Forest, rho = 1",3,share_arm_Treated,0.5364806866952789
+"Forest, rho = 1",3,share_arm_Adjacent,0.5590989961488947
+"Forest, rho = 1",4,share_arm_Control,0.4850546168728283
+"Forest, rho = 1",4,share_arm_Treated,0.48504273504273504
+"Forest, rho = 1",4,share_arm_Adjacent,0.48855033906893086
+"Forest, rho = 1",5,share_arm_Control,0.5786816583793821
+"Forest, rho = 1",5,share_arm_Treated,0.5467626662123627
+"Forest, rho = 1",5,share_arm_Adjacent,0.5622641509433962
+"Forest, rho = 1",6,share_arm_Control,0.6019540208085514
+"Forest, rho = 1",6,share_arm_Treated,0.5628688923730882
+"Forest, rho = 1",6,share_arm_Adjacent,0.5803108808290155
+"Forest, rho = 1",7,share_arm_Control,0.5875013214818705
+"Forest, rho = 1",7,share_arm_Treated,0.5397763808277399
+"Forest, rho = 1",7,share_arm_Adjacent,0.5658263305322129
+"Forest, rho = 1",8,share_arm_Control,0.5402492926065834
+"Forest, rho = 1",8,share_arm_Treated,0.5300132694937527
+"Forest, rho = 1",8,share_arm_Adjacent,0.5526315789473685
+"Forest, rho = 1",9,share_arm_Control,0.5201938610662359
+"Forest, rho = 1",9,share_arm_Treated,0.4906446988200352
+"Forest, rho = 1",9,share_arm_Adjacent,0.5110456850593521
+"Forest, rho = 1",10,share_arm_Control,0.5249343832020997
+"Forest, rho = 1",10,share_arm_Treated,0.4875026865059814
+"Forest, rho = 1",10,share_arm_Adjacent,0.5071597269753481
+"Forest, rho = 1",11,share_arm_Control,0.5252347143057584
+"Forest, rho = 1",11,share_arm_Treated,0.500064395453215
+"Forest, rho = 1",11,share_arm_Adjacent,0.5171102661596958
+"Forest, rho = 1",12,share_arm_Control,0.466119389447142
+"Forest, rho = 1",12,share_arm_Treated,0.4364085886485249
+"Forest, rho = 1",12,share_arm_Adjacent,0.43636363636363634
+"Forest, rho = 1",13,share_arm_Control,0.704924800372158
+"Forest, rho = 1",13,share_arm_Treated,0.7349806965476048
+"Forest, rho = 1",13,share_arm_Adjacent,0.7378640776699029
+"Forest, rho = 1",14,share_arm_Control,0.6629006843948659
+"Forest, rho = 1",14,share_arm_Treated,0.7056672760511883
+"Forest, rho = 1",14,share_arm_Adjacent,0.6471580473497975
+"Forest, rho = 1",15,share_arm_Control,0.706542721931536
+"Forest, rho = 1",15,share_arm_Treated,0.7365986181069828
+"Forest, rho = 1",15,share_arm_Adjacent,0.6738197424892703
+"Forest, rho = 1",16,share_arm_Control,0.6067415730337079
+"Forest, rho = 1",16,share_arm_Treated,0.6190699508023451
+"Forest, rho = 1",16,share_arm_Adjacent,0.5959183119925415
+"Forest, rho = 1",17,share_arm_Control,0.6618705035971223
+"Forest, rho = 1",17,share_arm_Treated,0.7046370952534446
+"Forest, rho = 1",17,share_arm_Adjacent,0.6504552855267928
+"Forest, rho = 1",18,share_arm_Control,0.6648992105373729
+"Forest, rho = 1",18,share_arm_Treated,0.7076658021936952
+"Forest, rho = 1",18,share_arm_Adjacent,0.6534839924670434
+"Forest, rho = 1",19,share_arm_Control,0.4414527334718061
+"Forest, rho = 1",19,share_arm_Treated,0.42115333576835745
+"Forest, rho = 1",19,share_arm_Adjacent,0.418848167539267
+"Forest, rho = 1",20,share_arm_Control,0.656602942290017
+"Forest, rho = 1",20,share_arm_Treated,0.6436781609195402
+"Forest, rho = 1",20,share_arm_Adjacent,0.6443943450949566
+"Forest, rho = 1",21,share_arm_Control,0.5443185912314145
+"Forest, rho = 1",21,share_arm_Treated,0.5214285714285715
+"Forest, rho = 1",21,share_arm_Adjacent,0.5417460713332666
+"Forest, rho = 1",22,share_arm_Control,0.6197212147002934
+"Forest, rho = 1",22,share_arm_Treated,0.6219399429195179
+"Forest, rho = 1",22,share_arm_Adjacent,0.6157303370786517
+"Forest, rho = 1",23,share_arm_Control,0.6548807000722303
+"Forest, rho = 1",23,share_arm_Treated,0.6279626297713196
+"Forest, rho = 1",23,share_arm_Adjacent,0.6230366492146597
+"Forest, rho = 1",24,share_arm_Control,0.5366425807550536
+"Forest, rho = 1",24,share_arm_Treated,0.4992108840589352
+"Forest, rho = 1",24,share_arm_Adjacent,0.5188679245283019
+"Forest, rho = 1",25,share_arm_Control,0.5150665689333708
+"Forest, rho = 1",25,share_arm_Treated,0.4930232558139535
+"Forest, rho = 1",25,share_arm_Adjacent,0.5125847721625045
+"Forest, rho = 1",26,share_arm_Control,0.47375534285054616
+"Forest, rho = 1",26,share_arm_Treated,0.4769129602549068
+"Forest, rho = 1",26,share_arm_Adjacent,0.4765258215962441
+"Forest, rho = 1",27,share_arm_Control,0.4210402077856301
+"Forest, rho = 1",27,share_arm_Treated,0.4168978159199905
+"Forest, rho = 1",27,share_arm_Adjacent,0.39080459770114945
+"Forest, rho = 1",28,share_arm_Control,0.5320864087870367
+"Forest, rho = 1",28,share_arm_Treated,0.5091963889841937
+"Forest, rho = 1",28,share_arm_Adjacent,0.5295138888888888
+"Forest, rho = 1",29,share_arm_Control,0.47852071228625
+"Forest, rho = 1",29,share_arm_Treated,0.48167832969061064
+"Forest, rho = 1",29,share_arm_Adjacent,0.48218029350104824
+"Forest, rho = 1",30,share_arm_Control,0.43646408839779005
+"Forest, rho = 1",30,share_arm_Treated,0.4323216965321504
+"Forest, rho = 1",30,share_arm_Adjacent,0.4062284783133094
+"Forest, rho = 1",31,share_arm_Control,0.652317880794702
+"Forest, rho = 1",31,share_arm_Treated,0.6357539867020499
+"Forest, rho = 1",31,share_arm_Adjacent,0.6429911367510414
+"Forest, rho = 1",32,share_arm_Control,0.5408163265306123
+"Forest, rho = 1",32,share_arm_Treated,0.5156460076780689
+"Forest, rho = 1",32,share_arm_Adjacent,0.5326918783845497
+"Forest, rho = 1",33,share_arm_Control,0.5919732441471572
+"Forest, rho = 1",33,share_arm_Treated,0.5442483034930267
+"Forest, rho = 1",33,share_arm_Adjacent,0.5702982531974996
+"Forest, rho = 1",34,share_arm_Control,0.6468401486988847
+"Forest, rho = 1",34,share_arm_Treated,0.619922078397974
+"Forest, rho = 1",34,share_arm_Adjacent,0.6149960978413141
+"Forest, rho = 1",35,share_arm_Control,0.48214285714285715
+"Forest, rho = 1",35,share_arm_Treated,0.4853004745472178
+"Forest, rho = 1",35,share_arm_Adjacent,0.4849133358885551
+"Forest, rho = 1",36,share_arm_Control,0.45981832768033754
+"Forest, rho = 1",36,share_arm_Treated,0.43010752688172044
+"Forest, rho = 1",36,share_arm_Adjacent,0.4300625745968319
+"Forest, rho = 1",37,share_arm_Control,0.3658297200926474
+"Forest, rho = 1",37,share_arm_Treated,0.403936772119078
+"Forest, rho = 1",37,share_arm_Adjacent,0.391304347826087
+"Forest, rho = 1",38,share_arm_Control,0.5419036710871049
+"Forest, rho = 1",38,share_arm_Treated,0.5190136512842619
+"Forest, rho = 1",38,share_arm_Adjacent,0.5325301204819277
+"Forest, rho = 1",39,share_arm_Control,0.4664429530201342
+"Forest, rho = 1",39,share_arm_Treated,0.4367321522215171
+"Forest, rho = 1",39,share_arm_Adjacent,0.44147745410574823
+"Forest, rho = 1",40,share_arm_Control,0.45190839694656487
+"Forest, rho = 1",40,share_arm_Treated,0.43160899924311624
+"Forest, rho = 1",40,share_arm_Adjacent,0.43014825042009347
+"Forest, rho = 1",41,share_arm_Control,0.3536839927496888
+"Forest, rho = 1",41,share_arm_Treated,0.3917910447761194
+"Forest, rho = 1",41,share_arm_Adjacent,0.3791586204831284
+"Forest, rho = 1",42,share_arm_Control,0.4771055404903762
+"Forest, rho = 1",42,share_arm_Treated,0.48026315789473684
+"Forest, rho = 1",42,share_arm_Adjacent,0.48076512170517444
+"Forest, rho = 1",43,share_arm_Control,0.7001766619640881
+"Forest, rho = 1",43,share_arm_Treated,0.7302325581395349
+"Forest, rho = 1",43,share_arm_Adjacent,0.6674536825218225
+"Forest, rho = 1",44,share_arm_Control,0.4571299584179403
+"Forest, rho = 1",44,share_arm_Treated,0.4478059460321644
+"Forest, rho = 1",44,share_arm_Adjacent,0.45305514157973176
+"Forest, rho = 1",45,share_arm_Control,0.4798028164260269
+"Forest, rho = 1",45,share_arm_Treated,0.47979093459593364
+"Forest, rho = 1",45,share_arm_Adjacent,0.48329853862212946
+"Forest, rho = 1",46,share_arm_Control,0.44644951876882394
+"Forest, rho = 1",46,share_arm_Treated,0.4261501210653753
+"Forest, rho = 1",46,share_arm_Adjacent,0.42384495283628487
+"Forest, rho = 1",47,share_arm_Control,0.4583806161593608
+"Forest, rho = 1",47,share_arm_Treated,0.4490566037735849
+"Forest, rho = 1",47,share_arm_Adjacent,0.4353098276106528
+"Forest, rho = 1",48,share_arm_Control,0.4578448763462926
+"Forest, rho = 1",48,share_arm_Treated,0.4281340755476755
+"Forest, rho = 1",48,share_arm_Adjacent,0.43287937743190663
+"Forest, rho = 1",49,share_arm_Control,0.4775510204081633
+"Forest, rho = 1",49,share_arm_Treated,0.47753913857807
+"Forest, rho = 1",49,share_arm_Adjacent,0.4665314103491
+"Forest, rho = 1",50,share_arm_Control,0.44561180070945483
+"Forest, rho = 1",50,share_arm_Treated,0.4269564736916198
+"Forest, rho = 1",50,share_arm_Adjacent,0.41679160419790107
+"Forest, rho = 1",51,share_arm_Control,0.5017575901940243
+"Forest, rho = 1",51,share_arm_Treated,0.47971427707460707
+"Forest, rho = 1",51,share_arm_Adjacent,0.48120300751879697
+"Forest, rho = 1",52,share_arm_Control,0.5043859649122807
+"Forest, rho = 1",52,share_arm_Treated,0.48234265179286345
+"Forest, rho = 1",52,share_arm_Adjacent,0.48383138223705335
+"Forest, rho = 1",53,share_arm_Control,0.45138977615610104
+"Forest, rho = 1",53,share_arm_Treated,0.4310903784526524
+"Forest, rho = 1",53,share_arm_Adjacent,0.42962962962962964
+"Forest, rho = 1",54,share_arm_Control,0.5352798053527981
+"Forest, rho = 1",54,share_arm_Treated,0.5250437822399674
+"Forest, rho = 1",54,share_arm_Adjacent,0.5392747460446864
+"Forest, rho = 1",55,share_arm_Control,0.6390134529147982
+"Forest, rho = 1",55,share_arm_Treated,0.6260886715443214
+"Forest, rho = 1",55,share_arm_Adjacent,0.6247937737146257
+"Forest, rho = 1",56,share_arm_Control,0.6814516129032258
+"Forest, rho = 1",56,share_arm_Treated,0.7115075090786726
+"Forest, rho = 1",56,share_arm_Adjacent,0.7143908902009707
+"Forest, rho = 1",57,share_arm_Control,0.6482890798310873
+"Forest, rho = 1",57,share_arm_Treated,0.6353642984606105
+"Forest, rho = 1",57,share_arm_Adjacent,0.6340694006309149
+"Forest, rho = 1",58,share_arm_Control,0.6620584265187526
+"Forest, rho = 1",58,share_arm_Treated,0.7048250181750749
+"Forest, rho = 1",58,share_arm_Adjacent,0.6463157894736842
+"Forest, rho = 1",59,share_arm_Control,0.6450914800779433
+"Forest, rho = 1",59,share_arm_Treated,0.6321666987074664
+"Forest, rho = 1",59,share_arm_Adjacent,0.6328828828828829
+"Forest, rho = 1",60,share_arm_Control,0.6129574235422931
+"Forest, rho = 1",60,share_arm_Treated,0.6151761517615176
+"Forest, rho = 1",60,share_arm_Adjacent,0.6089665459206514
+"Forest, rho = 1",61,share_arm_Control,0.648940200931576
+"Forest, rho = 1",61,share_arm_Treated,0.6220221306306652
+"Forest, rho = 1",61,share_arm_Adjacent,0.618595825426945
+"Forest, rho = 1",62,share_arm_Control,0.5994475132612327
+"Forest, rho = 1",62,share_arm_Treated,0.5603623848257695
+"Forest, rho = 1",62,share_arm_Adjacent,0.5700636942675159
+"Forest, rho = 1",63,share_arm_Control,0.6145833333333334
+"Forest, rho = 1",63,share_arm_Treated,0.6168020615525579
+"Forest, rho = 1",63,share_arm_Adjacent,0.5960924213045794
+"Forest, rho = 1",64,share_arm_Control,0.42172480944805724
+"Forest, rho = 1",64,share_arm_Treated,0.4175824175824176
+"Forest, rho = 1",64,share_arm_Adjacent,0.406961274117991
+"Forest, rho = 1",65,share_arm_Control,0.5243297948052333
+"Forest, rho = 1",65,share_arm_Treated,0.486898098109115
+"Forest, rho = 1",65,share_arm_Adjacent,0.5037593984962406
+"Forest, rho = 1",66,share_arm_Control,0.36666666666666664
+"Forest, rho = 1",66,share_arm_Treated,0.40477371869309725
+"Forest, rho = 1",66,share_arm_Adjacent,0.36418996111111307
+"Forest, rho = 1",67,share_arm_Control,0.3558798469168101
+"Forest, rho = 1",67,share_arm_Treated,0.39398689894324074
+"Forest, rho = 1",67,share_arm_Adjacent,0.35340314136125656
+"Forest, rho = 1",68,share_arm_Control,0.4834122480958731
+"Forest, rho = 1",68,share_arm_Treated,0.4834003662657798
+"Forest, rho = 1",68,share_arm_Adjacent,0.4723926380368098
+"Forest, rho = 1",69,share_arm_Control,0.6059641093271829
+"Forest, rho = 1",69,share_arm_Treated,0.5668789808917197
+"Forest, rho = 1",69,share_arm_Adjacent,0.5765802903334661
+"Forest, rho = 1",70,share_arm_Control,0.47368421052631576
+"Forest, rho = 1",70,share_arm_Treated,0.46436019814053986
+"Forest, rho = 1",70,share_arm_Adjacent,0.4696093936881072
+"Forest, rho = 1",71,share_arm_Control,0.5789573196931518
+"Forest, rho = 1",71,share_arm_Treated,0.5470383275261324
+"Forest, rho = 1",71,share_arm_Adjacent,0.5659682587830918
+"Forest, rho = 1",72,share_arm_Control,0.5387572753742825
+"Forest, rho = 1",72,share_arm_Treated,0.5135869565217391
+"Forest, rho = 1",72,share_arm_Adjacent,0.5265084002878802
+"Forest, rho = 1",73,share_arm_Control,0.5222078774994211
+"Forest, rho = 1",73,share_arm_Treated,0.4926587152532204
+"Forest, rho = 1",73,share_arm_Adjacent,0.5130597014925373
+"Forest, rho = 1",74,share_arm_Control,0.6593267440436607
+"Forest, rho = 1",74,share_arm_Treated,0.6427628499510085
+"Forest, rho = 1",74,share_arm_Adjacent,0.65
+"Forest, rho = 1",75,share_arm_Control,0.6108232610411664
+"Forest, rho = 1",75,share_arm_Treated,0.6231516388098035
+"Forest, rho = 1",75,share_arm_Adjacent,0.6
+"Forest, rho = 1",76,share_arm_Control,0.4620253164556962
+"Forest, rho = 1",76,share_arm_Treated,0.4433699894378612
+"Forest, rho = 1",76,share_arm_Adjacent,0.43320511994414246
+"Forest, rho = 1",77,share_arm_Control,0.4578533972443602
+"Forest, rho = 1",77,share_arm_Treated,0.4485293848585843
+"Forest, rho = 1",77,share_arm_Adjacent,0.43478260869565216
+"Forest, rho = 1",78,share_arm_Control,0.5024817967708662
+"Forest, rho = 1",78,share_arm_Treated,0.480438483651449
+"Forest, rho = 1",78,share_arm_Adjacent,0.5
+"Forest, rho = 1",79,share_arm_Control,0.588
+"Forest, rho = 1",79,share_arm_Treated,0.5489148715645368
+"Forest, rho = 1",79,share_arm_Adjacent,0.566356860020464
+"Forest, rho = 1",80,share_arm_Control,0.5723905723905723
+"Forest, rho = 1",80,share_arm_Treated,0.5404715802235529
+"Forest, rho = 1",80,share_arm_Adjacent,0.5559730649545864
+"Forest, rho = 1",81,share_arm_Control,0.6093306010598069
+"Forest, rho = 1",81,share_arm_Treated,0.621658978828444
+"Forest, rho = 1",81,share_arm_Adjacent,0.5964285714285714
+"Forest, rho = 1",82,share_arm_Control,0.5403225806451613
+"Forest, rho = 1",82,share_arm_Treated,0.5174325608423183
+"Forest, rho = 1",82,share_arm_Adjacent,0.5309490300399841
+"Forest, rho = 1",83,share_arm_Control,0.5347861940506157
+"Forest, rho = 1",83,share_arm_Treated,0.4973544973544973
+"Forest, rho = 1",83,share_arm_Adjacent,0.514215797741623
+"Forest, rho = 1",84,share_arm_Control,0.5346369347878949
+"Forest, rho = 1",84,share_arm_Treated,0.5094666159353515
+"Forest, rho = 1",84,share_arm_Adjacent,0.5223880597014925
+"Forest, rho = 1",85,share_arm_Control,0.5454121739326176
+"Forest, rho = 1",85,share_arm_Treated,0.535176150819787
+"Forest, rho = 1",85,share_arm_Adjacent,0.549407114624506
+"Forest, rho = 1",86,share_arm_Control,0.4345166217498193
+"Forest, rho = 1",86,share_arm_Treated,0.43037422988417967
+"Forest, rho = 1",86,share_arm_Adjacent,0.41975308641975306
+"Forest, rho = 1",87,share_arm_Control,0.6473999980117542
+"Forest, rho = 1",87,share_arm_Treated,0.6204819277108434
+"Forest, rho = 1",87,share_arm_Adjacent,0.6170556225071232
+"Forest, rho = 1",88,share_arm_Control,0.6228865164243583
+"Forest, rho = 1",88,share_arm_Treated,0.6251052446435829
+"Forest, rho = 1",88,share_arm_Adjacent,0.6043956043956044
+"Ex ante, effect = 0, slope = 0",1,share_arm_Control,0.6696952888857621
+"Ex ante, effect = 0, slope = 0",1,share_arm_Treated,0.6696952888857621
+"Ex ante, effect = 0, slope = 0",1,share_arm_Adjacent,0.6696952888857621
+"Ex ante, effect = 0, slope = 0",2,share_arm_Control,0.5161728296726172
+"Ex ante, effect = 0, slope = 0",2,share_arm_Treated,0.5161728296726172
+"Ex ante, effect = 0, slope = 0",2,share_arm_Adjacent,0.5161728296726172
+"Ex ante, effect = 0, slope = 0",3,share_arm_Control,0.49718494880435893
+"Ex ante, effect = 0, slope = 0",3,share_arm_Treated,0.49718494880435893
+"Ex ante, effect = 0, slope = 0",3,share_arm_Adjacent,0.49718494880435893
+"Ex ante, effect = 0, slope = 0",4,share_arm_Control,0.6475518936499675
+"Ex ante, effect = 0, slope = 0",4,share_arm_Treated,0.6475518936499675
+"Ex ante, effect = 0, slope = 0",4,share_arm_Adjacent,0.6475518936499675
+"Ex ante, effect = 0, slope = 0",5,share_arm_Control,0.6378730107202757
+"Ex ante, effect = 0, slope = 0",5,share_arm_Treated,0.6378730107202757
+"Ex ante, effect = 0, slope = 0",5,share_arm_Adjacent,0.6378730107202757
+"Ex ante, effect = 0, slope = 0",6,share_arm_Control,0.5475539577031457
+"Ex ante, effect = 0, slope = 0",6,share_arm_Treated,0.5475539577031457
+"Ex ante, effect = 0, slope = 0",6,share_arm_Adjacent,0.5475539577031457
+"Ex ante, effect = 0, slope = 0",7,share_arm_Control,0.6541461418064601
+"Ex ante, effect = 0, slope = 0",7,share_arm_Treated,0.6541461418064601
+"Ex ante, effect = 0, slope = 0",7,share_arm_Adjacent,0.6541461418064601
+"Ex ante, effect = 0, slope = 0",8,share_arm_Control,0.5165745962530259
+"Ex ante, effect = 0, slope = 0",8,share_arm_Treated,0.5165745962530259
+"Ex ante, effect = 0, slope = 0",8,share_arm_Adjacent,0.5165745962530259
+"Ex ante, effect = 0, slope = 0",9,share_arm_Control,0.5201938610662359
+"Ex ante, effect = 0, slope = 0",9,share_arm_Treated,0.5201938610662359
+"Ex ante, effect = 0, slope = 0",9,share_arm_Adjacent,0.5201938610662359
+"Ex ante, effect = 0, slope = 0",10,share_arm_Control,0.5249343832020997
+"Ex ante, effect = 0, slope = 0",10,share_arm_Treated,0.5249343832020997
+"Ex ante, effect = 0, slope = 0",10,share_arm_Adjacent,0.5249343832020997
+"Ex ante, effect = 0, slope = 0",11,share_arm_Control,0.5069558665327241
+"Ex ante, effect = 0, slope = 0",11,share_arm_Treated,0.5069558665327241
+"Ex ante, effect = 0, slope = 0",11,share_arm_Adjacent,0.5069558665327241
+"Ex ante, effect = 0, slope = 0",12,share_arm_Control,0.6172425099472482
+"Ex ante, effect = 0, slope = 0",12,share_arm_Treated,0.6172425099472482
+"Ex ante, effect = 0, slope = 0",12,share_arm_Adjacent,0.6172425099472482
+"Ex ante, effect = 0, slope = 0",13,share_arm_Control,0.39744179236615224
+"Ex ante, effect = 0, slope = 0",13,share_arm_Treated,0.39744179236615224
+"Ex ante, effect = 0, slope = 0",13,share_arm_Adjacent,0.39744179236615224
+"Ex ante, effect = 0, slope = 0",14,share_arm_Control,0.630275573112522
+"Ex ante, effect = 0, slope = 0",14,share_arm_Treated,0.630275573112522
+"Ex ante, effect = 0, slope = 0",14,share_arm_Adjacent,0.630275573112522
+"Ex ante, effect = 0, slope = 0",15,share_arm_Control,0.358893567441707
+"Ex ante, effect = 0, slope = 0",15,share_arm_Treated,0.358893567441707
+"Ex ante, effect = 0, slope = 0",15,share_arm_Adjacent,0.358893567441707
+"Ex ante, effect = 0, slope = 0",16,share_arm_Control,0.6067415730337079
+"Ex ante, effect = 0, slope = 0",16,share_arm_Treated,0.6067415730337079
+"Ex ante, effect = 0, slope = 0",16,share_arm_Adjacent,0.6067415730337079
+"Ex ante, effect = 0, slope = 0",17,share_arm_Control,0.6618705035971223
+"Ex ante, effect = 0, slope = 0",17,share_arm_Treated,0.6618705035971223
+"Ex ante, effect = 0, slope = 0",17,share_arm_Adjacent,0.6618705035971223
+"Ex ante, effect = 0, slope = 0",18,share_arm_Control,0.5216665079029159
+"Ex ante, effect = 0, slope = 0",18,share_arm_Treated,0.5216665079029159
+"Ex ante, effect = 0, slope = 0",18,share_arm_Adjacent,0.5216665079029159
+"Ex ante, effect = 0, slope = 0",19,share_arm_Control,0.4319760159419793
+"Ex ante, effect = 0, slope = 0",19,share_arm_Treated,0.4319760159419793
+"Ex ante, effect = 0, slope = 0",19,share_arm_Adjacent,0.4319760159419793
+"Ex ante, effect = 0, slope = 0",20,share_arm_Control,0.614396223467339
+"Ex ante, effect = 0, slope = 0",20,share_arm_Treated,0.614396223467339
+"Ex ante, effect = 0, slope = 0",20,share_arm_Adjacent,0.614396223467339
+"Ex ante, effect = 0, slope = 0",21,share_arm_Control,0.6097074049211191
+"Ex ante, effect = 0, slope = 0",21,share_arm_Treated,0.6097074049211191
+"Ex ante, effect = 0, slope = 0",21,share_arm_Adjacent,0.6097074049211191
+"Ex ante, effect = 0, slope = 0",22,share_arm_Control,0.46230376626646924
+"Ex ante, effect = 0, slope = 0",22,share_arm_Treated,0.46230376626646924
+"Ex ante, effect = 0, slope = 0",22,share_arm_Adjacent,0.46230376626646924
+"Ex ante, effect = 0, slope = 0",23,share_arm_Control,0.446221769436876
+"Ex ante, effect = 0, slope = 0",23,share_arm_Treated,0.446221769436876
+"Ex ante, effect = 0, slope = 0",23,share_arm_Adjacent,0.446221769436876
+"Ex ante, effect = 0, slope = 0",24,share_arm_Control,0.5511799932468364
+"Ex ante, effect = 0, slope = 0",24,share_arm_Treated,0.5511799932468364
+"Ex ante, effect = 0, slope = 0",24,share_arm_Adjacent,0.5511799932468364
+"Ex ante, effect = 0, slope = 0",25,share_arm_Control,0.5662815559524899
+"Ex ante, effect = 0, slope = 0",25,share_arm_Treated,0.5662815559524899
+"Ex ante, effect = 0, slope = 0",25,share_arm_Adjacent,0.5662815559524899
+"Ex ante, effect = 0, slope = 0",26,share_arm_Control,0.5861920748846039
+"Ex ante, effect = 0, slope = 0",26,share_arm_Treated,0.5861920748846039
+"Ex ante, effect = 0, slope = 0",26,share_arm_Adjacent,0.5861920748846039
+"Ex ante, effect = 0, slope = 0",27,share_arm_Control,0.66265255196005
+"Ex ante, effect = 0, slope = 0",27,share_arm_Treated,0.66265255196005
+"Ex ante, effect = 0, slope = 0",27,share_arm_Adjacent,0.66265255196005
+"Ex ante, effect = 0, slope = 0",28,share_arm_Control,0.5191230863326681
+"Ex ante, effect = 0, slope = 0",28,share_arm_Treated,0.5191230863326681
+"Ex ante, effect = 0, slope = 0",28,share_arm_Adjacent,0.5191230863326681
+"Ex ante, effect = 0, slope = 0",29,share_arm_Control,0.5458463074956963
+"Ex ante, effect = 0, slope = 0",29,share_arm_Treated,0.5458463074956963
+"Ex ante, effect = 0, slope = 0",29,share_arm_Adjacent,0.5458463074956963
+"Ex ante, effect = 0, slope = 0",30,share_arm_Control,0.43646408839779005
+"Ex ante, effect = 0, slope = 0",30,share_arm_Treated,0.43646408839779005
+"Ex ante, effect = 0, slope = 0",30,share_arm_Adjacent,0.43646408839779005
+"Ex ante, effect = 0, slope = 0",31,share_arm_Control,0.652317880794702
+"Ex ante, effect = 0, slope = 0",31,share_arm_Treated,0.652317880794702
+"Ex ante, effect = 0, slope = 0",31,share_arm_Adjacent,0.652317880794702
+"Ex ante, effect = 0, slope = 0",32,share_arm_Control,0.5408163265306123
+"Ex ante, effect = 0, slope = 0",32,share_arm_Treated,0.5408163265306123
+"Ex ante, effect = 0, slope = 0",32,share_arm_Adjacent,0.5408163265306123
+"Ex ante, effect = 0, slope = 0",33,share_arm_Control,0.5919732441471572
+"Ex ante, effect = 0, slope = 0",33,share_arm_Treated,0.5919732441471572
+"Ex ante, effect = 0, slope = 0",33,share_arm_Adjacent,0.5919732441471572
+"Ex ante, effect = 0, slope = 0",34,share_arm_Control,0.6468401486988847
+"Ex ante, effect = 0, slope = 0",34,share_arm_Treated,0.6468401486988847
+"Ex ante, effect = 0, slope = 0",34,share_arm_Adjacent,0.6468401486988847
+"Ex ante, effect = 0, slope = 0",35,share_arm_Control,0.48214285714285715
+"Ex ante, effect = 0, slope = 0",35,share_arm_Treated,0.48214285714285715
+"Ex ante, effect = 0, slope = 0",35,share_arm_Adjacent,0.48214285714285715
+"Ex ante, effect = 0, slope = 0",36,share_arm_Control,0.4265183532869332
+"Ex ante, effect = 0, slope = 0",36,share_arm_Treated,0.4265183532869332
+"Ex ante, effect = 0, slope = 0",36,share_arm_Adjacent,0.4265183532869332
+"Ex ante, effect = 0, slope = 0",37,share_arm_Control,0.34500131224679054
+"Ex ante, effect = 0, slope = 0",37,share_arm_Treated,0.34500131224679054
+"Ex ante, effect = 0, slope = 0",37,share_arm_Adjacent,0.34500131224679054
+"Ex ante, effect = 0, slope = 0",38,share_arm_Control,0.5793274385904766
+"Ex ante, effect = 0, slope = 0",38,share_arm_Treated,0.5793274385904766
+"Ex ante, effect = 0, slope = 0",38,share_arm_Adjacent,0.5793274385904766
+"Ex ante, effect = 0, slope = 0",39,share_arm_Control,0.4664429530201342
+"Ex ante, effect = 0, slope = 0",39,share_arm_Treated,0.4664429530201342
+"Ex ante, effect = 0, slope = 0",39,share_arm_Adjacent,0.4664429530201342
+"Ex ante, effect = 0, slope = 0",40,share_arm_Control,0.45190839694656487
+"Ex ante, effect = 0, slope = 0",40,share_arm_Treated,0.45190839694656487
+"Ex ante, effect = 0, slope = 0",40,share_arm_Adjacent,0.45190839694656487
+"Ex ante, effect = 0, slope = 0",41,share_arm_Control,0.4583420944187834
+"Ex ante, effect = 0, slope = 0",41,share_arm_Treated,0.4583420944187834
+"Ex ante, effect = 0, slope = 0",41,share_arm_Adjacent,0.4583420944187834
+"Ex ante, effect = 0, slope = 0",42,share_arm_Control,0.5422369525990215
+"Ex ante, effect = 0, slope = 0",42,share_arm_Treated,0.5422369525990215
+"Ex ante, effect = 0, slope = 0",42,share_arm_Adjacent,0.5422369525990215
+"Ex ante, effect = 0, slope = 0",43,share_arm_Control,0.6193782430163852
+"Ex ante, effect = 0, slope = 0",43,share_arm_Treated,0.6193782430163852
+"Ex ante, effect = 0, slope = 0",43,share_arm_Adjacent,0.6193782430163852
+"Ex ante, effect = 0, slope = 0",44,share_arm_Control,0.4041410889101361
+"Ex ante, effect = 0, slope = 0",44,share_arm_Treated,0.4041410889101361
+"Ex ante, effect = 0, slope = 0",44,share_arm_Adjacent,0.4041410889101361
+"Ex ante, effect = 0, slope = 0",45,share_arm_Control,0.4269054853448452
+"Ex ante, effect = 0, slope = 0",45,share_arm_Treated,0.4269054853448452
+"Ex ante, effect = 0, slope = 0",45,share_arm_Adjacent,0.4269054853448452
+"Ex ante, effect = 0, slope = 0",46,share_arm_Control,0.5569145375498481
+"Ex ante, effect = 0, slope = 0",46,share_arm_Treated,0.5569145375498481
+"Ex ante, effect = 0, slope = 0",46,share_arm_Adjacent,0.5569145375498481
+"Ex ante, effect = 0, slope = 0",47,share_arm_Control,0.5065517177200323
+"Ex ante, effect = 0, slope = 0",47,share_arm_Treated,0.5065517177200323
+"Ex ante, effect = 0, slope = 0",47,share_arm_Adjacent,0.5065517177200323
+"Ex ante, effect = 0, slope = 0",48,share_arm_Control,0.34360415946224765
+"Ex ante, effect = 0, slope = 0",48,share_arm_Treated,0.34360415946224765
+"Ex ante, effect = 0, slope = 0",48,share_arm_Adjacent,0.34360415946224765
+"Ex ante, effect = 0, slope = 0",49,share_arm_Control,0.4775510204081633
+"Ex ante, effect = 0, slope = 0",49,share_arm_Treated,0.4775510204081633
+"Ex ante, effect = 0, slope = 0",49,share_arm_Adjacent,0.4775510204081633
+"Ex ante, effect = 0, slope = 0",50,share_arm_Control,0.46848265977557774
+"Ex ante, effect = 0, slope = 0",50,share_arm_Treated,0.46848265977557774
+"Ex ante, effect = 0, slope = 0",50,share_arm_Adjacent,0.46848265977557774
+"Ex ante, effect = 0, slope = 0",51,share_arm_Control,0.31968402586928124
+"Ex ante, effect = 0, slope = 0",51,share_arm_Treated,0.31968402586928124
+"Ex ante, effect = 0, slope = 0",51,share_arm_Adjacent,0.31968402586928124
+"Ex ante, effect = 0, slope = 0",52,share_arm_Control,0.5043859649122807
+"Ex ante, effect = 0, slope = 0",52,share_arm_Treated,0.5043859649122807
+"Ex ante, effect = 0, slope = 0",52,share_arm_Adjacent,0.5043859649122807
+"Ex ante, effect = 0, slope = 0",53,share_arm_Control,0.5112843666812262
+"Ex ante, effect = 0, slope = 0",53,share_arm_Treated,0.5112843666812262
+"Ex ante, effect = 0, slope = 0",53,share_arm_Adjacent,0.5112843666812262
+"Ex ante, effect = 0, slope = 0",54,share_arm_Control,0.5352798053527981
+"Ex ante, effect = 0, slope = 0",54,share_arm_Treated,0.5352798053527981
+"Ex ante, effect = 0, slope = 0",54,share_arm_Adjacent,0.5352798053527981
+"Ex ante, effect = 0, slope = 0",55,share_arm_Control,0.6390134529147982
+"Ex ante, effect = 0, slope = 0",55,share_arm_Treated,0.6390134529147982
+"Ex ante, effect = 0, slope = 0",55,share_arm_Adjacent,0.6390134529147982
+"Ex ante, effect = 0, slope = 0",56,share_arm_Control,0.6814516129032258
+"Ex ante, effect = 0, slope = 0",56,share_arm_Treated,0.6814516129032258
+"Ex ante, effect = 0, slope = 0",56,share_arm_Adjacent,0.6814516129032258
+"Ex ante, effect = 0, slope = 0",57,share_arm_Control,0.6962086102015687
+"Ex ante, effect = 0, slope = 0",57,share_arm_Treated,0.6962086102015687
+"Ex ante, effect = 0, slope = 0",57,share_arm_Adjacent,0.6962086102015687
+"Ex ante, effect = 0, slope = 0",58,share_arm_Control,0.43107241742524344
+"Ex ante, effect = 0, slope = 0",58,share_arm_Treated,0.43107241742524344
+"Ex ante, effect = 0, slope = 0",58,share_arm_Adjacent,0.43107241742524344
+"Ex ante, effect = 0, slope = 0",59,share_arm_Control,0.5411865196697059
+"Ex ante, effect = 0, slope = 0",59,share_arm_Treated,0.5411865196697059
+"Ex ante, effect = 0, slope = 0",59,share_arm_Adjacent,0.5411865196697059
+"Ex ante, effect = 0, slope = 0",60,share_arm_Control,0.5831606149604739
+"Ex ante, effect = 0, slope = 0",60,share_arm_Treated,0.5831606149604739
+"Ex ante, effect = 0, slope = 0",60,share_arm_Adjacent,0.5831606149604739
+"Ex ante, effect = 0, slope = 0",61,share_arm_Control,0.39324448096720493
+"Ex ante, effect = 0, slope = 0",61,share_arm_Treated,0.39324448096720493
+"Ex ante, effect = 0, slope = 0",61,share_arm_Adjacent,0.39324448096720493
+"Ex ante, effect = 0, slope = 0",62,share_arm_Control,0.610029313677848
+"Ex ante, effect = 0, slope = 0",62,share_arm_Treated,0.610029313677848
+"Ex ante, effect = 0, slope = 0",62,share_arm_Adjacent,0.610029313677848
+"Ex ante, effect = 0, slope = 0",63,share_arm_Control,0.6145833333333334
+"Ex ante, effect = 0, slope = 0",63,share_arm_Treated,0.6145833333333334
+"Ex ante, effect = 0, slope = 0",63,share_arm_Adjacent,0.6145833333333334
+"Ex ante, effect = 0, slope = 0",64,share_arm_Control,0.4283296586095045
+"Ex ante, effect = 0, slope = 0",64,share_arm_Treated,0.4283296586095045
+"Ex ante, effect = 0, slope = 0",64,share_arm_Adjacent,0.4283296586095045
+"Ex ante, effect = 0, slope = 0",65,share_arm_Control,0.6246838480275102
+"Ex ante, effect = 0, slope = 0",65,share_arm_Treated,0.6246838480275102
+"Ex ante, effect = 0, slope = 0",65,share_arm_Adjacent,0.6246838480275102
+"Ex ante, effect = 0, slope = 0",66,share_arm_Control,0.36666666666666664
+"Ex ante, effect = 0, slope = 0",66,share_arm_Treated,0.36666666666666664
+"Ex ante, effect = 0, slope = 0",66,share_arm_Adjacent,0.36666666666666664
+"Ex ante, effect = 0, slope = 0",67,share_arm_Control,0.5104211189510054
+"Ex ante, effect = 0, slope = 0",67,share_arm_Treated,0.5104211189510054
+"Ex ante, effect = 0, slope = 0",67,share_arm_Adjacent,0.5104211189510054
+"Ex ante, effect = 0, slope = 0",68,share_arm_Control,0.6443913142563235
+"Ex ante, effect = 0, slope = 0",68,share_arm_Treated,0.6443913142563235
+"Ex ante, effect = 0, slope = 0",68,share_arm_Adjacent,0.6443913142563235
+"Ex ante, effect = 0, slope = 0",69,share_arm_Control,0.46681284048039
+"Ex ante, effect = 0, slope = 0",69,share_arm_Treated,0.46681284048039
+"Ex ante, effect = 0, slope = 0",69,share_arm_Adjacent,0.46681284048039
+"Ex ante, effect = 0, slope = 0",70,share_arm_Control,0.47368421052631576
+"Ex ante, effect = 0, slope = 0",70,share_arm_Treated,0.47368421052631576
+"Ex ante, effect = 0, slope = 0",70,share_arm_Adjacent,0.47368421052631576
+"Ex ante, effect = 0, slope = 0",71,share_arm_Control,0.6742711424020713
+"Ex ante, effect = 0, slope = 0",71,share_arm_Treated,0.6742711424020713
+"Ex ante, effect = 0, slope = 0",71,share_arm_Adjacent,0.6742711424020713
+"Ex ante, effect = 0, slope = 0",72,share_arm_Control,0.5879433284019133
+"Ex ante, effect = 0, slope = 0",72,share_arm_Treated,0.5879433284019133
+"Ex ante, effect = 0, slope = 0",72,share_arm_Adjacent,0.5879433284019133
+"Ex ante, effect = 0, slope = 0",73,share_arm_Control,0.4976533042870252
+"Ex ante, effect = 0, slope = 0",73,share_arm_Treated,0.4976533042870252
+"Ex ante, effect = 0, slope = 0",73,share_arm_Adjacent,0.4976533042870252
+"Ex ante, effect = 0, slope = 0",74,share_arm_Control,0.7297195362829596
+"Ex ante, effect = 0, slope = 0",74,share_arm_Treated,0.7297195362829596
+"Ex ante, effect = 0, slope = 0",74,share_arm_Adjacent,0.7297195362829596
+"Ex ante, effect = 0, slope = 0",75,share_arm_Control,0.7157054154284133
+"Ex ante, effect = 0, slope = 0",75,share_arm_Treated,0.7157054154284133
+"Ex ante, effect = 0, slope = 0",75,share_arm_Adjacent,0.7157054154284133
+"Ex ante, effect = 0, slope = 0",76,share_arm_Control,0.4620253164556962
+"Ex ante, effect = 0, slope = 0",76,share_arm_Treated,0.4620253164556962
+"Ex ante, effect = 0, slope = 0",76,share_arm_Adjacent,0.4620253164556962
+"Ex ante, effect = 0, slope = 0",77,share_arm_Control,0.2499294838597078
+"Ex ante, effect = 0, slope = 0",77,share_arm_Treated,0.2499294838597078
+"Ex ante, effect = 0, slope = 0",77,share_arm_Adjacent,0.2499294838597078
+"Ex ante, effect = 0, slope = 0",78,share_arm_Control,0.5224792981457793
+"Ex ante, effect = 0, slope = 0",78,share_arm_Treated,0.5224792981457793
+"Ex ante, effect = 0, slope = 0",78,share_arm_Adjacent,0.5224792981457793
+"Ex ante, effect = 0, slope = 0",79,share_arm_Control,0.588
+"Ex ante, effect = 0, slope = 0",79,share_arm_Treated,0.588
+"Ex ante, effect = 0, slope = 0",79,share_arm_Adjacent,0.588
+"Ex ante, effect = 0, slope = 0",80,share_arm_Control,0.5723905723905723
+"Ex ante, effect = 0, slope = 0",80,share_arm_Treated,0.5723905723905723
+"Ex ante, effect = 0, slope = 0",80,share_arm_Adjacent,0.5723905723905723
+"Ex ante, effect = 0, slope = 0",81,share_arm_Control,1
+"Ex ante, effect = 0, slope = 0",81,share_arm_Treated,1
+"Ex ante, effect = 0, slope = 0",81,share_arm_Adjacent,1
+"Ex ante, effect = 0, slope = 0",82,share_arm_Control,0.5403225806451613
+"Ex ante, effect = 0, slope = 0",82,share_arm_Treated,0.5403225806451613
+"Ex ante, effect = 0, slope = 0",82,share_arm_Adjacent,0.5403225806451613
+"Ex ante, effect = 0, slope = 0",83,share_arm_Control,0.0742145411516744
+"Ex ante, effect = 0, slope = 0",83,share_arm_Treated,0.0742145411516744
+"Ex ante, effect = 0, slope = 0",83,share_arm_Adjacent,0.0742145411516744
+"Ex ante, effect = 0, slope = 0",84,share_arm_Control,0.6581196743996861
+"Ex ante, effect = 0, slope = 0",84,share_arm_Treated,0.6581196743996861
+"Ex ante, effect = 0, slope = 0",84,share_arm_Adjacent,0.6581196743996861
+"Ex ante, effect = 0, slope = 0",85,share_arm_Control,1
+"Ex ante, effect = 0, slope = 0",85,share_arm_Treated,1
+"Ex ante, effect = 0, slope = 0",85,share_arm_Adjacent,1
+"Ex ante, effect = 0, slope = 0",86,share_arm_Control,0.6093903025049633
+"Ex ante, effect = 0, slope = 0",86,share_arm_Treated,0.6093903025049633
+"Ex ante, effect = 0, slope = 0",86,share_arm_Adjacent,0.6093903025049633
+"Ex ante, effect = 0, slope = 0",87,share_arm_Control,0.46082579464587997
+"Ex ante, effect = 0, slope = 0",87,share_arm_Treated,0.46082579464587997
+"Ex ante, effect = 0, slope = 0",87,share_arm_Adjacent,0.46082579464587997
+"Ex ante, effect = 0, slope = 0",88,share_arm_Control,0.47442849907868456
+"Ex ante, effect = 0, slope = 0",88,share_arm_Treated,0.47442849907868456
+"Ex ante, effect = 0, slope = 0",88,share_arm_Adjacent,0.47442849907868456
+"Ex ante, effect = 0.25, slope = 0",1,share_arm_Control,0.5137412651994953
+"Ex ante, effect = 0.25, slope = 0",1,share_arm_Treated,0.5347959816898022
+"Ex ante, effect = 0.25, slope = 0",1,share_arm_Adjacent,0.5347959816898022
+"Ex ante, effect = 0.25, slope = 0",2,share_arm_Control,0.5404835209371963
+"Ex ante, effect = 0.25, slope = 0",2,share_arm_Treated,0.5615382374275033
+"Ex ante, effect = 0.25, slope = 0",2,share_arm_Adjacent,0.5615382374275033
+"Ex ante, effect = 0.25, slope = 0",3,share_arm_Control,0.5315700740766472
+"Ex ante, effect = 0.25, slope = 0",3,share_arm_Treated,0.5526247905669542
+"Ex ante, effect = 0.25, slope = 0",3,share_arm_Adjacent,0.5526247905669542
+"Ex ante, effect = 0.25, slope = 0",4,share_arm_Control,0.6003673630763923
+"Ex ante, effect = 0.25, slope = 0",4,share_arm_Treated,0.6214220795666993
+"Ex ante, effect = 0.25, slope = 0",4,share_arm_Adjacent,0.6214220795666993
+"Ex ante, effect = 0.25, slope = 0",5,share_arm_Control,0.6338416769303962
+"Ex ante, effect = 0.25, slope = 0",5,share_arm_Treated,0.6548963934207032
+"Ex ante, effect = 0.25, slope = 0",5,share_arm_Adjacent,0.6548963934207032
+"Ex ante, effect = 0.25, slope = 0",6,share_arm_Control,0.5475539577031457
+"Ex ante, effect = 0.25, slope = 0",6,share_arm_Treated,0.5686086741934527
+"Ex ante, effect = 0.25, slope = 0",6,share_arm_Adjacent,0.5686086741934527
+"Ex ante, effect = 0.25, slope = 0",7,share_arm_Control,0.6286928456912254
+"Ex ante, effect = 0.25, slope = 0",7,share_arm_Treated,0.6497475621815324
+"Ex ante, effect = 0.25, slope = 0",7,share_arm_Adjacent,0.6497475621815324
+"Ex ante, effect = 0.25, slope = 0",8,share_arm_Control,0.4955204711382939
+"Ex ante, effect = 0.25, slope = 0",8,share_arm_Treated,0.5165751876286009
+"Ex ante, effect = 0.25, slope = 0",8,share_arm_Adjacent,0.5165751876286009
+"Ex ante, effect = 0.25, slope = 0",9,share_arm_Control,0.5201938610662359
+"Ex ante, effect = 0.25, slope = 0",9,share_arm_Treated,0.5412485775565429
+"Ex ante, effect = 0.25, slope = 0",9,share_arm_Adjacent,0.5412485775565429
+"Ex ante, effect = 0.25, slope = 0",10,share_arm_Control,0.5249343832020997
+"Ex ante, effect = 0.25, slope = 0",10,share_arm_Treated,0.5459890996924067
+"Ex ante, effect = 0.25, slope = 0",10,share_arm_Adjacent,0.5459890996924067
+"Ex ante, effect = 0.25, slope = 0",11,share_arm_Control,0.5069558665327241
+"Ex ante, effect = 0.25, slope = 0",11,share_arm_Treated,0.528010583023031
+"Ex ante, effect = 0.25, slope = 0",11,share_arm_Adjacent,0.528010583023031
+"Ex ante, effect = 0.25, slope = 0",12,share_arm_Control,0.6978993487291041
+"Ex ante, effect = 0.25, slope = 0",12,share_arm_Treated,0.7189540652194111
+"Ex ante, effect = 0.25, slope = 0",12,share_arm_Adjacent,0.7189540652194111
+"Ex ante, effect = 0.25, slope = 0",13,share_arm_Control,0.6017147517394543
+"Ex ante, effect = 0.25, slope = 0",13,share_arm_Treated,0.6227694682297613
+"Ex ante, effect = 0.25, slope = 0",13,share_arm_Adjacent,0.6227694682297613
+"Ex ante, effect = 0.25, slope = 0",14,share_arm_Control,0.6502451474556565
+"Ex ante, effect = 0.25, slope = 0",14,share_arm_Treated,0.6712998639459635
+"Ex ante, effect = 0.25, slope = 0",14,share_arm_Adjacent,0.6712998639459635
+"Ex ante, effect = 0.25, slope = 0",15,share_arm_Control,0.4391072196575569
+"Ex ante, effect = 0.25, slope = 0",15,share_arm_Treated,0.46016193614786394
+"Ex ante, effect = 0.25, slope = 0",15,share_arm_Adjacent,0.46016193614786394
+"Ex ante, effect = 0.25, slope = 0",16,share_arm_Control,0.6067415730337079
+"Ex ante, effect = 0.25, slope = 0",16,share_arm_Treated,0.6277962895240149
+"Ex ante, effect = 0.25, slope = 0",16,share_arm_Adjacent,0.6277962895240149
+"Ex ante, effect = 0.25, slope = 0",17,share_arm_Control,0.6618705035971223
+"Ex ante, effect = 0.25, slope = 0",17,share_arm_Treated,0.6829252200874293
+"Ex ante, effect = 0.25, slope = 0",17,share_arm_Adjacent,0.6829252200874293
+"Ex ante, effect = 0.25, slope = 0",18,share_arm_Control,0.47125630484093445
+"Ex ante, effect = 0.25, slope = 0",18,share_arm_Treated,0.4923110213312415
+"Ex ante, effect = 0.25, slope = 0",18,share_arm_Adjacent,0.4923110213312415
+"Ex ante, effect = 0.25, slope = 0",19,share_arm_Control,0.517173400194967
+"Ex ante, effect = 0.25, slope = 0",19,share_arm_Treated,0.538228116685274
+"Ex ante, effect = 0.25, slope = 0",19,share_arm_Adjacent,0.538228116685274
+"Ex ante, effect = 0.25, slope = 0",20,share_arm_Control,0.5897078850747601
+"Ex ante, effect = 0.25, slope = 0",20,share_arm_Treated,0.6107626015650671
+"Ex ante, effect = 0.25, slope = 0",20,share_arm_Adjacent,0.6107626015650671
+"Ex ante, effect = 0.25, slope = 0",21,share_arm_Control,0.5842467725164421
+"Ex ante, effect = 0.25, slope = 0",21,share_arm_Treated,0.6053014890067491
+"Ex ante, effect = 0.25, slope = 0",21,share_arm_Adjacent,0.6053014890067491
+"Ex ante, effect = 0.25, slope = 0",22,share_arm_Control,0.5534190830029947
+"Ex ante, effect = 0.25, slope = 0",22,share_arm_Treated,0.5744737994933017
+"Ex ante, effect = 0.25, slope = 0",22,share_arm_Adjacent,0.5744737994933017
+"Ex ante, effect = 0.25, slope = 0",23,share_arm_Control,0.41698056315724896
+"Ex ante, effect = 0.25, slope = 0",23,share_arm_Treated,0.438035279647556
+"Ex ante, effect = 0.25, slope = 0",23,share_arm_Adjacent,0.438035279647556
+"Ex ante, effect = 0.25, slope = 0",24,share_arm_Control,0.5801781356024602
+"Ex ante, effect = 0.25, slope = 0",24,share_arm_Treated,0.6012328520927672
+"Ex ante, effect = 0.25, slope = 0",24,share_arm_Adjacent,0.6012328520927672
+"Ex ante, effect = 0.25, slope = 0",25,share_arm_Control,0.49552491651921066
+"Ex ante, effect = 0.25, slope = 0",25,share_arm_Treated,0.5165796330095177
+"Ex ante, effect = 0.25, slope = 0",25,share_arm_Adjacent,0.5165796330095177
+"Ex ante, effect = 0.25, slope = 0",26,share_arm_Control,0.6259603299823533
+"Ex ante, effect = 0.25, slope = 0",26,share_arm_Treated,0.6470150464726603
+"Ex ante, effect = 0.25, slope = 0",26,share_arm_Adjacent,0.6470150464726603
+"Ex ante, effect = 0.25, slope = 0",27,share_arm_Control,0.5885970944962441
+"Ex ante, effect = 0.25, slope = 0",27,share_arm_Treated,0.6096518109865511
+"Ex ante, effect = 0.25, slope = 0",27,share_arm_Adjacent,0.6096518109865511
+"Ex ante, effect = 0.25, slope = 0",28,share_arm_Control,0.4539740764563009
+"Ex ante, effect = 0.25, slope = 0",28,share_arm_Treated,0.47502879294660794
+"Ex ante, effect = 0.25, slope = 0",28,share_arm_Adjacent,0.47502879294660794
+"Ex ante, effect = 0.25, slope = 0",29,share_arm_Control,0.5331597621293973
+"Ex ante, effect = 0.25, slope = 0",29,share_arm_Treated,0.5542144786197043
+"Ex ante, effect = 0.25, slope = 0",29,share_arm_Adjacent,0.5542144786197043
+"Ex ante, effect = 0.25, slope = 0",30,share_arm_Control,0.43646408839779005
+"Ex ante, effect = 0.25, slope = 0",30,share_arm_Treated,0.4575188048880971
+"Ex ante, effect = 0.25, slope = 0",30,share_arm_Adjacent,0.4575188048880971
+"Ex ante, effect = 0.25, slope = 0",31,share_arm_Control,0.652317880794702
+"Ex ante, effect = 0.25, slope = 0",31,share_arm_Treated,0.673372597285009
+"Ex ante, effect = 0.25, slope = 0",31,share_arm_Adjacent,0.673372597285009
+"Ex ante, effect = 0.25, slope = 0",32,share_arm_Control,0.5408163265306123
+"Ex ante, effect = 0.25, slope = 0",32,share_arm_Treated,0.5618710430209193
+"Ex ante, effect = 0.25, slope = 0",32,share_arm_Adjacent,0.5618710430209193
+"Ex ante, effect = 0.25, slope = 0",33,share_arm_Control,0.5919732441471572
+"Ex ante, effect = 0.25, slope = 0",33,share_arm_Treated,0.6130279606374642
+"Ex ante, effect = 0.25, slope = 0",33,share_arm_Adjacent,0.6130279606374642
+"Ex ante, effect = 0.25, slope = 0",34,share_arm_Control,0.6468401486988847
+"Ex ante, effect = 0.25, slope = 0",34,share_arm_Treated,0.6678948651891917
+"Ex ante, effect = 0.25, slope = 0",34,share_arm_Adjacent,0.6678948651891917
+"Ex ante, effect = 0.25, slope = 0",35,share_arm_Control,0.48214285714285715
+"Ex ante, effect = 0.25, slope = 0",35,share_arm_Treated,0.5031975736331642
+"Ex ante, effect = 0.25, slope = 0",35,share_arm_Adjacent,0.5031975736331642
+"Ex ante, effect = 0.25, slope = 0",36,share_arm_Control,0.6108217383171008
+"Ex ante, effect = 0.25, slope = 0",36,share_arm_Treated,0.6318764548074078
+"Ex ante, effect = 0.25, slope = 0",36,share_arm_Adjacent,0.6318764548074078
+"Ex ante, effect = 0.25, slope = 0",37,share_arm_Control,0.4548993573082735
+"Ex ante, effect = 0.25, slope = 0",37,share_arm_Treated,0.47595407379858057
+"Ex ante, effect = 0.25, slope = 0",37,share_arm_Adjacent,0.47595407379858057
+"Ex ante, effect = 0.25, slope = 0",38,share_arm_Control,0.4814435089711899
+"Ex ante, effect = 0.25, slope = 0",38,share_arm_Treated,0.5024982254614969
+"Ex ante, effect = 0.25, slope = 0",38,share_arm_Adjacent,0.5024982254614969
+"Ex ante, effect = 0.25, slope = 0",39,share_arm_Control,0.4664429530201342
+"Ex ante, effect = 0.25, slope = 0",39,share_arm_Treated,0.48749766951044127
+"Ex ante, effect = 0.25, slope = 0",39,share_arm_Adjacent,0.48749766951044127
+"Ex ante, effect = 0.25, slope = 0",40,share_arm_Control,0.45190839694656487
+"Ex ante, effect = 0.25, slope = 0",40,share_arm_Treated,0.4729631134368719
+"Ex ante, effect = 0.25, slope = 0",40,share_arm_Adjacent,0.4729631134368719
+"Ex ante, effect = 0.25, slope = 0",41,share_arm_Control,0.5179448080859073
+"Ex ante, effect = 0.25, slope = 0",41,share_arm_Treated,0.5389995245762143
+"Ex ante, effect = 0.25, slope = 0",41,share_arm_Adjacent,0.5389995245762143
+"Ex ante, effect = 0.25, slope = 0",42,share_arm_Control,0.4769388523469371
+"Ex ante, effect = 0.25, slope = 0",42,share_arm_Treated,0.49799356883724416
+"Ex ante, effect = 0.25, slope = 0",42,share_arm_Adjacent,0.49799356883724416
+"Ex ante, effect = 0.25, slope = 0",43,share_arm_Control,0.5140330658419503
+"Ex ante, effect = 0.25, slope = 0",43,share_arm_Treated,0.5350877823322573
+"Ex ante, effect = 0.25, slope = 0",43,share_arm_Adjacent,0.5350877823322573
+"Ex ante, effect = 0.25, slope = 0",44,share_arm_Control,0.3911970182477142
+"Ex ante, effect = 0.25, slope = 0",44,share_arm_Treated,0.41225173473802124
+"Ex ante, effect = 0.25, slope = 0",44,share_arm_Adjacent,0.41225173473802124
+"Ex ante, effect = 0.25, slope = 0",45,share_arm_Control,0.4269054853448452
+"Ex ante, effect = 0.25, slope = 0",45,share_arm_Treated,0.4479602018351522
+"Ex ante, effect = 0.25, slope = 0",45,share_arm_Adjacent,0.4479602018351522
+"Ex ante, effect = 0.25, slope = 0",46,share_arm_Control,0.4528248047355304
+"Ex ante, effect = 0.25, slope = 0",46,share_arm_Treated,0.47387952122583743
+"Ex ante, effect = 0.25, slope = 0",46,share_arm_Adjacent,0.47387952122583743
+"Ex ante, effect = 0.25, slope = 0",47,share_arm_Control,0.5920050828064956
+"Ex ante, effect = 0.25, slope = 0",47,share_arm_Treated,0.6130597992968025
+"Ex ante, effect = 0.25, slope = 0",47,share_arm_Adjacent,0.6130597992968025
+"Ex ante, effect = 0.25, slope = 0",48,share_arm_Control,0.27333339559859504
+"Ex ante, effect = 0.25, slope = 0",48,share_arm_Treated,0.2943881120889021
+"Ex ante, effect = 0.25, slope = 0",48,share_arm_Adjacent,0.2943881120889021
+"Ex ante, effect = 0.25, slope = 0",49,share_arm_Control,0.4775510204081633
+"Ex ante, effect = 0.25, slope = 0",49,share_arm_Treated,0.4986057368984703
+"Ex ante, effect = 0.25, slope = 0",49,share_arm_Adjacent,0.4986057368984703
+"Ex ante, effect = 0.25, slope = 0",50,share_arm_Control,0.5033314956121167
+"Ex ante, effect = 0.25, slope = 0",50,share_arm_Treated,0.5243862121024236
+"Ex ante, effect = 0.25, slope = 0",50,share_arm_Adjacent,0.5243862121024236
+"Ex ante, effect = 0.25, slope = 0",51,share_arm_Control,0.4999487408201271
+"Ex ante, effect = 0.25, slope = 0",51,share_arm_Treated,0.5210034573104341
+"Ex ante, effect = 0.25, slope = 0",51,share_arm_Adjacent,0.5210034573104341
+"Ex ante, effect = 0.25, slope = 0",52,share_arm_Control,0.5043859649122807
+"Ex ante, effect = 0.25, slope = 0",52,share_arm_Treated,0.5254406814025877
+"Ex ante, effect = 0.25, slope = 0",52,share_arm_Adjacent,0.5254406814025877
+"Ex ante, effect = 0.25, slope = 0",53,share_arm_Control,0.6563977989534104
+"Ex ante, effect = 0.25, slope = 0",53,share_arm_Treated,0.6774525154437174
+"Ex ante, effect = 0.25, slope = 0",53,share_arm_Adjacent,0.6774525154437174
+"Ex ante, effect = 0.25, slope = 0",54,share_arm_Control,0.5352798053527981
+"Ex ante, effect = 0.25, slope = 0",54,share_arm_Treated,0.5563345218431051
+"Ex ante, effect = 0.25, slope = 0",54,share_arm_Adjacent,0.5563345218431051
+"Ex ante, effect = 0.25, slope = 0",55,share_arm_Control,0.6390134529147982
+"Ex ante, effect = 0.25, slope = 0",55,share_arm_Treated,0.6600681694051052
+"Ex ante, effect = 0.25, slope = 0",55,share_arm_Adjacent,0.6600681694051052
+"Ex ante, effect = 0.25, slope = 0",56,share_arm_Control,0.6814516129032258
+"Ex ante, effect = 0.25, slope = 0",56,share_arm_Treated,0.7025063293935327
+"Ex ante, effect = 0.25, slope = 0",56,share_arm_Adjacent,0.7025063293935327
+"Ex ante, effect = 0.25, slope = 0",57,share_arm_Control,0.5218539716497574
+"Ex ante, effect = 0.25, slope = 0",57,share_arm_Treated,0.5429086881400644
+"Ex ante, effect = 0.25, slope = 0",57,share_arm_Adjacent,0.5429086881400644
+"Ex ante, effect = 0.25, slope = 0",58,share_arm_Control,0.45141885379654106
+"Ex ante, effect = 0.25, slope = 0",58,share_arm_Treated,0.4724735702868481
+"Ex ante, effect = 0.25, slope = 0",58,share_arm_Adjacent,0.4724735702868481
+"Ex ante, effect = 0.25, slope = 0",59,share_arm_Control,0.6491979210299861
+"Ex ante, effect = 0.25, slope = 0",59,share_arm_Treated,0.6702526375202931
+"Ex ante, effect = 0.25, slope = 0",59,share_arm_Adjacent,0.6702526375202931
+"Ex ante, effect = 0.25, slope = 0",60,share_arm_Control,0.6495875933044204
+"Ex ante, effect = 0.25, slope = 0",60,share_arm_Treated,0.6706423097947274
+"Ex ante, effect = 0.25, slope = 0",60,share_arm_Adjacent,0.6706423097947274
+"Ex ante, effect = 0.25, slope = 0",61,share_arm_Control,0.5460049175126007
+"Ex ante, effect = 0.25, slope = 0",61,share_arm_Treated,0.5670596340029077
+"Ex ante, effect = 0.25, slope = 0",61,share_arm_Adjacent,0.5670596340029077
+"Ex ante, effect = 0.25, slope = 0",62,share_arm_Control,0.6881234412209757
+"Ex ante, effect = 0.25, slope = 0",62,share_arm_Treated,0.7091781577112827
+"Ex ante, effect = 0.25, slope = 0",62,share_arm_Adjacent,0.7091781577112827
+"Ex ante, effect = 0.25, slope = 0",63,share_arm_Control,0.6145833333333334
+"Ex ante, effect = 0.25, slope = 0",63,share_arm_Treated,0.6356380498236404
+"Ex ante, effect = 0.25, slope = 0",63,share_arm_Adjacent,0.6356380498236404
+"Ex ante, effect = 0.25, slope = 0",64,share_arm_Control,0.48988178846066777
+"Ex ante, effect = 0.25, slope = 0",64,share_arm_Treated,0.5109365049509748
+"Ex ante, effect = 0.25, slope = 0",64,share_arm_Adjacent,0.5109365049509748
+"Ex ante, effect = 0.25, slope = 0",65,share_arm_Control,0.489076260712541
+"Ex ante, effect = 0.25, slope = 0",65,share_arm_Treated,0.5101309772028481
+"Ex ante, effect = 0.25, slope = 0",65,share_arm_Adjacent,0.5101309772028481
+"Ex ante, effect = 0.25, slope = 0",66,share_arm_Control,0.36666666666666664
+"Ex ante, effect = 0.25, slope = 0",66,share_arm_Treated,0.3877213831569737
+"Ex ante, effect = 0.25, slope = 0",66,share_arm_Adjacent,0.3877213831569737
+"Ex ante, effect = 0.25, slope = 0",67,share_arm_Control,0.4285225527285445
+"Ex ante, effect = 0.25, slope = 0",67,share_arm_Treated,0.44957726921885155
+"Ex ante, effect = 0.25, slope = 0",67,share_arm_Adjacent,0.44957726921885155
+"Ex ante, effect = 0.25, slope = 0",68,share_arm_Control,0.746313913954932
+"Ex ante, effect = 0.25, slope = 0",68,share_arm_Treated,0.767368630445239
+"Ex ante, effect = 0.25, slope = 0",68,share_arm_Adjacent,0.767368630445239
+"Ex ante, effect = 0.25, slope = 0",69,share_arm_Control,0.5917059384945103
+"Ex ante, effect = 0.25, slope = 0",69,share_arm_Treated,0.6127606549848172
+"Ex ante, effect = 0.25, slope = 0",69,share_arm_Adjacent,0.6127606549848172
+"Ex ante, effect = 0.25, slope = 0",70,share_arm_Control,0.47368421052631576
+"Ex ante, effect = 0.25, slope = 0",70,share_arm_Treated,0.4947389270166228
+"Ex ante, effect = 0.25, slope = 0",70,share_arm_Adjacent,0.4947389270166228
+"Ex ante, effect = 0.25, slope = 0",71,share_arm_Control,0.639886017129783
+"Ex ante, effect = 0.25, slope = 0",71,share_arm_Treated,0.66094073362009
+"Ex ante, effect = 0.25, slope = 0",71,share_arm_Adjacent,0.66094073362009
+"Ex ante, effect = 0.25, slope = 0",72,share_arm_Control,0.716867760205913
+"Ex ante, effect = 0.25, slope = 0",72,share_arm_Treated,0.73792247669622
+"Ex ante, effect = 0.25, slope = 0",72,share_arm_Adjacent,0.73792247669622
+"Ex ante, effect = 0.25, slope = 0",73,share_arm_Control,0.600815167842805
+"Ex ante, effect = 0.25, slope = 0",73,share_arm_Treated,0.621869884333112
+"Ex ante, effect = 0.25, slope = 0",73,share_arm_Adjacent,0.621869884333112
+"Ex ante, effect = 0.25, slope = 0",74,share_arm_Control,0.6475956173389659
+"Ex ante, effect = 0.25, slope = 0",74,share_arm_Treated,0.6686503338292729
+"Ex ante, effect = 0.25, slope = 0",74,share_arm_Adjacent,0.6686503338292729
+"Ex ante, effect = 0.25, slope = 0",75,share_arm_Control,0.6393583806096023
+"Ex ante, effect = 0.25, slope = 0",75,share_arm_Treated,0.6604130970999093
+"Ex ante, effect = 0.25, slope = 0",75,share_arm_Adjacent,0.6604130970999093
+"Ex ante, effect = 0.25, slope = 0",76,share_arm_Control,0.4620253164556962
+"Ex ante, effect = 0.25, slope = 0",76,share_arm_Treated,0.48308003294600327
+"Ex ante, effect = 0.25, slope = 0",76,share_arm_Adjacent,0.48308003294600327
+"Ex ante, effect = 0.25, slope = 0",77,share_arm_Control,0.32331887139873516
+"Ex ante, effect = 0.25, slope = 0",77,share_arm_Treated,0.3443735878890422
+"Ex ante, effect = 0.25, slope = 0",77,share_arm_Adjacent,0.3443735878890422
+"Ex ante, effect = 0.25, slope = 0",78,share_arm_Control,0.5919166717234738
+"Ex ante, effect = 0.25, slope = 0",78,share_arm_Treated,0.6129713882137808
+"Ex ante, effect = 0.25, slope = 0",78,share_arm_Adjacent,0.6129713882137808
+"Ex ante, effect = 0.25, slope = 0",79,share_arm_Control,0.588
+"Ex ante, effect = 0.25, slope = 0",79,share_arm_Treated,0.609054716490307
+"Ex ante, effect = 0.25, slope = 0",79,share_arm_Adjacent,0.609054716490307
+"Ex ante, effect = 0.25, slope = 0",80,share_arm_Control,0.5723905723905723
+"Ex ante, effect = 0.25, slope = 0",80,share_arm_Treated,0.5934452888808793
+"Ex ante, effect = 0.25, slope = 0",80,share_arm_Adjacent,0.5934452888808793
+"Ex ante, effect = 0.25, slope = 0",81,share_arm_Control,1
+"Ex ante, effect = 0.25, slope = 0",81,share_arm_Treated,1
+"Ex ante, effect = 0.25, slope = 0",81,share_arm_Adjacent,1
+"Ex ante, effect = 0.25, slope = 0",82,share_arm_Control,0.5403225806451613
+"Ex ante, effect = 0.25, slope = 0",82,share_arm_Treated,0.5613772971354682
+"Ex ante, effect = 0.25, slope = 0",82,share_arm_Adjacent,0.5613772971354682
+"Ex ante, effect = 0.25, slope = 0",83,share_arm_Control,0
+"Ex ante, effect = 0.25, slope = 0",83,share_arm_Treated,0.021054716490307043
+"Ex ante, effect = 0.25, slope = 0",83,share_arm_Adjacent,0.021054716490307043
+"Ex ante, effect = 0.25, slope = 0",84,share_arm_Control,0.6423596637243931
+"Ex ante, effect = 0.25, slope = 0",84,share_arm_Treated,0.6634143802147001
+"Ex ante, effect = 0.25, slope = 0",84,share_arm_Adjacent,0.6634143802147001
+"Ex ante, effect = 0.25, slope = 0",85,share_arm_Control,1
+"Ex ante, effect = 0.25, slope = 0",85,share_arm_Treated,1
+"Ex ante, effect = 0.25, slope = 0",85,share_arm_Adjacent,1
+"Ex ante, effect = 0.25, slope = 0",86,share_arm_Control,0.48533099534751106
+"Ex ante, effect = 0.25, slope = 0",86,share_arm_Treated,0.5063857118378181
+"Ex ante, effect = 0.25, slope = 0",86,share_arm_Adjacent,0.5063857118378181
+"Ex ante, effect = 0.25, slope = 0",87,share_arm_Control,0.5471592528473292
+"Ex ante, effect = 0.25, slope = 0",87,share_arm_Treated,0.5682139693376362
+"Ex ante, effect = 0.25, slope = 0",87,share_arm_Adjacent,0.5682139693376362
+"Ex ante, effect = 0.25, slope = 0",88,share_arm_Control,0.42372910003297304
+"Ex ante, effect = 0.25, slope = 0",88,share_arm_Treated,0.4447838165232801
+"Ex ante, effect = 0.25, slope = 0",88,share_arm_Adjacent,0.4447838165232801
+"Ex ante, effect = 0.5, slope = 0",1,share_arm_Control,0.6442419927705274
+"Ex ante, effect = 0.5, slope = 0",1,share_arm_Treated,0.6863514257511408
+"Ex ante, effect = 0.5, slope = 0",1,share_arm_Adjacent,0.6863514257511408
+"Ex ante, effect = 0.5, slope = 0",2,share_arm_Control,0.6406304570258196
+"Ex ante, effect = 0.5, slope = 0",2,share_arm_Treated,0.682739890006433
+"Ex ante, effect = 0.5, slope = 0",2,share_arm_Adjacent,0.682739890006433
+"Ex ante, effect = 0.5, slope = 0",3,share_arm_Control,0.5770002808244588
+"Ex ante, effect = 0.5, slope = 0",3,share_arm_Treated,0.6191097138050722
+"Ex ante, effect = 0.5, slope = 0",3,share_arm_Adjacent,0.6191097138050722
+"Ex ante, effect = 0.5, slope = 0",4,share_arm_Control,0.5623545093969797
+"Ex ante, effect = 0.5, slope = 0",4,share_arm_Treated,0.6044639423775932
+"Ex ante, effect = 0.5, slope = 0",4,share_arm_Adjacent,0.6044639423775932
+"Ex ante, effect = 0.5, slope = 0",5,share_arm_Control,0.5614110434263442
+"Ex ante, effect = 0.5, slope = 0",5,share_arm_Treated,0.6035204764069576
+"Ex ante, effect = 0.5, slope = 0",5,share_arm_Adjacent,0.6035204764069576
+"Ex ante, effect = 0.5, slope = 0",6,share_arm_Control,0.6289759889997295
+"Ex ante, effect = 0.5, slope = 0",6,share_arm_Treated,0.6710854219803429
+"Ex ante, effect = 0.5, slope = 0",6,share_arm_Adjacent,0.6710854219803429
+"Ex ante, effect = 0.5, slope = 0",7,share_arm_Control,0.5028544670838505
+"Ex ante, effect = 0.5, slope = 0",7,share_arm_Treated,0.5449639000644639
+"Ex ante, effect = 0.5, slope = 0",7,share_arm_Adjacent,0.5449639000644639
+"Ex ante, effect = 0.5, slope = 0",8,share_arm_Control,0.5952036966626666
+"Ex ante, effect = 0.5, slope = 0",8,share_arm_Treated,0.63731312964328
+"Ex ante, effect = 0.5, slope = 0",8,share_arm_Adjacent,0.63731312964328
+"Ex ante, effect = 0.5, slope = 0",9,share_arm_Control,0.5201938610662359
+"Ex ante, effect = 0.5, slope = 0",9,share_arm_Treated,0.5623032940468493
+"Ex ante, effect = 0.5, slope = 0",9,share_arm_Adjacent,0.5623032940468493
+"Ex ante, effect = 0.5, slope = 0",10,share_arm_Control,0.5249343832020997
+"Ex ante, effect = 0.5, slope = 0",10,share_arm_Treated,0.5670438161827132
+"Ex ante, effect = 0.5, slope = 0",10,share_arm_Adjacent,0.5670438161827132
+"Ex ante, effect = 0.5, slope = 0",11,share_arm_Control,0.6378394383669989
+"Ex ante, effect = 0.5, slope = 0",11,share_arm_Treated,0.6799488713476123
+"Ex ante, effect = 0.5, slope = 0",11,share_arm_Adjacent,0.6799488713476123
+"Ex ante, effect = 0.5, slope = 0",12,share_arm_Control,0.5580829828461302
+"Ex ante, effect = 0.5, slope = 0",12,share_arm_Treated,0.6001924158267437
+"Ex ante, effect = 0.5, slope = 0",12,share_arm_Adjacent,0.6001924158267437
+"Ex ante, effect = 0.5, slope = 0",13,share_arm_Control,0.5329483542860811
+"Ex ante, effect = 0.5, slope = 0",13,share_arm_Treated,0.5750577872666945
+"Ex ante, effect = 0.5, slope = 0",13,share_arm_Adjacent,0.5750577872666945
+"Ex ante, effect = 0.5, slope = 0",14,share_arm_Control,0.5283529734139135
+"Ex ante, effect = 0.5, slope = 0",14,share_arm_Treated,0.5704624063945269
+"Ex ante, effect = 0.5, slope = 0",14,share_arm_Adjacent,0.5704624063945269
+"Ex ante, effect = 0.5, slope = 0",15,share_arm_Control,0.4391072196575569
+"Ex ante, effect = 0.5, slope = 0",15,share_arm_Treated,0.4812166526381703
+"Ex ante, effect = 0.5, slope = 0",15,share_arm_Adjacent,0.4812166526381703
+"Ex ante, effect = 0.5, slope = 0",16,share_arm_Control,0.6067415730337079
+"Ex ante, effect = 0.5, slope = 0",16,share_arm_Treated,0.6488510060143213
+"Ex ante, effect = 0.5, slope = 0",16,share_arm_Adjacent,0.6488510060143213
+"Ex ante, effect = 0.5, slope = 0",17,share_arm_Control,0.6618705035971223
+"Ex ante, effect = 0.5, slope = 0",17,share_arm_Treated,0.7039799365777357
+"Ex ante, effect = 0.5, slope = 0",17,share_arm_Adjacent,0.7039799365777357
+"Ex ante, effect = 0.5, slope = 0",18,share_arm_Control,0.5854419298305484
+"Ex ante, effect = 0.5, slope = 0",18,share_arm_Treated,0.6275513628111619
+"Ex ante, effect = 0.5, slope = 0",18,share_arm_Adjacent,0.6275513628111619
+"Ex ante, effect = 0.5, slope = 0",19,share_arm_Control,0.4102980727831485
+"Ex ante, effect = 0.5, slope = 0",19,share_arm_Treated,0.45240750576376193
+"Ex ante, effect = 0.5, slope = 0",19,share_arm_Adjacent,0.45240750576376193
+"Ex ante, effect = 0.5, slope = 0",20,share_arm_Control,0.6341949042219539
+"Ex ante, effect = 0.5, slope = 0",20,share_arm_Treated,0.6763043372025673
+"Ex ante, effect = 0.5, slope = 0",20,share_arm_Adjacent,0.6763043372025673
+"Ex ante, effect = 0.5, slope = 0",21,share_arm_Control,0.5056176721068013
+"Ex ante, effect = 0.5, slope = 0",21,share_arm_Treated,0.5477271050874147
+"Ex ante, effect = 0.5, slope = 0",21,share_arm_Adjacent,0.5477271050874147
+"Ex ante, effect = 0.5, slope = 0",22,share_arm_Control,0.49188910176639816
+"Ex ante, effect = 0.5, slope = 0",22,share_arm_Treated,0.5339985347470115
+"Ex ante, effect = 0.5, slope = 0",22,share_arm_Adjacent,0.5339985347470115
+"Ex ante, effect = 0.5, slope = 0",23,share_arm_Control,0.5459049949612487
+"Ex ante, effect = 0.5, slope = 0",23,share_arm_Treated,0.5880144279418621
+"Ex ante, effect = 0.5, slope = 0",23,share_arm_Adjacent,0.5880144279418621
+"Ex ante, effect = 0.5, slope = 0",24,share_arm_Control,0.5487536157041781
+"Ex ante, effect = 0.5, slope = 0",24,share_arm_Treated,0.5908630486847916
+"Ex ante, effect = 0.5, slope = 0",24,share_arm_Adjacent,0.5908630486847916
+"Ex ante, effect = 0.5, slope = 0",25,share_arm_Control,0.49552491651921066
+"Ex ante, effect = 0.5, slope = 0",25,share_arm_Treated,0.537634349499824
+"Ex ante, effect = 0.5, slope = 0",25,share_arm_Adjacent,0.537634349499824
+"Ex ante, effect = 0.5, slope = 0",26,share_arm_Control,0.4663444982449278
+"Ex ante, effect = 0.5, slope = 0",26,share_arm_Treated,0.5084539312255412
+"Ex ante, effect = 0.5, slope = 0",26,share_arm_Adjacent,0.5084539312255412
+"Ex ante, effect = 0.5, slope = 0",27,share_arm_Control,0.5270449646450808
+"Ex ante, effect = 0.5, slope = 0",27,share_arm_Treated,0.5691543976256942
+"Ex ante, effect = 0.5, slope = 0",27,share_arm_Adjacent,0.5691543976256942
+"Ex ante, effect = 0.5, slope = 0",28,share_arm_Control,0.559562317554739
+"Ex ante, effect = 0.5, slope = 0",28,share_arm_Treated,0.6016717505353524
+"Ex ante, effect = 0.5, slope = 0",28,share_arm_Adjacent,0.6016717505353524
+"Ex ante, effect = 0.5, slope = 0",29,share_arm_Control,0.615283681073391
+"Ex ante, effect = 0.5, slope = 0",29,share_arm_Treated,0.6573931140540045
+"Ex ante, effect = 0.5, slope = 0",29,share_arm_Adjacent,0.6573931140540045
+"Ex ante, effect = 0.5, slope = 0",30,share_arm_Control,0.43646408839779005
+"Ex ante, effect = 0.5, slope = 0",30,share_arm_Treated,0.4785735213784035
+"Ex ante, effect = 0.5, slope = 0",30,share_arm_Adjacent,0.4785735213784035
+"Ex ante, effect = 0.5, slope = 0",31,share_arm_Control,0.652317880794702
+"Ex ante, effect = 0.5, slope = 0",31,share_arm_Treated,0.6944273137753154
+"Ex ante, effect = 0.5, slope = 0",31,share_arm_Adjacent,0.6944273137753154
+"Ex ante, effect = 0.5, slope = 0",32,share_arm_Control,0.5408163265306123
+"Ex ante, effect = 0.5, slope = 0",32,share_arm_Treated,0.5829257595112257
+"Ex ante, effect = 0.5, slope = 0",32,share_arm_Adjacent,0.5829257595112257
+"Ex ante, effect = 0.5, slope = 0",33,share_arm_Control,0.5919732441471572
+"Ex ante, effect = 0.5, slope = 0",33,share_arm_Treated,0.6340826771277707
+"Ex ante, effect = 0.5, slope = 0",33,share_arm_Adjacent,0.6340826771277707
+"Ex ante, effect = 0.5, slope = 0",34,share_arm_Control,0.6468401486988847
+"Ex ante, effect = 0.5, slope = 0",34,share_arm_Treated,0.6889495816794982
+"Ex ante, effect = 0.5, slope = 0",34,share_arm_Adjacent,0.6889495816794982
+"Ex ante, effect = 0.5, slope = 0",35,share_arm_Control,0.48214285714285715
+"Ex ante, effect = 0.5, slope = 0",35,share_arm_Treated,0.5242522901234705
+"Ex ante, effect = 0.5, slope = 0",35,share_arm_Adjacent,0.5242522901234705
+"Ex ante, effect = 0.5, slope = 0",36,share_arm_Control,0.45082904455151224
+"Ex ante, effect = 0.5, slope = 0",36,share_arm_Treated,0.49293847753212566
+"Ex ante, effect = 0.5, slope = 0",36,share_arm_Adjacent,0.49293847753212566
+"Ex ante, effect = 0.5, slope = 0",37,share_arm_Control,0.34500131224679054
+"Ex ante, effect = 0.5, slope = 0",37,share_arm_Treated,0.38711074522740396
+"Ex ante, effect = 0.5, slope = 0",37,share_arm_Adjacent,0.38711074522740396
+"Ex ante, effect = 0.5, slope = 0",38,share_arm_Control,0.5538741424752419
+"Ex ante, effect = 0.5, slope = 0",38,share_arm_Treated,0.5959835754558553
+"Ex ante, effect = 0.5, slope = 0",38,share_arm_Adjacent,0.5959835754558553
+"Ex ante, effect = 0.5, slope = 0",39,share_arm_Control,0.4664429530201342
+"Ex ante, effect = 0.5, slope = 0",39,share_arm_Treated,0.5085523860007476
+"Ex ante, effect = 0.5, slope = 0",39,share_arm_Adjacent,0.5085523860007476
+"Ex ante, effect = 0.5, slope = 0",40,share_arm_Control,0.45190839694656487
+"Ex ante, effect = 0.5, slope = 0",40,share_arm_Treated,0.4940178299271783
+"Ex ante, effect = 0.5, slope = 0",40,share_arm_Adjacent,0.4940178299271783
+"Ex ante, effect = 0.5, slope = 0",41,share_arm_Control,0.4372879693040514
+"Ex ante, effect = 0.5, slope = 0",41,share_arm_Treated,0.4793974022846648
+"Ex ante, effect = 0.5, slope = 0",41,share_arm_Adjacent,0.4793974022846648
+"Ex ante, effect = 0.5, slope = 0",42,share_arm_Control,0.598044040196665
+"Ex ante, effect = 0.5, slope = 0",42,share_arm_Treated,0.6401534731772784
+"Ex ante, effect = 0.5, slope = 0",42,share_arm_Adjacent,0.6401534731772784
+"Ex ante, effect = 0.5, slope = 0",43,share_arm_Control,0.6096849575764435
+"Ex ante, effect = 0.5, slope = 0",43,share_arm_Treated,0.6517943905570569
+"Ex ante, effect = 0.5, slope = 0",43,share_arm_Adjacent,0.6517943905570569
+"Ex ante, effect = 0.5, slope = 0",44,share_arm_Control,0.4041410889101361
+"Ex ante, effect = 0.5, slope = 0",44,share_arm_Treated,0.44625052189074954
+"Ex ante, effect = 0.5, slope = 0",44,share_arm_Adjacent,0.44625052189074954
+"Ex ante, effect = 0.5, slope = 0",45,share_arm_Control,0.5298802083838015
+"Ex ante, effect = 0.5, slope = 0",45,share_arm_Treated,0.5719896413644149
+"Ex ante, effect = 0.5, slope = 0",45,share_arm_Adjacent,0.5719896413644149
+"Ex ante, effect = 0.5, slope = 0",46,share_arm_Control,0.4528248047355304
+"Ex ante, effect = 0.5, slope = 0",46,share_arm_Treated,0.4949342377161438
+"Ex ante, effect = 0.5, slope = 0",46,share_arm_Adjacent,0.4949342377161438
+"Ex ante, effect = 0.5, slope = 0",47,share_arm_Control,0.5729786960639788
+"Ex ante, effect = 0.5, slope = 0",47,share_arm_Treated,0.6150881290445922
+"Ex ante, effect = 0.5, slope = 0",47,share_arm_Adjacent,0.6150881290445922
+"Ex ante, effect = 0.5, slope = 0",48,share_arm_Control,0.30924119919533527
+"Ex ante, effect = 0.5, slope = 0",48,share_arm_Treated,0.3513506321759487
+"Ex ante, effect = 0.5, slope = 0",48,share_arm_Adjacent,0.3513506321759487
+"Ex ante, effect = 0.5, slope = 0",49,share_arm_Control,0.4775510204081633
+"Ex ante, effect = 0.5, slope = 0",49,share_arm_Treated,0.5196604533887766
+"Ex ante, effect = 0.5, slope = 0",49,share_arm_Adjacent,0.5196604533887766
+"Ex ante, effect = 0.5, slope = 0",50,share_arm_Control,0.5503812259980386
+"Ex ante, effect = 0.5, slope = 0",50,share_arm_Treated,0.592490658978652
+"Ex ante, effect = 0.5, slope = 0",50,share_arm_Adjacent,0.592490658978652
+"Ex ante, effect = 0.5, slope = 0",51,share_arm_Control,0.3067399552068593
+"Ex ante, effect = 0.5, slope = 0",51,share_arm_Treated,0.34884938818747274
+"Ex ante, effect = 0.5, slope = 0",51,share_arm_Adjacent,0.34884938818747274
+"Ex ante, effect = 0.5, slope = 0",52,share_arm_Control,0.5043859649122807
+"Ex ante, effect = 0.5, slope = 0",52,share_arm_Treated,0.5464953978928941
+"Ex ante, effect = 0.5, slope = 0",52,share_arm_Adjacent,0.5464953978928941
+"Ex ante, effect = 0.5, slope = 0",53,share_arm_Control,0.48204316040159917
+"Ex ante, effect = 0.5, slope = 0",53,share_arm_Treated,0.5241525933822125
+"Ex ante, effect = 0.5, slope = 0",53,share_arm_Adjacent,0.5241525933822125
+"Ex ante, effect = 0.5, slope = 0",54,share_arm_Control,0.5352798053527981
+"Ex ante, effect = 0.5, slope = 0",54,share_arm_Treated,0.5773892383334115
+"Ex ante, effect = 0.5, slope = 0",54,share_arm_Adjacent,0.5773892383334115
+"Ex ante, effect = 0.5, slope = 0",55,share_arm_Control,0.6390134529147982
+"Ex ante, effect = 0.5, slope = 0",55,share_arm_Treated,0.6811228858954116
+"Ex ante, effect = 0.5, slope = 0",55,share_arm_Adjacent,0.6811228858954116
+"Ex ante, effect = 0.5, slope = 0",56,share_arm_Control,0.6814516129032258
+"Ex ante, effect = 0.5, slope = 0",56,share_arm_Treated,0.7235610458838392
+"Ex ante, effect = 0.5, slope = 0",56,share_arm_Adjacent,0.7235610458838392
+"Ex ante, effect = 0.5, slope = 0",57,share_arm_Control,0.6274422127481954
+"Ex ante, effect = 0.5, slope = 0",57,share_arm_Treated,0.6695516457288089
+"Ex ante, effect = 0.5, slope = 0",57,share_arm_Adjacent,0.6695516457288089
+"Ex ante, effect = 0.5, slope = 0",58,share_arm_Control,0.46592125326178235
+"Ex ante, effect = 0.5, slope = 0",58,share_arm_Treated,0.5080306862423958
+"Ex ante, effect = 0.5, slope = 0",58,share_arm_Adjacent,0.5080306862423958
+"Ex ante, effect = 0.5, slope = 0",59,share_arm_Control,0.7343953052829737
+"Ex ante, effect = 0.5, slope = 0",59,share_arm_Treated,0.7765047382635871
+"Ex ante, effect = 0.5, slope = 0",59,share_arm_Adjacent,0.7765047382635871
+"Ex ante, effect = 0.5, slope = 0",60,share_arm_Control,0.6495875933044204
+"Ex ante, effect = 0.5, slope = 0",60,share_arm_Treated,0.6916970262850338
+"Ex ante, effect = 0.5, slope = 0",60,share_arm_Adjacent,0.6916970262850338
+"Ex ante, effect = 0.5, slope = 0",61,share_arm_Control,0.5012558823274851
+"Ex ante, effect = 0.5, slope = 0",61,share_arm_Treated,0.5433653153080985
+"Ex ante, effect = 0.5, slope = 0",61,share_arm_Adjacent,0.5433653153080985
+"Ex ante, effect = 0.5, slope = 0",62,share_arm_Control,0.5281307474553871
+"Ex ante, effect = 0.5, slope = 0",62,share_arm_Treated,0.5702401804360006
+"Ex ante, effect = 0.5, slope = 0",62,share_arm_Adjacent,0.5702401804360006
+"Ex ante, effect = 0.5, slope = 0",63,share_arm_Control,0.6145833333333334
+"Ex ante, effect = 0.5, slope = 0",63,share_arm_Treated,0.6566927663139468
+"Ex ante, effect = 0.5, slope = 0",63,share_arm_Adjacent,0.6566927663139468
+"Ex ante, effect = 0.5, slope = 0",64,share_arm_Control,0.5425152835991185
+"Ex ante, effect = 0.5, slope = 0",64,share_arm_Treated,0.5846247165797319
+"Ex ante, effect = 0.5, slope = 0",64,share_arm_Adjacent,0.5846247165797319
+"Ex ante, effect = 0.5, slope = 0",65,share_arm_Control,0.4733921733049006
+"Ex ante, effect = 0.5, slope = 0",65,share_arm_Treated,0.515501606285514
+"Ex ante, effect = 0.5, slope = 0",65,share_arm_Adjacent,0.515501606285514
+"Ex ante, effect = 0.5, slope = 0",66,share_arm_Control,0.36666666666666664
+"Ex ante, effect = 0.5, slope = 0",66,share_arm_Treated,0.40877609964728007
+"Ex ante, effect = 0.5, slope = 0",66,share_arm_Adjacent,0.40877609964728007
+"Ex ante, effect = 0.5, slope = 0",67,share_arm_Control,0.5104211189510054
+"Ex ante, effect = 0.5, slope = 0",67,share_arm_Treated,0.5525305519316188
+"Ex ante, effect = 0.5, slope = 0",67,share_arm_Adjacent,0.5525305519316188
+"Ex ante, effect = 0.5, slope = 0",68,share_arm_Control,0.695090713302035
+"Ex ante, effect = 0.5, slope = 0",68,share_arm_Treated,0.7372001462826484
+"Ex ante, effect = 0.5, slope = 0",68,share_arm_Adjacent,0.7372001462826484
+"Ex ante, effect = 0.5, slope = 0",69,share_arm_Control,0.5917059384945103
+"Ex ante, effect = 0.5, slope = 0",69,share_arm_Treated,0.6338153714751237
+"Ex ante, effect = 0.5, slope = 0",69,share_arm_Adjacent,0.6338153714751237
+"Ex ante, effect = 0.5, slope = 0",70,share_arm_Control,0.47368421052631576
+"Ex ante, effect = 0.5, slope = 0",70,share_arm_Treated,0.5157936435069291
+"Ex ante, effect = 0.5, slope = 0",70,share_arm_Adjacent,0.5157936435069291
+"Ex ante, effect = 0.5, slope = 0",71,share_arm_Control,0.5600855174124573
+"Ex ante, effect = 0.5, slope = 0",71,share_arm_Treated,0.6021949503930707
+"Ex ante, effect = 0.5, slope = 0",71,share_arm_Adjacent,0.6021949503930707
+"Ex ante, effect = 0.5, slope = 0",72,share_arm_Control,0.716867760205913
+"Ex ante, effect = 0.5, slope = 0",72,share_arm_Treated,0.7589771931865265
+"Ex ante, effect = 0.5, slope = 0",72,share_arm_Adjacent,0.7589771931865265
+"Ex ante, effect = 0.5, slope = 0",73,share_arm_Control,0.6322396877410872
+"Ex ante, effect = 0.5, slope = 0",73,share_arm_Treated,0.6743491207217006
+"Ex ante, effect = 0.5, slope = 0",73,share_arm_Adjacent,0.6743491207217006
+"Ex ante, effect = 0.5, slope = 0",74,share_arm_Control,0.6098719596432833
+"Ex ante, effect = 0.5, slope = 0",74,share_arm_Treated,0.6519813926238968
+"Ex ante, effect = 0.5, slope = 0",74,share_arm_Adjacent,0.6519813926238968
+"Ex ante, effect = 0.5, slope = 0",75,share_arm_Control,0.7157054154284133
+"Ex ante, effect = 0.5, slope = 0",75,share_arm_Treated,0.7578148484090267
+"Ex ante, effect = 0.5, slope = 0",75,share_arm_Adjacent,0.7578148484090267
+"Ex ante, effect = 0.5, slope = 0",76,share_arm_Control,0.4620253164556962
+"Ex ante, effect = 0.5, slope = 0",76,share_arm_Treated,0.5041347494363096
+"Ex ante, effect = 0.5, slope = 0",76,share_arm_Adjacent,0.5041347494363096
+"Ex ante, effect = 0.5, slope = 0",77,share_arm_Control,0.33014313607555773
+"Ex ante, effect = 0.5, slope = 0",77,share_arm_Treated,0.37225256905617116
+"Ex ante, effect = 0.5, slope = 0",77,share_arm_Adjacent,0.37225256905617116
+"Ex ante, effect = 0.5, slope = 0",78,share_arm_Control,0.507625619663771
+"Ex ante, effect = 0.5, slope = 0",78,share_arm_Treated,0.5497350526443844
+"Ex ante, effect = 0.5, slope = 0",78,share_arm_Adjacent,0.5497350526443844
+"Ex ante, effect = 0.5, slope = 0",79,share_arm_Control,0.588
+"Ex ante, effect = 0.5, slope = 0",79,share_arm_Treated,0.6301094329806134
+"Ex ante, effect = 0.5, slope = 0",79,share_arm_Adjacent,0.6301094329806134
+"Ex ante, effect = 0.5, slope = 0",80,share_arm_Control,0.5723905723905723
+"Ex ante, effect = 0.5, slope = 0",80,share_arm_Treated,0.6145000053711858
+"Ex ante, effect = 0.5, slope = 0",80,share_arm_Adjacent,0.6145000053711858
+"Ex ante, effect = 0.5, slope = 0",81,share_arm_Control,1
+"Ex ante, effect = 0.5, slope = 0",81,share_arm_Treated,1
+"Ex ante, effect = 0.5, slope = 0",81,share_arm_Adjacent,1
+"Ex ante, effect = 0.5, slope = 0",82,share_arm_Control,0.5403225806451613
+"Ex ante, effect = 0.5, slope = 0",82,share_arm_Treated,0.5824320136257747
+"Ex ante, effect = 0.5, slope = 0",82,share_arm_Adjacent,0.5824320136257747
+"Ex ante, effect = 0.5, slope = 0",83,share_arm_Control,0
+"Ex ante, effect = 0.5, slope = 0",83,share_arm_Treated,0.042109432980613405
+"Ex ante, effect = 0.5, slope = 0",83,share_arm_Adjacent,0.042109432980613405
+"Ex ante, effect = 0.5, slope = 0",84,share_arm_Control,0.6821279188221424
+"Ex ante, effect = 0.5, slope = 0",84,share_arm_Treated,0.7242373518027558
+"Ex ante, effect = 0.5, slope = 0",84,share_arm_Adjacent,0.7242373518027558
+"Ex ante, effect = 0.5, slope = 0",85,share_arm_Control,1
+"Ex ante, effect = 0.5, slope = 0",85,share_arm_Treated,1
+"Ex ante, effect = 0.5, slope = 0",85,share_arm_Adjacent,1
+"Ex ante, effect = 0.5, slope = 0",86,share_arm_Control,0.435035663953152
+"Ex ante, effect = 0.5, slope = 0",86,share_arm_Treated,0.47714509693376544
+"Ex ante, effect = 0.5, slope = 0",86,share_arm_Adjacent,0.47714509693376544
+"Ex ante, effect = 0.5, slope = 0",87,share_arm_Control,0.5184269929441785
+"Ex ante, effect = 0.5, slope = 0",87,share_arm_Treated,0.5605364259247919
+"Ex ante, effect = 0.5, slope = 0",87,share_arm_Adjacent,0.5605364259247919
+"Ex ante, effect = 0.5, slope = 0",88,share_arm_Control,0.496159733537025
+"Ex ante, effect = 0.5, slope = 0",88,share_arm_Treated,0.5382691665176385
+"Ex ante, effect = 0.5, slope = 0",88,share_arm_Adjacent,0.5382691665176385
+"Ex ante, effect = 0.75, slope = 0",1,share_arm_Control,0.5696442261507662
+"Ex ante, effect = 0.75, slope = 0",1,share_arm_Treated,0.6328083756216862
+"Ex ante, effect = 0.75, slope = 0",1,share_arm_Adjacent,0.6328083756216862
+"Ex ante, effect = 0.75, slope = 0",2,share_arm_Control,0.7204457890459194
+"Ex ante, effect = 0.75, slope = 0",2,share_arm_Treated,0.7836099385168395
+"Ex ante, effect = 0.75, slope = 0",2,share_arm_Adjacent,0.7836099385168395
+"Ex ante, effect = 0.75, slope = 0",3,share_arm_Control,0.3597832507887347
+"Ex ante, effect = 0.75, slope = 0",3,share_arm_Treated,0.4229474002596547
+"Ex ante, effect = 0.75, slope = 0",3,share_arm_Adjacent,0.4229474002596547
+"Ex ante, effect = 0.75, slope = 0",4,share_arm_Control,0.5623545093969797
+"Ex ante, effect = 0.75, slope = 0",4,share_arm_Treated,0.6255186588678998
+"Ex ante, effect = 0.75, slope = 0",4,share_arm_Adjacent,0.6255186588678998
+"Ex ante, effect = 0.75, slope = 0",5,share_arm_Control,0.5614110434263442
+"Ex ante, effect = 0.75, slope = 0",5,share_arm_Treated,0.6245751928972643
+"Ex ante, effect = 0.75, slope = 0",5,share_arm_Adjacent,0.6245751928972643
+"Ex ante, effect = 0.75, slope = 0",6,share_arm_Control,0.607244754541389
+"Ex ante, effect = 0.75, slope = 0",6,share_arm_Treated,0.6704089040123091
+"Ex ante, effect = 0.75, slope = 0",6,share_arm_Adjacent,0.6704089040123091
+"Ex ante, effect = 0.75, slope = 0",7,share_arm_Control,0.5540950790714643
+"Ex ante, effect = 0.75, slope = 0",7,share_arm_Treated,0.6172592285423844
+"Ex ante, effect = 0.75, slope = 0",7,share_arm_Adjacent,0.6172592285423844
+"Ex ante, effect = 0.75, slope = 0",8,share_arm_Control,0.43636094403717596
+"Ex ante, effect = 0.75, slope = 0",8,share_arm_Treated,0.499525093508096
+"Ex ante, effect = 0.75, slope = 0",8,share_arm_Adjacent,0.499525093508096
+"Ex ante, effect = 0.75, slope = 0",9,share_arm_Control,0.5201938610662359
+"Ex ante, effect = 0.75, slope = 0",9,share_arm_Treated,0.583358010537156
+"Ex ante, effect = 0.75, slope = 0",9,share_arm_Adjacent,0.583358010537156
+"Ex ante, effect = 0.75, slope = 0",10,share_arm_Control,0.5249343832020997
+"Ex ante, effect = 0.75, slope = 0",10,share_arm_Treated,0.5880985326730198
+"Ex ante, effect = 0.75, slope = 0",10,share_arm_Adjacent,0.5880985326730198
+"Ex ante, effect = 0.75, slope = 0",11,share_arm_Control,0.5883778978293078
+"Ex ante, effect = 0.75, slope = 0",11,share_arm_Treated,0.6515420473002279
+"Ex ante, effect = 0.75, slope = 0",11,share_arm_Adjacent,0.6515420473002279
+"Ex ante, effect = 0.75, slope = 0",12,share_arm_Control,0.6610577058850865
+"Ex ante, effect = 0.75, slope = 0",12,share_arm_Treated,0.7242218553560066
+"Ex ante, effect = 0.75, slope = 0",12,share_arm_Adjacent,0.7242218553560066
+"Ex ante, effect = 0.75, slope = 0",13,share_arm_Control,0.42175248363073126
+"Ex ante, effect = 0.75, slope = 0",13,share_arm_Treated,0.4849166331016513
+"Ex ante, effect = 0.75, slope = 0",13,share_arm_Adjacent,0.4849166331016513
+"Ex ante, effect = 0.75, slope = 0",14,share_arm_Control,0.4459721880823544
+"Ex ante, effect = 0.75, slope = 0",14,share_arm_Treated,0.5091363375532745
+"Ex ante, effect = 0.75, slope = 0",14,share_arm_Adjacent,0.5091363375532745
+"Ex ante, effect = 0.75, slope = 0",15,share_arm_Control,0.38881188826319785
+"Ex ante, effect = 0.75, slope = 0",15,share_arm_Treated,0.4519760377341179
+"Ex ante, effect = 0.75, slope = 0",15,share_arm_Adjacent,0.4519760377341179
+"Ex ante, effect = 0.75, slope = 0",16,share_arm_Control,0.6067415730337079
+"Ex ante, effect = 0.75, slope = 0",16,share_arm_Treated,0.669905722504628
+"Ex ante, effect = 0.75, slope = 0",16,share_arm_Adjacent,0.669905722504628
+"Ex ante, effect = 0.75, slope = 0",17,share_arm_Control,0.6618705035971223
+"Ex ante, effect = 0.75, slope = 0",17,share_arm_Treated,0.7250346530680424
+"Ex ante, effect = 0.75, slope = 0",17,share_arm_Adjacent,0.7250346530680424
+"Ex ante, effect = 0.75, slope = 0",18,share_arm_Control,0.48575870430617574
+"Ex ante, effect = 0.75, slope = 0",18,share_arm_Treated,0.5489228537770958
+"Ex ante, effect = 0.75, slope = 0",18,share_arm_Adjacent,0.5489228537770958
+"Ex ante, effect = 0.75, slope = 0",19,share_arm_Control,0.5411816446174234
+"Ex ante, effect = 0.75, slope = 0",19,share_arm_Treated,0.6043457940883434
+"Ex ante, effect = 0.75, slope = 0",19,share_arm_Adjacent,0.6043457940883434
+"Ex ante, effect = 0.75, slope = 0",20,share_arm_Control,0.5322723045233454
+"Ex ante, effect = 0.75, slope = 0",20,share_arm_Treated,0.5954364539942655
+"Ex ante, effect = 0.75, slope = 0",20,share_arm_Adjacent,0.5954364539942655
+"Ex ante, effect = 0.75, slope = 0",21,share_arm_Control,0.42540401989095145
+"Ex ante, effect = 0.75, slope = 0",21,share_arm_Treated,0.4885681693618715
+"Ex ante, effect = 0.75, slope = 0",21,share_arm_Adjacent,0.4885681693618715
+"Ex ante, effect = 0.75, slope = 0",22,share_arm_Control,0.3889143787274419
+"Ex ante, effect = 0.75, slope = 0",22,share_arm_Treated,0.4520785281983619
+"Ex ante, effect = 0.75, slope = 0",22,share_arm_Adjacent,0.4520785281983619
+"Ex ante, effect = 0.75, slope = 0",23,share_arm_Control,0.5913352017090603
+"Ex ante, effect = 0.75, slope = 0",23,share_arm_Treated,0.6544993511799804
+"Ex ante, effect = 0.75, slope = 0",23,share_arm_Adjacent,0.6544993511799804
+"Ex ante, effect = 0.75, slope = 0",24,share_arm_Control,0.4980542166584666
+"Ex ante, effect = 0.75, slope = 0",24,share_arm_Treated,0.5612183661293867
+"Ex ante, effect = 0.75, slope = 0",24,share_arm_Adjacent,0.5612183661293867
+"Ex ante, effect = 0.75, slope = 0",25,share_arm_Control,0.5001872654828678
+"Ex ante, effect = 0.75, slope = 0",25,share_arm_Treated,0.5633514149537879
+"Ex ante, effect = 0.75, slope = 0",25,share_arm_Adjacent,0.5633514149537879
+"Ex ante, effect = 0.75, slope = 0",26,share_arm_Control,0.6259603299823533
+"Ex ante, effect = 0.75, slope = 0",26,share_arm_Treated,0.6891244794532734
+"Ex ante, effect = 0.75, slope = 0",26,share_arm_Adjacent,0.6891244794532734
+"Ex ante, effect = 0.75, slope = 0",27,share_arm_Control,0.622204202892178
+"Ex ante, effect = 0.75, slope = 0",27,share_arm_Treated,0.6853683523630981
+"Ex ante, effect = 0.75, slope = 0",27,share_arm_Adjacent,0.6853683523630981
+"Ex ante, effect = 0.75, slope = 0",28,share_arm_Control,0.46871288327068666
+"Ex ante, effect = 0.75, slope = 0",28,share_arm_Treated,0.5318770327416067
+"Ex ante, effect = 0.75, slope = 0",28,share_arm_Adjacent,0.5318770327416067
+"Ex ante, effect = 0.75, slope = 0",29,share_arm_Control,0.5537536998367945
+"Ex ante, effect = 0.75, slope = 0",29,share_arm_Treated,0.6169178493077145
+"Ex ante, effect = 0.75, slope = 0",29,share_arm_Adjacent,0.6169178493077145
+"Ex ante, effect = 0.75, slope = 0",30,share_arm_Control,0.43646408839779005
+"Ex ante, effect = 0.75, slope = 0",30,share_arm_Treated,0.4996282378687101
+"Ex ante, effect = 0.75, slope = 0",30,share_arm_Adjacent,0.4996282378687101
+"Ex ante, effect = 0.75, slope = 0",31,share_arm_Control,0.652317880794702
+"Ex ante, effect = 0.75, slope = 0",31,share_arm_Treated,0.7154820302656221
+"Ex ante, effect = 0.75, slope = 0",31,share_arm_Adjacent,0.7154820302656221
+"Ex ante, effect = 0.75, slope = 0",32,share_arm_Control,0.5408163265306123
+"Ex ante, effect = 0.75, slope = 0",32,share_arm_Treated,0.6039804760015324
+"Ex ante, effect = 0.75, slope = 0",32,share_arm_Adjacent,0.6039804760015324
+"Ex ante, effect = 0.75, slope = 0",33,share_arm_Control,0.5919732441471572
+"Ex ante, effect = 0.75, slope = 0",33,share_arm_Treated,0.6551373936180773
+"Ex ante, effect = 0.75, slope = 0",33,share_arm_Adjacent,0.6551373936180773
+"Ex ante, effect = 0.75, slope = 0",34,share_arm_Control,0.6468401486988847
+"Ex ante, effect = 0.75, slope = 0",34,share_arm_Treated,0.7100042981698048
+"Ex ante, effect = 0.75, slope = 0",34,share_arm_Adjacent,0.7100042981698048
+"Ex ante, effect = 0.75, slope = 0",35,share_arm_Control,0.48214285714285715
+"Ex ante, effect = 0.75, slope = 0",35,share_arm_Treated,0.5453070066137772
+"Ex ante, effect = 0.75, slope = 0",35,share_arm_Adjacent,0.5453070066137772
+"Ex ante, effect = 0.75, slope = 0",36,share_arm_Control,0.591023057562486
+"Ex ante, effect = 0.75, slope = 0",36,share_arm_Treated,0.654187207033406
+"Ex ante, effect = 0.75, slope = 0",36,share_arm_Adjacent,0.654187207033406
+"Ex ante, effect = 0.75, slope = 0",37,share_arm_Control,0.41015032212315783
+"Ex ante, effect = 0.75, slope = 0",37,share_arm_Treated,0.47331447159407786
+"Ex ante, effect = 0.75, slope = 0",37,share_arm_Adjacent,0.47331447159407786
+"Ex ante, effect = 0.75, slope = 0",38,share_arm_Control,0.5284930146044013
+"Ex ante, effect = 0.75, slope = 0",38,share_arm_Treated,0.5916571640753214
+"Ex ante, effect = 0.75, slope = 0",38,share_arm_Adjacent,0.5916571640753214
+"Ex ante, effect = 0.75, slope = 0",39,share_arm_Control,0.4664429530201342
+"Ex ante, effect = 0.75, slope = 0",39,share_arm_Treated,0.5296071024910542
+"Ex ante, effect = 0.75, slope = 0",39,share_arm_Adjacent,0.5296071024910542
+"Ex ante, effect = 0.75, slope = 0",40,share_arm_Control,0.45190839694656487
+"Ex ante, effect = 0.75, slope = 0",40,share_arm_Treated,0.5150725464174849
+"Ex ante, effect = 0.75, slope = 0",40,share_arm_Adjacent,0.5150725464174849
+"Ex ante, effect = 0.75, slope = 0",41,share_arm_Control,0.5426331464784863
+"Ex ante, effect = 0.75, slope = 0",41,share_arm_Treated,0.6057972959494063
+"Ex ante, effect = 0.75, slope = 0",41,share_arm_Adjacent,0.6057972959494063
+"Ex ante, effect = 0.75, slope = 0",42,share_arm_Control,0.5766220778713098
+"Ex ante, effect = 0.75, slope = 0",42,share_arm_Treated,0.6397862273422299
+"Ex ante, effect = 0.75, slope = 0",42,share_arm_Adjacent,0.6397862273422299
+"Ex ante, effect = 0.75, slope = 0",43,share_arm_Control,0.4838465789690686
+"Ex ante, effect = 0.75, slope = 0",43,share_arm_Treated,0.5470107284399887
+"Ex ante, effect = 0.75, slope = 0",43,share_arm_Adjacent,0.5470107284399887
+"Ex ante, effect = 0.75, slope = 0",44,share_arm_Control,0.5589525077457472
+"Ex ante, effect = 0.75, slope = 0",44,share_arm_Treated,0.6221166572166673
+"Ex ante, effect = 0.75, slope = 0",44,share_arm_Adjacent,0.6221166572166673
+"Ex ante, effect = 0.75, slope = 0",45,share_arm_Control,0.5513631126980475
+"Ex ante, effect = 0.75, slope = 0",45,share_arm_Treated,0.6145272621689676
+"Ex ante, effect = 0.75, slope = 0",45,share_arm_Adjacent,0.6145272621689676
+"Ex ante, effect = 0.75, slope = 0",46,share_arm_Control,0.40252947334117134
+"Ex ante, effect = 0.75, slope = 0",46,share_arm_Treated,0.46569362281209137
+"Ex ante, effect = 0.75, slope = 0",46,share_arm_Adjacent,0.46569362281209137
+"Ex ante, effect = 0.75, slope = 0",47,share_arm_Control,0.5686688921009339
+"Ex ante, effect = 0.75, slope = 0",47,share_arm_Treated,0.6318330415718539
+"Ex ante, effect = 0.75, slope = 0",47,share_arm_Adjacent,0.6318330415718539
+"Ex ante, effect = 0.75, slope = 0",48,share_arm_Control,0.34725405287474775
+"Ex ante, effect = 0.75, slope = 0",48,share_arm_Treated,0.4104182023456678
+"Ex ante, effect = 0.75, slope = 0",48,share_arm_Adjacent,0.4104182023456678
+"Ex ante, effect = 0.75, slope = 0",49,share_arm_Control,0.4775510204081633
+"Ex ante, effect = 0.75, slope = 0",49,share_arm_Treated,0.5407151698790833
+"Ex ante, effect = 0.75, slope = 0",49,share_arm_Adjacent,0.5407151698790833
+"Ex ante, effect = 0.75, slope = 0",50,share_arm_Control,0.6244366834618446
+"Ex ante, effect = 0.75, slope = 0",50,share_arm_Treated,0.6876008329327646
+"Ex ante, effect = 0.75, slope = 0",50,share_arm_Adjacent,0.6876008329327646
+"Ex ante, effect = 0.75, slope = 0",51,share_arm_Control,0.5039874108994489
+"Ex ante, effect = 0.75, slope = 0",51,share_arm_Treated,0.567151560370369
+"Ex ante, effect = 0.75, slope = 0",51,share_arm_Adjacent,0.567151560370369
+"Ex ante, effect = 0.75, slope = 0",52,share_arm_Control,0.5043859649122807
+"Ex ante, effect = 0.75, slope = 0",52,share_arm_Treated,0.5675501143832008
+"Ex ante, effect = 0.75, slope = 0",52,share_arm_Adjacent,0.5675501143832008
+"Ex ante, effect = 0.75, slope = 0",53,share_arm_Control,0.49678196721598494
+"Ex ante, effect = 0.75, slope = 0",53,share_arm_Treated,0.559946116686905
+"Ex ante, effect = 0.75, slope = 0",53,share_arm_Adjacent,0.559946116686905
+"Ex ante, effect = 0.75, slope = 0",54,share_arm_Control,0.5352798053527981
+"Ex ante, effect = 0.75, slope = 0",54,share_arm_Treated,0.5984439548237181
+"Ex ante, effect = 0.75, slope = 0",54,share_arm_Adjacent,0.5984439548237181
+"Ex ante, effect = 0.75, slope = 0",55,share_arm_Control,0.6390134529147982
+"Ex ante, effect = 0.75, slope = 0",55,share_arm_Treated,0.7021776023857182
+"Ex ante, effect = 0.75, slope = 0",55,share_arm_Adjacent,0.7021776023857182
+"Ex ante, effect = 0.75, slope = 0",56,share_arm_Control,0.6814516129032258
+"Ex ante, effect = 0.75, slope = 0",56,share_arm_Treated,0.7446157623741458
+"Ex ante, effect = 0.75, slope = 0",56,share_arm_Adjacent,0.7446157623741458
+"Ex ante, effect = 0.75, slope = 0",57,share_arm_Control,0.6467470696638776
+"Ex ante, effect = 0.75, slope = 0",57,share_arm_Treated,0.7099112191347977
+"Ex ante, effect = 0.75, slope = 0",57,share_arm_Adjacent,0.7099112191347977
+"Ex ante, effect = 0.75, slope = 0",58,share_arm_Control,0.5129709836477043
+"Ex ante, effect = 0.75, slope = 0",58,share_arm_Treated,0.5761351331186244
+"Ex ante, effect = 0.75, slope = 0",58,share_arm_Adjacent,0.5761351331186244
+"Ex ante, effect = 0.75, slope = 0",59,share_arm_Control,0.7343953052829737
+"Ex ante, effect = 0.75, slope = 0",59,share_arm_Treated,0.7975594547538938
+"Ex ante, effect = 0.75, slope = 0",59,share_arm_Adjacent,0.7975594547538938
+"Ex ante, effect = 0.75, slope = 0",60,share_arm_Control,0.6742759316969993
+"Ex ante, effect = 0.75, slope = 0",60,share_arm_Treated,0.7374400811679194
+"Ex ante, effect = 0.75, slope = 0",60,share_arm_Adjacent,0.7374400811679194
+"Ex ante, effect = 0.75, slope = 0",61,share_arm_Control,0.5306461789828292
+"Ex ante, effect = 0.75, slope = 0",61,share_arm_Treated,0.5938103284537493
+"Ex ante, effect = 0.75, slope = 0",61,share_arm_Adjacent,0.5938103284537493
+"Ex ante, effect = 0.75, slope = 0",62,share_arm_Control,0.5327930964190443
+"Ex ante, effect = 0.75, slope = 0",62,share_arm_Treated,0.5959572458899643
+"Ex ante, effect = 0.75, slope = 0",62,share_arm_Adjacent,0.5959572458899643
+"Ex ante, effect = 0.75, slope = 0",63,share_arm_Control,0.6145833333333334
+"Ex ante, effect = 0.75, slope = 0",63,share_arm_Treated,0.6777474828042535
+"Ex ante, effect = 0.75, slope = 0",63,share_arm_Adjacent,0.6777474828042535
+"Ex ante, effect = 0.75, slope = 0",64,share_arm_Control,0.37072846031120593
+"Ex ante, effect = 0.75, slope = 0",64,share_arm_Treated,0.43389260978212596
+"Ex ante, effect = 0.75, slope = 0",64,share_arm_Adjacent,0.43389260978212596
+"Ex ante, effect = 0.75, slope = 0",65,share_arm_Control,0.6246838480275102
+"Ex ante, effect = 0.75, slope = 0",65,share_arm_Treated,0.6878479974984303
+"Ex ante, effect = 0.75, slope = 0",65,share_arm_Adjacent,0.6878479974984303
+"Ex ante, effect = 0.75, slope = 0",66,share_arm_Control,0.36666666666666664
+"Ex ante, effect = 0.75, slope = 0",66,share_arm_Treated,0.42983081613758667
+"Ex ante, effect = 0.75, slope = 0",66,share_arm_Adjacent,0.42983081613758667
+"Ex ante, effect = 0.75, slope = 0",67,share_arm_Control,0.4042118614639655
+"Ex ante, effect = 0.75, slope = 0",67,share_arm_Treated,0.4673760109348855
+"Ex ante, effect = 0.75, slope = 0",67,share_arm_Adjacent,0.4673760109348855
+"Ex ante, effect = 0.75, slope = 0",68,share_arm_Control,0.5490664582623423
+"Ex ante, effect = 0.75, slope = 0",68,share_arm_Treated,0.6122306077332624
+"Ex ante, effect = 0.75, slope = 0",68,share_arm_Adjacent,0.6122306077332624
+"Ex ante, effect = 0.75, slope = 0",69,share_arm_Control,0.46120521092347816
+"Ex ante, effect = 0.75, slope = 0",69,share_arm_Treated,0.5243693603943982
+"Ex ante, effect = 0.75, slope = 0",69,share_arm_Adjacent,0.5243693603943982
+"Ex ante, effect = 0.75, slope = 0",70,share_arm_Control,0.47368421052631576
+"Ex ante, effect = 0.75, slope = 0",70,share_arm_Treated,0.5368483599972358
+"Ex ante, effect = 0.75, slope = 0",70,share_arm_Adjacent,0.5368483599972358
+"Ex ante, effect = 0.75, slope = 0",71,share_arm_Control,0.6448586807413512
+"Ex ante, effect = 0.75, slope = 0",71,share_arm_Treated,0.7080228302122713
+"Ex ante, effect = 0.75, slope = 0",71,share_arm_Adjacent,0.7080228302122713
+"Ex ante, effect = 0.75, slope = 0",72,share_arm_Control,0.6530923382782805
+"Ex ante, effect = 0.75, slope = 0",72,share_arm_Treated,0.7162564877492006
+"Ex ante, effect = 0.75, slope = 0",72,share_arm_Adjacent,0.7162564877492006
+"Ex ante, effect = 0.75, slope = 0",73,share_arm_Control,0.5123921111014109
+"Ex ante, effect = 0.75, slope = 0",73,share_arm_Treated,0.575556260572331
+"Ex ante, effect = 0.75, slope = 0",73,share_arm_Adjacent,0.575556260572331
+"Ex ante, effect = 0.75, slope = 0",74,share_arm_Control,0.6475956173389659
+"Ex ante, effect = 0.75, slope = 0",74,share_arm_Treated,0.710759766809886
+"Ex ante, effect = 0.75, slope = 0",74,share_arm_Adjacent,0.710759766809886
+"Ex ante, effect = 0.75, slope = 0",75,share_arm_Control,0.7046564808616866
+"Ex ante, effect = 0.75, slope = 0",75,share_arm_Treated,0.7678206303326067
+"Ex ante, effect = 0.75, slope = 0",75,share_arm_Adjacent,0.7678206303326067
+"Ex ante, effect = 0.75, slope = 0",76,share_arm_Control,0.4620253164556962
+"Ex ante, effect = 0.75, slope = 0",76,share_arm_Treated,0.5251894659266163
+"Ex ante, effect = 0.75, slope = 0",76,share_arm_Adjacent,0.5251894659266163
+"Ex ante, effect = 0.75, slope = 0",77,share_arm_Control,0.37935977482447836
+"Ex ante, effect = 0.75, slope = 0",77,share_arm_Treated,0.4425239242953984
+"Ex ante, effect = 0.75, slope = 0",77,share_arm_Adjacent,0.4425239242953984
+"Ex ante, effect = 0.75, slope = 0",78,share_arm_Control,0.5518695948011234
+"Ex ante, effect = 0.75, slope = 0",78,share_arm_Treated,0.6150337442720435
+"Ex ante, effect = 0.75, slope = 0",78,share_arm_Adjacent,0.6150337442720435
+"Ex ante, effect = 0.75, slope = 0",79,share_arm_Control,0.588
+"Ex ante, effect = 0.75, slope = 0",79,share_arm_Treated,0.65116414947092
+"Ex ante, effect = 0.75, slope = 0",79,share_arm_Adjacent,0.65116414947092
+"Ex ante, effect = 0.75, slope = 0",80,share_arm_Control,0.5723905723905723
+"Ex ante, effect = 0.75, slope = 0",80,share_arm_Treated,0.6355547218614924
+"Ex ante, effect = 0.75, slope = 0",80,share_arm_Adjacent,0.6355547218614924
+"Ex ante, effect = 0.75, slope = 0",81,share_arm_Control,1
+"Ex ante, effect = 0.75, slope = 0",81,share_arm_Treated,1
+"Ex ante, effect = 0.75, slope = 0",81,share_arm_Adjacent,1
+"Ex ante, effect = 0.75, slope = 0",82,share_arm_Control,0.5403225806451613
+"Ex ante, effect = 0.75, slope = 0",82,share_arm_Treated,0.6034867301160813
+"Ex ante, effect = 0.75, slope = 0",82,share_arm_Adjacent,0.6034867301160813
+"Ex ante, effect = 0.75, slope = 0",83,share_arm_Control,0
+"Ex ante, effect = 0.75, slope = 0",83,share_arm_Treated,0.06316414947092004
+"Ex ante, effect = 0.75, slope = 0",83,share_arm_Adjacent,0.06316414947092004
+"Ex ante, effect = 0.75, slope = 0",84,share_arm_Control,0.5580686116646902
+"Ex ante, effect = 0.75, slope = 0",84,share_arm_Treated,0.6212327611356103
+"Ex ante, effect = 0.75, slope = 0",84,share_arm_Adjacent,0.6212327611356103
+"Ex ante, effect = 0.75, slope = 0",85,share_arm_Control,1
+"Ex ante, effect = 0.75, slope = 0",85,share_arm_Treated,1
+"Ex ante, effect = 0.75, slope = 0",85,share_arm_Adjacent,1
+"Ex ante, effect = 0.75, slope = 0",86,share_arm_Control,0.5080920661706174
+"Ex ante, effect = 0.75, slope = 0",86,share_arm_Treated,0.5712562156415375
+"Ex ante, effect = 0.75, slope = 0",86,share_arm_Adjacent,0.5712562156415375
+"Ex ante, effect = 0.75, slope = 0",87,share_arm_Control,0.5329293924094198
+"Ex ante, effect = 0.75, slope = 0",87,share_arm_Treated,0.5960935418803399
+"Ex ante, effect = 0.75, slope = 0",87,share_arm_Adjacent,0.5960935418803399
+"Ex ante, effect = 0.75, slope = 0",88,share_arm_Control,0.38600544233729056
+"Ex ante, effect = 0.75, slope = 0",88,share_arm_Treated,0.4491695918082106
+"Ex ante, effect = 0.75, slope = 0",88,share_arm_Adjacent,0.4491695918082106
+"Ex ante, effect = 1, slope = 0",1,share_arm_Control,0.6482733265604069
+"Ex ante, effect = 1, slope = 0",1,share_arm_Treated,0.7324921925216342
+"Ex ante, effect = 1, slope = 0",1,share_arm_Adjacent,0.7324921925216342
+"Ex ante, effect = 1, slope = 0",2,share_arm_Control,0.6806775339481701
+"Ex ante, effect = 1, slope = 0",2,share_arm_Treated,0.7648963999093974
+"Ex ante, effect = 1, slope = 0",2,share_arm_Adjacent,0.7648963999093974
+"Ex ante, effect = 1, slope = 0",3,share_arm_Control,0.4017003616793928
+"Ex ante, effect = 1, slope = 0",3,share_arm_Treated,0.4859192276406201
+"Ex ante, effect = 1, slope = 0",3,share_arm_Adjacent,0.4859192276406201
+"Ex ante, effect = 1, slope = 0",4,share_arm_Control,0.6475518936499675
+"Ex ante, effect = 1, slope = 0",4,share_arm_Treated,0.7317707596111948
+"Ex ante, effect = 1, slope = 0",4,share_arm_Adjacent,0.7317707596111948
+"Ex ante, effect = 1, slope = 0",5,share_arm_Control,0.6378730107202757
+"Ex ante, effect = 1, slope = 0",5,share_arm_Treated,0.722091876681503
+"Ex ante, effect = 1, slope = 0",5,share_arm_Adjacent,0.722091876681503
+"Ex ante, effect = 1, slope = 0",6,share_arm_Control,0.607244754541389
+"Ex ante, effect = 1, slope = 0",6,share_arm_Treated,0.6914636205026163
+"Ex ante, effect = 1, slope = 0",6,share_arm_Adjacent,0.6914636205026163
+"Ex ante, effect = 1, slope = 0",7,share_arm_Control,0.5768561498945706
+"Ex ante, effect = 1, slope = 0",7,share_arm_Treated,0.6610750158557979
+"Ex ante, effect = 1, slope = 0",7,share_arm_Adjacent,0.6610750158557979
+"Ex ante, effect = 1, slope = 0",8,share_arm_Control,0.5165745962530259
+"Ex ante, effect = 1, slope = 0",8,share_arm_Treated,0.6007934622142532
+"Ex ante, effect = 1, slope = 0",8,share_arm_Adjacent,0.6007934622142532
+"Ex ante, effect = 1, slope = 0",9,share_arm_Control,0.5201938610662359
+"Ex ante, effect = 1, slope = 0",9,share_arm_Treated,0.6044127270274632
+"Ex ante, effect = 1, slope = 0",9,share_arm_Adjacent,0.6044127270274632
+"Ex ante, effect = 1, slope = 0",10,share_arm_Control,0.5249343832020997
+"Ex ante, effect = 1, slope = 0",10,share_arm_Treated,0.609153249163327
+"Ex ante, effect = 1, slope = 0",10,share_arm_Adjacent,0.609153249163327
+"Ex ante, effect = 1, slope = 0",11,share_arm_Control,0.6178698640238643
+"Ex ante, effect = 1, slope = 0",11,share_arm_Treated,0.7020887299850916
+"Ex ante, effect = 1, slope = 0",11,share_arm_Adjacent,0.7020887299850916
+"Ex ante, effect = 1, slope = 0",12,share_arm_Control,0.6978993487291041
+"Ex ante, effect = 1, slope = 0",12,share_arm_Treated,0.7821182146903314
+"Ex ante, effect = 1, slope = 0",12,share_arm_Adjacent,0.7821182146903314
+"Ex ante, effect = 1, slope = 0",13,share_arm_Control,0.42175248363073126
+"Ex ante, effect = 1, slope = 0",13,share_arm_Treated,0.5059713495919586
+"Ex ante, effect = 1, slope = 0",13,share_arm_Adjacent,0.5059713495919586
+"Ex ante, effect = 1, slope = 0",14,share_arm_Control,0.5754024790471249
+"Ex ante, effect = 1, slope = 0",14,share_arm_Treated,0.6596213450083522
+"Ex ante, effect = 1, slope = 0",14,share_arm_Adjacent,0.6596213450083522
+"Ex ante, effect = 1, slope = 0",15,share_arm_Control,0.5137049862773181
+"Ex ante, effect = 1, slope = 0",15,share_arm_Treated,0.5979238522385454
+"Ex ante, effect = 1, slope = 0",15,share_arm_Adjacent,0.5979238522385454
+"Ex ante, effect = 1, slope = 0",16,share_arm_Control,0.6067415730337079
+"Ex ante, effect = 1, slope = 0",16,share_arm_Treated,0.6909604389949352
+"Ex ante, effect = 1, slope = 0",16,share_arm_Adjacent,0.6909604389949352
+"Ex ante, effect = 1, slope = 0",17,share_arm_Control,0.6618705035971223
+"Ex ante, effect = 1, slope = 0",17,share_arm_Treated,0.7460893695583496
+"Ex ante, effect = 1, slope = 0",17,share_arm_Adjacent,0.7460893695583496
+"Ex ante, effect = 1, slope = 0",18,share_arm_Control,0.5560294681698283
+"Ex ante, effect = 1, slope = 0",18,share_arm_Treated,0.6402483341310556
+"Ex ante, effect = 1, slope = 0",18,share_arm_Adjacent,0.6402483341310556
+"Ex ante, effect = 1, slope = 0",19,share_arm_Control,0.3815658128799978
+"Ex ante, effect = 1, slope = 0",19,share_arm_Treated,0.4657846788412251
+"Ex ante, effect = 1, slope = 0",19,share_arm_Adjacent,0.4657846788412251
+"Ex ante, effect = 1, slope = 0",20,share_arm_Control,0.5301051714076361
+"Ex ante, effect = 1, slope = 0",20,share_arm_Treated,0.6143240373688634
+"Ex ante, effect = 1, slope = 0",20,share_arm_Adjacent,0.6143240373688634
+"Ex ante, effect = 1, slope = 0",21,share_arm_Control,0.4987934074299788
+"Ex ante, effect = 1, slope = 0",21,share_arm_Treated,0.5830122733912061
+"Ex ante, effect = 1, slope = 0",21,share_arm_Adjacent,0.5830122733912061
+"Ex ante, effect = 1, slope = 0",22,share_arm_Control,0.5183446696922125
+"Ex ante, effect = 1, slope = 0",22,share_arm_Treated,0.6025635356534398
+"Ex ante, effect = 1, slope = 0",22,share_arm_Adjacent,0.6025635356534398
+"Ex ante, effect = 1, slope = 0",23,share_arm_Control,0.46045162987478544
+"Ex ante, effect = 1, slope = 0",23,share_arm_Treated,0.5446704958360127
+"Ex ante, effect = 1, slope = 0",23,share_arm_Adjacent,0.5446704958360127
+"Ex ante, effect = 1, slope = 0",24,share_arm_Control,0.4748329584280254
+"Ex ante, effect = 1, slope = 0",24,share_arm_Treated,0.5590518243892527
+"Ex ante, effect = 1, slope = 0",24,share_arm_Adjacent,0.5590518243892527
+"Ex ante, effect = 1, slope = 0",25,share_arm_Control,0.62602564409024275
+"Ex ante, effect = 1, slope = 0",25,share_arm_Treated,0.71024451005147
+"Ex ante, effect = 1, slope = 0",25,share_arm_Adjacent,0.71024451005147
+"Ex ante, effect = 1, slope = 0",26,share_arm_Control,0.4087432999466292
+"Ex ante, effect = 1, slope = 0",26,share_arm_Treated,0.4929621659078565
+"Ex ante, effect = 1, slope = 0",26,share_arm_Adjacent,0.4929621659078565
+"Ex ante, effect = 1, slope = 0",27,share_arm_Control,0.46944376634678225
+"Ex ante, effect = 1, slope = 0",27,share_arm_Treated,0.5536626323080095
+"Ex ante, effect = 1, slope = 0",27,share_arm_Adjacent,0.5536626323080095
+"Ex ante, effect = 1, slope = 0",28,share_arm_Control,0.5534860465995806
+"Ex ante, effect = 1, slope = 0",28,share_arm_Treated,0.6377049125608079
+"Ex ante, effect = 1, slope = 0",28,share_arm_Adjacent,0.6377049125608079
+"Ex ante, effect = 1, slope = 0",29,share_arm_Control,0.590595342680812
+"Ex ante, effect = 1, slope = 0",29,share_arm_Treated,0.6748142086420393
+"Ex ante, effect = 1, slope = 0",29,share_arm_Adjacent,0.6748142086420393
+"Ex ante, effect = 1, slope = 0",30,share_arm_Control,0.43646408839779005
+"Ex ante, effect = 1, slope = 0",30,share_arm_Treated,0.5206829543590173
+"Ex ante, effect = 1, slope = 0",30,share_arm_Adjacent,0.5206829543590173
+"Ex ante, effect = 1, slope = 0",31,share_arm_Control,0.652317880794702
+"Ex ante, effect = 1, slope = 0",31,share_arm_Treated,0.7365367467559293
+"Ex ante, effect = 1, slope = 0",31,share_arm_Adjacent,0.7365367467559293
+"Ex ante, effect = 1, slope = 0",32,share_arm_Control,0.5408163265306123
+"Ex ante, effect = 1, slope = 0",32,share_arm_Treated,0.6250351924918396
+"Ex ante, effect = 1, slope = 0",32,share_arm_Adjacent,0.6250351924918396
+"Ex ante, effect = 1, slope = 0",33,share_arm_Control,0.5919732441471572
+"Ex ante, effect = 1, slope = 0",33,share_arm_Treated,0.6761921101083845
+"Ex ante, effect = 1, slope = 0",33,share_arm_Adjacent,0.6761921101083845
+"Ex ante, effect = 1, slope = 0",34,share_arm_Control,0.6468401486988847
+"Ex ante, effect = 1, slope = 0",34,share_arm_Treated,0.731059014660112
+"Ex ante, effect = 1, slope = 0",34,share_arm_Adjacent,0.731059014660112
+"Ex ante, effect = 1, slope = 0",35,share_arm_Control,0.48214285714285715
+"Ex ante, effect = 1, slope = 0",35,share_arm_Treated,0.5663617231040844
+"Ex ante, effect = 1, slope = 0",35,share_arm_Adjacent,0.5663617231040844
+"Ex ante, effect = 1, slope = 0",36,share_arm_Control,0.5327276107739731
+"Ex ante, effect = 1, slope = 0",36,share_arm_Treated,0.6169464767352004
+"Ex ante, effect = 1, slope = 0",36,share_arm_Adjacent,0.6169464767352004
+"Ex ante, effect = 1, slope = 0",37,share_arm_Control,0.439540618778502
+"Ex ante, effect = 1, slope = 0",37,share_arm_Treated,0.5237594847397292
+"Ex ante, effect = 1, slope = 0",37,share_arm_Adjacent,0.5237594847397292
+"Ex ante, effect = 1, slope = 0",38,share_arm_Control,0.4233734149042098
+"Ex ante, effect = 1, slope = 0",38,share_arm_Treated,0.5075922808654371
+"Ex ante, effect = 1, slope = 0",38,share_arm_Adjacent,0.5075922808654371
+"Ex ante, effect = 1, slope = 0",39,share_arm_Control,0.4664429530201342
+"Ex ante, effect = 1, slope = 0",39,share_arm_Treated,0.5506618189813615
+"Ex ante, effect = 1, slope = 0",39,share_arm_Adjacent,0.5506618189813615
+"Ex ante, effect = 1, slope = 0",40,share_arm_Control,0.45190839694656487
+"Ex ante, effect = 1, slope = 0",40,share_arm_Treated,0.5361272629077921
+"Ex ante, effect = 1, slope = 0",40,share_arm_Adjacent,0.5361272629077921
+"Ex ante, effect = 1, slope = 0",41,share_arm_Control,0.5075587331677041
+"Ex ante, effect = 1, slope = 0",41,share_arm_Treated,0.5917775991289314
+"Ex ante, effect = 1, slope = 0",41,share_arm_Adjacent,0.5917775991289314
+"Ex ante, effect = 1, slope = 0",42,share_arm_Control,0.4624364528816958
+"Ex ante, effect = 1, slope = 0",42,share_arm_Treated,0.5466553188429231
+"Ex ante, effect = 1, slope = 0",42,share_arm_Adjacent,0.5466553188429231
+"Ex ante, effect = 1, slope = 0",43,share_arm_Control,0.5793311660940347
+"Ex ante, effect = 1, slope = 0",43,share_arm_Treated,0.663550032055262
+"Ex ante, effect = 1, slope = 0",43,share_arm_Adjacent,0.663550032055262
+"Ex ante, effect = 1, slope = 0",44,share_arm_Control,0.5071158119490924
+"Ex ante, effect = 1, slope = 0",44,share_arm_Treated,0.5913346779103197
+"Ex ante, effect = 1, slope = 0",44,share_arm_Adjacent,0.5913346779103197
+"Ex ante, effect = 1, slope = 0",45,share_arm_Control,0.5513631126980475
+"Ex ante, effect = 1, slope = 0",45,share_arm_Treated,0.6355819786592748
+"Ex ante, effect = 1, slope = 0",45,share_arm_Adjacent,0.6355819786592748
+"Ex ante, effect = 1, slope = 0",46,share_arm_Control,0.5081177144396094
+"Ex ante, effect = 1, slope = 0",46,share_arm_Treated,0.5923365804008367
+"Ex ante, effect = 1, slope = 0",46,share_arm_Adjacent,0.5923365804008367
+"Ex ante, effect = 1, slope = 0",47,share_arm_Control,0.5576199575342072
+"Ex ante, effect = 1, slope = 0",47,share_arm_Treated,0.6418388234954345
+"Ex ante, effect = 1, slope = 0",47,share_arm_Adjacent,0.6418388234954345
+"Ex ante, effect = 1, slope = 0",48,share_arm_Control,0.24409218931896798
+"Ex ante, effect = 1, slope = 0",48,share_arm_Treated,0.3283110552801953
+"Ex ante, effect = 1, slope = 0",48,share_arm_Adjacent,0.3283110552801953
+"Ex ante, effect = 1, slope = 0",49,share_arm_Control,0.4775510204081633
+"Ex ante, effect = 1, slope = 0",49,share_arm_Treated,0.5617698863693905
+"Ex ante, effect = 1, slope = 0",49,share_arm_Adjacent,0.5617698863693905
+"Ex ante, effect = 1, slope = 0",50,share_arm_Control,0.4312278978485768
+"Ex ante, effect = 1, slope = 0",50,share_arm_Treated,0.515446763809804
+"Ex ante, effect = 1, slope = 0",50,share_arm_Adjacent,0.515446763809804
+"Ex ante, effect = 1, slope = 0",51,share_arm_Control,0.34865706609751745
+"Ex ante, effect = 1, slope = 0",51,share_arm_Treated,0.43287593205874475
+"Ex ante, effect = 1, slope = 0",51,share_arm_Adjacent,0.43287593205874475
+"Ex ante, effect = 1, slope = 0",52,share_arm_Control,0.5043859649122807
+"Ex ante, effect = 1, slope = 0",52,share_arm_Treated,0.588604830873508
+"Ex ante, effect = 1, slope = 0",52,share_arm_Adjacent,0.588604830873508
+"Ex ante, effect = 1, slope = 0",53,share_arm_Control,0.585205023957379
+"Ex ante, effect = 1, slope = 0",53,share_arm_Treated,0.6694238899186062
+"Ex ante, effect = 1, slope = 0",53,share_arm_Adjacent,0.6694238899186062
+"Ex ante, effect = 1, slope = 0",54,share_arm_Control,0.5352798053527981
+"Ex ante, effect = 1, slope = 0",54,share_arm_Treated,0.6194986713140254
+"Ex ante, effect = 1, slope = 0",54,share_arm_Adjacent,0.6194986713140254
+"Ex ante, effect = 1, slope = 0",55,share_arm_Control,0.6390134529147982
+"Ex ante, effect = 1, slope = 0",55,share_arm_Treated,0.7232323188760255
+"Ex ante, effect = 1, slope = 0",55,share_arm_Adjacent,0.7232323188760255
+"Ex ante, effect = 1, slope = 0",56,share_arm_Control,0.6814516129032258
+"Ex ante, effect = 1, slope = 0",56,share_arm_Treated,0.765670478864453
+"Ex ante, effect = 1, slope = 0",56,share_arm_Adjacent,0.765670478864453
+"Ex ante, effect = 1, slope = 0",57,share_arm_Control,0.5743164361598256
+"Ex ante, effect = 1, slope = 0",57,share_arm_Treated,0.6585353021210529
+"Ex ante, effect = 1, slope = 0",57,share_arm_Adjacent,0.6585353021210529
+"Ex ante, effect = 1, slope = 0",58,share_arm_Control,0.5018290568585226
+"Ex ante, effect = 1, slope = 0",58,share_arm_Treated,0.5860479228197499
+"Ex ante, effect = 1, slope = 0",58,share_arm_Adjacent,0.5860479228197499
+"Ex ante, effect = 1, slope = 0",59,share_arm_Control,0.5840489111536187
+"Ex ante, effect = 1, slope = 0",59,share_arm_Treated,0.668267777114846
+"Ex ante, effect = 1, slope = 0",59,share_arm_Adjacent,0.668267777114846
+"Ex ante, effect = 1, slope = 0",60,share_arm_Control,0.6127459504604028
+"Ex ante, effect = 1, slope = 0",60,share_arm_Treated,0.6969648164216301
+"Ex ante, effect = 1, slope = 0",60,share_arm_Adjacent,0.6969648164216301
+"Ex ante, effect = 1, slope = 0",61,share_arm_Control,0.5650313042551175
+"Ex ante, effect = 1, slope = 0",61,share_arm_Treated,0.6492501702163448
+"Ex ante, effect = 1, slope = 0",61,share_arm_Adjacent,0.6492501702163448
+"Ex ante, effect = 1, slope = 0",62,share_arm_Control,0.639326618110737
+"Ex ante, effect = 1, slope = 0",62,share_arm_Treated,0.7235454840719643
+"Ex ante, effect = 1, slope = 0",62,share_arm_Adjacent,0.7235454840719643
+"Ex ante, effect = 1, slope = 0",63,share_arm_Control,0.6145833333333334
+"Ex ante, effect = 1, slope = 0",63,share_arm_Treated,0.6988021992945607
+"Ex ante, effect = 1, slope = 0",63,share_arm_Adjacent,0.6988021992945607
+"Ex ante, effect = 1, slope = 0",64,share_arm_Control,0.5081301583268302
+"Ex ante, effect = 1, slope = 0",64,share_arm_Treated,0.5923490242880575
+"Ex ante, effect = 1, slope = 0",64,share_arm_Adjacent,0.5923490242880575
+"Ex ante, effect = 1, slope = 0",65,share_arm_Control,0.5992305519122755
+"Ex ante, effect = 1, slope = 0",65,share_arm_Treated,0.6834494178735028
+"Ex ante, effect = 1, slope = 0",65,share_arm_Adjacent,0.6834494178735028
+"Ex ante, effect = 1, slope = 0",66,share_arm_Control,0.36666666666666664
+"Ex ante, effect = 1, slope = 0",66,share_arm_Treated,0.45088553262789394
+"Ex ante, effect = 1, slope = 0",66,share_arm_Adjacent,0.45088553262789394
+"Ex ante, effect = 1, slope = 0",67,share_arm_Control,0.44886898909984213
+"Ex ante, effect = 1, slope = 0",67,share_arm_Treated,0.5330878550610694
+"Ex ante, effect = 1, slope = 0",67,share_arm_Adjacent,0.5330878550610694
+"Ex ante, effect = 1, slope = 0",68,share_arm_Control,0.5863212201893433
+"Ex ante, effect = 1, slope = 0",68,share_arm_Treated,0.6705400861505706
+"Ex ante, effect = 1, slope = 0",68,share_arm_Adjacent,0.6705400861505706
+"Ex ante, effect = 1, slope = 0",69,share_arm_Control,0.46120521092347816
+"Ex ante, effect = 1, slope = 0",69,share_arm_Treated,0.5454240768847054
+"Ex ante, effect = 1, slope = 0",69,share_arm_Adjacent,0.5454240768847054
+"Ex ante, effect = 1, slope = 0",70,share_arm_Control,0.47368421052631576
+"Ex ante, effect = 1, slope = 0",70,share_arm_Treated,0.557903076487543
+"Ex ante, effect = 1, slope = 0",70,share_arm_Adjacent,0.557903076487543
+"Ex ante, effect = 1, slope = 0",71,share_arm_Control,0.6702398086121918
+"Ex ante, effect = 1, slope = 0",71,share_arm_Treated,0.7544586745734191
+"Ex ante, effect = 1, slope = 0",71,share_arm_Adjacent,0.7544586745734191
+"Ex ante, effect = 1, slope = 0",72,share_arm_Control,0.602682135216299
+"Ex ante, effect = 1, slope = 0",72,share_arm_Treated,0.6869010011775263
+"Ex ante, effect = 1, slope = 0",72,share_arm_Adjacent,0.6869010011775263
+"Ex ante, effect = 1, slope = 0",73,share_arm_Control,0.6479996984163802
+"Ex ante, effect = 1, slope = 0",73,share_arm_Treated,0.7322185643776075
+"Ex ante, effect = 1, slope = 0",73,share_arm_Adjacent,0.7322185643776075
+"Ex ante, effect = 1, slope = 0",74,share_arm_Control,0.7297195362829596
+"Ex ante, effect = 1, slope = 0",74,share_arm_Treated,0.8139384022441869
+"Ex ante, effect = 1, slope = 0",74,share_arm_Adjacent,0.8139384022441869
+"Ex ante, effect = 1, slope = 0",75,share_arm_Control,0.7096291444732549
+"Ex ante, effect = 1, slope = 0",75,share_arm_Treated,0.7938480104344822
+"Ex ante, effect = 1, slope = 0",75,share_arm_Adjacent,0.7938480104344822
+"Ex ante, effect = 1, slope = 0",76,share_arm_Control,0.4620253164556962
+"Ex ante, effect = 1, slope = 0",76,share_arm_Treated,0.5462441824169235
+"Ex ante, effect = 1, slope = 0",76,share_arm_Adjacent,0.5462441824169235
+"Ex ante, effect = 1, slope = 0",77,share_arm_Control,0.37438711121291013
+"Ex ante, effect = 1, slope = 0",77,share_arm_Treated,0.4586059771741374
+"Ex ante, effect = 1, slope = 0",77,share_arm_Adjacent,0.4586059771741374
+"Ex ante, effect = 1, slope = 0",78,share_arm_Control,0.567228333330895
+"Ex ante, effect = 1, slope = 0",78,share_arm_Treated,0.6514471992921222
+"Ex ante, effect = 1, slope = 0",78,share_arm_Adjacent,0.6514471992921222
+"Ex ante, effect = 1, slope = 0",79,share_arm_Control,0.588
+"Ex ante, effect = 1, slope = 0",79,share_arm_Treated,0.6722188659612273
+"Ex ante, effect = 1, slope = 0",79,share_arm_Adjacent,0.6722188659612273
+"Ex ante, effect = 1, slope = 0",80,share_arm_Control,0.5723905723905723
+"Ex ante, effect = 1, slope = 0",80,share_arm_Treated,0.6566094383517996
+"Ex ante, effect = 1, slope = 0",80,share_arm_Adjacent,0.6566094383517996
+"Ex ante, effect = 1, slope = 0",81,share_arm_Control,1
+"Ex ante, effect = 1, slope = 0",81,share_arm_Treated,1
+"Ex ante, effect = 1, slope = 0",81,share_arm_Adjacent,1
+"Ex ante, effect = 1, slope = 0",82,share_arm_Control,0.5403225806451613
+"Ex ante, effect = 1, slope = 0",82,share_arm_Treated,0.6245414466063886
+"Ex ante, effect = 1, slope = 0",82,share_arm_Adjacent,0.6245414466063886
+"Ex ante, effect = 1, slope = 0",83,share_arm_Control,0
+"Ex ante, effect = 1, slope = 0",83,share_arm_Treated,0.08421886596122728
+"Ex ante, effect = 1, slope = 0",83,share_arm_Adjacent,0.08421886596122728
+"Ex ante, effect = 1, slope = 0",84,share_arm_Control,0.6821279188221424
+"Ex ante, effect = 1, slope = 0",84,share_arm_Treated,0.7663467847833697
+"Ex ante, effect = 1, slope = 0",84,share_arm_Adjacent,0.7663467847833697
+"Ex ante, effect = 1, slope = 0",85,share_arm_Control,1
+"Ex ante, effect = 1, slope = 0",85,share_arm_Treated,1
+"Ex ante, effect = 1, slope = 0",85,share_arm_Adjacent,1
+"Ex ante, effect = 1, slope = 0",86,share_arm_Control,0.569622047407214
+"Ex ante, effect = 1, slope = 0",86,share_arm_Treated,0.6538409133684413
+"Ex ante, effect = 1, slope = 0",86,share_arm_Adjacent,0.6538409133684413
+"Ex ante, effect = 1, slope = 0",87,share_arm_Control,0.6540345802591477
+"Ex ante, effect = 1, slope = 0",87,share_arm_Treated,0.738253446220375
+"Ex ante, effect = 1, slope = 0",87,share_arm_Adjacent,0.738253446220375
+"Ex ante, effect = 1, slope = 0",88,share_arm_Control,0.47442849907868456
+"Ex ante, effect = 1, slope = 0",88,share_arm_Treated,0.5586473650399119
+"Ex ante, effect = 1, slope = 0",88,share_arm_Adjacent,0.5586473650399119

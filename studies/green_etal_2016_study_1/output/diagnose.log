@@ -1,0 +1,410 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 8 × 12
+  estimator      term        inquiry       declared_estimate declared_se
+  <chr>          <chr>       <chr>                     <dbl>       <dbl>
+1 IPW            armTreated  ATE_direct              0.0252       0.0272
+2 IPW            armAdjacent ATE_spillover           0.0365       0.0273
+3 IPW covariates armTreated  ATE_direct              0.0247       0.0170
+4 IPW covariates armAdjacent ATE_spillover           0.0177       0.0156
+5 IPW Lin        armTreated  ATE_direct              0.0264       0.0161
+6 IPW Lin        armAdjacent ATE_spillover           0.0166       0.0127
+7 Unweighted DIM armTreated  ATE_direct             -0.0205       0.0253
+8 Unweighted DIM armAdjacent ATE_spillover          -0.00974      0.0250
+  declared_df published_estimate published_se published_df estimate_difference
+        <dbl>              <dbl>        <dbl>        <dbl>               <dbl>
+1          85             0.0252       0.0272           85            3.47e-18
+2          85             0.0365       0.0273           85            0       
+3          81             0.0247       0.0170           81            6.94e-18
+4          81             0.0177       0.0156           81            0       
+5          73            NA           NA                NA           NA       
+6          73            NA           NA                NA           NA       
+7          85            NA           NA                NA           NA       
+8          85            NA           NA                NA           NA       
+  se_difference reproduces
+          <dbl> <lgl>     
+1      0        TRUE      
+2      0        TRUE      
+3      0        TRUE      
+4      6.94e-18 TRUE      
+5     NA        NA        
+6     NA        NA        
+7     NA        NA        
+8     NA        NA        
+# A tibble: 1 × 15
+  columns units condition_mismatches treated_per_column_min
+    <int> <int>                <int>                  <dbl>
+1   10000    93                    0                     20
+  treated_per_column_max max_probability_difference untreatable_ever_treated
+                   <dbl>                      <dbl>                    <dbl>
+1                     25                          0                        0
+  observed_is_a_column observed_treated treatable_districts adjacency_symmetric
+  <lgl>                           <dbl>               <dbl> <lgl>              
+1 FALSE                              23                  88 TRUE               
+  min_probability observed_weight_min observed_weight_max weight_mismatches
+            <dbl>               <dbl>               <dbl>             <int>
+1          0.0002                1.03                30.6                 0
+# A tibble: 1 × 6
+  r2_without_covariates r2_with_covariates published_r2_without_covariates
+                  <dbl>              <dbl>                           <dbl>
+1                0.0315              0.823                          0.0315
+  published_r2_with_covariates control_sd control_districts
+                         <dbl>      <dbl>             <int>
+1                        0.823     0.0674                16
+2026-12-13 08:25:26.122819 Sharp null (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.126307 Constant, observed DIM (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.129517 Copula OLS, rho = 0 (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.133098 Copula OLS, rho = 1 (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.136595 Forest, rho = 0 (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.139862 Forest, rho = 1 (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.143278 Ex ante, effect = 0, slope = 0 (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.146632 Ex ante, effect = 0.25, slope = 0 (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.149797 Ex ante, effect = 0.5, slope = 0 (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.153254 Ex ante, effect = 0.75, slope = 0 (read from studies/green_etal_2016_study_1/output/cells)
+2026-12-13 08:25:26.156472 Ex ante, effect = 1, slope = 0 (read from studies/green_etal_2016_study_1/output/cells)
+# A tibble: 88 × 13
+   design                            inquiry       estimator      outcome
+   <chr>                             <chr>         <chr>          <chr>  
+ 1 Sharp null                        ATE_direct    IPW            share  
+ 2 Sharp null                        ATE_direct    IPW Lin        share  
+ 3 Sharp null                        ATE_direct    IPW covariates share  
+ 4 Sharp null                        ATE_direct    Unweighted DIM share  
+ 5 Sharp null                        ATE_spillover IPW            share  
+ 6 Sharp null                        ATE_spillover IPW Lin        share  
+ 7 Sharp null                        ATE_spillover IPW covariates share  
+ 8 Sharp null                        ATE_spillover Unweighted DIM share  
+ 9 Constant, observed DIM            ATE_direct    IPW            share  
+10 Constant, observed DIM            ATE_direct    IPW Lin        share  
+11 Constant, observed DIM            ATE_direct    IPW covariates share  
+12 Constant, observed DIM            ATE_direct    Unweighted DIM share  
+13 Constant, observed DIM            ATE_spillover IPW            share  
+14 Constant, observed DIM            ATE_spillover IPW Lin        share  
+15 Constant, observed DIM            ATE_spillover IPW covariates share  
+16 Constant, observed DIM            ATE_spillover Unweighted DIM share  
+17 Copula OLS, rho = 0               ATE_direct    IPW            share  
+18 Copula OLS, rho = 0               ATE_direct    IPW Lin        share  
+19 Copula OLS, rho = 0               ATE_direct    IPW covariates share  
+20 Copula OLS, rho = 0               ATE_direct    Unweighted DIM share  
+21 Copula OLS, rho = 0               ATE_spillover IPW            share  
+22 Copula OLS, rho = 0               ATE_spillover IPW Lin        share  
+23 Copula OLS, rho = 0               ATE_spillover IPW covariates share  
+24 Copula OLS, rho = 0               ATE_spillover Unweighted DIM share  
+25 Copula OLS, rho = 1               ATE_direct    IPW            share  
+26 Copula OLS, rho = 1               ATE_direct    IPW Lin        share  
+27 Copula OLS, rho = 1               ATE_direct    IPW covariates share  
+28 Copula OLS, rho = 1               ATE_direct    Unweighted DIM share  
+29 Copula OLS, rho = 1               ATE_spillover IPW            share  
+30 Copula OLS, rho = 1               ATE_spillover IPW Lin        share  
+31 Copula OLS, rho = 1               ATE_spillover IPW covariates share  
+32 Copula OLS, rho = 1               ATE_spillover Unweighted DIM share  
+33 Forest, rho = 0                   ATE_direct    IPW            share  
+34 Forest, rho = 0                   ATE_direct    IPW Lin        share  
+35 Forest, rho = 0                   ATE_direct    IPW covariates share  
+36 Forest, rho = 0                   ATE_direct    Unweighted DIM share  
+37 Forest, rho = 0                   ATE_spillover IPW            share  
+38 Forest, rho = 0                   ATE_spillover IPW Lin        share  
+39 Forest, rho = 0                   ATE_spillover IPW covariates share  
+40 Forest, rho = 0                   ATE_spillover Unweighted DIM share  
+41 Forest, rho = 1                   ATE_direct    IPW            share  
+42 Forest, rho = 1                   ATE_direct    IPW Lin        share  
+43 Forest, rho = 1                   ATE_direct    IPW covariates share  
+44 Forest, rho = 1                   ATE_direct    Unweighted DIM share  
+45 Forest, rho = 1                   ATE_spillover IPW            share  
+46 Forest, rho = 1                   ATE_spillover IPW Lin        share  
+47 Forest, rho = 1                   ATE_spillover IPW covariates share  
+48 Forest, rho = 1                   ATE_spillover Unweighted DIM share  
+49 Ex ante, effect = 0, slope = 0    ATE_direct    IPW            share  
+50 Ex ante, effect = 0, slope = 0    ATE_direct    IPW Lin        share  
+51 Ex ante, effect = 0, slope = 0    ATE_direct    IPW covariates share  
+52 Ex ante, effect = 0, slope = 0    ATE_direct    Unweighted DIM share  
+53 Ex ante, effect = 0, slope = 0    ATE_spillover IPW            share  
+54 Ex ante, effect = 0, slope = 0    ATE_spillover IPW Lin        share  
+55 Ex ante, effect = 0, slope = 0    ATE_spillover IPW covariates share  
+56 Ex ante, effect = 0, slope = 0    ATE_spillover Unweighted DIM share  
+57 Ex ante, effect = 0.25, slope = 0 ATE_direct    IPW            share  
+58 Ex ante, effect = 0.25, slope = 0 ATE_direct    IPW Lin        share  
+59 Ex ante, effect = 0.25, slope = 0 ATE_direct    IPW covariates share  
+60 Ex ante, effect = 0.25, slope = 0 ATE_direct    Unweighted DIM share  
+61 Ex ante, effect = 0.25, slope = 0 ATE_spillover IPW            share  
+62 Ex ante, effect = 0.25, slope = 0 ATE_spillover IPW Lin        share  
+63 Ex ante, effect = 0.25, slope = 0 ATE_spillover IPW covariates share  
+64 Ex ante, effect = 0.25, slope = 0 ATE_spillover Unweighted DIM share  
+65 Ex ante, effect = 0.5, slope = 0  ATE_direct    IPW            share  
+66 Ex ante, effect = 0.5, slope = 0  ATE_direct    IPW Lin        share  
+67 Ex ante, effect = 0.5, slope = 0  ATE_direct    IPW covariates share  
+68 Ex ante, effect = 0.5, slope = 0  ATE_direct    Unweighted DIM share  
+69 Ex ante, effect = 0.5, slope = 0  ATE_spillover IPW            share  
+70 Ex ante, effect = 0.5, slope = 0  ATE_spillover IPW Lin        share  
+71 Ex ante, effect = 0.5, slope = 0  ATE_spillover IPW covariates share  
+72 Ex ante, effect = 0.5, slope = 0  ATE_spillover Unweighted DIM share  
+73 Ex ante, effect = 0.75, slope = 0 ATE_direct    IPW            share  
+74 Ex ante, effect = 0.75, slope = 0 ATE_direct    IPW Lin        share  
+75 Ex ante, effect = 0.75, slope = 0 ATE_direct    IPW covariates share  
+76 Ex ante, effect = 0.75, slope = 0 ATE_direct    Unweighted DIM share  
+77 Ex ante, effect = 0.75, slope = 0 ATE_spillover IPW            share  
+78 Ex ante, effect = 0.75, slope = 0 ATE_spillover IPW Lin        share  
+79 Ex ante, effect = 0.75, slope = 0 ATE_spillover IPW covariates share  
+80 Ex ante, effect = 0.75, slope = 0 ATE_spillover Unweighted DIM share  
+81 Ex ante, effect = 1, slope = 0    ATE_direct    IPW            share  
+82 Ex ante, effect = 1, slope = 0    ATE_direct    IPW Lin        share  
+83 Ex ante, effect = 1, slope = 0    ATE_direct    IPW covariates share  
+84 Ex ante, effect = 1, slope = 0    ATE_direct    Unweighted DIM share  
+85 Ex ante, effect = 1, slope = 0    ATE_spillover IPW            share  
+86 Ex ante, effect = 1, slope = 0    ATE_spillover IPW Lin        share  
+87 Ex ante, effect = 1, slope = 0    ATE_spillover IPW covariates share  
+88 Ex ante, effect = 1, slope = 0    ATE_spillover Unweighted DIM share  
+   term        n_sims mean_estimand mean_estimate       bias sd_estimate   rmse
+   <chr>        <int>         <dbl>         <dbl>      <dbl>       <dbl>  <dbl>
+ 1 armTreated     500     0             -0.00808  -0.00808        0.0543 0.0548
+ 2 armTreated     500     0             -0.0116   -0.0116         0.0902 0.0908
+ 3 armTreated     500     0             -0.00535  -0.00535        0.0187 0.0194
+ 4 armTreated     500     0             -0.0453   -0.0453         0.0414 0.0613
+ 5 armAdjacent    500     0             -0.00623  -0.00623        0.0451 0.0455
+ 6 armAdjacent    500     0             -0.0124   -0.0124         0.0896 0.0904
+ 7 armAdjacent    500     0             -0.00595  -0.00595        0.0168 0.0178
+ 8 armAdjacent    500     0             -0.0409   -0.0409         0.0364 0.0547
+ 9 armTreated     500     0.0252         0.0148   -0.0104         0.0517 0.0527
+10 armTreated     500     0.0252         0.0200   -0.00523        0.0305 0.0309
+11 armTreated     500     0.0252         0.0190   -0.00618        0.0203 0.0212
+12 armTreated     500     0.0252        -0.0233   -0.0485         0.0437 0.0652
+13 armAdjacent    500     0.0365         0.0276   -0.00891        0.0480 0.0487
+14 armAdjacent    500     0.0365         0.0292   -0.00730        0.0291 0.0300
+15 armAdjacent    500     0.0365         0.0290   -0.00753        0.0187 0.0201
+16 armAdjacent    500     0.0365        -0.0101   -0.0466         0.0385 0.0605
+17 armTreated     500     0.0175         0.0145   -0.00300        0.0517 0.0518
+18 armTreated     500     0.0175         0.0198    0.00230        0.0238 0.0239
+19 armTreated     500     0.0175         0.0152   -0.00236        0.0142 0.0144
+20 armTreated     500     0.0175        -0.0125   -0.0301         0.0383 0.0486
+21 armAdjacent    500     0.0000801      0.000142  0.0000615      0.0348 0.0347
+22 armAdjacent    500     0.0000801      0.00363   0.00355        0.0221 0.0224
+23 armAdjacent    500     0.0000801      0.000210  0.000130       0.0133 0.0133
+24 armAdjacent    500     0.0000801     -0.0204   -0.0205         0.0294 0.0358
+25 armTreated     500     0.0227         0.0177   -0.00503        0.0556 0.0558
+26 armTreated     500     0.0227         0.0192   -0.00346        0.0276 0.0278
+27 armTreated     500     0.0227         0.0180   -0.00469        0.0167 0.0173
+28 armTreated     500     0.0227        -0.0154   -0.0381         0.0395 0.0548
+29 armAdjacent    500     0.00650        0.00133  -0.00517        0.0378 0.0381
+30 armAdjacent    500     0.00650        0.00238  -0.00411        0.0254 0.0257
+31 armAdjacent    500     0.00650        0.00268  -0.00382        0.0156 0.0161
+32 armAdjacent    500     0.00650       -0.0256   -0.0321         0.0320 0.0453
+33 armTreated     500    -0.0313        -0.0328   -0.00152        0.0342 0.0342
+34 armTreated     500    -0.0313        -0.0286    0.00265        0.0548 0.0548
+35 armTreated     500    -0.0313        -0.0311    0.000158       0.0389 0.0389
+36 armTreated     500    -0.0313        -0.0406   -0.00938        0.0260 0.0276
+37 armAdjacent    500    -0.00278       -0.00493  -0.00215        0.0319 0.0319
+38 armAdjacent    500    -0.00278       -0.00231   0.000474       0.0517 0.0516
+39 armAdjacent    500    -0.00278       -0.00606  -0.00328        0.0340 0.0341
+40 armAdjacent    500    -0.00278       -0.0100   -0.00722        0.0241 0.0251
+41 armTreated     500    -0.0213        -0.0253   -0.00396        0.0380 0.0381
+42 armTreated     500    -0.0213        -0.0316   -0.0103         0.0676 0.0683
+43 armTreated     500    -0.0213        -0.0263   -0.00500        0.0237 0.0242
+44 armTreated     500    -0.0213        -0.0488   -0.0275         0.0290 0.0399
+45 armAdjacent    500    -0.00999       -0.0117   -0.00173        0.0358 0.0358
+46 armAdjacent    500    -0.00999       -0.0236   -0.0136         0.0672 0.0685
+47 armAdjacent    500    -0.00999       -0.0175   -0.00750        0.0253 0.0264
+48 armAdjacent    500    -0.00999       -0.0385   -0.0285         0.0251 0.0380
+49 armTreated     500     0              0.000517  0.000517       0.0407 0.0407
+50 armTreated     500     0              0.00107   0.00107        0.102  0.102 
+51 armTreated     500     0             -0.00119  -0.00119        0.0142 0.0142
+52 armTreated     500     0             -0.0311   -0.0311         0.0305 0.0436
+53 armAdjacent    500     0             -0.00151  -0.00151        0.0354 0.0354
+54 armAdjacent    500     0              0.000727  0.000727       0.101  0.101 
+55 armAdjacent    500     0             -0.00128  -0.00128        0.0131 0.0131
+56 armAdjacent    500     0             -0.0287   -0.0287         0.0286 0.0405
+57 armTreated     500     0.0168         0.0134   -0.00341        0.0434 0.0435
+58 armTreated     500     0.0168         0.0164   -0.000469       0.0249 0.0249
+59 armTreated     500     0.0168         0.0177    0.000905       0.0152 0.0153
+60 armTreated     500     0.0168        -0.0124   -0.0292         0.0340 0.0448
+61 armAdjacent    500     0.0168         0.0154   -0.00148        0.0376 0.0376
+62 armAdjacent    500     0.0168         0.0171    0.000213       0.0247 0.0247
+63 armAdjacent    500     0.0168         0.0182    0.00132        0.0144 0.0145
+64 armAdjacent    500     0.0168        -0.00673  -0.0236         0.0308 0.0388
+65 armTreated     500     0.0337         0.0260   -0.00773        0.0451 0.0457
+66 armTreated     500     0.0337         0.0333   -0.000433       0.0370 0.0370
+67 armTreated     500     0.0337         0.0318   -0.00187        0.0152 0.0153
+68 armTreated     500     0.0337        -0.00438  -0.0381         0.0367 0.0528
+69 armAdjacent    500     0.0337         0.0275   -0.00623        0.0396 0.0401
+70 armAdjacent    500     0.0337         0.0319   -0.00176        0.0362 0.0362
+71 armAdjacent    500     0.0337         0.0312   -0.00249        0.0138 0.0140
+72 armAdjacent    500     0.0337        -0.000430 -0.0341         0.0323 0.0470
+73 armTreated     500     0.0505         0.0493   -0.00119        0.0423 0.0423
+74 armTreated     500     0.0505         0.0521    0.00153        0.0258 0.0258
+75 armTreated     500     0.0505         0.0516    0.00105        0.0163 0.0164
+76 armTreated     500     0.0505         0.0218   -0.0288         0.0321 0.0431
+77 armAdjacent    500     0.0505         0.0498   -0.000698       0.0340 0.0339
+78 armAdjacent    500     0.0505         0.0520    0.00149        0.0251 0.0252
+79 armAdjacent    500     0.0505         0.0514    0.000824       0.0155 0.0155
+80 armAdjacent    500     0.0505         0.0251   -0.0255         0.0278 0.0377
+81 armTreated     500     0.0674         0.0661   -0.00130        0.0440 0.0440
+82 armTreated     500     0.0674         0.0655   -0.00183        0.0242 0.0243
+83 armTreated     500     0.0674         0.0670   -0.000333       0.0158 0.0158
+84 armTreated     500     0.0674         0.0339   -0.0335         0.0320 0.0463
+85 armAdjacent    500     0.0674         0.0667   -0.000709       0.0375 0.0375
+86 armAdjacent    500     0.0674         0.0646   -0.00274        0.0231 0.0232
+87 armAdjacent    500     0.0674         0.0667   -0.000678       0.0144 0.0144
+88 armAdjacent    500     0.0674         0.0386   -0.0287         0.0299 0.0415
+    power coverage
+    <dbl>    <dbl>
+ 1 0.09      0.91 
+ 2 0.144     0.856
+ 3 0.128     0.872
+ 4 0.22      0.78 
+ 5 0.09      0.91 
+ 6 0.144     0.856
+ 7 0.116     0.884
+ 8 0.184     0.816
+ 9 0.12      0.904
+10 0.298     0.857
+11 0.3       0.856
+12 0.114     0.742
+13 0.226     0.892
+14 0.514     0.816
+15 0.506     0.844
+16 0.078     0.748
+17 0.06      0.94 
+18 0.273     0.914
+19 0.152     0.948
+20 0.092     0.834
+21 0.084     0.916
+22 0.0676    0.932
+23 0.05      0.95 
+24 0.082     0.918
+25 0.106     0.916
+26 0.331     0.845
+27 0.212     0.926
+28 0.094     0.794
+29 0.118     0.918
+30 0.134     0.822
+31 0.086     0.902
+32 0.12      0.842
+33 0.264     0.924
+34 0.216     0.899
+35 0.216     0.904
+36 0.348     0.924
+37 0.098     0.91 
+38 0.144     0.864
+39 0.096     0.912
+40 0.074     0.94 
+41 0.294     0.854
+42 0.398     0.822
+43 0.316     0.876
+44 0.468     0.744
+45 0.186     0.866
+46 0.329     0.764
+47 0.254     0.85 
+48 0.358     0.756
+49 0.074     0.926
+50 0.102     0.898
+51 0.1       0.9  
+52 0.196     0.804
+53 0.102     0.898
+54 0.125     0.875
+55 0.104     0.896
+56 0.188     0.812
+57 0.118     0.908
+58 0.315     0.890
+59 0.323     0.898
+60 0.0942    0.808
+61 0.174     0.904
+62 0.390     0.852
+63 0.393     0.886
+64 0.0521    0.872
+65 0.222     0.904
+66 0.632     0.873
+67 0.644     0.882
+68 0.11      0.75 
+69 0.284     0.882
+70 0.674     0.859
+71 0.766     0.882
+72 0.084     0.804
+73 0.346     0.922
+74 0.834     0.876
+75 0.894     0.918
+76 0.164     0.826
+77 0.448     0.92 
+78 0.865     0.847
+79 0.916     0.884
+80 0.212     0.86 
+81 0.53      0.91 
+82 0.947     0.856
+83 0.994     0.894
+84 0.258     0.778
+85 0.598     0.888
+86 0.957     0.827
+87 0.996     0.884
+88 0.338     0.816
+# A tibble: 1 × 8
+  Control Treated Adjacent total published_control published_treated
+    <int>   <int>    <int> <int>             <dbl>             <dbl>
+1      16      23       49    88                16                23
+# ℹ 2 more variables: published_adjacent <dbl>, published_total <dbl>
+# A tibble: 11 × 2
+   design                            off_support
+   <chr>                                   <int>
+ 1 Sharp null                                  0
+ 2 Constant, observed DIM                      0
+ 3 Copula OLS, rho = 0                         0
+ 4 Copula OLS, rho = 1                         0
+ 5 Forest, rho = 0                             0
+ 6 Forest, rho = 1                             0
+ 7 Ex ante, effect = 0, slope = 0              0
+ 8 Ex ante, effect = 0.25, slope = 0           0
+ 9 Ex ante, effect = 0.5, slope = 0            0
+10 Ex ante, effect = 0.75, slope = 0           0
+11 Ex ante, effect = 1, slope = 0              0
+# A tibble: 9 × 14
+  model                  outcome arm      n_observed n_imputed observed_mean
+  <chr>                  <chr>   <chr>         <int>     <int>         <dbl>
+1 Copula OLS, rho = 0    share   Adjacent         49        39         0.429
+2 Copula OLS, rho = 0    share   Control          16        72         0.439
+3 Copula OLS, rho = 0    share   Treated          23        65         0.418
+4 Forest, rho = 0        share   Adjacent         49        39         0.429
+5 Forest, rho = 0        share   Control          16        72         0.439
+6 Forest, rho = 0        share   Treated          23        65         0.418
+7 Constant, observed DIM share   Adjacent         49        39         0.429
+8 Constant, observed DIM share   Control          16        72         0.439
+9 Constant, observed DIM share   Treated          23        65         0.418
+  imputed_mean observed_sd imputed_sd sd_ratio observed_at_lo imputed_at_lo
+         <dbl>       <dbl>      <dbl>    <dbl>          <dbl>         <dbl>
+1        0.423      0.128      0.0745    0.581              0             0
+2        0.423      0.0652     0.0907    1.39               0             0
+3        0.453      0.0884     0.151     1.71               0             0
+4        0.460      0.128      0.143     1.11               0             0
+5        0.447      0.0652     0.0665    1.02               0             0
+6        0.413      0.0884     0.101     1.15               0             0
+7        0.448      0.128      0.0828    0.646              0             0
+8        0.392      0.0652     0.117     1.79               0             0
+9        0.429      0.0884     0.118     1.33               0             0
+  observed_at_hi imputed_at_hi
+           <dbl>         <dbl>
+1              0        0     
+2              0        0     
+3              0        0.0154
+4              0        0     
+5              0        0     
+6              0        0     
+7              0        0     
+8              0        0     
+9              0        0     

@@ -1,0 +1,133 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1  4224    4224           0       1.11e-16
+# A tibble: 3 × 6
+  n_drawn mean_treated failed_draws_of_30000 accepted_share min_probability
+    <dbl>        <dbl>                 <int>          <dbl>           <dbl>
+1       9           25                     0          0.470          0.0918
+2      18           34                     0          0.538          0.0445
+3      24           40                    71          0.371          0.0001
+# ℹ 1 more variable: max_difference_from_deposit <dbl>
+2026-12-13 21:20:49.523999 Ex ante, effect = 0, slope = 0
+# A tibble: 30 × 17
+   model                          family    rho effect slope copies districts
+   <chr>                          <chr>   <dbl>  <dbl> <dbl>  <dbl>     <dbl>
+ 1 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      1        69
+ 2 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      1        69
+ 3 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      1        69
+ 4 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      1        69
+ 5 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      1        69
+ 6 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      1        69
+ 7 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0     16      1104
+ 8 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0     16      1104
+ 9 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0     16      1104
+10 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0     16      1104
+11 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0     16      1104
+12 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0     16      1104
+13 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      2       138
+14 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      2       138
+15 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      2       138
+16 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      2       138
+17 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      2       138
+18 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      2       138
+19 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      4       276
+20 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      4       276
+21 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      4       276
+22 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      4       276
+23 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      4       276
+24 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      4       276
+25 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      8       552
+26 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      8       552
+27 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      8       552
+28 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      8       552
+29 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      8       552
+30 Ex ante, effect = 0, slope = 0 Ex ante     0      0     0      8       552
+   n_drawn inquiry       method         mean_estimand        bias sd_estimate
+     <dbl> <chr>         <chr>                  <dbl>       <dbl>       <dbl>
+ 1      18 ATE_direct    IPW                        0  0.00177        0.0472 
+ 2      18 ATE_direct    IPW covariates             0  0.00158        0.0492 
+ 3      18 ATE_direct    Unweighted DIM             0  0.00164        0.0448 
+ 4      18 ATE_spillover IPW                        0  0.00232        0.0406 
+ 5      18 ATE_spillover IPW covariates             0  0.00252        0.0420 
+ 6      18 ATE_spillover Unweighted DIM             0  0.00464        0.0370 
+ 7      18 ATE_direct    IPW                        0  0.0000388      0.0116 
+ 8      18 ATE_direct    IPW covariates             0  0.0000148      0.0115 
+ 9      18 ATE_direct    Unweighted DIM             0  0.00115        0.0111 
+10      18 ATE_spillover IPW                        0  0.000148       0.00982
+11      18 ATE_spillover IPW covariates             0  0.000157       0.00972
+12      18 ATE_spillover Unweighted DIM             0  0.00377        0.00900
+13      18 ATE_direct    IPW                        0 -0.000170       0.0337 
+14      18 ATE_direct    IPW covariates             0 -0.000360       0.0339 
+15      18 ATE_direct    Unweighted DIM             0 -0.00000703     0.0324 
+16      18 ATE_spillover IPW                        0  0.000439       0.0288 
+17      18 ATE_spillover IPW covariates             0  0.000533       0.0288 
+18      18 ATE_spillover Unweighted DIM             0  0.00316        0.0265 
+19      18 ATE_direct    IPW                        0  0.000508       0.0232 
+20      18 ATE_direct    IPW covariates             0  0.000581       0.0233 
+21      18 ATE_direct    Unweighted DIM             0  0.000822       0.0220 
+22      18 ATE_spillover IPW                        0  0.000224       0.0194 
+23      18 ATE_spillover IPW covariates             0  0.000365       0.0194 
+24      18 ATE_spillover Unweighted DIM             0  0.00318        0.0175 
+25      18 ATE_direct    IPW                        0 -0.000139       0.0165 
+26      18 ATE_direct    IPW covariates             0 -0.000179       0.0166 
+27      18 ATE_direct    Unweighted DIM             0  0.000653       0.0158 
+28      18 ATE_spillover IPW                        0  0.0000193      0.0137 
+29      18 ATE_spillover IPW covariates             0  0.0000380      0.0137 
+30      18 ATE_spillover Unweighted DIM             0  0.00338        0.0126 
+      rmse  power coverage  sims
+     <dbl>  <dbl>    <dbl> <dbl>
+ 1 0.0473  0.0705    0.930  2000
+ 2 0.0493  0.0835    0.916  2000
+ 3 0.0448  0.0665    0.934  2000
+ 4 0.0407  0.0775    0.922  2000
+ 5 0.0421  0.0795    0.920  2000
+ 6 0.0373  0.0715    0.928  2000
+ 7 0.0116  0.0615    0.938  2000
+ 8 0.0115  0.056     0.944  2000
+ 9 0.0112  0.06      0.94   2000
+10 0.00981 0.0585    0.942  2000
+11 0.00972 0.0615    0.938  2000
+12 0.00976 0.083     0.917  2000
+13 0.0337  0.0675    0.932  2000
+14 0.0339  0.073     0.927  2000
+15 0.0324  0.07      0.93   2000
+16 0.0288  0.0755    0.924  2000
+17 0.0288  0.0725    0.928  2000
+18 0.0266  0.0705    0.930  2000
+19 0.0232  0.06      0.94   2000
+20 0.0233  0.0685    0.932  2000
+21 0.0220  0.0605    0.940  2000
+22 0.0194  0.062     0.938  2000
+23 0.0194  0.059     0.941  2000
+24 0.0178  0.059     0.941  2000
+25 0.0165  0.0595    0.940  2000
+26 0.0166  0.069     0.931  2000
+27 0.0158  0.0665    0.934  2000
+28 0.0137  0.056     0.944  2000
+29 0.0137  0.0635    0.936  2000
+30 0.0130  0.0665    0.934  2000

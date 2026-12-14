@@ -1,0 +1,288 @@
+---
+title: "Graham and Coppock (2021)"
+subtitle: "Asking about attitude change. *Public Opinion Quarterly* 85 (1)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/graham_coppock_2021.html)
+
+```{r}
+source("R/site.R")
+study <- "graham_coppock_2021_study_3"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(share == 0.5, !blocked, method == "DIM") |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(
+    mde = 2.8 * sd_estimate,
+    estimand = if_else(str_starts(inquiry, "any"), "Share reporting any change", "Mean reported change"),
+    group = str_extract(inquiry, "[a-z]+$"),
+    inquiry = str_replace_all(inquiry, "_", " ")
+  )
+mde_range <- function(kind, size, groups = c("democrat", "independent", "republican")) {
+  x <- mde$mde[mde$estimand == kind & mde$n == size & mde$group %in% groups]
+  str_flatten(unique(sprintf("%.2f", range(x))), " to ")
+}
+mde_at <- function(kind, size, group) sprintf("%.2f", mde$mde[mde$estimand == kind & mde$n == size & mde$group == group])
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+sd_gap <-
+  variations |>
+  filter(share == 0.5, !blocked, method == "DIM") |>
+  summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = c(inquiry, n))
+grid <-
+  variations |>
+  filter(share == 0.5, !blocked, method == "DIM",
+    (str_starts(inquiry, "any_") & model == "Substitution, q = 0.18") | (str_starts(inquiry, "mean_") & model == "Ex ante, effect = -0.1, slope = 0")) |>
+  mutate(effect = mean(abs(mean_estimand)), .by = inquiry) |>
+  left_join(mde |> summarize(k = mean(mde * sqrt(n)), .by = inquiry) |> mutate(inquiry = str_replace_all(inquiry, " ", "_")), by = "inquiry")
+power_at <- function(inq, size) sprintf("%.2f", grid$power[grid$inquiry == inq & grid$n == size])
+party_power <- str_flatten(sprintf("%.2f", range(grid$power[str_starts(grid$inquiry, "any_") & grid$inquiry != "any_all" & grid$n == 1081])), " to ")
+# The first simulated size at which power passes 0.8, with that power.
+first_pass <- function(inq) {
+  x <- grid |> filter(inquiry == inq, power > 0.8) |> slice_min(n)
+  sprintf("%s (%.2f)", scales::label_comma()(x$n), x$power)
+}
+# The normal approximation's crossing of 0.8 at the inquiry's own estimand under the same model.
+approx_n <- function(inq) {
+  x <- grid[grid$inquiry == inq, ][1, ]
+  scales::label_comma()(signif(x$k^2 / x$effect^2, 2))
+}
+check <-
+  grid |>
+  filter(n == 1081) |>
+  mutate(normal_power = pnorm(abs(mean_estimand) / sd_estimate - qnorm(0.975)))
+```
+
+**Abstract.** Graham and Coppock (2021) asked Lucid respondents in May 2019 whether the Mueller comments had changed their 2016 vote for Trump, and assigned each of 1,081 rows by coin flip to the change question alone or to the change question after a question about the level of their support. The declaration formalizes that two-arm design with the paper's two inquiries, the share reporting any change and the mean reported change, overall and within each party, and the declared estimators reproduce every published estimate and standard error. The diagnosis finds both estimators unbiased under every model, with standard errors that cover. The redesign varies the number of rows, the share assigned to each format, and blocking on party: half to each format is already the best allocation, and blocking helps only the overall mean. The lesson for the next experiment is that the subgroup sets the size: under a model of response substitution that matches the paper's 10-point drop in the share reporting any change, power for the difference in means is `r power_at("any_all", 1081)` overall at the size as run (0.90 with Lin's adjustment), while within a party it is `r party_power` and first passes 0.8 among Democrats at `r first_pass("any_democrat")` and among independents only at `r first_pass("any_independent")` rows, the largest size simulated.
+
+## Study 3
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** A Lucid survey fielded on May 28, 2019, asking about the effect of the Mueller comments on the respondent's 2016 Trump vote. The deposit has 1,081 rows, of which 1,074 answer the change question (the paper's N); the rows carry only 1,023 distinct `id` values, because `id` is not a key (52 rows are exact copies of another row, and five ids appear in both formats). The declared unit is the row, as in the paper. Party is the only pre-treatment covariate. The outcome is the answer to the change question: more likely (1), no different (0), or less likely (-1). Seven change-plus-level rows have no answer, and their nonresponse is held fixed across arms.
+- **Inquiries.** The paper contrasts the arms: Figure 3 estimates the effect of asking the level question first, by party. Two quantities carry the argument. The share reporting any change (Figure 3a) measures response substitution, respondents who would report a change answering "no different" once they have reported a level. The mean reported change (Figure 3b) measures the effect on the sign. The declared inquiries are both differences, overall and within each party (eight in all). The paper reports no all-respondent difference in means, so `mean_all` has no published value to check.
+- **Data strategy.** Independent coin flips at 0.5 between the change format (control, 555 rows) and the change-plus-level format (treated, 526 rows). The procedure is not documented. A fixed split of 1,081 rows would give 541 and 540, and five ids appear in both formats, which a respondent-level split could not produce.
+- **Answer strategy.** The published estimators: the difference in the share reporting any change with standard errors clustered on `id` (`lm_robust`, the CR2 default), and the difference in mean reported change with HC2 standard errors. The overall inquiries also get Lin's adjustment for party.
+
+#### The real data
+
+On the real data the declared estimators return the paper's estimates and standard errors in every party for the Mueller comments topic (Study 3's rows of Figure 3a and of its companion difference in means).
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(
+    inquiry = str_to_sentence(str_replace(inquiry, "_", ": ")),
+    reproduces = case_when(is.na(reproduces) ~ "not published", reproduces ~ "yes", .default = "no")
+  ) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces,
+    `Lin estimate` = lin_estimate, `Lin SE` = lin_se) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+Asking the level question first lowers the share reporting any change by 10 points overall (SE 3.2), 13 points among Democrats, 13 among independents, and 5 among Republicans. The mean reported change moves by -0.19 among Democrats, -0.07 among independents, and +0.06 among Republicans, none within two standard errors of zero except the Democrats'. The two inquiries answer different questions, and the ex ante family shows why both are needed.
+
+The ex ante models hypothesize an effect on the mean reported change, in [-1, 1] units, and nothing more. A mean shift of -0.1 on an outcome that sits on -1, 0, and 1 moves answers off 0 as often as onto it, so the share reporting any change moves the wrong way (its estimand is 0.02 overall under the -0.1 shift, and 0.08 among Republicans). The power figure therefore shows the mean inquiries only; the Substitution model, which carries the paper's own mechanism, traces out power for the share reporting any change in the variations below. Each panel of the figure is one inquiry, and its lines are the estimators of that inquiry: the difference in means (DIM) and, for the overall inquiry, Lin's adjustment for party.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power by ex ante effect on the mean reported change, on the [-1, 1] scale. One panel per inquiry; the lines are the estimators of that inquiry (DIM, and Lin for the overall inquiry). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Effect of the level question first on mean reported change", keep = slope == 0,
+  inquiries = c("mean_all", "mean_democrat", "mean_independent", "mean_republican"))
+```
+
+With 1,081 rows the design detects a 0.2 shift in the mean (power 0.99 overall, 0.9 among Democrats, 0.8 among Republicans, and 0.56 among independents, who are 31 and 23 percent of the sample) and rarely a 0.05 shift (power 0.08 to 0.2). Under no effect the tests reject at 0.04 to 0.06 and coverage is 0.94 to 0.96.
+
+#### Why Barari's choices do not apply here
+
+Barari, Coppock, Graham, and Padgett (2024) compare two question formats that measure the outcome on different instruments (a three-point answer against a difference of two probabilities), so one arm's spread is not the other's, and they build the ex ante family with `ex_ante_from = "own"`. Here both arms answer the same change question on the same -1, 0, 1 scale, and the data agree: the standard deviations are 0.73 in the change format and 0.68 in the change-plus-level format. A treated answer is a control answer plus a shift, so the ex ante family starts from the control outcome (the default). The discrete support does apply. The outcome takes three values, so the copulas draw categories from an ordered logit or a probability forest, and the constant models and the ex ante shifts are rounded onto -1, 0, and 1, balanced within each party so each party's mean effect is the hypothesis.
+
+Both estimators rely only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each respondent's change-format answer against their change-plus-level answer under each ex post model (400 respondents); the dashed line is no effect, and points are jittered because every answer is -1, 0, or 1. Control is the change format and treated is change plus level.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** Party enters the fits as two dummies, and the arms are fit separately, so each party has its own control and treated distribution. The Substitution model is study-specific. Asking the level question first moves 18 percent of the respondents who would report a change to "no different", and nothing else: a control respondent's treated answer is 0 for a random 18 percent of the party's nonzero answers, and a treated respondent who answered 0 had the Bayes-implied chance of having been moved (about 0.19) and, if moved, a nonzero control answer drawn from the party's control arm. The 18 percent is chosen so that the share reporting any change falls by 9.5 points, close to the paper's 10. The mean reported change falls by only 0.03 under it, because the moved answers are balanced between -1 and 1 in the sample.
+
+The table counts potential outcomes that are not -1, 0, or 1 in every model.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each arm's observed distribution. For each ex post model, the imputed answers of the units outside an arm are compared with the arm's observed answers (`output/fidelity_check.csv`): the standard deviation ratios run from 0.96 to 1.09, and the shares at -1 and at 1 differ from the observed shares by at most 0.05. The constant-effect model has the largest gaps, because rounding a constant shift onto three values changes the shares at the ends.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "YC_Z_change", treated = "YC_Z_change_level", axis_label = "Change answer", jitter = 0.08, ncol = 4)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+ex_post_plot(study)
+```
+
+Neither estimator is biased under any model (the largest bias is 0.006). Coverage is 0.95 to 0.98 under the constant-effect and rho = 1 models and 0.98 to 1.00 at rho = 0, where respondents' answers in the two formats are independent and effects are most heterogeneous, so Neyman standard errors are conservative. Under the sharp null the tests reject at 0.03 to 0.05. Lin's adjustment for party narrows the standard deviation of the overall estimates by 2 percent for the share reporting any change and 7 percent for the mean reported change.
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest", "Study-specific"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+A follow-up that asks again whether the level question lowers the share reporting any change needs to know how many respondents pin that down, party by party. The variations hold five models fixed: ex ante mean effects of 0, -0.05, and -0.1 on the [-1, 1] scale (which trace out power for the mean inquiries), the Substitution model (the paper's own mechanism, which traces out power for the share reporting any change), and Copula OLS at rho = 1 (heterogeneous effects, to check the standard errors). Both estimators rely only on random assignment, so no ex post model is chosen to break an assumption.
+
+The variations change one thing at a time from the design as run (1,081 rows, half assigned to each format, no blocking): the number of respondents (1,081 to 8,000), the share assigned to change plus level (0.35, 0.5, and 0.65), and blocking on party. The realized rows are a finite population, so each variation resamples rows from the completed schedule with replacement, and parties keep their realized proportions (Democrats 46 percent, independents 23, Republicans 31). The as-run assignment (independent coin flips) is defined for any N, so the baseline is the design as run. The variations use HC2 standard errors rather than clustering on `id`, because a resampled row with a repeated id is a copy that a new sample would not contain. Untested: a design that randomizes respondents once rather than rows, a third format, and nonresponse that differs by format.
+
+In the two power figures below, each panel is one inquiry and its lines are the estimators of that inquiry: DIM and, for the overall inquiry, Lin.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect the Substitution model's drop in the share reporting any change (9.5 points overall), by number of respondents (log scale). One panel per inquiry; the lines are the estimators of that inquiry (DIM, and Lin for the overall inquiry). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(share == 0.5, !blocked, model == "Substitution, q = 0.18", str_starts(inquiry, "any_")) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect a -0.1 shift in the mean reported change, by number of respondents (log scale). One panel per inquiry; the lines are the estimators of that inquiry (DIM, and Lin for the overall inquiry). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(share == 0.5, !blocked, model == "Ex ante, effect = -0.1, slope = 0", str_starts(inquiry, "mean_")) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+The 10-point drop in the share reporting any change is detected with power `r power_at("any_all", 1081)` overall for the difference in means (0.90 with Lin's adjustment) at the realized N, so 1,081 respondents, the smallest size simulated, already suffice for a replication of that overall result. The party cells need more. Under the Substitution model (8 to 11 point drops), power is `r power_at("any_democrat", 1081)` among Democrats at 1,081 and first passes 0.8 at `r first_pass("any_democrat")`, and it is `r power_at("any_republican", 1081)` among Republicans and `r power_at("any_independent", 1081)` among independents at 1,081; Republicans first pass 0.8 at `r first_pass("any_republican")` and independents at `r first_pass("any_independent")`. For the mean reported change, a -0.1 shift is detected overall with power `r power_at("mean_all", 1081)` at 1,081 and first passes 0.8 at `r first_pass("mean_all")`, among Democrats at `r first_pass("mean_democrat")`, among Republicans at `r first_pass("mean_republican")`, and among independents at `r first_pass("mean_independent")`.
+
+Allocation is already at the optimum: half to each format gives the smallest standard deviation in every inquiry (shares of 0.35 and 0.65 raise it by 3 to 8 percent, averaged over the five models), because the two formats' answers are about equally dispersed. Lin's adjustment for party narrows the overall standard deviation by 8 percent for the mean reported change and 1 percent for the share reporting any change. Blocking on party buys the same 8 percent for the mean (0.044 to 0.041) and nothing for the share, so it is worth doing only if the follow-up reports the mean overall. Coverage is 0.93 to 0.98 across the variations, and the rejection rate under no effect is at most 0.07. Both recommendations depend on the Substitution model for the share reporting any change and on the ex ante shifts for the mean.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), blocked = if_else(blocked, "yes", "no")) |>
+  arrange(inquiry, model, method, n, share, blocked) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Treated share` = share, Blocked = blocked, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The change-versus-level experiment says how large the next one has to be, and the answer depends on the estimand. With its 1,081 rows, half in each format, the minimum detectable effect on the share reporting any change is `r mde_at("Share reporting any change", 1081, "all")` overall and `r mde_range("Share reporting any change", 1081)` within a party; on the mean reported change, on the [-1, 1] scale, it is `r mde_at("Mean reported change", 1081, "all")` overall and `r mde_range("Mean reported change", 1081)` within a party. Under the Substitution model, whose drop in the share reporting any change is close to the paper's 10 points, simulated power already passes 0.8 overall at 1,081 rows (`r power_at("any_all", 1081)` for the difference in means, 0.90 with Lin); within a party it first passes 0.8 at `r first_pass("any_democrat")` among Democrats, `r first_pass("any_republican")` among Republicans, and `r first_pass("any_independent")` among independents, and the normal approximation puts the crossings near `r approx_n("any_democrat")`, `r approx_n("any_republican")`, and `r approx_n("any_independent")`. A shift of -0.1 in the mean reported change first passes 0.8 at `r first_pass("mean_all")` overall, `r first_pass("mean_democrat")` among Democrats, and only at the largest size simulated among Republicans and independents, `r first_pass("mean_republican")` and `r first_pass("mean_independent")`; the approximation puts the crossings near `r approx_n("mean_all")`, `r approx_n("mean_democrat")`, `r approx_n("mean_republican")`, and `r approx_n("mean_independent")`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, by number of rows (log scale), for the difference in means. Each panel is one estimand on its own scale: the share reporting any change (between 0 and 1) and the mean reported change (on the [-1, 1] scale). One line overall and one for each party. The dotted line marks the design as run."
+gg_df <-
+  mde |>
+  mutate(
+    kind = estimand,
+    estimand = str_to_title(str_replace(group, "^all$", "overall")),
+    estimand = fct_relevel(estimand, "Overall", "Democrat", "Republican", "Independent")
+  )
+mde_plot(gg_df, as_run = 1081, x_label = "Rows", y_label = "Minimum detectable effect", facet = "kind")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), for the difference in means with half assigned to each format and no blocking, averaged over the five models the variations hold fixed, whose standard deviations differ by at most `r sprintf("%.0f", 100 * (max(sd_gap$ratio) - 1))` percent within an inquiry and size. The simulated power agrees: at 1,081 rows, the normal-approximation power implied by each inquiry's standard deviation and estimand (the Substitution model for the share, the ex ante shift of -0.1 for the mean) is within `r sprintf("%.2f", max(abs(check$normal_power - check$power)))` of the simulated power in all eight inquiries, which run from `r sprintf("%.2f", min(check$power))` to `r sprintf("%.2f", max(check$power))`.
+
+A follow-up should target the overall share reporting any change, where the paper's result is clear, and treat the party differences as exploratory unless it has 8,000 or more respondents, the only simulated size at which all three parties pass 0.8.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory's 1,023 counts ids, not rows (see the model). The source of the Study 3 sample (Lucid) is stated in the paper's design section. The Study 3 data are read from the maintained replication repository (`graham_coppock_2021/maintained/output/data_study1-3_clean.rds`, built from the deposit by `clean_studies.R`).

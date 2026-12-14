@@ -1,0 +1,370 @@
+---
+title: "Coppock, Blyth, Aviña, and Sevi (2026)"
+subtitle: "What do we learn from a decade of candidate choice conjoint experiments? Working paper, October 19, 2026 (under review)."
+---
+
+```{r}
+source("R/site.R")
+study <- "coppock_etal_2026_study_meta"
+output <- file.path("studies", study, "output")
+figure_cells <- c("inparty_vs_outparty", "young_vs_middle", "ba_vs_no_ba", "military_vs_prof")
+cell_names <- c(
+  inparty_vs_outparty = "In-party vs out-party", young_vs_middle = "Young vs middle-aged", ba_vs_no_ba = "College degree vs none", military_vs_prof = "Military vs professional")
+estimator_colors <- c("REML (the paper's)" = "#0072B2", "DL" = "#E69F00", "Plain mean, paper-clustered SE" = "#009E73", "Nested multilevel, CR2" = "#D55E00")
+check <- read_csv(file.path(output, "real_data_check.csv"), show_col_types = FALSE)
+diagnosis <- read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE, col_types = cols(tau_label = col_character()))
+variations <- read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE)
+new_experiment <- read_csv(file.path(output, "new_experiment.csv"), show_col_types = FALSE)
+new_check <- read_csv(file.path(output, "new_experiment_check.csv"), show_col_types = FALSE)
+meaningful <- read_csv(file.path(output, "meaningful_mu.csv"), show_col_types = FALSE)
+negative <- read_csv(file.path(output, "real_data_negative_control.csv"), show_col_types = FALSE)
+fmt <- function(x, d = 2) sprintf(str_c("%.", d, "f"), x)
+
+```{r}
+# Helpers: one diagnosand from the diagnosis, by cell, estimator, mean (null or published), scenario, and inquiry
+paper_reml <- "REML (the paper's)"
+nested_cr2 <- "Nested multilevel, CR2"
+dx <- function(cell_id, est, mu_nm, scn, what, inq = "mu") {
+  diagnosis |> filter(cell == cell_id, estimator == est, mu_name == mu_nm, inquiry == inq, scenario == scn) |> pull(all_of(what)) |> first()
+}
+scenario_levels <- c("independent, tau 0", "independent", "independent, 2 x tau", "nested", "nested, 2 x tau", "selection", "selection, nested", "error correlation", "error correlation, nested", "independent, effects vary with SE", "nested, effects vary with SE")
+diagnosis <-
+  diagnosis |>
+  mutate(
+    tau_label = as.character(tau_label),
+    scenario = str_c(model, case_when(tau_multiple == 0 ~ ", tau 0", tau_multiple == 2 ~ ", 2 x tau", TRUE ~ "")))
+rng <- function(x, d = 2) if (min(x) == max(x)) fmt(min(x), d) else str_c(fmt(min(x), d), " to ", fmt(max(x), d))
+n_est <- sum(check$k_estimates)
+estimates <- read_csv(file.path(output, "conjoint_estimates.csv"), show_col_types = FALSE)
+n_study <- n_distinct(estimates$study_id)
+n_paper <- n_distinct(estimates$paper)
+ft <- check |> filter(cell %in% figure_cells)
+all_cells <- diagnosis |> filter(inquiry == "mu", full_grid | !full_grid)
+fig_mu <- diagnosis |> filter(inquiry == "mu", cell %in% figure_cells) |> arrange(match(cell, figure_cells))
+dx_ind <- tibble(
+  size = fig_mu |> filter(scenario == "independent", estimator == paper_reml, mu_name == "null") |> pull(power),
+  cov = fig_mu |> filter(scenario == "independent", estimator == paper_reml, mu_name == "published") |> pull(coverage))
+dx_nest <- tibble(
+  size = fig_mu |> filter(scenario == "nested", estimator == paper_reml, mu_name == "null") |> pull(power),
+  cov = fig_mu |> filter(scenario == "nested", estimator == paper_reml, mu_name == "published") |> pull(coverage),
+  cov_mv = fig_mu |> filter(scenario == "nested", estimator == nested_cr2, mu_name == "published") |> pull(coverage))
+sel_bias_null <- fig_mu |> filter(scenario == "selection", estimator == paper_reml, mu_name == "null") |> pull(bias)
+failed_tbl <- diagnosis |> filter(failed > 0) |> distinct(cell, scenario, estimator, mu_name, failed)
+failed_reml <- diagnosis |> filter(estimator == paper_reml)
+all_cov <-
+  diagnosis |>
+  filter(inquiry == "mu", mu_name == "published", scenario == "nested") |>
+  select(cell, estimator, coverage) |>
+  pivot_wider(names_from = estimator, values_from = coverage) |>
+  transmute(cell, reml_nested = .data[[paper_reml]], mv_nested = .data[[nested_cr2]])
+all_cov_tbl <-
+  diagnosis |>
+  filter(inquiry == "mu", scenario %in% c("independent", "nested"), estimator %in% c(paper_reml, nested_cr2)) |>
+  mutate(what = str_c(if_else(estimator == paper_reml, "REML", "Nested CR2"), ", ", scenario)) |>
+  select(cell, mu_name, what, power, coverage, sims) |>
+  pivot_wider(names_from = c(mu_name, what), values_from = c(power, coverage)) |>
+  select(cell, sims, starts_with("power_null_"), starts_with("coverage_published_")) |>
+  left_join(check |> select(cell, Cell = label, Estimates = k_estimates, Papers = k_papers, order), by = "cell") |>
+  arrange(order) |>
+  select(Cell, Estimates, Papers, Sims = sims, everything(), -cell, -order)
+real_all <-
+  read_csv(file.path(output, "real_data_all_estimators.csv"), show_col_types = FALSE) |>
+  filter(term == "mu") |>
+  select(cell, method, estimate, std.error) |>
+  pivot_wider(names_from = method, values_from = c(estimate, std.error), names_glue = "{method}_{c(estimate = 'mu', std.error = 'se')[.value]}") |>
+  mutate(ratio = MV_se / REML_se) |>
+  left_join(check |> select(cell, label, order), by = "cell") |>
+  arrange(order)
+```
+
+**Abstract.** Coppock, Blyth, Aviña, and Sevi (2026) pool candidate choice conjoint experiments from a decade of the literature and report, for each matchup of two attribute levels, a random-effects mean of the average feature choice probability (mu, whose null is 0.5) and the SD of true effects across studies (tau). The declaration formalizes 26 of the paper's Table 1 matchups as meta-analyses (`r format(n_est, big.mark = ",")` estimates from `r n_study` studies in `r n_paper` papers; women against men is the same estimand as the average effect in Schwarz and Coppock (2022) and is linked, not declared). Each estimate is its true effect plus a normal error at its published SE, the true effects come either independently (the paper's model) or with a share of their variance shared within a paper, and the paper's REML reproduces the published mu, its SE and interval, tau and its interval, and Q's p-value in all 26 cells. The diagnosis finds the paper's REML holding its size and coverage when effects are independent, except in the 14-estimate cell (size `r rng(dx_ind$size[-4])` and coverage `r rng(dx_ind$cov[-4])` in the other three figure cells), and badly miscalibrated when effects share a paper-level component: at the nested model fitted to the data, coverage of mu falls to `r rng(dx_nest$cov)` and the size of the test of 0.5 rises to `r rng(dx_nest$size)` while the nested multilevel model with CR2 inference stays at `r rng(dx_nest$cov_mv)` coverage. The redesign varies the number of papers and the respondents per experiment and finds that papers buy power that respondents do not once tau is large. The lesson for the next experiment is that the average effect is not the quantity to plan around: a new experiment at the median SE of a cell faces a true effect drawn from N(mu, tau), and the table below gives its power at the mean, its power over the distribution, and the share of true effects it can see.
+
+## The meta-analysis of candidate choice conjoint experiments
+
+### Declaration
+
+A family of experiments gathered from a published literature is declared as a meta-analysis: the unit is an estimate, not a respondent, and the inquiries are the mean and SD of the distribution the true effects come from. The inclusion rule is the paper's (its systematic search and its coding of estimates), not ours. The deposit is not public (a working paper under review), so the estimates are read from the authors' project files, and the cells carry the paper's Table 1 labels. Two cells are declared elsewhere or not at all: women against men is the same estimand as Schwarz and Coppock's average effect, up to a shift of 0.5 (two profiles, a fifty-fifty attribute), and is [linked to that page](schwarz_coppock_2022.html) rather than redeclared, and the six income matchups are not in Table 1. "The same estimand" is not "the same estimates": the two corpora's estimates for one experiment are close but not equal, because samples, weights, and outcomes differ.
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** A cell is a matchup (K from `r min(check$k_estimates)` to `r max(check$k_estimates)` estimates, from `r min(check$k_papers)` to `r max(check$k_papers)` papers). Each estimate is one study's average feature choice probability for the matchup, a number on a 0 to 1 scale with null 0.5; `r sum(check$k_policy_pairs)` studies in these cells randomize whether policy information is shown and contribute two estimates, from different respondents. Each estimate's true effect is drawn around mu with total SD tau in one of two ways. `icc = 0` is the paper's model, independent effects. `icc > 0` is the nested model: a share `icc` of tau squared is a paper-level effect shared by every estimate of that paper (the paper's REML ignores the nesting). `icc` is estimated for each cell from `rma.mv(random = ~ 1 | paper / estimate)` on the real estimates, and ranges from `r fmt(min(check$icc_estimated))` to `r fmt(max(check$icc_estimated))`; one cell (Christian against Muslim, nine estimates in five papers) estimates 0 and takes the hypothesized 0.5, and two (military against professional and Democrat against independent) sit at 1, a boundary. Each estimate is its true effect plus a normal error at the published SE (times `se_scale`). Sampling errors are independent across estimates in the published model: the studies of a paper use separate samples as far as the files say, the two estimates of a policy-randomizing study come from disjoint respondents, and the matchups of one cell are defined by a candidate attribute rather than by a respondent subgroup, so no shared-respondent covariance enters. That is an assumption, since the deposit holds no microdata, so a model draws errors within a paper at a correlation of 0.5 and the page reports both and calls neither the truth. The true effects of the two estimates of one study are not independent, which the nested model carries through the paper component. A hypothetical selection model lets an estimate that is not significant against 0.5 (two-sided, 0.05) enter with relative probability 0.5, applied to the paper (a paper is accepted with the mean of its estimates' entry probabilities and a rejected paper is redrawn whole, shared effect included), with the number of estimates held at the published value and `mu` and `tau` the parameters before selection. It is a hypothetical: the paper's own selection estimates (Table A.18, a three-parameter step model for nine matchups) give lambda from 0.71 to 4.37, mostly above 1, which favors non-significant results. In cells where the estimates and their SEs correlate above 0.3 in absolute value (`r str_flatten_comma(check$cell[abs(check$cor_estimate_se) > 0.3])`), a further model makes the true effect vary with the SE at the slope fitted on the real estimates. The cells are not independent of each other (conservative against liberal, conservative against mixed, and liberal against mixed come from the same conjoints, and the race matchups share studies), and no cross-cell dependence is declared.
+- **Inquiry.** `mu` and `tau` of the distribution the effects come from in each cell, a superpopulation, not the mean and SD of the realized estimates; mu is a probability and is read against 0.5. A mean is never reported here without its tau beside it. No contrast between cells is declared, because the paper tests none: Table 1 reports each cell's mu, tau, Q test, and the sign and magnitude generalizability of its estimates.
+- **Data strategy.** Each estimate is what the study's own AFCP regression returned (point estimate and SE as the project's pipeline pools them, with one Agresti-Coull adjusted SE in the conservative against liberal cell); the design draws no respondents and no assignment. The published SEs are taken as known and the sampling distributions as normal, and neither can be checked from the deposit, which holds no microdata. A K other than the published number resamples whole papers with all their estimates, with replacement, and each copy is its own paper: K counts papers, and the estimates per paper that go with it average between `r fmt(min(check$k_estimates / check$k_papers))` and `r fmt(max(check$k_estimates / check$k_papers))` across the cells (`r fmt(ft$k_estimates[ft$cell == "inparty_vs_outparty"] / ft$k_papers[ft$cell == "inparty_vs_outparty"])` for in-party against out-party). `se_scale` multiplies the SEs, so n times as many respondents per experiment is `se_scale = 1 / sqrt(n)`.
+- **Answer strategy.** The paper's, labelled "REML (the paper's)": `metafor::rma.uni(estimate ~ 1, sei = se)` with normal quantiles, tau's interval from tau squared plus or minus 1.96 SEs floored at 0, and Cochran's Q p-value as tau's p-value; every p-value for mu is recomputed against 0.5. Three alternatives: DerSimonian-Laird; the plain mean of the estimates with an SE clustered on the paper (t, papers minus one df) and the moment estimate of tau; and the nested multilevel model (`rma.mv`, `random = ~ 1 | paper / estimate`) with `robust(cluster = paper, clubSandwich = TRUE)`, CR2 inference with Satterthwaite df, whose tau is the root of the summed variance components. The paper's other analyses (the meta-regressions on attribute number, election, and the like, the policy and international splits, the affinity analyses) are not declared.
+
+#### The real data
+
+The paper's REML reproduces the pooled values the project's pipeline wrote (`estimates/effect_estimates_meta.rds`) in all 26 cells: the largest gap over mu, its SE and interval, tau and its interval, and Q's p-value is `r format(max(check$largest_gap), digits = 2)`. As a negative control, moving one estimate in each cell by one SE makes the check fail in `r sum(!negative$reproduces)` of 26 cells (the smallest gap is `r format(min(negative$largest_gap), digits = 2)`). The four cells on the figures are chosen to span small and large tau and K, and a cell where estimates and SEs correlate strongly.
+
+```{r}
+check |>
+  arrange(order) |>
+  transmute(
+    Cell = label, Group = bucket, Estimates = k_estimates, Papers = k_papers, `Published mu` = published_mu, `Declared mu` = declared_mu, `Published SE` = published_mu_se, `Declared SE` = declared_mu_se,
+    `Published tau` = published_tau, `Declared tau` = declared_tau, `Estimated icc` = icc_estimated, `cor(estimate, SE)` = cor_estimate_se, Reproduces = if_else(reproduces, "yes", "no")) |>
+  gt() |>
+  fmt_number(c(`Published mu`, `Declared mu`, `Published SE`, `Declared SE`, `Published tau`, `Declared tau`), decimals = 4) |>
+  fmt_number(c(`Estimated icc`, `cor(estimate, SE)`), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+The other estimators on the real data, for mu (the nested model's CR2 SE is larger than the paper's in every cell, by `r fmt(min(real_all$ratio))` to `r fmt(max(real_all$ratio))` times):
+
+<details><summary>All estimators on the real estimates</summary>
+
+```{r}
+real_all |>
+  select(Cell = label, `REML mu` = REML_mu, `REML SE` = REML_se, `DL mu` = DL_mu, `DL SE` = DL_se, `Mean mu` = mean_mu, `Mean SE` = mean_se, `Nested mu` = MV_mu, `Nested SE` = MV_se) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 4) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Diagnosis
+
+The paper's argument rests on the pooled mu in each matchup and on tau as the measure of how far a new study's estimate can stray. Diagnosis therefore asks whether the paper's REML holds its size and coverage for mu, and what it does to tau's interval, under the model it assumes and under the three departures a reader of a literature should worry about: effects shared within a paper, a literature that favors significant results, and sampling errors correlated within a paper. Four cells carry the figures: in-party against out-party (79 estimates, tau 0.081), young against middle-aged (133, 0.027), college degree against none (55, 0.057), and military against professional (14, 0.018, where estimates and SEs correlate at 0.63). Each runs 1,000 simulations per model (the other 22 cells run 300, in the folded table). The models cross mu (0.5, and the published value) with tau (0, published, twice published) and icc (0, and the nested model's estimate), then add selection, error correlation, and, for military against professional, effects that vary with the SE. Where tau is 0 icc has no meaning, and the model runs once.
+
+**Under the paper's own model** (independent effects, no selection), the REML holds in the three cells with 55 or more estimates: at mu = 0.5 and the published tau its rejection rate is `r rng(dx_ind$size[-4])` and at the published mu its interval covers mu `r rng(dx_ind$cov[-4])` of the time (`r fmt(dx_ind$size[4])` and `r fmt(dx_ind$cov[4])` with 14 estimates). With about ten estimates the normal-quantile interval undercovers by design, and military against professional shows it (`r fmt(dx("military_vs_prof", paper_reml, "published", "independent", "coverage"))`); the page reports that as a finding and keeps the paper's estimator.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.6
+#| fig-cap: "Coverage of mu by the 95 percent interval, by estimator and model, in the four figure cells, at mu equal to its published value and the published tau (twice it where labelled, zero where labelled). The dotted line marks 0.95. Models: effects independent (the paper's), nested within papers at the estimated intraclass share, selection against non-significant estimates (relative probability 0.5), and sampling errors correlated 0.5 within a paper."
+gg_df <-
+  diagnosis |>
+  filter(inquiry == "mu", mu_name == "published", cell %in% figure_cells) |>
+  mutate(cell = factor(cell_names[cell], levels = cell_names), scenario = factor(scenario, levels = rev(scenario_levels)))
+ggplot(gg_df, aes(coverage, scenario, color = estimator)) +
+  geom_vline(xintercept = 0.95, linetype = "dotted", color = "grey60") +
+  geom_point(size = 1.8, alpha = 0.9) +
+  scale_color_manual(values = estimator_colors) +
+  facet_wrap(~cell, nrow = 1) +
+  labs(x = "Coverage of mu", y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "bottom", legend.title = element_blank(), panel.grid.minor = element_blank())
+```
+
+**Nesting is what breaks the paper's REML.** When a share of the effect variance sits at the paper level, as the paper's own estimates suggest (the nested model fits shares of `r rng(ft$icc_used)` in these four cells), the REML and DL treat estimates from one paper as independent and understate the SE of mu. At the fitted share and the published tau, coverage of mu is `r fmt(dx("inparty_vs_outparty", paper_reml, "published", "nested", "coverage"))` in-party against out-party, `r fmt(dx("young_vs_middle", paper_reml, "published", "nested", "coverage"))` young against middle-aged (the share is 0.86 there), `r fmt(dx("ba_vs_no_ba", paper_reml, "published", "nested", "coverage"))` college degree against none, and `r fmt(dx("military_vs_prof", paper_reml, "published", "nested", "coverage"))` military against professional; the test of mu = 0.5 rejects at `r rng(dx_nest$size)` rather than 0.05. The nested multilevel model with CR2 covers at `r rng(dx_nest$cov_mv)` in these four cells, and the plain mean with an SE clustered on the paper does nearly as well. Across all 26 cells (the folded table), the paper's REML covers mu `r rng(range(all_cov$reml_nested), 2)` under the nested model at 300 simulations a cell, and the nested CR2 estimator `r rng(range(all_cov$mv_nested), 2)`.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.2
+#| fig-cap: "Rejection rate of mu = 0.5 at mu = 0.5 (the size of the test), by estimator and model, in the four figure cells. The dotted line marks 0.05."
+gg_df <-
+  diagnosis |>
+  filter(inquiry == "mu", mu_name == "null", cell %in% figure_cells) |>
+  mutate(cell = factor(cell_names[cell], levels = cell_names), scenario = factor(scenario, levels = rev(scenario_levels)))
+ggplot(gg_df, aes(power, scenario, color = estimator)) +
+  geom_vline(xintercept = 0.05, linetype = "dotted", color = "grey60") +
+  geom_point(size = 1.8, alpha = 0.9) +
+  scale_color_manual(values = estimator_colors) +
+  facet_wrap(~cell, nrow = 1) +
+  labs(x = "Rejection rate at mu = 0.5", y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "bottom", legend.title = element_blank(), panel.grid.minor = element_blank())
+```
+
+**Selection.** The hypothetical selection model (non-significant estimates enter at relative probability 0.5, applied to papers) leaves the mean unbiased at mu = 0.5 by symmetry (the bias of the paper's REML is `r rng(sel_bias_null, 4)` across the four cells) and moves it where the published mean sits away from 0.5: the bias of the paper's REML in mu is `r fmt(dx("inparty_vs_outparty", paper_reml, "published", "selection", "bias"), 4)` in-party against out-party (where nearly every estimate is significant), `r fmt(dx("young_vs_middle", paper_reml, "published", "selection", "bias"), 4)` young against middle-aged, `r fmt(dx("ba_vs_no_ba", paper_reml, "published", "selection", "bias"), 4)` college degree against none, and `r fmt(dx("military_vs_prof", paper_reml, "published", "selection", "bias"), 4)` military against professional, and the coverage of mu falls to `r fmt(dx("young_vs_middle", paper_reml, "published", "selection", "coverage"))` in the young against middle-aged cell, where `r fmt(100 * ft$share_not_significant[ft$cell == "young_vs_middle"], 0)` percent of the real estimates are not significant. Compare the bias at the nested model with selection (`r fmt(dx("young_vs_middle", paper_reml, "published", "selection, nested", "bias"), 4)` in that cell): selection that acts on the paper's shared effect moves the mean differently from selection on single estimates. These are hypothetical biases, not estimates. The paper's own selection estimates (Table A.18) are for nine matchups, mostly above 1, which favors non-significant results: lambda is 0.83 for in-party against out-party and 0.71 for conservative against liberal, the two matchups where the estimate runs in the direction of the hypothetical, and 1.08 to 4.37 elsewhere.
+
+**Correlated errors.** At a within-paper correlation of 0.5 (the deposit holds no microdata to say what it is) coverage of mu by the paper's REML is `r rng(map_dbl(figure_cells, \(cl) dx(cl, paper_reml, "published", "error correlation", "coverage")))` with independent effects and `r rng(map_dbl(figure_cells, \(cl) dx(cl, paper_reml, "published", "error correlation, nested", "coverage")))` with nested ones; the nested multilevel model covers at `r rng(map_dbl(figure_cells, \(cl) dx(cl, nested_cr2, "published", "error correlation, nested", "coverage")))`. Neither correlation is the truth.
+
+**Tau.** The paper's tau is estimated with little bias when effects are independent (mean estimate `r fmt(dx("young_vs_middle", paper_reml, "published", "independent", "mean_estimate", "tau"), 4)` against a true `r fmt(dx("young_vs_middle", paper_reml, "published", "independent", "mean_estimand", "tau"), 4)` in young against middle-aged) and so is the nested model's (the total SD, `r fmt(dx("young_vs_middle", nested_cr2, "published", "nested", "mean_estimate", "tau"), 4)` under nesting). The REML's Wald interval for tau covers `r fmt(dx("young_vs_middle", paper_reml, "published", "independent", "coverage", "tau"))` of the time with independent effects and `r fmt(dx("young_vs_middle", paper_reml, "published", "nested", "coverage", "tau"))` under nesting in that cell: the interval takes no account of the paper-level variance. In `r nrow(failed_tbl)` model-by-estimator rows a fit failed in some simulations; the largest share is `r fmt(max(failed_tbl$failed), 3)` (`r failed_tbl$estimator[which.max(failed_tbl$failed)]`, in the models where tau is 0), and the paper's REML failed to converge in at most `r fmt(max(failed_reml$failed), 3)` of draws.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.6
+#| fig-cap: "In military against professional (14 estimates in 10 papers, where estimates and SEs correlate at 0.63), the bias of each estimator for mu when the true effect varies with the SE at the slope fitted on the real estimates, against the model without the slope, at the published mu and tau. The dotted line marks no bias."
+gg_df <-
+  diagnosis |>
+  filter(inquiry == "mu", mu_name == "published", cell == "military_vs_prof", scenario %in% c("independent", "independent, effects vary with SE", "nested", "nested, effects vary with SE")) |>
+  mutate(scenario = factor(scenario, levels = rev(c("independent", "independent, effects vary with SE", "nested", "nested, effects vary with SE"))))
+ggplot(gg_df, aes(bias, scenario, color = estimator)) +
+  geom_vline(xintercept = 0, linetype = "dotted", color = "grey60") +
+  geom_point(size = 2) +
+  scale_color_manual(values = estimator_colors) +
+  labs(x = "Bias in mu (the SE-varying models fix the effect's mean at mu)", y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "bottom", legend.title = element_blank(), panel.grid.minor = element_blank())
+```
+
+Where the true effect varies with the SE (military against professional, fitted slope `r fmt(check$se_slope_fitted[check$cell == "military_vs_prof"])`), the estimators that weight by precision target a different mean than the plain mean does: the bias in mu is `r fmt(dx("military_vs_prof", paper_reml, "published", "independent, effects vary with SE", "bias"), 4)` for the paper's REML and `r fmt(dx("military_vs_prof", "Plain mean, paper-clustered SE", "published", "independent, effects vary with SE", "bias"), 4)` for the plain mean, whose coverage is `r fmt(dx("military_vs_prof", "Plain mean, paper-clustered SE", "published", "independent, effects vary with SE", "coverage"))` against `r fmt(dx("military_vs_prof", paper_reml, "published", "independent, effects vary with SE", "coverage"))`. The inquiry is mu at the corpus's mean SE, so the plain mean is the unbiased one.
+
+<details><summary>All 26 cells: size and coverage of mu for the paper's REML and the nested multilevel model (300 simulations a model outside the four figure cells)</summary>
+
+```{r}
+all_cov_tbl |>
+  gt() |>
+  fmt_number(where(is.numeric) & !c(Estimates, Papers, Sims), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+A follow-up literature has two levers, more papers and more respondents per experiment. The variations hold the nested model (icc at each cell's estimate) and the published tau, and put mu at a mean named in advance on the corpus's own scale: the median distance of the 26 pooled means from 0.5 is `r fmt(meaningful$median_abs_mu_minus_half, 3)`, so mu = `r fmt(meaningful$meaningful_mu, 3)`, a 2.5 point advantage for the first level. The grid runs K (papers) at half, as published, and double, and four times in the two cells with at most 40 papers (the nested fit with CR2 at four times the in-party or young against middle-aged cells costs too much), and respondents per experiment at 0.5, 1, 2, and 4 times (through `se_scale`), 300 simulations each, for the nested multilevel model with CR2, the paper's REML, DL, and the plain mean. K counts papers; `r fmt(mean(check$k_estimates[check$cell %in% figure_cells] / check$k_papers[check$cell %in% figure_cells]))` estimates per paper on average goes with each.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 3.6
+#| fig-cap: "Power to reject mu = 0.5 at mu = 0.525 (the nested multilevel model with CR2 inference), by respondents per experiment (multiple of the published; log scale) and number of papers K (labeled; color marks half, as published, double, and four times the published K), in the four figure cells at the published tau and the fitted intraclass share. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  variations |>
+  filter(inquiry == "mu", estimator == nested_cr2) |>
+  mutate(cell = factor(cell_names[cell], levels = cell_names), k_label = str_c(k_papers, " papers"), k_multiple = factor(k_multiple))
+label_df <- gg_df |> filter(n_multiplier == 4)
+ggplot(gg_df, aes(n_multiplier, power, color = k_multiple, group = k_multiple)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.6) +
+  geom_text_repel(data = label_df, aes(label = k_label), direction = "y", hjust = 0, nudge_x = 0.05, size = 2.6, segment.color = NA, seed = 343) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4), expand = expansion(mult = c(0.05, 0.5))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = c("0.5" = "#0072B2", "1" = "#E69F00", "2" = "#009E73", "4" = "#D55E00")) +
+  facet_wrap(~cell, nrow = 1) +
+  labs(x = "Respondents per experiment (multiple of published)", y = "Power at mu = 0.525") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+```{r}
+#| fig-width: 10
+#| fig-height: 3.6
+#| fig-cap: "SD of the nested multilevel estimate of tau (the error in tau), by respondents per experiment and number of papers, in the four figure cells at the published tau."
+gg_df <-
+  variations |>
+  filter(inquiry == "tau", estimator == nested_cr2) |>
+  mutate(cell = factor(cell_names[cell], levels = cell_names), k_label = str_c(k_papers, " papers"), k_multiple = factor(k_multiple))
+label_df <- gg_df |> filter(n_multiplier == 4)
+ggplot(gg_df, aes(n_multiplier, sd_estimate, color = k_multiple, group = k_multiple)) +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.6) +
+  geom_text_repel(data = label_df, aes(label = k_label), direction = "y", hjust = 0, nudge_x = 0.05, size = 2.6, segment.color = NA, seed = 343) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4), expand = expansion(mult = c(0.05, 0.5))) +
+  scale_y_continuous(limits = c(0, NA)) +
+  scale_color_manual(values = c("0.5" = "#0072B2", "1" = "#E69F00", "2" = "#009E73", "4" = "#D55E00")) +
+  facet_wrap(~cell, nrow = 1, scales = "free_y") +
+  labs(x = "Respondents per experiment (multiple of published)", y = "SD of the estimate of tau") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+**Papers against respondents.** Once tau is large, the SD of the estimate of mu is dominated by the between-paper variance, which respondents do not touch. At equal total respondents, doubling the papers at published sizes beats doubling the respondents in each figure cell where power is below 1 (all but young against middle-aged, which is at 1.00 either way):
+
+```{r}
+equal_total <-
+  variations |>
+  filter(inquiry == "mu", estimator == nested_cr2) |>
+  select(cell, k_multiple, n_multiplier, power, sd_estimate) |>
+  inner_join(
+    variations |> filter(inquiry == "mu", estimator == nested_cr2, k_multiple == 1, n_multiplier == 2) |> select(cell, power_double_n = power, sd_double_n = sd_estimate), by = "cell") |>
+  filter(k_multiple == 2, n_multiplier == 1) |>
+  transmute(Cell = cell_names[cell], `Power, double K at 1 x n` = power, `Power, K at double n` = power_double_n, `SD of mu, double K` = sd_estimate, `SD of mu, double n` = sd_double_n)
+equal_total |>
+  gt() |>
+  fmt_number(c(`Power, double K at 1 x n`, `Power, K at double n`), decimals = 2) |>
+  fmt_number(c(`SD of mu, double K`, `SD of mu, double n`), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+<details><summary>All variations</summary>
+
+```{r}
+variations |>
+  mutate(Cell = cell_names[cell]) |>
+  arrange(Cell, inquiry, estimator, k_papers, n_multiplier) |>
+  select(Cell, Inquiry = inquiry, Estimator = estimator, Papers = k_papers, `Respondent multiple` = n_multiplier, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage, `Share failed` = failed, Sims = sims) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Share failed`), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+**A larger literature.** The first simulated number of papers whose power for mu = 0.525 is strictly above 0.8, at the published respondents per experiment, and the first respondent multiple at the published number of papers (nested multilevel model with CR2):
+
+```{r}
+first_pass <- function(cell_id) {
+  v <- variations |> filter(cell == cell_id, inquiry == "mu", estimator == nested_cr2)
+  by_k <- v |> filter(n_multiplier == 1, power > 0.8) |> slice_min(k_papers, n = 1)
+  by_n <- v |> filter(k_multiple == 1, power > 0.8) |> slice_min(n_multiplier, n = 1)
+  tibble(
+    Cell = cell_names[cell_id],
+    `Papers at published n` = if (nrow(by_k)) str_c(by_k$k_papers, " (power ", fmt(by_k$power), ")") else str_c("none up to ", max(v$k_papers), " (best ", fmt(max(v$power[v$n_multiplier == 1])), ")"),
+    `Respondents at published K` = if (nrow(by_n)) str_c(by_n$n_multiplier, " x (power ", fmt(by_n$power), ")") else str_c("none up to 4 x (best ", fmt(max(v$power[v$k_multiple == 1])), ")"))
+}
+map(figure_cells, first_pass) |> list_rbind() |> gt() |> tab_options(table.font.size = "small")
+```
+
+The sizes are the first grid sizes strictly above 0.8, quoted from the variations and not from the diagnosis (the grid is coarse, so the true crossing lies between the quoted size and the one before). Where the published number of papers already reaches 0.8 only with more respondents, the cell is respondent-limited; where more respondents do not move power, the cell is paper-limited.
+
+**What one new experiment should expect.** A new experiment's true effect is a draw from N(mu, tau) for its matchup, not mu. At the 25th, 50th, and 75th percentile SEs of the corpus's estimates, three numbers (two-sided test at 0.05 against 0.5, by numerical integration over the distribution; the in-party cell's median SE is `r fmt(new_experiment$se[new_experiment$cell == "inparty_vs_outparty" & new_experiment$se_percentile == "50th"][1], 4)`): the power at the average effect, the power averaged over the distribution of true effects, and the share of true effects at least 2.8 SEs from 0.5. The check row (young against middle-aged at the median SE and the published tau) agrees with a simulation of `r format(new_check$sims, big.mark = ",", scientific = FALSE)` draws to within `r fmt(max(abs(c(new_check$power_at_mean_integral - new_check$power_at_mean_simulated, new_check$power_over_effects_integral - new_check$power_over_effects_simulated, new_check$share_2_8_integral - new_check$share_2_8_simulated))), 3)`.
+
+```{r}
+new_experiment |>
+  filter(cell %in% figure_cells, tau_which == "published") |>
+  transmute(Cell = cell_names[cell], mu = published_mu, tau, `SE percentile` = se_percentile, SE = se, `Power at mu` = power_at_mean, `Power over true effects` = power_over_effects, `Share of effects at least 2.8 SEs from 0.5` = share_2_8_se) |>
+  gt() |>
+  fmt_number(c(mu, tau, SE), decimals = 4) |>
+  fmt_number(where(is.numeric) & !c(mu, tau, SE), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+Planning around the average effect misleads wherever tau is large next to mu minus 0.5. In young against middle-aged, mu is 0.511 and tau 0.027, so a new experiment at the median SE has power `r fmt(new_experiment$power_at_mean[new_experiment$cell == "young_vs_middle" & new_experiment$tau_which == "published" & new_experiment$se_percentile == "50th"])` at the average effect and `r fmt(new_experiment$power_over_effects[new_experiment$cell == "young_vs_middle" & new_experiment$tau_which == "published" & new_experiment$se_percentile == "50th"])` over the distribution of effects, because a draw from N(0.511, 0.027) is often farther from 0.5 than the mean is. The power over effects, not the power at mu, is what a funder planning one new experiment can expect on average. In-party against out-party needs no calculation: the mean is 0.73 and every cell's power is near 1.
+
+<details><summary>All 26 cells, at the published tau and at the ends of its interval</summary>
+
+```{r}
+new_experiment |>
+  mutate(Cell = label) |>
+  select(Cell, mu = published_mu, `tau at` = tau_which, tau, `SE percentile` = se_percentile, SE = se, `Power at mu` = power_at_mean, `Power over effects` = power_over_effects, `Share >= 2.8 SEs` = share_2_8_se) |>
+  gt() |>
+  fmt_number(c(mu, tau, SE), decimals = 4) |>
+  fmt_number(where(is.numeric) & !c(mu, tau, SE), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+Mean and spread, together: the pooled mu of a matchup says where the typical study lands, and tau says how far a new one can stray. A mu without its tau is not a forecast. The diagnosis adds a second lesson for the synthesis itself: a literature whose papers carry shared effects needs the paper in the standard error, and the paper's REML does not supply it.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The paper is a working paper under review with no public deposit, and the maintained repository (`active_maintenance/coppock_etal_2026`) is not independently rewritten: it checks printed values against the project's estimate files, which this declaration reads (the authors' `estimates/effect_estimates.rds` and `effect_estimates_meta.rds`; nothing was written there). The pooled values the gate compares with are those estimate files' own, so an error upstream of them would pass here too. The citation is the April 2026 version (MPSA); the October 2026 posting that the errata cite may differ. Of the maintained errata's 16 entries, none changes a number quoted here: entry 6 confirms the counts of 49 Republican against Democrat and 61 white against Black estimates, entry 8 notes that 54 of 95 conservative against liberal estimates come from outside the United States, and entry 4's empty Farmer row concerns the policy-split pools, not the pooled cell. Counts: the files hold 242 studies in 143 papers over all `ate_` estimands, and the 26 declared cells use `r format(n_est, big.mark = ",")` estimates from `r n_study` studies in `r n_paper` papers). Not declared: women against men (linked to Schwarz and Coppock), the income matchups, the policy-split and international-split pools, the meta-regressions, the affinity and shared-identification analyses, the paper's own sign and magnitude generalizability columns, the paper's three-parameter selection model (reported, not re-estimated), cross-cell dependence, and the respondent-level normal check (no microdata).

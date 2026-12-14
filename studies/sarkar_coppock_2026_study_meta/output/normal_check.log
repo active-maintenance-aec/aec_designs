@@ -1,0 +1,78 @@
+# A tibble: 8 × 9
+  name            estimate std.error published_estimate published_se study     n
+  <chr>              <dbl>     <dbl>              <dbl>        <dbl> <chr> <int>
+1 religious mess… -0.00212    0.0193           -0.00212       0.0193 chee…  1291
+2 religious gloss  0.0156     0.0200            0.0156        0.0200 chee…  1291
+3 religious mess… -0.0447     0.0249           -0.0447        0.0249 demo…   682
+4 religious endo…  0.0102     0.0255            0.0102        0.0255 demo…   682
+5 religious mess…  0.0138     0.0183            0.0138        0.0183 mcda…   719
+6 religious glos…  0.0172     0.0188            0.0172        0.0188 mcda…   719
+7 religious mess…  0.00357    0.0189            0.00357       0.0189 mcda…   719
+8 religious glos… -0.0372     0.0185           -0.0372        0.0185 mcda…   719
+# ℹ 2 more variables: estimate_gap <dbl>, se_gap <dbl>
+# A tibble: 16 × 14
+   study     name                        model           mean_error sd_estimate
+   <chr>     <chr>                       <chr>                <dbl>       <dbl>
+ 1 cheeseman religious message           Sharp null       0.000642       0.0193
+ 2 cheeseman religious gloss             Sharp null      -0.0000207      0.0195
+ 3 cheeseman religious message           Constant effect  0.00185        0.0191
+ 4 cheeseman religious gloss             Constant effect  0.00111        0.0189
+ 5 demora    religious message           Sharp null      -0.000444       0.0244
+ 6 demora    religious endorsement       Sharp null      -0.000572       0.0234
+ 7 demora    religious message           Constant effect  0.000507       0.0244
+ 8 demora    religious endorsement       Constant effect -0.00939        0.0254
+ 9 mcdaniel  religious message (study 1) Sharp null       0.000926       0.0182
+10 mcdaniel  religious gloss (study 1)   Sharp null       0.000403       0.0187
+11 mcdaniel  religious message (study 2) Sharp null      -0.00104        0.0188
+12 mcdaniel  religious gloss (study 2)   Sharp null      -0.00114        0.0186
+13 mcdaniel  religious message (study 1) Constant effect -0.00106        0.0187
+14 mcdaniel  religious gloss (study 1)   Constant effect -0.0000838      0.0187
+15 mcdaniel  religious message (study 2) Constant effect  0.000269       0.0188
+16 mcdaniel  religious gloss (study 2)   Constant effect -0.000320       0.0193
+   mean_se_estimate skewness excess_kurtosis  ks_p tail_two_sided published_se
+              <dbl>    <dbl>           <dbl> <dbl>          <dbl>        <dbl>
+ 1           0.0194  -0.0232          0.159  0.906          0.048       0.0193
+ 2           0.0195  -0.0632         -0.0619 0.989          0.044       0.0200
+ 3           0.0194   0.0228         -0.251  0.988          0.054       0.0193
+ 4           0.0194  -0.0752         -0.184  0.945          0.042       0.0200
+ 5           0.0242   0.0528         -0.293  0.862          0.05        0.0249
+ 6           0.0245   0.0201         -0.0510 0.998          0.036       0.0255
+ 7           0.0240   0.170          -0.185  0.734          0.054       0.0249
+ 8           0.0242  -0.110           0.0466 0.857          0.06        0.0255
+ 9           0.0187   0.208          -0.215  0.755          0.042       0.0183
+10           0.0186  -0.0264         -0.284  0.529          0.046       0.0188
+11           0.0189   0.195           0.154  0.985          0.044       0.0189
+12           0.0188  -0.0432         -0.241  0.991          0.046       0.0185
+13           0.0187   0.0931         -0.0561 0.991          0.058       0.0183
+14           0.0186  -0.0972          0.0989 0.996          0.042       0.0188
+15           0.0189   0.0489         -0.318  0.743          0.048       0.0189
+16           0.0188   0.0554         -0.132  0.929          0.052       0.0185
+   sd_ratio se_ratio  sims
+      <dbl>    <dbl> <dbl>
+ 1    0.996    1.01    500
+ 2    0.976    0.974   500
+ 3    0.988    1.00    500
+ 4    0.942    0.969   500
+ 5    0.980    0.971   500
+ 6    0.917    0.962   500
+ 7    0.979    0.964   500
+ 8    0.999    0.949   500
+ 9    0.993    1.02    500
+10    0.993    0.989   500
+11    0.991    0.999   500
+12    1.00     1.02    500
+13    1.02     1.02    500
+14    0.992    0.988   500
+15    0.995    0.999   500
+16    1.05     1.02    500
+# A tibble: 8 × 4
+  study     estimate_1                  estimate_2                simulated_corr
+  <chr>     <chr>                       <chr>                              <dbl>
+1 cheeseman religious message           religious gloss                   0.539 
+2 demora    religious message           religious endorsement            -0.482 
+3 mcdaniel  religious message (study 1) religious gloss (study 1)         0.549 
+4 mcdaniel  religious message (study 1) religious message (study…        -0.428 
+5 mcdaniel  religious message (study 1) religious gloss (study 2)         0.0478
+6 mcdaniel  religious gloss (study 1)   religious message (study…         0.0680
+7 mcdaniel  religious gloss (study 1)   religious gloss (study 2)         0.0658
+8 mcdaniel  religious message (study 2) religious gloss (study 2)         0.467 

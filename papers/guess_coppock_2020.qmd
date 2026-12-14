@@ -1,0 +1,1048 @@
+---
+title: "Guess and Coppock (2020)"
+subtitle: "Does counter-attitudinal information cause backlash? Results from three large survey experiments. *British Journal of Political Science* 50 (4)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/guess_coppock_2020.html)
+
+```{r}
+source("R/site.R")
+study <- "guess_coppock_2020_study_1"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(
+    share == 1 / 3, !blocked, method %in% c("DIM", "Covariates + W1"),
+    (str_detect(inquiry, "_pos_") & str_detect(model, "pro_information arm")) | (str_detect(inquiry, "_neg_") & str_detect(model, "con_information arm")),
+    abs(effect) == if_else(str_starts(inquiry, "scale"), 0.1, 0.2)
+  ) |>
+  mutate(
+    outcome = str_extract(inquiry, "^[a-z]+"),
+    estimand = if_else(str_detect(inquiry, "opponent"), "Opponents", "Proponents"),
+    mde = 2.8 * sd_estimate
+  )
+mde_range <- function(kind, group, size, method = "DIM", mult = 1, digits = 2) {
+  x <- mde$mde[mde$outcome == kind & mde$estimand == group & mde$n == size & mde$method == method] * mult
+  str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x))), " to ")
+}
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+n_for <- function(kind, group, method, effect) signif(mean((mde$mde * sqrt(mde$n))[mde$outcome == kind & mde$estimand == group & mde$method == method])^2 / effect^2, 2)
+sd_spread <-
+  variations |>
+  filter(share == 1 / 3, !blocked, method == "DIM", n == 2122) |>
+  summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = inquiry) |>
+  mutate(outcome = str_extract(inquiry, "^[a-z]+"))
+spread <- function(kind) sprintf("%.0f", 100 * (max(sd_spread$ratio[sd_spread$outcome == kind]) - 1))
+check <-
+  variations |>
+  filter(share == 1 / 3, !blocked, method == "DIM", n == 2122, model == "Ex ante, pro_information arm, effect = 0.2, slope = 0", inquiry %in% c("scale_pos_opponent", "support_pos_proponent")) |>
+  left_join(filter(mde, method == "DIM", n == 2122) |> select(inquiry, mde), by = "inquiry") |>
+  mutate(power_at_mde = pnorm(mean_estimand / (mde / 2.8) - qnorm(0.975)))
+check_value <- function(kind, column) check[[column]][check$inquiry == kind]
+power_range <- function(kind, group, size, method = "DIM") str_flatten(unique(sprintf("%.2f", range(mde$power[mde$outcome == kind & mde$estimand == group & mde$n == size & mde$method == method]))), " to ")
+# The first simulated size at which power passes 0.8 for both arms' inquiries in a group.
+first_pass <- function(kind, group, method) {
+  x <- summarize(filter(mde, outcome == kind, estimand == group, method == !!method), power = min(power), .by = n)
+  min(x$n[x$power > 0.8])
+}
+diagnosands <- read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE)
+diag_power <- function(methods) {
+  diagnosands |>
+    filter(
+      str_detect(design, "effect = -?0.1, slope = 0$"), str_starts(inquiry, "scale"), str_remove(estimator, "^\\S+ ") %in% methods,
+      (str_detect(inquiry, "_pos_") & str_detect(design, "pro_information")) | (str_detect(inquiry, "_neg_") & str_detect(design, "con_information"))
+    ) |>
+    pull(power) |>
+    range() |>
+    sprintf(fmt = "%.2f") |>
+    str_flatten(" to ")
+}
+real_check <- read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE)
+fidelity <- read_csv(file.path("studies", study, "output", "fidelity_check.csv"), show_col_types = FALSE)
+fidelity_support <- filter(fidelity, outcome != "W2_scale")
+fidelity_share_gap <- max(abs(c(fidelity_support$imputed_at_lo - fidelity_support$observed_at_lo, fidelity_support$imputed_at_hi - fidelity_support$observed_at_hi)))
+```
+
+```{r}
+s3 <- "guess_coppock_2020_study_3"
+s3_out <- file.path("studies", s3, "output")
+s3_var <- read_csv(file.path(s3_out, "variations.csv"), show_col_types = FALSE)
+s3_diag <-
+  read_csv(file.path(s3_out, "diagnosands.csv"), show_col_types = FALSE) |>
+  mutate(method = str_trim(str_remove(estimator, fixed(inquiry))))
+s3_models <- read_csv(file.path(s3_out, "models.csv"), show_col_types = FALSE)
+s3_diag <- left_join(s3_diag, select(s3_models, design, family), by = "design")
+s3_real <- read_csv(file.path(s3_out, "real_data_check.csv"), show_col_types = FALSE)
+s3_arms <- read_csv(file.path(s3_out, "arm_check.csv"), show_col_types = FALSE)
+s3_assign <- read_csv(file.path(s3_out, "assignment_check.csv"), show_col_types = FALSE)
+s3_prepost <- read_csv(file.path(s3_out, "pre_post_check.csv"), show_col_types = FALSE)
+s3_means <- read_csv(file.path(s3_out, "arm_means.csv"), show_col_types = FALSE)
+s3_fid <-
+  read_csv(file.path(s3_out, "fidelity_check.csv"), show_col_types = FALSE) |>
+  filter(model != "Constant, observed DIM") |>
+  mutate(z = (imputed_mean - observed_mean) / (observed_sd * sqrt(1 / n_observed + 1 / n_imputed)))
+s3_rng <- function(x, digits = 2) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x))), " to ")
+# The two counter-attitudinal inquiries: a pro count for opponents and a con count for proponents.
+s3_counter <- function(x) filter(x, inquiry %in% c("support_pos_opponent", "support_neg_proponent", "deter_pos_opponent", "deter_neg_proponent"))
+s3_sizes <- filter(s3_arms, sample == "declared sample (a group)")
+# The share by which each adjusted estimator narrows the SD of the estimates relative to the unadjusted one, under the sharp null.
+s3_gain <-
+  s3_diag |>
+  filter(design == "Sharp null") |>
+  select(inquiry, method, sd_estimate) |>
+  pivot_wider(names_from = method, values_from = sd_estimate) |>
+  mutate(covariates = 100 * (1 - Covariates / Unadjusted), t1 = 100 * (1 - `T1 outcomes` / Unadjusted))
+s3_baseline <- filter(s3_var, null_share == 1 / 6, !blocked)
+# Power of the counter-attitudinal inquiries for one outcome, estimator, and model, by size.
+s3_power <- function(outcome, method, model, size) {
+  x <- s3_counter(filter(s3_baseline, str_starts(inquiry, outcome), .data$method == !!method, str_detect(model, fixed(!!model)), n == size))
+  s3_rng(x$power)
+}
+# The first simulated size at which both counter-attitudinal inquiries reach power 0.8.
+s3_first <- function(outcome, method, model) {
+  x <- summarize(s3_counter(filter(s3_baseline, str_starts(inquiry, outcome), .data$method == !!method, str_detect(model, fixed(!!model)))), power = min(power), .by = n)
+  if (all(x$power <= 0.8)) "no simulated size up to 6,000" else scales::label_comma()(min(x$n[x$power > 0.8]))
+}
+s3_mde <-
+  s3_var |>
+  filter(null_share == 1 / 6, !blocked, str_detect(model, "persuasion, effect = 0.1,")) |>
+  mutate(outcome = str_extract(inquiry, "^[a-z]+"), mde = 2.8 * sd_estimate)
+s3_mde_range <- function(outcome, method, size) s3_rng(s3_mde$mde[s3_mde$outcome == outcome & s3_mde$method == method & s3_mde$n == size])
+s3_n_for <- function(outcome, method, effect) signif(max((s3_mde$mde * sqrt(s3_mde$n))[s3_mde$outcome == outcome & s3_mde$method == method])^2 / effect^2, 2)
+s3_sd_spread <-
+  s3_var |>
+  filter(n == 682, null_share == 1 / 6, !blocked) |>
+  summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = c(inquiry, method))
+s3_counter_real <-
+  s3_real |>
+  filter(term %in% c("pos", "neg"), (term == "pos" & group == "opponent") | (term == "neg" & group == "proponent")) |>
+  mutate(lower = declared_estimate - 1.96 * declared_se, upper = declared_estimate + 1.96 * declared_se)
+# Power of the counter-attitudinal inquiries against a backlash of 0.2 points, in the diagnosis of the design as run.
+s3_abstract_power <- function(method) s3_rng(s3_counter(filter(s3_diag, .data$method == !!method, design == "Ex ante, backlash, effect = 0.2, slope = 0"))$power)
+s3_excludes <- function(effect) sum(if_else(s3_counter_real$term == "pos", s3_counter_real$lower > -effect, s3_counter_real$upper < effect))
+```
+
+```{r}
+s2 <- "guess_coppock_2020_study_2"
+s2_out <- file.path("studies", s2, "output")
+s2_var <- read_csv(file.path(s2_out, "variations.csv"), show_col_types = FALSE)
+s2_models <- read_csv(file.path(s2_out, "models.csv"), show_col_types = FALSE)
+s2_diag <-
+  read_csv(file.path(s2_out, "diagnosands.csv"), show_col_types = FALSE) |>
+  mutate(method = str_trim(str_remove(estimator, fixed(inquiry)))) |>
+  left_join(select(s2_models, design, family, arm, size), by = "design")
+s2_real <- read_csv(file.path(s2_out, "real_data_check.csv"), show_col_types = FALSE)
+s2_printed <- read_csv(file.path(s2_out, "printed_check.csv"), show_col_types = FALSE) |> filter(from_table == "Table 5" | group == "moderate")
+s2_assign <- read_csv(file.path(s2_out, "assignment_check.csv"), show_col_types = FALSE)
+s2_cond <- read_csv(file.path(s2_out, "condition_check.csv"), show_col_types = FALSE)
+s2_arms <- read_csv(file.path(s2_out, "arm_check.csv"), show_col_types = FALSE)
+s2_prepost <- read_csv(file.path(s2_out, "pre_post_check.csv"), show_col_types = FALSE)
+s2_t1 <- read_csv(file.path(s2_out, "real_data_t1.csv"), show_col_types = FALSE)
+s2_support <- read_csv(file.path(s2_out, "support_check.csv"), show_col_types = FALSE)
+s2_fid <-
+  read_csv(file.path(s2_out, "fidelity_check.csv"), show_col_types = FALSE) |>
+  filter(model != "Constant, observed DIM") |>
+  mutate(z = (imputed_mean - observed_mean) / (observed_sd * sqrt(1 / n_observed + 1 / n_imputed)))
+s2_rng <- function(x, digits = 2) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x))), " to ")
+s2_total <- sum(s2_cond$n)
+s2_group_n <- filter(s2_arms, group != "all") |> summarize(n = sum(n), .by = group)
+s2_group_size <- function(g) s2_group_n$n[s2_group_n$group == g]
+s2_arm_n <- function(z) s2_arms$n[s2_arms$Z == z & s2_arms$group == "all"]
+# The two counter-attitudinal inquiries: positive information among opponents and negative information among proponents.
+s2_counter <- function(x) filter(x, (str_detect(inquiry, "_pos_opponent$") & arm == "ProYoung_ProOld") | (str_detect(inquiry, "_neg_proponent$") & arm == "ConYoung_ConOld"))
+# Power across the grid of ex ante effects for the family that keeps each arm's own spread (or the one that does not), one panel per inquiry.
+s2_power_plot <- function(arm_name, inquiries, own = TRUE, x_label) {
+  gg_df <-
+    s2_diag |>
+    filter(str_detect(family, "Ex ante"), str_detect(design, "own spread") == own, arm == arm_name | is.na(arm), inquiry %in% inquiries) |>
+    mutate(x = replace_na(size, 0), inquiry = str_replace_all(inquiry, "_", " "))
+  label_x <- gg_df |> summarize(spread = max(power) - min(power), .by = c(inquiry, x)) |> slice_max(spread, n = 1, with_ties = FALSE, by = inquiry) |> select(inquiry, x)
+  label_df <- semi_join(gg_df, label_x, by = c("inquiry", "x"))
+  ggplot(gg_df, aes(x, power, color = method)) +
+    geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+    geom_line(linewidth = 0.6) +
+    geom_point(size = 2) +
+    geom_text_repel(data = label_df, aes(label = method), nudge_x = 0.04 * diff(range(gg_df$x)), hjust = 0, size = 3.2, segment.color = NA, seed = 343) +
+    scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+    scale_color_manual(values = method_colors) +
+    facet_wrap(~inquiry) +
+    labs(x = x_label, y = "Power") +
+    theme_minimal(base_size = 12) +
+    theme(legend.position = "none", panel.grid.minor = element_blank())
+}
+s2_baseline <- filter(s2_var, abs(placebo_share - 1 / 13) < 1e-9, abs(info_share - 2 / 13) < 1e-9, !blocked)
+s2_sizes <- sort(unique(s2_baseline$n))
+s2_top <- max(s2_sizes)
+# Power of the counter-attitudinal inquiries for one outcome, estimator, and effect size, by size.
+s2_pick <- function(outcome, method, effect, data = s2_baseline) {
+  s2_counter(filter(data, str_starts(inquiry, outcome), .data$method == !!method, str_detect(model, "own spread"), abs(effect) == !!effect))
+}
+s2_power <- function(outcome, method, effect, size) s2_rng(s2_pick(outcome, method, effect)$power[s2_pick(outcome, method, effect)$n == size], 3)
+# The first simulated size at which both counter-attitudinal inquiries pass 0.8.
+s2_first <- function(outcome, method, effect) {
+  x <- summarize(s2_pick(outcome, method, effect), power = min(power), .by = n)
+  if (all(x$power <= 0.8)) str_c("no simulated size up to ", scales::label_comma()(s2_top)) else scales::label_comma()(min(x$n[x$power > 0.8]))
+}
+s2_min_power <- function(outcome, method, effect, size) {
+  x <- s2_pick(outcome, method, effect)
+  sprintf("%.3f", min(x$power[x$n == size]))
+}
+s2_first_power <- function(outcome, method, effect) {
+  x <- summarize(s2_pick(outcome, method, effect), power = min(power), .by = n)
+  if (all(x$power <= 0.8)) NA_character_ else sprintf("%.3f", x$power[x$n == min(x$n[x$power > 0.8])])
+}
+# The smallest effect detected with power 0.8: 2.8 times the SD of the estimates, from the own-spread model at 0.1 for the inquiry's arm.
+s2_mde <-
+  s2_var |>
+  filter(abs(placebo_share - 1 / 13) < 1e-9, abs(info_share - 2 / 13) < 1e-9, !blocked, str_detect(model, "own spread"), abs(effect) == 0.1,
+    (str_detect(inquiry, "_pos_") & arm == "ProYoung_ProOld") | (str_detect(inquiry, "_neg_") & arm == "ConYoung_ConOld")) |>
+  mutate(outcome = str_extract(inquiry, "^[a-z]+"), mde = 2.8 * sd_estimate)
+s2_mde_range <- function(outcome, method, size) s2_rng(s2_mde$mde[s2_mde$outcome == outcome & s2_mde$method == method & s2_mde$n == size])
+s2_n_for <- function(outcome, method, effect) signif(max((s2_mde$mde * sqrt(s2_mde$n))[s2_mde$outcome == outcome & s2_mde$method == method])^2 / effect^2, 2)
+# The published coefficients of the two information indicators (Tables 5 and 6), without and with covariates.
+s2_pub <- function(outcome, grp, term, method) s2_real$published_estimate[s2_real$outcome == outcome & s2_real$group == grp & s2_real$term == term & s2_real$method == method]
+s2_counter_real <-
+  s2_real |>
+  filter((term == "pos" & group == "opponent") | (term == "neg" & group == "proponent")) |>
+  mutate(lower = declared_estimate - 1.96 * declared_se, upper = declared_estimate + 1.96 * declared_se)
+```
+
+**Abstract.** Guess and Coppock (2020) ran three experiments on whether people move away from information that contradicts their views. All three are declared here.
+
+Study 1 assigned 2,122 respondents to a two-wave GfK panel to a control arm, information favoring gun control, or information opposing it, and measured support for gun control and a composite scale of gun attitudes afterward, among the policy's proponents and among its opponents. The declaration formalizes the design as run (independent draws over the three arms among the wave 2 completers, inquiries weighted by the wave 2 weight, and the paper's weighted regressions as the answer strategy), and the declared estimators reproduce all `r sum(real_check$reproduces)` estimates and standard errors in Tables 2 and 3. The diagnosis finds every estimator unbiased with standard errors that cover, but power of only `r diag_power(c("DIM", "Covariates"))` to detect an effect of 0.1 scale standard deviations with the published estimators, and `r diag_power("Covariates + W1")` when the estimator also adjusts for the pre-treatment scale, which the paper did not. The redesign varies the number of respondents, the control share, and blocking on the pre-treatment support item: adjusting for the pre-treatment scale roughly halves the sample needed, and allocation and blocking are not worth changing. The lesson for the next experiment is that an effect of 0.1 scale points among opponents first reaches power 0.8 in the simulated grid at `r scales::label_comma()(first_pass("scale", "Opponents", "Covariates + W1"))` respondents with the pre-treatment scale (power `r power_range("scale", "Opponents", first_pass("scale", "Opponents", "Covariates + W1"), "Covariates + W1")`), and at no simulated size without it.
+
+Study 2 gave 1,169 Mechanical Turk respondents one of 13 pairs of videos on raising the minimum wage (seven types once the order of the two videos is set aside), and measured the preferred wage and support for a raise among opponents, moderates, and proponents. The declaration takes the paper's regressions on the information in the videos as the answer strategy, and the declared estimators reproduce all 36 estimates and standard errors of the maintained replication's Tables 5 and 6 (the printed Table 6 repeats Table 5). The diagnosis finds the design underpowered for a backlash of 0.2 placebo standard deviations: power 0.39 on the preferred wage among opponents with the paper's covariates and 0.19 without. The redesign finds that the covariates halve the sample needed. The lesson for the next experiment is that a backlash of 0.2 standard deviations first reaches power 0.8 at 5,000 respondents with the covariates (10,000 without), and one of 0.1 standard deviations at 20,000 even with them.
+
+Study 3 gave `r sum(s3_sizes$rows)` Mechanical Turk respondents one of six pairs of study summaries on whether capital punishment deters murder. The declaration takes the paper's regressions on the number of pro and con summaries read as the answer strategy, and the declared estimators reproduce all `r sum(s3_real$reproduces)` estimates and standard errors in Tables 8 and 9. The diagnosis finds a backlash of 0.2 scale points per summary detected with power `r s3_abstract_power("Unadjusted")` by the unadjusted regressions and `r s3_abstract_power("Covariates")` with the paper's covariates. The estimates nonetheless speak against backlash: all `r s3_excludes(0.1)` counter-attitudinal confidence intervals exclude a backlash of 0.1 points per summary. The redesign varies the number of respondents, the share given two null summaries, and blocking. The lesson for the next experiment is that a backlash of 0.1 points per summary first reaches power 0.8 in the simulated grid at `r s3_first("support", "Covariates", "backlash, effect = 0.1,")` respondents on the support item and `r s3_first("deter", "Covariates", "backlash, effect = 0.1,")` on the deterrence item, with the pre-treatment covariates in the regression.
+
+## Study 1: gun control information
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** A two-wave GfK panel on gun control. The deposit holds 2,678 wave 1 respondents; the 2,122 who completed wave 2 (730 control, 702 positive information, 690 negative information) are the experiment, because assignment happened in wave 2, and the 556 who did not return have no arm and no weight. Attrition between the waves therefore precedes assignment and is not part of the design: the wave 2 completers are the population, and the wave 2 weight carries them back to the national sample. Wave 1 measured, before any treatment, a binary support item (`W1_Q1`) and a composite scale of four items (`W1_scale`, missing for 58 respondents). Wave 2 measured the same two items after treatment (`W2_Q1`, missing for 23, and `W2_scale`, missing for 45), and item nonresponse is held fixed across arms. The pre-treatment support item defines the paper's two groups, proponents (1,390 respondents) and opponents (732), and the pre-treatment scale is the strongest covariate (it correlates 0.79 with the post-treatment scale). Each model fills in the missing potential outcomes of both post-treatment items from the pre-treatment items and the paper's demographic, party, and ideology covariates. No post-treatment wave is a covariate or a mediator.
+- **Inquiries.** The paper asks whether counter-attitudinal information backfires, which it answers with conditional average treatment effects: each information arm against control, among opponents and among proponents, on each outcome. The declared inquiries are those eight differences (two outcomes, two arms, two groups), each weighted by the wave 2 weight, so the estimand is the effect in the weighted respondents.
+- **Data strategy.** Respondents are assigned in wave 2 by independent draws over the three arms with equal probabilities. The procedure is not documented. The arm sizes (730, 702, and 690) are what independent draws produce (the standard deviation of an arm's size is 22); complete random assignment would give 708, 707, and 707. The pre-treatment wave is measured before assignment, the outcomes after, and the declared sample is the wave 2 completers.
+- **Answer strategy.** The published estimators: the weighted regression of each outcome on the arm within each group with HC2 standard errors, without covariates ("DIM") and with the paper's demographic, party, and ideology covariates added ("Covariates"). Each regression fits all three arms and the term picks the arm. Neither published estimator uses the pre-treatment outcomes except to define the groups. Two alternatives add the pre-treatment scale, with the sample mean filled in for the 58 respondents missing it plus a missingness flag: the scale alone ("W1") and the scale with the paper's covariates ("Covariates + W1"). Within a group the pre-treatment support item is constant, so for the support outcome the pre-treatment scale is the only pre-treatment measure that can adjust.
+
+#### The real data
+
+On the real data the declared estimators return every estimate and standard error in Tables 2 and 3 (sixteen estimates, two outcomes, two groups, two arms, with and without covariates).
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(
+    inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")),
+    method = if_else(method == "DIM", "No covariates", "Covariates"),
+    reproduces = if_else(reproduces, "yes", "no")
+  ) |>
+  select(Inquiry = inquiry, Model = method, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The two alternatives that adjust for the pre-treatment scale are not in the paper. On the real data they shrink the standard errors of the scale estimates by 22 to 29 percent among opponents and 15 to 19 percent among proponents, and those of the support estimates by 3 to 9 percent.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_w1.csv"), show_col_types = FALSE) |>
+  pivot_wider(names_from = method, values_from = c(estimate, std.error), names_glue = "{method}_{.value}") |>
+  transmute(
+    Inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")),
+    `SE, no covariates` = DIM_std.error, `SE, covariates` = Covariates_std.error, `SE, pre-treatment scale` = W1_std.error,
+    `SE, both` = `Covariates + W1_std.error`, `Estimate, no covariates` = DIM_estimate, `Estimate, both` = `Covariates + W1_estimate`
+  ) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's finding is an absence: no backlash, and mostly no effect at all. On the real data seven of the eight published covariate-adjusted estimates are within two standard errors of zero, and the exception is the negative information arm among proponents on the support item (-0.07, SE 0.02), which is correctly signed. The diagnosis asks how much the design could have detected, and how much the pre-treatment wave helps.
+
+The ex ante models hypothesize an effect of one arm at a time on both outcomes. An effect of 1 is one control-arm standard deviation on the scale (1.02) and 0.2 on the support item, a fifth of its range, because proponents are already at 0.93 and cannot be lifted by more than 0.07. A positive effect lands on the positive-information arm and a negative effect on the negative-information arm, so each arm's inquiries are read against the models that move that arm, and the zero-effect model is shared. Where an outcome piles at the top of its support, the shift is solved so the average effect still equals the hypothesis: a positive effect of 0.2 on the scale among proponents has an estimand of 0.205 even though many proponents already sit at the scale's upper bound, because the respondents below it are shifted by more. In the two power figures each panel is an inquiry, and its lines are four estimators of that inquiry: DIM, Covariates, W1, and Covariates + W1.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect the positive-information arm's effect among opponents and proponents, by the hypothesized effect (scale standard deviations, and fifths of the support item's range). One panel per inquiry; the lines are four estimators of it (DIM, Covariates, W1, and Covariates + W1). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "size", x_label = "Hypothesized effect of positive information", keep = slope == 0 & arm %in% c(NA, "pro_information"),
+  inquiries = c("scale_pos_opponent", "scale_pos_proponent", "support_pos_opponent", "support_pos_proponent"))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect the negative-information arm's effect, by the magnitude of the hypothesized effect. One panel per inquiry; the lines are four estimators of it (DIM, Covariates, W1, and Covariates + W1). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "size", x_label = "Magnitude of the hypothesized effect of negative information", keep = slope == 0 & arm %in% c(NA, "con_information"),
+  inquiries = c("scale_neg_opponent", "scale_neg_proponent", "support_neg_opponent", "support_neg_proponent"))
+```
+
+With 2,122 respondents the published estimators (the paper's covariates, or none) detect an effect of 0.2 scale standard deviations of one information arm with power 0.74 to 0.97, depending on the group and arm, and an effect of 0.1 with power 0.28 to 0.42. Adding the pre-treatment scale and the covariates lifts those to 0.96 to 1.00 and 0.43 to 0.65. The support item is harder: a 4-point effect (an ex ante effect of 0.2) is detected with power 0.12 to 0.17 among opponents and 0.5 to 0.9 among proponents, and a 6-point effect with power 0.3 to 0.4 among opponents (0.81 or more among proponents). The pre-treatment scale adds little to the support item (power moves by 0 to 0.10).
+
+Every estimator here relies only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, for both outcomes at once. The fits use the paper's demographic, party, and ideology covariates and the pre-treatment wave of both outcomes, and the arms are fit separately. The figures plot each respondent's control outcome against their positive-information outcome (the scale) and their negative-information outcome (the support item) under each ex post model (400 respondents); the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The two outcomes are filled in separately, so a respondent's scale answer and support answer are tied only through their shared covariates. The support item is binary, so its copula draws are 0 or 1 from a logit (or a probability forest). The scale takes 17 values between -2.23 and 1.33 and about 17 percent of respondents sit at the upper bound, so it is two-part: a draw for being at the bound, then a continuous draw below it, which rebuilds the pile that censoring a continuous draw would not. The ex ante shifts are rounded onto 0 and 1 for the support item, balanced within proponents and opponents so each group's weighted effect is the hypothesis. The pre-treatment wave is what keeps the models close to the data: the pre-treatment scale correlates 0.79 with the post-treatment scale and the pre-treatment support item 0.73 with the post-treatment one, so the fitted potential outcomes are tight around each respondent's own history. The ex ante family needs no pre-treatment outcome of its own, because it starts from the same fit.
+
+The table counts potential outcomes off their support (outside 0 and 1 for the support item, or outside the observed range of the scale) in every model.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each arm's observed distribution. For each ex post model, the imputed outcomes of the respondents outside an arm are compared with the arm's observed outcomes (`output/fidelity_check.csv`): the standard deviation ratios run from `r sprintf("%.2f", min(fidelity$sd_ratio))` to `r sprintf("%.2f", max(fidelity$sd_ratio))`, and the support item's shares at 0 and 1 differ from the observed shares by at most `r sprintf("%.3f", fidelity_share_gap)`. The scale's pile at its upper bound is rebuilt a little too large under the copula and forest models (0.19 to 0.22 against 0.15 to 0.17 observed). The constant-effect model moves the pile instead: shifting every respondent by the same amount carries respondents off the bound, so one imputed arm has none at the bound and another 0.17.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "W2_scale_Z_control", treated = "W2_scale_Z_pro_information", axis_label = "Scale", jitter = 0, ncol = 3)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "W2_Q1_Z_control", treated = "W2_Q1_Z_con_information", axis_label = "Support item", jitter = 0.04, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+ex_post_plot(study, inquiries = c("scale_pos_opponent", "scale_pos_proponent", "scale_neg_opponent", "scale_neg_proponent"))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+ex_post_plot(study, inquiries = c("support_pos_opponent", "support_pos_proponent", "support_neg_opponent", "support_neg_proponent"))
+```
+
+No estimator is biased under any model (the largest bias is 0.007). Coverage is 0.92 to 0.99 for every estimator and model, 0.94 to 0.99 at rho = 0 and under the forest, where respondents' answers across arms are independent and effects are most heterogeneous, so Neyman standard errors are conservative. Under the sharp null the tests reject at 0.04 to 0.08. The paper's covariates narrow the standard deviation of the scale estimates by 1 to 11 percent, which is not worth their 27 coefficients. The pre-treatment scale alone narrows it by 20 to 31 percent among opponents and 13 to 32 percent among proponents, and adding the covariates to it buys only a few points more (21 to 32 and 15 to 34 percent). The support estimates gain 1 to 11 percent from the pre-treatment scale: within a group the pre-treatment support item is constant, so the strongest predictor of the support outcome is already in the definition of the group.
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+
+A follow-up wants to know how many respondents pin down a small effect of information, and whether to field the pre-treatment wave. The variations hold five models fixed: ex ante effects of 0.1 and 0.2 for the positive-information arm and -0.1 and -0.2 for the negative-information arm (which trace out power), and Copula OLS at rho = 0 (heterogeneous effects, to check the standard errors). Every compared estimator relies only on random assignment, so no ex post model is chosen to break an assumption.
+
+The variations change one thing at a time from the design as run (2,122 respondents, equal thirds, no blocking): the number of respondents (2,122, 4,000, and 8,000), the control share (0.2, one third, and 0.5, the other two arms splitting the rest), and blocking on the pre-treatment support item, the variable that defines the paper's groups. The estimators vary in what they adjust for: nothing ("DIM"), the paper's covariates, the pre-treatment scale ("W1"), or both. The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, and the groups keep their realized proportions (34 percent opponents). The as-run assignment (independent draws over the three arms) is defined for any N, so the baseline is the design as run. Untested: a pre-treatment measure of the support item that varies within group (the paper's has two values, so the groups are the whole of its information), dropping an arm (each information arm answers its own inquiries), a change score in place of adjustment, and wave 2 attrition that differs by arm.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect an effect of 0.1 scale standard deviations of each information arm on the composite scale, by number of respondents (log scale). Each panel uses the ex ante model that moves its own arm; the lines are four estimators (DIM, Covariates, W1, and Covariates + W1). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(share == 1 / 3, !blocked, str_starts(inquiry, "scale"),
+    (str_detect(model, "pro_information arm, effect = 0.1,") & str_detect(inquiry, "_pos_")) | (str_detect(model, "con_information arm, effect = -0.1,") & str_detect(inquiry, "_neg_"))) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect a 4-point effect of each information arm on the support item (an ex ante effect of 0.2), by number of respondents (log scale). The lines are four estimators (DIM, Covariates, W1, and Covariates + W1). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(share == 1 / 3, !blocked, str_starts(inquiry, "support"),
+    (str_detect(model, "pro_information arm, effect = 0.2,") & str_detect(inquiry, "_pos_")) | (str_detect(model, "con_information arm, effect = -0.2,") & str_detect(inquiry, "_neg_"))) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+Fielding the pre-treatment scale roughly halves the sample a follow-up needs for the scale outcome. An effect of 0.1 standard deviations, about a tenth of a point on the scale, is detected among opponents with power `r power_range("scale", "Opponents", 2122)` and `r power_range("scale", "Opponents", 4000)` at 2,122 and 4,000 respondents for the unadjusted estimator and `r power_range("scale", "Opponents", 2122, "Covariates + W1")` and `r power_range("scale", "Opponents", 4000, "Covariates + W1")` for the one that adjusts for the pre-treatment scale and the paper's covariates, and the adjusted estimator first passes 0.8 at `r scales::label_comma()(first_pass("scale", "Opponents", "Covariates + W1"))` (`r power_range("scale", "Opponents", 8000, "Covariates + W1")`) where the unadjusted one passes it at no simulated size (`r power_range("scale", "Opponents", 8000)` at 8,000). Among proponents the positive arm's effect is detected at 4,000 by the unadjusted estimator with power 0.63 and by the adjusted one with power 0.89. The adjusted estimator at 4,000 does as well as the unadjusted one at 8,000, which is the same precision for half the respondents. The paper's covariates alone buy almost none of that, so the recommendation is to field the pre-treatment scale and adjust for it, with or without the demographic covariates. The pre-treatment scale helps the support item far less than it helps the scale: at 2,122 respondents it moves power by at most 0.04, the gain is confined to the negative-information arm among proponents (the positive arm is already at 0.89 or higher for every estimator), most of it comes from the paper's demographic covariates, and it matters only where power is near 0.8. For that arm power at 4,000 respondents is 0.76 for the unadjusted estimator and 0.84 for the adjusted one, so a 4-point effect on the support item first passes 0.8 among proponents at `r scales::label_comma()(first_pass("support", "Proponents", "Covariates + W1"))` respondents with the adjusted estimator (`r power_range("support", "Proponents", 4000, "Covariates + W1")`) and at `r scales::label_comma()(first_pass("support", "Proponents", "DIM"))` without it (`r power_range("support", "Proponents", 8000)`), while no simulated size up to 8,000 passes 0.8 among opponents (power `r power_range("support", "Opponents", 4000, "Covariates + W1")` at 4,000 and `r power_range("support", "Opponents", 8000, "Covariates + W1")` at 8,000 for the adjusted estimator). A follow-up that cares about the support item should field a finer pre-treatment measure of support, one that varies inside each group, rather than rely on the two-valued item that defines the groups.
+
+Allocation and blocking are not worth changing. Cutting the control share to 0.2 raises the standard deviation of the estimates by up to 26 percent, and raising it to 0.5 changes it by -8 to +14 percent with no consistent direction (the simulation noise at 500 draws is about 3 percent). Blocking on the pre-treatment support item changes it by -11 to +12 percent, again with no consistent direction: each group's effect is already estimated within the group, so blocking only balances the arms inside it. Coverage is 0.91 to 1.00 across the variations and the largest bias is 0.010. Both recommendations depend on the ex ante effects of 0.1 and 0.2 scale standard deviations and on the pre-treatment scale predicting the post-treatment scale as well as it does here (a correlation of 0.79).
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(!(str_detect(model, "pro_information") & str_detect(inquiry, "_neg_")), !(str_detect(model, "con_information") & str_detect(inquiry, "_pos_"))) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), blocked = if_else(blocked, "yes", "no")) |>
+  arrange(inquiry, model, method, n, share, blocked) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Control share` = share, Blocked = blocked, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Control share`, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The next experiment's size depends on the outcome and the group. With 2,122 respondents the paper's difference in means detects an effect of one information arm on the composite scale of `r mde_range("scale", "Opponents", 2122)` scale points among opponents and `r mde_range("scale", "Proponents", 2122)` among proponents, with power 0.8. On the support item the minimum detectable effect is `r mde_range("support", "Opponents", 2122, mult = 100, digits = 0)` percentage points among opponents and `r mde_range("support", "Proponents", 2122, mult = 100, digits = 1)` among proponents, who start at 0.93 and have little room to move. Adjusting for the pre-treatment scale lowers the scale's minimum detectable effect among opponents to `r mde_range("scale", "Opponents", 2122, "Covariates + W1")` points. An effect of 0.1 scale points among opponents reaches power 0.8 at no simulated size without the pre-treatment scale: power is `r power_range("scale", "Opponents", 8000)` at 8,000 respondents, the largest size simulated, and the normal approximation puts the crossing near `r scales::label_comma()(n_for("scale", "Opponents", "DIM", 0.1))`. With the pre-treatment scale, power is `r power_range("scale", "Opponents", 4000, "Covariates + W1")` at 4,000 and first passes 0.8 at `r scales::label_comma()(first_pass("scale", "Opponents", "Covariates + W1"))` (`r power_range("scale", "Opponents", 8000, "Covariates + W1")`); the approximation puts the crossing between the two, near `r scales::label_comma()(n_for("scale", "Opponents", "Covariates + W1", 0.1))`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect on the composite scale detected with power 0.8 by the difference in means, in scale points, by number of respondents (log scale). One line per inquiry: each information arm among opponents and among proponents. The dotted line marks the design as run."
+gg_df <- filter(mde, outcome == "scale", method == "DIM")
+mde_plot(gg_df, as_run = 2122, y_label = "Minimum detectable effect (scale points)")
+```
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| message: false
+#| fig-cap: "The smallest effect on the support item detected with power 0.8 by the difference in means, in percentage points, by number of respondents (log scale). One line per inquiry: each information arm among opponents and among proponents. The dotted line marks the design as run."
+gg_df <- filter(mde, outcome == "support", method == "DIM")
+mde_plot(gg_df, as_run = 2122, y_label = "Minimum detectable effect (percentage points)") +
+  scale_y_continuous(limits = c(0, NA), labels = scales::label_number(scale = 100))
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), taken from the ex ante model that moves the inquiry's own arm, at the effects the power figures use (0.1 scale points, and 0.2 on the support item). The five models hold the scale's standard deviation to within `r spread("scale")` percent of one another at 2,122 respondents; the support item's differs by up to `r spread("support")` percent, because a binary outcome's variance depends on its mean. At an effect of about the minimum detectable size, the simulated power and the approximation part ways: the positive arm's effect on the scale among opponents (an estimand of `r sprintf("%.2f", check_value("scale_pos_opponent", "mean_estimand"))`, against a minimum detectable effect of `r sprintf("%.2f", check_value("scale_pos_opponent", "mde"))`) is detected with power `r sprintf("%.2f", check_value("scale_pos_opponent", "power"))` at 2,122 respondents, where the normal approximation gives `r sprintf("%.2f", check_value("scale_pos_opponent", "power_at_mde"))`, and the positive arm's effect on the support item among proponents (`r sprintf("%.3f", check_value("support_pos_proponent", "mean_estimand"))`, against `r sprintf("%.3f", check_value("support_pos_proponent", "mde"))`) with power `r sprintf("%.2f", check_value("support_pos_proponent", "power"))`, where the approximation gives `r sprintf("%.2f", check_value("support_pos_proponent", "power_at_mde"))`. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory's 2,678 rows are the wave 1 deposit (`GC_study_1.RData`, read from the maintained replication's `original/` folder); the paper's 2,122 are the wave 2 completers, the only respondents with an arm. The assignment procedure is not documented; the arm sizes fit independent draws. The support item's ex ante unit (0.2) differs from the scale's (one standard deviation) because of proponents' ceiling. Not declared: wave 1 attrition (it precedes assignment), the paper's BART analysis (Figure 2), and the pooled binomial test of backlash. Study 2 is not yet declared; Study 3 is declared below.
+
+## Study 2: minimum wage information
+
+### Declaration
+
+```{r}
+design_source(s2)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** An MTurk experiment on the federal minimum wage. Respondents gave their support for raising it (a 7-point item) and the dollar amount they would set it at (0 to 25), watched two short videos, and answered both items again. The paper's groups are defined by the pre-treatment items: `r s2_group_size("con_raise")` opponents of a raise, `r s2_group_size("inconsistent_raise")` moderates, and `r s2_group_size("pro_raise")` proponents. The deposit holds `r s2_total` respondents (the paper's text says 1,170, and Table 4's cell sizes sum to 1,169), and every one has both post-treatment outcomes and every covariate, so the declared population is the deposit and no outcome is held fixed as missing. A third wave (about 1,020 respondents) is in the deposit and in no table, and is not declared. The pre-treatment items are covariates, and they are strong: the pre-treatment amount correlates `r sprintf("%.2f", s2_prepost$amount[s2_prepost$grp == "all"])` with the post-treatment amount overall (`r s2_rng(s2_prepost$amount[s2_prepost$grp != "all"])` within the three groups) and the pre-treatment favor item `r sprintf("%.2f", s2_prepost$favor[s2_prepost$grp == "all"])` with the post-treatment one (`r s2_rng(s2_prepost$favor[s2_prepost$grp != "all"])`). Each model fills in both outcomes in all seven arms from the paper's covariates (the two pre-treatment items, age band, sex, education, ideology, and party), fitting the arms separately with about 160 respondents each (the placebo `r s2_arm_n("Placebo")`). The amount is continuous within 0 to 25 dollars with a pile at 0 (45 respondents), so its draws are two-part with a mass point at 0; the favor item is an integer from 1 to 7, so a draw takes a uniform inside the unit's own category interval. The two outcomes are filled in separately, so a respondent's amount and favor answers are tied only through their shared covariates.
+- **Inquiries.** The paper asks whether counter-attitudinal information backfires, answered by the sign of the effect of information on each outcome within each group. The information is the pair of videos: two pro videos (a young speaker and an old one, in either order) or two con videos, against a reference made of the four pairs with one pro and one con video, with the placebo pair a separate indicator. The declared inquiries are the group's average difference between the pro-pro arm and the equal-weighted average of the four pro-and-con arms, and the same difference for the con-con arm, on each outcome (twelve inquiries: two outcomes, two arms, three groups). The reference is equal-weighted because the four pro-and-con arms have equal assignment probabilities, so the paper's regression, which weights them by realized size, targets it in expectation. The placebo coefficient is reported in the real-data check and is not an inquiry. The ex ante models hypothesize an effect of the pro-pro arm (positive) and of the con-con arm (negative) in placebo standard deviations of each outcome (2.77 dollars and 1.64 points), and the average effect holds within each group.
+- **Data strategy.** The README says respondents were randomized to 13 conditions: the 12 ordered pairs of two different persuasive videos (the four pro-and-con types each arise in two orders, and the pro-pro and con-con types in two) and the placebo pair. The deposit collapses them into the inventory's seven types, which the declaration uses as its arms, with shares of one, two, two, two, two, two, and two thirteenths; it does not model the order of the videos, which the paper pools. The paper, the instrument, and the code are silent on the procedure. The 13 condition sizes run from `r min(s2_cond$n)` to `r max(s2_cond$n)` against `r sprintf("%.1f", s2_cond$expected[1])` expected, a chi-square of `r sprintf("%.2f", s2_assign$chi2[1])` on `r s2_assign$df[1]` degrees of freedom (lower tail `r sprintf("%.2f", s2_assign$p_lower[1])`), which `assignment_procedure()` calls simple; the seven types' sizes (`r s2_arm_n("Placebo")`, `r s2_arm_n("ConYoung_ConOld")`, `r s2_arm_n("ProOld_ConOld")`, `r s2_arm_n("ProOld_ConYoung")`, `r s2_arm_n("ProYoung_ConOld")`, `r s2_arm_n("ProYoung_ConYoung")`, and `r s2_arm_n("ProYoung_ProOld")`) give `r sprintf("%.2f", s2_assign$chi2[2])` on `r s2_assign$df[2]` (lower tail `r sprintf("%.2f", s2_assign$p_lower[2])`), also simple. The declaration draws independent assignments at those shares. The pre-treatment items are measured before the videos and the outcomes after.
+- **Answer strategy.** The published estimators: the unweighted regression of each outcome on an indicator for two pro videos, an indicator for two con videos, and an indicator for the placebo, within each group, with HC2 standard errors, without covariates ("Unadjusted") and with the paper's covariates, which include the two pre-treatment items ("Covariates"). A third estimator adjusts for the two pre-treatment items alone ("T1 outcomes"), which the paper does not report. The groups are defined by the pre-treatment items, but the amount and the favor item are graded, so they still vary within a group and adjust a within-group estimate. Standard errors are HC2 and unclustered, as each respondent is assigned once.
+
+#### The real data
+
+On the real data the declared estimators return every estimate and standard error from the maintained replication's Tables 5 and 6 (`r sum(s2_real$reproduces)` of `r nrow(s2_real)`: the two information coefficients, which are the inquiries, and the placebo coefficient, refit from the same formula). The printed Table 6 repeats Table 5 cell for cell, under a header that still reads "T2 Amount", while the deposit's own script fits Table 6 on the favor item and Figure 1 plots those fits; the favor rows below are the deposit's, from the maintained replication, and the declared estimators reproduce them. At the table's two decimals the declared amount estimates also match the printed Table 5 in all `r nrow(s2_printed)` of its information coefficients checked (`r sum(s2_printed$matches_printed)` match).
+
+```{r}
+s2_real |>
+  mutate(
+    outcome = if_else(outcome == "amount", "Amount", "Favor"),
+    term = case_when(term == "pos" ~ "Pro-pro", term == "neg" ~ "Con-con", .default = "Placebo"),
+    group = str_to_sentence(group),
+    method = if_else(method == "Unadjusted", "No covariates", "Covariates"),
+    reproduces = if_else(reproduces, "yes", "no")
+  ) |>
+  select(Outcome = outcome, Group = group, Term = term, Model = method, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The alternative that adjusts for the pre-treatment items alone is not in the paper. On the real data its standard errors are close to the covariate-adjusted ones and far below the unadjusted ones for the amount among opponents.
+
+```{r}
+s2_t1 |>
+  pivot_wider(names_from = method, values_from = c(estimate, std.error), names_glue = "{method}_{.value}") |>
+  transmute(
+    Outcome = if_else(outcome == "amount", "Amount", "Favor"), Group = str_to_sentence(group), Term = if_else(term == "pos", "Pro-pro", "Con-con"),
+    `SE, no covariates` = Unadjusted_std.error, `SE, covariates` = Covariates_std.error, `SE, pre-treatment items` = `T1 outcomes_std.error`,
+    `Estimate, no covariates` = Unadjusted_estimate, `Estimate, covariates` = Covariates_estimate
+  ) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's finding is an absence of backlash: all `r sum(s2_real$term == "pos" & s2_real$declared_estimate > 0) + sum(s2_real$term == "neg" & s2_real$declared_estimate < 0)` of the `r sum(s2_real$term != "placebo")` information coefficients on the real data have the sign of the information. The counter-attitudinal coefficients are the pro-pro arm among opponents and the con-con arm among proponents; the covariate-adjusted estimates of those four (two outcomes) run from `r sprintf("%.2f", min(s2_counter_real$declared_estimate[s2_counter_real$method == "Covariates"]))` to `r sprintf("%.2f", max(s2_counter_real$declared_estimate[s2_counter_real$method == "Covariates"]))`, in dollars for the amount and points for the favor item. The diagnosis asks how large a backlash the design could have detected.
+
+The ex ante models hypothesize an effect of the pro-pro arm (up) and of the con-con arm (down) on both outcomes at once, in placebo standard deviations: 0.1, 0.2, and 0.3, which is 0.28, 0.55, and 0.83 dollars on the amount and 0.16, 0.33, and 0.49 points on the favor item. The published unadjusted coefficients run from `r sprintf("%.2f", min(abs(s2_real$published_estimate[s2_real$outcome == "amount" & s2_real$term != "placebo" & s2_real$method == "Unadjusted"])))` to `r sprintf("%.2f", max(abs(s2_real$published_estimate[s2_real$outcome == "amount" & s2_real$term != "placebo" & s2_real$method == "Unadjusted"])))` dollars. Backlash is a wrong-signed effect, so the power to detect a backlash of a given size among opponents (a pro-pro arm that lowers support) equals the power to detect an effect of that size in the right direction, and the figures show the effect's magnitude. There are two ex ante families. The first gives every arm the placebo's control column, so the arms differ only by the hypothesized effect and share one spread; the second, "own spread", starts each information arm from its own copula draw and moves its mean, so each arm keeps the spread the data show (the amount's standard deviation runs from `r sprintf("%.1f", min(s2_fid$observed_sd[s2_fid$outcome == "amount_T2"]))` to `r sprintf("%.1f", max(s2_fid$observed_sd[s2_fid$outcome == "amount_T2"]))` dollars across arms). The first family understates the noise: at an effect of 0.2 the covariate-adjusted estimator detects the pro-pro arm's effect on the amount among opponents with power `r sprintf("%.2f", s2_diag$power[s2_diag$design == "Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0" & s2_diag$inquiry == "amount_pos_opponent" & s2_diag$method == "Covariates"])` in the first and `r sprintf("%.2f", s2_diag$power[s2_diag$design == "Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0" & s2_diag$inquiry == "amount_pos_opponent" & s2_diag$method == "Covariates"])` in the second, and the sharp null's standard deviation of that estimate is `r sprintf("%.2f", s2_diag$sd_estimate[s2_diag$design == "Sharp null" & s2_diag$inquiry == "amount_pos_opponent" & s2_diag$method == "Covariates"])` against `r sprintf("%.2f", s2_diag$sd_estimate[s2_diag$design == "Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0" & s2_diag$inquiry == "amount_pos_opponent" & s2_diag$method == "Covariates"])` in the second family and `r sprintf("%.2f", s2_diag$sd_estimate[s2_diag$design == "Ex ante, ProYoung_ProOld arm, effect = 0.2, slope = 0" & s2_diag$inquiry == "amount_pos_opponent" & s2_diag$method == "Covariates"])` in the first. Power claims here use the own-spread family. The power figures below show it for the pro-pro arm and the con-con arm, one panel per inquiry, with the three estimators as lines.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect the pro-pro arm's effect on each outcome in each group, by the hypothesized effect (placebo standard deviations), under the ex ante family that keeps each arm's own spread. One panel per inquiry; the lines are three estimators (Unadjusted, T1 outcomes, and Covariates). Dotted lines mark 0.05 and 0.8."
+s2_power_plot("ProYoung_ProOld", str_c(rep(c("amount", "favor"), each = 3), "_pos_", rep(c("opponent", "moderate", "proponent"), 2)), own = TRUE, x_label = "Hypothesized effect of two pro videos (placebo SDs)")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect the con-con arm's effect on each outcome in each group, by the magnitude of the hypothesized (negative) effect (placebo standard deviations), under the ex ante family that keeps each arm's own spread. One panel per inquiry; the lines are three estimators (Unadjusted, T1 outcomes, and Covariates). Dotted lines mark 0.05 and 0.8."
+s2_power_plot("ConYoung_ConOld", str_c(rep(c("amount", "favor"), each = 3), "_neg_", rep(c("opponent", "moderate", "proponent"), 2)), own = TRUE, x_label = "Magnitude of the hypothesized effect of two con videos (placebo SDs)")
+```
+
+With `r s2_total` respondents the design is underpowered for effects of a quarter of the placebo's spread, and the adjustment is what rescues the amount. A hypothesized effect of 0.2 placebo standard deviations on the amount (0.55 dollars) among opponents, the group the amount is least predictable in, is detected with power `r s2_rng(s2_diag$power[s2_diag$design == "Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0" & s2_diag$inquiry == "amount_pos_opponent" & s2_diag$method == "Unadjusted"], 3)` by the unadjusted estimator and `r s2_rng(s2_diag$power[s2_diag$design == "Ex ante, own spread, ProYoung_ProOld arm, effect = 0.2, slope = 0" & s2_diag$inquiry == "amount_pos_opponent" & s2_diag$method == "Covariates"], 3)` with covariates. The backlash question, the paper's substantive claim, is the harder one: for the two counter-attitudinal inquiries at an effect of 0.2, power on the amount is `r s2_rng(s2_counter(filter(s2_diag, str_detect(design, "own spread, .* effect = -?0.2,"), method == "Covariates", str_starts(inquiry, "amount")))$power, 3)` with covariates and on the favor item `r s2_rng(s2_counter(filter(s2_diag, str_detect(design, "own spread, .* effect = -?0.2,"), method == "Covariates", str_starts(inquiry, "favor")))$power, 3)`. A null on backlash from this sample is informative because the estimates themselves sit on the persuasion side, not because the design could see a small backlash.
+
+Every estimator here relies only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, for both outcomes at once, in all seven arms.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+print(htmltools::tags$p(htmltools::tags$strong("Ex ante, own spread"), ". The same, except that each information arm starts from its own rho = 0 copula draw and only its mean moves by the hypothesized effect, so each arm keeps the spread the data show and the treated outcomes enter the model."))
+```
+
+**In this study.** The ex ante effects are in placebo standard deviations and are solved within each of the three groups, so each group's average effect is the hypothesis (the estimands read back as `r s2_rng(abs(s2_diag$mean_estimand[str_detect(s2_diag$design, "effect = 0.2,") & str_detect(s2_diag$inquiry, "amount") & s2_diag$method == "Unadjusted" & str_detect(s2_diag$inquiry, "_pos_") & str_detect(s2_diag$design, "ProYoung_ProOld")]), 3)` dollars at 0.2 on the amount, against 0.554 hypothesized). Effects of 0.5 placebo standard deviations were tried and dropped: on the favor item they carry proponents, who average 6.3 of 7, past the top of the scale, and the shift solver refuses. The amount's draws put the pile at 0 back (the table below), but the mass-point logit has too few zeros per arm to converge in some arms (it warns), so one arm's copula pile is overdrawn.
+
+The table counts potential outcomes off their support (the amount outside 0 to 25 dollars, the favor item outside the integers 1 to 7) in every model: `r sum(s2_support$off_support)` in all.
+
+```{r}
+s2_support |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+The ex post models reproduce each arm's observed distribution, with limits. For the copula and forest models, the imputed outcomes of the respondents outside an arm are compared with the arm's observed outcomes (`output/fidelity_check.csv`): the standard deviation ratios run from `r sprintf("%.2f", min(s2_fid$sd_ratio))` to `r sprintf("%.2f", max(s2_fid$sd_ratio))`, and the largest difference in means is `r sprintf("%.1f", max(abs(s2_fid$z)))` standard errors. The share of the amount at 0 is `r sprintf("%.3f", min(s2_fid$observed_at_lo[s2_fid$outcome == "amount_T2"]))` to `r sprintf("%.3f", max(s2_fid$observed_at_lo[s2_fid$outcome == "amount_T2"]))` observed across arms and `r sprintf("%.3f", min(s2_fid$imputed_at_lo[s2_fid$outcome == "amount_T2"]))` to `r sprintf("%.3f", max(s2_fid$imputed_at_lo[s2_fid$outcome == "amount_T2"]))` imputed.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+po_plot(s2, control = "amount_T2_Z_Placebo", treated = "amount_T2_Z_ProYoung_ProOld", axis_label = "Amount", jitter = 0, ncol = 3)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+po_plot(s2, control = "favor_T2_recode_Z_Placebo", treated = "favor_T2_recode_Z_ProYoung_ProOld", axis_label = "Favor", jitter = 0.12, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+ex_post_plot(s2, inquiries = str_c("amount_", rep(c("pos", "neg"), each = 3), "_", rep(c("opponent", "moderate", "proponent"), 2)))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+ex_post_plot(s2, inquiries = str_c("favor_", rep(c("pos", "neg"), each = 3), "_", rep(c("opponent", "moderate", "proponent"), 2)))
+```
+
+Bias is small under every model: the largest is `r sprintf("%.3f", max(abs(s2_diag$bias)))`, against standard deviations of the estimates of `r s2_rng(s2_diag$sd_estimate[s2_diag$design == "Sharp null"])` under the sharp null. Coverage is `r s2_rng(s2_diag$coverage[!str_detect(s2_diag$family, "Ex ante")])` for every estimator under the sharp null, constant-effect, and ex post models and `r s2_rng(s2_diag$coverage[str_detect(s2_diag$family, "Ex ante")])` under the ex ante models, where `r sum(s2_diag$coverage[str_detect(s2_diag$family, "Ex ante")] < 0.93)` of `r sum(str_detect(s2_diag$family, "Ex ante"))` cells fall below 0.93 (500 simulations put a nominal cell's standard error at 0.01, and the lowest is `r sprintf("%.3f", min(s2_diag$coverage))`). Under the sharp null the tests reject at `r s2_rng(s2_diag$power[s2_diag$design == "Sharp null"], 3)` for every estimator. The HC2 standard errors with about 30 to 80 respondents per arm and group are adequate: size and coverage stay near nominal.
+
+```{r}
+diagnosand_table(s2, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+s2_diag |>
+  filter(str_detect(family, "Ex ante")) |>
+  arrange(inquiry, design, method) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " ")) |>
+  select(Inquiry = inquiry, Model = design, Estimator = method, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(s2)
+```
+
+</details>
+
+### Redesign
+
+A follow-up wants to know how many respondents settle whether counter-attitudinal videos backfire on each outcome, and whether the placebo arm, a larger share of respondents in the two information arms, and the pre-treatment items earn their place. The variations hold five models fixed: ex ante effects with each arm's own spread of 0.1 and 0.2 placebo standard deviations for the pro-pro arm and of the same magnitudes, negative, for the con-con arm, and Copula OLS at rho = 0 (heterogeneous effects, to check the standard errors). Every compared estimator relies only on random assignment, so no ex post model is chosen to break an assumption.
+
+The variations change one thing at a time from the design as run (`r s2_total` respondents, the as-run shares, no blocking): the number of respondents (`r str_flatten_comma(scales::label_comma()(s2_sizes), ", and ")`), the allocation (no placebo arm, whose indicator is the only thing it feeds, with its share spread over the others; and, also without a placebo, a quarter of respondents in each information arm instead of 2/13, the two arms whose contrasts are the inquiries), and blocking on the pre-treatment group, the variable that defines the paper's groups. The estimators vary in what they adjust for: nothing ("Unadjusted"), the pre-treatment items ("T1 outcomes"), or the paper's covariates ("Covariates"). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, and the groups keep their realized proportions. The as-run assignment (independent draws over the seven types at their shares) is defined for any N, so the baseline is the design as run. Untested: the order of the videos and the speaker's age, which the paper pools; a different set of videos; a single-wave design with no pre-treatment items; and an outcome with a finer scale than the favor item.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect a backlash of 0.2 placebo standard deviations (0.55 dollars) on the amount, by number of respondents (log scale). The two panels are the two counter-attitudinal inquiries (two pro videos among opponents, two con videos among proponents); the lines are three estimators (Unadjusted, T1 outcomes, and Covariates). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s2_counter(filter(s2_baseline, str_starts(inquiry, "amount"), str_detect(model, "own spread"), abs(effect) == 0.2)) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect a backlash of 0.2 placebo standard deviations (0.33 points) on the favor item, by number of respondents (log scale). The two panels are the two counter-attitudinal inquiries; the lines are three estimators (Unadjusted, T1 outcomes, and Covariates). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s2_counter(filter(s2_baseline, str_starts(inquiry, "favor"), str_detect(model, "own spread"), abs(effect) == 0.2)) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+A follow-up that wants to detect a backlash of 0.2 placebo standard deviations (0.55 dollars on the amount and 0.33 points on the favor item) in both counter-attitudinal inquiries at once needs thousands of respondents. For the amount the covariate-adjusted estimator first passes 0.8 at `r s2_first("amount", "Covariates", 0.2)` respondents (power `r s2_first_power("amount", "Covariates", 0.2)`, against `r s2_min_power("amount", "Covariates", 0.2, 2500)` for the less precise inquiry at 2,500), the pre-treatment items alone at `r s2_first("amount", "T1 outcomes", 0.2)` (`r s2_first_power("amount", "T1 outcomes", 0.2)`), and the unadjusted estimator at `r s2_first("amount", "Unadjusted", 0.2)` (`r s2_first_power("amount", "Unadjusted", 0.2)`). For the favor item the adjusted estimator first passes at `r s2_first("favor", "Covariates", 0.2)` (`r s2_first_power("favor", "Covariates", 0.2)`) and the unadjusted one at `r s2_first("favor", "Unadjusted", 0.2)` (`r s2_first_power("favor", "Unadjusted", 0.2)`). A backlash of half that size, 0.1 placebo standard deviations, is far out of reach: for the amount the adjusted estimator first passes at `r s2_first("amount", "Covariates", 0.1)` respondents (power `r s2_first_power("amount", "Covariates", 0.1)`) and the unadjusted estimator at `r s2_first("amount", "Unadjusted", 0.1)` (its power at `r format(s2_top, big.mark = ",")` is `r s2_min_power("amount", "Unadjusted", 0.1, s2_top)` for the less precise inquiry), and for the favor item the adjusted estimator first passes at `r s2_first("favor", "Covariates", 0.1)` (`r s2_first_power("favor", "Covariates", 0.1)`). The pro-pro arm among opponents is the binding inquiry, because the opponents' pro-pro cell holds 58 respondents. Adjusting for the pre-treatment items roughly halves the sample the amount needs, and the covariates beyond the two pre-treatment items add little (the "T1 outcomes" and "Covariates" lines nearly coincide).
+
+```{r}
+s2_sd_ratio <-
+  s2_var |>
+  filter(n == 1169, str_detect(model, "own spread"), !blocked) |>
+  mutate(allocation = case_when(abs(placebo_share - 1 / 13) < 1e-9 ~ "as_run", abs(info_share - 1 / 4) < 1e-9 ~ "heavy", .default = "no_placebo")) |>
+  select(model, inquiry, method, allocation, sd_estimate) |>
+  pivot_wider(names_from = allocation, values_from = sd_estimate)
+s2_blocked_ratio <-
+  s2_var |>
+  filter(n == 1169, str_detect(model, "own spread"), abs(placebo_share - 1 / 13) < 1e-9) |>
+  select(model, inquiry, method, blocked, sd_estimate) |>
+  pivot_wider(names_from = blocked, values_from = sd_estimate, names_prefix = "b")
+```
+
+Dropping the placebo arm and spreading its respondents over the other six changes the standard deviation of the estimates by `r s2_rng(100 * (s2_sd_ratio$no_placebo / s2_sd_ratio$as_run - 1), 0)` percent (the simulation noise at 500 draws is about 3 percent), and moving to a quarter of respondents in each information arm changes it by `r s2_rng(100 * (s2_sd_ratio$heavy / s2_sd_ratio$as_run - 1), 0)` percent. The placebo arm, which the published regression separates with its own indicator and no inquiry uses, buys the follow-up nothing for these inquiries. Blocking on the pre-treatment group changes the standard deviation by `r s2_rng(100 * (s2_blocked_ratio$bTRUE / s2_blocked_ratio$bFALSE - 1), 0)` percent, because each group's estimates are already fit within the group. Coverage is `r s2_rng(s2_var$coverage)` across the variations and the largest bias is `r sprintf("%.3f", max(abs(s2_var$bias)))`. The recommendations depend on the own-spread models, which hold each arm's observed spread and a constant effect by group.
+
+<details><summary>All variations</summary>
+
+```{r}
+s2_var |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), blocked = if_else(blocked, "yes", "no")) |>
+  arrange(inquiry, model, method, n, placebo_share, info_share, blocked) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Placebo share` = placebo_share, `Information-arm share` = info_share, Blocked = blocked, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Placebo share`, `Information-arm share`, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The next experiment's size depends on the outcome, the group, and the estimator. With `r s2_total` respondents the regression the paper reports detects, with power 0.8, an effect of `r s2_mde_range("amount", "Unadjusted", 1169)` dollars on the amount and `r s2_mde_range("favor", "Unadjusted", 1169)` points on the favor item (depending on the arm and the group), against published unadjusted coefficients of `r s2_rng(abs(s2_real$published_estimate[s2_real$outcome == "amount" & s2_real$term != "placebo" & s2_real$method == "Unadjusted"]))` dollars in absolute value; with the paper's covariates the minimum detectable effects are `r s2_mde_range("amount", "Covariates", 1169)` and `r s2_mde_range("favor", "Covariates", 1169)`. A backlash of 0.1 placebo standard deviations is out of reach of this design for either outcome (power `r s2_rng(s2_counter(filter(s2_baseline, method == "Covariates", str_detect(model, "own spread"), abs(effect) == 0.1, n == 1169))$power, 3)` for the counter-attitudinal inquiries with covariates). The first simulated size at which both counter-attitudinal inquiries pass 0.8 for a backlash of 0.2 with covariates is `r s2_first("amount", "Covariates", 0.2)` respondents for the amount and `r s2_first("favor", "Covariates", 0.2)` for the favor item. Fielding the pre-treatment items is the cheapest gain: it moves the amount's requirement from `r s2_first("amount", "Unadjusted", 0.2)` to `r s2_first("amount", "Covariates", 0.2)` respondents. The placebo arm and blocking on the group add nothing for these inquiries.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect on the amount detected with power 0.8 by the unadjusted regression (left) and the covariate-adjusted regression (right), in dollars, by number of respondents (log scale). One line per inquiry: each information arm within opponents, moderates, and proponents. The dotted line marks the design as run."
+gg_df <-
+  s2_mde |>
+  filter(outcome == "amount", method %in% c("Unadjusted", "Covariates")) |>
+  mutate(
+    estimand = str_c(if_else(str_detect(inquiry, "_pos_"), "pro-pro, ", "con-con, "), str_extract(inquiry, "[a-z]+$")),
+    facet = if_else(method == "Unadjusted", "No covariates", "Covariates")
+  )
+mde_plot(gg_df, as_run = 1169, y_label = "Minimum detectable effect (dollars)", facet = "facet")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect on the favor item detected with power 0.8 by the unadjusted regression (left) and the covariate-adjusted regression (right), in scale points, by number of respondents (log scale). One line per inquiry: each information arm within opponents, moderates, and proponents. The dotted line marks the design as run."
+gg_df <-
+  s2_mde |>
+  filter(outcome == "favor", method %in% c("Unadjusted", "Covariates")) |>
+  mutate(
+    estimand = str_c(if_else(str_detect(inquiry, "_pos_"), "pro-pro, ", "con-con, "), str_extract(inquiry, "[a-z]+$")),
+    facet = if_else(method == "Unadjusted", "No covariates", "Covariates")
+  )
+mde_plot(gg_df, as_run = 1169, y_label = "Minimum detectable effect (scale points)", facet = "facet")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), taken from the own-spread model at 0.1 placebo standard deviations for each inquiry's arm; the simulated power in the figures above is the one to plan on.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(s2, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(s2, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(s2, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(s2, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory's 1,170 is the paper's text; the deposit (`GC_Study_2.RData`, read from the maintained replication's `original/` folder) has 1,169 rows, and Table 4's cell sizes sum to 1,169. The inventory's "7 condition types" and the README's "13 conditions" are both right: the experiment randomized 13 conditions (12 ordered pairs of videos and a placebo pair) and the deposit's `condition_type` collapses them to seven; the inventory row should read "13 conditions (7 types in the deposit)". The published Table 6 repeats Table 5 (a provenance error in the paper, corrected in the maintained replication's errata); the real-data check uses the deposit's own favor fits. The assignment procedure is not documented; the condition sizes fit independent draws. The inventory's "3 waves" is a third wave that reached about 1,020 respondents and appears in no table. Not declared: the order of the two videos and the speaker's age (the paper pools both), the third wave, the paper's BART analysis (Figure 2), and the bootstrapped standard errors of Table 4.
+
+## Study 3: capital punishment information
+
+### Declaration
+
+```{r}
+design_source(s3)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** An MTurk replication of Lord, Ross, and Lepper's (1979) study of biased assimilation, on capital punishment. Respondents gave their support for capital punishment and their belief that it deters murder (two 7-point items, recoded so that 7 is the most supportive), read two short study summaries in sequence, and answered both items again. Each summary was pro (it finds that capital punishment deters), con, or null, and the pair is one of six arms: Null Null (NN), Pro Con (PC), Pro Null (PN), Pro Pro (PP), Con Null (CN), and Con Con (CC). The deposit holds 686 respondents; the paper's text says 683, and Table 7's cell sizes sum to 686. Four have no wave 1 answers, so they belong to neither of the paper's groups and to none of its regressions, and the declared population is the `r sum(s3_sizes$rows)` with a group: `r sum(s3_sizes$opponents)` opponents and `r sum(s3_sizes$proponents)` proponents, defined by the pre-treatment support item. Both post-treatment outcomes are complete for every respondent, so no outcome is held fixed as missing, and a third wave that reached 58 respondents is not in the tables and not declared. The pre-treatment items are covariates, and they are strong: the pre-treatment support item correlates `r sprintf("%.2f", s3_prepost$support[s3_prepost$group == "all"])` with the post-treatment one overall (`r sprintf("%.2f", s3_prepost$support[s3_prepost$group == "opponents"])` among opponents and `r sprintf("%.2f", s3_prepost$support[s3_prepost$group == "proponents"])` among proponents), and the deterrence items `r sprintf("%.2f", s3_prepost$deter[s3_prepost$group == "all"])` (`r sprintf("%.2f", s3_prepost$deter[s3_prepost$group == "opponents"])` and `r sprintf("%.2f", s3_prepost$deter[s3_prepost$group == "proponents"])`). Each model fills in the missing potential outcomes of both outcomes, in all six arms, from the paper's covariates (the two pre-treatment items, age band, sex, education, ideology, and race). Both outcomes are integers from 1 to 7, so every potential outcome is one of those seven values. The copula models fit each arm's outcome by a multinomial logit, because the ordered logit does not start on these arms (its optimizer returns a non-finite initial value, which is what a covariate that nearly separates the upper categories within an arm produces), and the forest models fit a probability forest. The multinomial fit ignores the order of the seven categories. No post-treatment outcome is a covariate or a mediator.
+- **Inquiries.** The paper asks whether counter-attitudinal information backfires, answered by the sign of the coefficients on the number of pro readings and the number of con readings, within proponents and within opponents. The coefficients are not arm contrasts. The published regression codes each arm as a count of pro readings (PN is 1, PP is 2), a count of con readings (CN is 1, CC is 2), and an indicator for NN, so the reference arm is Pro Con, one reading of each, and the coefficient on the pro count is a slope in readings fit to the PC, PN, and PP arms and the intercept it shares with the con slope. The declared inquiries are the least-squares coefficients of that regression on the model's six potential outcomes with the arms weighted equally: take the group's mean of each arm's potential outcome, and the coefficient on the pro count is (PN + 17 PP - 15 PC - 6 CN + 3 CC) / 35, with the con count's the mirror image. Whenever effects are linear in the number of readings and Pro Con has no net effect, the coefficient is the per-reading effect, and every ex ante model here is of that kind. The coefficient is a different quantity from the arm contrasts a reader might expect: on the real data, the deterrence coefficient on the pro count among opponents is `r sprintf("%.2f", s3_means$coef_pos[s3_means$outcome == "deter" & s3_means$group == "opponent"])`, against `r sprintf("%.2f", s3_means$pos_half_PP_minus_NN[s3_means$outcome == "deter" & s3_means$group == "opponent"])` for half of PP minus NN and `r sprintf("%.2f", s3_means$pos_half_PP_minus_PC[s3_means$outcome == "deter" & s3_means$group == "opponent"])` for half of PP minus PC, because the nonlinear step from one to two readings enters the slope with weight and the Pro Con arm anchors the intercept. The estimator weights the arms by their realized sizes and the inquiry weights them equally, so the two differ by a term that vanishes as the arm sizes equalize and under any model linear in readings; the largest bias in the diagnosis is `r sprintf("%.3f", max(abs(s3_diag$bias)))`. Eight inquiries: two outcomes, two counts, two groups.
+- **Data strategy.** Respondents are assigned by independent draws over the six arms with equal probabilities. The procedure is not documented; the arm sizes (NN `r s3_sizes$rows[s3_sizes$Z == "NN"]`, PC `r s3_sizes$rows[s3_sizes$Z == "PC"]`, PN `r s3_sizes$rows[s3_sizes$Z == "PN"]`, PP `r s3_sizes$rows[s3_sizes$Z == "PP"]`, CN `r s3_sizes$rows[s3_sizes$Z == "CN"]`, and CC `r s3_sizes$rows[s3_sizes$Z == "CC"]`) give a chi-square of `r sprintf("%.2f", s3_assign$chi2[1])` on `r s3_assign$df[1]` degrees of freedom against equal sixths (lower tail `r sprintf("%.2f", s3_assign$p_lower[1])`), which `assignment_procedure()` calls simple. The order of the two summaries and whether a summary used a cross-sectional or a time-series design were also randomized; the paper pools both, so the six arms are the assignment and the declaration does not model either. The pre-treatment items are measured before the readings and the outcomes after.
+- **Answer strategy.** The published estimators: the unweighted regression of each outcome on the pro count, the con count, and the Null Null indicator with HC2 standard errors, within each group, without covariates ("Unadjusted") and with the paper's covariates, which include the two pre-treatment items ("Covariates"). The published coding is in the formula, so the arms stay as assigned. A third estimator adjusts for the two pre-treatment items alone ("T1 outcomes"), which the paper does not report. The groups are defined by the pre-treatment support item, but the item has seven values (1 to 3 among opponents, 5 to 7 among proponents), so it still varies within a group and adjusts a within-group estimate. Standard errors are HC2 and unclustered, as each respondent is assigned once.
+
+#### The real data
+
+On the real data the declared estimators return every estimate and standard error in Tables 8 and 9 (`r sum(s3_real$reproduces)` of `r nrow(s3_real)`: the pro and con coefficients, which are the inquiries, and the Null Null coefficient, refit from the same formula).
+
+```{r}
+s3_real |>
+  mutate(
+    outcome = if_else(outcome == "support", "Support", "Deterrence"),
+    term = case_when(term == "pos" ~ "Pro count", term == "neg" ~ "Con count", .default = "Null Null"),
+    group = str_to_sentence(group),
+    method = if_else(method == "Unadjusted", "No covariates", "Covariates"),
+    reproduces = if_else(reproduces, "yes", "no")
+  ) |>
+  select(Outcome = outcome, Group = group, Term = term, Model = method, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The alternative that adjusts for the pre-treatment items alone is not in the paper. On the real data its standard errors fall between the unadjusted and the covariate-adjusted ones.
+
+```{r}
+read_csv(file.path(s3_out, "real_data_t1.csv"), show_col_types = FALSE) |>
+  pivot_wider(names_from = method, values_from = c(estimate, std.error), names_glue = "{method}_{.value}") |>
+  transmute(
+    Outcome = if_else(outcome == "support", "Support", "Deterrence"), Group = str_to_sentence(group), Term = if_else(term == "pos", "Pro count", "Con count"),
+    `SE, no covariates` = Unadjusted_std.error, `SE, covariates` = Covariates_std.error, `SE, pre-treatment items` = `T1 outcomes_std.error`,
+    `Estimate, no covariates` = Unadjusted_estimate, `Estimate, covariates` = Covariates_estimate
+  ) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's finding is an absence of backlash: every coefficient on a counter-attitudinal reading (the pro count for opponents, the con count for proponents) has the sign of the information, and the paper's covariate-adjusted estimates for those four coefficients run from `r sprintf("%.2f", min(s3_counter_real$declared_estimate[s3_counter_real$method == "Covariates"]))` to `r sprintf("%.2f", max(s3_counter_real$declared_estimate[s3_counter_real$method == "Covariates"]))` scale points per reading. The diagnosis asks how large a backlash the design could have detected. The 95 percent normal intervals of the eight published counter-attitudinal estimates (four with covariates, four without) exclude a backlash of 0.1 points per reading in `r s3_excludes(0.1)` of 8 and of 0.2 in `r s3_excludes(0.2)` of 8. Whether the design could have seen a backlash had one existed is a separate question, answered by the ex ante power.
+
+The ex ante models hypothesize an effect per reading, in scale points, on both outcomes at once. Two families: persuasion, in which each pro reading moves a respondent up by the hypothesized amount and each con reading down, in both groups (so no one backlashes), and backlash, in which each counter-attitudinal reading (a pro reading for an opponent, a con reading for a proponent) moves respondents the other way and each attitude-consistent reading moves them in its own direction. The Pro Con arm, one reading of each, has no net effect in either family. The hypothesized effect is the per-reading effect, and the estimand reads it back (the coefficient on the count), so the axis of the power figures is the per-reading effect. A scale point is the unit because the published coefficients are in points (0.05 to 0.35 per reading), and a standard-deviation unit would carry opponents, who average 1.8 on support, below the floor of the scale in the two-reading arms. In the power figures each panel is an inquiry and its lines are three estimators of it.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect the persuasion effect (points per reading) on each outcome, by the hypothesized effect. One panel per inquiry (outcome, count, and group); the lines are three estimators of it (Unadjusted, T1 outcomes, and Covariates). Dotted lines mark 0.05 and 0.8."
+power_plot(s3, x = "size", x_label = "Hypothesized persuasion effect (scale points per reading)", keep = slope == 0 & arm %in% c(NA, "persuasion"))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect a backlash (points per reading) on each outcome, by the hypothesized effect. Counter-attitudinal readings move respondents against the information (the pro count among opponents, the con count among proponents), and the other two inquiries are the attitude-consistent slopes. The lines are three estimators of each inquiry. Dotted lines mark 0.05 and 0.8."
+power_plot(s3, x = "size", x_label = "Hypothesized backlash (scale points per reading)", keep = slope == 0 & arm %in% c(NA, "backlash"))
+```
+
+With `r sum(s3_sizes$rows)` respondents the design is underpowered for a per-reading effect of the size the paper reports. A persuasion effect of 0.2 points per reading is detected with power `r s3_rng(s3_diag$power[str_detect(s3_diag$design, "persuasion, effect = 0.2,") & s3_diag$method == "Unadjusted"])` by the unadjusted estimator and `r s3_rng(s3_diag$power[str_detect(s3_diag$design, "persuasion, effect = 0.2,") & s3_diag$method == "Covariates"])` with covariates, across the eight inquiries, and an effect of 0.1 with power `r s3_rng(s3_diag$power[str_detect(s3_diag$design, "persuasion, effect = 0.1,") & s3_diag$method == "Unadjusted"])` and `r s3_rng(s3_diag$power[str_detect(s3_diag$design, "persuasion, effect = 0.1,") & s3_diag$method == "Covariates"])`. The backlash question, the paper's substantive claim, is the harder one: a backlash of 0.2 points per reading is detected in the two counter-attitudinal slopes of each outcome with power `r s3_rng(s3_counter(filter(s3_diag, str_detect(design, "backlash, effect = 0.2,"), method == "Unadjusted"))$power)` unadjusted and `r s3_rng(s3_counter(filter(s3_diag, str_detect(design, "backlash, effect = 0.2,"), method == "Covariates"))$power)` with covariates, and a backlash of 0.1 with power `r s3_rng(s3_counter(filter(s3_diag, str_detect(design, "backlash, effect = 0.1,"), method == "Unadjusted"))$power)` and `r s3_rng(s3_counter(filter(s3_diag, str_detect(design, "backlash, effect = 0.1,"), method == "Covariates"))$power)`. A null on backlash from this sample is therefore informative mostly because the estimates sit well on the persuasion side, not because the design could see a small backlash: the one counter-attitudinal estimate near zero is the support item among opponents (`r sprintf("%.2f", s3_counter_real$declared_estimate[s3_counter_real$outcome == "support" & s3_counter_real$term == "pos" & s3_counter_real$method == "Covariates"])` with covariates, SE `r sprintf("%.2f", s3_counter_real$declared_se[s3_counter_real$outcome == "support" & s3_counter_real$term == "pos" & s3_counter_real$method == "Covariates"])`), where opponents average 1.8 on a scale that stops at 1. Adjusting for the pre-treatment items is worth more than any other change: the paper's covariates, which include them, narrow the standard deviation of the estimates by `r s3_rng(s3_gain$covariates, 0)` percent against the unadjusted ones across the eight inquiries, and the two pre-treatment items alone by `r s3_rng(s3_gain$t1, 0)` percent.
+
+Every estimator here relies only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, for both outcomes at once. The fits use the paper's covariates, and the arms are fit separately, with about 110 respondents each.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** Both outcomes are filled in separately, so a respondent's support answer and deterrence answer are tied only through their shared covariates. Every potential outcome is an integer from 1 to 7: the copula draw takes a uniform inside the unit's own category interval of the fitted arm distribution, and the constant and ex ante shifts are rounded onto the categories, balanced within opponents and proponents so each group's average effect is the hypothesis. The ex ante family is built here rather than by the helper's grid, because a per-reading effect moves each arm by a different amount (PN by the effect, PP by twice it) and moves the two groups in different directions under backlash; each shift starts from the rho = 0 copula's control column and is solved within group. The persuasion and backlash estimands read back as `r s3_rng(abs(s3_diag$mean_estimand[str_detect(s3_diag$design, "persuasion, effect = 0.2,")]), 3)` and `r s3_rng(abs(s3_diag$mean_estimand[str_detect(s3_diag$design, "backlash, effect = 0.2,")]), 3)` at a hypothesized effect of 0.2 (rounding onto the categories misses the hypothesis by about one respondent's share of a group).
+
+The table counts potential outcomes off their support (outside the integers 1 to 7) in every model: `r sum(read_csv(file.path(s3_out, "support_check.csv"), show_col_types = FALSE)$off_support)` in all.
+
+```{r}
+read_csv(file.path(s3_out, "support_check.csv"), show_col_types = FALSE) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+The ex post models also reproduce each arm's observed distribution. For the copula and forest models, the imputed outcomes of the respondents outside an arm are compared with the arm's observed outcomes (`output/fidelity_check.csv`): the standard deviation ratios run from `r sprintf("%.2f", min(s3_fid$sd_ratio))` to `r sprintf("%.2f", max(s3_fid$sd_ratio))`, and the largest difference in means is `r sprintf("%.1f", max(abs(s3_fid$z)))` standard errors for arms of about 110 respondents.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(s3, control = "support_recode_T2_Z_NN", treated = "support_recode_T2_Z_PP", axis_label = "Support", jitter = 0.12, ncol = 3)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(s3, control = "deter_recode_T2_Z_NN", treated = "deter_recode_T2_Z_PP", axis_label = "Deterrence", jitter = 0.12, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+ex_post_plot(s3, inquiries = c("support_pos_opponent", "support_pos_proponent", "support_neg_opponent", "support_neg_proponent"))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+ex_post_plot(s3, inquiries = c("deter_pos_opponent", "deter_pos_proponent", "deter_neg_opponent", "deter_neg_proponent"))
+```
+
+Bias is small under every model: the largest is `r sprintf("%.3f", max(abs(s3_diag$bias)))`, against standard deviations of the estimates of `r s3_rng(s3_diag$sd_estimate[s3_diag$design == "Sharp null"])`. Coverage is `r s3_rng(s3_diag$coverage[s3_diag$design %in% c("Constant, observed DIM", "Copula OLS, rho = 0", "Copula OLS, rho = 1", "Forest, rho = 0", "Forest, rho = 1")])` for every estimator under the constant-effect and ex post models and `r s3_rng(s3_diag$coverage[s3_diag$family == "Ex ante"])` under the ex ante models, where `r sum(s3_diag$coverage[s3_diag$family == "Ex ante"] < 0.93)` of `r sum(s3_diag$family == "Ex ante")` cells fall below 0.93 (500 simulations put a nominal cell's standard error at 0.01, and the lowest is `r sprintf("%.2f", min(s3_diag$coverage))`). Under the sharp null the tests reject at `r s3_rng(s3_diag$power[s3_diag$design == "Sharp null"])` for every estimator. The HC2 standard errors with about 40 respondents per arm and group are adequate: size and coverage stay near nominal, with a few cells a little under it.
+
+```{r}
+diagnosand_table(s3, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(s3, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(s3)
+```
+
+</details>
+
+### Redesign
+
+A follow-up wants to know how many respondents settle whether counter-attitudinal readings backfire, and whether the Null Null arm, the two-reading arms, and the pre-treatment items earn their place. The variations hold five models fixed: persuasion effects of 0.1 and 0.2 points per reading and backlash effects of 0.1 and 0.2 points per reading, which trace out power for an effect and for the sign reversal, and Copula OLS at rho = 0 (heterogeneous effects, to check the standard errors). Every compared estimator relies only on random assignment, so no ex post model is chosen to break an assumption.
+
+The variations change one thing at a time from the design as run (`r sum(s3_sizes$rows)` respondents, equal sixths, no blocking): the number of respondents (682, 1,500, 3,000, and 6,000), the allocation (fifths with no Null Null arm, whose indicator absorbs it in the unadjusted fit, so it adds nothing to the pro and con counts' slopes except through the covariates), and blocking on the pre-treatment group, the variable that defines the paper's groups. The estimators vary in what they adjust for: nothing ("Unadjusted"), the pre-treatment items ("T1 outcomes"), or the paper's covariates ("Covariates"). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, and the groups keep their realized proportions (`r round(100 * sum(s3_sizes$opponents) / sum(s3_sizes$rows))` percent opponents). The as-run assignment (independent draws over the six arms) is defined for any N, so the baseline is the design as run. Untested: dropping the Pro Con arm (it anchors the slopes' shared intercept), the order and study-method randomizations the paper pools, a cross-wave design, and an outcome with a finer scale.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect a backlash of 0.1 points per reading on the support item, by number of respondents (log scale). The two panels are the two counter-attitudinal slopes (the pro count among opponents, the con count among proponents); the lines are three estimators (Unadjusted, T1 outcomes, and Covariates). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s3_baseline |>
+  filter(str_detect(model, "backlash, effect = 0.1,"), inquiry %in% c("support_pos_opponent", "support_neg_proponent")) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power to detect a backlash of 0.1 points per reading on the deterrence item, by number of respondents (log scale). The two panels are the two counter-attitudinal slopes; the lines are three estimators (Unadjusted, T1 outcomes, and Covariates). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s3_baseline |>
+  filter(str_detect(model, "backlash, effect = 0.1,"), inquiry %in% c("deter_pos_opponent", "deter_neg_proponent")) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+A follow-up that wants to detect a backlash of 0.1 points per reading, in the two counter-attitudinal slopes at once, needs thousands of respondents. For the support item the covariate-adjusted estimator first passes 0.8 at `r s3_first("support", "Covariates", "backlash, effect = 0.1,")` respondents (power `r s3_power("support", "Covariates", "backlash, effect = 0.1,", 3000)` at 3,000 and `r s3_power("support", "Covariates", "backlash, effect = 0.1,", 6000)` at 6,000), the pre-treatment items alone at `r s3_first("support", "T1 outcomes", "backlash, effect = 0.1,")` (`r s3_power("support", "T1 outcomes", "backlash, effect = 0.1,", 6000)` at 6,000), and the unadjusted estimator at `r s3_first("support", "Unadjusted", "backlash, effect = 0.1,")` (`r s3_power("support", "Unadjusted", "backlash, effect = 0.1,", 6000)` at 6,000). For the deterrence item the adjusted estimator first passes at `r s3_first("deter", "Covariates", "backlash, effect = 0.1,")` (`r s3_power("deter", "Covariates", "backlash, effect = 0.1,", 6000)` at 6,000), and the unadjusted one at `r s3_first("deter", "Unadjusted", "backlash, effect = 0.1,")` (`r s3_power("deter", "Unadjusted", "backlash, effect = 0.1,", 6000)` at 6,000). A backlash of 0.2 points per reading is within reach of far fewer: at 1,500 respondents the adjusted estimator detects it with power `r s3_power("support", "Covariates", "backlash, effect = 0.2,", 1500)` on the support item and `r s3_power("deter", "Covariates", "backlash, effect = 0.2,", 1500)` on the deterrence item, and the first simulated size at which the adjusted estimator passes 0.8 is `r s3_first("support", "Covariates", "backlash, effect = 0.2,")` for the support item and `r s3_first("deter", "Covariates", "backlash, effect = 0.2,")` for the deterrence item. Adjusting for the pre-treatment items is the change that matters, and the paper's demographic covariates add a little to it (the gap between the T1 outcomes and Covariates lines).
+
+```{r}
+s3_sd_ratio <-
+  s3_var |>
+  filter(n == 682) |>
+  select(model, inquiry, method, null_share, blocked, sd_estimate) |>
+  pivot_wider(names_from = c(null_share, blocked), values_from = sd_estimate, names_prefix = "s") |>
+  rename(as_run = `s0.166666666666667_FALSE`, no_null = s0_FALSE, blocked = `s0.166666666666667_TRUE`)
+```
+
+Dropping the Null Null arm and spreading its respondents over the other five arms changes the standard deviation of the estimates by `r s3_rng(100 * (s3_sd_ratio$no_null / s3_sd_ratio$as_run - 1), 0)` percent (the simulation noise at 500 draws is about 3 percent, so the smaller changes are noise, but none is an increase), so the arm that the published regression separates with its own indicator buys the follow-up little for these inquiries (it estimates the Null Null coefficient, the difference between no information and one study of each side, which is not an inquiry here). Blocking on the pre-treatment group changes the standard deviation by `r s3_rng(100 * (s3_sd_ratio$blocked / s3_sd_ratio$as_run - 1), 0)` percent, with no consistent direction (the simulation noise at 500 draws is about 3 percent), because each group's slopes are already estimated within the group. Coverage is `r s3_rng(s3_var$coverage)` across the variations and the largest bias is `r sprintf("%.3f", max(abs(s3_var$bias)))`. The recommendations depend on the persuasion and backlash models, whose effects are linear in the number of readings: a model in which the second reading adds nothing, or reverses the first, would move the slopes' estimand away from the per-reading effect.
+
+<details><summary>All variations</summary>
+
+```{r}
+s3_var |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), blocked = if_else(blocked, "yes", "no")) |>
+  arrange(inquiry, model, method, n, null_share, blocked) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Null Null share` = null_share, Blocked = blocked, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Null Null share`, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The next experiment's size depends on the outcome, the group, and the estimator. With `r sum(s3_sizes$rows)` respondents the regression the paper reports detects, with power 0.8, a per-reading effect of `r s3_mde_range("support", "Unadjusted", 682)` points on the support item and `r s3_mde_range("deter", "Unadjusted", 682)` points on the deterrence item (depending on the group and the count), against published coefficients of `r s3_rng(abs(s3_real$published_estimate[s3_real$term %in% c("pos", "neg") & s3_real$method == "Unadjusted"]))` in absolute value; with the paper's covariates the minimum detectable effects are `r s3_mde_range("support", "Covariates", 682)` and `r s3_mde_range("deter", "Covariates", 682)`. A backlash of 0.1 points per reading is out of reach of this design for either outcome (power `r s3_rng(s3_counter(filter(s3_baseline, method == "Covariates", str_detect(model, "backlash, effect = 0.1,"), n == 682))$power)` for the counter-attitudinal slopes with covariates). The first simulated size at which both counter-attitudinal slopes pass 0.8 with covariates is `r s3_first("support", "Covariates", "backlash, effect = 0.1,")` respondents for the support item and `r s3_first("deter", "Covariates", "backlash, effect = 0.1,")` for the deterrence item, and the normal approximation puts the crossing at the least precise inquiry near `r scales::label_comma()(s3_n_for("support", "Covariates", 0.1))` and `r scales::label_comma()(s3_n_for("deter", "Covariates", 0.1))`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "The smallest per-reading effect on the support item detected with power 0.8 by the unadjusted regression (left) and the covariate-adjusted regression (right), in scale points, by number of respondents (log scale). One line per inquiry: each count within opponents and within proponents. The dotted line marks the design as run."
+gg_df <-
+  s3_mde |>
+  filter(outcome == "support", method %in% c("Unadjusted", "Covariates")) |>
+  mutate(
+    estimand = str_c(if_else(str_detect(inquiry, "_pos_"), "pro count, ", "con count, "), if_else(str_detect(inquiry, "opponent"), "opponents", "proponents")),
+    facet = if_else(method == "Unadjusted", "No covariates", "Covariates")
+  )
+mde_plot(gg_df, as_run = 682, y_label = "Minimum detectable effect (scale points per reading)", facet = "facet")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "The smallest per-reading effect on the deterrence item detected with power 0.8 by the unadjusted regression (left) and the covariate-adjusted regression (right), in scale points, by number of respondents (log scale). One line per inquiry: each count within opponents and within proponents. The dotted line marks the design as run."
+gg_df <-
+  s3_mde |>
+  filter(outcome == "deter", method %in% c("Unadjusted", "Covariates")) |>
+  mutate(
+    estimand = str_c(if_else(str_detect(inquiry, "_pos_"), "pro count, ", "con count, "), if_else(str_detect(inquiry, "opponent"), "opponents", "proponents")),
+    facet = if_else(method == "Unadjusted", "No covariates", "Covariates")
+  )
+mde_plot(gg_df, as_run = 682, y_label = "Minimum detectable effect (scale points per reading)", facet = "facet")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), taken from the persuasion model at 0.1 points per reading; the five models' standard deviations for one inquiry and estimator differ by up to `r sprintf("%.0f", 100 * (max(s3_sd_spread$ratio) - 1))` percent, so the figure is a guide, and the simulated power in the figures above is the one to plan on.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(s3, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(s3, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(s3, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(s3, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory's 683 is the paper's text; the deposit (`GC_Study_3.RData`, read from the maintained replication's `original/` folder) has 686 rows, Table 7's cell sizes sum to 686, and the regressions use the 682 with a group (the four others have no wave 1 answers or demographics). The assignment procedure is not documented; the arm sizes fit independent draws. The inventory's "3 waves" is a third wave that reached 58 respondents and appears in no table. Not declared: the order of the two summaries and the study-method (cross-sectional or time-series) randomizations, which the paper pools; the third wave; the paper's BART analysis (Figure 2) and the pooled binomial test of backlash.

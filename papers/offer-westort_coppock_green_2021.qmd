@@ -1,0 +1,965 @@
+---
+title: "Offer-Westort, Coppock, and Green (2021)"
+subtitle: "Adaptive experimental design: prospects and applications in political science. *American Journal of Political Science* 65 (4)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/offer-westort_coppock_green_2021.html)
+
+```{r}
+source("R/site.R")
+study <- "offer-westort_coppock_green_2021_study_1"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(model == "Constant, observed DIM", batches == 10, method == "IPW") |>
+  mutate(
+    estimand = if_else(str_starts(inquiry, "best"), "Best wording's mean", "A wording's mean"),
+    mde = 2.8 * 100 * sd_estimate
+  )
+mde_range <- function(kind, size, design) {
+  values <- mde$mde[mde$estimand == kind & mde$n == size & mde$adaptive == design]
+  str_flatten(unique(sprintf("%.0f", range(values))), " to ")
+}
+best_by_model <-
+  variations |>
+  filter(inquiry == "best_mw", n == 1000, batches == 10, adaptive, method == "IPW") |>
+  pull(sd_estimate) |>
+  range()
+check <-
+  mde |>
+  filter(adaptive, estimand == "A wording's mean") |>
+  slice_min(abs(mean_estimand / sd_estimate - 2.8), n = 1) |>
+  mutate(wording = inquiry |> str_replace("^mean_mw_p(\\d)_(\\w+)$", "minimum wage proposal \\1 (\\2)") |> str_replace("^mean_rtw_p(\\d)_(\\w+)$", "right-to-work proposal \\1 (\\2)"))
+```
+
+**Abstract.** Offer-Westort, Coppock, and Green (2021) ran a bandit experiment on 1,000 MTurk respondents in 10 batches, with Thompson sampling allocating 10 wordings of a minimum wage measure and 8 of a right-to-work measure. The declaration formalizes the adaptive assignment by replaying the Thompson sampler batch by batch under each model, with each wording's mean support and the best wording's mean as inquiries and the paper's inverse-probability-weighted means as the answer strategy, and the declared estimator reproduces every published wording mean and standard error. The diagnosis finds the weighted means close to unbiased for the wordings the bandit favors but biased downward, with intervals that undercover (average coverage of the wording means 0.80 to 0.91), for the wordings it abandons; the best wording's mean fares better, because the best wording collects the sample. The redesign varies the sample size, the allocation rule, the estimator, and the number of batches, and finds that adaptive assignment costs precision at these sample sizes unless one wording leads clearly. The lesson for the next experiment is that at 1,000 respondents the best wording's mean has a minimum detectable effect of `r mde_range("Best wording's mean", 1000, TRUE)` points under Thompson sampling against `r mde_range("Best wording's mean", 1000, FALSE)` under static assignment, so a study that wants each wording's mean, or the best wording's mean at that size, should assign statically.
+
+Study 2 declares the control-augmented bandit that compared five encouragements to answer accurately with a control among 2,657 Democrats and Republicans, assigned by a separate Thompson sampler in each party over ten batches. The declaration re-runs the sampler, recovering the control top-up's batch size from the deposit's recorded weights, and its answer strategy reproduces all 20 published inverse-probability-weighted effects and clustered standard errors. The diagnosis finds size at its nominal level and the favored lottery's effect unbiased and covered, while the weighted effects of encouragements the sampler abandons are biased downward and cover at 0.924 to 0.930 in the worst cells. The redesign compares the bandit with a static design at 1,328 to 10,628 respondents: when one encouragement clearly leads (the lottery among Republicans, 0.05 ahead), the bandit passes power 0.8 for its effect at 2,657 respondents against 5,314 for static assignment, but when several encouragements are close (the Democrats' accuracy and lottery) it is no better than static assignment and the abandoned encouragements are biased and undercovered. The weighted estimator is unbiased for the lottery in every cell, and the plain regression is not.
+
+Study 3 declares the adaptive and static conjoints on campaign finance, 979 respondents in each arm, two profiles each, over 192 profiles in 10 batches, the adaptive arm assigning each batch from an additive probit's posterior probability that each profile is best. The declaration re-runs that sampler, and its probit reproduces all 20 published posterior-probability vectors (192 profiles each) to 5e-5. The estimators choose a profile and report its value, so no power is defined; the diagnosis instead finds that the posterior mean of the chosen profile covers the best profile's value at 0.936 to 0.964 where the additive model is true, undercovers where it is not (0.064 and 0.006 with profile deviations), and is biased upward by the winner's curse when nothing differs. The adaptive arm picks the best profile in 0.448 of runs against 0.366 for the static arm, with the chosen profile's value 2.2 and 2.5 points short of the best. In place of power, the redesign asks for the first size at which the chosen profile is the best in more than 80 percent of runs: the adaptive arm passes at 3,916 respondents per arm (four times the paper's) when the additive model is true, the static arm does not pass by then, and neither finds a lone best profile at any size.
+
+## Study 1
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`, and re-runs the Thompson sampling on it. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** An MTurk survey of 1,000 respondents who arrive in 10 batches of 99 to 101 (the deposit's `batch`). Every respondent answers two ballot-measure questions, each under a randomly worded proposal: a minimum wage increase (10 wordings) and a right-to-work measure (8 wordings). The outcome of each is support for the measure (0 or 1), and no one skips a question. The deposit has no pre-treatment covariate but the arrival batch, which the copula and forest fits use. Each model fills in every respondent's support under every wording of both topics, so a respondent has 10 potential outcomes for the first question and 8 for the second. Each topic has its own model set, the two joined side by side (the minimum wage set is drawn first). The ex ante family starts from the first wording of each topic and raises one wording's support by a hypothesized effect (the wording the data favor, `p3_N` for the minimum wage and `p4_BM` for right-to-work), so under every ex ante model with a positive effect a single wording is the best and the others tie (at effect 0, all wordings tie). Inverse assignment probabilities weight the fits, so the constant model reproduces the paper's inverse-probability-weighted means.
+- **Inquiry.** Each wording's mean support over the 1,000 respondents (10 minimum wage means and 8 right-to-work means), and the mean support of the best wording in each topic, the wording with the highest mean under the model. The paper reports the wording means (Figure 4) and runs its simulations on the best wording's mean (the RMSE, the coverage, and the share of runs that pick it). The mean support of the selected wording is a different inquiry and is not declared.
+- **Data strategy.** Thompson sampling, run separately for each topic and as the survey ran it. Batch 1 assigns the wordings with equal probabilities. Each later batch draws every respondent's wording with randomizr's `simple_ra()`, with probabilities equal to each wording's posterior probability of being the best, computed by `bandit::best_binomial_bandit_sim()` (5,000 draws, as in the deposit's simulations) from a Beta(1, 1) prior and the cumulative successes and trials of all earlier batches. The batches are the realized ones (99 to 101 respondents), and each batch's outcomes are revealed to the sampler before the next batch is drawn, so a simulated run replays the adaptive allocation under each model. The two topics are assigned independently, each depending only on its own outcomes. The assignment probability of each respondent's realized wording is recorded. The deposit's recorded probabilities differ from the posterior probabilities recomputed from its data by up to 0.06 (the live system's Monte Carlo draw), so the real-data check uses the recorded ones. The Thompson step is the one custom handler in the design (no stock step runs outcome-dependent batches), and every random draw in it is a randomizr or bandit call.
+- **Answer strategy.** The published estimator: for each topic, a weighted regression of support on the wording with no intercept (`lm_robust`, weights equal to 1 over the assignment probability of the realized wording, HC2 standard errors), so each coefficient is a wording's inverse-probability-weighted mean. The best wording's mean comes from the same regression with the true best wording as the reference level, so its intercept is that wording's weighted mean with the same HC2 standard error. The paper's randomization-inference F tests of equal wordings (which re-run the bandit on shuffled outcomes) and its posterior-probability figures are not declared.
+
+#### The real data
+
+On the real data the declared estimator returns the paper's inverse-probability-weighted mean and HC2 standard error for every wording of both topics (Figure 4). The best wording's mean has no published value, because the truth that picks it is not observed.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(
+    inquiry = inquiry |> str_remove("^mean_") |> str_replace("^mw_p", "Minimum wage, proposal ") |> str_replace("^rtw_p", "Right-to-work, proposal ") |> str_replace("_", " "),
+    reproduces = if_else(reproduces, "yes", "no")
+  ) |>
+  select(Wording = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The adaptive allocation concentrated the sample. Right-to-work proposal 4 (BM) took 721 of the 1,000 respondents, and the five wordings with the fewest respondents took 21 to 31 each. Minimum wage proposal 3 (N) took 183 and proposal 5 (Y) 209.
+
+```{r}
+read_csv(file.path("studies", study, "output", "arm_check.csv"), show_col_types = FALSE) |>
+  mutate(Topic = if_else(wording == "mw", "Minimum wage", "Right-to-work")) |>
+  select(Topic, Wording = arm, Respondents = n) |>
+  arrange(Topic, desc(Respondents)) |>
+  gt() |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+Every number below is a diagnosand of the declared design under a model of the potential outcomes, from 500 simulated adaptive runs per model. The estimand is a mean, not an effect, so power against zero is uninformative (every wording's mean is far from zero), and the page reports bias, the standard deviation of the estimates, and coverage. Under the sharp null (every wording has the same support), nominal size corresponds to 0.95 coverage of the shared mean.
+
+The inverse-probability-weighted means are close to unbiased for the wording the bandit favors and biased downward for the wordings it abandons. Under the ex ante models, in which one wording is better and the rest tie, the largest bias in a wording's mean is 0.02 and the average coverage of the 18 wording means is 0.86 to 0.91, short of 0.95. Under the ex post models the wordings differ and the bias reaches 0.09 (right-to-work proposals 3 (BM) and 3 (CA) under the copula at rho = 0), and the average coverage is 0.80 to 0.84. Under the constant model right-to-work proposal 4 (BM), which took most of the sample, covers at 0.95 and proposal 4 (CA) at 0.97, while the other six right-to-work wordings cover at 0.70 to 0.77, up to 0.25 short of nominal. One explanation is the bandit's stopping rule: a wording that draws a few early failures stops being sampled, so its few remaining respondents carry large weights, and the HC2 standard error is too small for the weighted mean's skewed sampling distribution.
+
+The best wording's mean fares better because the best wording collects the sample. Its bias is at most 0.005 under the constant and ex ante models and at most 0.03 under the copulas, and its coverage is 0.94 to 0.97 under the constant model and 0.88 to 0.99 under the ex ante models. The exception is the forests. In every ex post model the best right-to-work wording is proposal 4 (CA) (tied with proposal 4 (BM) at 0.925 under the copula at rho = 0), which drew only 82 of the 1,000 respondents in the real run, with proposal 4 (BM) close behind, so the wording the bandit favors is not always the best one. Under the forests the coverage of the best wording's mean falls to 0.62 to 0.89 and its bias reaches 0.05.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Coverage of the nominal 95 percent interval for each wording's mean, under four models. Wordings are ordered by their realized share of respondents (most to fewest); the dotted line marks 0.95."
+models_shown <- c("Sharp null", "Constant, observed DIM", "Copula OLS, rho = 0", "Ex ante, effect = 0.05, slope = 0")
+counts <- read_csv(file.path("studies", study, "output", "arm_check.csv"), show_col_types = FALSE)
+gg_df <-
+  read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE) |>
+  filter(design %in% models_shown, str_starts(inquiry, "mean_")) |>
+  mutate(
+    wording = if_else(str_starts(inquiry, "mean_mw"), "mw", "rtw"),
+    arm = str_remove(inquiry, "^mean_(mw|rtw)_"),
+    topic = if_else(wording == "mw", "Minimum wage", "Right-to-work")
+  ) |>
+  left_join(counts, by = c("wording", "arm")) |>
+  mutate(arm = fct_reorder(arm, -n), .by = topic)
+ggplot(gg_df, aes(arm, coverage, group = design)) +
+  geom_hline(yintercept = 0.95, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.5, color = "#0072B2") +
+  geom_point(size = 1.8, color = "#0072B2") +
+  facet_wrap(~ topic + design, ncol = 4, scales = "free_x", labeller = label_wrap_gen(22)) +
+  scale_y_continuous(limits = c(0.65, 1), breaks = c(0.7, 0.8, 0.9, 0.95)) +
+  labs(x = NULL, y = "Coverage") +
+  theme_minimal(base_size = 10) +
+  theme(panel.grid.minor = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 7))
+```
+
+Bars span the middle 95 percent of 500 simulated estimates of the best wording's mean, dots mark their mean, and black ticks mark the estimand.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5.5
+ex_post_plot(study, inquiries = c("best_mw", "best_rtw"))
+```
+
+```{r}
+read_study(study) |>
+  filter(inquiry %in% c("best_mw", "best_rtw")) |>
+  arrange(inquiry, design) |>
+  mutate(Inquiry = str_replace(inquiry, "_", " "), design = as.character(design)) |>
+  select(Inquiry, Model = design, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(Coverage, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+An undefined standard error is rare. A wording whose every respondent succeeded, or that has a single respondent, returns an NA standard error, and DeclareDesign's coverage drops that draw. The share is at most 0.4 percent of the draws for any wording and model (`output/undefined_se.csv`), so it does not move coverage.
+
+<details><summary>All wording means under the ex post and sharp null models</summary>
+
+```{r}
+read_study(study) |>
+  filter(family %in% c("Sharp null", "Constant", "Copula OLS", "Forest"), str_starts(inquiry, "mean_")) |>
+  arrange(inquiry, design) |>
+  mutate(Inquiry = inquiry |> str_remove("^mean_") |> str_replace("_", " ") |> str_replace("_", " "), design = as.character(design)) |>
+  select(Inquiry, Model = design, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(Coverage, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+<details><summary>All ex ante models, best wording</summary>
+
+```{r}
+read_study(study) |>
+  filter(family == "Ex ante", inquiry %in% c("best_mw", "best_rtw")) |>
+  arrange(inquiry, design) |>
+  mutate(Inquiry = str_replace(inquiry, "_", " "), design = as.character(design)) |>
+  select(Inquiry, Model = design, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(Coverage, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+The coverage and bias findings above are what the ex post models teach. The models themselves, and the check that they reproduce each arm's observed distribution, are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each respondent's minimum wage support under the first wording (control) against their support under proposal 3 (N), the wording the data favor, for each ex post model (400 respondents; points are jittered because support is 0 or 1). The dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** Support is binary, so every model draws 0 or 1 (an ordered logit or a probability forest for the copulas, and the constant model and the ex ante shifts rounded onto 0 and 1, balanced so each wording's mean lands on the hypothesis). The arms are fit separately, with the arrival batch as the only covariate, so a wording's fit is its own rate plus a time trend. Adaptive assignment makes the arms unequal in how many respondents they observed and in when, which matters in two places. The weights are the inverse assignment probabilities, so the constant model reproduces the published weighted means rather than the raw arm means (raw means are biased by the adaptive design). A wording observed mostly in late batches has a time trend that is extrapolated to the early batches; the forest does this poorly for right-to-work proposal 4 (BM), as the fidelity check below shows.
+
+The table counts potential outcomes that are not 0 or 1 in every model.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each arm's observed distribution, with one exception. For each ex post model, the imputed support of the respondents outside a wording is compared with the wording's observed support (`output/fidelity_check.csv`, unweighted). Among the 16 wordings with at least 25 observed respondents, the standard deviation ratios run from 0.87 to 1.09 and the shares at 0 and 1 differ from the observed shares by at most 0.12, except at the two high-support right-to-work wordings. Proposals 4 (BM) and 4 (CA) have ratios of 0.88 and 0.78 under the copula, 0.49 and 0.69 under the forest (imputed means of 0.98 and 0.95 against observed means of 0.92 and 0.88), and 0.79 for proposal 4 (CA) under the constant model. Adaptive sampling makes the units outside an arm a selected, not a random, sample of the arm's population (the bandit stopped sending respondents to a wording after bad early draws), so some discrepancy is expected; the forest results for those two wordings are the least reliable on the page.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "Y_mw_Z_mw_p1_Y", treated = "Y_mw_Z_mw_p3_N", axis_label = "Support, minimum wage", jitter = 0.08, ncol = 4)
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+A follow-up that uses a bandit to find the best wording needs to know what the adaptivity buys and costs for the wording means and for the best wording's mean. The variations hold four models fixed: ex ante best-wording advantages of 0.05 and 0.1 (a clear and a moderate leader), the constant model at the observed weighted means (the paper's own simulations treat them as the truth), and the copula at rho = 0 (an ex post model whose wordings differ continuously). Plain arm means assume assignment probabilities that do not depend on outcomes, so under any model with a better wording the adaptive design makes them fail; the weighted means rely only on the recorded probabilities. Both are compared with a static design that has the same N and batches and assigns every batch uniformly (the paper's own comparison, in its supplement).
+
+The variations change one thing at a time from the design as run (1,000 respondents, 10 batches, Thompson sampling): the sample size (500, 1,000, and 2,000), the allocation rule (adaptive or static), the estimator (weighted or plain means), and the number of batches (2, 5, 10, and 20 at N = 1,000, adaptive). The realized respondents are a finite population, so each variation (the baseline included) resamples respondents from the completed schedule with replacement and splits them into equal batches (exactly 100 at N = 1,000; the realized batches are 99 to 101). A static design's weights are constant, so its weighted and plain means are the same estimator and appear once. Untested: the probability that the bandit picks the best wording (the paper's headline measure), the control-augmented variant of Study 2, the paper's randomization-inference F tests, and priors other than Beta(1, 1).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+#| fig-cap: "SD of the estimates of the best wording's mean and of the average wording's mean, by number of respondents (log scale), under four models."
+variations <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  mutate(
+    method = case_when(!adaptive ~ "Static", method == "IPW" ~ "Adaptive, weighted", .default = "Adaptive, plain"),
+    topic = if_else(str_detect(inquiry, "mw"), "minimum wage", "right-to-work"),
+    quantity = if_else(str_starts(inquiry, "best"), "best wording", "wording means")
+  )
+gg_df <-
+  variations |>
+  filter(batches == 10) |>
+  summarize(sd_estimate = mean(sd_estimate), bias = mean(bias), coverage = mean(coverage), .by = c(model, n, method, topic, quantity)) |>
+  mutate(panel = str_c(quantity, ", ", topic))
+variations_plot(gg_df, y = "sd_estimate", y_label = "SD of estimates", cols = "panel", rows = "model", x_label = "Respondents", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+#| fig-cap: "Bias of the estimates, by number of respondents (log scale), under four models."
+variations_plot(gg_df, y = "bias", y_label = "Bias", cols = "panel", rows = "model", x_label = "Respondents", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+#| fig-cap: "SD of the best wording's mean and the average wording's mean, adaptive and weighted, by number of batches at N = 1,000 (log scale)."
+gg_batches <-
+  variations |>
+  filter(adaptive, n == 1000, method == "Adaptive, weighted") |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(model, batches, method, topic, quantity)) |>
+  mutate(panel = str_c(quantity, ", ", topic), n = batches)
+variations_plot(gg_batches, y = "sd_estimate", y_label = "SD of estimates", cols = "panel", rows = "model", x_label = "Batches", base_size = 10)
+```
+
+The adaptive design costs precision for every inquiry at these sample sizes, and a clear leader is the only condition under which it pays. At N = 1,000 the standard deviation of the average wording's weighted mean is 0.11 to 0.15 under Thompson sampling against 0.04 under static assignment, and its coverage is 0.83 to 0.88 against 0.95 to 0.96. The weighted means are biased by -0.01 to -0.03 on average. The plain means have a smaller standard deviation (0.08) but a larger bias (-0.03 to -0.04), and they cover at 0.96 to 0.97 because their standard errors are wide, not because they are centered. For the best wording's mean the weighted estimator is almost unbiased (the largest bias is 0.026 at N = 500), and its coverage is 0.90 to 0.99, but it is less precise than static assignment at 500 and 1,000 respondents in every model: for the minimum wage the standard deviation is 0.074 against 0.033 under the constant model, and 0.045 against 0.033 under a 0.05 advantage. A clear leader reverses the order only at 2,000 respondents (a 0.1 advantage: 0.010 against 0.020 for the minimum wage, and 0.019 against 0.026 for right-to-work). Fewer batches help. Under the constant model the best minimum wage wording's standard deviation rises from 0.046 at 2 batches to 0.094 at 20, and under the copula from 0.054 to 0.093. With a 0.1 leader the minimum wage standard deviation is 0.021 at 2 and 5 batches, against 0.028 for static assignment at the same N, but 0.047 at 10 batches (the 10 and 20 batch values are noisy because the weights depend on a few early draws). The average wording's standard deviation rises with the batches under every model, from 0.06 to 0.08 at 2 batches to 0.14 to 0.22 at 20 under the constant model and the copula, because more updates starve more wordings.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(!(!adaptive & method == "Plain")) |>
+  mutate(Design = if_else(adaptive, "Adaptive", "Static")) |>
+  arrange(inquiry, model, method, n, batches, adaptive) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, Batches = batches, Design, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Coverage = coverage, `Undefined SE` = share_undefined) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Coverage, `Undefined SE`), decimals = 3) |>
+  fmt_integer(c(Respondents, Batches)) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The bandit experiment says what adaptive assignment costs a future study in precision, and the cost depends on the estimand. The estimand here is a mean, so the minimum detectable effect is the smallest departure of a mean from a hypothesized value that the design detects with power 0.8, in percentage points of support. Under the constant model, with 1,000 respondents in 10 batches, the best wording's mean has a minimum detectable effect of `r mde_range("Best wording's mean", 1000, TRUE)` points under Thompson sampling, against `r mde_range("Best wording's mean", 1000, FALSE)` under static assignment of the same size. A single wording's mean is far less precise, `r mde_range("A wording's mean", 1000, TRUE)` points against `r mde_range("A wording's mean", 1000, FALSE)`, because the bandit starves the wordings it abandons. At 2,000 respondents the best wording's mean reaches `r mde_range("Best wording's mean", 2000, TRUE)` points under the bandit and `r mde_range("Best wording's mean", 2000, FALSE)` under static assignment.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest departure of a mean from a hypothesized value detected with power 0.8, in percentage points of support, by number of respondents (log scale), under Thompson sampling in 10 batches and the constant model. One line per inquiry: the best wording's mean in each topic (each coincides with the mean of the same wording, whose line is darkened where they overlap) and the 18 wording means. The dotted line marks the design as run."
+gg_df <- filter(mde, adaptive)
+mde_plot(gg_df, as_run = 1000, y_label = "Minimum detectable effect (points)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), for the inverse-probability-weighted means under the constant model, which reproduces the paper's own weighted means. The models do not agree on the standard deviation of the best wording's mean: for the minimum wage at 1,000 respondents it runs from `r sprintf("%.0f", 2.8 * 100 * best_by_model[1])` to `r sprintf("%.0f", 2.8 * 100 * best_by_model[2])` points across the four, so the numbers above move with the model. The simulated power agrees where a wording's mean sits near its minimum detectable effect: `r check$wording` at `r scales::label_comma()(check$n)` respondents has a mean of `r sprintf("%.0f", 100 * check$mean_estimand)` points against a minimum detectable effect of `r sprintf("%.0f", check$mde)`, and a simulated power against zero of `r sprintf("%.2f", check$power)`.
+
+A future study that wants each wording's mean estimated, or wants the best wording's mean to a tolerance of a few points at about 1,000 respondents, should use static assignment, because the weighted means' standard errors are too small for the starved wordings and their standard deviation is 3 to 4 times larger. A bandit earns its place when the goal is to identify one clearly better wording among many and the study reports only the best wording's mean, with either 2,000 or more respondents or a small number of batches (2 to 5) at 1,000. The first recommendation holds under every model; the second depends on the 0.1 ex ante model, in which the leader is far enough ahead for the bandit to concentrate quickly. How often the bandit picks the right wording, the paper's advantage claim, is not diagnosed here.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The Study 1 data are read from the maintained replication repository (`offer-westort_coppock_green_2021/original/study_1_clean.rds`, the deposit's file, which the maintained scripts also read). The inventory row (1,000 respondents, 10 and 8 wordings, 10 batches of 100, inverse-probability-weighted HC2 means) is correct except that the realized batches are 99 to 101. Not declared: the randomization-inference F tests, the posterior-probability figure, and the probability of selecting the best wording.
+
+
+## Study 2
+
+```{r}
+study2 <- "offer-westort_coppock_green_2021_study_2"
+s2_out <- file.path("studies", study2, "output")
+s2_real <- read_csv(file.path(s2_out, "real_data_check.csv"), show_col_types = FALSE)
+s2_arms <- read_csv(file.path(s2_out, "arm_check.csv"), show_col_types = FALSE)
+s2_prob <- read_csv(file.path(s2_out, "probability_check.csv"), show_col_types = FALSE)
+s2_trials <- read_csv(file.path(s2_out, "batch_trials.csv"), show_col_types = FALSE)
+s2_diag <-
+  read_csv(file.path(s2_out, "diagnosands.csv"), show_col_types = FALSE) |>
+  left_join(rename(read_csv(file.path(s2_out, "models.csv"), show_col_types = FALSE), model_arm = arm), by = "design") |>
+  mutate(
+    party = if_else(str_detect(inquiry, "democrat"), "Democrats", "Republicans"),
+    arm = str_extract(inquiry, "[a-z]+$"),
+    method = if_else(str_detect(estimator, "adjusted"), "IPW adjusted", "IPW")
+  )
+s2_sims <- unique(s2_diag$n_sims)
+s2_n_party <- s2_arms |> summarize(n = sum(n), .by = pid) |> deframe()
+s2_batch_range <- s2_arms |> summarize(n = sum(n), .by = c(pid, batch)) |> summarize(lo = min(n), hi = max(n))
+s2_first <- s2_arms |> filter(batch == 1) |> summarize(lo = min(n), hi = max(n))
+```
+
+### Declaration
+
+```{r}
+design_source(study2)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`, and re-runs the control-augmented sampler on it. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** An MTurk survey of `r scales::label_comma()(sum(s2_n_party))` self-identified Democrats (`r scales::label_comma()(s2_n_party[["democrat"]])`) and Republicans (`r scales::label_comma()(s2_n_party[["republican"]])`) who arrive in 10 batches (`r s2_batch_range$lo` to `r s2_batch_range$hi` respondents per party and batch). Each respondent is shown one of five encouragements to answer accurately (lottery, accuracy, google, direction, extra time) or none (control), and then answers three economic questions (the deficit, unemployment, and net foreign investment), each scored 0 or 1 for the accurate answer. An unanswered question is coded 0, in the deposit and in every published estimate, so the model keeps it. Each model fills in every respondent's three outcomes under all six conditions, separately within party, given the seven pre-treatment covariates the adjusted estimator uses (how closely the respondent follows politics, race, education, sex, age, party identification, and ideology). The three outcomes of a unit are imputed one at a time, so they are independent given the covariates; the observed outcomes are correlated, and `output/sum_check.csv` shows the effect on the sum the bandit rewards (the imputed standard deviations are 0.77 to 1.18 times the observed ones). The weights are the deposit's inverse assignment probabilities, so the constant model reproduces the published weighted arm means. The ex ante family raises every outcome by a hypothesized effect for all five encouragements (a tie among them) or for the lottery alone (a clear leader, the encouragement the data favor in both parties).
+- **Inquiry.** Each encouragement's average effect against the control, by party, on the mean of the three outcomes: ten inquiries. The paper's regression stacks the three outcomes, one row per respondent and outcome, so its coefficient is an effect on the average of the three. Effects on each outcome separately are not declared.
+- **Data strategy.** A control-augmented Thompson sampler, run separately within party, as the survey ran it. The first batch assigns the six conditions with equal probabilities (`r s2_first$lo` to `r s2_first$hi` respondents per condition and party). Each later batch computes the posterior probability that each condition is best, from a Beta(1, 1) prior on its per-question success rate and the cumulative successes (the three outcomes summed) and trials (three per respondent) of all earlier batches, with the deposit's `bandit::best_binomial_bandit()`. The control then receives the uniform 1/6 plus a top-up toward the best condition's cumulative trials, of at most 0.9 of the batch, and the five encouragements share the rest in proportion to their posterior probabilities (the deposit's `ca_sampling_probs()`). Each batch's respondents are drawn with randomizr's `simple_ra()`, and each batch's outcomes are revealed to the sampler before the next batch is drawn. The deposit does not record the batch size the top-up divides by. Each recorded control probability above 1/6 fixes it, and the median over a party's batches is `r s2_trials$batch_trials[s2_trials$pid == "democrat"] |> round()` trials for Democrats and `r s2_trials$batch_trials[s2_trials$pid == "republican"] |> round()` for Republicans (about three trials per respondent times a batch of 144 and 128), which the design uses. Replaying the sampler on the observed outcomes gives the deposit's recorded probabilities to within `r sprintf("%.3f", max(abs(s2_prob$difference[s2_prob$pid == "democrat"])))` for Democrats and `r sprintf("%.3f", max(abs(s2_prob$difference[s2_prob$pid == "republican"])))` for Republicans at most, so the real-data check uses the recorded ones. The parties are assigned independently, and the Independents (568) were assigned by their own sampler. The Thompson step is the one custom handler in the design, and every random draw in it is a randomizr call.
+- **Answer strategy.** The published estimator, by party: the three outcomes stacked, regressed on the condition with weights equal to 1 over the realized assignment probability, with CR2 standard errors clustered on the respondent (`lm_robust`), with and without the seven covariates. The Independents' estimates (the appendix), the paper's randomization-inference F tests, and its batched OLS test are not declared.
+
+#### The real data
+
+On the real data the declared estimators return all 20 published estimates and standard errors (Figure 6; four fits, five encouragements each). The degrees of freedom are the CR2 Satterthwaite ones and fall to between 4 and 12 for the encouragements that drew few respondents.
+
+```{r}
+s2_real |>
+  mutate(
+    inquiry = inquiry |> str_remove("^ate_") |> str_replace("_", ", ") |> str_to_sentence(),
+    reproduces = if_else(reproduces, "yes", "no")
+  ) |>
+  select(Estimator = estimator, Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, `CR2 df` = declared_df, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(`Published estimate`, `Declared estimate`, `Published SE`, `Declared SE`), decimals = 3) |>
+  fmt_number(`CR2 df`, decimals = 1) |>
+  tab_options(table.font.size = "small")
+```
+
+The adaptive allocation concentrated each party's sample. Republicans received the lottery `r s2_arms |> filter(pid == "republican", arm == "lottery") |> pull(n) |> sum()` times and the control `r s2_arms |> filter(pid == "republican", arm == "control") |> pull(n) |> sum()` times out of `r s2_n_party[["republican"]]`, and the other four encouragements 35 to 81 times each. Democrats were spread more evenly, from 40 respondents for extra time to 339 for the lottery.
+
+```{r}
+s2_arms |>
+  summarize(n = sum(n), .by = c(pid, arm)) |>
+  pivot_wider(names_from = pid, values_from = n) |>
+  mutate(arm = factor(arm, levels = c("control", "lottery", "accuracy", "google", "direction", "extratime"))) |>
+  arrange(arm) |>
+  select(Condition = arm, Democrats = democrat, Republicans = republican) |>
+  gt() |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+```{r}
+s2_recheck <- read_csv(file.path(s2_out, "coverage_recheck.csv"), show_col_types = FALSE)
+s2_null <- s2_diag |> filter(design == "Sharp null")
+s2_low <- s2_diag |> filter(coverage < 0.93)
+s2_ipw <- s2_diag |> filter(method == "IPW")
+s2_gain <-
+  s2_diag |>
+  select(design, inquiry, method, sd_estimate) |>
+  pivot_wider(names_from = method, values_from = sd_estimate) |>
+  mutate(ratio = `IPW adjusted` / IPW)
+s2_row <- function(model, inquiry, method = "IPW") filter(s2_diag, design == model, .data$inquiry == .env$inquiry, .data$method == .env$method)
+```
+
+Every number below is a diagnosand of the declared design under a model of the potential outcomes, from `r s2_sims` simulated adaptive runs per model (the control-augmented sampler re-run on each completed schedule). Under the sharp null the estimators' rejection rates are `r sprintf("%.3f", min(s2_null$power))` to `r sprintf("%.3f", max(s2_null$power))` and their coverage `r sprintf("%.3f", min(s2_null$coverage))` to `r sprintf("%.3f", max(s2_null$coverage))`, so size holds, and bias is at most `r sprintf("%.3f", max(abs(s2_null$bias)))`. Across the other models the average coverage of the two parties' inverse-probability-weighted estimates is `r sprintf("%.3f", mean(s2_ipw$coverage[s2_ipw$design != "Sharp null"]))`. The lottery effects, the encouragement the bandit favored in both parties, are unbiased (the largest bias is `r sprintf("%.3f", max(abs(s2_ipw$bias[s2_ipw$arm == "lottery"])))`) and cover at `r sprintf("%.3f", min(s2_ipw$coverage[s2_ipw$arm == "lottery"]))` or above.
+
+The encouragements the bandit abandons are a different matter. Under the lottery-only ex ante model with a 0.1 effect, the Democrats' bandit pours the sample into the lottery, and the weighted effects of the other four encouragements are biased downward by 0.03 and cover at `r sprintf("%.3f", min(s2_low$coverage))` to `r sprintf("%.3f", max(s2_low$coverage))` in `r s2_sims` simulations (four of the `r nrow(s2_low)` cells below 0.93; the fifth is the Democrats' extra time effect under the copula at rho = 1; all five are Democrats' effects of encouragements the sampler starved, as with the abandoned wordings of Study 1). Rerun with 2,000 simulations (`output/coverage_recheck.csv`), the same cells cover at `r sprintf("%.3f", min(s2_recheck$coverage_2000[s2_recheck$coverage_500 < 0.93]))` to `r sprintf("%.3f", max(s2_recheck$coverage_2000[s2_recheck$coverage_500 < 0.93]))`, still short of 0.95, so the shortfall is real and small. The published estimator is left as run. Every other cell, under every other model, covers at 0.93 or above.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Coverage of the nominal 95 percent interval for each encouragement's inverse-probability-weighted effect, by party and model. Encouragements are ordered by their realized share of the party's respondents (most to fewest); the dotted line marks 0.95."
+s2_models_shown <- c("Sharp null", "Constant, observed DIM", "Copula OLS, rho = 0", "Ex ante, lottery arm, effect = 0.1, slope = 0")
+s2_counts <- s2_arms |> summarize(n = sum(n), .by = c(pid, arm)) |> mutate(party = if_else(pid == "democrat", "Democrats", "Republicans"))
+gg_df <-
+  s2_ipw |>
+  filter(design %in% s2_models_shown, arm != "control") |>
+  left_join(select(s2_counts, party, arm, n), by = c("party", "arm")) |>
+  mutate(arm = fct_reorder(arm, -n), .by = party, design = factor(design, levels = s2_models_shown))
+ggplot(gg_df, aes(arm, coverage, group = design)) +
+  geom_hline(yintercept = 0.95, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.5, color = "#0072B2") +
+  geom_point(size = 1.8, color = "#0072B2") +
+  facet_wrap(~ party + design, ncol = 4, scales = "free_x", labeller = label_wrap_gen(24)) +
+  scale_y_continuous(limits = c(0.85, 1), breaks = c(0.9, 0.95)) +
+  labs(x = NULL, y = "Coverage") +
+  theme_minimal(base_size = 10) +
+  theme(panel.grid.minor = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 7))
+```
+
+What the design can detect is the lottery effect, and how much depends on whether the lottery leads. Under the lottery-only ex ante models, a 0.05 effect (between the paper's two weighted lottery estimates) is detected with power `r sprintf("%.3f", s2_row("Ex ante, lottery arm, effect = 0.05, slope = 0", "ate_democrat_lottery")$power)` among Democrats and `r sprintf("%.3f", s2_row("Ex ante, lottery arm, effect = 0.05, slope = 0", "ate_republican_lottery")$power)` among Republicans, and a 0.1 effect with power 1. When all five encouragements share the effect, the bandit has no leader to find and the lottery's power at 0.05 is `r sprintf("%.3f", s2_row("Ex ante, effect = 0.05, slope = 0", "ate_democrat_lottery")$power)` and `r sprintf("%.3f", s2_row("Ex ante, effect = 0.05, slope = 0", "ate_republican_lottery")$power)`. At the paper's own weighted differences (the constant model: `r sprintf("%.3f", s2_row("Constant, observed DIM", "ate_democrat_lottery")$mean_estimand)` for Democrats and `r sprintf("%.3f", s2_row("Constant, observed DIM", "ate_republican_lottery")$mean_estimand)` for Republicans) power is `r sprintf("%.3f", s2_row("Constant, observed DIM", "ate_democrat_lottery")$power)` and `r sprintf("%.3f", s2_row("Constant, observed DIM", "ate_republican_lottery")$power)`. The other encouragements are harder: under the constant model their power ranges from `r sprintf("%.3f", min(s2_diag$power[s2_diag$design == "Constant, observed DIM" & s2_diag$method == "IPW" & s2_diag$arm != "lottery"]))` to `r sprintf("%.3f", max(s2_diag$power[s2_diag$design == "Constant, observed DIM" & s2_diag$method == "IPW" & s2_diag$arm != "lottery"]))`, because the sampler gave most of them few respondents (the standard deviation of their estimates is 0.038 to 0.111). Adjusting for the seven covariates changes the standard deviation of the estimates by a median of `r sprintf("%.0f", 100 * (1 - median(s2_gain$ratio, na.rm = TRUE)))` percent (range `r sprintf("%.0f", 100 * (1 - max(s2_gain$ratio, na.rm = TRUE)))` to `r sprintf("%.0f", 100 * (1 - min(s2_gain$ratio, na.rm = TRUE)))` percent), which is within a few points of the 10 percent line, so blocking on them is untested below.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "Power to detect the lottery effect by ex ante effect, by party, for the inverse-probability-weighted estimator. The dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s2_ipw |>
+  filter(family == "Ex ante", arm == "lottery") |>
+  mutate(effect_model = if_else(is.na(model_arm), "All five encouragements", "Lottery only"))
+gg_df <- bind_rows(gg_df, gg_df |> filter(effect == 0) |> mutate(effect_model = "Lottery only"))
+ggplot(gg_df, aes(effect, power, color = effect_model)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 2) +
+  scale_color_manual(values = method_colors) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  facet_wrap(~party) +
+  labs(x = "Ex ante average effect", y = "Power", color = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(), legend.position = "bottom")
+```
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, separately within party. The figure plots each Democrat's deficit answer under the control against the same respondent's answer under the lottery for each ex post model (400 respondents of the 2,657; points are jittered because the outcome is 0 or 1). The dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** Each outcome is binary, so every model draws 0 or 1 (an ordered logit or a probability forest for the copulas, and the constant model and the ex ante shifts rounded onto 0 and 1, balanced so each average effect lands on its hypothesis). The three outcomes are imputed one at a time. The arms are fit separately within party on the seven covariates, so an arm the sampler starved (35 Republicans for google) is fit on few respondents and the covariate fit there is noisy. The weights are the inverse assignment probabilities, so the constant model reproduces the published weighted effects rather than the raw arm differences.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study2, control = "Y_deficit_Z_control", treated = "Y_deficit_Z_lottery", axis_label = "Deficit answer", jitter = 0.08, ncol = 4)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5.5
+#| fig-cap: "Bars span the middle 95 percent of the simulated estimates of the lottery's effect, dots mark their mean, and black ticks mark the estimand, under each ex post model, for the inverse-probability-weighted estimator with and without covariates."
+ex_post_plot(study2, inquiries = c("ate_democrat_lottery", "ate_republican_lottery"))
+```
+
+The table counts potential outcomes that are not 0 or 1 in every model.
+
+```{r}
+read_csv(file.path(s2_out, "support_check.csv"), show_col_types = FALSE) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+s2_fid <- read_csv(file.path(s2_out, "fidelity_check.csv"), show_col_types = FALSE)
+s2_sum <- read_csv(file.path(s2_out, "sum_check.csv"), show_col_types = FALSE)
+```
+
+The models also reproduce each arm's observed distribution. For each ex post model, the imputed outcomes of the respondents outside an arm are compared with the arm's observed outcomes, within party (`output/fidelity_check.csv`, unweighted); the standard deviation ratios run from `r sprintf("%.2f", min(s2_fid$sd_ratio))` to `r sprintf("%.2f", max(s2_fid$sd_ratio))`. The means differ, as they should: adaptive sampling sends respondents to an arm selected on early outcomes, so the units outside an arm are not a random sample of the arm's population. The bandit rewards the sum of the three outcomes, which the models impute one outcome at a time. The imputed standard deviation of the sum is `r sprintf("%.2f", min(s2_sum$sd_ratio))` to `r sprintf("%.2f", max(s2_sum$sd_ratio))` times the observed one by arm and party (`output/sum_check.csv`), so the models do not understate the spread of what the sampler sees.
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study2)
+```
+
+</details>
+
+### Redesign
+
+```{r}
+s2_v <-
+  read_csv(file.path(s2_out, "variations.csv"), show_col_types = FALSE) |>
+  mutate(
+    design = case_when(!adaptive ~ "Static", method == "IPW" ~ "Adaptive, weighted", .default = "Adaptive, plain"),
+    arm = str_extract(inquiry, "[a-z]+$")
+  )
+s2_lottery <- s2_v |> filter(arm == "lottery", design != "Adaptive, plain" | adaptive) |> filter(!(design == "Static" & method == "Plain"))
+# The first simulated size at which power is strictly above 0.8, by model, party, and design
+s2_first_size <-
+  s2_lottery |>
+  filter(power > 0.8) |>
+  slice_min(n, by = c(model, party, design)) |>
+  select(model, party, design, n, power)
+s2_size <- function(prefix, party, design) {
+  row <- filter(s2_first_size, str_starts(.data$model, .env$prefix), .data$party == .env$party, .data$design == .env$design)
+  if (nrow(row) == 0) str_c("no simulated size up to ", scales::label_comma()(max(s2_v$n))) else
+    str_c(scales::label_comma()(row$n), " (power ", sprintf("%.3f", row$power), ")")
+}
+s2_at <- function(prefix, party, design, size, what = "power") {
+  row <- filter(s2_v, str_starts(.data$model, .env$prefix), .data$party == .env$party, .data$design == .env$design, n == .env$size, arm == "lottery", !(design == "Static" & method == "Plain"))
+  sprintf("%.3f", row[[what]])
+}
+```
+
+A follow-up that wants to find the best encouragement, or to measure the lottery's effect, needs to know what the control-augmented bandit buys over assigning every batch uniformly to the same six arms. The variations hold four models fixed: lottery-only ex ante effects of 0.05 and 0.1 (a clear leader), the constant model at the paper's observed weighted differences (the lottery leads by `r sprintf("%.3f", s2_row("Constant, observed DIM", "ate_democrat_lottery")$mean_estimand)` among Democrats and `r sprintf("%.3f", s2_row("Constant, observed DIM", "ate_republican_lottery")$mean_estimand)` among Republicans, with accuracy close behind among Democrats), and the copula at rho = 0 (an ex post model whose effects vary across respondents). Each is diagnosed at four sample sizes (1,328, 2,657, 5,314, and 10,628 respondents, split between the parties in their realized proportions) under the as-run control-augmented sampler in 10 batches and under a static design with the same N and batches. For the adaptive design both the published weighted estimator and a plain unweighted regression are shown. The realized respondents are a finite population, so each variation (the baseline included) resamples respondents from the completed schedule with replacement, within party, and splits each party's respondents into 10 batches of equal size (the realized batches are 108 to 187 respondents); the top-up's batch size is taken as three trials times the party's average batch. A static design's weights are constant, so its weighted and plain estimators coincide and appear once. Untested: the number of batches, the first batch's size, the sampler's priors, blocking on the covariates (adjustment gains a median of `r sprintf("%.0f", 100 * (1 - median(s2_gain$ratio, na.rm = TRUE)))` percent of the standard deviation, within a few points of the line below which blocking is skipped), and the as-run batch sizes and top-up constants.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+#| fig-cap: "Power to detect the lottery's effect, by number of respondents (log scale), by party and model. The dotted lines mark 0.05 and 0.8."
+gg_df <- s2_lottery |> mutate(method = design, panel = party, model = str_replace(model, "Ex ante, lottery arm, ", "Lottery only, "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "panel", rows = "model", x_label = "Respondents", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+#| fig-cap: "Bias of the estimates of the lottery's effect, by number of respondents (log scale), by party and model."
+variations_plot(gg_df, y = "bias", y_label = "Bias", cols = "panel", rows = "model", x_label = "Respondents", base_size = 10)
+```
+
+The bandit helps for the encouragement it favors. At 2,657 respondents the weighted lottery effect among Republicans has a standard deviation of `r s2_at("Ex ante, lottery arm, effect = 0.05", "Republicans", "Adaptive, weighted", 2657, "sd_estimate")` against `r s2_at("Ex ante, lottery arm, effect = 0.05", "Republicans", "Static", 2657, "sd_estimate")` under static assignment when the lottery leads by 0.05, and power `r s2_at("Ex ante, lottery arm, effect = 0.05", "Republicans", "Adaptive, weighted", 2657)` against `r s2_at("Ex ante, lottery arm, effect = 0.05", "Republicans", "Static", 2657)`. The advantage is smaller or reversed when other encouragements compete for the sample. Under the constant model, in which accuracy is nearly as good as the lottery among Democrats, the adaptive and static designs have standard deviations of `r s2_at("Constant", "Democrats", "Adaptive, weighted", 2657, "sd_estimate")` and `r s2_at("Constant", "Democrats", "Static", 2657, "sd_estimate")` at 2,657 respondents, and power `r s2_at("Constant", "Democrats", "Adaptive, weighted", 2657)` and `r s2_at("Constant", "Democrats", "Static", 2657)`. Under the copula at rho = 0 the adaptive design's Democrat standard deviation is `r s2_at("Copula", "Democrats", "Adaptive, weighted", 2657, "sd_estimate")` against `r s2_at("Copula", "Democrats", "Static", 2657, "sd_estimate")`. The weighted estimator is unbiased for the lottery in every cell (the largest absolute bias is `r sprintf("%.3f", max(abs(s2_lottery$bias[s2_lottery$design == "Adaptive, weighted"])))`), and its coverage runs from `r sprintf("%.3f", min(s2_lottery$coverage[s2_lottery$design == "Adaptive, weighted"]))` to `r sprintf("%.3f", max(s2_lottery$coverage[s2_lottery$design == "Adaptive, weighted"]))`. The plain regression is biased downward among Democrats by `r sprintf("%.3f", -min(s2_v$bias[s2_v$design == "Adaptive, plain" & s2_v$arm == "lottery" & s2_v$party == "Democrats" & s2_v$n == 2657]))` at most at 2,657 respondents, because the sampler's assignment probabilities depend on outcomes, and its power in the figure is mostly above the weighted estimator's for that reason (it is the power of a biased estimate, not a gain).
+
+<details><summary>All variations</summary>
+
+```{r}
+s2_v |>
+  filter(!(design == "Static" & method == "Plain")) |>
+  arrange(inquiry, model, design, n) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, Design = design, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage, `Missing` = share_missing) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, Missing), decimals = 3) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The first simulated size at which the weighted estimator's power for the lottery's effect passes 0.8 depends on the party, the model, and the allocation rule.
+
+```{r}
+s2_first_size |>
+  mutate(model = str_replace(model, "Ex ante, lottery arm, ", "Lottery only, ")) |>
+  mutate(cell = str_c(scales::label_comma()(n), " (", sprintf("%.3f", power), ")")) |>
+  select(model, party, design, cell) |>
+  complete(model, party, design, fill = list(cell = str_c("none up to ", scales::label_comma()(max(s2_v$n))))) |>
+  pivot_wider(names_from = design, values_from = cell) |>
+  select(Model = model, Party = party, `Adaptive, weighted`, Static) |>
+  gt() |>
+  tab_options(table.font.size = "small")
+```
+
+Respondents are the total across both parties, in their realized proportions, and the power is in parentheses. Under the lottery-only models with a 0.05 effect, the adaptive design reaches 0.8 at `r s2_size("Ex ante, lottery arm, effect = 0.05", "Republicans", "Adaptive, weighted")` respondents among Republicans against `r s2_size("Ex ante, lottery arm, effect = 0.05", "Republicans", "Static")` for the static design, and among Democrats at `r s2_size("Ex ante, lottery arm, effect = 0.05", "Democrats", "Adaptive, weighted")` against `r s2_size("Ex ante, lottery arm, effect = 0.05", "Democrats", "Static")`. At the paper's own effects (the constant model) the adaptive design needs `r s2_size("Constant", "Democrats", "Adaptive, weighted")` among Democrats and `r s2_size("Constant", "Republicans", "Adaptive, weighted")` among Republicans, and the static design `r s2_size("Constant", "Democrats", "Static")` and `r s2_size("Constant", "Republicans", "Static")`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect of the lottery detected with power 0.8, in percentage points of the mean outcome, by number of respondents (log scale), under the constant model, for the weighted estimator under the control-augmented sampler and under static assignment. The dotted line marks the design as run."
+gg_df <-
+  s2_lottery |>
+  filter(model == "Constant, observed DIM", design != "Adaptive, plain") |>
+  mutate(estimand = str_c(party, ", ", str_to_lower(design)), mde = 2.8 * 100 * sd_estimate)
+mde_plot(gg_df, as_run = 2657, y_label = "Minimum detectable effect (points)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05). At the as-run size of 2,657 respondents it is `r sprintf("%.0f", 280 * as.numeric(s2_at("Constant", "Democrats", "Adaptive, weighted", 2657, "sd_estimate")))` points among Democrats and `r sprintf("%.0f", 280 * as.numeric(s2_at("Constant", "Republicans", "Adaptive, weighted", 2657, "sd_estimate")))` among Republicans under the control-augmented sampler, against `r sprintf("%.0f", 280 * as.numeric(s2_at("Constant", "Democrats", "Static", 2657, "sd_estimate")))` and `r sprintf("%.0f", 280 * as.numeric(s2_at("Constant", "Republicans", "Static", 2657, "sd_estimate")))` under static assignment, so the paper's weighted lottery effects (`r sprintf("%.1f", 100 * s2_row("Constant, observed DIM", "ate_democrat_lottery")$mean_estimand)` and `r sprintf("%.1f", 100 * s2_row("Constant, observed DIM", "ate_republican_lottery")$mean_estimand)` points) sit near or below the smallest effect the design detects.
+
+A future study that wants one encouragement's effect measured well should use the control-augmented bandit when one encouragement clearly leads in each party, which is where it reaches power 0.8 at about half the static design's sample (Republicans, 0.05 lottery advantage), and should use static assignment, or accept a larger sample, when several encouragements are close (the Democrats' accuracy and lottery), because the bandit then spreads the sample and the abandoned encouragements are biased and undercovered (0.924 to 0.930, Diagnosis). It should report the weighted estimator, since the plain regression is biased by the outcome-dependent assignment. The recommendation depends on the model: the sizes above hold under the lottery-only ex ante models and the constant model, and under the copula at rho = 0, which lets effects vary across respondents, the Democrats' lottery effect is not detected at 0.8 by either design up to 10,628 respondents.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study2, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study2, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study2, "schedules.R")
+```
+
+</details>
+
+<details><summary>`recheck.R`</summary>
+
+```{r}
+design_source(study2, "recheck.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study2, "variations.R")
+```
+
+</details>
+
+**Known issues.** The Study 2 data are read from the maintained replication repository (`offer-westort_coppock_green_2021/original/study_2_clean.rds`, the deposit's file). The inventory row's 3,225 respondents include the 568 Independents, who were assigned by their own sampler and are analysed only in the appendix; the declared sample is the 2,657 Democrats and Republicans. The deposit does not record the batch size the sampler's control top-up used; the design uses the value recovered from the recorded weights (Data strategy). Not declared: the Independents' estimates, effects on each outcome separately, the randomization-inference F tests, the batched OLS test, and the posterior-probability figure.
+
+## Study 3
+
+```{r}
+study3 <- "offer-westort_coppock_green_2021_study_3"
+s3_out <- file.path("studies", study3, "output")
+s3_real <- read_csv(file.path(s3_out, "real_data_check.csv"), show_col_types = FALSE)
+s3_est <- read_csv(file.path(s3_out, "real_data_estimator.csv"), show_col_types = FALSE)
+s3_seed <- read_csv(file.path(s3_out, "seeded_defect_check.csv"), show_col_types = FALSE)
+s3_prob <- read_csv(file.path(s3_out, "probability_check.csv"), show_col_types = FALSE)
+s3_arms <- read_csv(file.path(s3_out, "arm_check.csv"), show_col_types = FALSE)
+s3_par <- read_csv(file.path(s3_out, "model_parameters.csv"), show_col_types = FALSE)
+s3_fid <- read_csv(file.path(s3_out, "fidelity_check.csv"), show_col_types = FALSE)
+s3_models <- read_csv(file.path(s3_out, "models.csv"), show_col_types = FALSE)
+s3_diag <-
+  read_csv(file.path(s3_out, "diagnosands.csv"), show_col_types = FALSE) |>
+  mutate(
+    arm = if_else(str_detect(estimator, "adaptive"), "adaptive", "static"),
+    method = if_else(str_starts(estimator, "Probit"), "Probit", "Linear probability")
+  )
+s3_sims <- unique(s3_diag$n_sims)
+s3_rows <- s3_arms |> summarize(rows = sum(rows), respondents = sum(respondents), .by = arm)
+s3_batch <- s3_arms |> filter(arm == "adaptive") |> summarize(rows_lo = min(rows), rows_hi = max(rows), resp_lo = min(respondents), resp_hi = max(respondents))
+s3_top_adaptive <- s3_real |> filter(arm == "adaptive", batch == 10)
+s3_top_static <- s3_real |> filter(arm == "static", batch == 10)
+s3_base <- s3_fid |> filter(design == "Sharp null", arm == "static") |> pull(observed_mean)
+# One diagnosand: the model's exact name, the arm, the term, and the column (Probit unless said)
+s3_get <- function(model, arm, term, col, method = "Probit") {
+  row <- filter(s3_diag, design == model, .data$arm == .env$arm, .data$term == .env$term, .data$method == .env$method)
+  stopifnot(nrow(row) == 1)
+  row[[col]]
+}
+s3_f <- function(x, digits = 3) sprintf(str_c("%.", digits, "f"), x)
+s3_pts <- function(x) sprintf("%.1f", 100 * x)
+m_null <- "Sharp null"
+m_a1 <- "Additive probit, rho = 1"
+m_a0 <- "Additive probit, rho = 0"
+m_dev <- "Additive probit with profile deviations, rho = 1"
+m_n0 <- "Ex ante, one best profile, effect = 0"
+m_n1 <- "Ex ante, one best profile, effect = 0.1"
+m_n2 <- "Ex ante, one best profile, effect = 0.2"
+m_half <- "Ex ante, additive at half the fitted effects"
+m_twice <- "Ex ante, additive at twice the fitted effects"
+```
+
+### Declaration
+
+```{r}
+design_source(study3)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`, and re-runs both arms' assignment on it. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** A campaign-finance conjoint with `r scales::label_comma()(s3_rows$respondents[s3_rows$arm == "adaptive"])` respondents in an adaptive arm and `r scales::label_comma()(s3_rows$respondents[s3_rows$arm == "static"])` different respondents in a parallel static arm, each seeing two profiles, so each arm has `r scales::label_comma()(s3_rows$rows[1])` task rows and the declaration has `r scales::label_comma()(sum(s3_rows$rows))`. A profile combines four attributes: personal contribution limits (4 levels), corporate limits (3), public funding (4), and disclosure (4), which gives 192 profiles. The outcome of a task is a binary answer to the profile (the deposit's `Y_binary`), and the data hold no covariate but the arrival batch. Each model fills in every task row's outcome under all 192 profiles with a latent threshold: the row's outcome under profile p is 1 when the profile's latent mean, plus a respondent effect shared by the respondent's two rows, plus a row-level error, is positive, so every profile's success probability is the normal CDF of its latent mean in every model. The respondent effect carries a latent correlation of `r s3_f(s3_par$rho_u)` between a respondent's two answers (the maximum likelihood estimate on the 1,958 pairs of the adaptive and static arms together). The row error is shared by all 192 profiles (rho = 1, a row keeps its rank) or drawn separately for each profile (rho = 0). The models differ in the latent means. The sharp null gives every profile the row's observed answer. The additive probit family uses the additive probit fitted to all `r scales::label_comma()(sum(s3_rows$rows))` rows (a profile's latent mean is the sum of four attribute-level effects), at rho = 1 and rho = 0, and with a deviation drawn for each profile, with standard deviation `r s3_f(s3_par$tau_used, 2)` on the latent scale (the data's own estimate of the deviations is `r s3_f(s3_par$tau_hat, 2)`, a Pearson statistic of `r sprintf("%.0f", s3_par$pearson)` on `r s3_par$df` degrees of freedom, so the family is a hypothesis about what the additive model leaves out and not a fit). The ex ante family has one best profile (`r s3_top_adaptive$top_published`, the additive fit's best, which the adaptive arm settled on) whose success probability is the static arm's base rate, `r s3_f(s3_base)`, plus an effect of 0, 0.05, 0.1, or 0.2 with every other profile at the base rate, or the additive fit with its effects scaled by one half or two.
+- **Inquiry.** The value of the best profile in each arm: the highest success probability, among the 192 profiles, in that arm's task rows under the model (`best_value_adaptive` and `best_value_static`). The two arms' units differ, so the two values differ a little within a model. The paper reports each profile's posterior probability of being best (Figures G9 and G10), which describes the posterior and not the population and is not an inquiry. The second inquiry, `chosen_is_best`, is 1 by construction: its estimators report whether the profile they chose is the best one (an oracle row, below), so one minus its mean is the share of runs that miss.
+- **Data strategy.** Both arms' task rows arrive in the deposit's 10 batches (`r s3_batch$rows_lo` to `r s3_batch$rows_hi` rows, `r s3_batch$resp_lo` to `r s3_batch$resp_hi` respondents, per arm and batch, the same in the two arms; a respondent's two rows are in one batch). The static arm draws every task's profile uniformly, 1/192 each, with randomizr's `simple_ra()`. The adaptive arm draws batch 1 uniformly, and each later batch draws every task's profile independently from the posterior probability that each profile is best under an additive probit on the four attributes (flat prior, `MCMCpack::MCMCprobit`) refitted to all earlier batches of the arm, the probability being `bandit::prob_winner()` of the posterior draws of each profile's latent mean. Each batch's outcomes are revealed to the sampler before the next batch is drawn. The survey's refits used 100,000 posterior draws; the simulation uses 2,000, which keeps a run near two seconds. The deposit records no assignment probability, so the realized profiles are compared with the maintained posterior probabilities of the earlier batches (below). The Thompson step is the one custom handler in the design, and every random draw in it is a randomizr, MCMCpack, or bandit call. A measurement step then reveals each row's outcome under its realized profile.
+- **Answer strategy.** The paper's estimator is the additive probit's posterior probability that each profile is best, fitted to a whole arm. Each estimator here summarizes it as the profile with the highest posterior probability of being best and that profile's posterior mean success probability with a 95 percent credible interval (`Probit, adaptive arm` and `Probit, static arm`). The alternative is an additive linear probability model, clustered on the respondent (`lm_robust`, CR2 standard errors), with the profile of highest predicted success and its prediction and 95 percent confidence interval (`Linear probability, adaptive arm` and `Linear probability, static arm`). Each estimator also returns two oracle rows that no analyst could compute, read from the completed schedule: the true success probability of the profile it chose (`oracle value`) and whether that profile is the best one (`oracle chosen is best`). No estimator returns a p-value, so power is not defined for this design: the estimators choose a profile and report its value, and the maintained reproduction publishes posterior probabilities for Study 3 and no test. The posterior-probability figures themselves and the paper's comparison of the arms are not declared as estimators.
+
+#### The real data
+
+The paper's only published Study 3 quantity is the posterior probability that each profile is best, after each batch, in each arm (the maintained `study_3_probabilities.csv`). The declared probit, refitted to batches 1 through b of each arm with 100,000 draws, reproduces all 192 probabilities in each of the 20 (arm, batch) fits to within `r format(max(s3_real$max_abs_difference), digits = 1)` (the Monte Carlo error at that many draws; the check's tolerance is 0.005), and names the same top profile in all 20. A seeded defect, reading the maintained profile index without the translation noted under Known issues, misses by `r s3_f(s3_seed$max_abs_difference[s3_seed$arm == "adaptive"])` in the adaptive arm and `r s3_f(s3_seed$max_abs_difference[s3_seed$arm == "static"])` in the static arm, so the check can fail.
+
+```{r}
+s3_real |>
+  mutate(reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Arm = arm, Batch = batch, `Top profile, published` = top_published, `Top profile, declared` = top_declared,
+    `Its probability, published` = top_prob_published, `Its probability, declared` = top_prob_declared,
+    `Largest difference, all 192` = max_abs_difference, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(`Its probability, published`, `Its probability, declared`), decimals = 3) |>
+  fmt_scientific(`Largest difference, all 192`, decimals = 1) |>
+  tab_options(table.font.size = "small")
+```
+
+On the observed batch-10 data, the declared estimator chooses profile `r s3_est$chosen[s3_est$arm == "adaptive"]` in the adaptive arm (posterior probability of being best `r s3_f(s3_est$prob_best[s3_est$arm == "adaptive"])`, the published `r s3_f(s3_top_adaptive$top_prob_published)`) with a posterior mean success probability of `r s3_f(s3_est$estimate[s3_est$arm == "adaptive"])` (SD `r s3_f(s3_est$std.error[s3_est$arm == "adaptive"])`, credible interval `r s3_f(s3_est$conf.low[s3_est$arm == "adaptive"])` to `r s3_f(s3_est$conf.high[s3_est$arm == "adaptive"])`), and profile `r s3_est$chosen[s3_est$arm == "static"]` in the static arm (probability `r s3_f(s3_est$prob_best[s3_est$arm == "static"])`, the published `r s3_f(s3_top_static$top_prob_published)`) with a posterior mean of `r s3_f(s3_est$estimate[s3_est$arm == "static"])` (SD `r s3_f(s3_est$std.error[s3_est$arm == "static"])`, interval `r s3_f(s3_est$conf.low[s3_est$arm == "static"])` to `r s3_f(s3_est$conf.high[s3_est$arm == "static"])`). The paper publishes no posterior mean, so these two are the declaration's summaries, not reproduced numbers.
+
+```{r}
+s3_adapt <- s3_prob |> filter(arm == "adaptive", batch >= 2)
+s3_static <- s3_prob |> filter(arm == "static") |> mutate(expected = 192 * (1 - (1 - 1 / 192)^rows))
+```
+
+The realized assignment is consistent with the recorded posteriors. For each adaptive batch after the first, the batch's realized profile counts are compared with the posterior probabilities after the earlier batches (profiles with fewer than 5 expected rows pooled): the Pearson chi-square has `r min(s3_adapt$df)` to `r max(s3_adapt$df)` degrees of freedom and an upper-tail probability of `r s3_f(min(s3_adapt$upper_tail))` (batch `r s3_adapt$batch[which.min(s3_adapt$upper_tail)]`, chi-square `r s3_f(s3_adapt$chi_square[which.min(s3_adapt$upper_tail)], 1)` on `r s3_adapt$df[which.min(s3_adapt$upper_tail)]` degrees of freedom) to `r s3_f(max(s3_adapt$upper_tail))`, and the other `r sum(s3_adapt$upper_tail >= 0.05)` of `r nrow(s3_adapt)` batches are at `r s3_f(sort(s3_adapt$upper_tail)[2])` or above, so one small tail among nine is the only departure. The static arm's expected count per profile is about 1, so the chi-square pools to one cell and says nothing; instead each static batch realized `r min(s3_static$distinct_profiles)` to `r max(s3_static$distinct_profiles)` distinct profiles, against `r sprintf("%.0f", min(s3_static$expected))` to `r sprintf("%.0f", max(s3_static$expected))` expected under uniform assignment.
+
+### Diagnosis
+
+```{r}
+s3_prb <- s3_diag |> filter(method == "Probit")
+s3_lpm <- s3_diag |> filter(method == "Linear probability") |> mutate(term = if_else(term == "predicted value", "posterior mean", term))
+s3_agree <-
+  inner_join(s3_prb, s3_lpm, by = c("design", "inquiry", "arm", "term"), suffix = c("_probit", "_lpm")) |>
+  filter(term == "posterior mean")
+s3_additive_bias <- c(m_a1, m_a0) |> map(\(m) c("adaptive", "static") |> map_dbl(\(a) s3_get(m, a, "posterior mean", "bias"))) |> unlist()
+s3_additive_cover <- c(m_a1, m_a0) |> map(\(m) c("adaptive", "static") |> map_dbl(\(a) s3_get(m, a, "posterior mean", "coverage"))) |> unlist()
+s3_gain <- function(model, arm) s3_get(model, arm, "oracle value", "bias")
+```
+
+Every number below is a diagnosand of the declared design under a model of the potential outcomes, from `r s3_sims` simulated runs per model (both arms' assignment re-run on each completed schedule). Power is empty throughout, for the reason given under Answer strategy: no estimator tests a hypothesis. What the diagnosands measure instead is the estimate's bias and coverage for the best profile's value (the posterior mean against `best_value`), the share of runs whose chosen profile is the best one (`oracle chosen is best`, the mean of the indicator), and the value of the chosen profile (`oracle value`, the true success probability a campaign gets by adopting it). The linear probability estimator behaves like the probit: its coverage differs from the probit's by at most `r s3_f(max(abs(s3_agree$coverage_probit - s3_agree$coverage_lpm)))` across the cells, so the text reports the probit.
+
+The sharp null is not a test of size here. Every profile has the same value under it, so the inquiry is the arm's mean and the estimators report the value of the profile the data rank first of 192, which selection alone pushes up: the adaptive arm's posterior mean is `r s3_f(s3_get(m_null, "adaptive", "posterior mean", "mean_estimate"))` against a truth of `r s3_f(s3_get(m_null, "adaptive", "posterior mean", "mean_estimand"))` (coverage `r s3_f(s3_get(m_null, "adaptive", "posterior mean", "coverage"))`), and the static arm's `r s3_f(s3_get(m_null, "static", "posterior mean", "mean_estimate"))` against `r s3_f(s3_get(m_null, "static", "posterior mean", "mean_estimand"))` (coverage `r s3_f(s3_get(m_null, "static", "posterior mean", "coverage"))`). The same winner's curse appears under the ex ante model with a zero effect (bias `r s3_f(s3_get(m_n0, "adaptive", "posterior mean", "bias"))` for the adaptive arm and `r s3_f(s3_get(m_n0, "static", "posterior mean", "bias"))` for the static arm). Whether the chosen profile is the best one is 1 in both, because every profile ties.
+
+Where the estimator's own model is true, the intervals work. Under the additive probit models the posterior mean's bias is at most `r s3_f(max(abs(s3_additive_bias)))` in absolute value (downward in the adaptive arm, upward in the static arm) and coverage runs from `r s3_f(min(s3_additive_cover))` to `r s3_f(max(s3_additive_cover))`. The adaptive arm's estimate is also tighter: at rho = 1 the standard deviation of the estimates is `r s3_f(s3_get(m_a1, "adaptive", "posterior mean", "sd_estimate"))` against `r s3_f(s3_get(m_a1, "static", "posterior mean", "sd_estimate"))` for the static arm. The estimators fail where the additive model is wrong. With profile deviations the adaptive arm's coverage is `r s3_f(s3_get(m_dev, "adaptive", "posterior mean", "coverage"))` (bias `r s3_f(s3_get(m_dev, "adaptive", "posterior mean", "bias"))`) and the static arm's `r s3_f(s3_get(m_dev, "static", "posterior mean", "coverage"))` (bias `r s3_f(s3_get(m_dev, "static", "posterior mean", "bias"))`), because the best profile sits well above what the four attribute effects predict. When a single profile is the best (the ex ante needle), an additive model has no way to find it: with a 0.1 effect the chosen profile is the best one in `r s3_f(s3_get(m_n1, "adaptive", "oracle chosen is best", "mean_estimate"))` of adaptive runs and `r s3_f(s3_get(m_n1, "static", "oracle chosen is best", "mean_estimate"))` of static runs, and at 0.2 the adaptive arm's interval covers the best value in `r s3_f(s3_get(m_n2, "adaptive", "posterior mean", "coverage"))` of runs (bias `r s3_f(s3_get(m_n2, "adaptive", "posterior mean", "bias"))`).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5.5
+#| fig-cap: "Left: share of simulated runs whose chosen profile is the best of the 192. Right: coverage of the 95 percent credible interval for the best profile's value, probit estimator. By model and arm; the dotted line marks 0.95."
+s3_shown <- c(m_null, m_a1, m_a0, m_dev, m_n0, "Ex ante, one best profile, effect = 0.05", m_n1, m_n2, m_half, m_twice)
+gg_df <-
+  s3_prb |>
+  filter(term %in% c("oracle chosen is best", "posterior mean")) |>
+  mutate(
+    measure = if_else(term == "oracle chosen is best", "Chosen profile is the best", "Coverage of the best value"),
+    value = if_else(term == "oracle chosen is best", mean_estimate, coverage),
+    design = factor(design, levels = rev(s3_shown))
+  )
+label_df <- gg_df |> filter(design == m_a1, measure == "Chosen profile is the best") |> mutate(side = if_else(arm == "static", 1.4, -0.4))
+ggplot(gg_df, aes(value, design, color = arm)) +
+  geom_vline(data = tibble(measure = "Coverage of the best value"), aes(xintercept = 0.95), linetype = "dotted", color = "grey60") +
+  geom_point(size = 2.2) +
+  geom_text(data = label_df, aes(label = arm, hjust = side), size = 3, show.legend = FALSE) +
+  scale_color_manual(values = method_colors[1:2]) +
+  scale_x_continuous(limits = c(0, 1), breaks = c(0, 0.25, 0.5, 0.75, 1)) +
+  facet_wrap(~measure) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), legend.position = "none")
+```
+
+What the adaptive arm buys is a modest gain in finding the best profile and almost none in the value of the profile found. Under the additive probit at rho = 1, the chosen profile is the best in `r s3_f(s3_get(m_a1, "adaptive", "oracle chosen is best", "mean_estimate"))` of adaptive runs and `r s3_f(s3_get(m_a1, "static", "oracle chosen is best", "mean_estimate"))` of static runs, but the chosen profile's true value falls short of the best by `r s3_pts(-s3_gain(m_a1, "adaptive"))` and `r s3_pts(-s3_gain(m_a1, "static"))` points of support. Under the additive model scaled to half its effects the shortfalls are `r s3_pts(-s3_gain(m_half, "adaptive"))` and `r s3_pts(-s3_gain(m_half, "static"))` points, and at twice its effects `r s3_pts(-s3_gain(m_twice, "adaptive"))` and `r s3_pts(-s3_gain(m_twice, "static"))`. The gain is large only when the additive model underrates the best profile: with profile deviations the chosen profile is the best in `r s3_f(s3_get(m_dev, "adaptive", "oracle chosen is best", "mean_estimate"))` of adaptive runs and `r s3_f(s3_get(m_dev, "static", "oracle chosen is best", "mean_estimate"))` of static runs, and the shortfall is `r s3_pts(-s3_gain(m_dev, "adaptive"))` points against `r s3_pts(-s3_gain(m_dev, "static"))`.
+
+<details><summary>The models, and the schedules' fit to the data</summary>
+
+#### The models
+
+**Sharp null.** Every row keeps the answer it gave under the profile it saw, for all 192 profiles: the profile does nothing to anyone.
+
+**Additive probit.** A profile's latent mean is the additive probit's fitted index (four attribute-level effects). A respondent effect ties a respondent's two rows (latent correlation `r s3_f(s3_par$rho_u)`), and the row error is shared across profiles at rho = 1 and drawn separately for each profile at rho = 0. The third version adds a deviation to each profile's latent mean, normal with SD `r s3_f(s3_par$tau_used, 2)`, which the additive model cannot represent.
+
+**Ex ante.** One best profile with a hypothesized success probability above the base rate, every other profile at the base rate, or the additive fit with its effects scaled by one half or two. No observed outcome enters, so these models trace what the estimators find when the truth is known.
+
+**In this study.** A model's potential outcomes are 192 columns per task row, so there is no single Y(0) against Y(1) plot. The figure instead ranks the 192 profiles' mean success probability under each model, among the 400 task rows the output saves (so each point carries sampling noise of about 0.025).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Mean success probability of each of the 192 profiles, ranked within model, among 400 task rows."
+gg_df <-
+  read_csv(file.path(s3_out, "potential_outcomes.csv"), show_col_types = FALSE) |>
+  summarize(value = mean(value), .by = c(design, column)) |>
+  filter(design != m_null) |>
+  mutate(rank = row_number(desc(value)), .by = design) |>
+  mutate(design = factor(design, levels = s3_models$design))
+ggplot(gg_df, aes(rank, value)) +
+  geom_point(size = 0.7, color = "#0072B2") +
+  facet_wrap(~design, ncol = 3, labeller = label_wrap_gen(30)) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(x = "Profile rank", y = "Mean success probability") +
+  theme_minimal(base_size = 10) +
+  theme(panel.grid.minor = element_blank())
+```
+
+The table counts potential outcomes that are not 0 or 1 in every model.
+
+```{r}
+read_csv(file.path(s3_out, "support_check.csv"), show_col_types = FALSE) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+s3_fit <- s3_fid |> filter(str_starts(design, "Additive") | design == m_null)
+```
+
+Each model's outcomes at the realized profiles can be compared with the observed answers. The sharp null reproduces them exactly, and the three additive probit models reproduce each arm's mean to within `r s3_f(max(abs(s3_fit$difference[s3_fit$design != m_null])))` (the observed means are `r s3_f(s3_fid$observed_mean[s3_fid$design == m_null & s3_fid$arm == "adaptive"])` for the adaptive arm and `r s3_f(s3_base)` for the static arm; the adaptive arm's is higher because it sent respondents to better profiles). The ex ante models are not built to match: their adaptive-arm means are `r s3_f(-max(s3_fid$difference[str_starts(s3_fid$design, "Ex ante") & s3_fid$arm == "adaptive" & s3_fid$difference < 0]))` to `r s3_f(-min(s3_fid$difference[str_starts(s3_fid$design, "Ex ante") & s3_fid$arm == "adaptive"]))` below the observed mean at the profiles the adaptive arm chose, except under the additive model at twice its effects, which overshoots by `r s3_f(s3_fid$difference[s3_fid$design == m_twice & s3_fid$arm == "adaptive"])`.
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study3)
+```
+
+</details>
+
+### Redesign
+
+```{r}
+s3_v <-
+  read_csv(file.path(s3_out, "variations.csv"), show_col_types = FALSE) |>
+  mutate(n = respondents_per_arm, model_short = if_else(family == "Ex ante", "One best profile, effect = 0.1", "Additive probit, rho = 1"))
+s3_vp <- s3_v |> filter(method == "Probit")
+s3_v_get <- function(model, arm, term, size, col, nb = 10) {
+  row <- filter(s3_vp, model == .env$model, .data$arm == .env$arm, .data$term == .env$term, n == size, batches == nb)
+  stopifnot(nrow(row) == 1)
+  row[[col]]
+}
+s3_best_rate <- function(model, arm, size, nb = 10) s3_v_get(model, arm, "oracle chosen is best", size, "mean_estimate", nb)
+s3_shortfall <- function(model, arm, size, nb = 10) -s3_v_get(model, arm, "oracle value", size, "bias", nb)
+s3_sizes <- sort(unique(s3_v$n))
+```
+
+A follow-up needs to know what the adaptive arm buys over assigning every task uniformly, and at what size either finds the best profile. The variations hold two models fixed: the additive probit at rho = 1 (the estimator's own model, fitted to the paper's data) and the ex ante model with one best profile 0.1 above the base rate (what a bandit is built to find, though not one an additive model can represent). Each is diagnosed at `r str_flatten_comma(scales::label_comma()(s3_sizes), ", and ")` respondents per arm (two task rows each) in 10 batches, and the as-run `r scales::label_comma()(979)` respondents are also diagnosed in 5 and 20 batches. Every cell carries both arms, the adaptive additive-probit sampler and static uniform assignment, so the comparison the paper makes is in every cell. The realized respondents are a finite population, so every variation (the as-run size included) resamples respondents from the completed schedule with replacement, within arm, and splits each arm's respondents into equal batches (the realized batches are `r s3_batch$resp_lo` to `r s3_batch$resp_hi` respondents). At `r scales::label_comma()(1958)` and `r scales::label_comma()(3916)` respondents per arm the same 979 respondents' outcomes are drawn two and four times on average, so the intervals there are narrower than a fresh sample's would be, and the coverage figures at those sizes are optimistic. Untested: the number of attributes and levels, the sampler's prior, the first batch's size, the MCMC length, and blocking.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+#| fig-cap: "Share of simulated runs whose chosen profile is the best of the 192, by number of respondents per arm (log scale), probit estimator, under the additive probit (top) and the one-best-profile model (bottom)."
+gg_df <-
+  s3_vp |>
+  filter(term == "oracle chosen is best", batches == 10) |>
+  mutate(method = arm, panel = "Share choosing the best profile", model = model_short)
+variations_plot(gg_df, y = "mean_estimate", y_label = "Share of runs", cols = "panel", rows = "model", x_label = "Respondents per arm", base_size = 10)
+```
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+#| fig-cap: "Bias of the posterior mean as an estimate of the best profile's value, by number of respondents per arm (log scale), probit estimator, under the additive probit (top) and the one-best-profile model (bottom)."
+gg_df <-
+  s3_vp |>
+  filter(term == "posterior mean", batches == 10) |>
+  mutate(method = arm, panel = "Bias of the posterior mean", model = model_short)
+variations_plot(gg_df, y = "bias", y_label = "Bias", cols = "panel", rows = "model", x_label = "Respondents per arm", base_size = 10)
+```
+
+Under the additive probit, both arms find the best profile more often as the sample grows, and the adaptive arm does so sooner: the share is `r s3_f(s3_best_rate(m_a1, "adaptive", 490))` and `r s3_f(s3_best_rate(m_a1, "static", 490))` (adaptive and static) at 490 respondents per arm, `r s3_f(s3_best_rate(m_a1, "adaptive", 979))` and `r s3_f(s3_best_rate(m_a1, "static", 979))` at the as-run 979, `r s3_f(s3_best_rate(m_a1, "adaptive", 1958))` and `r s3_f(s3_best_rate(m_a1, "static", 1958))` at 1,958, and `r s3_f(s3_best_rate(m_a1, "adaptive", 3916))` and `r s3_f(s3_best_rate(m_a1, "static", 3916))` at 3,916. The value of the chosen profile moves little: its shortfall from the best is `r s3_pts(s3_shortfall(m_a1, "adaptive", 979))` and `r s3_pts(s3_shortfall(m_a1, "static", 979))` points at 979 and `r s3_pts(s3_shortfall(m_a1, "adaptive", 3916))` and `r s3_pts(s3_shortfall(m_a1, "static", 3916))` at 3,916. The adaptive arm's posterior mean stays biased downward (`r s3_f(s3_v_get(m_a1, "adaptive", "posterior mean", 979, "bias"))` at 979 and `r s3_f(s3_v_get(m_a1, "adaptive", "posterior mean", 3916, "bias"))` at 3,916), so as its standard deviation shrinks (`r s3_f(s3_v_get(m_a1, "adaptive", "posterior mean", 979, "sd_estimate"))` to `r s3_f(s3_v_get(m_a1, "adaptive", "posterior mean", 3916, "sd_estimate"))`) its coverage falls from `r s3_f(s3_v_get(m_a1, "adaptive", "posterior mean", 979, "coverage"))` to `r s3_f(s3_v_get(m_a1, "adaptive", "posterior mean", 3916, "coverage"))`, while the static arm's stays at `r s3_f(s3_v_get(m_a1, "static", "posterior mean", 979, "coverage"))` and `r s3_f(s3_v_get(m_a1, "static", "posterior mean", 3916, "coverage"))`. Splitting the 979 respondents into 5, 10, or 20 batches changes the adaptive share little (`r s3_f(s3_best_rate(m_a1, "adaptive", 979, 5))`, `r s3_f(s3_best_rate(m_a1, "adaptive", 979, 10))`, and `r s3_f(s3_best_rate(m_a1, "adaptive", 979, 20))`; static `r s3_f(s3_best_rate(m_a1, "static", 979, 5))`, `r s3_f(s3_best_rate(m_a1, "static", 979, 10))`, and `r s3_f(s3_best_rate(m_a1, "static", 979, 20))`).
+
+Under the one-best-profile model neither arm finds the profile at any size. The share is `r s3_f(s3_best_rate(m_n1, "adaptive", 979))` and `r s3_f(s3_best_rate(m_n1, "static", 979))` at 979 and at most `r s3_f(max(s3_vp$mean_estimate[s3_vp$family == "Ex ante" & s3_vp$term == "oracle chosen is best"]))` anywhere on the grid, the adaptive arm's value shortfall is `r s3_pts(s3_shortfall(m_n1, "adaptive", 3916))` points at 3,916 against `r s3_pts(s3_shortfall(m_n1, "static", 3916))` for the static arm, and the posterior mean's coverage falls to `r s3_f(s3_v_get(m_n1, "adaptive", "posterior mean", 3916, "coverage"))` and `r s3_f(s3_v_get(m_n1, "static", "posterior mean", 3916, "coverage"))` as the sample grows around a biased estimate.
+
+<details><summary>All variations</summary>
+
+```{r}
+s3_v |>
+  arrange(model, method, term, arm, batches, n) |>
+  select(Model = model, Estimator = method, Term = term, Arm = arm, `Respondents per arm` = n, Batches = batches,
+    Estimand = mean_estimand, Estimate = mean_estimate, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Coverage = coverage, Missing = share_missing) |>
+  gt() |>
+  fmt_number(c(Estimand, Estimate, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Coverage, Missing), decimals = 3) |>
+  fmt_integer(`Respondents per arm`) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+```{r}
+s3_first <-
+  s3_vp |>
+  filter(term == "oracle chosen is best", batches == 10, mean_estimate > 0.8) |>
+  slice_min(n, by = c(model, arm)) |>
+  select(model, arm, n, share = mean_estimate)
+s3_first_size <- function(model, arm) {
+  row <- filter(s3_first, .data$model == .env$model, .data$arm == .env$arm)
+  if (nrow(row) == 0) str_c("no simulated size up to ", scales::label_comma()(max(s3_v$n))) else
+    str_c(scales::label_comma()(row$n), " respondents per arm (share ", s3_f(row$share), ")")
+}
+```
+
+The design has no power to read a sample size from, so the rule becomes the first simulated size at which the chosen profile is the best in more than 80 percent of runs. Under the additive probit the adaptive arm reaches it at `r s3_first_size(m_a1, "adaptive")`, and the static arm at `r s3_first_size(m_a1, "static")`. Under the one-best-profile model `r if (!any(s3_first$model == m_n1)) str_c("neither arm reaches it at any simulated size up to ", scales::label_comma()(max(s3_v$n))) else str_c("the adaptive arm reaches it at ", s3_first_size(m_n1, "adaptive"), " and the static arm at ", s3_first_size(m_n1, "static"))`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "How far the chosen profile's true success probability falls short of the best profile's, in points, by number of respondents per arm (log scale), probit estimator, under the additive probit and the one-best-profile model."
+gg_df <-
+  s3_vp |>
+  filter(term == "oracle value", batches == 10) |>
+  mutate(method = arm, panel = model_short, shortfall = -100 * bias)
+variations_plot(gg_df, y = "shortfall", y_label = "Shortfall (points)", cols = "panel", x_label = "Respondents per arm", base_size = 10)
+```
+
+At the as-run size the adaptive arm chose the best profile in `r s3_f(s3_best_rate(m_a1, "adaptive", 979))` of runs against `r s3_f(s3_best_rate(m_a1, "static", 979))` for the static arm under the additive probit, and left `r s3_pts(s3_shortfall(m_a1, "adaptive", 979))` points of support on the table against `r s3_pts(s3_shortfall(m_a1, "static", 979))`, so a conjoint of the paper's size cannot be expected to name the best of 192 profiles under either arm, and the adaptive arm's gain is in the share found and the tighter estimate, not in the value delivered. A future study that wants the best profile named should run the adaptive arm and plan for about four times the paper's respondents, and only if an additive model is a believable description of the profiles. When the best profile is a lone peak, no sample on this grid finds it and the posterior mean's coverage falls as the sample grows, so the study should add terms to the sampler's model (interactions among the attributes, untested here) or hold out a static arm to check it. The adaptive arm should report the posterior mean with its downward bias in mind (`r s3_f(s3_v_get(m_a1, "adaptive", "posterior mean", 979, "bias"))` at the as-run size under the additive probit), and either arm should report that the posterior mean is the value of a profile selected for its high estimate (the sharp null's winner's curse: bias `r s3_f(s3_get(m_null, "static", "posterior mean", "bias"))` in the static arm when nothing differs). The recommendation depends on the model: the sizes above hold under the additive probit at rho = 1 and are not a power calculation.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study3, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study3, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study3, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study3, "variations.R")
+```
+
+</details>
+
+**Known issues.** The Study 3 data are read from the maintained replication repository (`offer-westort_coppock_green_2021/original/study_3_clean.rds` and `study_3_stat_clean.rds`, the deposit's files). The platform is not named in the deposit or the paper; the maintained claims file records "appg_mturk_n", so the sample is taken to be MTurk, as in Studies 1 and 2. The deposit records no assignment probability and no respondent file beyond the task rows. The maintained `study_3_probabilities.csv` numbers each attribute's levels in the order they first appear in the data and not in the data's factor-level order, so its profile index, and the labels that follow it, are not the data's; the real-data check translates one into the other (`csv_to_profile` in `data.R`), and the seeded defect shows what the untranslated index would give. The inventory row's 1,958 per arm is the count of task rows, from 979 respondents per arm. Not declared: the posterior-probability figures as estimators or inquiries (Figures G9 and G10), the paper's comparison of the arms, and any estimator of the attribute-level effects.

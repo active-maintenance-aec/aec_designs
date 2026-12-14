@@ -1,0 +1,34 @@
+gate,scope,statistic,value,threshold,pass
+1 pooled diagonal vs pairs.csv,Druckman (2001),max relative SE discrepancy,1.3322676295501878e-15,1e-6,TRUE
+1 pooled diagonal vs pairs.csv,Hainmueller & Hopkins (2015),max relative SE discrepancy,6.661338147750939e-16,1e-6,TRUE
+1 pooled diagonal vs pairs.csv,Peyton (2020),max relative SE discrepancy,5.995204332975845e-15,1e-6,TRUE
+1 pooled diagonal vs pairs.csv,Porter et al. (2018),max relative SE discrepancy,7.105427357601002e-15,1e-6,TRUE
+1 pooled diagonal vs pairs.csv,Press et al. (2013),max relative SE discrepancy,1.0658141036401503e-14,1e-6,TRUE
+1 pooled diagonal vs pairs.csv,Trump & White (2018),max relative SE discrepancy,3.774758283725532e-15,1e-6,TRUE
+1 pooled estimate vs pairs.csv,Druckman (2001),max absolute estimate discrepancy,2.220446049250313e-15,1e-8,TRUE
+1 pooled estimate vs pairs.csv,Hainmueller & Hopkins (2015),max absolute estimate discrepancy,2.7755575615628914e-17,1e-8,TRUE
+1 pooled estimate vs pairs.csv,Peyton (2020),max absolute estimate discrepancy,1.4432899320127035e-15,1e-8,TRUE
+1 pooled estimate vs pairs.csv,Porter et al. (2018),max absolute estimate discrepancy,8.326672684688674e-15,1e-8,TRUE
+1 pooled estimate vs pairs.csv,Press et al. (2013),max absolute estimate discrepancy,2.886579864025407e-14,1e-8,TRUE
+1 pooled estimate vs pairs.csv,Trump & White (2018),max absolute estimate discrepancy,6.772360450213455e-15,1e-8,TRUE
+1 per-survey fit vs deposit rows,Druckman (2001),max relative SE discrepancy,3.3306690738754696e-15,1e-8,TRUE
+1 per-survey fit vs deposit rows,Press et al. (2013),max relative SE discrepancy,1.3322676295501878e-14,1e-8,TRUE
+1 per-survey fit vs deposit rows,Porter et al. (2018),max relative SE discrepancy,7.105427357601002e-15,1e-8,TRUE
+1 per-survey fit vs deposit rows,Trump & White (2018),max relative SE discrepancy,3.9968028886505635e-15,1e-8,TRUE
+1 per-survey fit vs deposit rows,Peyton (2020),max relative SE discrepancy,5.995204332975845e-15,1e-8,TRUE
+2 correlation matrix positive definite,Druckman (2001) / pre,min eigenvalue,1,1e-8,TRUE
+2 correlation matrix positive definite,Druckman (2001) / ycls,min eigenvalue,1,1e-8,TRUE
+2 correlation matrix positive definite,Hainmueller & Hopkins (2015) / pre,min eigenvalue,0.27451111757509067,1e-8,TRUE
+2 correlation matrix positive definite,Hainmueller & Hopkins (2015) / ycls,min eigenvalue,0.28916599510079943,1e-8,TRUE
+2 correlation matrix positive definite,Peyton (2020) / pre,min eigenvalue,0.976695023285274,1e-8,TRUE
+2 correlation matrix positive definite,Peyton (2020) / ycls,min eigenvalue,0.9424043748262445,1e-8,TRUE
+2 correlation matrix positive definite,Porter et al. (2018) / pre,min eigenvalue,0.9049405035754303,1e-8,TRUE
+2 correlation matrix positive definite,Porter et al. (2018) / ycls,min eigenvalue,0.9193702268781478,1e-8,TRUE
+2 correlation matrix positive definite,Press et al. (2013) / pre,min eigenvalue,0.1960642896978698,1e-8,TRUE
+2 correlation matrix positive definite,Press et al. (2013) / ycls,min eigenvalue,0.37938490337480046,1e-8,TRUE
+2 correlation matrix positive definite,Trump & White (2018) / pre,min eigenvalue,0.6311095753250399,1e-8,TRUE
+2 correlation matrix positive definite,Trump & White (2018) / ycls,min eigenvalue,0.37007991432866616,1e-8,TRUE
+3 broken run fails gate 1,drop Aronow et al. (2019),max relative SE discrepancy,1.3256767198285146,1e-6,TRUE
+3 broken run fails gate 1,perturb Week 13 SEs by 10 percent,max relative SE discrepancy,0.0045407136631976375,1e-6,TRUE
+4 Press bootstrap (SD fixed) vs analytic correlation,"all Press pairs, both samples",max absolute difference,0.09137705747857627,0.15,TRUE
+"4b Press bootstrap (SD re-estimated), informational","all Press pairs, both samples",max absolute difference,0.304152987383898,NA,NA

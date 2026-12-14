@@ -1,0 +1,3 @@
+estimator,inquiry,declared_estimate,published_estimate,declared_se,published_se,published_n,declared_n,reproduces
+Published,ATE_any_video,-0.07765011119347368,-0.07765011119347368,0.17657049669147398,0.17657049669147398,1434,1434,TRUE
+Lin,ATE_any_video,-0.1353069285962493,-0.07765011119347368,0.079803943100918,0.17657049669147398,1434,1434,NA

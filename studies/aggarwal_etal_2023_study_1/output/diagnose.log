@@ -1,0 +1,187 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 52 × 15
+   design                                     ate     dic inquiry
+   <chr>                                    <dbl>   <dbl> <chr>  
+ 1 Ex post: observed bucket CATEs        NA       NA      ATE    
+ 2 Ex post: observed bucket CATEs        NA       NA      ATE    
+ 3 Ex post: observed bucket CATEs        NA       NA      ATE    
+ 4 Ex post: observed bucket CATEs        NA       NA      DIC    
+ 5 ate -0.00333333333333333, dic -0.0035 -0.00333 -0.0035 ATE    
+ 6 ate -0.00333333333333333, dic -0.0035 -0.00333 -0.0035 ATE    
+ 7 ate -0.00333333333333333, dic -0.0035 -0.00333 -0.0035 ATE    
+ 8 ate -0.00333333333333333, dic -0.0035 -0.00333 -0.0035 DIC    
+ 9 ate -0.00333333333333333, dic -0.007  -0.00333 -0.007  ATE    
+10 ate -0.00333333333333333, dic -0.007  -0.00333 -0.007  ATE    
+11 ate -0.00333333333333333, dic -0.007  -0.00333 -0.007  ATE    
+12 ate -0.00333333333333333, dic -0.007  -0.00333 -0.007  DIC    
+13 ate -0.00333333333333333, dic -0.014  -0.00333 -0.014  ATE    
+14 ate -0.00333333333333333, dic -0.014  -0.00333 -0.014  ATE    
+15 ate -0.00333333333333333, dic -0.014  -0.00333 -0.014  ATE    
+16 ate -0.00333333333333333, dic -0.014  -0.00333 -0.014  DIC    
+17 ate -0.00333333333333333, dic 0       -0.00333  0      ATE    
+18 ate -0.00333333333333333, dic 0       -0.00333  0      ATE    
+19 ate -0.00333333333333333, dic 0       -0.00333  0      ATE    
+20 ate -0.00333333333333333, dic 0       -0.00333  0      DIC    
+21 ate 0, dic -0.0035                     0       -0.0035 ATE    
+22 ate 0, dic -0.0035                     0       -0.0035 ATE    
+23 ate 0, dic -0.0035                     0       -0.0035 ATE    
+24 ate 0, dic -0.0035                     0       -0.0035 DIC    
+25 ate 0, dic -0.007                      0       -0.007  ATE    
+26 ate 0, dic -0.007                      0       -0.007  ATE    
+27 ate 0, dic -0.007                      0       -0.007  ATE    
+28 ate 0, dic -0.007                      0       -0.007  DIC    
+29 ate 0, dic -0.014                      0       -0.014  ATE    
+30 ate 0, dic -0.014                      0       -0.014  ATE    
+31 ate 0, dic -0.014                      0       -0.014  ATE    
+32 ate 0, dic -0.014                      0       -0.014  DIC    
+33 ate 0, dic 0                           0        0      ATE    
+34 ate 0, dic 0                           0        0      ATE    
+35 ate 0, dic 0                           0        0      ATE    
+36 ate 0, dic 0                           0        0      DIC    
+37 ate 0.00333333333333333, dic -0.0035   0.00333 -0.0035 ATE    
+38 ate 0.00333333333333333, dic -0.0035   0.00333 -0.0035 ATE    
+39 ate 0.00333333333333333, dic -0.0035   0.00333 -0.0035 ATE    
+40 ate 0.00333333333333333, dic -0.0035   0.00333 -0.0035 DIC    
+41 ate 0.00333333333333333, dic -0.007    0.00333 -0.007  ATE    
+42 ate 0.00333333333333333, dic -0.007    0.00333 -0.007  ATE    
+43 ate 0.00333333333333333, dic -0.007    0.00333 -0.007  ATE    
+44 ate 0.00333333333333333, dic -0.007    0.00333 -0.007  DIC    
+45 ate 0.00333333333333333, dic -0.014    0.00333 -0.014  ATE    
+46 ate 0.00333333333333333, dic -0.014    0.00333 -0.014  ATE    
+47 ate 0.00333333333333333, dic -0.014    0.00333 -0.014  ATE    
+48 ate 0.00333333333333333, dic -0.014    0.00333 -0.014  DIC    
+49 ate 0.00333333333333333, dic 0         0.00333  0      ATE    
+50 ate 0.00333333333333333, dic 0         0.00333  0      ATE    
+51 ate 0.00333333333333333, dic 0         0.00333  0      ATE    
+52 ate 0.00333333333333333, dic 0         0.00333  0      DIC    
+   estimator        term           n_sims mean_estimand mean_estimate
+   <chr>            <chr>           <int>         <dbl>         <dbl>
+ 1 Equivalence test conditiontreat   1000   -0.000186     -0.000221  
+ 2 IPW              conditiontreat   1000   -0.000186     -0.000221  
+ 3 Unweighted DIM   conditiontreat   1000   -0.000186      0.00798   
+ 4 IPW DIC          conditiontreat   1000   -0.00743      -0.00726   
+ 5 Equivalence test conditiontreat   1000   -0.00332      -0.00333   
+ 6 IPW              conditiontreat   1000   -0.00332      -0.00333   
+ 7 Unweighted DIM   conditiontreat   1000   -0.00332       0.00486   
+ 8 IPW DIC          conditiontreat   1000   -0.00351      -0.00340   
+ 9 Equivalence test conditiontreat   1000   -0.00331      -0.00330   
+10 IPW              conditiontreat   1000   -0.00331      -0.00330   
+11 Unweighted DIM   conditiontreat   1000   -0.00331       0.00490   
+12 IPW DIC          conditiontreat   1000   -0.00701      -0.00687   
+13 Equivalence test conditiontreat   1000   -0.00329      -0.00327   
+14 IPW              conditiontreat   1000   -0.00329      -0.00327   
+15 Unweighted DIM   conditiontreat   1000   -0.00329       0.00489   
+16 IPW DIC          conditiontreat   1000   -0.0140       -0.0141    
+17 Equivalence test conditiontreat   1000   -0.00333      -0.00331   
+18 IPW              conditiontreat   1000   -0.00333      -0.00331   
+19 Unweighted DIM   conditiontreat   1000   -0.00333       0.00485   
+20 IPW DIC          conditiontreat   1000   -0.00000186   -0.0000578 
+21 Equivalence test conditiontreat   1000    0.0000119     0.0000334 
+22 IPW              conditiontreat   1000    0.0000119     0.0000334 
+23 Unweighted DIM   conditiontreat   1000    0.0000119     0.00819   
+24 IPW DIC          conditiontreat   1000   -0.00350      -0.00349   
+25 Equivalence test conditiontreat   1000    0.0000232     0.0000225 
+26 IPW              conditiontreat   1000    0.0000232     0.0000225 
+27 Unweighted DIM   conditiontreat   1000    0.0000232     0.00822   
+28 IPW DIC          conditiontreat   1000   -0.00700      -0.00714   
+29 Equivalence test conditiontreat   1000    0.0000423     0.0000441 
+30 IPW              conditiontreat   1000    0.0000423     0.0000441 
+31 Unweighted DIM   conditiontreat   1000    0.0000423     0.00819   
+32 IPW DIC          conditiontreat   1000   -0.0140       -0.0139    
+33 Equivalence test conditiontreat   1000    0            -0.00000794
+34 IPW              conditiontreat   1000    0            -0.00000794
+35 Unweighted DIM   conditiontreat   1000    0             0.00819   
+36 IPW DIC          conditiontreat   1000    0            -0.0000575 
+37 Equivalence test conditiontreat   1000    0.00335       0.00336   
+38 IPW              conditiontreat   1000    0.00335       0.00336   
+39 Unweighted DIM   conditiontreat   1000    0.00335       0.0115    
+40 IPW DIC          conditiontreat   1000   -0.00350      -0.00348   
+41 Equivalence test conditiontreat   1000    0.00335       0.00337   
+42 IPW              conditiontreat   1000    0.00335       0.00337   
+43 Unweighted DIM   conditiontreat   1000    0.00335       0.0116    
+44 IPW DIC          conditiontreat   1000   -0.00700      -0.00712   
+45 Equivalence test conditiontreat   1000    0.00338       0.00337   
+46 IPW              conditiontreat   1000    0.00338       0.00337   
+47 Unweighted DIM   conditiontreat   1000    0.00338       0.0115    
+48 IPW DIC          conditiontreat   1000   -0.0140       -0.0140    
+49 Equivalence test conditiontreat   1000    0.00333       0.00342   
+50 IPW              conditiontreat   1000    0.00333       0.00342   
+51 Unweighted DIM   conditiontreat   1000    0.00333       0.0116    
+52 IPW DIC          conditiontreat   1000   -0.00000195   -0.0000358 
+           bias sd_estimate    rmse power coverage  sims
+          <dbl>       <dbl>   <dbl> <dbl>    <dbl> <dbl>
+ 1 -0.0000346      0.00135  0.00135 0.566    0.903  1000
+ 2 -0.0000346      0.00135  0.00135 0.051    0.959  1000
+ 3  0.00817        0.000967 0.00822 1        0      1000
+ 4  0.000173       0.00387  0.00387 0.48     0.951  1000
+ 5 -0.00000343     0.00138  0.00138 0.043    0.896  1000
+ 6 -0.00000343     0.00138  0.00138 0.671    0.947  1000
+ 7  0.00819        0.000978 0.00824 0.998    0      1000
+ 8  0.000104       0.00381  0.00381 0.143    0.948  1000
+ 9  0.0000134      0.00137  0.00136 0.048    0.908  1000
+10  0.0000134      0.00137  0.00136 0.677    0.947  1000
+11  0.00821        0.000970 0.00827 0.998    0      1000
+12  0.000141       0.00381  0.00381 0.444    0.95   1000
+13  0.0000171      0.00133  0.00133 0.054    0.913  1000
+14  0.0000171      0.00133  0.00133 0.677    0.955  1000
+15  0.00818        0.000945 0.00823 1        0      1000
+16 -0.0000846      0.00378  0.00379 0.96     0.948  1000
+17  0.0000194      0.00140  0.00140 0.051    0.899  1000
+18  0.0000194      0.00140  0.00140 0.653    0.94   1000
+19  0.00818        0.000971 0.00824 0.999    0      1000
+20 -0.0000559      0.00371  0.00371 0.04     0.96   1000
+21  0.0000215      0.00139  0.00139 0.563    0.9    1000
+22  0.0000215      0.00139  0.00139 0.049    0.95   1000
+23  0.00818        0.000977 0.00824 1        0      1000
+24  0.0000113      0.00388  0.00388 0.148    0.938  1000
+25 -0.000000706    0.00139  0.00139 0.559    0.903  1000
+26 -0.000000706    0.00139  0.00139 0.038    0.961  1000
+27  0.00819        0.000946 0.00825 1        0      1000
+28 -0.000134       0.00370  0.00370 0.453    0.957  1000
+29  0.00000181     0.00135  0.00135 0.581    0.914  1000
+30  0.00000181     0.00135  0.00135 0.041    0.957  1000
+31  0.00814        0.000923 0.00820 1        0      1000
+32  0.0000701      0.00379  0.00378 0.95     0.944  1000
+33 -0.00000794     0.00135  0.00135 0.581    0.905  1000
+34 -0.00000794     0.00135  0.00135 0.048    0.952  1000
+35  0.00819        0.000948 0.00825 1        0      1000
+36 -0.0000575      0.00385  0.00385 0.046    0.954  1000
+37  0.0000100      0.00136  0.00136 0.043    0.901  1000
+38  0.0000100      0.00136  0.00136 0.691    0.945  1000
+39  0.00819        0.000967 0.00825 1        0      1000
+40  0.0000168      0.00385  0.00385 0.149    0.956  1000
+41  0.0000110      0.00132  0.00132 0.045    0.908  1000
+42  0.0000110      0.00132  0.00132 0.696    0.96   1000
+43  0.00824        0.000964 0.00830 1        0      1000
+44 -0.000121       0.00392  0.00392 0.466    0.944  1000
+45 -0.00000667     0.00135  0.00134 0.031    0.913  1000
+46 -0.00000667     0.00135  0.00134 0.68     0.957  1000
+47  0.00815        0.000935 0.00821 1        0      1000
+48  0.00000952     0.00376  0.00375 0.962    0.956  1000
+49  0.0000844      0.00137  0.00138 0.04     0.903  1000
+50  0.0000844      0.00137  0.00138 0.683    0.96   1000
+51  0.00824        0.000932 0.00830 1        0      1000
+52 -0.0000338      0.00385  0.00385 0.053    0.948  1000

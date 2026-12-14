@@ -1,0 +1,312 @@
+---
+title: "Coppock, Gerber, Green, and Kern (2017)"
+subtitle: "Combining double sampling and bounds to address nonignorable missing outcomes in randomized experiments. *Political Analysis*."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_etal_2017.html)
+
+```{r}
+source("R/site.R")
+method_color <- set_names(method_colors[1:3], c("Bounds + DS", "Bounds + DS + party", "Bounds, no DS"))
+study <- "coppock_etal_2017_study_1"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+# The interval excludes zero when the effect, less the midpoint's bias, clears half the interval's width plus 0.84 SD of the midpoints.
+bounds <-
+  variations |>
+  filter(model == "Ex ante, effect = 0.5, slope = 0", method != "Bounds + DS + party") |>
+  mutate(
+    mde = ci_width / 2 + qnorm(0.8) * sd_estimate - bias,
+    predicted_power = pnorm((mean_estimand + bias - ci_width / 2) / sd_estimate),
+    estimand = method,
+    inquiry = method
+  )
+mde_invited <-
+  bounds |>
+  filter(n == 1980, follow_rate == 0.72) |>
+  mutate(n = if_else(n_follow > 1000, 270, n_follow))
+mde_rate <-
+  bounds |>
+  filter(n == 1980, n_follow == 50) |>
+  mutate(n = 100 * follow_rate)
+mde_at <- function(df, size) df$mde[df$estimand == "Bounds + DS" & df$n == size]
+power_gap <-
+  bounds |>
+  filter(method == "Bounds + DS") |>
+  slice_max(abs(power - predicted_power))
+# Interval width and power at the design as run (1,980 respondents, 50 invited per arm, 72 percent responding).
+as_run <- filter(variations, n == 1980, n_follow == 50, follow_rate == 0.72)
+width_at <- function(m) sprintf("%.1f", as_run$ci_width[as_run$model == "Copula OLS, rho = 0" & as_run$method == m])
+rate_power <- function(rate) sprintf("%.2f", bounds$power[bounds$method == "Bounds + DS" & bounds$n == 1980 & bounds$n_follow == 50 & bounds$follow_rate == rate])
+```
+
+**Abstract.** Coppock, Gerber, Green, and Kern (2017) replicated Levendusky's polarization experiment on 1,980 MTurk respondents, lost 27 percent of them at wave 2, and invited 50 nonrespondents per arm to a follow-up with a larger incentive, 72 percent of whom answered. The declaration formalizes the assignment, the two stages of response as potential outcomes of the assignment, and the random draw of whom to invite, with the paper's three bounds estimators as the answer strategy, and the declared estimators reproduce every quantity in the paper's Table 3. The diagnosis finds that the bounds contain the true effect in every simulation under every model, including one in which the attriters who never answer differ from those the follow-up reaches, but that their intervals are too wide to exclude zero unless the effect is near a full point: `r width_at("Bounds + DS")` points on the 0 to 6 scale with double sampling and `r width_at("Bounds, no DS")` without. The redesign varies the number invited, the follow-up response rate, and the number of respondents, and finds that only the response rate narrows the interval much. The lesson for the next experiment is to spend on the follow-up response rate: at the design as run a half-point effect is detected with power `r rate_power(0.72)`, and at a 90 percent response with power `r rate_power(0.9)`, while inviting every nonrespondent leaves the minimum detectable effect (a normal approximation from the half-point model) at about `r sprintf("%.2f", mde_at(mde_invited, 270))` points.
+
+## Study 1: a polarization experiment with double sampling
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 1,980 MTurk respondents assigned to the Polarized (985) or Moderate (995) article in a replication of Levendusky's polarization experiment. The outcome is Perceived Polarization, the distance respondents see between the parties, on a 0 to 6 scale, asked again in wave 2. The 975 placebo respondents enter only the paper's Appendix Table 2 and are not declared. Each respondent has a wave 2 outcome under each article, a wave 2 response (`R1`) under each article, and a response to the follow-up invitation (`R2`) under each article. Response is post-treatment, so it is a potential outcome of the assignment and not a fixed trait: a respondent can answer wave 2 after one article and not after the other. Wave 2 lost 27 percent of the sample (264 Moderate, 272 Polarized), so an outcome exists for 1,444 respondents; the follow-up recovered 72 more. The wave 1 outcome (`L_dif`) is asked after the article, so it is an outcome and not a covariate, and the only pre-treatment covariate is party identification. The base completion of the attriters' outcomes assumes they look like responders given party; the 72 follow-up responders are the only evidence on them.
+- **Inquiry.** The average effect of the Polarized article against the Moderate article on wave 2 Perceived Polarization among all 1,980 respondents, those who answered and those who did not. The paper's quantity is the bounds on this effect (and a confidence interval for it); the inquiry is the effect itself, and the bounds are the answer.
+- **Data strategy.** Simple random assignment of the 1,980 to the two articles, each with probability one half (995 Moderate and 985 Polarized realized). The procedure is not documented and the original assignment was among three arms, so the declaration follows the project's rule for an undocumented procedure (`assignment_procedure()`): on the two analysed arms at one half each the arm sizes give a chi-square of 0.051 on 1 degree of freedom, a lower tail of 0.178, which is consistent with independent draws and not with a complete assignment, and on all 2,955 respondents across the three arms (995, 975, and 985) the chi-square is 0.203 on 2 degrees of freedom, a lower tail of 0.097, which reads the same way. Each respondent then answers wave 2 or not according to their potential response. Among each arm's nonrespondents, 50 are drawn at random and invited to a follow-up with a larger incentive (`strata_rs()` on arm by response); a respondent invited who would respond to the invitation does. Only the outcomes of initial responders and follow-up responders are observed. Sixteen respondents (7 Moderate, 9 Polarized) have a wave 2 outcome but no wave 2 response indicator and no invitation; the paper's estimators never read them, and the declaration treats their outcome as missing.
+- **Answer strategy.** The paper's three bounds estimators, from the `attrition` package: worst-case (extreme value) bounds with no double sampling (`estimator_ev()`), worst-case bounds with double sampling (`estimator_ds()`), and the same poststratified on party (`estimator_ds(strata = pid)`). Each returns the identification region for the average effect and a 95 percent confidence interval for it. The paper's section 4.2 also reports the naive difference in means among initial responders (0.126, standard error 0.066), which ignores attrition; it is not declared.
+
+#### The real data
+
+On the real data the declared estimators return the paper's Table 3 (the bounds without double sampling, with it, and with party poststratification, to the printed precision of the maintained reproduction).
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Estimator = estimator, Quantity = quantity, Published = published, Declared = declared, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(Published, Declared), decimals = 4) |>
+  tab_options(table.font.size = "small")
+```
+
+Table 1's counts reproduce too (`output/arm_check.csv`): 995 Moderate and 985 Polarized respondents, 731 and 713 answering wave 2, 50 invited from each arm, and 39 and 33 answering the invitation. The paper's "65 percent reduction in the width of the confidence interval" is the poststratified interval (width 1.23) against the one with no double sampling (width 3.50).
+
+### Diagnosis
+
+The study found a wave 2 effect of 0.13 points on a scale with a standard deviation of 1.3, and the paper's point is what the data can say about it once attrition is allowed to be nonignorable: the identification region with double sampling is -0.34 to 0.57, and the interval around it is -0.53 to 0.75. Power for the bounds is therefore low unless the effect is large, and the figure shows the effects a future study might care about (an eighth of a point to a full point on the 0 to 6 scale), not the effect this study found.
+
+The bounds estimators report an interval, not a point. In the diagnosis `estimate` is the midpoint of the identification region (so its "bias" is a property of the midpoint and says nothing about the bounds), `coverage` is how often the 95 percent interval contains the true average effect, and `power` is how often that interval excludes zero (the `p.value` column is 0 when it does and 1 when it does not). The figure's three lines are the three bounds estimators of the one inquiry.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Power by ex ante effect on the 0 to 6 scale: how often each interval excludes zero. The lines are the three bounds estimators, not inquiries: there is one inquiry, the average effect. Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Average effect of the Polarized article (points, 0 to 6 scale)", keep = slope == 0)
+```
+
+The bounds pay for validity under any attrition process. The intervals with double sampling are 1.3 points wide, so they exclude zero only when the average effect is close to a full point (power 0.97 at an effect of 1, 0.02 at half a point). The bounds without double sampling, 3.5 points wide, never do. Under no effect, at the design as run, the bounds never exclude zero (rejection rate 0 in every model); with a complete follow-up response in the redesign, the interval with double sampling excludes zero in 3.8 percent of simulations under no effect (coverage 0.962).
+
+Every bounds estimator relies only on random assignment of the arm and of the follow-up, but the ex post models are where the bounds are tested against attrition that is not ignorable, so the finding stays in view. The model descriptions are folded below. The hard-to-reach model is the one that breaks the assumption the base completion makes: the respondents who never answer would have answered higher under the Polarized article than responders like them.
+
+<details><summary>The models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The 464 respondents who never answered wave 2 or the follow-up have no outcome at all, so the model set first completes their outcome from a regression on party identification fitted to everyone observed (initial and follow-up responders, by arm), with residuals drawn from the arm's observed residuals, rounded to the scale's 0.25 steps, and held in [0, 6]. The follow-up responders' means sit within 0.2 of the initial responders', so the base completion treats attriters as like responders given party. Every model then fills in the other arm's outcome for every respondent.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The outcome is a 0 to 6 scale with 4 percent of Polarized and 2.5 percent of Moderate answers at 6 and about 1 percent at 0, so the draws use the two-part model with mass points at both ends, and every potential outcome stays in [0, 6]. The response potential outcomes are common to every model: a respondent's response under the arm they were assigned is what was observed, and under the other arm it is a Bernoulli draw from a logit on party identification (wave 2) or from the arm's follow-up response rate (39 of 50 Moderate, 33 of 50 Polarized). They do not depend on the outcome, so under every model but one the attriters look like responders given party. The exception is the seventh model.
+
+**Hard-to-reach attriters, Polarized +1.5.** A respondent who would answer neither wave 2 nor the follow-up under an arm is invisible in the data, and only the bounds allow for whatever that respondent would answer. In this model the hard-to-reach Polarized respondents (about 10 percent of the sample) answer 1.5 points higher than the Copula OLS model (rho = 0) gives them, held at the top of the scale. The observed outcomes do not move, since a hard-to-reach respondent's outcome was never observed. The true effect rises from 0.10 to 0.24, nearly twice the effect the study found, and the follow-up responders are not like the respondents who never answer. The sample cannot distinguish this model from the others (the 72 follow-up responders look like the initial responders), which is why it is a model and not a finding.
+
+The table counts potential outcomes off the support [0, 6] under every model: there are none.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+The completed outcomes also resemble the observed ones. Within each ex post model, each arm's imputed outcomes (for the respondents assigned to the other arm) have a standard deviation 0.98 to 1.04 times the observed one under every model, and their shares at 0 and 6 sit within 0.014 of the observed shares under Copula OLS and Forest and within 0.025 under the constant-effect model, which cannot reproduce an arm's piles (`output/fidelity_check.csv`).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "Y_Z_moderate", treated = "Y_Z_polarized", axis_label = "Perceived Polarization, wave 2", jitter = 0.1, ncol = 4)
+```
+
+</details>
+
+#### Under the ex post models
+
+Under each ex post model the figure shows, for each bounds estimator, the average identification region over 500 simulations (thick bar) and the average 95 percent interval (thin line). The dotted line marks the true average effect.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+models <- read_csv(file.path("studies", study, "output", "models.csv"), show_col_types = FALSE)
+gg_df <-
+  read_csv(file.path("studies", study, "output", "bounds_summary.csv"), show_col_types = FALSE) |>
+  transmute(design, estimator, estimand, low = ci_low, high = ci_high, region_low, region_high) |>
+  semi_join(filter(models, family != "Ex ante"), by = "design") |>
+  mutate(
+    design = factor(design, levels = filter(models, family != "Ex ante")$design),
+    estimator = factor(estimator, levels = rev(c("Bounds, no DS", "Bounds + DS", "Bounds + DS + party")))
+  )
+ggplot(gg_df, aes(y = estimator, color = estimator)) +
+  geom_linerange(aes(xmin = low, xmax = high), linewidth = 0.6, alpha = 0.7) +
+  geom_linerange(aes(xmin = region_low, xmax = region_high), linewidth = 2.2, alpha = 0.6, na.rm = TRUE) +
+  geom_vline(aes(xintercept = estimand), linetype = "dotted", color = "black") +
+  scale_color_manual(values = method_color) +
+  facet_wrap(~design, ncol = 2) +
+  labs(x = "Average effect of the Polarized article (points)", y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), panel.spacing.x = unit(1.5, "lines"))
+```
+
+The bounds contain the true average effect in every simulation under every model (coverage of the interval is 1.00 throughout, and the identification region contains the effect in every run), including the hard-to-reach model. The identification region with double sampling is 0.93 to 0.96 points wide whatever the model, and 3.25 wide without the follow-up. Poststratifying on party does not narrow them (0.94 against 0.94); it fails to return an interval in 0.6 to 1.6 percent of the simulations, when a party stratum has fewer than two follow-up responders in an arm.
+
+<details><summary>Diagnosands under the ex post models</summary>
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest", "Study-specific"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+A future study of attrition with a double sampling stage needs to know what the follow-up buys, and what would buy more. The variations hold four models fixed: two ex ante effects (none, and half a point on the 0 to 6 scale), the Copula OLS model at rho = 0 (heterogeneous effects, attriters like responders given party), and the hard-to-reach model, under which the follow-up responders are not like the respondents who never answer. The bounds rely only on random assignment of the arm and of the follow-up, so they should hold under every model; the hard-to-reach model checks that they do.
+
+The variations change one thing at a time from the design as run (1,980 respondents, 50 nonrespondents invited per arm, 72 percent of the invited responding): the number invited per arm (25, 50, 100, 200, and every nonrespondent, about 270 per arm), the follow-up response rate (50, 72, 90, and 100 percent, redrawn independently of the outcome, so the hard-to-reach model, whose never-responders are defined by the as-run response, is left off that axis), and the number of respondents (1,980, 3,960, and 7,920 with 50 invited per arm). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement. Every variation assigns by simple random assignment with probability one half, as the study did, so the baseline variation is the as-run design. Untested: a follow-up targeted at likely responders or at a party stratum, a different incentive for each arm, and second-stage nonresponse that depends on the outcome in a way other than the hard-to-reach shift.
+
+The width of the 95 percent interval (in scale points) is the quantity the bounds exist to shrink, and it does not depend on the effect, so the figures plot it under the Copula OLS model.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Mean width of the 95 percent interval (scale points) by the number of nonrespondents invited per arm, 1,980 respondents (Copula OLS, rho = 0). The last point is every nonrespondent (about 270 per arm)."
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+gg_df <-
+  variations |>
+  filter(model == "Copula OLS, rho = 0", n == 1980, follow_rate == 0.72, method != "Bounds + DS + party") |>
+  mutate(invited = if_else(n_follow > 1000, 270, n_follow))
+label_df <- filter(gg_df, invited == 270)
+ggplot(gg_df, aes(invited, ci_width, color = method)) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 2) +
+  geom_text_repel(data = label_df, aes(label = method), direction = "y", nudge_x = 0.05, hjust = 0, size = 3.2, segment.color = NA, seed = 343) +
+  scale_x_log10(breaks = c(25, 50, 100, 200, 270), labels = c("25", "50", "100", "200", "all"), expand = expansion(mult = c(0.05, 0.4))) +
+  scale_y_continuous(limits = c(0, NA)) +
+  scale_color_manual(values = method_color) +
+  labs(x = "Nonrespondents invited per arm", y = "Mean width of the 95% interval") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+The follow-up is what makes the bounds usable, and 50 per arm gets most of the way. The interval with no double sampling is 3.50 points wide (more than half the scale). Inviting 50 nonrespondents per arm cuts it to 1.28 points, a 63 percent reduction, and 100 per arm gives 1.21 (65 percent). Beyond that the gain is slight: 200 per arm gives 1.17, and inviting every nonrespondent gives 1.16, a floor set by the 28 percent of invitees who do not respond, whom the bounds must treat as unknown. Poststratifying on party gives the same width and fails to return an interval in a quarter of the simulations at 25 invited per arm (about five Republican nonrespondents per arm), 2 percent or less at 50, and none at 100 or more, so it needs at least 100 invited per arm to be safe.
+
+Raising the follow-up response rate buys far more than inviting more people.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Mean width of the 95 percent interval (scale points) by the follow-up response rate, 1,980 respondents, 50 invited per arm (Copula OLS, rho = 0)."
+gg_df <-
+  variations |>
+  filter(model == "Copula OLS, rho = 0", n == 1980, n_follow == 50, method != "Bounds + DS + party")
+label_df <- filter(gg_df, follow_rate == 1)
+ggplot(gg_df, aes(follow_rate, ci_width, color = method)) +
+  geom_line(linewidth = 0.7) +
+  geom_point(size = 2) +
+  geom_text_repel(data = label_df, aes(label = method), direction = "y", nudge_x = 0.05, hjust = 0, size = 3.2, segment.color = NA, seed = 343) +
+  scale_x_continuous(breaks = c(0.5, 0.72, 0.9, 1), labels = scales::label_percent(), expand = expansion(mult = c(0.05, 0.4))) +
+  scale_y_continuous(limits = c(0, NA)) +
+  scale_color_manual(values = method_color) +
+  labs(x = "Follow-up response rate (as run: 72%)", y = "Mean width of the 95% interval") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+With 50 invited per arm, a 50 percent response rate gives an interval 1.98 points wide, the as-run 72 percent gives 1.28, 90 percent gives 0.63, and a complete response gives 0.33, the width of the sampling error alone, at which point the bounds collapse to a point estimate. The change is the difference between a half-point effect that goes undetected (power 0.03 at 72 percent) and one that is detected with power 0.94 at 90 percent and 1.00 at 100 percent. A study that can raise the incentive, or follow the invitation with a second request, should spend there before it spends on a longer invitation list. The respondents hardly matter: doubling or quadrupling the sample changes the interval from 1.28 to 1.26 at both 3,960 and 7,920 respondents (50 invited per arm), because the width is set by the nonresponse that remains, not by the sampling error in the arms.
+
+<details><summary>All variations</summary>
+
+```{r}
+variations |>
+  arrange(model, method, n, n_follow, follow_rate) |>
+  select(Model = model, Respondents = n, Invited = n_follow, `Follow-up rate` = follow_rate, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage, `Interval width` = ci_width, `Region width` = region_width,
+    `Interval missing` = ci_missing) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, `Interval width`, `Region width`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Interval missing`), decimals = 2) |>
+  fmt_integer(c(Respondents, Invited)) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+A follow-up to the double sampling experiment needs a larger follow-up response rate more than a longer invitation list or a larger sample. The bounds with double sampling detect an average effect only when it clears about half the interval's width, which at the design as run (50 nonrespondents invited per arm, 72 percent responding) is a minimum detectable effect of about `r sprintf("%.2f", mde_at(mde_invited, 50))` scale points with power 0.8 (a normal approximation from the half-point model, see the note below the figures), several times the effect the study found. Inviting every nonrespondent leaves it at `r sprintf("%.2f", mde_at(mde_invited, 270))`. A follow-up response rate of 90 percent brings it to `r sprintf("%.2f", mde_at(mde_rate, 90))`, and a complete response to `r sprintf("%.2f", mde_at(mde_rate, 100))`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest average effect whose interval excludes zero with power 0.8 by a normal approximation from the half-point model (the grid simulates only effects 0 and 0.5), in points on the 0 to 6 scale, by the number of nonrespondents invited per arm (log scale; 270 is every nonrespondent), 1,980 respondents and a 72 percent follow-up response. One line per bounds estimator. The dotted line marks the design as run."
+gg_df <- mde_invited
+mde_plot(gg_df, as_run = 50, x_label = "Nonrespondents invited per arm", y_label = "Minimum detectable effect (scale points)")
+```
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest average effect whose interval excludes zero with power 0.8 by a normal approximation from the half-point model (the grid simulates only effects 0 and 0.5), in points on the 0 to 6 scale, by the follow-up response rate (percent, log scale), 1,980 respondents and 50 invited per arm. The dotted line marks the design as run."
+gg_df <- mde_rate
+mde_plot(gg_df, as_run = 72, x_label = "Follow-up response rate (percent)", y_label = "Minimum detectable effect (scale points)")
+```
+
+The bounds are not a point estimate with a standard error, so the minimum detectable effect is not 2.8 standard deviations. The interval excludes zero when the effect, less the midpoint's bias (the midpoint of the identification region sits `r sprintf("%.2f", -mean(bounds$bias[bounds$method == "Bounds + DS" & bounds$n == 1980 & bounds$n_follow == 50 & bounds$follow_rate == 0.72]))` below the effect at the design as run), clears half the interval's width plus 0.84 standard deviations of the midpoint, and the figures plot that effect under the ex ante model with an effect of half a point. The curve is a normal approximation extrapolated from that one effect size: the grid simulates only effects 0 and 0.5, so the minimum detectable effects of 0.4 and below are not simulated crossings, and the as-run value of about 0.8 is likely somewhat optimistic. The simulated power agrees with the same arithmetic: across the `r nrow(filter(bounds, method == "Bounds + DS"))` variations of the half-point model, the largest gap between simulated power and the power the width, bias, and standard deviation predict is `r sprintf("%.2f", abs(power_gap$power - power_gap$predicted_power))` (`r sprintf("%.2f", power_gap$power)` simulated against `r sprintf("%.2f", power_gap$predicted_power)`). At a follow-up response rate of 90 percent the minimum detectable effect is below the half-point effect the model holds and its simulated power is `r sprintf("%.2f", bounds$power[bounds$method == "Bounds + DS" & bounds$n == 1980 & bounds$n_follow == 50 & bounds$follow_rate == 0.9])`; at the design as run it is far above, and simulated power is `r sprintf("%.2f", bounds$power[bounds$method == "Bounds + DS" & bounds$n == 1980 & bounds$n_follow == 50 & bounds$follow_rate == 0.72])`.
+
+No simulated number invited (up to every nonrespondent) or respondent count (up to 7,920) reaches power 0.8 at a half-point effect (power at most 0.04), so the recommendation of about 100 invited rests on interval width and on the poststratified interval returning in every simulation, not on the power rule. Field the follow-up with about 100 nonrespondents per arm, put the effort into the response rate, and report the bounds with double sampling (and with party poststratification when each party stratum has several follow-up responders per arm). The recommendation does not rest on a model of who attrits: at the as-run design the interval with double sampling is 1.28 to 1.29 points wide and covers the effect in every simulation under all four held models, the hard-to-reach model included.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The data are read from the maintained replication repository's copy of the deposit (`original/levendusky_mturk_clean.csv`, fetched by `download_original.R`). The deposit has 2,955 respondents, all of which appear in the MTurk sample of the Studies 12 and 13 polarization experiment in Coppock (2019a), matched on arm, wave 1 Perceived Polarization, and wave 1 Extremity: that file has 2,972 MTurk respondents (1,001 Moderate, 985 Placebo, 986 Polarized against 995, 975, and 985 here), so the two are the same experiment and the 2019 file holds 17 more wave 1 completes that the deposit lacks. The placebo arm and the second outcome (Extremity) are not declared, so Appendix Table 2's pairwise bounds are not reproduced.

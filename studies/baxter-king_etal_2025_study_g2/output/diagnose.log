@@ -1,0 +1,1455 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 13 × 12
+   inquiry               source                  published_estimate published_se
+   <chr>                 <chr>                                <dbl>        <dbl>
+ 1 ate_concert_friend    Table S3                           0.00613       0.0305
+ 2 ate_restaurant_friend Table S3                           0.0563        0.0320
+ 3 ate_team_friend       Table S3                           0.0594        0.0324
+ 4 ate_trip_friend       Table S3                           0.0741        0.0356
+ 5 ate_concert_solo      Table S3                          -0.00664       0.0265
+ 6 ate_restaurant_solo   Table S3                           0.0713        0.0301
+ 7 ate_team_solo         Table S3                           0.0401        0.0271
+ 8 ate_trip_solo         Table S3                           0.0580        0.0341
+ 9 ate_concert           Table S4                           0.00126       0.0206
+10 ate_restaurant        Table S4                           0.0604        0.0223
+11 ate_team              Table S4                           0.0545        0.0218
+12 ate_trip              Table S4                           0.0721        0.0254
+13 sd_activity           Joint test (text claim)           NA            NA     
+   published_p figure_estimate figure_se declared_estimate declared_se
+         <dbl>           <dbl>     <dbl>             <dbl>       <dbl>
+ 1     0.841           0.00613    0.0305           0.00613      0.0305
+ 2     0.0794          0.0563     0.0320           0.0563       0.0320
+ 3     0.0671          0.0594     0.0324           0.0594       0.0324
+ 4     0.0377          0.0741     0.0356           0.0741       0.0356
+ 5     0.803          -0.00664    0.0265          -0.00664      0.0265
+ 6     0.0180          0.0713     0.0301           0.0713       0.0301
+ 7     0.139           0.0401     0.0271           0.0401       0.0271
+ 8     0.0887          0.0580     0.0341           0.0580       0.0341
+ 9     0.951           0.00126    0.0206           0.00126      0.0206
+10     0.00686         0.0604     0.0223           0.0604       0.0223
+11     0.0125          0.0545     0.0218           0.0545       0.0218
+12     0.00458         0.0721     0.0254           0.0721       0.0254
+13     0.0996         NA         NA               NA           NA     
+   reproduces figure_matches_table declared_p
+   <lgl>      <lgl>                     <dbl>
+ 1 TRUE       TRUE                    NA     
+ 2 TRUE       TRUE                    NA     
+ 3 TRUE       TRUE                    NA     
+ 4 TRUE       TRUE                    NA     
+ 5 TRUE       TRUE                    NA     
+ 6 TRUE       TRUE                    NA     
+ 7 TRUE       TRUE                    NA     
+ 8 TRUE       TRUE                    NA     
+ 9 TRUE       TRUE                    NA     
+10 TRUE       TRUE                    NA     
+11 TRUE       TRUE                    NA     
+12 TRUE       TRUE                    NA     
+13 TRUE       NA                       0.0996
+# A tibble: 16 × 5
+   inquiry                method         estimate std.error p.value
+   <chr>                  <chr>             <dbl>     <dbl>   <dbl>
+ 1 ate_concert            DIM              0.0115    0.0239 0.629  
+ 2 ate_restaurant         DIM              0.0552    0.0240 0.0214 
+ 3 ate_team               DIM              0.0540    0.0242 0.0257 
+ 4 ate_trip               DIM              0.0748    0.0271 0.00575
+ 5 sate_concert_friend    Lin unweighted   0.0395    0.0218 0.0708 
+ 6 sate_concert_solo      Lin unweighted   0.0233    0.0202 0.249  
+ 7 sate_restaurant_friend Lin unweighted   0.0443    0.0206 0.0314 
+ 8 sate_restaurant_solo   Lin unweighted   0.0302    0.0190 0.112  
+ 9 sate_team_friend       Lin unweighted   0.0286    0.0222 0.198  
+10 sate_team_solo         Lin unweighted   0.0207    0.0206 0.315  
+11 sate_trip_friend       Lin unweighted   0.0450    0.0226 0.0468 
+12 sate_trip_solo         Lin unweighted   0.0555    0.0234 0.0180 
+13 sate_concert           Lin unweighted   0.0298    0.0148 0.0444 
+14 sate_restaurant        Lin unweighted   0.0383    0.0139 0.00603
+15 sate_team              Lin unweighted   0.0287    0.0153 0.0604 
+16 sate_trip              Lin unweighted   0.0521    0.0163 0.00137
+2026-12-12 21:53:07.67113 Sharp null
+2026-12-12 21:55:41.642203 Constant, observed DIM
+2026-12-12 21:58:13.202665 Copula OLS, rho = 0
+2026-12-12 22:00:44.595056 Copula OLS, rho = 1
+2026-12-12 22:03:16.446398 Forest, rho = 0
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: T_mandate:raceAAPI_c. A dropped treatment interaction is not a dropped covariate: with raceAAPI_c no longer interacted with the treatment, T_mandate is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: T_mandate:raceAAPI_c. A dropped treatment interaction is not a dropped covariate: with raceAAPI_c no longer interacted with the treatment, T_mandate is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+2026-12-12 22:05:48.070991 Forest, rho = 1
+2026-12-12 22:08:20.846623 Ex ante, effect = 0, slope = 0
+2026-12-12 22:10:52.587212 Ex ante, effect = 0.02, slope = 0
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: T_mandate:raceAAPI_c. A dropped treatment interaction is not a dropped covariate: with raceAAPI_c no longer interacted with the treatment, T_mandate is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: T_mandate:raceAAPI_c. A dropped treatment interaction is not a dropped covariate: with raceAAPI_c no longer interacted with the treatment, T_mandate is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+2026-12-12 22:13:23.10367 Ex ante, effect = 0.04, slope = 0
+2026-12-12 22:15:52.598574 Ex ante, effect = 0.06, slope = 0
+2026-12-12 22:18:22.532861 Ex ante, effect = 0.08, slope = 0
+2026-12-12 22:20:51.951475 Ex ante, effect = 0.1, slope = 0
+2026-12-12 22:23:21.308826 Ex ante, activities differ, effect = 0.047
+# A tibble: 377 × 14
+    design                                     inquiry               
+    <chr>                                      <chr>                 
+  1 Sharp null                                 ate_concert           
+  2 Sharp null                                 ate_concert           
+  3 Sharp null                                 ate_concert_friend    
+  4 Sharp null                                 ate_concert_solo      
+  5 Sharp null                                 ate_restaurant        
+  6 Sharp null                                 ate_restaurant        
+  7 Sharp null                                 ate_restaurant_friend 
+  8 Sharp null                                 ate_restaurant_solo   
+  9 Sharp null                                 ate_team              
+ 10 Sharp null                                 ate_team              
+ 11 Sharp null                                 ate_team_friend       
+ 12 Sharp null                                 ate_team_solo         
+ 13 Sharp null                                 ate_trip              
+ 14 Sharp null                                 ate_trip              
+ 15 Sharp null                                 ate_trip_friend       
+ 16 Sharp null                                 ate_trip_solo         
+ 17 Sharp null                                 sate_concert          
+ 18 Sharp null                                 sate_concert_friend   
+ 19 Sharp null                                 sate_concert_solo     
+ 20 Sharp null                                 sate_restaurant       
+ 21 Sharp null                                 sate_restaurant_friend
+ 22 Sharp null                                 sate_restaurant_solo  
+ 23 Sharp null                                 sate_team             
+ 24 Sharp null                                 sate_team_friend      
+ 25 Sharp null                                 sate_team_solo        
+ 26 Sharp null                                 sate_trip             
+ 27 Sharp null                                 sate_trip_friend      
+ 28 Sharp null                                 sate_trip_solo        
+ 29 Sharp null                                 sd_activity           
+ 30 Constant, observed DIM                     ate_concert           
+ 31 Constant, observed DIM                     ate_concert           
+ 32 Constant, observed DIM                     ate_concert_friend    
+ 33 Constant, observed DIM                     ate_concert_solo      
+ 34 Constant, observed DIM                     ate_restaurant        
+ 35 Constant, observed DIM                     ate_restaurant        
+ 36 Constant, observed DIM                     ate_restaurant_friend 
+ 37 Constant, observed DIM                     ate_restaurant_solo   
+ 38 Constant, observed DIM                     ate_team              
+ 39 Constant, observed DIM                     ate_team              
+ 40 Constant, observed DIM                     ate_team_friend       
+ 41 Constant, observed DIM                     ate_team_solo         
+ 42 Constant, observed DIM                     ate_trip              
+ 43 Constant, observed DIM                     ate_trip              
+ 44 Constant, observed DIM                     ate_trip_friend       
+ 45 Constant, observed DIM                     ate_trip_solo         
+ 46 Constant, observed DIM                     sate_concert          
+ 47 Constant, observed DIM                     sate_concert_friend   
+ 48 Constant, observed DIM                     sate_concert_solo     
+ 49 Constant, observed DIM                     sate_restaurant       
+ 50 Constant, observed DIM                     sate_restaurant_friend
+ 51 Constant, observed DIM                     sate_restaurant_solo  
+ 52 Constant, observed DIM                     sate_team             
+ 53 Constant, observed DIM                     sate_team_friend      
+ 54 Constant, observed DIM                     sate_team_solo        
+ 55 Constant, observed DIM                     sate_trip             
+ 56 Constant, observed DIM                     sate_trip_friend      
+ 57 Constant, observed DIM                     sate_trip_solo        
+ 58 Constant, observed DIM                     sd_activity           
+ 59 Copula OLS, rho = 0                        ate_concert           
+ 60 Copula OLS, rho = 0                        ate_concert           
+ 61 Copula OLS, rho = 0                        ate_concert_friend    
+ 62 Copula OLS, rho = 0                        ate_concert_solo      
+ 63 Copula OLS, rho = 0                        ate_restaurant        
+ 64 Copula OLS, rho = 0                        ate_restaurant        
+ 65 Copula OLS, rho = 0                        ate_restaurant_friend 
+ 66 Copula OLS, rho = 0                        ate_restaurant_solo   
+ 67 Copula OLS, rho = 0                        ate_team              
+ 68 Copula OLS, rho = 0                        ate_team              
+ 69 Copula OLS, rho = 0                        ate_team_friend       
+ 70 Copula OLS, rho = 0                        ate_team_solo         
+ 71 Copula OLS, rho = 0                        ate_trip              
+ 72 Copula OLS, rho = 0                        ate_trip              
+ 73 Copula OLS, rho = 0                        ate_trip_friend       
+ 74 Copula OLS, rho = 0                        ate_trip_solo         
+ 75 Copula OLS, rho = 0                        sate_concert          
+ 76 Copula OLS, rho = 0                        sate_concert_friend   
+ 77 Copula OLS, rho = 0                        sate_concert_solo     
+ 78 Copula OLS, rho = 0                        sate_restaurant       
+ 79 Copula OLS, rho = 0                        sate_restaurant_friend
+ 80 Copula OLS, rho = 0                        sate_restaurant_solo  
+ 81 Copula OLS, rho = 0                        sate_team             
+ 82 Copula OLS, rho = 0                        sate_team_friend      
+ 83 Copula OLS, rho = 0                        sate_team_solo        
+ 84 Copula OLS, rho = 0                        sate_trip             
+ 85 Copula OLS, rho = 0                        sate_trip_friend      
+ 86 Copula OLS, rho = 0                        sate_trip_solo        
+ 87 Copula OLS, rho = 0                        sd_activity           
+ 88 Copula OLS, rho = 1                        ate_concert           
+ 89 Copula OLS, rho = 1                        ate_concert           
+ 90 Copula OLS, rho = 1                        ate_concert_friend    
+ 91 Copula OLS, rho = 1                        ate_concert_solo      
+ 92 Copula OLS, rho = 1                        ate_restaurant        
+ 93 Copula OLS, rho = 1                        ate_restaurant        
+ 94 Copula OLS, rho = 1                        ate_restaurant_friend 
+ 95 Copula OLS, rho = 1                        ate_restaurant_solo   
+ 96 Copula OLS, rho = 1                        ate_team              
+ 97 Copula OLS, rho = 1                        ate_team              
+ 98 Copula OLS, rho = 1                        ate_team_friend       
+ 99 Copula OLS, rho = 1                        ate_team_solo         
+100 Copula OLS, rho = 1                        ate_trip              
+101 Copula OLS, rho = 1                        ate_trip              
+102 Copula OLS, rho = 1                        ate_trip_friend       
+103 Copula OLS, rho = 1                        ate_trip_solo         
+104 Copula OLS, rho = 1                        sate_concert          
+105 Copula OLS, rho = 1                        sate_concert_friend   
+106 Copula OLS, rho = 1                        sate_concert_solo     
+107 Copula OLS, rho = 1                        sate_restaurant       
+108 Copula OLS, rho = 1                        sate_restaurant_friend
+109 Copula OLS, rho = 1                        sate_restaurant_solo  
+110 Copula OLS, rho = 1                        sate_team             
+111 Copula OLS, rho = 1                        sate_team_friend      
+112 Copula OLS, rho = 1                        sate_team_solo        
+113 Copula OLS, rho = 1                        sate_trip             
+114 Copula OLS, rho = 1                        sate_trip_friend      
+115 Copula OLS, rho = 1                        sate_trip_solo        
+116 Copula OLS, rho = 1                        sd_activity           
+117 Forest, rho = 0                            ate_concert           
+118 Forest, rho = 0                            ate_concert           
+119 Forest, rho = 0                            ate_concert_friend    
+120 Forest, rho = 0                            ate_concert_solo      
+121 Forest, rho = 0                            ate_restaurant        
+122 Forest, rho = 0                            ate_restaurant        
+123 Forest, rho = 0                            ate_restaurant_friend 
+124 Forest, rho = 0                            ate_restaurant_solo   
+125 Forest, rho = 0                            ate_team              
+126 Forest, rho = 0                            ate_team              
+127 Forest, rho = 0                            ate_team_friend       
+128 Forest, rho = 0                            ate_team_solo         
+129 Forest, rho = 0                            ate_trip              
+130 Forest, rho = 0                            ate_trip              
+131 Forest, rho = 0                            ate_trip_friend       
+132 Forest, rho = 0                            ate_trip_solo         
+133 Forest, rho = 0                            sate_concert          
+134 Forest, rho = 0                            sate_concert_friend   
+135 Forest, rho = 0                            sate_concert_solo     
+136 Forest, rho = 0                            sate_restaurant       
+137 Forest, rho = 0                            sate_restaurant_friend
+138 Forest, rho = 0                            sate_restaurant_solo  
+139 Forest, rho = 0                            sate_team             
+140 Forest, rho = 0                            sate_team_friend      
+141 Forest, rho = 0                            sate_team_solo        
+142 Forest, rho = 0                            sate_trip             
+143 Forest, rho = 0                            sate_trip_friend      
+144 Forest, rho = 0                            sate_trip_solo        
+145 Forest, rho = 0                            sd_activity           
+146 Forest, rho = 1                            ate_concert           
+147 Forest, rho = 1                            ate_concert           
+148 Forest, rho = 1                            ate_concert_friend    
+149 Forest, rho = 1                            ate_concert_solo      
+150 Forest, rho = 1                            ate_restaurant        
+151 Forest, rho = 1                            ate_restaurant        
+152 Forest, rho = 1                            ate_restaurant_friend 
+153 Forest, rho = 1                            ate_restaurant_solo   
+154 Forest, rho = 1                            ate_team              
+155 Forest, rho = 1                            ate_team              
+156 Forest, rho = 1                            ate_team_friend       
+157 Forest, rho = 1                            ate_team_solo         
+158 Forest, rho = 1                            ate_trip              
+159 Forest, rho = 1                            ate_trip              
+160 Forest, rho = 1                            ate_trip_friend       
+161 Forest, rho = 1                            ate_trip_solo         
+162 Forest, rho = 1                            sate_concert          
+163 Forest, rho = 1                            sate_concert_friend   
+164 Forest, rho = 1                            sate_concert_solo     
+165 Forest, rho = 1                            sate_restaurant       
+166 Forest, rho = 1                            sate_restaurant_friend
+167 Forest, rho = 1                            sate_restaurant_solo  
+168 Forest, rho = 1                            sate_team             
+169 Forest, rho = 1                            sate_team_friend      
+170 Forest, rho = 1                            sate_team_solo        
+171 Forest, rho = 1                            sate_trip             
+172 Forest, rho = 1                            sate_trip_friend      
+173 Forest, rho = 1                            sate_trip_solo        
+174 Forest, rho = 1                            sd_activity           
+175 Ex ante, effect = 0, slope = 0             ate_concert           
+176 Ex ante, effect = 0, slope = 0             ate_concert           
+177 Ex ante, effect = 0, slope = 0             ate_concert_friend    
+178 Ex ante, effect = 0, slope = 0             ate_concert_solo      
+179 Ex ante, effect = 0, slope = 0             ate_restaurant        
+180 Ex ante, effect = 0, slope = 0             ate_restaurant        
+181 Ex ante, effect = 0, slope = 0             ate_restaurant_friend 
+182 Ex ante, effect = 0, slope = 0             ate_restaurant_solo   
+183 Ex ante, effect = 0, slope = 0             ate_team              
+184 Ex ante, effect = 0, slope = 0             ate_team              
+185 Ex ante, effect = 0, slope = 0             ate_team_friend       
+186 Ex ante, effect = 0, slope = 0             ate_team_solo         
+187 Ex ante, effect = 0, slope = 0             ate_trip              
+188 Ex ante, effect = 0, slope = 0             ate_trip              
+189 Ex ante, effect = 0, slope = 0             ate_trip_friend       
+190 Ex ante, effect = 0, slope = 0             ate_trip_solo         
+191 Ex ante, effect = 0, slope = 0             sate_concert          
+192 Ex ante, effect = 0, slope = 0             sate_concert_friend   
+193 Ex ante, effect = 0, slope = 0             sate_concert_solo     
+194 Ex ante, effect = 0, slope = 0             sate_restaurant       
+195 Ex ante, effect = 0, slope = 0             sate_restaurant_friend
+196 Ex ante, effect = 0, slope = 0             sate_restaurant_solo  
+197 Ex ante, effect = 0, slope = 0             sate_team             
+198 Ex ante, effect = 0, slope = 0             sate_team_friend      
+199 Ex ante, effect = 0, slope = 0             sate_team_solo        
+200 Ex ante, effect = 0, slope = 0             sate_trip             
+201 Ex ante, effect = 0, slope = 0             sate_trip_friend      
+202 Ex ante, effect = 0, slope = 0             sate_trip_solo        
+203 Ex ante, effect = 0, slope = 0             sd_activity           
+204 Ex ante, effect = 0.02, slope = 0          ate_concert           
+205 Ex ante, effect = 0.02, slope = 0          ate_concert           
+206 Ex ante, effect = 0.02, slope = 0          ate_concert_friend    
+207 Ex ante, effect = 0.02, slope = 0          ate_concert_solo      
+208 Ex ante, effect = 0.02, slope = 0          ate_restaurant        
+209 Ex ante, effect = 0.02, slope = 0          ate_restaurant        
+210 Ex ante, effect = 0.02, slope = 0          ate_restaurant_friend 
+211 Ex ante, effect = 0.02, slope = 0          ate_restaurant_solo   
+212 Ex ante, effect = 0.02, slope = 0          ate_team              
+213 Ex ante, effect = 0.02, slope = 0          ate_team              
+214 Ex ante, effect = 0.02, slope = 0          ate_team_friend       
+215 Ex ante, effect = 0.02, slope = 0          ate_team_solo         
+216 Ex ante, effect = 0.02, slope = 0          ate_trip              
+217 Ex ante, effect = 0.02, slope = 0          ate_trip              
+218 Ex ante, effect = 0.02, slope = 0          ate_trip_friend       
+219 Ex ante, effect = 0.02, slope = 0          ate_trip_solo         
+220 Ex ante, effect = 0.02, slope = 0          sate_concert          
+221 Ex ante, effect = 0.02, slope = 0          sate_concert_friend   
+222 Ex ante, effect = 0.02, slope = 0          sate_concert_solo     
+223 Ex ante, effect = 0.02, slope = 0          sate_restaurant       
+224 Ex ante, effect = 0.02, slope = 0          sate_restaurant_friend
+225 Ex ante, effect = 0.02, slope = 0          sate_restaurant_solo  
+226 Ex ante, effect = 0.02, slope = 0          sate_team             
+227 Ex ante, effect = 0.02, slope = 0          sate_team_friend      
+228 Ex ante, effect = 0.02, slope = 0          sate_team_solo        
+229 Ex ante, effect = 0.02, slope = 0          sate_trip             
+230 Ex ante, effect = 0.02, slope = 0          sate_trip_friend      
+231 Ex ante, effect = 0.02, slope = 0          sate_trip_solo        
+232 Ex ante, effect = 0.02, slope = 0          sd_activity           
+233 Ex ante, effect = 0.04, slope = 0          ate_concert           
+234 Ex ante, effect = 0.04, slope = 0          ate_concert           
+235 Ex ante, effect = 0.04, slope = 0          ate_concert_friend    
+236 Ex ante, effect = 0.04, slope = 0          ate_concert_solo      
+237 Ex ante, effect = 0.04, slope = 0          ate_restaurant        
+238 Ex ante, effect = 0.04, slope = 0          ate_restaurant        
+239 Ex ante, effect = 0.04, slope = 0          ate_restaurant_friend 
+240 Ex ante, effect = 0.04, slope = 0          ate_restaurant_solo   
+241 Ex ante, effect = 0.04, slope = 0          ate_team              
+242 Ex ante, effect = 0.04, slope = 0          ate_team              
+243 Ex ante, effect = 0.04, slope = 0          ate_team_friend       
+244 Ex ante, effect = 0.04, slope = 0          ate_team_solo         
+245 Ex ante, effect = 0.04, slope = 0          ate_trip              
+246 Ex ante, effect = 0.04, slope = 0          ate_trip              
+247 Ex ante, effect = 0.04, slope = 0          ate_trip_friend       
+248 Ex ante, effect = 0.04, slope = 0          ate_trip_solo         
+249 Ex ante, effect = 0.04, slope = 0          sate_concert          
+250 Ex ante, effect = 0.04, slope = 0          sate_concert_friend   
+251 Ex ante, effect = 0.04, slope = 0          sate_concert_solo     
+252 Ex ante, effect = 0.04, slope = 0          sate_restaurant       
+253 Ex ante, effect = 0.04, slope = 0          sate_restaurant_friend
+254 Ex ante, effect = 0.04, slope = 0          sate_restaurant_solo  
+255 Ex ante, effect = 0.04, slope = 0          sate_team             
+256 Ex ante, effect = 0.04, slope = 0          sate_team_friend      
+257 Ex ante, effect = 0.04, slope = 0          sate_team_solo        
+258 Ex ante, effect = 0.04, slope = 0          sate_trip             
+259 Ex ante, effect = 0.04, slope = 0          sate_trip_friend      
+260 Ex ante, effect = 0.04, slope = 0          sate_trip_solo        
+261 Ex ante, effect = 0.04, slope = 0          sd_activity           
+262 Ex ante, effect = 0.06, slope = 0          ate_concert           
+263 Ex ante, effect = 0.06, slope = 0          ate_concert           
+264 Ex ante, effect = 0.06, slope = 0          ate_concert_friend    
+265 Ex ante, effect = 0.06, slope = 0          ate_concert_solo      
+266 Ex ante, effect = 0.06, slope = 0          ate_restaurant        
+267 Ex ante, effect = 0.06, slope = 0          ate_restaurant        
+268 Ex ante, effect = 0.06, slope = 0          ate_restaurant_friend 
+269 Ex ante, effect = 0.06, slope = 0          ate_restaurant_solo   
+270 Ex ante, effect = 0.06, slope = 0          ate_team              
+271 Ex ante, effect = 0.06, slope = 0          ate_team              
+272 Ex ante, effect = 0.06, slope = 0          ate_team_friend       
+273 Ex ante, effect = 0.06, slope = 0          ate_team_solo         
+274 Ex ante, effect = 0.06, slope = 0          ate_trip              
+275 Ex ante, effect = 0.06, slope = 0          ate_trip              
+276 Ex ante, effect = 0.06, slope = 0          ate_trip_friend       
+277 Ex ante, effect = 0.06, slope = 0          ate_trip_solo         
+278 Ex ante, effect = 0.06, slope = 0          sate_concert          
+279 Ex ante, effect = 0.06, slope = 0          sate_concert_friend   
+280 Ex ante, effect = 0.06, slope = 0          sate_concert_solo     
+281 Ex ante, effect = 0.06, slope = 0          sate_restaurant       
+282 Ex ante, effect = 0.06, slope = 0          sate_restaurant_friend
+283 Ex ante, effect = 0.06, slope = 0          sate_restaurant_solo  
+284 Ex ante, effect = 0.06, slope = 0          sate_team             
+285 Ex ante, effect = 0.06, slope = 0          sate_team_friend      
+286 Ex ante, effect = 0.06, slope = 0          sate_team_solo        
+287 Ex ante, effect = 0.06, slope = 0          sate_trip             
+288 Ex ante, effect = 0.06, slope = 0          sate_trip_friend      
+289 Ex ante, effect = 0.06, slope = 0          sate_trip_solo        
+290 Ex ante, effect = 0.06, slope = 0          sd_activity           
+291 Ex ante, effect = 0.08, slope = 0          ate_concert           
+292 Ex ante, effect = 0.08, slope = 0          ate_concert           
+293 Ex ante, effect = 0.08, slope = 0          ate_concert_friend    
+294 Ex ante, effect = 0.08, slope = 0          ate_concert_solo      
+295 Ex ante, effect = 0.08, slope = 0          ate_restaurant        
+296 Ex ante, effect = 0.08, slope = 0          ate_restaurant        
+297 Ex ante, effect = 0.08, slope = 0          ate_restaurant_friend 
+298 Ex ante, effect = 0.08, slope = 0          ate_restaurant_solo   
+299 Ex ante, effect = 0.08, slope = 0          ate_team              
+300 Ex ante, effect = 0.08, slope = 0          ate_team              
+301 Ex ante, effect = 0.08, slope = 0          ate_team_friend       
+302 Ex ante, effect = 0.08, slope = 0          ate_team_solo         
+303 Ex ante, effect = 0.08, slope = 0          ate_trip              
+304 Ex ante, effect = 0.08, slope = 0          ate_trip              
+305 Ex ante, effect = 0.08, slope = 0          ate_trip_friend       
+306 Ex ante, effect = 0.08, slope = 0          ate_trip_solo         
+307 Ex ante, effect = 0.08, slope = 0          sate_concert          
+308 Ex ante, effect = 0.08, slope = 0          sate_concert_friend   
+309 Ex ante, effect = 0.08, slope = 0          sate_concert_solo     
+310 Ex ante, effect = 0.08, slope = 0          sate_restaurant       
+311 Ex ante, effect = 0.08, slope = 0          sate_restaurant_friend
+312 Ex ante, effect = 0.08, slope = 0          sate_restaurant_solo  
+313 Ex ante, effect = 0.08, slope = 0          sate_team             
+314 Ex ante, effect = 0.08, slope = 0          sate_team_friend      
+315 Ex ante, effect = 0.08, slope = 0          sate_team_solo        
+316 Ex ante, effect = 0.08, slope = 0          sate_trip             
+317 Ex ante, effect = 0.08, slope = 0          sate_trip_friend      
+318 Ex ante, effect = 0.08, slope = 0          sate_trip_solo        
+319 Ex ante, effect = 0.08, slope = 0          sd_activity           
+320 Ex ante, effect = 0.1, slope = 0           ate_concert           
+321 Ex ante, effect = 0.1, slope = 0           ate_concert           
+322 Ex ante, effect = 0.1, slope = 0           ate_concert_friend    
+323 Ex ante, effect = 0.1, slope = 0           ate_concert_solo      
+324 Ex ante, effect = 0.1, slope = 0           ate_restaurant        
+325 Ex ante, effect = 0.1, slope = 0           ate_restaurant        
+326 Ex ante, effect = 0.1, slope = 0           ate_restaurant_friend 
+327 Ex ante, effect = 0.1, slope = 0           ate_restaurant_solo   
+328 Ex ante, effect = 0.1, slope = 0           ate_team              
+329 Ex ante, effect = 0.1, slope = 0           ate_team              
+330 Ex ante, effect = 0.1, slope = 0           ate_team_friend       
+331 Ex ante, effect = 0.1, slope = 0           ate_team_solo         
+332 Ex ante, effect = 0.1, slope = 0           ate_trip              
+333 Ex ante, effect = 0.1, slope = 0           ate_trip              
+334 Ex ante, effect = 0.1, slope = 0           ate_trip_friend       
+335 Ex ante, effect = 0.1, slope = 0           ate_trip_solo         
+336 Ex ante, effect = 0.1, slope = 0           sate_concert          
+337 Ex ante, effect = 0.1, slope = 0           sate_concert_friend   
+338 Ex ante, effect = 0.1, slope = 0           sate_concert_solo     
+339 Ex ante, effect = 0.1, slope = 0           sate_restaurant       
+340 Ex ante, effect = 0.1, slope = 0           sate_restaurant_friend
+341 Ex ante, effect = 0.1, slope = 0           sate_restaurant_solo  
+342 Ex ante, effect = 0.1, slope = 0           sate_team             
+343 Ex ante, effect = 0.1, slope = 0           sate_team_friend      
+344 Ex ante, effect = 0.1, slope = 0           sate_team_solo        
+345 Ex ante, effect = 0.1, slope = 0           sate_trip             
+346 Ex ante, effect = 0.1, slope = 0           sate_trip_friend      
+347 Ex ante, effect = 0.1, slope = 0           sate_trip_solo        
+348 Ex ante, effect = 0.1, slope = 0           sd_activity           
+349 Ex ante, activities differ, effect = 0.047 ate_concert           
+350 Ex ante, activities differ, effect = 0.047 ate_concert           
+351 Ex ante, activities differ, effect = 0.047 ate_concert_friend    
+352 Ex ante, activities differ, effect = 0.047 ate_concert_solo      
+353 Ex ante, activities differ, effect = 0.047 ate_restaurant        
+354 Ex ante, activities differ, effect = 0.047 ate_restaurant        
+355 Ex ante, activities differ, effect = 0.047 ate_restaurant_friend 
+356 Ex ante, activities differ, effect = 0.047 ate_restaurant_solo   
+357 Ex ante, activities differ, effect = 0.047 ate_team              
+358 Ex ante, activities differ, effect = 0.047 ate_team              
+359 Ex ante, activities differ, effect = 0.047 ate_team_friend       
+360 Ex ante, activities differ, effect = 0.047 ate_team_solo         
+361 Ex ante, activities differ, effect = 0.047 ate_trip              
+362 Ex ante, activities differ, effect = 0.047 ate_trip              
+363 Ex ante, activities differ, effect = 0.047 ate_trip_friend       
+364 Ex ante, activities differ, effect = 0.047 ate_trip_solo         
+365 Ex ante, activities differ, effect = 0.047 sate_concert          
+366 Ex ante, activities differ, effect = 0.047 sate_concert_friend   
+367 Ex ante, activities differ, effect = 0.047 sate_concert_solo     
+368 Ex ante, activities differ, effect = 0.047 sate_restaurant       
+369 Ex ante, activities differ, effect = 0.047 sate_restaurant_friend
+370 Ex ante, activities differ, effect = 0.047 sate_restaurant_solo  
+371 Ex ante, activities differ, effect = 0.047 sate_team             
+372 Ex ante, activities differ, effect = 0.047 sate_team_friend      
+373 Ex ante, activities differ, effect = 0.047 sate_team_solo        
+374 Ex ante, activities differ, effect = 0.047 sate_trip             
+375 Ex ante, activities differ, effect = 0.047 sate_trip_friend      
+376 Ex ante, activities differ, effect = 0.047 sate_trip_solo        
+377 Ex ante, activities differ, effect = 0.047 sd_activity           
+    estimator                             outcome term      n_sims mean_estimand
+    <chr>                                 <chr>   <chr>      <dbl>         <dbl>
+  1 ate_concert DIM                       Y       T_mandate    500     0        
+  2 ate_concert Lin                       Y       T_mandate    500     0        
+  3 ate_concert_friend Lin                Y       T_mandate    500     0        
+  4 ate_concert_solo Lin                  Y       T_mandate    500     0        
+  5 ate_restaurant DIM                    Y       T_mandate    500     0        
+  6 ate_restaurant Lin                    Y       T_mandate    500     0        
+  7 ate_restaurant_friend Lin             Y       T_mandate    500     0        
+  8 ate_restaurant_solo Lin               Y       T_mandate    500     0        
+  9 ate_team DIM                          Y       T_mandate    500     0        
+ 10 ate_team Lin                          Y       T_mandate    500     0        
+ 11 ate_team_friend Lin                   Y       T_mandate    500     0        
+ 12 ate_team_solo Lin                     Y       T_mandate    500     0        
+ 13 ate_trip DIM                          Y       T_mandate    500     0        
+ 14 ate_trip Lin                          Y       T_mandate    500     0        
+ 15 ate_trip_friend Lin                   Y       T_mandate    500     0        
+ 16 ate_trip_solo Lin                     Y       T_mandate    500     0        
+ 17 sate_concert Lin unweighted           Y       T_mandate    500     0        
+ 18 sate_concert_friend Lin unweighted    Y       T_mandate    500     0        
+ 19 sate_concert_solo Lin unweighted      Y       T_mandate    500     0        
+ 20 sate_restaurant Lin unweighted        Y       T_mandate    500     0        
+ 21 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0        
+ 22 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0        
+ 23 sate_team Lin unweighted              Y       T_mandate    500     0        
+ 24 sate_team_friend Lin unweighted       Y       T_mandate    500     0        
+ 25 sate_team_solo Lin unweighted         Y       T_mandate    500     0        
+ 26 sate_trip Lin unweighted              Y       T_mandate    500     0        
+ 27 sate_trip_friend Lin unweighted       Y       T_mandate    500     0        
+ 28 sate_trip_solo Lin unweighted         Y       T_mandate    500     0        
+ 29 sd_activity Wald test                 <NA>    <NA>         500     0        
+ 30 ate_concert DIM                       Y       T_mandate    500     0.00948  
+ 31 ate_concert Lin                       Y       T_mandate    500     0.00948  
+ 32 ate_concert_friend Lin                Y       T_mandate    500     0.00864  
+ 33 ate_concert_solo Lin                  Y       T_mandate    500     0.0103   
+ 34 ate_restaurant DIM                    Y       T_mandate    500     0.0541   
+ 35 ate_restaurant Lin                    Y       T_mandate    500     0.0541   
+ 36 ate_restaurant_friend Lin             Y       T_mandate    500     0.0538   
+ 37 ate_restaurant_solo Lin               Y       T_mandate    500     0.0543   
+ 38 ate_team DIM                          Y       T_mandate    500     0.0501   
+ 39 ate_team Lin                          Y       T_mandate    500     0.0501   
+ 40 ate_team_friend Lin                   Y       T_mandate    500     0.0754   
+ 41 ate_team_solo Lin                     Y       T_mandate    500     0.0248   
+ 42 ate_trip DIM                          Y       T_mandate    500     0.0732   
+ 43 ate_trip Lin                          Y       T_mandate    500     0.0732   
+ 44 ate_trip_friend Lin                   Y       T_mandate    500     0.0865   
+ 45 ate_trip_solo Lin                     Y       T_mandate    500     0.0598   
+ 46 sate_concert Lin unweighted           Y       T_mandate    500     0.00973  
+ 47 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.00934  
+ 48 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0101   
+ 49 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0543   
+ 50 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0536   
+ 51 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0550   
+ 52 sate_team Lin unweighted              Y       T_mandate    500     0.0532   
+ 53 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0777   
+ 54 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0288   
+ 55 sate_trip Lin unweighted              Y       T_mandate    500     0.0747   
+ 56 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0917   
+ 57 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0577   
+ 58 sd_activity Wald test                 <NA>    <NA>         500     0.0232   
+ 59 ate_concert DIM                       Y       T_mandate    500     0.0305   
+ 60 ate_concert Lin                       Y       T_mandate    500     0.0305   
+ 61 ate_concert_friend Lin                Y       T_mandate    500     0.0346   
+ 62 ate_concert_solo Lin                  Y       T_mandate    500     0.0264   
+ 63 ate_restaurant DIM                    Y       T_mandate    500     0.0253   
+ 64 ate_restaurant Lin                    Y       T_mandate    500     0.0253   
+ 65 ate_restaurant_friend Lin             Y       T_mandate    500     0.0291   
+ 66 ate_restaurant_solo Lin               Y       T_mandate    500     0.0216   
+ 67 ate_team DIM                          Y       T_mandate    500     0.0257   
+ 68 ate_team Lin                          Y       T_mandate    500     0.0257   
+ 69 ate_team_friend Lin                   Y       T_mandate    500     0.0386   
+ 70 ate_team_solo Lin                     Y       T_mandate    500     0.0129   
+ 71 ate_trip DIM                          Y       T_mandate    500     0.0467   
+ 72 ate_trip Lin                          Y       T_mandate    500     0.0467   
+ 73 ate_trip_friend Lin                   Y       T_mandate    500     0.0588   
+ 74 ate_trip_solo Lin                     Y       T_mandate    500     0.0346   
+ 75 sate_concert Lin unweighted           Y       T_mandate    500     0.0233   
+ 76 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.0353   
+ 77 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0112   
+ 78 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0298   
+ 79 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0362   
+ 80 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0235   
+ 81 sate_team Lin unweighted              Y       T_mandate    500     0.0195   
+ 82 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0232   
+ 83 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0159   
+ 84 sate_trip Lin unweighted              Y       T_mandate    500     0.0473   
+ 85 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0417   
+ 86 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0528   
+ 87 sd_activity Wald test                 <NA>    <NA>         500     0.00869  
+ 88 ate_concert DIM                       Y       T_mandate    500     0.0372   
+ 89 ate_concert Lin                       Y       T_mandate    500     0.0372   
+ 90 ate_concert_friend Lin                Y       T_mandate    500     0.0435   
+ 91 ate_concert_solo Lin                  Y       T_mandate    500     0.0309   
+ 92 ate_restaurant DIM                    Y       T_mandate    500     0.0408   
+ 93 ate_restaurant Lin                    Y       T_mandate    500     0.0408   
+ 94 ate_restaurant_friend Lin             Y       T_mandate    500     0.0381   
+ 95 ate_restaurant_solo Lin               Y       T_mandate    500     0.0435   
+ 96 ate_team DIM                          Y       T_mandate    500     0.0247   
+ 97 ate_team Lin                          Y       T_mandate    500     0.0247   
+ 98 ate_team_friend Lin                   Y       T_mandate    500     0.0389   
+ 99 ate_team_solo Lin                     Y       T_mandate    500     0.0106   
+100 ate_trip DIM                          Y       T_mandate    500     0.0555   
+101 ate_trip Lin                          Y       T_mandate    500     0.0555   
+102 ate_trip_friend Lin                   Y       T_mandate    500     0.0687   
+103 ate_trip_solo Lin                     Y       T_mandate    500     0.0422   
+104 sate_concert Lin unweighted           Y       T_mandate    500     0.0309   
+105 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.0436   
+106 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0182   
+107 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0372   
+108 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0411   
+109 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0334   
+110 sate_team Lin unweighted              Y       T_mandate    500     0.0192   
+111 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0238   
+112 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0145   
+113 sate_trip Lin unweighted              Y       T_mandate    500     0.0520   
+114 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0491   
+115 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0550   
+116 sd_activity Wald test                 <NA>    <NA>         500     0.0110   
+117 ate_concert DIM                       Y       T_mandate    500     0.0300   
+118 ate_concert Lin                       Y       T_mandate    500     0.0300   
+119 ate_concert_friend Lin                Y       T_mandate    500     0.0354   
+120 ate_concert_solo Lin                  Y       T_mandate    500     0.0246   
+121 ate_restaurant DIM                    Y       T_mandate    500     0.0311   
+122 ate_restaurant Lin                    Y       T_mandate    500     0.0311   
+123 ate_restaurant_friend Lin             Y       T_mandate    500     0.0355   
+124 ate_restaurant_solo Lin               Y       T_mandate    500     0.0267   
+125 ate_team DIM                          Y       T_mandate    500     0.0249   
+126 ate_team Lin                          Y       T_mandate    500     0.0249   
+127 ate_team_friend Lin                   Y       T_mandate    500     0.0207   
+128 ate_team_solo Lin                     Y       T_mandate    500     0.0291   
+129 ate_trip DIM                          Y       T_mandate    500     0.0511   
+130 ate_trip Lin                          Y       T_mandate    500     0.0511   
+131 ate_trip_friend Lin                   Y       T_mandate    500     0.0536   
+132 ate_trip_solo Lin                     Y       T_mandate    500     0.0486   
+133 sate_concert Lin unweighted           Y       T_mandate    500     0.0382   
+134 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.0438   
+135 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0327   
+136 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0294   
+137 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0356   
+138 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0233   
+139 sate_team Lin unweighted              Y       T_mandate    500     0.0301   
+140 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0286   
+141 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0316   
+142 sate_trip Lin unweighted              Y       T_mandate    500     0.0469   
+143 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0426   
+144 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0511   
+145 sd_activity Wald test                 <NA>    <NA>         500     0.0100   
+146 ate_concert DIM                       Y       T_mandate    500     0.0349   
+147 ate_concert Lin                       Y       T_mandate    500     0.0349   
+148 ate_concert_friend Lin                Y       T_mandate    500     0.0385   
+149 ate_concert_solo Lin                  Y       T_mandate    500     0.0313   
+150 ate_restaurant DIM                    Y       T_mandate    500     0.0365   
+151 ate_restaurant Lin                    Y       T_mandate    500     0.0365   
+152 ate_restaurant_friend Lin             Y       T_mandate    500     0.0371   
+153 ate_restaurant_solo Lin               Y       T_mandate    500     0.0360   
+154 ate_team DIM                          Y       T_mandate    500     0.0255   
+155 ate_team Lin                          Y       T_mandate    500     0.0255   
+156 ate_team_friend Lin                   Y       T_mandate    500     0.0265   
+157 ate_team_solo Lin                     Y       T_mandate    500     0.0244   
+158 ate_trip DIM                          Y       T_mandate    500     0.0484   
+159 ate_trip Lin                          Y       T_mandate    500     0.0484   
+160 ate_trip_friend Lin                   Y       T_mandate    500     0.0492   
+161 ate_trip_solo Lin                     Y       T_mandate    500     0.0476   
+162 sate_concert Lin unweighted           Y       T_mandate    500     0.0347   
+163 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.0405   
+164 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0290   
+165 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0301   
+166 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0376   
+167 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0227   
+168 sate_team Lin unweighted              Y       T_mandate    500     0.0269   
+169 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0297   
+170 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0240   
+171 sate_trip Lin unweighted              Y       T_mandate    500     0.0462   
+172 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0447   
+173 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0477   
+174 sd_activity Wald test                 <NA>    <NA>         500     0.00815  
+175 ate_concert DIM                       Y       T_mandate    500     0        
+176 ate_concert Lin                       Y       T_mandate    500     0        
+177 ate_concert_friend Lin                Y       T_mandate    500     0        
+178 ate_concert_solo Lin                  Y       T_mandate    500     0        
+179 ate_restaurant DIM                    Y       T_mandate    500     0        
+180 ate_restaurant Lin                    Y       T_mandate    500     0        
+181 ate_restaurant_friend Lin             Y       T_mandate    500     0        
+182 ate_restaurant_solo Lin               Y       T_mandate    500     0        
+183 ate_team DIM                          Y       T_mandate    500     0        
+184 ate_team Lin                          Y       T_mandate    500     0        
+185 ate_team_friend Lin                   Y       T_mandate    500     0        
+186 ate_team_solo Lin                     Y       T_mandate    500     0        
+187 ate_trip DIM                          Y       T_mandate    500     0        
+188 ate_trip Lin                          Y       T_mandate    500     0        
+189 ate_trip_friend Lin                   Y       T_mandate    500     0        
+190 ate_trip_solo Lin                     Y       T_mandate    500     0        
+191 sate_concert Lin unweighted           Y       T_mandate    500     0        
+192 sate_concert_friend Lin unweighted    Y       T_mandate    500     0        
+193 sate_concert_solo Lin unweighted      Y       T_mandate    500     0        
+194 sate_restaurant Lin unweighted        Y       T_mandate    500     0        
+195 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0        
+196 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0        
+197 sate_team Lin unweighted              Y       T_mandate    500     0        
+198 sate_team_friend Lin unweighted       Y       T_mandate    500     0        
+199 sate_team_solo Lin unweighted         Y       T_mandate    500     0        
+200 sate_trip Lin unweighted              Y       T_mandate    500     0        
+201 sate_trip_friend Lin unweighted       Y       T_mandate    500     0        
+202 sate_trip_solo Lin unweighted         Y       T_mandate    500     0        
+203 sd_activity Wald test                 <NA>    <NA>         500     0        
+204 ate_concert DIM                       Y       T_mandate    500     0.0201   
+205 ate_concert Lin                       Y       T_mandate    500     0.0201   
+206 ate_concert_friend Lin                Y       T_mandate    500     0.0202   
+207 ate_concert_solo Lin                  Y       T_mandate    500     0.0200   
+208 ate_restaurant DIM                    Y       T_mandate    500     0.0199   
+209 ate_restaurant Lin                    Y       T_mandate    500     0.0199   
+210 ate_restaurant_friend Lin             Y       T_mandate    500     0.0199   
+211 ate_restaurant_solo Lin               Y       T_mandate    500     0.0200   
+212 ate_team DIM                          Y       T_mandate    500     0.0202   
+213 ate_team Lin                          Y       T_mandate    500     0.0202   
+214 ate_team_friend Lin                   Y       T_mandate    500     0.0202   
+215 ate_team_solo Lin                     Y       T_mandate    500     0.0203   
+216 ate_trip DIM                          Y       T_mandate    500     0.0200   
+217 ate_trip Lin                          Y       T_mandate    500     0.0200   
+218 ate_trip_friend Lin                   Y       T_mandate    500     0.0201   
+219 ate_trip_solo Lin                     Y       T_mandate    500     0.0199   
+220 sate_concert Lin unweighted           Y       T_mandate    500     0.0199   
+221 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.0200   
+222 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0199   
+223 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0200   
+224 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0200   
+225 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0200   
+226 sate_team Lin unweighted              Y       T_mandate    500     0.0200   
+227 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0200   
+228 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0200   
+229 sate_trip Lin unweighted              Y       T_mandate    500     0.0199   
+230 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0199   
+231 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0199   
+232 sd_activity Wald test                 <NA>    <NA>         500     0.000113 
+233 ate_concert DIM                       Y       T_mandate    500     0.0397   
+234 ate_concert Lin                       Y       T_mandate    500     0.0397   
+235 ate_concert_friend Lin                Y       T_mandate    500     0.0396   
+236 ate_concert_solo Lin                  Y       T_mandate    500     0.0397   
+237 ate_restaurant DIM                    Y       T_mandate    500     0.0402   
+238 ate_restaurant Lin                    Y       T_mandate    500     0.0402   
+239 ate_restaurant_friend Lin             Y       T_mandate    500     0.0401   
+240 ate_restaurant_solo Lin               Y       T_mandate    500     0.0402   
+241 ate_team DIM                          Y       T_mandate    500     0.0400   
+242 ate_team Lin                          Y       T_mandate    500     0.0400   
+243 ate_team_friend Lin                   Y       T_mandate    500     0.0402   
+244 ate_team_solo Lin                     Y       T_mandate    500     0.0397   
+245 ate_trip DIM                          Y       T_mandate    500     0.0400   
+246 ate_trip Lin                          Y       T_mandate    500     0.0400   
+247 ate_trip_friend Lin                   Y       T_mandate    500     0.0400   
+248 ate_trip_solo Lin                     Y       T_mandate    500     0.0400   
+249 sate_concert Lin unweighted           Y       T_mandate    500     0.0396   
+250 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.0396   
+251 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0396   
+252 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0396   
+253 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0396   
+254 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0396   
+255 sate_team Lin unweighted              Y       T_mandate    500     0.0396   
+256 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0396   
+257 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0396   
+258 sate_trip Lin unweighted              Y       T_mandate    500     0.0396   
+259 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0396   
+260 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0396   
+261 sd_activity Wald test                 <NA>    <NA>         500     0.000168 
+262 ate_concert DIM                       Y       T_mandate    500     0.0599   
+263 ate_concert Lin                       Y       T_mandate    500     0.0599   
+264 ate_concert_friend Lin                Y       T_mandate    500     0.0597   
+265 ate_concert_solo Lin                  Y       T_mandate    500     0.0601   
+266 ate_restaurant DIM                    Y       T_mandate    500     0.0602   
+267 ate_restaurant Lin                    Y       T_mandate    500     0.0602   
+268 ate_restaurant_friend Lin             Y       T_mandate    500     0.0603   
+269 ate_restaurant_solo Lin               Y       T_mandate    500     0.0601   
+270 ate_team DIM                          Y       T_mandate    500     0.0601   
+271 ate_team Lin                          Y       T_mandate    500     0.0601   
+272 ate_team_friend Lin                   Y       T_mandate    500     0.0602   
+273 ate_team_solo Lin                     Y       T_mandate    500     0.0600   
+274 ate_trip DIM                          Y       T_mandate    500     0.0602   
+275 ate_trip Lin                          Y       T_mandate    500     0.0602   
+276 ate_trip_friend Lin                   Y       T_mandate    500     0.0600   
+277 ate_trip_solo Lin                     Y       T_mandate    500     0.0603   
+278 sate_concert Lin unweighted           Y       T_mandate    500     0.0600   
+279 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.0600   
+280 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0600   
+281 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0600   
+282 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0600   
+283 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0600   
+284 sate_team Lin unweighted              Y       T_mandate    500     0.06     
+285 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0600   
+286 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0600   
+287 sate_trip Lin unweighted              Y       T_mandate    500     0.06     
+288 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0600   
+289 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0600   
+290 sd_activity Wald test                 <NA>    <NA>         500     0.000107 
+291 ate_concert DIM                       Y       T_mandate    500     0.0800   
+292 ate_concert Lin                       Y       T_mandate    500     0.0800   
+293 ate_concert_friend Lin                Y       T_mandate    500     0.0801   
+294 ate_concert_solo Lin                  Y       T_mandate    500     0.0798   
+295 ate_restaurant DIM                    Y       T_mandate    500     0.0801   
+296 ate_restaurant Lin                    Y       T_mandate    500     0.0801   
+297 ate_restaurant_friend Lin             Y       T_mandate    500     0.0801   
+298 ate_restaurant_solo Lin               Y       T_mandate    500     0.0801   
+299 ate_team DIM                          Y       T_mandate    500     0.0802   
+300 ate_team Lin                          Y       T_mandate    500     0.0802   
+301 ate_team_friend Lin                   Y       T_mandate    500     0.0803   
+302 ate_team_solo Lin                     Y       T_mandate    500     0.0802   
+303 ate_trip DIM                          Y       T_mandate    500     0.0801   
+304 ate_trip Lin                          Y       T_mandate    500     0.0801   
+305 ate_trip_friend Lin                   Y       T_mandate    500     0.0802   
+306 ate_trip_solo Lin                     Y       T_mandate    500     0.0800   
+307 sate_concert Lin unweighted           Y       T_mandate    500     0.0794   
+308 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.0794   
+309 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0794   
+310 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0794   
+311 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0794   
+312 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0794   
+313 sate_team Lin unweighted              Y       T_mandate    500     0.0795   
+314 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0795   
+315 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0794   
+316 sate_trip Lin unweighted              Y       T_mandate    500     0.0794   
+317 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0794   
+318 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0794   
+319 sd_activity Wald test                 <NA>    <NA>         500     0.0000918
+320 ate_concert DIM                       Y       T_mandate    500     0.1000   
+321 ate_concert Lin                       Y       T_mandate    500     0.1000   
+322 ate_concert_friend Lin                Y       T_mandate    500     0.0998   
+323 ate_concert_solo Lin                  Y       T_mandate    500     0.100    
+324 ate_restaurant DIM                    Y       T_mandate    500     0.0999   
+325 ate_restaurant Lin                    Y       T_mandate    500     0.0999   
+326 ate_restaurant_friend Lin             Y       T_mandate    500     0.100    
+327 ate_restaurant_solo Lin               Y       T_mandate    500     0.0998   
+328 ate_team DIM                          Y       T_mandate    500     0.0998   
+329 ate_team Lin                          Y       T_mandate    500     0.0998   
+330 ate_team_friend Lin                   Y       T_mandate    500     0.1000   
+331 ate_team_solo Lin                     Y       T_mandate    500     0.0997   
+332 ate_trip DIM                          Y       T_mandate    500     0.0999   
+333 ate_trip Lin                          Y       T_mandate    500     0.0999   
+334 ate_trip_friend Lin                   Y       T_mandate    500     0.0998   
+335 ate_trip_solo Lin                     Y       T_mandate    500     0.0999   
+336 sate_concert Lin unweighted           Y       T_mandate    500     0.0991   
+337 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.0991   
+338 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.0991   
+339 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0991   
+340 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0991   
+341 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0991   
+342 sate_team Lin unweighted              Y       T_mandate    500     0.0990   
+343 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0991   
+344 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0990   
+345 sate_trip Lin unweighted              Y       T_mandate    500     0.0991   
+346 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0991   
+347 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0991   
+348 sd_activity Wald test                 <NA>    <NA>         500     0.0000518
+349 ate_concert DIM                       Y       T_mandate    500     0.00112  
+350 ate_concert Lin                       Y       T_mandate    500     0.00112  
+351 ate_concert_friend Lin                Y       T_mandate    500     0.000920 
+352 ate_concert_solo Lin                  Y       T_mandate    500     0.00133  
+353 ate_restaurant DIM                    Y       T_mandate    500     0.0603   
+354 ate_restaurant Lin                    Y       T_mandate    500     0.0603   
+355 ate_restaurant_friend Lin             Y       T_mandate    500     0.0602   
+356 ate_restaurant_solo Lin               Y       T_mandate    500     0.0604   
+357 ate_team DIM                          Y       T_mandate    500     0.0544   
+358 ate_team Lin                          Y       T_mandate    500     0.0544   
+359 ate_team_friend Lin                   Y       T_mandate    500     0.0545   
+360 ate_team_solo Lin                     Y       T_mandate    500     0.0543   
+361 ate_trip DIM                          Y       T_mandate    500     0.0720   
+362 ate_trip Lin                          Y       T_mandate    500     0.0720   
+363 ate_trip_friend Lin                   Y       T_mandate    500     0.0720   
+364 ate_trip_solo Lin                     Y       T_mandate    500     0.0720   
+365 sate_concert Lin unweighted           Y       T_mandate    500     0.00122  
+366 sate_concert_friend Lin unweighted    Y       T_mandate    500     0.00117  
+367 sate_concert_solo Lin unweighted      Y       T_mandate    500     0.00127  
+368 sate_restaurant Lin unweighted        Y       T_mandate    500     0.0600   
+369 sate_restaurant_friend Lin unweighted Y       T_mandate    500     0.0600   
+370 sate_restaurant_solo Lin unweighted   Y       T_mandate    500     0.0600   
+371 sate_team Lin unweighted              Y       T_mandate    500     0.0541   
+372 sate_team_friend Lin unweighted       Y       T_mandate    500     0.0541   
+373 sate_team_solo Lin unweighted         Y       T_mandate    500     0.0540   
+374 sate_trip Lin unweighted              Y       T_mandate    500     0.0715   
+375 sate_trip_friend Lin unweighted       Y       T_mandate    500     0.0715   
+376 sate_trip_solo Lin unweighted         Y       T_mandate    500     0.0715   
+377 sd_activity Wald test                 <NA>    <NA>         500     0.0272   
+    mean_estimate        bias sd_estimate    rmse power coverage  sims
+            <dbl>       <dbl>       <dbl>   <dbl> <dbl>    <dbl> <dbl>
+  1    -0.00169   -0.00169         0.0249  0.0250 0.062    0.938   500
+  2    -0.00146   -0.00146         0.0231  0.0232 0.054    0.946   500
+  3    -0.00453   -0.00453         0.0319  0.0322 0.058    0.942   500
+  4     0.00133    0.00133         0.0333  0.0333 0.078    0.922   500
+  5     0.000152   0.000152        0.0235  0.0235 0.038    0.962   500
+  6     0.000516   0.000516        0.0224  0.0224 0.04     0.96    500
+  7    -0.000597  -0.000597        0.0311  0.0311 0.048    0.952   500
+  8     0.00172    0.00172         0.0332  0.0332 0.056    0.944   500
+  9     0.000472   0.000472        0.0248  0.0247 0.052    0.948   500
+ 10    -0.000111  -0.000111        0.0232  0.0232 0.06     0.94    500
+ 11    -0.000789  -0.000789        0.0338  0.0338 0.054    0.946   500
+ 12     0.000846   0.000846        0.0336  0.0336 0.058    0.942   500
+ 13    -0.000792  -0.000792        0.0247  0.0247 0.05     0.95    500
+ 14    -0.000509  -0.000509        0.0234  0.0234 0.052    0.948   500
+ 15    -0.00114   -0.00114         0.0324  0.0324 0.054    0.946   500
+ 16    -0.000136  -0.000136        0.0331  0.0330 0.062    0.938   500
+ 17    -0.000554  -0.000554        0.0148  0.0148 0.044    0.956   500
+ 18    -0.00145   -0.00145         0.0218  0.0218 0.04     0.96    500
+ 19     0.000129   0.000129        0.0213  0.0213 0.044    0.956   500
+ 20     0.000205   0.000205        0.0152  0.0152 0.042    0.958   500
+ 21    -0.000914  -0.000914        0.0212  0.0212 0.052    0.948   500
+ 22     0.00133    0.00133         0.0218  0.0218 0.056    0.944   500
+ 23     0.000179   0.000179        0.0148  0.0148 0.052    0.948   500
+ 24     0.000998   0.000998        0.0215  0.0215 0.052    0.948   500
+ 25    -0.000576  -0.000576        0.0220  0.0220 0.056    0.944   500
+ 26    -0.000263  -0.000263        0.0148  0.0148 0.04     0.96    500
+ 27    -0.000533  -0.000533        0.0204  0.0203 0.04     0.96    500
+ 28    -0.0000861 -0.0000861       0.0211  0.0211 0.04     0.96    500
+ 29    NA         NA              NA      NA      0.054   NA       500
+ 30     0.00999    0.000519        0.0240  0.0239 0.064    0.952   500
+ 31     0.00963    0.000153        0.0236  0.0235 0.084    0.932   500
+ 32     0.00954    0.000905        0.0326  0.0326 0.082    0.936   500
+ 33     0.00947   -0.000850        0.0327  0.0327 0.092    0.92    500
+ 34     0.0548     0.000773        0.0231  0.0231 0.648    0.96    500
+ 35     0.0546     0.000572        0.0221  0.0221 0.712    0.948   500
+ 36     0.0543     0.000481        0.0315  0.0314 0.45     0.948   500
+ 37     0.0550     0.000640        0.0328  0.0328 0.474    0.912   500
+ 38     0.0505     0.000357        0.0244  0.0243 0.522    0.956   500
+ 39     0.0499    -0.000212        0.0234  0.0234 0.588    0.942   500
+ 40     0.0748    -0.000596        0.0342  0.0341 0.624    0.922   500
+ 41     0.0247    -0.000160        0.0301  0.0301 0.15     0.954   500
+ 42     0.0749     0.00173         0.0267  0.0268 0.81     0.944   500
+ 43     0.0743     0.00118         0.0255  0.0255 0.836    0.948   500
+ 44     0.0874     0.000886        0.0360  0.0360 0.688    0.95    500
+ 45     0.0615     0.00170         0.0366  0.0366 0.434    0.93    500
+ 46     0.00977    0.0000363       0.0150  0.0150 0.112    0.952   500
+ 47     0.00994    0.000597        0.0208  0.0208 0.07     0.966   500
+ 48     0.00963   -0.000493        0.0203  0.0203 0.078    0.952   500
+ 49     0.0537    -0.000601        0.0141  0.0141 0.972    0.972   500
+ 50     0.0536    -0.0000491       0.0202  0.0202 0.742    0.956   500
+ 51     0.0538    -0.00120         0.0206  0.0206 0.744    0.96    500
+ 52     0.0535     0.000300        0.0149  0.0149 0.952    0.952   500
+ 53     0.0776    -0.0000963       0.0220  0.0219 0.94     0.95    500
+ 54     0.0294     0.000559        0.0205  0.0205 0.286    0.95    500
+ 55     0.0754     0.000668        0.0163  0.0163 0.998    0.952   500
+ 56     0.0918     0.000140        0.0233  0.0233 0.974    0.964   500
+ 57     0.0588     0.00112         0.0230  0.0230 0.702    0.958   500
+ 58    NA         NA              NA      NA      0.272   NA       500
+ 59     0.0312     0.000724        0.0229  0.0229 0.238    0.964   500
+ 60     0.0311     0.000634        0.0213  0.0213 0.29     0.966   500
+ 61     0.0341    -0.000517        0.0325  0.0325 0.2      0.932   500
+ 62     0.0274     0.000963        0.0286  0.0286 0.158    0.956   500
+ 63     0.0241    -0.00126         0.0234  0.0234 0.172    0.95    500
+ 64     0.0240    -0.00134         0.0222  0.0222 0.212    0.94    500
+ 65     0.0284    -0.000680        0.0321  0.0321 0.172    0.928   500
+ 66     0.0193    -0.00231         0.0304  0.0304 0.13     0.932   500
+ 67     0.0271     0.00135         0.0243  0.0243 0.194    0.954   500
+ 68     0.0265     0.000790        0.0226  0.0226 0.2      0.944   500
+ 69     0.0421     0.00352         0.0319  0.0321 0.278    0.956   500
+ 70     0.0117    -0.00116         0.0293  0.0293 0.064    0.946   500
+ 71     0.0453    -0.00139         0.0255  0.0255 0.398    0.944   500
+ 72     0.0465    -0.000181        0.0231  0.0231 0.5      0.95    500
+ 73     0.0561    -0.00272         0.0323  0.0324 0.392    0.954   500
+ 74     0.0369     0.00238         0.0331  0.0331 0.222    0.96    500
+ 75     0.0240     0.000762        0.0143  0.0143 0.368    0.964   500
+ 76     0.0354     0.0000228       0.0209  0.0209 0.374    0.942   500
+ 77     0.0123     0.00111         0.0190  0.0190 0.096    0.95    500
+ 78     0.0294    -0.000453        0.0144  0.0144 0.532    0.936   500
+ 79     0.0364     0.000157        0.0202  0.0202 0.402    0.95    500
+ 80     0.0225    -0.000907        0.0203  0.0203 0.23     0.926   500
+ 81     0.0197     0.000220        0.0146  0.0146 0.254    0.954   500
+ 82     0.0237     0.000516        0.0213  0.0212 0.188    0.954   500
+ 83     0.0160     0.000119        0.0196  0.0196 0.122    0.95    500
+ 84     0.0475     0.000221        0.0148  0.0148 0.856    0.972   500
+ 85     0.0405    -0.00116         0.0207  0.0207 0.424    0.974   500
+ 86     0.0543     0.00149         0.0227  0.0227 0.65     0.952   500
+ 87    NA         NA              NA      NA      0.082   NA       500
+ 88     0.0370    -0.000227        0.0245  0.0245 0.32     0.952   500
+ 89     0.0371    -0.000115        0.0223  0.0222 0.398    0.946   500
+ 90     0.0437     0.000219        0.0343  0.0343 0.298    0.926   500
+ 91     0.0309     0.0000462       0.0303  0.0302 0.198    0.944   500
+ 92     0.0397    -0.00109         0.0233  0.0233 0.408    0.956   500
+ 93     0.0400    -0.000866        0.0224  0.0224 0.47     0.936   500
+ 94     0.0385     0.000338        0.0323  0.0323 0.256    0.924   500
+ 95     0.0417    -0.00180         0.0296  0.0296 0.322    0.938   500
+ 96     0.0257     0.00101         0.0239  0.0239 0.186    0.968   500
+ 97     0.0258     0.00106         0.0229  0.0229 0.22     0.946   500
+ 98     0.0403     0.00142         0.0345  0.0345 0.284    0.93    500
+ 99     0.0109     0.000345        0.0297  0.0297 0.062    0.934   500
+100     0.0544    -0.00106         0.0259  0.0259 0.54     0.96    500
+101     0.0543    -0.00114         0.0245  0.0245 0.614    0.946   500
+102     0.0663    -0.00239         0.0364  0.0365 0.532    0.924   500
+103     0.0424     0.000167        0.0341  0.0341 0.29     0.94    500
+104     0.0310     0.0000874       0.0144  0.0144 0.568    0.96    500
+105     0.0432    -0.000372        0.0221  0.0220 0.532    0.946   500
+106     0.0189     0.000699        0.0201  0.0201 0.186    0.936   500
+107     0.0376     0.000377        0.0145  0.0145 0.746    0.94    500
+108     0.0422     0.00110         0.0211  0.0211 0.534    0.95    500
+109     0.0330    -0.000344        0.0198  0.0198 0.412    0.952   500
+110     0.0197     0.000549        0.0147  0.0147 0.26     0.956   500
+111     0.0248     0.000929        0.0218  0.0217 0.204    0.942   500
+112     0.0148     0.000320        0.0192  0.0192 0.108    0.96    500
+113     0.0516    -0.000378        0.0162  0.0161 0.896    0.944   500
+114     0.0480    -0.00102         0.0223  0.0223 0.564    0.954   500
+115     0.0553     0.000339        0.0227  0.0227 0.674    0.95    500
+116    NA         NA              NA      NA      0.112   NA       500
+117     0.0290    -0.000978        0.0233  0.0233 0.224    0.96    500
+118     0.0286    -0.00137         0.0230  0.0230 0.256    0.952   500
+119     0.0350    -0.000364        0.0334  0.0334 0.198    0.94    500
+120     0.0228    -0.00185         0.0320  0.0320 0.14     0.918   500
+121     0.0310    -0.000130        0.0215  0.0215 0.26     0.966   500
+122     0.0306    -0.000535        0.0215  0.0215 0.278    0.954   500
+123     0.0354    -0.000126        0.0325  0.0324 0.228    0.93    500
+124     0.0258    -0.000865        0.0311  0.0311 0.16     0.93    500
+125     0.0250     0.0000998       0.0241  0.0241 0.168    0.962   500
+126     0.0250     0.0000845       0.0228  0.0228 0.192    0.952   500
+127     0.0221     0.00145         0.0325  0.0325 0.108    0.954   500
+128     0.0279    -0.00120         0.0305  0.0305 0.144    0.938   500
+129     0.0499    -0.00122         0.0254  0.0254 0.458    0.962   500
+130     0.0498    -0.00127         0.0242  0.0242 0.5      0.962   500
+131     0.0527    -0.000898        0.0357  0.0357 0.324    0.934   500
+132     0.0473    -0.00133         0.0347  0.0347 0.278    0.954   500
+133     0.0376    -0.000648        0.0146  0.0146 0.692    0.968   500
+134     0.0436    -0.000241        0.0220  0.0219 0.476    0.952   500
+135     0.0317    -0.000976        0.0199  0.0199 0.326    0.958   500
+136     0.0288    -0.000626        0.0135  0.0135 0.492    0.976   500
+137     0.0354    -0.000261        0.0207  0.0207 0.368    0.956   500
+138     0.0223    -0.000974        0.0191  0.0191 0.18     0.964   500
+139     0.0299    -0.000188        0.0145  0.0145 0.52     0.964   500
+140     0.0285    -0.000132        0.0208  0.0208 0.218    0.966   500
+141     0.0309    -0.000704        0.0204  0.0204 0.316    0.97    500
+142     0.0463    -0.000550        0.0163  0.0163 0.776    0.952   500
+143     0.0421    -0.000568        0.0236  0.0236 0.412    0.94    500
+144     0.0505    -0.000609        0.0228  0.0228 0.57     0.962   500
+145    NA         NA              NA      NA      0.052   NA       500
+146     0.0336    -0.00127         0.0234  0.0234 0.256    0.952   500
+147     0.0339    -0.00105         0.0221  0.0222 0.326    0.936   500
+148     0.0375    -0.00103         0.0329  0.0329 0.234    0.94    500
+149     0.0307    -0.000601        0.0316  0.0316 0.198    0.918   500
+150     0.0372     0.000647        0.0229  0.0228 0.316    0.96    500
+151     0.0369     0.000425        0.0217  0.0217 0.404    0.95    500
+152     0.0368    -0.000310        0.0321  0.0320 0.242    0.94    500
+153     0.0371     0.00112         0.0324  0.0324 0.288    0.93    500
+154     0.0251    -0.000360        0.0240  0.0240 0.164    0.954   500
+155     0.0247    -0.000721        0.0230  0.0230 0.196    0.942   500
+156     0.0262    -0.000270        0.0335  0.0335 0.148    0.944   500
+157     0.0232    -0.00116         0.0312  0.0312 0.13     0.944   500
+158     0.0474    -0.000981        0.0260  0.0260 0.43     0.948   500
+159     0.0470    -0.00136         0.0247  0.0247 0.472    0.948   500
+160     0.0468    -0.00241         0.0347  0.0347 0.3      0.944   500
+161     0.0472    -0.000370        0.0378  0.0377 0.34     0.916   500
+162     0.0347    -0.0000703       0.0148  0.0148 0.658    0.954   500
+163     0.0402    -0.000324        0.0221  0.0220 0.47     0.956   500
+164     0.0294     0.000372        0.0209  0.0209 0.302    0.946   500
+165     0.0307     0.000575        0.0149  0.0149 0.568    0.934   500
+166     0.0372    -0.000411        0.0211  0.0211 0.452    0.948   500
+167     0.0245     0.00181         0.0207  0.0207 0.244    0.94    500
+168     0.0267    -0.000132        0.0151  0.0151 0.404    0.95    500
+169     0.0291    -0.000610        0.0215  0.0215 0.242    0.948   500
+170     0.0244     0.000321        0.0208  0.0208 0.206    0.946   500
+171     0.0449    -0.00125         0.0157  0.0158 0.782    0.97    500
+172     0.0436    -0.00109         0.0228  0.0228 0.446    0.96    500
+173     0.0462    -0.00146         0.0236  0.0236 0.494    0.942   500
+174    NA         NA              NA      NA      0.066   NA       500
+175     0.00128    0.00128         0.0246  0.0246 0.048    0.952   500
+176     0.00127    0.00127         0.0229  0.0229 0.06     0.94    500
+177     0.00110    0.00110         0.0325  0.0325 0.074    0.926   500
+178     0.00127    0.00127         0.0316  0.0316 0.062    0.938   500
+179    -0.000300  -0.000300        0.0239  0.0239 0.046    0.954   500
+180     0.000432   0.000432        0.0220  0.0219 0.062    0.938   500
+181     0.000883   0.000883        0.0336  0.0336 0.082    0.918   500
+182     0.000302   0.000302        0.0304  0.0304 0.05     0.95    500
+183     0.00149    0.00149         0.0253  0.0253 0.048    0.952   500
+184     0.00129    0.00129         0.0226  0.0226 0.056    0.944   500
+185     0.00190    0.00190         0.0316  0.0316 0.054    0.946   500
+186     0.000462   0.000462        0.0329  0.0329 0.062    0.938   500
+187    -0.000373  -0.000373        0.0241  0.0241 0.054    0.946   500
+188     0.000351   0.000351        0.0227  0.0227 0.05     0.95    500
+189     0.000508   0.000508        0.0334  0.0333 0.076    0.924   500
+190     0.000518   0.000518        0.0335  0.0335 0.09     0.91    500
+191     0.000585   0.000585        0.0150  0.0150 0.044    0.956   500
+192    -0.0000716 -0.0000716       0.0215  0.0215 0.056    0.944   500
+193     0.00127    0.00127         0.0204  0.0204 0.034    0.966   500
+194     0.000138   0.000138        0.0146  0.0146 0.052    0.948   500
+195     0.000916   0.000916        0.0221  0.0221 0.066    0.934   500
+196    -0.000688  -0.000688        0.0211  0.0211 0.056    0.944   500
+197     0.000562   0.000562        0.0144  0.0144 0.044    0.956   500
+198     0.000430   0.000430        0.0205  0.0205 0.048    0.952   500
+199     0.000571   0.000571        0.0212  0.0212 0.052    0.948   500
+200     0.000777   0.000777        0.0151  0.0151 0.056    0.944   500
+201     0.000317   0.000317        0.0211  0.0211 0.048    0.952   500
+202     0.00132    0.00132         0.0218  0.0219 0.064    0.936   500
+203    NA         NA              NA      NA      0.048   NA       500
+204     0.0200    -0.000128        0.0254  0.0254 0.14     0.95    500
+205     0.0206     0.000537        0.0230  0.0230 0.17     0.958   500
+206     0.0198    -0.000347        0.0326  0.0326 0.124    0.938   500
+207     0.0213     0.00133         0.0313  0.0313 0.106    0.954   500
+208     0.0200     0.0000811       0.0255  0.0254 0.134    0.942   500
+209     0.0199    -0.0000217       0.0235  0.0235 0.162    0.934   500
+210     0.0197    -0.000190        0.0330  0.0329 0.116    0.94    500
+211     0.0198    -0.000192        0.0332  0.0332 0.114    0.942   500
+212     0.0207     0.000422        0.0244  0.0244 0.114    0.952   500
+213     0.0219     0.00164         0.0223  0.0223 0.148    0.946   500
+214     0.0191    -0.00115         0.0302  0.0302 0.082    0.966   500
+215     0.0241     0.00387         0.0330  0.0332 0.13     0.934   500
+216     0.0189    -0.00107         0.0246  0.0246 0.112    0.958   500
+217     0.0187    -0.00122         0.0232  0.0232 0.138    0.948   500
+218     0.0195    -0.000592        0.0325  0.0325 0.118    0.944   500
+219     0.0184    -0.00151         0.0326  0.0326 0.12     0.926   500
+220     0.0198    -0.000100        0.0163  0.0163 0.258    0.942   500
+221     0.0194    -0.000598        0.0220  0.0220 0.156    0.954   500
+222     0.0203     0.000436        0.0228  0.0228 0.174    0.948   500
+223     0.0205     0.000501        0.0147  0.0147 0.252    0.948   500
+224     0.0207     0.000781        0.0216  0.0216 0.158    0.938   500
+225     0.0201     0.000186        0.0204  0.0204 0.128    0.964   500
+226     0.0202     0.000294        0.0150  0.0149 0.248    0.954   500
+227     0.0197    -0.000258        0.0209  0.0209 0.144    0.962   500
+228     0.0207     0.000737        0.0224  0.0224 0.15     0.936   500
+229     0.0196    -0.000269        0.0159  0.0159 0.262    0.93    500
+230     0.0198    -0.0000202       0.0224  0.0224 0.142    0.946   500
+231     0.0196    -0.000244        0.0223  0.0223 0.154    0.938   500
+232    NA         NA              NA      NA      0.054   NA       500
+233     0.0407     0.00103         0.0255  0.0255 0.386    0.946   500
+234     0.0400     0.000358        0.0229  0.0229 0.424    0.94    500
+235     0.0406     0.000964        0.0318  0.0318 0.24     0.942   500
+236     0.0395    -0.000214        0.0340  0.0340 0.286    0.928   500
+237     0.0393    -0.000812        0.0251  0.0251 0.354    0.96    500
+238     0.0385    -0.00168         0.0232  0.0233 0.394    0.956   500
+239     0.0380    -0.00211         0.0323  0.0323 0.236    0.946   500
+240     0.0383    -0.00185         0.0320  0.0320 0.232    0.944   500
+241     0.0388    -0.00112         0.0256  0.0256 0.366    0.942   500
+242     0.0391    -0.000823        0.0239  0.0239 0.422    0.942   500
+243     0.0388    -0.00141         0.0334  0.0334 0.228    0.922   500
+244     0.0395    -0.000160        0.0333  0.0332 0.27     0.93    500
+245     0.0413     0.00133         0.0262  0.0262 0.388    0.928   500
+246     0.0408     0.000848        0.0242  0.0242 0.452    0.926   500
+247     0.0401     0.000137        0.0331  0.0331 0.24     0.932   500
+248     0.0408     0.000820        0.0343  0.0343 0.264    0.918   500
+249     0.0393    -0.000312        0.0154  0.0154 0.696    0.952   500
+250     0.0390    -0.000634        0.0221  0.0221 0.442    0.954   500
+251     0.0399     0.000252        0.0218  0.0218 0.436    0.956   500
+252     0.0384    -0.00123         0.0149  0.0149 0.712    0.958   500
+253     0.0381    -0.00156         0.0210  0.0211 0.384    0.96    500
+254     0.0386    -0.000984        0.0220  0.0220 0.42     0.952   500
+255     0.0388    -0.000811        0.0159  0.0159 0.728    0.934   500
+256     0.0388    -0.000774        0.0219  0.0219 0.43     0.96    500
+257     0.0388    -0.000806        0.0224  0.0224 0.438    0.956   500
+258     0.0401     0.000517        0.0154  0.0154 0.728    0.944   500
+259     0.0404     0.000828        0.0220  0.0220 0.462    0.952   500
+260     0.0398     0.000190        0.0217  0.0216 0.428    0.952   500
+261    NA         NA              NA      NA      0.08    NA       500
+262     0.0577    -0.00217         0.0257  0.0257 0.584    0.954   500
+263     0.0582    -0.00175         0.0240  0.0241 0.656    0.952   500
+264     0.0600     0.000290        0.0354  0.0353 0.436    0.928   500
+265     0.0559    -0.00421         0.0323  0.0325 0.386    0.954   500
+266     0.0599    -0.000251        0.0256  0.0255 0.626    0.958   500
+267     0.0603     0.000109        0.0244  0.0243 0.722    0.946   500
+268     0.0617     0.00145         0.0323  0.0323 0.488    0.952   500
+269     0.0592    -0.000866        0.0365  0.0365 0.434    0.918   500
+270     0.0583    -0.00176         0.0257  0.0258 0.606    0.946   500
+271     0.0586    -0.00150         0.0239  0.0240 0.694    0.95    500
+272     0.0569    -0.00324         0.0358  0.0359 0.412    0.914   500
+273     0.0601     0.0000154       0.0335  0.0335 0.464    0.942   500
+274     0.0600    -0.000202        0.0274  0.0274 0.644    0.932   500
+275     0.0594    -0.000736        0.0261  0.0260 0.706    0.916   500
+276     0.0611     0.00110         0.0349  0.0349 0.478    0.936   500
+277     0.0577    -0.00267         0.0365  0.0366 0.426    0.924   500
+278     0.0589    -0.00105         0.0163  0.0163 0.96     0.948   500
+279     0.0600     0.00000564      0.0229  0.0229 0.756    0.956   500
+280     0.0579    -0.00212         0.0229  0.0230 0.702    0.942   500
+281     0.0596    -0.000463        0.0158  0.0158 0.964    0.956   500
+282     0.0598    -0.000285        0.0219  0.0219 0.754    0.962   500
+283     0.0594    -0.000608        0.0217  0.0217 0.75     0.96    500
+284     0.0599    -0.000135        0.0151  0.0150 0.982    0.962   500
+285     0.0598    -0.000250        0.0220  0.0220 0.786    0.952   500
+286     0.0598    -0.000196        0.0225  0.0225 0.754    0.946   500
+287     0.0602     0.000249        0.0161  0.0161 0.966    0.944   500
+288     0.0606     0.000693        0.0227  0.0227 0.764    0.95    500
+289     0.0599    -0.000172        0.0224  0.0224 0.762    0.946   500
+290    NA         NA              NA      NA      0.052   NA       500
+291     0.0791    -0.000898        0.0268  0.0268 0.864    0.924   500
+292     0.0787    -0.00127         0.0253  0.0253 0.904    0.926   500
+293     0.0796    -0.000502        0.0361  0.0361 0.666    0.92    500
+294     0.0777    -0.00218         0.0346  0.0347 0.654    0.946   500
+295     0.0803     0.000208        0.0256  0.0256 0.882    0.952   500
+296     0.0808     0.000646        0.0247  0.0246 0.922    0.948   500
+297     0.0800    -0.0000857       0.0351  0.0351 0.666    0.928   500
+298     0.0817     0.00161         0.0363  0.0363 0.688    0.918   500
+299     0.0806     0.000391        0.0265  0.0265 0.87     0.944   500
+300     0.0802    -0.0000259       0.0250  0.0249 0.916    0.934   500
+301     0.0801    -0.000162        0.0345  0.0344 0.676    0.932   500
+302     0.0799    -0.000308        0.0354  0.0353 0.654    0.926   500
+303     0.0792    -0.000873        0.0269  0.0269 0.86     0.954   500
+304     0.0793    -0.000829        0.0254  0.0254 0.908    0.932   500
+305     0.0808     0.000624        0.0348  0.0348 0.694    0.946   500
+306     0.0777    -0.00226         0.0348  0.0349 0.646    0.934   500
+307     0.0792    -0.000243        0.0166  0.0166 0.998    0.938   500
+308     0.0791    -0.000341        0.0242  0.0242 0.918    0.93    500
+309     0.0794    -0.0000584       0.0231  0.0230 0.932    0.948   500
+310     0.0787    -0.000717        0.0161  0.0161 0.998    0.954   500
+311     0.0788    -0.000585        0.0228  0.0228 0.928    0.95    500
+312     0.0785    -0.000894        0.0238  0.0238 0.928    0.952   500
+313     0.0803     0.000881        0.0156  0.0156 1        0.966   500
+314     0.0811     0.00158         0.0215  0.0215 0.954    0.958   500
+315     0.0798     0.000337        0.0235  0.0235 0.938    0.966   500
+316     0.0794    -0.0000247       0.0162  0.0161 0.998    0.95    500
+317     0.0801     0.000680        0.0229  0.0229 0.932    0.962   500
+318     0.0788    -0.000579        0.0231  0.0231 0.914    0.96    500
+319    NA         NA              NA      NA      0.072   NA       500
+320     0.100      0.0000800       0.0256  0.0255 0.968    0.954   500
+321     0.100      0.0000317       0.0247  0.0246 0.98     0.936   500
+322     0.101      0.000757        0.0343  0.0343 0.858    0.944   500
+323     0.0992    -0.000947        0.0347  0.0347 0.826    0.952   500
+324     0.0989    -0.00106         0.0263  0.0262 0.964    0.95    500
+325     0.0991    -0.000801        0.0250  0.0250 0.986    0.932   500
+326     0.100      0.000105        0.0341  0.0340 0.844    0.95    500
+327     0.0980    -0.00175         0.0352  0.0352 0.828    0.934   500
+328     0.101      0.000842        0.0246  0.0246 0.98     0.966   500
+329     0.100      0.000509        0.0237  0.0237 0.994    0.958   500
+330     0.101      0.000832        0.0330  0.0330 0.856    0.956   500
+331     0.0999     0.000202        0.0338  0.0338 0.85     0.944   500
+332     0.0992    -0.000711        0.0252  0.0251 0.966    0.96    500
+333     0.0991    -0.000820        0.0240  0.0240 0.992    0.956   500
+334     0.0990    -0.000864        0.0354  0.0354 0.83     0.928   500
+335     0.0999    -0.0000243       0.0339  0.0339 0.816    0.954   500
+336     0.0993     0.000182        0.0164  0.0164 1        0.94    500
+337     0.100      0.00132         0.0226  0.0226 0.99     0.972   500
+338     0.0982    -0.000899        0.0228  0.0228 0.99     0.962   500
+339     0.0983    -0.000746        0.0166  0.0166 1        0.938   500
+340     0.0983    -0.000736        0.0237  0.0237 0.986    0.944   500
+341     0.0984    -0.000629        0.0225  0.0224 0.994    0.95    500
+342     0.0998     0.000747        0.0160  0.0160 1        0.942   500
+343     0.0999     0.000868        0.0222  0.0222 0.994    0.954   500
+344     0.0994     0.000455        0.0232  0.0232 0.994    0.948   500
+345     0.0995     0.000438        0.0162  0.0161 1        0.96    500
+346     0.100      0.00115         0.0239  0.0239 0.994    0.948   500
+347     0.0991     0.0000471       0.0223  0.0223 0.982    0.958   500
+348    NA         NA              NA      NA      0.056   NA       500
+349     0.00220    0.00108         0.0240  0.0240 0.042    0.958   500
+350     0.00129    0.000168        0.0220  0.0220 0.044    0.954   500
+351     0.00147    0.000553        0.0316  0.0316 0.058    0.942   500
+352     0.000662  -0.000667        0.0322  0.0322 0.066    0.932   500
+353     0.0599    -0.000395        0.0262  0.0262 0.636    0.948   500
+354     0.0599    -0.000430        0.0241  0.0241 0.728    0.934   500
+355     0.0596    -0.000665        0.0340  0.0340 0.476    0.942   500
+356     0.0602    -0.000254        0.0332  0.0332 0.468    0.93    500
+357     0.0539    -0.000458        0.0263  0.0263 0.572    0.948   500
+358     0.0550     0.000616        0.0241  0.0240 0.652    0.946   500
+359     0.0566     0.00218         0.0316  0.0317 0.432    0.948   500
+360     0.0533    -0.000983        0.0346  0.0346 0.42     0.924   500
+361     0.0711    -0.000868        0.0247  0.0247 0.818    0.952   500
+362     0.0704    -0.00153         0.0233  0.0233 0.868    0.942   500
+363     0.0710    -0.000935        0.0325  0.0325 0.608    0.952   500
+364     0.0699    -0.00200         0.0332  0.0333 0.566    0.94    500
+365     0.00149    0.000277        0.0151  0.0151 0.05     0.956   500
+366     0.00196    0.000793        0.0215  0.0215 0.054    0.946   500
+367     0.00112   -0.000145        0.0204  0.0204 0.044    0.956   500
+368     0.0585    -0.00147         0.0155  0.0156 0.96     0.95    500
+369     0.0595    -0.000481        0.0218  0.0217 0.762    0.956   500
+370     0.0576    -0.00231         0.0225  0.0226 0.728    0.942   500
+371     0.0545     0.000439        0.0151  0.0151 0.942    0.96    500
+372     0.0550     0.000869        0.0212  0.0212 0.69     0.958   500
+373     0.0538    -0.000173        0.0222  0.0221 0.672    0.956   500
+374     0.0707    -0.000829        0.0160  0.0160 0.994    0.948   500
+375     0.0709    -0.000633        0.0231  0.0231 0.87     0.95    500
+376     0.0704    -0.00111         0.0224  0.0225 0.878    0.952   500
+377    NA         NA              NA      NA      0.366   NA       500
+# A tibble: 6 × 9
+  table                                        n_blocks     chi2    df p_lower
+  <chr>                                           <int>    <dbl> <dbl>   <dbl>
+1 16 cells, equal shares                              1 20.2        15  0.837 
+2 mandate, one half                                   1  0.386       1  0.466 
+3 activity, one quarter each                          1 10.1         3  0.982 
+4 version, one half                                   1  0.00788     1  0.0707
+5 mandate within each of 8 vignettes, one half        8  8.37        8  0.602 
+6 mandate by vignette, independence                  NA  7.99        7  0.666 
+  exact alpha procedure reason                                 
+  <lgl> <dbl> <chr>     <chr>                                  
+1 FALSE  0.01 simple    sizes consistent with independent draws
+2 FALSE  0.01 simple    sizes consistent with independent draws
+3 FALSE  0.01 simple    sizes consistent with independent draws
+4 FALSE  0.01 simple    sizes consistent with independent draws
+5 FALSE  0.01 simple    sizes consistent with independent draws
+6 NA    NA    <NA>      <NA>                                   
+# A tibble: 1 × 9
+      n sum_weights min_weight median_weight max_weight share_below_0.1
+  <int>       <dbl>      <dbl>         <dbl>      <dbl>           <dbl>
+1 10275      10192.   0.000200         0.595       5.00          0.0812
+  share_above_2 kish_deff n_effective
+          <dbl>     <dbl>       <dbl>
+1         0.131      2.32       4429.
+# A tibble: 16 × 7
+   Z       activity   version     n sum_weights mean_unweighted mean_weighted
+   <fct>   <fct>      <fct>   <int>       <dbl>           <dbl>         <dbl>
+ 1 control restaurant friend    661        597.           0.174         0.166
+ 2 control concert    solo      666        685.           0.168         0.165
+ 3 control team       friend    589        548.           0.199         0.193
+ 4 mandate trip       solo      647        664.           0.289         0.286
+ 5 mandate team       friend    645        585.           0.240         0.270
+ 6 control team       solo      626        644.           0.184         0.165
+ 7 mandate concert    solo      617        613.           0.203         0.176
+ 8 control trip       solo      617        631.           0.235         0.228
+ 9 mandate team       solo      598        593.           0.204         0.193
+10 control restaurant solo      708        701.           0.148         0.148
+11 mandate restaurant solo      654        650.           0.182         0.203
+12 mandate restaurant friend    661        674.           0.216         0.220
+13 control trip       friend    670        680.           0.228         0.230
+14 control concert    friend    632        609.           0.204         0.205
+15 mandate concert    friend    638        647.           0.243         0.215
+16 mandate trip       friend    646        671.           0.279         0.322
+# A tibble: 13 × 2
+   design                                     off_support
+   <chr>                                            <int>
+ 1 Sharp null                                           0
+ 2 Constant, observed DIM                               0
+ 3 Copula OLS, rho = 0                                  0
+ 4 Copula OLS, rho = 1                                  0
+ 5 Forest, rho = 0                                      0
+ 6 Forest, rho = 1                                      0
+ 7 Ex ante, effect = 0, slope = 0                       0
+ 8 Ex ante, effect = 0.02, slope = 0                    0
+ 9 Ex ante, effect = 0.04, slope = 0                    0
+10 Ex ante, effect = 0.06, slope = 0                    0
+11 Ex ante, effect = 0.08, slope = 0                    0
+12 Ex ante, effect = 0.1, slope = 0                     0
+13 Ex ante, activities differ, effect = 0.047           0
+# A tibble: 48 × 14
+   model                  outcome arm                       n_observed n_imputed
+   <chr>                  <chr>   <chr>                          <int>     <int>
+ 1 Copula OLS, rho = 0    Y       control_restaurant_friend        661      9614
+ 2 Copula OLS, rho = 0    Y       control_concert_solo             666      9609
+ 3 Copula OLS, rho = 0    Y       control_team_friend              589      9686
+ 4 Copula OLS, rho = 0    Y       mandate_trip_solo                647      9628
+ 5 Copula OLS, rho = 0    Y       mandate_team_friend              645      9630
+ 6 Copula OLS, rho = 0    Y       control_team_solo                626      9649
+ 7 Copula OLS, rho = 0    Y       mandate_concert_solo             617      9658
+ 8 Copula OLS, rho = 0    Y       control_trip_solo                617      9658
+ 9 Copula OLS, rho = 0    Y       mandate_team_solo                598      9677
+10 Copula OLS, rho = 0    Y       control_restaurant_solo          708      9567
+11 Copula OLS, rho = 0    Y       mandate_restaurant_solo          654      9621
+12 Copula OLS, rho = 0    Y       mandate_restaurant_friend        661      9614
+13 Copula OLS, rho = 0    Y       control_trip_friend              670      9605
+14 Copula OLS, rho = 0    Y       control_concert_friend           632      9643
+15 Copula OLS, rho = 0    Y       mandate_concert_friend           638      9637
+16 Copula OLS, rho = 0    Y       mandate_trip_friend              646      9629
+17 Forest, rho = 0        Y       control_restaurant_friend        661      9614
+18 Forest, rho = 0        Y       control_concert_solo             666      9609
+19 Forest, rho = 0        Y       control_team_friend              589      9686
+20 Forest, rho = 0        Y       mandate_trip_solo                647      9628
+21 Forest, rho = 0        Y       mandate_team_friend              645      9630
+22 Forest, rho = 0        Y       control_team_solo                626      9649
+23 Forest, rho = 0        Y       mandate_concert_solo             617      9658
+24 Forest, rho = 0        Y       control_trip_solo                617      9658
+25 Forest, rho = 0        Y       mandate_team_solo                598      9677
+26 Forest, rho = 0        Y       control_restaurant_solo          708      9567
+27 Forest, rho = 0        Y       mandate_restaurant_solo          654      9621
+28 Forest, rho = 0        Y       mandate_restaurant_friend        661      9614
+29 Forest, rho = 0        Y       control_trip_friend              670      9605
+30 Forest, rho = 0        Y       control_concert_friend           632      9643
+31 Forest, rho = 0        Y       mandate_concert_friend           638      9637
+32 Forest, rho = 0        Y       mandate_trip_friend              646      9629
+33 Constant, observed DIM Y       control_restaurant_friend        661      9614
+34 Constant, observed DIM Y       control_concert_solo             666      9609
+35 Constant, observed DIM Y       control_team_friend              589      9686
+36 Constant, observed DIM Y       mandate_trip_solo                647      9628
+37 Constant, observed DIM Y       mandate_team_friend              645      9630
+38 Constant, observed DIM Y       control_team_solo                626      9649
+39 Constant, observed DIM Y       mandate_concert_solo             617      9658
+40 Constant, observed DIM Y       control_trip_solo                617      9658
+41 Constant, observed DIM Y       mandate_team_solo                598      9677
+42 Constant, observed DIM Y       control_restaurant_solo          708      9567
+43 Constant, observed DIM Y       mandate_restaurant_solo          654      9621
+44 Constant, observed DIM Y       mandate_restaurant_friend        661      9614
+45 Constant, observed DIM Y       control_trip_friend              670      9605
+46 Constant, observed DIM Y       control_concert_friend           632      9643
+47 Constant, observed DIM Y       mandate_concert_friend           638      9637
+48 Constant, observed DIM Y       mandate_trip_friend              646      9629
+   observed_mean imputed_mean observed_sd imputed_sd sd_ratio observed_at_lo
+           <dbl>        <dbl>       <dbl>      <dbl>    <dbl>          <dbl>
+ 1         0.166        0.187       0.372      0.390    1.05           0.834
+ 2         0.165        0.158       0.372      0.364    0.981          0.835
+ 3         0.193        0.213       0.394      0.410    1.04           0.807
+ 4         0.286        0.267       0.452      0.442    0.979          0.714
+ 5         0.270        0.250       0.444      0.433    0.974          0.730
+ 6         0.165        0.190       0.371      0.392    1.06           0.835
+ 7         0.176        0.185       0.381      0.388    1.02           0.824
+ 8         0.228        0.234       0.420      0.423    1.01           0.772
+ 9         0.193        0.201       0.395      0.401    1.02           0.807
+10         0.148        0.153       0.355      0.360    1.01           0.852
+11         0.203        0.173       0.402      0.378    0.940          0.797
+12         0.220        0.214       0.414      0.410    0.991          0.780
+13         0.230        0.226       0.421      0.418    0.994          0.770
+14         0.205        0.208       0.404      0.406    1.01           0.795
+15         0.215        0.245       0.411      0.430    1.05           0.785
+16         0.322        0.283       0.467      0.450    0.964          0.678
+17         0.166        0.169       0.372      0.374    1.01           0.834
+18         0.165        0.162       0.372      0.368    0.991          0.835
+19         0.193        0.216       0.394      0.412    1.04           0.807
+20         0.286        0.286       0.452      0.452    1.00           0.714
+21         0.270        0.234       0.444      0.423    0.953          0.730
+22         0.165        0.174       0.371      0.379    1.02           0.835
+23         0.176        0.187       0.381      0.390    1.02           0.824
+24         0.228        0.238       0.420      0.426    1.02           0.772
+25         0.193        0.203       0.395      0.402    1.02           0.807
+26         0.148        0.151       0.355      0.358    1.01           0.852
+27         0.203        0.176       0.402      0.381    0.947          0.797
+28         0.220        0.203       0.414      0.402    0.971          0.780
+29         0.230        0.225       0.421      0.417    0.991          0.770
+30         0.205        0.197       0.404      0.398    0.985          0.795
+31         0.215        0.234       0.411      0.423    1.03           0.785
+32         0.322        0.276       0.467      0.447    0.956          0.678
+33         0.166        0.165       0.372      0.372    0.999          0.834
+34         0.165        0.164       0.372      0.370    0.997          0.835
+35         0.193        0.195       0.394      0.396    1.00           0.807
+36         0.286        0.288       0.452      0.453    1.00           0.714
+37         0.270        0.270       0.444      0.444    0.999          0.730
+38         0.165        0.165       0.371      0.371    1.00           0.835
+39         0.176        0.174       0.381      0.380    0.997          0.824
+40         0.228        0.228       0.420      0.420    1.00           0.772
+41         0.193        0.190       0.395      0.392    0.993          0.807
+42         0.148        0.148       0.355      0.355    1.00           0.852
+43         0.203        0.203       0.402      0.402    0.999          0.797
+44         0.220        0.219       0.414      0.414    0.999          0.780
+45         0.230        0.229       0.421      0.420    0.999          0.770
+46         0.205        0.205       0.404      0.404    1.00           0.795
+47         0.215        0.214       0.411      0.410    0.999          0.785
+48         0.322        0.315       0.467      0.465    0.995          0.678
+   imputed_at_lo observed_at_hi imputed_at_hi
+           <dbl>          <dbl>         <dbl>
+ 1         0.813          0.166         0.187
+ 2         0.842          0.165         0.158
+ 3         0.787          0.193         0.213
+ 4         0.733          0.286         0.267
+ 5         0.750          0.270         0.250
+ 6         0.810          0.165         0.190
+ 7         0.815          0.176         0.185
+ 8         0.766          0.228         0.234
+ 9         0.799          0.193         0.201
+10         0.847          0.148         0.153
+11         0.827          0.203         0.173
+12         0.786          0.220         0.214
+13         0.774          0.230         0.226
+14         0.792          0.205         0.208
+15         0.755          0.215         0.245
+16         0.717          0.322         0.283
+17         0.831          0.166         0.169
+18         0.838          0.165         0.162
+19         0.784          0.193         0.216
+20         0.714          0.286         0.286
+21         0.766          0.270         0.234
+22         0.826          0.165         0.174
+23         0.813          0.176         0.187
+24         0.762          0.228         0.238
+25         0.797          0.193         0.203
+26         0.849          0.148         0.151
+27         0.824          0.203         0.176
+28         0.797          0.220         0.203
+29         0.775          0.230         0.225
+30         0.803          0.205         0.197
+31         0.766          0.215         0.234
+32         0.724          0.322         0.276
+33         0.835          0.166         0.165
+34         0.836          0.165         0.164
+35         0.805          0.193         0.195
+36         0.712          0.286         0.288
+37         0.730          0.270         0.270
+38         0.835          0.165         0.165
+39         0.826          0.176         0.174
+40         0.772          0.228         0.228
+41         0.810          0.193         0.190
+42         0.852          0.148         0.148
+43         0.797          0.203         0.203
+44         0.781          0.220         0.219
+45         0.771          0.230         0.229
+46         0.795          0.205         0.205
+47         0.786          0.215         0.214
+48         0.685          0.322         0.315
+Rscript studies/baxter-king_etal_2025_study_g2/diagnose.R  79.97s user 2.58s system 4% cpu 32:55.18 total

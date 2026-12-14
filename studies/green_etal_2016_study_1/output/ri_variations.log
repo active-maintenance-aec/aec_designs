@@ -1,0 +1,992 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1  3069    3069           0       1.11e-16
+# A tibble: 3 × 6
+  max_treated mean_treated min_treated max_treated_drawn min_probability
+        <dbl>        <dbl>       <dbl>             <dbl>           <dbl>
+1          10         9.46           7                10          0.0758
+2          17        16.1           14                17          0.0372
+3          25        23.7           21                25          0.0001
+# ℹ 1 more variable: max_difference_from_deposit <dbl>
+2026-12-14 10:16:20.269697 Ex ante, effect = 0, slope = 0
+2026-12-14 10:20:46.198895 Ex ante, effect = 0.25, slope = 0
+2026-12-14 10:25:04.966366 Ex ante, effect = 0.5, slope = 0
+2026-12-14 10:29:22.937543 Ex ante, effect = 1, slope = 0
+2026-12-14 10:33:39.419578 Copula OLS, rho = 0
+# A tibble: 315 × 17
+    model                             family       rho effect slope copies
+    <chr>                             <chr>      <dbl>  <dbl> <dbl>  <dbl>
+  1 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+  2 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+  3 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+  4 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+  5 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+  6 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+  7 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+  8 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+  9 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 10 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0     16
+ 11 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0     16
+ 12 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0     16
+ 13 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0     16
+ 14 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0     16
+ 15 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0     16
+ 16 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0     16
+ 17 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0     16
+ 18 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0     16
+ 19 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      2
+ 20 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      2
+ 21 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      2
+ 22 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      2
+ 23 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      2
+ 24 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      2
+ 25 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      2
+ 26 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      2
+ 27 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      2
+ 28 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      4
+ 29 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      4
+ 30 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      4
+ 31 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      4
+ 32 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      4
+ 33 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      4
+ 34 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      4
+ 35 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      4
+ 36 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      4
+ 37 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      8
+ 38 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      8
+ 39 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      8
+ 40 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      8
+ 41 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      8
+ 42 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      8
+ 43 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      8
+ 44 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      8
+ 45 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      8
+ 46 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 47 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 48 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 49 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 50 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 51 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 52 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 53 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 54 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 55 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 56 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 57 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 58 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 59 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 60 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 61 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 62 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 63 Ex ante, effect = 0, slope = 0    Ex ante        0   0        0      1
+ 64 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+ 65 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+ 66 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+ 67 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+ 68 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+ 69 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+ 70 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+ 71 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+ 72 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+ 73 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0     16
+ 74 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0     16
+ 75 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0     16
+ 76 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0     16
+ 77 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0     16
+ 78 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0     16
+ 79 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0     16
+ 80 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0     16
+ 81 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0     16
+ 82 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      2
+ 83 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      2
+ 84 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      2
+ 85 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      2
+ 86 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      2
+ 87 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      2
+ 88 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      2
+ 89 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      2
+ 90 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      2
+ 91 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      4
+ 92 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      4
+ 93 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      4
+ 94 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      4
+ 95 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      4
+ 96 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      4
+ 97 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      4
+ 98 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      4
+ 99 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      4
+100 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      8
+101 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      8
+102 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      8
+103 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      8
+104 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      8
+105 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      8
+106 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      8
+107 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      8
+108 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      8
+109 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+110 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+111 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+112 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+113 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+114 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+115 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+116 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+117 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+118 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+119 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+120 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+121 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+122 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+123 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+124 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+125 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+126 Ex ante, effect = 0.25, slope = 0 Ex ante        0   0.25     0      1
+127 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+128 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+129 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+130 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+131 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+132 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+133 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+134 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+135 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+136 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0     16
+137 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0     16
+138 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0     16
+139 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0     16
+140 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0     16
+141 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0     16
+142 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0     16
+143 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0     16
+144 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0     16
+145 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      2
+146 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      2
+147 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      2
+148 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      2
+149 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      2
+150 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      2
+151 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      2
+152 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      2
+153 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      2
+154 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      4
+155 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      4
+156 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      4
+157 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      4
+158 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      4
+159 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      4
+160 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      4
+161 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      4
+162 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      4
+163 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      8
+164 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      8
+165 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      8
+166 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      8
+167 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      8
+168 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      8
+169 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      8
+170 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      8
+171 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      8
+172 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+173 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+174 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+175 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+176 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+177 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+178 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+179 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+180 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+181 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+182 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+183 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+184 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+185 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+186 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+187 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+188 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+189 Ex ante, effect = 0.5, slope = 0  Ex ante        0   0.5      0      1
+190 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+191 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+192 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+193 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+194 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+195 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+196 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+197 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+198 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+199 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0     16
+200 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0     16
+201 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0     16
+202 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0     16
+203 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0     16
+204 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0     16
+205 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0     16
+206 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0     16
+207 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0     16
+208 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      2
+209 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      2
+210 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      2
+211 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      2
+212 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      2
+213 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      2
+214 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      2
+215 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      2
+216 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      2
+217 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      4
+218 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      4
+219 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      4
+220 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      4
+221 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      4
+222 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      4
+223 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      4
+224 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      4
+225 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      4
+226 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      8
+227 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      8
+228 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      8
+229 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      8
+230 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      8
+231 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      8
+232 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      8
+233 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      8
+234 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      8
+235 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+236 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+237 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+238 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+239 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+240 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+241 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+242 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+243 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+244 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+245 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+246 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+247 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+248 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+249 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+250 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+251 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+252 Ex ante, effect = 1, slope = 0    Ex ante        0   1        0      1
+253 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+254 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+255 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+256 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+257 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+258 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+259 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+260 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+261 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+262 Copula OLS, rho = 0               Copula OLS     0  NA       NA     16
+263 Copula OLS, rho = 0               Copula OLS     0  NA       NA     16
+264 Copula OLS, rho = 0               Copula OLS     0  NA       NA     16
+265 Copula OLS, rho = 0               Copula OLS     0  NA       NA     16
+266 Copula OLS, rho = 0               Copula OLS     0  NA       NA     16
+267 Copula OLS, rho = 0               Copula OLS     0  NA       NA     16
+268 Copula OLS, rho = 0               Copula OLS     0  NA       NA     16
+269 Copula OLS, rho = 0               Copula OLS     0  NA       NA     16
+270 Copula OLS, rho = 0               Copula OLS     0  NA       NA     16
+271 Copula OLS, rho = 0               Copula OLS     0  NA       NA      2
+272 Copula OLS, rho = 0               Copula OLS     0  NA       NA      2
+273 Copula OLS, rho = 0               Copula OLS     0  NA       NA      2
+274 Copula OLS, rho = 0               Copula OLS     0  NA       NA      2
+275 Copula OLS, rho = 0               Copula OLS     0  NA       NA      2
+276 Copula OLS, rho = 0               Copula OLS     0  NA       NA      2
+277 Copula OLS, rho = 0               Copula OLS     0  NA       NA      2
+278 Copula OLS, rho = 0               Copula OLS     0  NA       NA      2
+279 Copula OLS, rho = 0               Copula OLS     0  NA       NA      2
+280 Copula OLS, rho = 0               Copula OLS     0  NA       NA      4
+281 Copula OLS, rho = 0               Copula OLS     0  NA       NA      4
+282 Copula OLS, rho = 0               Copula OLS     0  NA       NA      4
+283 Copula OLS, rho = 0               Copula OLS     0  NA       NA      4
+284 Copula OLS, rho = 0               Copula OLS     0  NA       NA      4
+285 Copula OLS, rho = 0               Copula OLS     0  NA       NA      4
+286 Copula OLS, rho = 0               Copula OLS     0  NA       NA      4
+287 Copula OLS, rho = 0               Copula OLS     0  NA       NA      4
+288 Copula OLS, rho = 0               Copula OLS     0  NA       NA      4
+289 Copula OLS, rho = 0               Copula OLS     0  NA       NA      8
+290 Copula OLS, rho = 0               Copula OLS     0  NA       NA      8
+291 Copula OLS, rho = 0               Copula OLS     0  NA       NA      8
+292 Copula OLS, rho = 0               Copula OLS     0  NA       NA      8
+293 Copula OLS, rho = 0               Copula OLS     0  NA       NA      8
+294 Copula OLS, rho = 0               Copula OLS     0  NA       NA      8
+295 Copula OLS, rho = 0               Copula OLS     0  NA       NA      8
+296 Copula OLS, rho = 0               Copula OLS     0  NA       NA      8
+297 Copula OLS, rho = 0               Copula OLS     0  NA       NA      8
+298 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+299 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+300 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+301 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+302 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+303 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+304 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+305 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+306 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+307 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+308 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+309 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+310 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+311 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+312 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+313 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+314 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+315 Copula OLS, rho = 0               Copula OLS     0  NA       NA      1
+    districts max_treated inquiry       method             mean_estimand
+        <dbl>       <dbl> <chr>         <chr>                      <dbl>
+  1        88          25 ATE_direct    IPW                    0        
+  2        88          25 ATE_direct    IPW covariates         0        
+  3        88          25 ATE_direct    RI, IPW covariates     0        
+  4        88          25 ATE_direct    Unweighted DIM         0        
+  5        88          25 ATE_spillover IPW                    0        
+  6        88          25 ATE_spillover IPW covariates         0        
+  7        88          25 ATE_spillover RI, IPW covariates     0        
+  8        88          25 ATE_spillover Unweighted DIM         0        
+  9        88          25 any_effect    RI F test              0        
+ 10      1408          25 ATE_direct    IPW                    0        
+ 11      1408          25 ATE_direct    IPW covariates         0        
+ 12      1408          25 ATE_direct    RI, IPW covariates     0        
+ 13      1408          25 ATE_direct    Unweighted DIM         0        
+ 14      1408          25 ATE_spillover IPW                    0        
+ 15      1408          25 ATE_spillover IPW covariates         0        
+ 16      1408          25 ATE_spillover RI, IPW covariates     0        
+ 17      1408          25 ATE_spillover Unweighted DIM         0        
+ 18      1408          25 any_effect    RI F test              0        
+ 19       176          25 ATE_direct    IPW                    0        
+ 20       176          25 ATE_direct    IPW covariates         0        
+ 21       176          25 ATE_direct    RI, IPW covariates     0        
+ 22       176          25 ATE_direct    Unweighted DIM         0        
+ 23       176          25 ATE_spillover IPW                    0        
+ 24       176          25 ATE_spillover IPW covariates         0        
+ 25       176          25 ATE_spillover RI, IPW covariates     0        
+ 26       176          25 ATE_spillover Unweighted DIM         0        
+ 27       176          25 any_effect    RI F test              0        
+ 28       352          25 ATE_direct    IPW                    0        
+ 29       352          25 ATE_direct    IPW covariates         0        
+ 30       352          25 ATE_direct    RI, IPW covariates     0        
+ 31       352          25 ATE_direct    Unweighted DIM         0        
+ 32       352          25 ATE_spillover IPW                    0        
+ 33       352          25 ATE_spillover IPW covariates         0        
+ 34       352          25 ATE_spillover RI, IPW covariates     0        
+ 35       352          25 ATE_spillover Unweighted DIM         0        
+ 36       352          25 any_effect    RI F test              0        
+ 37       704          25 ATE_direct    IPW                    0        
+ 38       704          25 ATE_direct    IPW covariates         0        
+ 39       704          25 ATE_direct    RI, IPW covariates     0        
+ 40       704          25 ATE_direct    Unweighted DIM         0        
+ 41       704          25 ATE_spillover IPW                    0        
+ 42       704          25 ATE_spillover IPW covariates         0        
+ 43       704          25 ATE_spillover RI, IPW covariates     0        
+ 44       704          25 ATE_spillover Unweighted DIM         0        
+ 45       704          25 any_effect    RI F test              0        
+ 46        88          10 ATE_direct    IPW                    0        
+ 47        88          10 ATE_direct    IPW covariates         0        
+ 48        88          10 ATE_direct    RI, IPW covariates     0        
+ 49        88          10 ATE_direct    Unweighted DIM         0        
+ 50        88          10 ATE_spillover IPW                    0        
+ 51        88          10 ATE_spillover IPW covariates         0        
+ 52        88          10 ATE_spillover RI, IPW covariates     0        
+ 53        88          10 ATE_spillover Unweighted DIM         0        
+ 54        88          10 any_effect    RI F test              0        
+ 55        88          17 ATE_direct    IPW                    0        
+ 56        88          17 ATE_direct    IPW covariates         0        
+ 57        88          17 ATE_direct    RI, IPW covariates     0        
+ 58        88          17 ATE_direct    Unweighted DIM         0        
+ 59        88          17 ATE_spillover IPW                    0        
+ 60        88          17 ATE_spillover IPW covariates         0        
+ 61        88          17 ATE_spillover RI, IPW covariates     0        
+ 62        88          17 ATE_spillover Unweighted DIM         0        
+ 63        88          17 any_effect    RI F test              0        
+ 64        88          25 ATE_direct    IPW                    0.0168   
+ 65        88          25 ATE_direct    IPW covariates         0.0168   
+ 66        88          25 ATE_direct    RI, IPW covariates     0.0168   
+ 67        88          25 ATE_direct    Unweighted DIM         0.0168   
+ 68        88          25 ATE_spillover IPW                    0.0168   
+ 69        88          25 ATE_spillover IPW covariates         0.0168   
+ 70        88          25 ATE_spillover RI, IPW covariates     0.0168   
+ 71        88          25 ATE_spillover Unweighted DIM         0.0168   
+ 72        88          25 any_effect    RI F test              0.0168   
+ 73      1408          25 ATE_direct    IPW                    0.0168   
+ 74      1408          25 ATE_direct    IPW covariates         0.0168   
+ 75      1408          25 ATE_direct    RI, IPW covariates     0.0168   
+ 76      1408          25 ATE_direct    Unweighted DIM         0.0168   
+ 77      1408          25 ATE_spillover IPW                    0.0168   
+ 78      1408          25 ATE_spillover IPW covariates         0.0168   
+ 79      1408          25 ATE_spillover RI, IPW covariates     0.0168   
+ 80      1408          25 ATE_spillover Unweighted DIM         0.0168   
+ 81      1408          25 any_effect    RI F test              0.0168   
+ 82       176          25 ATE_direct    IPW                    0.0168   
+ 83       176          25 ATE_direct    IPW covariates         0.0168   
+ 84       176          25 ATE_direct    RI, IPW covariates     0.0168   
+ 85       176          25 ATE_direct    Unweighted DIM         0.0168   
+ 86       176          25 ATE_spillover IPW                    0.0168   
+ 87       176          25 ATE_spillover IPW covariates         0.0168   
+ 88       176          25 ATE_spillover RI, IPW covariates     0.0168   
+ 89       176          25 ATE_spillover Unweighted DIM         0.0168   
+ 90       176          25 any_effect    RI F test              0.0168   
+ 91       352          25 ATE_direct    IPW                    0.0168   
+ 92       352          25 ATE_direct    IPW covariates         0.0168   
+ 93       352          25 ATE_direct    RI, IPW covariates     0.0168   
+ 94       352          25 ATE_direct    Unweighted DIM         0.0168   
+ 95       352          25 ATE_spillover IPW                    0.0168   
+ 96       352          25 ATE_spillover IPW covariates         0.0168   
+ 97       352          25 ATE_spillover RI, IPW covariates     0.0168   
+ 98       352          25 ATE_spillover Unweighted DIM         0.0168   
+ 99       352          25 any_effect    RI F test              0.0168   
+100       704          25 ATE_direct    IPW                    0.0168   
+101       704          25 ATE_direct    IPW covariates         0.0168   
+102       704          25 ATE_direct    RI, IPW covariates     0.0168   
+103       704          25 ATE_direct    Unweighted DIM         0.0168   
+104       704          25 ATE_spillover IPW                    0.0168   
+105       704          25 ATE_spillover IPW covariates         0.0168   
+106       704          25 ATE_spillover RI, IPW covariates     0.0168   
+107       704          25 ATE_spillover Unweighted DIM         0.0168   
+108       704          25 any_effect    RI F test              0.0168   
+109        88          10 ATE_direct    IPW                    0.0168   
+110        88          10 ATE_direct    IPW covariates         0.0168   
+111        88          10 ATE_direct    RI, IPW covariates     0.0168   
+112        88          10 ATE_direct    Unweighted DIM         0.0168   
+113        88          10 ATE_spillover IPW                    0.0168   
+114        88          10 ATE_spillover IPW covariates         0.0168   
+115        88          10 ATE_spillover RI, IPW covariates     0.0168   
+116        88          10 ATE_spillover Unweighted DIM         0.0168   
+117        88          10 any_effect    RI F test              0.0168   
+118        88          17 ATE_direct    IPW                    0.0168   
+119        88          17 ATE_direct    IPW covariates         0.0168   
+120        88          17 ATE_direct    RI, IPW covariates     0.0168   
+121        88          17 ATE_direct    Unweighted DIM         0.0168   
+122        88          17 ATE_spillover IPW                    0.0168   
+123        88          17 ATE_spillover IPW covariates         0.0168   
+124        88          17 ATE_spillover RI, IPW covariates     0.0168   
+125        88          17 ATE_spillover Unweighted DIM         0.0168   
+126        88          17 any_effect    RI F test              0.0168   
+127        88          25 ATE_direct    IPW                    0.0337   
+128        88          25 ATE_direct    IPW covariates         0.0337   
+129        88          25 ATE_direct    RI, IPW covariates     0.0337   
+130        88          25 ATE_direct    Unweighted DIM         0.0337   
+131        88          25 ATE_spillover IPW                    0.0337   
+132        88          25 ATE_spillover IPW covariates         0.0337   
+133        88          25 ATE_spillover RI, IPW covariates     0.0337   
+134        88          25 ATE_spillover Unweighted DIM         0.0337   
+135        88          25 any_effect    RI F test              0.0337   
+136      1408          25 ATE_direct    IPW                    0.0337   
+137      1408          25 ATE_direct    IPW covariates         0.0337   
+138      1408          25 ATE_direct    RI, IPW covariates     0.0337   
+139      1408          25 ATE_direct    Unweighted DIM         0.0337   
+140      1408          25 ATE_spillover IPW                    0.0337   
+141      1408          25 ATE_spillover IPW covariates         0.0337   
+142      1408          25 ATE_spillover RI, IPW covariates     0.0337   
+143      1408          25 ATE_spillover Unweighted DIM         0.0337   
+144      1408          25 any_effect    RI F test              0.0337   
+145       176          25 ATE_direct    IPW                    0.0337   
+146       176          25 ATE_direct    IPW covariates         0.0337   
+147       176          25 ATE_direct    RI, IPW covariates     0.0337   
+148       176          25 ATE_direct    Unweighted DIM         0.0337   
+149       176          25 ATE_spillover IPW                    0.0337   
+150       176          25 ATE_spillover IPW covariates         0.0337   
+151       176          25 ATE_spillover RI, IPW covariates     0.0337   
+152       176          25 ATE_spillover Unweighted DIM         0.0337   
+153       176          25 any_effect    RI F test              0.0337   
+154       352          25 ATE_direct    IPW                    0.0337   
+155       352          25 ATE_direct    IPW covariates         0.0337   
+156       352          25 ATE_direct    RI, IPW covariates     0.0337   
+157       352          25 ATE_direct    Unweighted DIM         0.0337   
+158       352          25 ATE_spillover IPW                    0.0337   
+159       352          25 ATE_spillover IPW covariates         0.0337   
+160       352          25 ATE_spillover RI, IPW covariates     0.0337   
+161       352          25 ATE_spillover Unweighted DIM         0.0337   
+162       352          25 any_effect    RI F test              0.0337   
+163       704          25 ATE_direct    IPW                    0.0337   
+164       704          25 ATE_direct    IPW covariates         0.0337   
+165       704          25 ATE_direct    RI, IPW covariates     0.0337   
+166       704          25 ATE_direct    Unweighted DIM         0.0337   
+167       704          25 ATE_spillover IPW                    0.0337   
+168       704          25 ATE_spillover IPW covariates         0.0337   
+169       704          25 ATE_spillover RI, IPW covariates     0.0337   
+170       704          25 ATE_spillover Unweighted DIM         0.0337   
+171       704          25 any_effect    RI F test              0.0337   
+172        88          10 ATE_direct    IPW                    0.0337   
+173        88          10 ATE_direct    IPW covariates         0.0337   
+174        88          10 ATE_direct    RI, IPW covariates     0.0337   
+175        88          10 ATE_direct    Unweighted DIM         0.0337   
+176        88          10 ATE_spillover IPW                    0.0337   
+177        88          10 ATE_spillover IPW covariates         0.0337   
+178        88          10 ATE_spillover RI, IPW covariates     0.0337   
+179        88          10 ATE_spillover Unweighted DIM         0.0337   
+180        88          10 any_effect    RI F test              0.0337   
+181        88          17 ATE_direct    IPW                    0.0337   
+182        88          17 ATE_direct    IPW covariates         0.0337   
+183        88          17 ATE_direct    RI, IPW covariates     0.0337   
+184        88          17 ATE_direct    Unweighted DIM         0.0337   
+185        88          17 ATE_spillover IPW                    0.0337   
+186        88          17 ATE_spillover IPW covariates         0.0337   
+187        88          17 ATE_spillover RI, IPW covariates     0.0337   
+188        88          17 ATE_spillover Unweighted DIM         0.0337   
+189        88          17 any_effect    RI F test              0.0337   
+190        88          25 ATE_direct    IPW                    0.0674   
+191        88          25 ATE_direct    IPW covariates         0.0674   
+192        88          25 ATE_direct    RI, IPW covariates     0.0674   
+193        88          25 ATE_direct    Unweighted DIM         0.0674   
+194        88          25 ATE_spillover IPW                    0.0674   
+195        88          25 ATE_spillover IPW covariates         0.0674   
+196        88          25 ATE_spillover RI, IPW covariates     0.0674   
+197        88          25 ATE_spillover Unweighted DIM         0.0674   
+198        88          25 any_effect    RI F test              0.0674   
+199      1408          25 ATE_direct    IPW                    0.0674   
+200      1408          25 ATE_direct    IPW covariates         0.0674   
+201      1408          25 ATE_direct    RI, IPW covariates     0.0674   
+202      1408          25 ATE_direct    Unweighted DIM         0.0674   
+203      1408          25 ATE_spillover IPW                    0.0674   
+204      1408          25 ATE_spillover IPW covariates         0.0674   
+205      1408          25 ATE_spillover RI, IPW covariates     0.0674   
+206      1408          25 ATE_spillover Unweighted DIM         0.0674   
+207      1408          25 any_effect    RI F test              0.0674   
+208       176          25 ATE_direct    IPW                    0.0674   
+209       176          25 ATE_direct    IPW covariates         0.0674   
+210       176          25 ATE_direct    RI, IPW covariates     0.0674   
+211       176          25 ATE_direct    Unweighted DIM         0.0674   
+212       176          25 ATE_spillover IPW                    0.0674   
+213       176          25 ATE_spillover IPW covariates         0.0674   
+214       176          25 ATE_spillover RI, IPW covariates     0.0674   
+215       176          25 ATE_spillover Unweighted DIM         0.0674   
+216       176          25 any_effect    RI F test              0.0674   
+217       352          25 ATE_direct    IPW                    0.0674   
+218       352          25 ATE_direct    IPW covariates         0.0674   
+219       352          25 ATE_direct    RI, IPW covariates     0.0674   
+220       352          25 ATE_direct    Unweighted DIM         0.0674   
+221       352          25 ATE_spillover IPW                    0.0674   
+222       352          25 ATE_spillover IPW covariates         0.0674   
+223       352          25 ATE_spillover RI, IPW covariates     0.0674   
+224       352          25 ATE_spillover Unweighted DIM         0.0674   
+225       352          25 any_effect    RI F test              0.0674   
+226       704          25 ATE_direct    IPW                    0.0674   
+227       704          25 ATE_direct    IPW covariates         0.0674   
+228       704          25 ATE_direct    RI, IPW covariates     0.0674   
+229       704          25 ATE_direct    Unweighted DIM         0.0674   
+230       704          25 ATE_spillover IPW                    0.0674   
+231       704          25 ATE_spillover IPW covariates         0.0674   
+232       704          25 ATE_spillover RI, IPW covariates     0.0674   
+233       704          25 ATE_spillover Unweighted DIM         0.0674   
+234       704          25 any_effect    RI F test              0.0674   
+235        88          10 ATE_direct    IPW                    0.0674   
+236        88          10 ATE_direct    IPW covariates         0.0674   
+237        88          10 ATE_direct    RI, IPW covariates     0.0674   
+238        88          10 ATE_direct    Unweighted DIM         0.0674   
+239        88          10 ATE_spillover IPW                    0.0674   
+240        88          10 ATE_spillover IPW covariates         0.0674   
+241        88          10 ATE_spillover RI, IPW covariates     0.0674   
+242        88          10 ATE_spillover Unweighted DIM         0.0674   
+243        88          10 any_effect    RI F test              0.0674   
+244        88          17 ATE_direct    IPW                    0.0674   
+245        88          17 ATE_direct    IPW covariates         0.0674   
+246        88          17 ATE_direct    RI, IPW covariates     0.0674   
+247        88          17 ATE_direct    Unweighted DIM         0.0674   
+248        88          17 ATE_spillover IPW                    0.0674   
+249        88          17 ATE_spillover IPW covariates         0.0674   
+250        88          17 ATE_spillover RI, IPW covariates     0.0674   
+251        88          17 ATE_spillover Unweighted DIM         0.0674   
+252        88          17 any_effect    RI F test              0.0674   
+253        88          25 ATE_direct    IPW                    0.0175   
+254        88          25 ATE_direct    IPW covariates         0.0175   
+255        88          25 ATE_direct    RI, IPW covariates     0.0175   
+256        88          25 ATE_direct    Unweighted DIM         0.0175   
+257        88          25 ATE_spillover IPW                    0.0000801
+258        88          25 ATE_spillover IPW covariates         0.0000801
+259        88          25 ATE_spillover RI, IPW covariates     0.0000801
+260        88          25 ATE_spillover Unweighted DIM         0.0000801
+261        88          25 any_effect    RI F test              0.0468   
+262      1408          25 ATE_direct    IPW                    0.0175   
+263      1408          25 ATE_direct    IPW covariates         0.0175   
+264      1408          25 ATE_direct    RI, IPW covariates     0.0175   
+265      1408          25 ATE_direct    Unweighted DIM         0.0175   
+266      1408          25 ATE_spillover IPW                    0.0000801
+267      1408          25 ATE_spillover IPW covariates         0.0000801
+268      1408          25 ATE_spillover RI, IPW covariates     0.0000801
+269      1408          25 ATE_spillover Unweighted DIM         0.0000801
+270      1408          25 any_effect    RI F test              0.0468   
+271       176          25 ATE_direct    IPW                    0.0175   
+272       176          25 ATE_direct    IPW covariates         0.0175   
+273       176          25 ATE_direct    RI, IPW covariates     0.0175   
+274       176          25 ATE_direct    Unweighted DIM         0.0175   
+275       176          25 ATE_spillover IPW                    0.0000801
+276       176          25 ATE_spillover IPW covariates         0.0000801
+277       176          25 ATE_spillover RI, IPW covariates     0.0000801
+278       176          25 ATE_spillover Unweighted DIM         0.0000801
+279       176          25 any_effect    RI F test              0.0468   
+280       352          25 ATE_direct    IPW                    0.0175   
+281       352          25 ATE_direct    IPW covariates         0.0175   
+282       352          25 ATE_direct    RI, IPW covariates     0.0175   
+283       352          25 ATE_direct    Unweighted DIM         0.0175   
+284       352          25 ATE_spillover IPW                    0.0000801
+285       352          25 ATE_spillover IPW covariates         0.0000801
+286       352          25 ATE_spillover RI, IPW covariates     0.0000801
+287       352          25 ATE_spillover Unweighted DIM         0.0000801
+288       352          25 any_effect    RI F test              0.0468   
+289       704          25 ATE_direct    IPW                    0.0175   
+290       704          25 ATE_direct    IPW covariates         0.0175   
+291       704          25 ATE_direct    RI, IPW covariates     0.0175   
+292       704          25 ATE_direct    Unweighted DIM         0.0175   
+293       704          25 ATE_spillover IPW                    0.0000801
+294       704          25 ATE_spillover IPW covariates         0.0000801
+295       704          25 ATE_spillover RI, IPW covariates     0.0000801
+296       704          25 ATE_spillover Unweighted DIM         0.0000801
+297       704          25 any_effect    RI F test              0.0468   
+298        88          10 ATE_direct    IPW                    0.0175   
+299        88          10 ATE_direct    IPW covariates         0.0175   
+300        88          10 ATE_direct    RI, IPW covariates     0.0175   
+301        88          10 ATE_direct    Unweighted DIM         0.0175   
+302        88          10 ATE_spillover IPW                    0.0000801
+303        88          10 ATE_spillover IPW covariates         0.0000801
+304        88          10 ATE_spillover RI, IPW covariates     0.0000801
+305        88          10 ATE_spillover Unweighted DIM         0.0000801
+306        88          10 any_effect    RI F test              0.0468   
+307        88          17 ATE_direct    IPW                    0.0175   
+308        88          17 ATE_direct    IPW covariates         0.0175   
+309        88          17 ATE_direct    RI, IPW covariates     0.0175   
+310        88          17 ATE_direct    Unweighted DIM         0.0175   
+311        88          17 ATE_spillover IPW                    0.0000801
+312        88          17 ATE_spillover IPW covariates         0.0000801
+313        88          17 ATE_spillover RI, IPW covariates     0.0000801
+314        88          17 ATE_spillover Unweighted DIM         0.0000801
+315        88          17 any_effect    RI F test              0.0468   
+            bias sd_estimate      rmse power coverage  sims
+           <dbl>       <dbl>     <dbl> <dbl>    <dbl> <dbl>
+  1  -0.00260        0.0429    0.0430  0.108    0.892   500
+  2  -0.00201        0.0161    0.0162  0.124    0.876   500
+  3  -0.00201        0.0161    0.0162  0.078  NaN       500
+  4  -0.0310         0.0342    0.0461  0.224    0.776   500
+  5  -0.00120        0.0362    0.0362  0.106    0.894   500
+  6  -0.00146        0.0142    0.0142  0.156    0.844   500
+  7  -0.00146        0.0142    0.0142  0.062  NaN       500
+  8  -0.0275         0.0300    0.0407  0.178    0.822   500
+  9 NaN             NA       NaN       0.064  NaN       500
+ 10   0.00236        0.0173    0.0175  0.048    0.952   500
+ 11   0.000128       0.00399   0.00399 0.078    0.922   500
+ 12   0.000128       0.00399   0.00399 0.056  NaN       500
+ 13  -0.0315         0.00757   0.0324  0.982    0.018   500
+ 14   0.00272        0.0167    0.0169  0.082    0.918   500
+ 15   0.0000741      0.00366   0.00366 0.082    0.918   500
+ 16   0.0000741      0.00366   0.00366 0.066  NaN       500
+ 17  -0.0277         0.00696   0.0285  0.97     0.03    500
+ 18 NaN             NA       NaN       0.062  NaN       500
+ 19   0.00113        0.0299    0.0299  0.07     0.93    500
+ 20  -0.000653       0.0106    0.0106  0.11     0.89    500
+ 21  -0.000653       0.0106    0.0106  0.06   NaN       500
+ 22  -0.0315         0.0217    0.0383  0.328    0.672   500
+ 23   0.00293        0.0248    0.0250  0.1      0.9     500
+ 24  -0.000205       0.00973   0.00972 0.11     0.89    500
+ 25  -0.000205       0.00973   0.00972 0.058  NaN       500
+ 26  -0.0268         0.0201    0.0335  0.264    0.736   500
+ 27 NaN             NA       NaN       0.064  NaN       500
+ 28   0.00243        0.0212    0.0214  0.06     0.94    500
+ 29  -0.000576       0.00763   0.00764 0.098    0.902   500
+ 30  -0.000576       0.00763   0.00764 0.058  NaN       500
+ 31  -0.0305         0.0158    0.0343  0.522    0.478   500
+ 32   0.00241        0.0180    0.0182  0.104    0.896   500
+ 33  -0.000559       0.00670   0.00672 0.09     0.91    500
+ 34  -0.000559       0.00670   0.00672 0.052  NaN       500
+ 35  -0.0271         0.0147    0.0309  0.494    0.506   500
+ 36 NaN             NA       NaN       0.058  NaN       500
+ 37   0.00427        0.0151    0.0156  0.064    0.936   500
+ 38   0.0000904      0.00514   0.00514 0.062    0.938   500
+ 39   0.0000904      0.00514   0.00514 0.038  NaN       500
+ 40  -0.0304         0.0108    0.0323  0.816    0.184   500
+ 41   0.00415        0.0126    0.0133  0.098    0.902   500
+ 42  -0.0000451      0.00483   0.00482 0.05     0.95    500
+ 43  -0.0000451      0.00483   0.00482 0.05   NaN       500
+ 44  -0.0270         0.00983   0.0287  0.788    0.212   500
+ 45 NaN             NA       NaN       0.038  NaN       500
+ 46   0.00131        0.0372    0.0372  0.092    0.908   500
+ 47   0.0000830      0.0115    0.0115  0.078    0.922   500
+ 48   0.0000830      0.0115    0.0115  0.034  NaN       500
+ 49  -0.00168        0.0340    0.0340  0.108    0.892   500
+ 50  -0.000323       0.0284    0.0284  0.152    0.848   500
+ 51   0.000215       0.00821   0.00821 0.082    0.918   500
+ 52   0.000215       0.00821   0.00821 0.068  NaN       500
+ 53  -0.00410        0.0267    0.0270  0.122    0.878   500
+ 54 NaN             NA       NaN       0.052  NaN       500
+ 55   0.000961       0.0363    0.0363  0.1      0.9     500
+ 56   0.000179       0.0104    0.0104  0.056    0.944   500
+ 57   0.000179       0.0104    0.0104  0.042  NaN       500
+ 58  -0.0107         0.0302    0.0321  0.136    0.864   500
+ 59   0.000883       0.0310    0.0310  0.132    0.868   500
+ 60  -0.000164       0.00800   0.00799 0.048    0.952   500
+ 61  -0.000164       0.00800   0.00799 0.038  NaN       500
+ 62  -0.0105         0.0252    0.0272  0.126    0.874   500
+ 63 NaN             NA       NaN       0.048  NaN       500
+ 64  -0.000147       0.0479    0.0478  0.102    0.934   500
+ 65  -0.000647       0.0150    0.0150  0.288    0.918   500
+ 66  -0.000647       0.0150    0.0150  0.17   NaN       500
+ 67  -0.0272         0.0315    0.0416  0.074    0.82    500
+ 68  -0.000796       0.0394    0.0394  0.162    0.914   500
+ 69  -0.00000537     0.0151    0.0151  0.336    0.886   500
+ 70  -0.00000537     0.0151    0.0151  0.194  NaN       500
+ 71  -0.0218         0.0283    0.0357  0.064    0.888   500
+ 72 NaN             NA       NaN       0.208  NaN       500
+ 73   0.00483        0.0111    0.0121  0.504    0.94    500
+ 74   0.000932       0.00373   0.00384 0.998    0.95    500
+ 75   0.000932       0.00373   0.00384 0.994  NaN       500
+ 76  -0.0268         0.00765   0.0279  0.25     0.048   500
+ 77   0.00496        0.00873   0.0100  0.732    0.892   500
+ 78   0.00111        0.00358   0.00375 1        0.948   500
+ 79   0.00111        0.00358   0.00375 1      NaN       500
+ 80  -0.0209         0.00715   0.0221  0.098    0.164   500
+ 81 NaN             NA       NaN       1      NaN       500
+ 82   0.00117        0.0326    0.0326  0.15     0.93    500
+ 83   0.000740       0.0109    0.0109  0.458    0.9     500
+ 84   0.000740       0.0109    0.0109  0.374  NaN       500
+ 85  -0.0277         0.0233    0.0362  0.094    0.738   500
+ 86   0.00243        0.0245    0.0246  0.216    0.924   500
+ 87   0.00159        0.0103    0.0105  0.544    0.9     500
+ 88   0.00159        0.0103    0.0105  0.398  NaN       500
+ 89  -0.0212         0.0201    0.0292  0.036    0.828   500
+ 90 NaN             NA       NaN       0.406  NaN       500
+ 91   0.00284        0.0247    0.0248  0.186    0.914   500
+ 92   0.000876       0.00733   0.00738 0.67     0.956   500
+ 93   0.000876       0.00733   0.00738 0.628  NaN       500
+ 94  -0.0277         0.0169    0.0325  0.15     0.544   500
+ 95   0.00256        0.0187    0.0188  0.278    0.9     500
+ 96   0.00122        0.00699   0.00709 0.752    0.928   500
+ 97   0.00122        0.00699   0.00709 0.65   NaN       500
+ 98  -0.0221         0.0148    0.0266  0.064    0.67    500
+ 99 NaN             NA       NaN       0.688  NaN       500
+100   0.00435        0.0247    0.0250  0.306    0.942   500
+101   0.000380       0.00547   0.00547 0.88     0.94    500
+102   0.000380       0.00547   0.00547 0.872  NaN       500
+103  -0.0269         0.0117    0.0294  0.192    0.3     500
+104   0.00365        0.0221    0.0224  0.464    0.888   500
+105   0.000565       0.00536   0.00539 0.914    0.924   500
+106   0.000565       0.00536   0.00539 0.882  NaN       500
+107  -0.0211         0.0102    0.0235  0.068    0.424   500
+108 NaN             NA       NaN       0.904  NaN       500
+109   0.00121        0.0359    0.0358  0.078    0.912   500
+110  -0.000317       0.0114    0.0114  0.324    0.946   500
+111  -0.000317       0.0114    0.0114  0.278  NaN       500
+112  -0.000826       0.0327    0.0327  0.076    0.908   500
+113   0.00209        0.0280    0.0280  0.216    0.862   500
+114   0.000288       0.00839   0.00838 0.546    0.948   500
+115   0.000288       0.00839   0.00838 0.466  NaN       500
+116   0.00207        0.0258    0.0259  0.168    0.918   500
+117 NaN             NA       NaN       0.232  NaN       500
+118   0.00203        0.0408    0.0408  0.118    0.926   500
+119   0.000666       0.0103    0.0103  0.346    0.96    500
+120   0.000666       0.0103    0.0103  0.34   NaN       500
+121  -0.00819        0.0298    0.0309  0.07     0.882   500
+122   0.00198        0.0331    0.0331  0.256    0.886   500
+123   0.00112        0.00939   0.00944 0.552    0.912   500
+124   0.00112        0.00939   0.00944 0.484  NaN       500
+125  -0.00494        0.0242    0.0247  0.118    0.916   500
+126 NaN             NA       NaN       0.362  NaN       500
+127  -0.00392        0.0465    0.0466  0.242    0.912   500
+128  -0.00263        0.0156    0.0158  0.64     0.902   500
+129  -0.00263        0.0156    0.0158  0.482  NaN       500
+130  -0.0342         0.0355    0.0492  0.078    0.772   500
+131  -0.00312        0.0416    0.0417  0.342    0.894   500
+132  -0.00328        0.0144    0.0148  0.708    0.866   500
+133  -0.00328        0.0144    0.0148  0.552  NaN       500
+134  -0.0304         0.0335    0.0452  0.088    0.772   500
+135 NaN             NA       NaN       0.55   NaN       500
+136   0.00344        0.0125    0.0129  0.898    0.92    500
+137  -0.000560       0.00413   0.00416 1        0.938   500
+138  -0.000560       0.00413   0.00416 1      NaN       500
+139  -0.0352         0.00839   0.0361  0.058    0.006   500
+140   0.00347        0.0102    0.0108  0.964    0.91    500
+141  -0.000524       0.00377   0.00380 1        0.93    500
+142  -0.000524       0.00377   0.00380 1      NaN       500
+143  -0.0308         0.00737   0.0317  0.06     0.01    500
+144 NaN             NA       NaN       1      NaN       500
+145  -0.00131        0.0343    0.0343  0.332    0.904   500
+146  -0.000997       0.0119    0.0120  0.856    0.878   500
+147  -0.000997       0.0119    0.0120  0.824  NaN       500
+148  -0.0358         0.0263    0.0444  0.102    0.618   500
+149   0.0000775      0.0302    0.0302  0.418    0.88    500
+150  -0.00147        0.0110    0.0111  0.906    0.858   500
+151  -0.00147        0.0110    0.0111  0.86   NaN       500
+152  -0.0316         0.0235    0.0394  0.096    0.65    500
+153 NaN             NA       NaN       0.852  NaN       500
+154   0.000456       0.0250    0.0250  0.396    0.92    500
+155  -0.000808       0.00815   0.00818 0.974    0.912   500
+156  -0.000808       0.00815   0.00818 0.984  NaN       500
+157  -0.0367         0.0171    0.0404  0.064    0.336   500
+158   0.000881       0.0200    0.0200  0.524    0.908   500
+159  -0.000942       0.00757   0.00762 0.984    0.91    500
+160  -0.000942       0.00757   0.00762 0.988  NaN       500
+161  -0.0319         0.0152    0.0353  0.064    0.398   500
+162 NaN             NA       NaN       0.986  NaN       500
+163   0.00331        0.0173    0.0176  0.684    0.916   500
+164  -0.000280       0.00559   0.00559 1        0.926   500
+165  -0.000280       0.00559   0.00559 1      NaN       500
+166  -0.0354         0.0121    0.0374  0.064    0.122   500
+167   0.00340        0.0144    0.0148  0.792    0.896   500
+168  -0.000372       0.00516   0.00517 1        0.918   500
+169  -0.000372       0.00516   0.00517 1      NaN       500
+170  -0.0311         0.0110    0.0329  0.076    0.162   500
+171 NaN             NA       NaN       1      NaN       500
+172   0.000506       0.0348    0.0348  0.162    0.926   500
+173   0.0000771      0.0128    0.0127  0.792    0.896   500
+174   0.0000771      0.0128    0.0127  0.744  NaN       500
+175  -0.00283        0.0319    0.0320  0.15     0.906   500
+176   0.00129        0.0275    0.0275  0.39     0.892   500
+177  -0.000515       0.00859   0.00860 0.974    0.934   500
+178  -0.000515       0.00859   0.00860 0.972  NaN       500
+179  -0.00303        0.0254    0.0256  0.296    0.904   500
+180 NaN             NA       NaN       0.884  NaN       500
+181  -0.000883       0.0376    0.0376  0.244    0.918   500
+182  -0.000361       0.0109    0.0109  0.876    0.938   500
+183  -0.000361       0.0109    0.0109  0.828  NaN       500
+184  -0.0127         0.0302    0.0327  0.162    0.884   500
+185  -0.00134        0.0328    0.0328  0.406    0.888   500
+186  -0.000803       0.00899   0.00902 0.958    0.928   500
+187  -0.000803       0.00899   0.00902 0.96   NaN       500
+188  -0.0124         0.0257    0.0285  0.206    0.892   500
+189 NaN             NA       NaN       0.934  NaN       500
+190  -0.000386       0.0461    0.0461  0.54     0.904   500
+191  -0.00127        0.0162    0.0162  0.994    0.872   500
+192  -0.00127        0.0162    0.0162  0.994  NaN       500
+193  -0.0304         0.0342    0.0457  0.28     0.794   500
+194  -0.000201       0.0389    0.0389  0.648    0.898   500
+195  -0.00175        0.0151    0.0152  0.996    0.87    500
+196  -0.00175        0.0151    0.0152  0.998  NaN       500
+197  -0.0266         0.0304    0.0404  0.372    0.842   500
+198 NaN             NA       NaN       0.988  NaN       500
+199   0.00254        0.0286    0.0287  1        0.926   500
+200  -0.000116       0.00367   0.00367 1        0.962   500
+201  -0.000116       0.00367   0.00367 1      NaN       500
+202  -0.0319         0.00789   0.0328  0.992    0.008   500
+203   0.00219        0.0280    0.0281  1        0.86    500
+204   0.0000249      0.00366   0.00366 1        0.936   500
+205   0.0000249      0.00366   0.00366 1      NaN       500
+206  -0.0277         0.00746   0.0287  0.998    0.026   500
+207 NaN             NA       NaN       1      NaN       500
+208   0.00155        0.0321    0.0321  0.666    0.896   500
+209   0.000281       0.0116    0.0116  1        0.892   500
+210   0.000281       0.0116    0.0116  1      NaN       500
+211  -0.0303         0.0238    0.0386  0.436    0.66    500
+212   0.00236        0.0277    0.0278  0.76     0.882   500
+213   0.000203       0.0106    0.0106  1        0.886   500
+214   0.000203       0.0106    0.0106  1      NaN       500
+215  -0.0265         0.0215    0.0341  0.53     0.722   500
+216 NaN             NA       NaN       1      NaN       500
+217   0.00221        0.0253    0.0254  0.864    0.914   500
+218  -0.000866       0.00735   0.00739 1        0.934   500
+219  -0.000866       0.00735   0.00739 1      NaN       500
+220  -0.0321         0.0165    0.0361  0.646    0.434   500
+221   0.00211        0.0194    0.0195  0.924    0.88    500
+222  -0.000742       0.00709   0.00713 1        0.932   500
+223  -0.000742       0.00709   0.00713 1      NaN       500
+224  -0.0279         0.0147    0.0316  0.762    0.488   500
+225 NaN             NA       NaN       1      NaN       500
+226   0.00236        0.0232    0.0233  0.992    0.922   500
+227  -0.0000867      0.00557   0.00557 1        0.94    500
+228  -0.0000867      0.00557   0.00557 1      NaN       500
+229  -0.0321         0.0114    0.0340  0.894    0.152   500
+230   0.00261        0.0208    0.0209  0.998    0.9     500
+231  -0.000151       0.00522   0.00522 1        0.928   500
+232  -0.000151       0.00522   0.00522 1      NaN       500
+233  -0.0279         0.0100    0.0297  0.974    0.188   500
+234 NaN             NA       NaN       1      NaN       500
+235  -0.00242        0.0370    0.0370  0.524    0.908   500
+236   0.000843       0.0123    0.0123  1        0.924   500
+237   0.000843       0.0123    0.0123  1      NaN       500
+238  -0.00485        0.0331    0.0334  0.554    0.89    500
+239  -0.00163        0.0307    0.0307  0.736    0.856   500
+240   0.000320       0.00963   0.00963 1        0.894   500
+241   0.000320       0.00963   0.00963 1      NaN       500
+242  -0.00453        0.0282    0.0285  0.774    0.858   500
+243 NaN             NA       NaN       1      NaN       500
+244  -0.000143       0.0382    0.0381  0.64     0.916   500
+245  -0.000504       0.0116    0.0116  1        0.932   500
+246  -0.000504       0.0116    0.0116  1      NaN       500
+247  -0.0119         0.0290    0.0314  0.562    0.864   500
+248  -0.000753       0.0328    0.0327  0.796    0.89    500
+249  -0.000457       0.00947   0.00947 1        0.924   500
+250  -0.000457       0.00947   0.00947 1      NaN       500
+251  -0.0110         0.0243    0.0267  0.684    0.896   500
+252 NaN             NA       NaN       1      NaN       500
+253  -0.00173        0.0484    0.0484  0.056    0.956   500
+254  -0.000889       0.0146    0.0146  0.16     0.958   500
+255  -0.000889       0.0146    0.0146  0.134  NaN       500
+256  -0.0273         0.0372    0.0461  0.044    0.868   500
+257  -0.00188        0.0345    0.0345  0.074    0.926   500
+258   0.0000249      0.0138    0.0138  0.064    0.938   500
+259   0.0000249      0.0138    0.0138  0.034  NaN       500
+260  -0.0211         0.0300    0.0367  0.076    0.924   500
+261 NaN             NA       NaN       0.114  NaN       500
+262   0.00374        0.0138    0.0143  0.328    0.964   500
+263  -0.00158        0.00379   0.00410 0.976    0.954   500
+264  -0.00158        0.00379   0.00410 0.954  NaN       500
+265  -0.0289         0.00897   0.0303  0.246    0.104   500
+266   0.00371        0.00934   0.0100  0.1      0.9     500
+267  -0.00136        0.00360   0.00384 0.062    0.936   500
+268  -0.00136        0.00360   0.00384 0.02   NaN       500
+269  -0.0211         0.00733   0.0223  0.834    0.166   500
+270 NaN             NA       NaN       1      NaN       500
+271   0.00218        0.0407    0.0407  0.084    0.954   500
+272  -0.00136        0.0106    0.0106  0.262    0.964   500
+273  -0.00136        0.0106    0.0106  0.19   NaN       500
+274  -0.0284         0.0260    0.0385  0.064    0.796   500
+275   0.00105        0.0263    0.0263  0.084    0.918   500
+276  -0.000248       0.00982   0.00981 0.048    0.952   500
+277  -0.000248       0.00982   0.00981 0.032  NaN       500
+278  -0.0211         0.0213    0.0299  0.122    0.878   500
+279 NaN             NA       NaN       0.224  NaN       500
+280   0.00385        0.0279    0.0282  0.134    0.948   500
+281  -0.00190        0.00734   0.00757 0.504    0.96    500
+282  -0.00190        0.00734   0.00757 0.382  NaN       500
+283  -0.0269         0.0191    0.0330  0.1      0.658   500
+284   0.00310        0.0184    0.0186  0.086    0.914   500
+285  -0.00143        0.00702   0.00715 0.064    0.936   500
+286  -0.00143        0.00702   0.00715 0.024  NaN       500
+287  -0.0205         0.0154    0.0256  0.254    0.746   500
+288 NaN             NA       NaN       0.564  NaN       500
+289   0.00348        0.0193    0.0196  0.174    0.938   500
+290  -0.00181        0.00525   0.00555 0.806    0.95    500
+291  -0.00181        0.00525   0.00555 0.698  NaN       500
+292  -0.0289         0.0123    0.0314  0.126    0.344   500
+293   0.00326        0.0129    0.0133  0.082    0.92    500
+294  -0.00141        0.00495   0.00514 0.07     0.93    500
+295  -0.00141        0.00495   0.00514 0.018  NaN       500
+296  -0.0212         0.0102    0.0235  0.514    0.482   500
+297 NaN             NA       NaN       0.944  NaN       500
+298  -0.000235       0.0503    0.0503  0.074    0.898   500
+299  -0.00186        0.0141    0.0142  0.166    0.942   500
+300  -0.00186        0.0141    0.0142  0.226  NaN       500
+301  -0.00362        0.0465    0.0466  0.076    0.892   500
+302  -0.000228       0.0289    0.0289  0.114    0.886   500
+303  -0.000332       0.00764   0.00764 0.018    0.98    500
+304  -0.000332       0.00764   0.00764 0.028  NaN       500
+305  -0.00178        0.0270    0.0270  0.092    0.906   500
+306 NaN             NA       NaN       0.194  NaN       500
+307  -0.00129        0.0434    0.0434  0.044    0.928   500
+308  -0.00145        0.0111    0.0112  0.188    0.97    500
+309  -0.00145        0.0111    0.0112  0.208  NaN       500
+310  -0.0118         0.0362    0.0381  0.046    0.89    500
+311   0.000608       0.0308    0.0308  0.09     0.91    500
+312  -0.000388       0.00799   0.00799 0.006    0.994   500
+313  -0.000388       0.00799   0.00799 0.012  NaN       500
+314  -0.00723        0.0245    0.0256  0.08     0.92    500
+315 NaN             NA       NaN       0.238  NaN       500

@@ -1,0 +1,372 @@
+---
+title: "Murphy, Coppock, Hill, and Vavreck (2026)"
+subtitle: "Do emotional ads persuade? Evidence from real-time campaign advertising experiments. *Political Communication*."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/murphy_etal_2026.html)
+
+```{r}
+source("R/site.R")
+study <- "murphy_etal_2026_study_family"
+output <- file.path("studies", study, "output")
+index_label <- c(positive_index = "Positive index", negative_index = "Negative index", intended = "Intended index")
+dv_label <- c(Favorability = "Favorability", `Vote Choice` = "Vote choice", `Turnout Intentions` = "Turnout", `Target Issue Support` = "Issue support")
+cell_label <- function(dv, index) str_c(dv_label[dv], ", ", str_to_lower(index_label[index]))
+estimator_colors <- c("rma.mv, CR2 by week" = "#0072B2", "rma.mv, model-based" = "#009E73", "OLS" = "#D55E00")
+check <- read_csv(file.path(output, "real_data_check.csv"), show_col_types = FALSE)
+models <- read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE)
+curve <- read_csv(file.path(output, "meta_power_curve.csv"), show_col_types = FALSE)
+variations <- read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE)
+normal_check <- read_csv(file.path(output, "normal_check.csv"), show_col_types = FALSE)
+real_all <-
+  read_csv(file.path(output, "real_data_all_estimators.csv"), show_col_types = FALSE) |>
+  filter(term == "slope") |>
+  select(dv, index, method, estimate, std.error) |>
+  pivot_wider(names_from = method, values_from = c(estimate, std.error)) |>
+  transmute(dv, index, published_slope = estimate_published, ols_slope = estimate_OLS, published_se = std.error_published, model_se = std.error_model, ols_se = std.error_OLS)
+avg_cate <- read_csv(file.path(output, "cate_estimates.csv"), show_col_types = FALSE) |> summarize(mean = mean(estimate), precision_weighted = weighted.mean(estimate, 1 / std.error^2), .by = dv)
+headline_cells <- check |> filter(dv %in% c("Favorability", "Vote Choice")) |> mutate(cell = str_c(dv, " | ", index))
+
+# The minimum detectable slope: the smallest true slope at which the published estimator rejects at least 80 percent of the time, by linear interpolation of the power curve ----
+detectable <-
+  curve |>
+  filter(estimator == "rma.mv, CR2 by week") |>
+  arrange(cell, b) |>
+  summarize(mds = approx(power, b, xout = 0.8, ties = "ordered")$y, .by = c(cell, dv, index, published_se, sd_reference, meaningful_slope)) |>
+  left_join(check |> select(dv, index, rating_p5, rating_p95, published_slope), by = c("dv", "index")) |>
+  left_join(
+    read_csv(file.path(output, "real_data_all_estimators.csv"), show_col_types = FALSE) |> filter(method == "published", term == "slope") |> select(dv, index, conf.low, conf.high),
+    by = c("dv", "index")) |>
+  mutate(range_effect = mds * (rating_p95 - rating_p5), mds_sd_multiple = mds / sd_reference, ci_high_points = 100 * conf.high * (rating_p95 - rating_p5), ci_low_points = 100 * conf.low * (rating_p95 - rating_p5))
+size_power <-
+  models |>
+  filter(inquiry == "slope", dv %in% c("Favorability", "Vote Choice")) |>
+  slice_max(tau, by = c(cell, slope_model, estimator))
+```
+
+```{r}
+mde <-
+  variations |>
+  filter(estimator == "rma.mv, CR2 by week", n_multiplier == 1) |>
+  left_join(check |> select(dv, index, rating_p5, rating_p95, real_weeks = k_weeks), by = c("dv", "index")) |>
+  summarize(sd_estimate = mean(sd_estimate), meaningful_power = power[b > 0], .by = c(cell, dv, index, k_weeks, real_weeks, rating_p5, rating_p95)) |>
+  mutate(
+    n = round(2 * k_weeks / real_weeks) / 2, inquiry = cell, estimand = dv_label[dv],
+    mde = 2.8 * sd_estimate * (rating_p95 - rating_p5) * 100
+  )
+mde_run <- mde |> filter(n == 1)
+# Weeks needed come from the simulated grid: per cell at the published respondents, the first K (half, as run, double) whose power at the meaningful slope reaches 0.8, else the best power at the largest K simulated.
+weeks_grid <-
+  variations |>
+  filter(estimator == "rma.mv, CR2 by week", b > 0, n_multiplier == 1) |>
+  arrange(cell, k_weeks) |>
+  summarize(first_k = k_weeks[power > 0.8][1], first_power = power[power > 0.8][1], max_k = max(k_weeks), max_power = power[which.max(k_weeks)], .by = c(cell, dv, index))
+weeks_text <- function(dv_name) {
+  g <- weeks_grid |> filter(dv == dv_name) |> mutate(x = if_else(is.na(first_k), str_c(str_to_lower(index_label[index]), ": no simulated size up to ", max_k, " weeks passes (power ", sprintf("%.2f", max_power), " there)"), str_c(str_to_lower(index_label[index]), ": ", first_k, " weeks (power ", sprintf("%.2f", first_power), ")")))
+  str_flatten(g$x, "; ")
+}
+# The minimum detectable change in points is the simulated power curve's crossing of 0.8 (the table above), not the normal approximation.
+mde_range <- function(dv_name, weeks = NULL) str_flatten(sprintf("%.1f", range(100 * detectable$range_effect[detectable$dv == dv_name])), " to ")
+closest <- mde |> filter(abs(mde - 2) == min(abs(mde - 2)))
+# For the abstract: power at the meaningful slope, as run, and the vote choice cells that reach 0.8 anywhere in the variations' grid
+abstract_power <- size_power |> filter(estimator == "rma.mv, CR2 by week", slope_model == "meaningful")
+abstract_range <- function(dv_name) str_flatten(sprintf("%.2f", range(abstract_power$power[abstract_power$dv == dv_name])), " to ")
+vote_grid <- variations |> filter(estimator == "rma.mv, CR2 by week", b > 0, dv == "Vote Choice") |> summarize(reaches = any(power > 0.8), .by = cell)
+```
+
+**Abstract.** Murphy, Coppock, Hill, and Vavreck (2026) ran 29 weekly YouGov ad experiments (28,679 respondents, 48 ads) and regressed 480 conditional average treatment effects (CATEs), one per ad, outcome, week, and party, on the ads' rated emotional content, finding slopes near zero. The declaration formalizes the family as a meta-analysis: true CATEs drawn around a line in the rating, estimates drawn at the published covariance, the slope as the inquiry, and the paper's robust meta-regression as the answer strategy. The declared estimator reproduces the published slope, standard error, and p value in all 12 cells. The diagnosis finds the slope estimator unbiased, with intervals that cover, but power at a meaningful slope (2 points across the rating's 5th to 95th percentiles) of only `r abstract_range("Favorability")` in favorability and `r abstract_range("Vote Choice")` in vote choice, so the paper's null does not rule out a slope of that size. The redesign varies the number of weeks and the respondents per experiment and finds the two routes to precision nearly interchangeable in favorability, while in vote choice more weeks help more than more respondents. The lesson for the next experiment is that the family as run detects a change of `r mde_range("Favorability")` points in favorability and `r mde_range("Vote Choice")` points in vote choice with power 0.8 (the simulated power curve's crossing), and that `r sum(!vote_grid$reaches)` of the `r nrow(vote_grid)` vote choice cells never reach 0.8 at 2 points in the simulated grid, which runs to twice the weeks and four times the respondents.
+
+## The family of 29 weekly YouGov ad experiments
+
+### Declaration
+
+A family of experiments is declared as a meta-analysis. The unit is a conditional average treatment effect (CATE): one advertisement's effect on one outcome in one week among one party's respondents. The paper regresses these CATEs on the ad's emotional ratings and finds slopes near zero, so the inquiry is the slope and the question the page answers is how large a slope the family could have detected. The same 29 experiments are the data of Coppock, Hill, and Vavreck (2020), which has its own page; this page reuses that design's structure (true effects drawn around a mean, estimates drawn at the published covariance) and adds the emotion ratings as experiment-level moderators. A respondent-level check of the normal approximation the design rests on follows the diagnosis.
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** The 29 weekly YouGov experiments (28,679 respondents, 48 ads, a placebo each week) yield 480 CATEs from the deposit's weighted `lm_robust(value ~ ad_id_fac + pid_7_pre)` per outcome, week, and party (Democrats, Independents, Republicans), signed by the ad's valence (the deposit multiplies an anti ad's estimates by -1; the maintained errata list this sign as wrong for the turnout and issue outcomes, and the declaration keeps the published convention): favorability 174 (58 ad-by-week tests, 29 weeks), vote choice 102 (17 weeks), turnout 102 (17 weeks), and issue support 102 (16 weeks). Outcomes run from 0 to 1. A cell is an outcome by emotion index (positive, negative, or intended: the index of the emotion the ad intends to evoke), meta-regressed on its own, as in the paper's Figures 2 to 4. In a cell, CATE `i` has true effect `a + b * r_i + u_i` with `u_i ~ N(0, tau)` independent across CATEs, where `r_i` is the mean rating of the ad's emotional content among that party in that week, fixed at its published value. The ratings are themselves estimates with sampling error, and the design treats them as known: it ignores that error in the moderator, which would attenuate a real slope toward zero, so the power reported below is the power to detect a slope on the ratings as measured. The model grid crosses the slope `b` (0, the published slope, and the meaningful slope below) with `tau` (0 and the published `tau`); `a` is the published intercept. The published `tau` is zero to four decimal places in the turnout cells and the favorability cells on the negative and intended indices, 0.004 in favorability on the positive index, and about 0.02 in the vote choice and issue cells; the other cells run at `tau` of zero only, because a second `tau` that rounds to zero repeats the first model.
+- **Inquiries.** The slope `b` of the CATE on the rating (the paper's headline; superpopulation: the slope of the process the CATEs come from, not of the realized CATEs), with the intercept `a` (the CATE at a rating of 0, outside the observed range for the positive and negative indices) and `tau` as secondary inquiries. The headline cells are the six of Figures 2 and 3 (favorability and vote choice, each on the three indices); the turnout and issue cells (Figure 4) are diagnosed in the model grid and not varied. The meaningful slope is the one that moves the CATE by 0.02 (2 points on the 0 to 1 outcome scale) between the 5th and 95th percentiles of the rating in the cell, so it is `0.02 / (p95 - p5)`: an ad at the top of the index is 2 points more persuasive than one at the bottom. The reference is the size of the CATEs themselves. The average favorability CATE in these data is `r format(round(avg_cate$mean[avg_cate$dv == "Favorability"], 3), nsmall = 3)` (`r format(round(avg_cate$precision_weighted[avg_cate$dv == "Favorability"], 3), nsmall = 3)` precision-weighted) and the average vote choice CATE `r format(round(avg_cate$mean[avg_cate$dv == "Vote Choice"], 3), nsmall = 3)`, so a 2-point range is about twice the average favorability effect and about five times the average vote choice effect: emotion would then move persuasion by more than the average ad moves opinion at all. A smaller slope is not meaningful in that sense, and the power curve below covers every slope up to five SEs.
+- **Data strategy.** No respondents are drawn: each week's CATEs get a sampling error drawn from `N(0, V)`, where `V` is that week's block of the deposit's covariance matrix (the CATEs of one outcome, week, and party share a placebo group, so their errors are correlated; the block-diagonal `V` of the paper). The weeks' regressions are independent of each other. `se_scale` multiplies the blocks' SDs (an n multiplier `m` gives `se_scale = 1 / sqrt(m)`), and a number of weeks other than the cell's own resamples whole weeks, with every CATE and block in them, with replacement; each copy is its own cluster for the robust variance. The assignment procedure is unknown, as for CHV (the same experiments), and the party regressions condition on party; the design takes the assignment through `V` only.
+- **Answer strategy.** The paper's estimator, labelled "rma.mv, CR2 by week": `rma.mv(yi, mods = ~ rating, random = ~ 1 | id, V = V)` with one random effect per CATE, followed by `robust(cluster = week, clubSandwich = TRUE)` (CR2 with Satterthwaite degrees of freedom), whose slope test is the paper's. Two alternatives: the same `rma.mv` fit with its model-based test (no `robust()` step), and a plain OLS of the estimates on the rating with conventional SEs, which ignores `V`, the precision of each CATE, and the clustering. Only the first two have an estimate of `tau`.
+
+#### The real data
+
+On the real data the declared estimator reproduces the maintained reproduction's "published" slope, SE, and p value in all 12 cells (the four outcomes on the three indices) to better than `r format(max(abs(check$slope_gap), abs(check$se_gap), abs(check$p_gap)), digits = 1)`. The published numbers are the deposit's own code on the deposit's own CATEs, so they inherit the Sanders favorability rescaling error in the deposit's cleaning script (the maintained README's errata): the favorability CATEs for Sanders ads carry a factor of one fourth. The simulated world takes the intercept, slope, and `tau` from these fits and the real covariance blocks, so it carries the same error; the corrected slopes the maintained repository computes do not change the paper's null.
+
+```{r}
+check |>
+  transmute(
+    Cell = cell_label(dv, index), CATEs = k_cates, Weeks = k_weeks,
+    `Published slope` = published_slope, `Declared slope` = declared_slope, `Published SE` = published_se, `Declared SE` = declared_se,
+    `Published p` = published_p, `Declared p` = declared_p, `Intercept` = published_intercept, `tau` = published_tau,
+    Reproduces = if_else(reproduces, "yes", "no")) |>
+  gt() |>
+  fmt_number(where(is.numeric) & !c(CATEs, Weeks), n_sigfig = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+Applied to the real data, the model-based fit has the paper's slope by construction and a model-based SE that is larger than the robust one in `r sum(real_all$model_se > real_all$published_se)` of the 12 cells, and the OLS slope differs from the weighted one (by up to `r round(max(abs(real_all$ols_slope - real_all$published_slope)), 3)`) because it gives every CATE the same weight and its SE is the largest in every cell.
+
+```{r}
+read_csv(file.path(output, "real_data_all_estimators.csv"), show_col_types = FALSE) |>
+  filter(term == "slope") |>
+  mutate(Cell = cell_label(dv, index), method = recode(method, published = "rma.mv, CR2 by week", model = "rma.mv, model-based")) |>
+  select(Cell, Estimator = method, Slope = estimate, `SE of slope` = std.error, `p value` = p.value) |>
+  pivot_wider(names_from = Estimator, values_from = c(Slope, `SE of slope`, `p value`), names_vary = "slowest") |>
+  gt() |>
+  fmt_number(where(is.numeric), n_sigfig = 3) |>
+  tab_spanner_delim(delim = "_") |>
+  tab_options(table.font.size = "x-small")
+```
+
+### Diagnosis
+
+The paper's argument is a null: in Figures 2 to 4 no slope of a CATE on an emotion index has a p value below `r round(min(check$published_p), 2)`, and none of the maintained reproduction's 48 refits of those slopes under the documented corrections reaches p < 0.05. A null is informative only to the extent that the design could have detected a slope worth caring about, so the diagnosis leads with the power of the slope test and the minimum detectable slope, then reports the test's size and the estimators' coverage. The headline cells are the six of Figures 2 and 3 (favorability and vote choice on the positive, negative, and intended indices); every cell is in the model grid below. The models run 1,000 simulations each at `tau` equal to the published value (or zero where it is published as zero), with the published slope, a zero slope, and the meaningful slope; the power curve runs 500 simulations per slope.
+
+```{r}
+size_power |>
+  filter(estimator == "rma.mv, CR2 by week") |>
+  mutate(slope_model = factor(slope_model, levels = c("zero", "published", "meaningful"))) |>
+  transmute(Cell = cell_label(dv, index), `Slope in the model` = slope_model, `True slope` = b, `True tau` = tau, Power = power, Coverage = coverage, Bias = bias, `SD of estimates` = sd_estimate) |>
+  arrange(Cell, `Slope in the model`) |>
+  gt() |>
+  fmt_number(c(`True slope`, `True tau`, Bias, `SD of estimates`), n_sigfig = 2) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+at_meaningful <- size_power |> filter(estimator == "rma.mv, CR2 by week", slope_model == "meaningful")
+at_published <- size_power |> filter(estimator == "rma.mv, CR2 by week", slope_model == "published")
+```
+
+At the meaningful slope (2 points between the 5th and 95th percentiles of the rating), the paper's test has power `r round(min(at_meaningful$power[at_meaningful$dv == "Favorability"]), 2)` to `r round(max(at_meaningful$power[at_meaningful$dv == "Favorability"]), 2)` in the three favorability cells and only `r round(min(at_meaningful$power[at_meaningful$dv == "Vote Choice"]), 2)` to `r round(max(at_meaningful$power[at_meaningful$dv == "Vote Choice"]), 2)` in the three vote choice cells. A null in Figure 2 therefore does not exclude a slope of that size: the family would miss it `r round(100 * (1 - max(at_meaningful$power[at_meaningful$dv == "Favorability"])))` to `r round(100 * (1 - min(at_meaningful$power[at_meaningful$dv == "Favorability"])))` percent of the time on favorability and `r round(100 * (1 - max(at_meaningful$power[at_meaningful$dv == "Vote Choice"])))` to `r round(100 * (1 - min(at_meaningful$power[at_meaningful$dv == "Vote Choice"])))` percent of the time on vote choice. At the slopes the paper estimated, power is `r round(min(at_published$power), 2)` to `r round(max(at_published$power), 2)`: slopes about as large as their SEs are mostly lost in the noise, which is why the paper's estimates are not informative about slopes of the meaningful size. The slope estimator is unbiased in every model (the largest absolute bias is `r round(max(abs(size_power$bias[size_power$estimator == "rma.mv, CR2 by week"])), 3)`) and its interval covers at `r round(min(size_power$coverage[size_power$estimator == "rma.mv, CR2 by week"]), 2)` to `r round(max(size_power$coverage[size_power$estimator == "rma.mv, CR2 by week"]), 2)`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Power of the paper's slope test (rma.mv with CR2 by week) in the six headline cells, by the true change in the CATE between the 5th and 95th percentiles of the rating, at the published tau. The dotted horizontal lines mark 0.05 and 0.8; the dotted vertical line is the meaningful slope (2 points)."
+gg_df <-
+  curve |>
+  filter(estimator == "rma.mv, CR2 by week") |>
+  left_join(check |> select(dv, index, rating_p5, rating_p95), by = c("dv", "index")) |>
+  mutate(range_effect = 100 * b * (rating_p95 - rating_p5), label = cell_label(dv, index))
+label_df <- gg_df |> slice_max(range_effect, by = label)
+ggplot(gg_df, aes(range_effect, power, color = label)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_vline(xintercept = 2, linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  geom_text_repel(data = label_df, aes(label = label), direction = "y", hjust = 0, nudge_x = 0.3, size = 2.8, segment.color = NA, seed = 343, max.overlaps = Inf) +
+  scale_color_manual(values = method_colors[1:6]) +
+  scale_x_continuous(breaks = seq(0, 10, 2), expand = expansion(mult = c(0.02, 0.4))) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  labs(x = "True change in the CATE across the 5th to 95th percentiles of the rating (points)", y = "Power") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+The minimum detectable slope, the smallest true slope at which the paper's test rejects 80 percent of the time (linear interpolation of the curve):
+
+```{r}
+detectable |>
+  mutate(Cell = cell_label(dv, index)) |>
+  transmute(
+    Cell, `Published SE` = published_se, `SD of the estimate in the design` = sd_reference, `Minimum detectable slope` = mds, `In SDs of the estimate` = mds_sd_multiple,
+    `Change in the CATE across the rating's 5th to 95th percentiles (points)` = 100 * range_effect, `Meaningful slope` = meaningful_slope,
+    `Published slope` = published_slope, `Lower end of the paper's 95% CI (points across the range)` = ci_low_points, `Upper end of the paper's 95% CI (points across the range)` = ci_high_points) |>
+  arrange(Cell) |>
+  gt() |>
+  fmt_number(c(`Published SE`, `SD of the estimate in the design`, `Minimum detectable slope`, `Meaningful slope`, `Published slope`), n_sigfig = 2) |>
+  fmt_number(c(`In SDs of the estimate`, `Change in the CATE across the rating's 5th to 95th percentiles (points)`, `Lower end of the paper's 95% CI (points across the range)`, `Upper end of the paper's 95% CI (points across the range)`), decimals = 1) |>
+  tab_options(table.font.size = "small")
+```
+
+Reading the curve, 80 percent power needs a true slope of about three SDs of the estimate (`r round(min(detectable$mds_sd_multiple), 1)` to `r round(max(detectable$mds_sd_multiple), 1)` in the six cells). In favorability that is a change of `r round(min(100 * detectable$range_effect[detectable$dv == "Favorability"]), 1)` to `r round(max(100 * detectable$range_effect[detectable$dv == "Favorability"]), 1)` points between the 5th and 95th percentiles of the rating; in vote choice it is `r round(min(100 * detectable$range_effect[detectable$dv == "Vote Choice"]), 1)` to `r round(max(100 * detectable$range_effect[detectable$dv == "Vote Choice"]), 1)` points. The minimum detectable slope is larger than the meaningful one in every cell, so the family as run could detect that emotion matters only if it matters by more than that, and the paper's null is a statement about effects of that size and above. The paper's own 95 percent intervals, on the real data, give a sharper ex post statement for the slopes it estimated: their upper ends are `r round(min(detectable$ci_high_points[detectable$dv == "Favorability"]), 1)` to `r round(max(detectable$ci_high_points[detectable$dv == "Favorability"]), 1)` points across the range for favorability and `r round(min(detectable$ci_high_points[detectable$dv == "Vote Choice"]), 1)` to `r round(max(detectable$ci_high_points[detectable$dv == "Vote Choice"]), 1)` for vote choice. The real data rule out favorability slopes above about 2 points (the meaningful slope sits at the edge of those intervals) and vote choice slopes above about 3 points (the meaningful slope is inside them). The ex ante and ex post statements differ because the paper's robust SE is one draw. The ratio of the published SE to the design's SD of the estimate is `r round(min(detectable$published_se / detectable$sd_reference), 2)` to `r round(max(detectable$published_se / detectable$sd_reference), 2)` across the six cells, and `r round(detectable$published_se[detectable$cell == "Vote Choice | positive_index"] / detectable$sd_reference[detectable$cell == "Vote Choice | positive_index"], 2)` in vote choice on the positive index, where the paper's SE is far below what the design says a slope estimate varies by. A robust SE from 17 clusters is itself noisy, and the design's SD comes from independent weeks and the published blocks, so a gap that size is not by itself a sign of a mis-declared design; but if the real SE were the design's typical one in that cell the paper's interval would be wider, and if the design's SD is too large there, its minimum detectable slope (`r round(detectable$mds[detectable$cell == "Vote Choice | positive_index"], 3)`) is too large too (three published SEs would be `r round(3 * detectable$published_se[detectable$cell == "Vote Choice | positive_index"], 3)`).
+
+Size and coverage of the three estimators in the headline cells, at a true slope of zero and the published tau:
+
+```{r}
+size_power |>
+  filter(slope_model == "zero") |>
+  transmute(Cell = cell_label(dv, index), Estimator = estimator, `Rejection rate (size)` = power, Coverage = coverage, `SD of estimates` = sd_estimate) |>
+  arrange(Cell, Estimator) |>
+  gt() |>
+  fmt_number(c(`Rejection rate (size)`, Coverage), decimals = 3) |>
+  fmt_number(`SD of estimates`, n_sigfig = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+size_zero <- size_power |> filter(slope_model == "zero")
+sd_by_estimator <- size_zero |> summarize(sd = mean(sd_estimate), .by = estimator)
+tau_rows <- models |> filter(inquiry == "tau", estimator == "rma.mv, CR2 by week") |> mutate(positive_tau = tau > 0)
+intercept_rows <- models |> filter(inquiry == "intercept", estimator == "rma.mv, CR2 by week")
+```
+
+All three estimators keep their size. The paper's estimator rejects a true zero slope `r round(min(size_zero$power[size_zero$estimator == "rma.mv, CR2 by week"]), 3)` to `r round(max(size_zero$power[size_zero$estimator == "rma.mv, CR2 by week"]), 3)` of the time (coverage `r round(min(size_zero$coverage[size_zero$estimator == "rma.mv, CR2 by week"]), 3)` to `r round(max(size_zero$coverage[size_zero$estimator == "rma.mv, CR2 by week"]), 3)`), and the model-based test is indistinguishable from it here (`r round(min(size_zero$power[size_zero$estimator == "rma.mv, model-based"]), 3)` to `r round(max(size_zero$power[size_zero$estimator == "rma.mv, model-based"]), 3)`): with `tau` near zero and errors independent across weeks, the clustered variance is not needed in the simulated world. Whether it is needed in the real data is a different question the design cannot answer, since the real week-level dependence beyond `V` (a shared week shock) is not declared. The two `rma.mv` estimators have the same point estimate and the same SD. The OLS slope is unbiased but about `r round(sd_by_estimator$sd[sd_by_estimator$estimator == "OLS"] / sd_by_estimator$sd[sd_by_estimator$estimator == "rma.mv, CR2 by week"], 1)` times as variable (it weights a precisely estimated CATE and a noisy one equally), and its conventional SE is too large: rejection `r round(min(size_zero$power[size_zero$estimator == "OLS"]), 3)` to `r round(max(size_zero$power[size_zero$estimator == "OLS"]), 3)`, coverage `r round(min(size_zero$coverage[size_zero$estimator == "OLS"]), 3)` to `r round(max(size_zero$coverage[size_zero$estimator == "OLS"]), 3)`, so it is the least powerful as well.
+
+The secondary inquiries are recovered adequately, and in the cells where it matters better than a null result could suggest. The intercept (the CATE at a rating of 0) has bias between `r round(min(intercept_rows$bias), 4)` and `r round(max(intercept_rows$bias), 4)` and coverage `r round(min(intercept_rows$coverage), 2)` to `r round(max(intercept_rows$coverage), 2)` across the 12 cells. The paper's `tau` estimate is biased upward at a true `tau` of zero by `r round(min(tau_rows$bias[!tau_rows$positive_tau]), 3)` to `r round(max(tau_rows$bias[!tau_rows$positive_tau]), 3)` (a variance component cannot go below zero, so the mean of its estimates is positive), and is within `r round(max(abs(tau_rows$bias[tau_rows$positive_tau])), 3)` of the truth at the published `tau` of the vote choice and issue cells (mean estimate `r round(min(tau_rows$mean_estimate[tau_rows$positive_tau & tau_rows$tau > 0.015]), 3)` to `r round(max(tau_rows$mean_estimate[tau_rows$positive_tau & tau_rows$tau > 0.015]), 3)` against a truth of about 0.02). The published `tau` is zero to four decimals in the turnout cells and the favorability cells on the negative and intended indices, the boundary of the parameter space: the data there say that CATEs do not vary beyond their sampling error once the rating is accounted for. The model grid's second `tau` is dropped in those cells for that reason, so the diagnosis at a `tau` of zero is the diagnosis at the published value there.
+
+All diagnosands under every model, for all twelve cells (1,000 simulations each; every `tau` at the published value or zero):
+
+<details><summary>All models</summary>
+
+```{r}
+models |>
+  mutate(Cell = cell_label(dv, index), a = round(a, 4), b = round(b, 4), tau = round(tau, 4)) |>
+  select(Cell, a, `Slope` = b, tau, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+#### The normal-approximation check
+
+The design draws each CATE's estimate from a normal distribution centred on its true effect, with the published covariance. The CHV page's respondent-level check covers a week's pooled regression (about 760 respondents), not these estimates, which come from one party within one week (`r min(normal_check$respondents)` to `r max(normal_check$respondents)` respondents in the cells checked, one or two ads and a placebo) with the regression `value ~ ad_id_fac + pid_7_pre`, weighted, HC2. The check refits that regression, the deposit's own call, in 12 cells of Trump favorability (four weeks by three parties; two weeks have one ad and two have two ads) after the ad labels are re-randomized within the cell (complete random assignment with the realized arm sizes; the real assignment was within the week and the party subgroup is conditioned on, so the labels are exchangeable within it). Two models: the sharp null (every respondent keeps the observed outcome under every ad) and a heterogeneous effect (a fixed 20 percent of respondents, drawn once, move one scale step, 0.25, in the ad's direction and stay on the 0 to 1 support). 500 simulations per model and cell. The refit on the real labels reproduces the published CATEs and SEs in every cell (largest gap `r format(max(read_csv(file.path(output, "normal_check_reproduction.csv"), show_col_types = FALSE)$largest_se_gap), digits = 2)`).
+
+```{r}
+normal_check |>
+  summarize(
+    CATEs = n(), `Mean of SD over published SE` = mean(sd_ratio), `Range of the ratio` = str_c(round(min(sd_ratio), 2), " to ", round(max(sd_ratio), 2)),
+    `Mean estimated SE over published SE` = mean(se_ratio), `Mean skewness` = mean(skewness), `Mean excess kurtosis` = mean(excess_kurtosis),
+    `Smallest KS p-value` = min(ks_p), `Share beyond 1.96 published SEs` = mean(tail_two_sided), `Largest absolute bias` = max(abs(mean_error)),
+    .by = model) |>
+  rename(Model = model) |>
+  gt() |>
+  fmt_number(where(is.numeric) & !CATEs, decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+nc <- normal_check |> mutate(est_se_over_sd = se_ratio / sd_ratio)
+```
+
+The approximation holds. Over the 18 ads in the 12 cells the mean estimated SE is within `r round(100 * max(abs(1 - nc$est_se_over_sd)))` percent of the SD of the estimates (HC2 is calibrated here, ratio `r round(min(nc$est_se_over_sd), 2)` to `r round(max(nc$est_se_over_sd), 2)`), skewness is `r round(min(nc$skewness), 2)` to `r round(max(nc$skewness), 2)`, excess kurtosis `r round(min(nc$excess_kurtosis), 2)` to `r round(max(nc$excess_kurtosis), 2)` (a little platykurtic, as a five-point outcome in small cells should be), no Kolmogorov-Smirnov test against the normal has a p value below `r round(min(nc$ks_p), 2)` (36 ad-by-model tests), and the largest bias against the true effect is `r round(max(abs(nc$mean_error)), 3)`. The SD of an ad's estimates ranges from `r round(min(nc$sd_ratio), 2)` to `r round(max(nc$sd_ratio), 2)` times the published SE, wider than the 500-simulation noise in an SD (about 3 percent) allows. The difference is the published SE itself: it is one realization of an estimated SE, and the re-randomized SEs vary around the SD in the same direction (the two ratios move together, correlation `r round(cor(nc$sd_ratio, nc$se_ratio), 2)`). The design takes the published SE as the SD of the estimate, so a CATE whose published SE is off by up to a fifth carries that error into the simulated world; it does not change the shape of the sampling distribution.
+
+The covariance among the ads of one cell is the weaker part of the approximation. The two ads in a cell share the placebo, so their estimates are positively correlated, and the table shows the correlation the re-randomization produces beside the one implied by the published block (an HC2 covariance estimate from one sample). They agree on sign and rough size but the published correlation ranges more widely (`r round(min(nc$published_correlation, na.rm = TRUE), 2)` to `r round(max(nc$published_correlation, na.rm = TRUE), 2)`) than the simulated one (`r round(min(nc$simulated_correlation, na.rm = TRUE), 2)` to `r round(max(nc$simulated_correlation, na.rm = TRUE), 2)`). The design takes the published blocks as the truth, so its correlations vary across cells as the published ones do.
+
+```{r}
+normal_check |>
+  filter(!is.na(simulated_correlation)) |>
+  summarize(`Simulated correlation` = mean(simulated_correlation), `Published correlation` = first(published_correlation), .by = c(week, party)) |>
+  mutate(Week = format(week)) |>
+  select(Week, Party = party, `Simulated correlation`, `Published correlation`) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+### Redesign
+
+What a follow-up family needs depends on how small a slope it wants to rule out. The variations hold the true slope at the meaningful one (2 points across the rating's range) and at zero, `tau` at the published value, and vary the number of weeks K (half, as run, and double, resampling whole weeks with all their CATEs) and the precision of each CATE (a multiple of the respondents per experiment, through the covariance blocks: 0.5, 1, 2, and 4 times as many), in the six headline cells, with 300 simulations per model. Doubling K and quadrupling n both change the SD of the slope estimate roughly in proportion to the square root of the multiple, so the design curves overlap along the lines of constant total information.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power of the paper's slope test at the meaningful slope (2 points across the rating's range) and the published tau, by respondents per experiment (a multiple of the published sizes, log scale) and number of weeks K (half, as run, double), in the six headline cells. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  variations |>
+  filter(estimator == "rma.mv, CR2 by week", b > 0) |>
+  mutate(cell = factor(cell_label(dv, index), levels = cell_label(headline_cells$dv, headline_cells$index)), k_label = str_c(k_weeks, " weeks"), k_label = fct_reorder(k_label, k_weeks))
+gg_df <- gg_df |> mutate(k_group = factor(dense_rank(k_weeks), labels = c("half the weeks", "weeks as run", "double the weeks")), .by = cell)
+ggplot(gg_df, aes(n_multiplier, power, color = k_group, group = k_group)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4)) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = method_colors[c(2, 1, 3)], name = NULL) +
+  facet_wrap(~cell) +
+  labs(x = "Respondents per experiment (multiple of published)", y = "Power") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+```{r}
+var_power <-
+  variations |>
+  filter(estimator == "rma.mv, CR2 by week", b > 0) |>
+  left_join(check |> transmute(cell = str_c(dv, " | ", index), real_weeks = k_weeks), by = "cell") |>
+  mutate(k_ratio = k_weeks / real_weeks)
+as_run <- var_power |> filter(k_ratio == 1, n_multiplier == 1)
+double_k <- var_power |> filter(k_ratio > 1.5, n_multiplier == 1)
+double_n <- var_power |> filter(k_ratio == 1, n_multiplier == 2)
+# More weeks versus more respondents, power at double K minus power at double n, by cell
+k_minus_n <- double_k |> select(cell, dv, k_power = power) |> left_join(double_n |> select(cell, n_power = power), by = "cell") |> mutate(gap = k_power - n_power)
+gap_range <- function(dv_name) str_flatten(sprintf("%.2f", range(k_minus_n$gap[k_minus_n$dv == dv_name])), " to ")
+cheapest <- var_power |> filter(power > 0.8) |> slice_min(k_ratio * n_multiplier, by = cell, n = 1, with_ties = FALSE)
+var_size <- variations |> filter(estimator == "rma.mv, CR2 by week", b == 0)
+```
+
+At the weeks as run and the published sizes, power at the meaningful slope is `r round(min(as_run$power), 2)` to `r round(max(as_run$power), 2)` in the six cells (the model grid's numbers at 1,000 simulations are the better estimates; these have 300). Doubling the weeks moves it to `r round(min(double_k$power), 2)` to `r round(max(double_k$power), 2)`; doubling the respondents in every week moves it to `r round(min(double_n$power), 2)` to `r round(max(double_n$power), 2)`. The two routes are nearly interchangeable (the SD of the slope estimate falls with the square root of the information either way), and in the cells where tau is positive (vote choice) more weeks help more than more respondents (by `r gap_range("Vote Choice")` in power at double the weeks versus double the respondents, against `r gap_range("Favorability")` in favorability), because more respondents cannot shrink the between-CATE variance. Within the grid, the cheapest combination that reaches 80 percent power at the meaningful slope is, for the favorability cells, `r cheapest |> filter(str_starts(cell, "Favorability")) |> mutate(x = str_c(str_to_lower(cell_label(dv, index)), " ", k_weeks, " weeks at ", n_multiplier, " times the respondents (", sprintf("%.2f", power), ")")) |> pull(x) |> str_flatten(", ", last = ", and ")`; and for vote choice, `r if (nrow(filter(cheapest, str_starts(cell, "Vote Choice"))) == 0) "none" else cheapest |> filter(str_starts(cell, "Vote Choice")) |> mutate(x = str_c(str_to_lower(cell_label(dv, index)), " ", k_weeks, " weeks at ", n_multiplier, " times the respondents (", sprintf("%.2f", power), ")")) |> pull(x) |> str_flatten(", ", last = ", and ")`. The other vote choice cells do not reach 0.8 anywhere in the grid (at the largest design, twice the weeks and four times the respondents, power is `r var_power |> filter(str_starts(cell, "Vote Choice"), !cell %in% cheapest$cell, k_ratio > 1.5, n_multiplier == 4) |> pull(power) |> range() |> sprintf(fmt = "%.2f") |> unique() |> str_flatten(" to ")`). The test's size holds across the grid: at a true slope of zero the rejection rate is `r round(min(var_size$power), 2)` to `r round(max(var_size$power), 2)` and coverage `r round(min(var_size$coverage), 2)` to `r round(max(var_size$coverage), 2)` (a 300-simulation rate has a Monte Carlo SE of about 1.3 points near 0.05).
+
+<details><summary>All variations</summary>
+
+```{r}
+variations |>
+  mutate(Cell = cell_label(dv, index), b = round(b, 4), tau = round(tau, 4)) |>
+  arrange(Cell, b, estimator, k_weeks, n_multiplier) |>
+  select(Cell, Slope = b, tau, Weeks = k_weeks, `Respondent multiple` = n_multiplier, Estimator = estimator, `SD of estimates` = sd_estimate, Bias = bias, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(`SD of estimates`, Bias), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The paper's inquiry is a slope, and the experiment-level size is the number of weeks K. As run, the family detects a change in the CATE across the rating's 5th to 95th percentiles of `r mde_range("Favorability")` points in favorability and `r mde_range("Vote Choice")` points in vote choice, with power 0.8 (the simulated power curve above), against a meaningful change of 2 points. In the simulated grid at the published respondents per experiment, the first number of weeks that reaches power 0.8 at 2 points is, for favorability (the family ran 29), `r weeks_text("Favorability")`; for vote choice (the family ran 17), `r weeks_text("Vote Choice")`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The normal approximation (2.8 SDs) to the smallest slope detected with power 0.8, expressed as the change in the CATE across the 5th to 95th percentiles of the rating (points), by number of weeks as a multiple of the number run (log scale), at the published tau and respondents per experiment. One line per cell: the three emotion indices for each outcome. The dotted vertical line marks the weeks as run; the dotted horizontal line is the meaningful change, 2 points."
+gg_df <- mde
+mde_plot(gg_df, as_run = 1, x_label = "Number of weeks (multiple of the number run)", y_label = "Minimum detectable change across the rating's range (points)") +
+  geom_hline(yintercept = 2, linetype = "dotted", color = "grey60")
+```
+
+The figure is a normal approximation: 2.8 times the SD of the paper's estimator of the slope (a two-sided test at 0.05), averaged over the zero and meaningful slopes the variations hold fixed, which agree on it to within simulation error, and multiplied by the rating's 5th to 95th percentile range to put it in points. The simulated power curve above needs 3.0 to 3.2 SDs for the clustered test, so the approximation runs 8 to 20 percent low, and the figure's curves are the approximation, not the simulated crossing. As a check, in `r str_to_lower(cell_label(closest$dv, closest$index))` with `r closest$k_weeks` weeks at the published respondents per experiment, the approximation puts the minimum detectable change at `r sprintf("%.2f", closest$mde)` points, and a true change of 2 points is detected with power `r sprintf("%.2f", closest$meaningful_power)` (the clustered test has few degrees of freedom, so it runs under 0.8 where the normal approximation says 0.8).
+
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`normal_check.R`</summary>
+
+```{r}
+design_source(study, "normal_check.R")
+```
+
+</details>
+
+**Known issues.** The data are the maintained reproduction's rerun of the deposit (`maintained/archive_run/replication_archive/data/estimates/`: `all_cates.rds`, `block_diagonal_vcov.rds`, `ratings_pid.rds`, and `data/ad_df_emotions.csv`, which codes each ad's intended emotion). That repository holds no independent rewrite, so an error in the deposit's code that its errata do not list would pass here too. The deposit rescales Sanders favorability twice in its cleaning script, so the favorability CATEs of Sanders ads carry a factor of one fourth; the published slopes, and so the parameters of this declaration, inherit it, and the maintained repository's refits under that and the other documented corrections (the sign of anti ads' turnout and issue CATEs, and three anti-Trump ads coded as positive in Table D.16) leave all 48 slopes of Figures 2 to 4 above p = 0.05. The published `tau` and intercept in the cells above are the declared estimator's own values on the real data, which reproduces the slope, SE, and p value to better than 1e-9; the maintained output tables hold no published intercept or `tau` to compare with. The inventory row said 29 weekly experiments and 28,679 respondents, which holds, and left the unit and the cells unstated (corrected): the paper's regressions are on 480 CATEs (favorability 174 from 58 ad-by-week tests and 3 parties, vote choice 102, turnout 102, and issue support 102), each outcome meta-regressed on its own on three emotion indices (and, in the appendix, on others). The assignment procedure is unknown, as for CHV (the same experiments); the design takes the assignment through the published covariance only. Not declared: the respondent-level design for these CATEs (only the normal check above), the paper's subgroup meta-regressions by party and by pro-Democratic or pro-Republican ad (appendix Tables C1 to C14, E17, and E18; the headline slope pools all parties and both valences, as Figures 2 to 4 do), the specifications with controls, the "stretch" variants (`estimate_meta_regressions_with_stretch.R`), the pooled rating index and the intended index recoded for the three miscoded ads, the accuracy bootstraps (Figures E11 and E12), the sampling error of the emotion ratings, and any week-level shock shared across the CATEs of a week beyond the published covariance.

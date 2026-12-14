@@ -1,0 +1,85 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+2026-12-13 21:16:37.273921 Sharp null
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: armAdjacent:jenningsvoteshare05_c. A dropped treatment interaction is not a dropped covariate: with jenningsvoteshare05_c no longer interacted with the treatment, armAdjacent is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: armAdjacent:jenningsvoteshare05_c. A dropped treatment interaction is not a dropped covariate: with jenningsvoteshare05_c no longer interacted with the treatment, armAdjacent is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+2026-12-13 21:16:45.042799 Constant, observed DIM
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: armAdjacent:jenningsvoteshare05_c. A dropped treatment interaction is not a dropped covariate: with jenningsvoteshare05_c no longer interacted with the treatment, armAdjacent is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+2026-12-13 21:16:51.995843 Copula OLS, rho = 0
+Some coefficients are collinear with other regressors and were dropped, and are returned as NA: armAdjacent:jenningsvoteshare05_c. A dropped treatment interaction is not a dropped covariate: with jenningsvoteshare05_c no longer interacted with the treatment, armAdjacent is no longer the effect at the covariate means, since its slope is now constrained equal across treatment arms. Where the dependency runs through the treatment column itself, the reported value also depends on which column was dropped, and the effect at the covariate means is not identified.
+There were 34 warnings (use warnings() to see them)
+# A tibble: 24 × 10
+   design                 inquiry       estimator      n_sims mean_estimand
+   <chr>                  <chr>         <chr>           <int>         <dbl>
+ 1 Sharp null             ATE_direct    IPW              2000       0      
+ 2 Sharp null             ATE_direct    IPW Lin          2000       0      
+ 3 Sharp null             ATE_direct    IPW covariates   2000       0      
+ 4 Sharp null             ATE_direct    Unweighted DIM   2000       0      
+ 5 Sharp null             ATE_spillover IPW              2000       0      
+ 6 Sharp null             ATE_spillover IPW Lin          2000       0      
+ 7 Sharp null             ATE_spillover IPW covariates   2000       0      
+ 8 Sharp null             ATE_spillover Unweighted DIM   2000       0      
+ 9 Constant, observed DIM ATE_direct    IPW              2000       0.00850
+10 Constant, observed DIM ATE_direct    IPW Lin          2000       0.00850
+11 Constant, observed DIM ATE_direct    IPW covariates   2000       0.00850
+12 Constant, observed DIM ATE_direct    Unweighted DIM   2000       0.00850
+13 Constant, observed DIM ATE_spillover IPW              2000       0.0117 
+14 Constant, observed DIM ATE_spillover IPW Lin          2000       0.0117 
+15 Constant, observed DIM ATE_spillover IPW covariates   2000       0.0117 
+16 Constant, observed DIM ATE_spillover Unweighted DIM   2000       0.0117 
+17 Copula OLS, rho = 0    ATE_direct    IPW              2000      -0.00430
+18 Copula OLS, rho = 0    ATE_direct    IPW Lin          2000      -0.00430
+19 Copula OLS, rho = 0    ATE_direct    IPW covariates   2000      -0.00430
+20 Copula OLS, rho = 0    ATE_direct    Unweighted DIM   2000      -0.00430
+21 Copula OLS, rho = 0    ATE_spillover IPW              2000       0.0290 
+22 Copula OLS, rho = 0    ATE_spillover IPW Lin          2000       0.0290 
+23 Copula OLS, rho = 0    ATE_spillover IPW covariates   2000       0.0290 
+24 Copula OLS, rho = 0    ATE_spillover Unweighted DIM   2000       0.0290 
+        bias sd_estimate   rmse  power coverage
+       <dbl>       <dbl>  <dbl>  <dbl>    <dbl>
+ 1 -0.000982      0.0597 0.0597 0.037     0.963
+ 2 -0.000731      0.0645 0.0645 0.0835    0.916
+ 3 -0.00185       0.0515 0.0515 0.079     0.921
+ 4 -0.00463       0.0540 0.0542 0.039     0.961
+ 5  0.000253      0.0536 0.0536 0.0795    0.920
+ 6  0.000834      0.0584 0.0584 0.110     0.890
+ 7 -0.000109      0.0464 0.0464 0.104     0.896
+ 8 -0.00391       0.0468 0.0470 0.0615    0.938
+ 9  0.000480      0.0578 0.0578 0.0285    0.966
+10  0.00416       0.0584 0.0585 0.0740    0.927
+11  0.00170       0.0512 0.0512 0.0705    0.932
+12 -0.00371       0.0524 0.0525 0.0275    0.970
+13 -0.000143      0.0524 0.0524 0.0545    0.931
+14  0.00280       0.0529 0.0530 0.103     0.893
+15  0.00101       0.0458 0.0458 0.0905    0.908
+16 -0.00564       0.0464 0.0467 0.0405    0.944
+17  0.000854      0.0501 0.0501 0.0335    0.962
+18  0.00697       0.0915 0.0918 0.0592    0.937
+19  0.00525       0.0525 0.0527 0.045     0.954
+20  0.00318       0.0474 0.0475 0.0325    0.966
+21  0.00108       0.0392 0.0392 0.0735    0.971
+22  0.00786       0.0870 0.0873 0.180     0.913
+23  0.00538       0.0407 0.0410 0.111     0.961
+24 -0.000696      0.0370 0.0370 0.051     0.978

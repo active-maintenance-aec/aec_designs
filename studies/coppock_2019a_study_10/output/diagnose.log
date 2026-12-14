@@ -1,0 +1,389 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+There were 50 or more warnings (use warnings() to see the first 50)
+# A tibble: 850 × 13
+   design                 inquiry                estimator                      
+   <chr>                  <chr>                  <chr>                          
+ 1 Sharp null             cor_gfk_mt             cor_gfk_mt Additive            
+ 2 Sharp null             cor_original_mt        cor_original_mt Additive       
+ 3 Sharp null             diff_gfk_both          diff_gfk_both Additive         
+ 4 Sharp null             diff_gfk_expert        diff_gfk_expert Additive       
+ 5 Sharp null             diff_gfk_negative      diff_gfk_negative Additive     
+ 6 Sharp null             diff_gfk_positive      diff_gfk_positive Additive     
+ 7 Sharp null             diff_original_both     diff_original_both Additive    
+ 8 Sharp null             diff_original_expert   diff_original_expert Additive  
+ 9 Sharp null             diff_original_negative diff_original_negative Additive
+10 Sharp null             diff_original_positive diff_original_positive Additive
+11 Sharp null             gfk_both               gfk_both Additive              
+12 Sharp null             gfk_both               gfk_both Saturated            
+13 Sharp null             gfk_expert             gfk_expert Additive            
+14 Sharp null             gfk_expert             gfk_expert Saturated          
+15 Sharp null             gfk_negative           gfk_negative Additive          
+16 Sharp null             gfk_negative           gfk_negative Saturated        
+17 Sharp null             gfk_positive           gfk_positive Additive          
+18 Sharp null             gfk_positive           gfk_positive Saturated        
+19 Sharp null             mt_both                mt_both Additive               
+20 Sharp null             mt_both                mt_both Saturated             
+21 Sharp null             mt_expert              mt_expert Additive             
+22 Sharp null             mt_expert              mt_expert Saturated           
+23 Sharp null             mt_negative            mt_negative Additive           
+24 Sharp null             mt_negative            mt_negative Saturated         
+25 Sharp null             mt_positive            mt_positive Additive           
+26 Sharp null             mt_positive            mt_positive Saturated         
+27 Sharp null             original_both          original_both Additive         
+28 Sharp null             original_both          original_both Saturated       
+29 Sharp null             original_expert        original_expert Additive       
+30 Sharp null             original_expert        original_expert Saturated     
+31 Sharp null             original_negative      original_negative Additive     
+32 Sharp null             original_negative      original_negative Saturated   
+33 Sharp null             original_positive      original_positive Additive     
+34 Sharp null             original_positive      original_positive Saturated   
+35 Constant, observed DIM cor_gfk_mt             cor_gfk_mt Additive            
+36 Constant, observed DIM cor_original_mt        cor_original_mt Additive       
+37 Constant, observed DIM diff_gfk_both          diff_gfk_both Additive         
+38 Constant, observed DIM diff_gfk_expert        diff_gfk_expert Additive       
+39 Constant, observed DIM diff_gfk_negative      diff_gfk_negative Additive     
+40 Constant, observed DIM diff_gfk_positive      diff_gfk_positive Additive     
+   outcome    term                           n_sims mean_estimand mean_estimate
+   <chr>      <chr>                           <dbl>         <dbl>         <dbl>
+ 1 <NA>       <NA>                              500     NA             0.0118  
+ 2 <NA>       <NA>                              500     NA             0.0277  
+ 3 Y_Hiscox_s valenceboth:samplegfk             500      0            -0.00331 
+ 4 Y_Hiscox_s expert:samplegfk                  500      0             0.00646 
+ 5 Y_Hiscox_s valencenegative:samplegfk         500      0            -0.00680 
+ 6 Y_Hiscox_s valencepositive:samplegfk         500      0             0.000424
+ 7 Y_Hiscox_s valenceboth:sampleoriginal        500      0            -0.00861 
+ 8 Y_Hiscox_s expert:sampleoriginal             500      0             0.000383
+ 9 Y_Hiscox_s valencenegative:sampleoriginal    500      0            -0.00622 
+10 Y_Hiscox_s valencepositive:sampleoriginal    500      0            -0.00720 
+11 Y_Hiscox_s valenceboth                       500      0             0.000149
+12 Y_Hiscox_s valenceboth                       500      0             0.000136
+13 Y_Hiscox_s expert                            500      0             0.00631 
+14 Y_Hiscox_s expert                            500      0             0.00630 
+15 Y_Hiscox_s valencenegative                   500      0            -0.000937
+16 Y_Hiscox_s valencenegative                   500      0            -0.000952
+17 Y_Hiscox_s valencepositive                   500      0             0.00199 
+18 Y_Hiscox_s valencepositive                   500      0             0.00206 
+19 Y_Hiscox_s valenceboth                       500      0             0.00346 
+20 Y_Hiscox_s valenceboth                       500      0             0.00354 
+21 Y_Hiscox_s expert                            500      0            -0.000153
+22 Y_Hiscox_s expert                            500      0            -0.000157
+23 Y_Hiscox_s valencenegative                   500      0             0.00586 
+24 Y_Hiscox_s valencenegative                   500      0             0.00593 
+25 Y_Hiscox_s valencepositive                   500      0             0.00157 
+26 Y_Hiscox_s valencepositive                   500      0             0.00157 
+27 Y_Hiscox_s valenceboth                       500      0            -0.00515 
+28 Y_Hiscox_s valenceboth                       500      0            -0.00512 
+29 Y_Hiscox_s expert                            500      0             0.000230
+30 Y_Hiscox_s expert                            500      0             0.000304
+31 Y_Hiscox_s valencenegative                   500      0            -0.000354
+32 Y_Hiscox_s valencenegative                   500      0            -0.000585
+33 Y_Hiscox_s valencepositive                   500      0            -0.00563 
+34 Y_Hiscox_s valencepositive                   500      0            -0.00559 
+35 <NA>       <NA>                              500      0.999         0.981   
+36 <NA>       <NA>                              500      1.000         0.979   
+37 Y_Hiscox_s valenceboth:samplegfk             500      0.000726     -0.00178 
+38 Y_Hiscox_s expert:samplegfk                  500     -0.00417      -0.00478 
+39 Y_Hiscox_s valencenegative:samplegfk         500      0.0198        0.0230  
+40 Y_Hiscox_s valencepositive:samplegfk         500     -0.00794      -0.00407 
+        bias sd_estimate    rmse  power coverage
+       <dbl>       <dbl>   <dbl>  <dbl>    <dbl>
+ 1 NA             0.575  NA      NA       NA    
+ 2 NA             0.579  NA      NA       NA    
+ 3 -0.00331       0.0865  0.0865  0.054    0.946
+ 4  0.00646       0.0586  0.0589  0.042    0.958
+ 5 -0.00680       0.0862  0.0864  0.048    0.952
+ 6  0.000424      0.0842  0.0841  0.04     0.96 
+ 7 -0.00861       0.105   0.105   0.056    0.944
+ 8  0.000383      0.0709  0.0708  0.056    0.944
+ 9 -0.00622       0.102   0.102   0.056    0.944
+10 -0.00720       0.0994  0.0996  0.042    0.958
+11  0.000149      0.0706  0.0706  0.058    0.942
+12  0.000136      0.0707  0.0706  0.062    0.938
+13  0.00631       0.0486  0.0489  0.058    0.942
+14  0.00630       0.0486  0.0489  0.058    0.942
+15 -0.000937      0.0698  0.0697  0.04     0.96 
+16 -0.000952      0.0698  0.0698  0.038    0.962
+17  0.00199       0.0691  0.0690  0.05     0.95 
+18  0.00206       0.0690  0.0690  0.05     0.95 
+19  0.00346       0.0513  0.0514  0.058    0.942
+20  0.00354       0.0513  0.0514  0.06     0.94 
+21 -0.000153      0.0319  0.0319  0.038    0.962
+22 -0.000157      0.0319  0.0319  0.038    0.962
+23  0.00586       0.0489  0.0492  0.042    0.958
+24  0.00593       0.0488  0.0491  0.044    0.956
+25  0.00157       0.0494  0.0494  0.062    0.938
+26  0.00157       0.0494  0.0494  0.062    0.938
+27 -0.00515       0.0898  0.0899  0.062    0.938
+28 -0.00512       0.0899  0.0899  0.062    0.938
+29  0.000230      0.0644  0.0643  0.062    0.938
+30  0.000304      0.0643  0.0643  0.062    0.938
+31 -0.000354      0.0894  0.0893  0.054    0.946
+32 -0.000585      0.0896  0.0895  0.054    0.946
+33 -0.00563       0.0877  0.0878  0.048    0.952
+34 -0.00559       0.0878  0.0879  0.052    0.948
+35 -0.0185        0.0201  0.0272 NA       NA    
+36 -0.0205        0.0233  0.0311 NA       NA    
+37 -0.00250       0.0844  0.0844  0.046    0.952
+38 -0.000609      0.0540  0.0540  0.04     0.954
+39  0.00323       0.0793  0.0793  0.056    0.956
+40  0.00387       0.0777  0.0777  0.056    0.94 
+# ℹ 810 more rows
+# A tibble: 12 × 6
+   inquiry           published_estimate declared_estimate published_se
+   <chr>                          <dbl>             <dbl>        <dbl>
+ 1 mt_expert                     0.276             0.276        0.0334
+ 2 mt_positive                  -0.0770           -0.0770       0.0424
+ 3 mt_negative                  -0.321            -0.321        0.0466
+ 4 mt_both                      -0.332            -0.332        0.0464
+ 5 gfk_expert                    0.174             0.174        0.0485
+ 6 gfk_positive                 -0.0335           -0.0335       0.0653
+ 7 gfk_negative                 -0.324            -0.324        0.0669
+ 8 gfk_both                     -0.232            -0.232        0.0688
+ 9 original_expert               0.245             0.245        0.0611
+10 original_positive            -0.174            -0.174        0.0829
+11 original_negative            -0.285            -0.285        0.0845
+12 original_both                -0.408            -0.408        0.0861
+   declared_se reproduces
+         <dbl> <lgl>     
+ 1      0.0334 TRUE      
+ 2      0.0424 TRUE      
+ 3      0.0466 TRUE      
+ 4      0.0464 TRUE      
+ 5      0.0485 TRUE      
+ 6      0.0653 TRUE      
+ 7      0.0669 TRUE      
+ 8      0.0688 TRUE      
+ 9      0.0611 TRUE      
+10      0.0829 TRUE      
+11      0.0845 TRUE      
+12      0.0861 TRUE      
+# A tibble: 22 × 4
+   estimator                     inquiry                estimate std.error
+   <chr>                         <chr>                     <dbl>     <dbl>
+ 1 Additive, differences         diff_original_expert   -0.0306     0.0696
+ 2 Additive, differences         diff_original_positive -0.0970     0.0931
+ 3 Additive, differences         diff_original_negative  0.0362     0.0965
+ 4 Additive, differences         diff_original_both     -0.0759     0.0978
+ 5 Additive, differences         diff_gfk_expert        -0.102      0.0588
+ 6 Additive, differences         diff_gfk_positive       0.0435     0.0779
+ 7 Additive, differences         diff_gfk_negative      -0.00281    0.0816
+ 8 Additive, differences         diff_gfk_both           0.0992     0.0830
+ 9 Additive, correlations        cor_original_mt         0.979     NA     
+10 Additive, correlations        cor_gfk_mt              0.975     NA     
+11 Saturated, expert, mt        mt_expert               0.276      0.0333
+12 Saturated, valence, mt       mt_positive            -0.0778     0.0421
+13 Saturated, valence, mt       mt_negative            -0.322      0.0465
+14 Saturated, valence, mt       mt_both                -0.330      0.0465
+15 Saturated, expert, gfk       gfk_expert              0.174      0.0481
+16 Saturated, valence, gfk      gfk_positive           -0.0335     0.0647
+17 Saturated, valence, gfk      gfk_negative           -0.329      0.0666
+18 Saturated, valence, gfk      gfk_both               -0.235      0.0689
+19 Saturated, expert, original  original_expert         0.246      0.0611
+20 Saturated, valence, original original_positive      -0.175      0.0828
+21 Saturated, valence, original original_negative      -0.282      0.0843
+22 Saturated, valence, original original_both          -0.407      0.0863
+# A tibble: 12 × 9
+   sample   comparison ks_declared ks_published ate_declared ate_published
+   <chr>    <chr>            <dbl>        <dbl>        <dbl>         <dbl>
+ 1 mt       1                0.702        0.702       0.268         0.268 
+ 2 mt       positive         0.808        0.808      -0.0817       -0.0817
+ 3 mt       negative         0.701        0.701      -0.317        -0.317 
+ 4 mt       both             0.697        0.697      -0.325        -0.325 
+ 5 gfk      1                0.648        0.648       0.194         0.194 
+ 6 gfk      positive         0.749        0.749      -0.0425       -0.0425
+ 7 gfk      negative         0.598        0.598      -0.373        -0.373 
+ 8 gfk      both             0.655        0.655      -0.247        -0.247 
+ 9 original 1                0.599        0.599       0.235         0.235 
+10 original positive         0.673        0.673      -0.142        -0.142 
+11 original negative         0.595        0.595      -0.313        -0.313 
+12 original both             0.558        0.558      -0.393        -0.393 
+   max_p_declared max_p_published reproduces
+            <dbl>           <dbl> <lgl>     
+ 1           0               0    TRUE      
+ 2           0.93            0.81 TRUE      
+ 3           0               0    TRUE      
+ 4           0               0    TRUE      
+ 5           0.57            0.45 TRUE      
+ 6           0.45            0.44 TRUE      
+ 7           0.03            0.01 TRUE      
+ 8           0.76            0.79 TRUE      
+ 9           0.46            0.39 TRUE      
+10           0.88            0.85 TRUE      
+11           0.63            0.59 TRUE      
+12           0.09            0.1  TRUE      
+# A tibble: 24 × 5
+   sample   Z                rows answered expert_share
+   <fct>    <fct>           <int>    <int>        <dbl>
+ 1 mt       control           375      375            0
+ 2 mt       positive          397      397            0
+ 3 mt       negative          353      353            0
+ 4 mt       both              367      367            0
+ 5 mt       expert            364      364            1
+ 6 mt       expert_positive   360      360            1
+ 7 mt       expert_negative   363      363            1
+ 8 mt       expert_both       393      393            1
+ 9 gfk      control           266      263            0
+10 gfk      positive          254      251            0
+11 gfk      negative          263      260            0
+12 gfk      both              271      264            0
+13 gfk      expert            285      280            1
+14 gfk      expert_positive   266      262            1
+15 gfk      expert_negative   279      272            1
+16 gfk      expert_both       239      232            1
+17 original control           238      238            0
+18 original positive          264      264            0
+19 original negative          235      235            0
+20 original both              233      233            0
+21 original expert            155      155            1
+22 original expert_positive   164      164            1
+23 original expert_negative   160      160            1
+24 original expert_both       161      161            1
+# A tibble: 25 × 2
+   design                                       off_support
+   <chr>                                              <int>
+ 1 Sharp null                                             0
+ 2 Constant, observed DIM                                 0
+ 3 Copula OLS, rho = 0                                    0
+ 4 Copula OLS, rho = 1                                    0
+ 5 Forest, rho = 0                                        0
+ 6 Forest, rho = 1                                        0
+ 7 Constant, sample-specific DIM                          0
+ 8 Ex ante, expert, same, effect = 0.1                    0
+ 9 Ex ante, expert, same, effect = 0.2                    0
+10 Ex ante, expert, same, effect = 0.3                    0
+11 Ex ante, valence, same, effect = 0.1                   0
+12 Ex ante, valence, same, effect = 0.2                   0
+13 Ex ante, valence, same, effect = 0.3                   0
+14 Ex ante, both factors, same, effect = 0.1              0
+15 Ex ante, both factors, same, effect = 0.2              0
+16 Ex ante, both factors, same, effect = 0.3              0
+17 Ex ante, expert, differs, effect = 0.1                 0
+18 Ex ante, expert, differs, effect = 0.2                 0
+19 Ex ante, expert, differs, effect = 0.3                 0
+20 Ex ante, valence, differs, effect = 0.1                0
+21 Ex ante, valence, differs, effect = 0.2                0
+22 Ex ante, valence, differs, effect = 0.3                0
+23 Ex ante, both factors, differs, effect = 0.1           0
+24 Ex ante, both factors, differs, effect = 0.2           0
+25 Ex ante, both factors, differs, effect = 0.3           0
+# A tibble: 72 × 15
+   model                  outcome  arm             n_observed n_imputed
+   <chr>                  <chr>    <chr>                <int>     <int>
+ 1 Copula OLS, rho = 0    Y_Hiscox negative               353      2619
+ 2 Copula OLS, rho = 0    Y_Hiscox positive               397      2575
+ 3 Copula OLS, rho = 0    Y_Hiscox expert_both            393      2579
+ 4 Copula OLS, rho = 0    Y_Hiscox control                375      2597
+ 5 Copula OLS, rho = 0    Y_Hiscox expert_positive        360      2612
+ 6 Copula OLS, rho = 0    Y_Hiscox both                   367      2605
+ 7 Copula OLS, rho = 0    Y_Hiscox expert                 364      2608
+ 8 Copula OLS, rho = 0    Y_Hiscox expert_negative        363      2609
+ 9 Forest, rho = 0        Y_Hiscox negative               353      2619
+10 Forest, rho = 0        Y_Hiscox positive               397      2575
+11 Forest, rho = 0        Y_Hiscox expert_both            393      2579
+12 Forest, rho = 0        Y_Hiscox control                375      2597
+13 Forest, rho = 0        Y_Hiscox expert_positive        360      2612
+14 Forest, rho = 0        Y_Hiscox both                   367      2605
+15 Forest, rho = 0        Y_Hiscox expert                 364      2608
+16 Forest, rho = 0        Y_Hiscox expert_negative        363      2609
+17 Constant, observed DIM Y_Hiscox negative               353      2619
+18 Constant, observed DIM Y_Hiscox positive               397      2575
+19 Constant, observed DIM Y_Hiscox expert_both            393      2579
+20 Constant, observed DIM Y_Hiscox control                375      2597
+21 Constant, observed DIM Y_Hiscox expert_positive        360      2612
+22 Constant, observed DIM Y_Hiscox both                   367      2605
+23 Constant, observed DIM Y_Hiscox expert                 364      2608
+24 Constant, observed DIM Y_Hiscox expert_negative        363      2609
+25 Copula OLS, rho = 0    Y_Hiscox expert_negative        272      1812
+26 Copula OLS, rho = 0    Y_Hiscox expert_both            232      1852
+27 Copula OLS, rho = 0    Y_Hiscox both                   264      1820
+28 Copula OLS, rho = 0    Y_Hiscox positive               251      1833
+29 Copula OLS, rho = 0    Y_Hiscox control                263      1821
+30 Copula OLS, rho = 0    Y_Hiscox negative               260      1824
+   observed_mean imputed_mean observed_sd imputed_sd sd_ratio observed_at_lo
+           <dbl>        <dbl>       <dbl>      <dbl>    <dbl>          <dbl>
+ 1         0.592        0.593       0.491      0.491    1.000         0.408 
+ 2         0.758        0.765       0.428      0.424    0.990         0.242 
+ 3         0.735        0.750       0.441      0.433    0.982         0.265 
+ 4         0.792        0.785       0.406      0.411    1.01          0.208 
+ 5         0.864        0.851       0.343      0.356    1.04          0.136 
+ 6         0.657        0.671       0.475      0.470    0.990         0.343 
+ 7         0.901        0.895       0.299      0.306    1.03          0.0989
+ 8         0.807        0.806       0.395      0.395    1.00          0.193 
+ 9         0.592        0.596       0.491      0.491    0.999         0.408 
+10         0.758        0.755       0.428      0.430    1.00          0.242 
+11         0.735        0.744       0.441      0.436    0.989         0.265 
+12         0.792        0.801       0.406      0.399    0.983         0.208 
+13         0.864        0.876       0.343      0.330    0.961         0.136 
+14         0.657        0.658       0.475      0.475    0.999         0.343 
+15         0.901        0.902       0.299      0.297    0.995         0.0989
+16         0.807        0.795       0.395      0.404    1.02          0.193 
+17         0.592        0.577       0.491      0.494    1.01          0.408 
+18         0.758        0.766       0.428      0.423    0.988         0.242 
+19         0.735        0.743       0.441      0.437    0.990         0.265 
+20         0.792        0.799       0.406      0.401    0.987         0.208 
+21         0.864        0.819       0.343      0.385    1.12          0.136 
+22         0.657        0.645       0.475      0.479    1.01          0.343 
+23         0.901        0.865       0.299      0.341    1.14          0.0989
+24         0.807        0.808       0.395      0.394    0.999         0.193 
+25         0.725        0.717       0.446      0.451    1.01          0.275 
+26         0.679        0.690       0.467      0.462    0.990         0.321 
+27         0.613        0.604       0.487      0.489    1.00          0.387 
+28         0.765        0.751       0.424      0.433    1.02          0.235 
+29         0.730        0.743       0.444      0.437    0.984         0.270 
+30         0.478        0.458       0.500      0.498    0.997         0.522 
+   imputed_at_lo observed_at_hi imputed_at_hi sample
+           <dbl>          <dbl>         <dbl> <chr> 
+ 1        0.407           0.592         0.593 mt    
+ 2        0.235           0.758         0.765 mt    
+ 3        0.250           0.735         0.750 mt    
+ 4        0.215           0.792         0.785 mt    
+ 5        0.149           0.864         0.851 mt    
+ 6        0.329           0.657         0.671 mt    
+ 7        0.105           0.901         0.895 mt    
+ 8        0.194           0.807         0.806 mt    
+ 9        0.404           0.592         0.596 mt    
+10        0.245           0.758         0.755 mt    
+11        0.256           0.735         0.744 mt    
+12        0.199           0.792         0.801 mt    
+13        0.124           0.864         0.876 mt    
+14        0.342           0.657         0.658 mt    
+15        0.0978          0.901         0.902 mt    
+16        0.205           0.807         0.795 mt    
+17        0.423           0.592         0.577 mt    
+18        0.234           0.758         0.766 mt    
+19        0.257           0.735         0.743 mt    
+20        0.201           0.792         0.799 mt    
+21        0.181           0.864         0.819 mt    
+22        0.355           0.657         0.645 mt    
+23        0.135           0.901         0.865 mt    
+24        0.192           0.807         0.808 mt    
+25        0.283           0.725         0.717 gfk   
+26        0.310           0.679         0.690 gfk   
+27        0.396           0.613         0.604 gfk   
+28        0.249           0.765         0.751 gfk   
+29        0.257           0.730         0.743 gfk   
+30        0.542           0.478         0.458 gfk   
+# ℹ 42 more rows

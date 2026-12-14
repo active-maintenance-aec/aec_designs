@@ -1,0 +1,7 @@
+table,n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason
+"16 cells, equal shares",1,20.24087591240876,15,0.8371141589513506,FALSE,0.01,simple,sizes consistent with independent draws
+"mandate, one half",1,0.3862773722627737,1,0.46573730760615834,FALSE,0.01,simple,sizes consistent with independent draws
+"activity, one quarter each",1,10.091581508515816,3,0.9821965126314317,FALSE,0.01,simple,sizes consistent with independent draws
+"version, one half",1,0.007883211678832117,1,0.07074917004951896,FALSE,0.01,simple,sizes consistent with independent draws
+"mandate within each of 8 vignettes, one half",8,8.372277960487272,8,0.6020249744933222,FALSE,0.01,simple,sizes consistent with independent draws
+"mandate by vignette, independence",NA,7.986300824457734,7,0.6661965646597652,NA,NA,NA,NA

@@ -1,0 +1,6 @@
+sample,Z,rows,answered_manip,answered_esj
+original,control,510,510,169
+original,treatment,510,510,167
+replication,control,343,294,290
+replication,treatment,438,393,389
+replication,pure_control,406,354,347

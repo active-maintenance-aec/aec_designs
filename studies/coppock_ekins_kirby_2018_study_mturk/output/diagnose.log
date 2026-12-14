@@ -1,0 +1,460 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 594 × 13
+   design                 inquiry          estimator                 
+   <chr>                  <chr>            <chr>                     
+ 1 Constant, observed DIM diff_amtrak_w1   diff_amtrak_w1 Published  
+ 2 Constant, observed DIM diff_amtrak_w2   diff_amtrak_w2 Published  
+ 3 Constant, observed DIM diff_flat_w1     diff_flat_w1 Published    
+ 4 Constant, observed DIM diff_flat_w2     diff_flat_w2 Published    
+ 5 Constant, observed DIM diff_vets_w1     diff_vets_w1 Published    
+ 6 Constant, observed DIM diff_vets_w2     diff_vets_w2 Published    
+ 7 Constant, observed DIM diff_wall_w1     diff_wall_w1 Published    
+ 8 Constant, observed DIM diff_wall_w2     diff_wall_w2 Published    
+ 9 Constant, observed DIM elite_amtrak_w1  elite_amtrak_w1 Lin       
+10 Constant, observed DIM elite_amtrak_w1  elite_amtrak_w1 Published 
+11 Constant, observed DIM elite_amtrak_w2  elite_amtrak_w2 Lin       
+12 Constant, observed DIM elite_amtrak_w2  elite_amtrak_w2 Published 
+13 Constant, observed DIM elite_flat_w1    elite_flat_w1 Lin         
+14 Constant, observed DIM elite_flat_w1    elite_flat_w1 Published   
+15 Constant, observed DIM elite_flat_w2    elite_flat_w2 Lin         
+16 Constant, observed DIM elite_flat_w2    elite_flat_w2 Published   
+17 Constant, observed DIM elite_vets_w1    elite_vets_w1 Lin         
+18 Constant, observed DIM elite_vets_w1    elite_vets_w1 Published   
+19 Constant, observed DIM elite_vets_w2    elite_vets_w2 Lin         
+20 Constant, observed DIM elite_vets_w2    elite_vets_w2 Published   
+21 Constant, observed DIM elite_wall_w1    elite_wall_w1 Lin         
+22 Constant, observed DIM elite_wall_w1    elite_wall_w1 Published   
+23 Constant, observed DIM elite_wall_w2    elite_wall_w2 Lin         
+24 Constant, observed DIM elite_wall_w2    elite_wall_w2 Published   
+25 Constant, observed DIM mturk_amtrak_w1  mturk_amtrak_w1 Lin       
+26 Constant, observed DIM mturk_amtrak_w1  mturk_amtrak_w1 Published 
+27 Constant, observed DIM mturk_amtrak_w2  mturk_amtrak_w2 Lin       
+28 Constant, observed DIM mturk_amtrak_w2  mturk_amtrak_w2 Published 
+29 Constant, observed DIM mturk_amtrak_w3  mturk_amtrak_w3 Lin       
+30 Constant, observed DIM mturk_amtrak_w3  mturk_amtrak_w3 Published 
+31 Constant, observed DIM mturk_climate_w1 mturk_climate_w1 Lin      
+32 Constant, observed DIM mturk_climate_w1 mturk_climate_w1 Published
+33 Constant, observed DIM mturk_climate_w2 mturk_climate_w2 Lin      
+34 Constant, observed DIM mturk_climate_w2 mturk_climate_w2 Published
+35 Constant, observed DIM mturk_climate_w3 mturk_climate_w3 Lin      
+36 Constant, observed DIM mturk_climate_w3 mturk_climate_w3 Published
+37 Constant, observed DIM mturk_flat_w1    mturk_flat_w1 Lin         
+38 Constant, observed DIM mturk_flat_w1    mturk_flat_w1 Published   
+39 Constant, observed DIM mturk_flat_w2    mturk_flat_w2 Lin         
+40 Constant, observed DIM mturk_flat_w2    mturk_flat_w2 Published   
+   outcome          term                      n_sims mean_estimand mean_estimate
+   <chr>            <chr>                      <dbl>         <dbl>         <dbl>
+ 1 scale_amtrak_w1  Z5amtrak:sample_elite        500       -0.198        -0.203 
+ 2 scale_amtrak_w2  Z5amtrak:sample_elite        500       -0.0739       -0.0815
+ 3 scale_flat_w1    Z5paul:sample_elite          500       -0.384        -0.387 
+ 4 scale_flat_w2    Z5paul:sample_elite          500       -0.217        -0.222 
+ 5 scale_vets_w1    Z5veterans:sample_elite      500       -0.493        -0.497 
+ 6 scale_vets_w2    Z5veterans:sample_elite      500       -0.314        -0.316 
+ 7 scale_wall_w1    Z5wallstreet:sample_elite    500       -0.127        -0.125 
+ 8 scale_wall_w2    Z5wallstreet:sample_elite    500       -0.0564       -0.0538
+ 9 scale_amtrak_w1  D_amtrak                     500        0.303         0.301 
+10 scale_amtrak_w1  Z5amtrak                     500        0.303         0.300 
+11 scale_amtrak_w2  D_amtrak                     500        0.182         0.179 
+12 scale_amtrak_w2  Z5amtrak                     500        0.182         0.178 
+13 scale_flat_w1    D_paul                       500        0.104         0.103 
+14 scale_flat_w1    Z5paul                       500        0.104         0.101 
+15 scale_flat_w2    D_paul                       500        0.0696        0.0683
+16 scale_flat_w2    Z5paul                       500        0.0696        0.0654
+17 scale_vets_w1    D_veterans                   500        0.153         0.150 
+18 scale_vets_w1    Z5veterans                   500        0.153         0.150 
+19 scale_vets_w2    D_veterans                   500        0.0514        0.0511
+20 scale_vets_w2    Z5veterans                   500        0.0514        0.0506
+21 scale_wall_w1    D_wallstreet                 500        0.571         0.573 
+22 scale_wall_w1    Z5wallstreet                 500        0.571         0.572 
+23 scale_wall_w2    D_wallstreet                 500        0.293         0.292 
+24 scale_wall_w2    Z5wallstreet                 500        0.293         0.291 
+25 scale_amtrak_w1  D_amtrak                     500        0.501         0.502 
+26 scale_amtrak_w1  Zamtrak                      500        0.501         0.503 
+27 scale_amtrak_w2  D_amtrak                     500        0.256         0.260 
+28 scale_amtrak_w2  Zamtrak                      500        0.256         0.260 
+29 scale_amtrak_w3  D_amtrak                     500        0.206         0.208 
+30 scale_amtrak_w3  Zamtrak                      500        0.206         0.208 
+31 scale_climate_w1 D_climate                    500        0.276         0.276 
+32 scale_climate_w1 Zclimate                     500        0.276         0.276 
+33 scale_climate_w2 D_climate                    500        0.136         0.135 
+34 scale_climate_w2 Zclimate                     500        0.136         0.136 
+35 scale_climate_w3 D_climate                    500        0.0803        0.0783
+36 scale_climate_w3 Zclimate                     500        0.0803        0.0792
+37 scale_flat_w1    D_paul                       500        0.488         0.488 
+38 scale_flat_w1    Zpaul                        500        0.488         0.488 
+39 scale_flat_w2    D_paul                       500        0.287         0.288 
+40 scale_flat_w2    Zpaul                        500        0.287         0.288 
+         bias sd_estimate   rmse power coverage
+        <dbl>       <dbl>  <dbl> <dbl>    <dbl>
+ 1 -0.00504        0.0925 0.0925 0.618    0.938
+ 2 -0.00764        0.105  0.105  0.112    0.952
+ 3 -0.00367        0.0934 0.0934 0.992    0.948
+ 4 -0.00523        0.113  0.113  0.534    0.946
+ 5 -0.00407        0.0942 0.0942 1        0.904
+ 6 -0.00262        0.102  0.102  0.86     0.944
+ 7  0.00231        0.0839 0.0838 0.328    0.94 
+ 8  0.00256        0.102  0.102  0.068    0.936
+ 9 -0.00232        0.0597 0.0596 0.998    0.964
+10 -0.00335        0.0717 0.0717 0.99     0.942
+11 -0.00304        0.0724 0.0724 0.666    0.956
+12 -0.00374        0.0888 0.0888 0.534    0.958
+13 -0.00122        0.0533 0.0533 0.488    0.946
+14 -0.00345        0.0709 0.0710 0.312    0.944
+15 -0.00128        0.0660 0.0660 0.178    0.952
+16 -0.00421        0.0884 0.0884 0.112    0.95 
+17 -0.00262        0.0651 0.0651 0.654    0.946
+18 -0.00237        0.0680 0.0680 0.642    0.938
+19 -0.000365       0.0797 0.0796 0.108    0.946
+20 -0.000814       0.0818 0.0817 0.108    0.938
+21  0.00234        0.0604 0.0604 1        0.932
+22  0.00174        0.0625 0.0625 1        0.948
+23 -0.00118        0.0788 0.0787 0.968    0.936
+24 -0.00159        0.0809 0.0808 0.956    0.936
+25  0.000715       0.0537 0.0537 1        0.954
+26  0.00169        0.0571 0.0571 1        0.948
+27  0.00354        0.0601 0.0601 0.996    0.952
+28  0.00390        0.0620 0.0621 0.992    0.952
+29  0.00167        0.0662 0.0662 0.888    0.94 
+30  0.00195        0.0697 0.0697 0.844    0.946
+31  0.0000438      0.0515 0.0515 1        0.94 
+32  0.000606       0.0612 0.0611 0.996    0.938
+33 -0.00123        0.0575 0.0575 0.706    0.94 
+34 -0.000411       0.0674 0.0673 0.584    0.922
+35 -0.00203        0.0591 0.0591 0.258    0.96 
+36 -0.00110        0.0697 0.0697 0.224    0.952
+37  0.000336       0.0551 0.0551 1        0.952
+38  0.000219       0.0608 0.0607 1        0.95 
+39  0.00131        0.0595 0.0595 0.998    0.948
+40  0.00102        0.0655 0.0654 0.996    0.946
+# ℹ 554 more rows
+# A tibble: 40 × 8
+   source                      sample_used inquiry          published_estimate
+   <chr>                       <chr>       <chr>                         <dbl>
+ 1 table_4_mturk_scale_dv.csv  all wave 1  mturk_amtrak_w1              0.501 
+ 2 table_4_mturk_scale_dv.csv  all wave 1  mturk_climate_w1             0.276 
+ 3 table_4_mturk_scale_dv.csv  all wave 1  mturk_flat_w1                0.488 
+ 4 table_4_mturk_scale_dv.csv  all wave 1  mturk_vets_w1                0.646 
+ 5 table_4_mturk_scale_dv.csv  all wave 1  mturk_wall_w1                0.698 
+ 6 table_7_elite_scale_dv.csv  all wave 1  elite_amtrak_w1              0.303 
+ 7 table_7_elite_scale_dv.csv  all wave 1  elite_flat_w1                0.104 
+ 8 table_7_elite_scale_dv.csv  all wave 1  elite_vets_w1                0.153 
+ 9 table_7_elite_scale_dv.csv  all wave 1  elite_wall_w1                0.571 
+10 table_8_compare_samples.csv all wave 1  mturk_amtrak_w1              0.501 
+11 table_8_compare_samples.csv all wave 1  diff_amtrak_w1              -0.198 
+12 table_8_compare_samples.csv all wave 1  mturk_flat_w1                0.488 
+13 table_8_compare_samples.csv all wave 1  diff_flat_w1                -0.384 
+14 table_8_compare_samples.csv all wave 1  mturk_vets_w1                0.646 
+15 table_8_compare_samples.csv all wave 1  diff_vets_w1                -0.493 
+16 table_8_compare_samples.csv all wave 1  mturk_wall_w1                0.698 
+17 table_8_compare_samples.csv all wave 1  diff_wall_w1                -0.127 
+18 figure_2_persistence.csv    panel       elite_amtrak_w1              0.401 
+19 figure_2_persistence.csv    panel       elite_amtrak_w2              0.204 
+20 figure_2_persistence.csv    panel       elite_flat_w1                0.128 
+21 figure_2_persistence.csv    panel       elite_flat_w2                0.0699
+22 figure_2_persistence.csv    panel       elite_vets_w1                0.169 
+23 figure_2_persistence.csv    panel       elite_vets_w2                0.0576
+24 figure_2_persistence.csv    panel       elite_wall_w1                0.548 
+25 figure_2_persistence.csv    panel       elite_wall_w2                0.282 
+26 figure_2_persistence.csv    panel       mturk_amtrak_w1              0.518 
+27 figure_2_persistence.csv    panel       mturk_amtrak_w2              0.263 
+28 figure_2_persistence.csv    panel       mturk_amtrak_w3              0.210 
+29 figure_2_persistence.csv    panel       mturk_climate_w1             0.245 
+30 figure_2_persistence.csv    panel       mturk_climate_w2             0.108 
+31 figure_2_persistence.csv    panel       mturk_climate_w3             0.0719
+32 figure_2_persistence.csv    panel       mturk_flat_w1                0.448 
+33 figure_2_persistence.csv    panel       mturk_flat_w2                0.252 
+34 figure_2_persistence.csv    panel       mturk_flat_w3                0.185 
+35 figure_2_persistence.csv    panel       mturk_vets_w1                0.651 
+36 figure_2_persistence.csv    panel       mturk_vets_w2                0.387 
+37 figure_2_persistence.csv    panel       mturk_vets_w3                0.443 
+38 figure_2_persistence.csv    panel       mturk_wall_w1                0.622 
+39 figure_2_persistence.csv    panel       mturk_wall_w2                0.295 
+40 figure_2_persistence.csv    panel       mturk_wall_w3                0.349 
+   declared_estimate published_se declared_se reproduces
+               <dbl>        <dbl>       <dbl> <lgl>     
+ 1            0.501        0.0590      0.0590 TRUE      
+ 2            0.276        0.0575      0.0575 TRUE      
+ 3            0.488        0.0599      0.0599 TRUE      
+ 4            0.646        0.0539      0.0539 TRUE      
+ 5            0.698        0.0557      0.0557 TRUE      
+ 6            0.303        0.0731      0.0731 TRUE      
+ 7            0.104        0.0699      0.0699 TRUE      
+ 8            0.153        0.0631      0.0631 TRUE      
+ 9            0.571        0.0602      0.0602 TRUE      
+10            0.501        0.0590      0.0590 TRUE      
+11           -0.198        0.0939      0.0939 TRUE      
+12            0.488        0.0599      0.0599 TRUE      
+13           -0.384        0.0920      0.0920 TRUE      
+14            0.646        0.0539      0.0539 TRUE      
+15           -0.493        0.0830      0.0830 TRUE      
+16            0.698        0.0557      0.0557 TRUE      
+17           -0.127        0.0820      0.0820 TRUE      
+18            0.401        0.0926      0.0926 TRUE      
+19            0.204        0.0892      0.0892 TRUE      
+20            0.128        0.0913      0.0913 TRUE      
+21            0.0699       0.0901      0.0901 TRUE      
+22            0.169        0.0800      0.0800 TRUE      
+23            0.0576       0.0822      0.0822 TRUE      
+24            0.548        0.0732      0.0732 TRUE      
+25            0.282        0.0775      0.0775 TRUE      
+26            0.518        0.0748      0.0748 TRUE      
+27            0.263        0.0714      0.0714 TRUE      
+28            0.210        0.0732      0.0732 TRUE      
+29            0.245        0.0736      0.0736 TRUE      
+30            0.108        0.0730      0.0730 TRUE      
+31            0.0719       0.0711      0.0711 TRUE      
+32            0.448        0.0773      0.0773 TRUE      
+33            0.252        0.0756      0.0756 TRUE      
+34            0.185        0.0763      0.0763 TRUE      
+35            0.651        0.0678      0.0678 TRUE      
+36            0.387        0.0687      0.0687 TRUE      
+37            0.443        0.0711      0.0711 TRUE      
+38            0.622        0.0704      0.0704 TRUE      
+39            0.295        0.0720      0.0720 TRUE      
+40            0.349        0.0706      0.0706 TRUE      
+# A tibble: 1 × 2
+  reproduces     n
+  <lgl>      <int>
+1 TRUE          40
+# A tibble: 2 × 8
+  sample control amtrak  paul veterans wallstreet climate total
+  <chr>    <int>  <int> <int>    <int>      <int>   <int> <dbl>
+1 elite      448    407   463      438        425       0  2181
+2 mturk      622    597   587      592        603     570  3571
+   sample          Z   n wave2_rate wave3_rate
+1   elite    control 448  0.6897321  0.0000000
+2   elite     amtrak 407  0.6928747  0.0000000
+3   elite       paul 463  0.6328294  0.0000000
+4   elite   veterans 438  0.7054795  0.0000000
+5   elite wallstreet 425  0.6941176  0.0000000
+6   mturk    control 622  0.8344051  0.7009646
+7   mturk     amtrak 597  0.8190955  0.6968174
+8   mturk    climate 570  0.8701754  0.6807018
+9   mturk       paul 587  0.8364566  0.6592845
+10  mturk   veterans 592  0.8699324  0.6993243
+11  mturk wallstreet 603  0.8424544  0.7014925
+# A tibble: 11 × 2
+   design                           off_support
+   <chr>                                  <int>
+ 1 Sharp null                                 0
+ 2 Constant, observed DIM                     0
+ 3 Copula OLS, rho = 0                        0
+ 4 Copula OLS, rho = 1                        0
+ 5 Forest, rho = 0                            0
+ 6 Forest, rho = 1                            0
+ 7 Ex ante, effect = 0, slope = 0             0
+ 8 Ex ante, effect = 0.1, slope = 0           0
+ 9 Ex ante, effect = 0.2, slope = 0           0
+10 Ex ante, effect = 0.3, slope = 0           0
+11 Ex ante, effect = 0.5, slope = 0           0
+# A tibble: 270 × 15
+   model               outcome         arm        n_observed n_imputed
+   <chr>               <chr>           <chr>           <int>     <int>
+ 1 Copula OLS, rho = 0 scale_amtrak_w1 amtrak           1004      4748
+ 2 Copula OLS, rho = 0 scale_amtrak_w1 control          1070      4682
+ 3 Copula OLS, rho = 0 scale_amtrak_w1 wallstreet       1028      4724
+ 4 Copula OLS, rho = 0 scale_amtrak_w1 veterans         1030      4722
+ 5 Copula OLS, rho = 0 scale_amtrak_w1 paul             1050      4702
+ 6 Copula OLS, rho = 0 scale_amtrak_w1 climate           570      3001
+ 7 Copula OLS, rho = 0 scale_amtrak_w2 amtrak            761      3702
+ 8 Copula OLS, rho = 0 scale_amtrak_w2 control           817      3646
+ 9 Copula OLS, rho = 0 scale_amtrak_w2 wallstreet        796      3667
+10 Copula OLS, rho = 0 scale_amtrak_w2 veterans          814      3649
+11 Copula OLS, rho = 0 scale_amtrak_w2 paul              779      3684
+12 Copula OLS, rho = 0 scale_amtrak_w2 climate           496      2522
+13 Copula OLS, rho = 0 scale_amtrak_w3 amtrak            416      2048
+14 Copula OLS, rho = 0 scale_amtrak_w3 control           436      2028
+15 Copula OLS, rho = 0 scale_amtrak_w3 wallstreet        423      2041
+16 Copula OLS, rho = 0 scale_amtrak_w3 veterans          414      2050
+17 Copula OLS, rho = 0 scale_amtrak_w3 paul              387      2077
+18 Copula OLS, rho = 0 scale_amtrak_w3 climate           388      2076
+19 Copula OLS, rho = 0 scale_flat_w1   amtrak           1004      4748
+20 Copula OLS, rho = 0 scale_flat_w1   control          1070      4682
+21 Copula OLS, rho = 0 scale_flat_w1   wallstreet       1028      4724
+22 Copula OLS, rho = 0 scale_flat_w1   veterans         1030      4722
+23 Copula OLS, rho = 0 scale_flat_w1   paul             1050      4702
+24 Copula OLS, rho = 0 scale_flat_w1   climate           570      3001
+25 Copula OLS, rho = 0 scale_flat_w2   amtrak            759      3704
+26 Copula OLS, rho = 0 scale_flat_w2   control           819      3644
+27 Copula OLS, rho = 0 scale_flat_w2   wallstreet        792      3671
+28 Copula OLS, rho = 0 scale_flat_w2   veterans          819      3644
+29 Copula OLS, rho = 0 scale_flat_w2   paul              778      3685
+30 Copula OLS, rho = 0 scale_flat_w2   climate           496      2522
+31 Copula OLS, rho = 0 scale_flat_w3   amtrak            416      2048
+32 Copula OLS, rho = 0 scale_flat_w3   control           436      2028
+33 Copula OLS, rho = 0 scale_flat_w3   wallstreet        423      2041
+34 Copula OLS, rho = 0 scale_flat_w3   veterans          414      2050
+35 Copula OLS, rho = 0 scale_flat_w3   paul              387      2077
+36 Copula OLS, rho = 0 scale_flat_w3   climate           388      2076
+37 Copula OLS, rho = 0 scale_vets_w1   amtrak           1004      4748
+38 Copula OLS, rho = 0 scale_vets_w1   control          1070      4682
+39 Copula OLS, rho = 0 scale_vets_w1   wallstreet       1028      4724
+40 Copula OLS, rho = 0 scale_vets_w1   veterans         1030      4722
+41 Copula OLS, rho = 0 scale_vets_w1   paul             1050      4702
+42 Copula OLS, rho = 0 scale_vets_w1   climate           570      3001
+43 Copula OLS, rho = 0 scale_vets_w2   amtrak            761      3664
+44 Copula OLS, rho = 0 scale_vets_w2   control           812      3613
+45 Copula OLS, rho = 0 scale_vets_w2   wallstreet        787      3638
+46 Copula OLS, rho = 0 scale_vets_w2   veterans          808      3617
+47 Copula OLS, rho = 0 scale_vets_w2   paul              763      3662
+48 Copula OLS, rho = 0 scale_vets_w2   climate           494      2510
+49 Copula OLS, rho = 0 scale_vets_w3   amtrak            413      2042
+50 Copula OLS, rho = 0 scale_vets_w3   control           433      2022
+51 Copula OLS, rho = 0 scale_vets_w3   wallstreet        423      2032
+52 Copula OLS, rho = 0 scale_vets_w3   veterans          414      2041
+53 Copula OLS, rho = 0 scale_vets_w3   paul              386      2069
+54 Copula OLS, rho = 0 scale_vets_w3   climate           386      2069
+55 Copula OLS, rho = 0 scale_wall_w1   amtrak           1004      4748
+56 Copula OLS, rho = 0 scale_wall_w1   control          1070      4682
+57 Copula OLS, rho = 0 scale_wall_w1   wallstreet       1028      4724
+58 Copula OLS, rho = 0 scale_wall_w1   veterans         1030      4722
+59 Copula OLS, rho = 0 scale_wall_w1   paul             1050      4702
+60 Copula OLS, rho = 0 scale_wall_w1   climate           570      3001
+   observed_mean imputed_mean observed_sd imputed_sd sd_ratio observed_at_lo
+           <dbl>        <dbl>       <dbl>      <dbl>    <dbl>          <dbl>
+ 1       0.351        0.363         1.09       1.08     0.989       0       
+ 2      -0.0679      -0.0811        0.991      0.995    1.00        0       
+ 3      -0.0452      -0.0907        1.01       0.980    0.971       0       
+ 4      -0.0591      -0.0416        1.03       1.02     0.993       0       
+ 5      -0.0572      -0.0819        0.970      0.961    0.991       0       
+ 6      -0.0476      -0.0537        0.966      0.986    1.02        0       
+ 7       0.202        0.198         1.02       1.04     1.01        0       
+ 8      -0.0271      -0.0196        0.966      0.961    0.995       0       
+ 9      -0.0815      -0.0586        0.981      0.971    0.992       0       
+10       0.00557      0.00833       1.05       1.06     1.01        0       
+11      -0.0368      -0.0721        0.984      0.955    0.971       0       
+12      -0.0120      -0.0161        1.00       0.990    0.985       0       
+13       0.161        0.116         1.02       1.02     1.01        0       
+14      -0.0453      -0.0397        0.981      0.964    0.982       0.00229 
+15      -0.0374       0.00457       0.948      0.942    0.993       0       
+16      -0.0220       0.0138        1.05       1.03     0.984       0       
+17      -0.0437      -0.0678        0.924      0.902    0.977       0       
+18      -0.00461      0.0308        1.02       1.02     0.997       0       
+19      -0.0624      -0.0628        1.00       1.00     1.00        0       
+20      -0.0582      -0.0328        1.00       0.999    0.998       0       
+21       0.0301       0.0156        0.999      0.992    0.992       0.000973
+22      -0.0912      -0.0804        1.02       1.00     0.981       0.000971
+23       0.263        0.251         1.09       1.05     0.964       0.000952
+24      -0.0558      -0.0596        0.969      0.934    0.964       0       
+25      -0.0205      -0.0129        1.02       1.01     0.993       0       
+26      -0.0510      -0.0298        1.01       1.00     0.995       0       
+27      -0.0324      -0.0310        1.02       1.01     0.991       0       
+28      -0.0293      -0.0131        1.06       1.05     0.984       0       
+29       0.156        0.139         1.06       1.03     0.972       0       
+30       0.0490       0.0715        0.995      0.994    0.999       0       
+31      -0.0149      -0.00169       0.997      0.985    0.988       0       
+32      -0.0196      -0.0255        0.990      0.981    0.991       0       
+33      -0.0652      -0.0163        1.06       1.05     0.990       0       
+34      -0.0817      -0.0772        1.05       1.01     0.962       0       
+35       0.155        0.0993        1.08       1.05     0.970       0       
+36       0.0450       0.0603        1.04       1.03     0.990       0       
+37       0.00445      0.0214        0.965      0.979    1.01        0.000996
+38      -0.0783      -0.0915        0.962      0.965    1.00        0       
+39      -0.158       -0.167         0.985      0.990    1.00        0       
+40       0.358        0.371         0.914      0.916    1.00        0       
+41      -0.0504      -0.0672        0.954      0.945    0.991       0       
+42      -0.110       -0.113         0.940      0.953    1.01        0       
+43      -0.00604      0.0286        0.978      0.958    0.979       0       
+44      -0.0561      -0.0331        0.965      0.954    0.989       0       
+45      -0.133       -0.107         0.973      0.962    0.989       0       
+46       0.195        0.176         0.959      0.968    1.01        0       
+47      -0.0190      -0.0288        0.997      1.01     1.02        0       
+48       0.0134       0.00785       0.976      0.972    0.996       0       
+49      -0.0434      -0.0697        0.977      0.984    1.01        0       
+50      -0.146       -0.146         1.01       0.999    0.987       0       
+51      -0.135       -0.113         0.995      0.992    0.997       0       
+52       0.271        0.269         0.961      0.947    0.985       0       
+53       0.0249       0.0645        0.992      0.984    0.992       0       
+54       0.0327      -0.00423       1.01       1.00     0.995       0       
+55      -0.123       -0.121         0.916      0.911    0.995       0       
+56      -0.107       -0.0740        0.944      0.944    1.00        0       
+57       0.538        0.535         0.931      0.946    1.02        0       
+58      -0.131       -0.145         0.932      0.919    0.987       0       
+59      -0.138       -0.126         0.964      0.959    0.994       0       
+60      -0.0879      -0.0841        0.951      0.965    1.01        0       
+   imputed_at_lo observed_at_hi imputed_at_hi strata
+           <dbl>          <dbl>         <dbl>  <int>
+ 1      0.00508         0            0.00283       2
+ 2      0.00682         0            0             2
+ 3      0.00397         0            0.000471      2
+ 4      0.00843         0            0.000193      2
+ 5      0.00556         0            0             2
+ 6      0.0117          0            0             1
+ 7      0.00290         0.00131      0.000609      2
+ 8      0.00280         0            0             2
+ 9      0.00442         0            0.000313      2
+10      0.00613         0            0.00147       2
+11      0.00313         0            0.000320      2
+12      0.00357         0            0             1
+13      0.00195         0            0             1
+14      0.00592         0            0.00148       1
+15      0.00245         0            0             1
+16      0.00634         0            0.00195       1
+17      0.00144         0            0.000481      1
+18      0.00626         0            0             1
+19      0.0196          0            0.000457      2
+20      0.0200          0            0.000725      2
+21      0.0175          0            0.000433      2
+22      0.0212          0            0.000976      2
+23      0.0177          0            0.000819      2
+24      0.0193          0            0             1
+25      0.0187          0            0.000605      2
+26      0.0173          0            0.000320      2
+27      0.0227          0            0.000820      2
+28      0.0276          0.00122      0             2
+29      0.0208          0            0.00150       2
+30      0.0210          0            0.000793      1
+31      0.0103          0            0             1
+32      0.0163          0            0.000986      1
+33      0.0171          0            0.000490      1
+34      0.0307          0            0             1
+35      0.0284          0            0.00193       1
+36      0.0183          0            0.00241       1
+37      0.001000        0            0.000686      2
+38      0.000197        0            0             2
+39      0.00118         0            0.00173       2
+40      0               0            0.000874      2
+41      0               0            0.000187      2
+42      0.001000        0            0.001000      1
+43      0               0            0.00108       2
+44      0.00109         0.00123      0.000645      2
+45      0.000315        0            0.00154       2
+46      0               0            0.00155       2
+47      0.00127         0            0.00373       2
+48      0.000398        0            0.00279       1
+49      0.000490        0            0.00196       1
+50      0               0            0.000495      1
+51      0.00344         0            0.000492      1
+52      0.00147         0            0.00245       1
+53      0.00145         0            0.00387       1
+54      0.000967        0            0.000967      1
+55      0.00114         0            0             2
+56      0.000483        0            0             2
+57      0.00118         0            0.000198      2
+58      0.000244        0            0             2
+59      0.000513        0            0             2
+60      0               0            0             1
+# ℹ 210 more rows

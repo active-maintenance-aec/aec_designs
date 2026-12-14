@@ -1,0 +1,13 @@
+term,inquiry,estimate,std.error,p.value,conf.low,conf.high,estimator
+correlation,correlation,0.7314063393222998,NA,NA,NA,NA,Spearman (the paper's)
+rank_correlation_sample,rank_correlation_sample,0.7314063393222998,NA,NA,NA,NA,Spearman (the paper's)
+correlation,correlation,0.6499107013117436,NA,NA,NA,NA,Pearson (the paper's)
+correlation,correlation,0.7279349086433202,NA,NA,NA,NA,"Disattenuated, corrected reliability (the paper's)"
+correlation,correlation,0.8121350806320458,NA,NA,NA,NA,"Disattenuated, squared reliability (as published)"
+b,b,0.8440749503427869,0.3432850924810694,NA,0.6026036381712734,1.9043005967121074,"Moments, study bootstrap"
+sigma_delta,sigma_delta,0.48306702385648403,0.22657194525179625,NA,0,0.775831064008753,"Moments, study bootstrap"
+reverse_slope,reverse_slope,1.5105565265284167,0.84338616740675,NA,0.6614224848042048,3.670597299235846,"Moments, study bootstrap"
+sd_ratio,sd_ratio,1.1291691304315072,0.5050650030069663,NA,0.6530370177580921,2.5163468866858163,"Moments, study bootstrap"
+correlation,correlation,0.7475186201913148,0.14457621583453859,NA,0.5664911376433593,1.0661686280180804,"Moments, study bootstrap"
+b,b,1.1314284738322633,0.14205400055329473,NA,-0.05224019447004369,2.3150971421345705,"Deming, all pairs"
+b,b,0.722122345605605,0.1465164216015925,NA,0.2169353218609097,1.2273093693503,"OLS, all pairs, CR2 by study"

@@ -1,0 +1,10 @@
+estimator,inquiry,estimate,std.error
+diff_welfare_good DIM,diff_welfare_good,0.13548856484576444,0.052918435808065045
+diff_gov_reduce_ineq DIM,diff_gov_reduce_ineq,0.11777646542542099,0.14987664186368754
+diff_medicaid_good DIM,diff_medicaid_good,-0.015344593364065295,0.027810091886010142
+original_welfare_good Lin,original_welfare_good,-0.5941220554068583,0.04271285804775147
+original_gov_reduce_ineq Lin,original_gov_reduce_ineq,-0.2529243114858238,0.12195722509259478
+original_medicaid_good Lin,original_medicaid_good,-0.0019870031027875903,0.023266068627148664
+replication_welfare_good Lin,replication_welfare_good,-0.4495481050825106,0.024825809126829784
+replication_gov_reduce_ineq Lin,replication_gov_reduce_ineq,-0.1077780545080321,0.06890735273315128
+replication_medicaid_good Lin,replication_medicaid_good,-0.016490627873057252,0.013998592471979886

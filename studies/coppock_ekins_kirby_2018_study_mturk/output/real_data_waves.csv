@@ -1,0 +1,109 @@
+inquiry,method,term,estimate,std.error,sample_used
+diff_amtrak_w1,Published,Z5amtrak:sample_elite,-0.19771628208931824,0.09392368340588242,all who answered
+diff_amtrak_w1,Published,Z5amtrak:sample_elite,-0.11752584761628435,0.11905708882871,panel
+diff_amtrak_w2,Published,Z5amtrak:sample_elite,-0.07390517595921757,0.10630337412750222,all who answered
+diff_amtrak_w2,Published,Z5amtrak:sample_elite,-0.05870811776471602,0.11424884979113854,panel
+diff_flat_w1,Published,Z5paul:sample_elite,-0.3837431807377884,0.09199646377981278,all who answered
+diff_flat_w1,Published,Z5paul:sample_elite,-0.32011859842699797,0.11961056973092633,panel
+diff_flat_w2,Published,Z5paul:sample_elite,-0.21706422677234027,0.1084931293115025,all who answered
+diff_flat_w2,Published,Z5paul:sample_elite,-0.18230968331835304,0.11757988310224161,panel
+diff_vets_w1,Published,Z5veterans:sample_elite,-0.49295794492783873,0.08296322232512718,all who answered
+diff_vets_w1,Published,Z5veterans:sample_elite,-0.4817509902690323,0.10485250458212234,panel
+diff_vets_w2,Published,Z5veterans:sample_elite,-0.313550398545621,0.09974806400395848,all who answered
+diff_vets_w2,Published,Z5veterans:sample_elite,-0.3292510675163286,0.10709935520155786,panel
+diff_wall_w1,Published,Z5wallstreet:sample_elite,-0.12700022747870401,0.08198117744952786,all who answered
+diff_wall_w1,Published,Z5wallstreet:sample_elite,-0.07351239799271235,0.10156164777569479,panel
+diff_wall_w2,Published,Z5wallstreet:sample_elite,-0.05639557772204392,0.09886349996093596,all who answered
+diff_wall_w2,Published,Z5wallstreet:sample_elite,-0.012424189703233064,0.10581466558495121,panel
+elite_amtrak_w1,Lin,D_amtrak,0.29799106500314526,0.06290757288110035,all who answered
+elite_amtrak_w1,Lin,D_amtrak,0.3717830250287466,0.07841131972220029,panel
+elite_amtrak_w1,Published,Z5amtrak,0.30324815455039067,0.07311304686753295,all who answered
+elite_amtrak_w1,Published,Z5amtrak,0.40068471063979005,0.09264710520728157,panel
+elite_amtrak_w2,Lin,D_amtrak,0.15364201120994167,0.07240860247374839,all who answered
+elite_amtrak_w2,Lin,D_amtrak,0.16843642440080966,0.07465140749701736,panel
+elite_amtrak_w2,Published,Z5amtrak,0.18212654786212087,0.08659876522697925,all who answered
+elite_amtrak_w2,Published,Z5amtrak,0.20442733107629862,0.08922621581455782,panel
+elite_flat_w1,Lin,D_paul,0.11405822215622703,0.05483258786265926,all who answered
+elite_flat_w1,Lin,D_paul,0.06356985010573077,0.0704686104587234,panel
+elite_flat_w1,Published,Z5paul,0.1042495009104481,0.06985394215620767,all who answered
+elite_flat_w1,Published,Z5paul,0.12830496284570225,0.09129105967156054,panel
+elite_flat_w2,Lin,D_paul,0.010644058606282444,0.06646378483763327,all who answered
+elite_flat_w2,Lin,D_paul,0.0021256363124097857,0.06811258490906691,panel
+elite_flat_w2,Published,Z5paul,0.06959786778691682,0.08710245524269385,all who answered
+elite_flat_w2,Published,Z5paul,0.06991449445176127,0.09007272582068092,panel
+elite_vets_w1,Lin,D_veterans,0.15987016131431075,0.06045347340952009,all who answered
+elite_vets_w1,Lin,D_veterans,0.15780361022589792,0.0755850197706889,panel
+elite_vets_w1,Published,Z5veterans,0.15257006308797386,0.06309350037115054,all who answered
+elite_vets_w1,Published,Z5veterans,0.16896839726763613,0.07999580390738545,panel
+elite_vets_w2,Lin,D_veterans,0.05636005333748931,0.07522259861662932,all who answered
+elite_vets_w2,Lin,D_veterans,0.04943141465557605,0.07739475609547947,panel
+elite_vets_w2,Published,Z5veterans,0.051442967469956954,0.079857275784589,all who answered
+elite_vets_w2,Published,Z5veterans,0.05764155339407196,0.08216268374521556,panel
+elite_wall_w1,Lin,D_wallstreet,0.5563011124689333,0.05808292576232764,all who answered
+elite_wall_w1,Lin,D_wallstreet,0.5103951748725579,0.06971993945367212,panel
+elite_wall_w1,Published,Z5wallstreet,0.5706423101802405,0.060189076007067244,all who answered
+elite_wall_w1,Published,Z5wallstreet,0.5480912933031841,0.07319442540607225,panel
+elite_wall_w2,Lin,D_wallstreet,0.2740593587476225,0.07498439009206441,all who answered
+elite_wall_w2,Lin,D_wallstreet,0.2535891561159054,0.07584594895582455,panel
+elite_wall_w2,Published,Z5wallstreet,0.29297470213797305,0.07660508248491807,all who answered
+elite_wall_w2,Published,Z5wallstreet,0.28216988141234955,0.07752245488866079,panel
+mturk_amtrak_w1,Lin,D_amtrak,0.5097626866471976,0.05411765274330343,all who answered
+mturk_amtrak_w1,Lin,D_amtrak,0.5180168908849158,0.0678817122424598,panel
+mturk_amtrak_w1,Published,Zamtrak,0.500964436639705,0.058958804959687174,all who answered
+mturk_amtrak_w1,Published,Zamtrak,0.5182105582560768,0.07477368719729151,panel
+mturk_amtrak_w2,Lin,D_amtrak,0.25604984779443385,0.05782973405345576,all who answered
+mturk_amtrak_w2,Lin,D_amtrak,0.25799731356221134,0.06619138896669086,panel
+mturk_amtrak_w2,Published,Zamtrak,0.2560317238213357,0.06165274699519836,all who answered
+mturk_amtrak_w2,Published,Zamtrak,0.26313544884102075,0.07135462206481277,panel
+mturk_amtrak_w3,Lin,D_amtrak,0.20574154035007042,0.06340680701100765,all who answered
+mturk_amtrak_w3,Lin,D_amtrak,0.20798960724457413,0.06760632362248646,panel
+mturk_amtrak_w3,Published,Zamtrak,0.2062224031326069,0.06858342267139197,all who answered
+mturk_amtrak_w3,Published,Zamtrak,0.20957418666114386,0.07315100929753598,panel
+mturk_climate_w1,Lin,D_climate,0.2611237645093294,0.05046784272813322,all who answered
+mturk_climate_w1,Lin,D_climate,0.24249575482351435,0.06280177970915682,panel
+mturk_climate_w1,Published,Zclimate,0.2757598453708588,0.05747088025642477,all who answered
+mturk_climate_w1,Published,Zclimate,0.24512435554941445,0.07361037122338952,panel
+mturk_climate_w2,Lin,D_climate,0.12499139425248398,0.05420318844638248,all who answered
+mturk_climate_w2,Lin,D_climate,0.10328324923605153,0.06353285238782144,panel
+mturk_climate_w2,Published,Zclimate,0.13617528056067624,0.06185199627125444,all who answered
+mturk_climate_w2,Published,Zclimate,0.10798224292678779,0.07303756336083558,panel
+mturk_climate_w3,Lin,D_climate,0.07344491443765207,0.05912616386051638,all who answered
+mturk_climate_w3,Lin,D_climate,0.07027876074817348,0.06189475718300312,panel
+mturk_climate_w3,Published,Zclimate,0.08029998276523687,0.06764722835624186,all who answered
+mturk_climate_w3,Published,Zclimate,0.07186135485163599,0.0711203432231582,panel
+mturk_flat_w1,Lin,D_paul,0.43494514420991837,0.05326214423280024,all who answered
+mturk_flat_w1,Lin,D_paul,0.39657386404606976,0.06907191583378232,panel
+mturk_flat_w1,Published,Zpaul,0.4879926816482319,0.05986464827615493,all who answered
+mturk_flat_w1,Published,Zpaul,0.44842356127269456,0.07728279766804379,panel
+mturk_flat_w2,Lin,D_paul,0.23404440373236926,0.05827370953539471,all who answered
+mturk_flat_w2,Lin,D_paul,0.2042559496599639,0.06836266850174627,panel
+mturk_flat_w2,Published,Zpaul,0.2866620945592605,0.06468323893016581,all who answered
+mturk_flat_w2,Published,Zpaul,0.25222417777011097,0.07557733108259854,panel
+mturk_flat_w3,Lin,D_paul,0.1261001047071903,0.06608910409451386,all who answered
+mturk_flat_w3,Lin,D_paul,0.13643876496962104,0.0692750618510966,panel
+mturk_flat_w3,Published,Zpaul,0.17483327562880785,0.0727551779537277,all who answered
+mturk_flat_w3,Published,Zpaul,0.18547398902750836,0.07630028752125934,panel
+mturk_vets_w1,Lin,D_veterans,0.6439114822724091,0.054384936988454896,all who answered
+mturk_vets_w1,Lin,D_veterans,0.6489029885710479,0.0690104692723995,panel
+mturk_vets_w1,Published,Zveterans,0.6455280080158208,0.053871202599202556,all who answered
+mturk_vets_w1,Published,Zveterans,0.6507193875366634,0.06778435715085793,panel
+mturk_vets_w2,Lin,D_veterans,0.36424005546110394,0.06001581007677147,all who answered
+mturk_vets_w2,Lin,D_veterans,0.3781957659077752,0.06910448996693748,panel
+mturk_vets_w2,Published,Zveterans,0.364993366015576,0.059770325219140864,all who answered
+mturk_vets_w2,Published,Zveterans,0.38689262091039484,0.06869909231112928,panel
+mturk_vets_w3,Lin,D_veterans,0.4105903979463574,0.06892156430262363,all who answered
+mturk_vets_w3,Lin,D_veterans,0.44080200201656006,0.07236649749272665,panel
+mturk_vets_w3,Published,Zveterans,0.41646391615569567,0.0678630067606384,all who answered
+mturk_vets_w3,Published,Zveterans,0.4434117916086426,0.07111210911494481,panel
+mturk_wall_w1,Lin,D_wallstreet,0.6932744207965303,0.054764269741082026,all who answered
+mturk_wall_w1,Lin,D_wallstreet,0.6187305280257713,0.06917692031970138,panel
+mturk_wall_w1,Published,Zwallstreet,0.6976425376589457,0.05566137426821708,all who answered
+mturk_wall_w1,Published,Zwallstreet,0.6216036912958992,0.0704084113468651,panel
+mturk_wall_w2,Lin,D_wallstreet,0.34621142723018866,0.061776883614323784,all who answered
+mturk_wall_w2,Lin,D_wallstreet,0.2923646885892121,0.0714022472647104,panel
+mturk_wall_w2,Published,Zwallstreet,0.34937027986001734,0.06249522351352039,all who answered
+mturk_wall_w2,Published,Zwallstreet,0.2945940711155858,0.07202091669015868,panel
+mturk_wall_w3,Lin,D_wallstreet,0.36712529242256237,0.06642603127457776,all who answered
+mturk_wall_w3,Lin,D_wallstreet,0.35556711587811773,0.06975027722043507,panel
+mturk_wall_w3,Published,Zwallstreet,0.35705541125054757,0.06728626642786953,all who answered
+mturk_wall_w3,Published,Zwallstreet,0.3488344306522905,0.07060124687876364,panel

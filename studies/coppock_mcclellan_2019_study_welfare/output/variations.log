@@ -1,0 +1,1475 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+# A tibble: 1 × 4
+  saved matched na_mismatch max_difference
+  <int>   <int>       <int>          <dbl>
+1 14400   14400           0              0
+# A tibble: 480 × 16
+    model                              family       rho effect slope     n share
+    <chr>                              <chr>      <dbl>  <dbl> <dbl> <dbl> <dbl>
+  1 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+  2 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+  3 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+  4 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+  5 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+  6 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+  7 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+  8 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+  9 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+ 10 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+ 11 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+ 12 Copula OLS, rho = 0                Copula OLS     0 NA        NA  1000 0.333
+ 13 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 14 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 15 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 16 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 17 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 18 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 19 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 20 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 21 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 22 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 23 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 24 Copula OLS, rho = 0                Copula OLS     0 NA        NA 14000 0.333
+ 25 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 26 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 27 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 28 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 29 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 30 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 31 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 32 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 33 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 34 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 35 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 36 Copula OLS, rho = 0                Copula OLS     0 NA        NA  2000 0.333
+ 37 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 38 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 39 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 40 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 41 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 42 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 43 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 44 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 45 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 46 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 47 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 48 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.333
+ 49 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 50 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 51 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 52 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 53 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 54 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 55 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 56 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 57 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 58 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 59 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 60 Copula OLS, rho = 0                Copula OLS     0 NA        NA   500 0.333
+ 61 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 62 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 63 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 64 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 65 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 66 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 67 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 68 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 69 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 70 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 71 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 72 Copula OLS, rho = 0                Copula OLS     0 NA        NA  7000 0.333
+ 73 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 74 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 75 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 76 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 77 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 78 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 79 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 80 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 81 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 82 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 83 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 84 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  1000 0.333
+ 85 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 86 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 87 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 88 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 89 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 90 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 91 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 92 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 93 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 94 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 95 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 96 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0 14000 0.333
+ 97 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+ 98 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+ 99 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+100 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+101 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+102 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+103 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+104 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+105 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+106 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+107 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+108 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  2000 0.333
+109 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+110 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+111 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+112 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+113 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+114 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+115 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+116 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+117 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+118 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+119 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+120 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.333
+121 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+122 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+123 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+124 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+125 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+126 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+127 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+128 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+129 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+130 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+131 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+132 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0   500 0.333
+133 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+134 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+135 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+136 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+137 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+138 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+139 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+140 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+141 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+142 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+143 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+144 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  7000 0.333
+145 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+146 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+147 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+148 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+149 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+150 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+151 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+152 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+153 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+154 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+155 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+156 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  1000 0.333
+157 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+158 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+159 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+160 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+161 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+162 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+163 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+164 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+165 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+166 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+167 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+168 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0 14000 0.333
+169 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+170 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+171 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+172 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+173 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+174 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+175 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+176 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+177 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+178 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+179 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+180 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  2000 0.333
+181 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+182 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+183 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+184 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+185 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+186 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+187 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+188 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+189 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+190 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+191 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+192 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.333
+193 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+194 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+195 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+196 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+197 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+198 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+199 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+200 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+201 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+202 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+203 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+204 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0   500 0.333
+205 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+206 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+207 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+208 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+209 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+210 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+211 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+212 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+213 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+214 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+215 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+216 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  7000 0.333
+217 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+218 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+219 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+220 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+221 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+222 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+223 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+224 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+225 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+226 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+227 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+228 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  1000 0.333
+229 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+230 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+231 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+232 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+233 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+234 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+235 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+236 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+237 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+238 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+239 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+240 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0 14000 0.333
+241 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+242 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+243 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+244 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+245 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+246 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+247 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+248 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+249 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+250 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+251 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+252 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  2000 0.333
+253 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+254 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+255 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+256 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+257 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+258 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+259 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+260 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+261 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+262 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+263 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+264 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.333
+265 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+266 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+267 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+268 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+269 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+270 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+271 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+272 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+273 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+274 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+275 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+276 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0   500 0.333
+277 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+278 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+279 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+280 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+281 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+282 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+283 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+284 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+285 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+286 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+287 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+288 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  7000 0.333
+289 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+290 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+291 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+292 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+293 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+294 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+295 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+296 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+297 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+298 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+299 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+300 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  1000 0.333
+301 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+302 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+303 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+304 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+305 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+306 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+307 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+308 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+309 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+310 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+311 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+312 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0 14000 0.333
+313 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+314 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+315 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+316 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+317 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+318 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+319 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+320 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+321 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+322 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+323 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+324 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  2000 0.333
+325 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+326 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+327 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+328 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+329 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+330 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+331 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+332 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+333 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+334 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+335 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+336 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.333
+337 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+338 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+339 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+340 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+341 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+342 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+343 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+344 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+345 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+346 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+347 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+348 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0   500 0.333
+349 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+350 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+351 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+352 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+353 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+354 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+355 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+356 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+357 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+358 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+359 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+360 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  7000 0.333
+361 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+362 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+363 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+364 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+365 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+366 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+367 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+368 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+369 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+370 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+371 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+372 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.2  
+373 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+374 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+375 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+376 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+377 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+378 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+379 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+380 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+381 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+382 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+383 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+384 Copula OLS, rho = 0                Copula OLS     0 NA        NA  3504 0.5  
+385 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+386 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+387 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+388 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+389 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+390 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+391 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+392 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+393 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+394 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+395 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+396 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.2  
+397 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+398 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+399 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+400 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+401 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+402 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+403 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+404 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+405 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+406 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+407 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+408 Ex ante, effect = 0, slope = 0     Ex ante        0  0         0  3504 0.5  
+409 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+410 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+411 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+412 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+413 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+414 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+415 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+416 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+417 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+418 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+419 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+420 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.2  
+421 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+422 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+423 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+424 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+425 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+426 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+427 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+428 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+429 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+430 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+431 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+432 Ex ante, effect = 0.613, slope = 0 Ex ante        0  0.613     0  3504 0.5  
+433 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+434 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+435 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+436 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+437 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+438 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+439 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+440 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+441 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+442 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+443 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+444 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.2  
+445 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+446 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+447 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+448 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+449 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+450 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+451 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+452 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+453 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+454 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+455 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+456 Ex ante, effect = 0.693, slope = 0 Ex ante        0  0.693     0  3504 0.5  
+457 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+458 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+459 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+460 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+461 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+462 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+463 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+464 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+465 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+466 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+467 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+468 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.2  
+469 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+470 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+471 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+472 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+473 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+474 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+475 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+476 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+477 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+478 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+479 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+480 Ex ante, effect = 0.808, slope = 0 Ex ante        0  0.808     0  3504 0.5  
+    estimator             inquiry               method mean_estimand       bias
+    <chr>                 <chr>                 <chr>          <dbl>      <dbl>
+  1 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.195      0.000416 
+  2 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.195      0.000480 
+  3 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0797     0.000416 
+  4 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0797     0.000480 
+  5 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0548     0.000416 
+  6 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0548     0.000480 
+  7 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0437    -0.000907 
+  8 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0437    -0.000876 
+  9 Lucid, DIM            lucid_assistance      DIM        0.613      0.000416 
+ 10 Lucid, Lin            lucid_assistance      Lin        0.613      0.000480 
+ 11 Lucid, DIM            lucid_caring          DIM        0.737     -0.000907 
+ 12 Lucid, Lin            lucid_caring          Lin        0.737     -0.000876 
+ 13 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.192     -0.000393 
+ 14 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.192     -0.000323 
+ 15 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0773    -0.000393 
+ 16 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0773    -0.000323 
+ 17 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0524    -0.000393 
+ 18 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0524    -0.000323 
+ 19 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0418    -0.000380 
+ 20 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0418    -0.000364 
+ 21 Lucid, DIM            lucid_assistance      DIM        0.616     -0.000393 
+ 22 Lucid, Lin            lucid_assistance      Lin        0.616     -0.000323 
+ 23 Lucid, DIM            lucid_caring          DIM        0.739     -0.000380 
+ 24 Lucid, Lin            lucid_caring          Lin        0.739     -0.000364 
+ 25 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.193     -0.00113  
+ 26 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.193     -0.00107  
+ 27 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0776    -0.00113  
+ 28 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0776    -0.00107  
+ 29 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0527    -0.00113  
+ 30 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0527    -0.00107  
+ 31 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0434    -0.00163  
+ 32 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0434    -0.00154  
+ 33 Lucid, DIM            lucid_assistance      DIM        0.616     -0.00113  
+ 34 Lucid, Lin            lucid_assistance      Lin        0.616     -0.00107  
+ 35 Lucid, DIM            lucid_caring          DIM        0.737     -0.00163  
+ 36 Lucid, Lin            lucid_caring          Lin        0.737     -0.00154  
+ 37 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.193     -0.000938 
+ 38 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.193     -0.000952 
+ 39 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0780    -0.000938 
+ 40 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0780    -0.000952 
+ 41 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0531    -0.000938 
+ 42 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0531    -0.000952 
+ 43 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0439    -0.000260 
+ 44 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0439    -0.000340 
+ 45 Lucid, DIM            lucid_assistance      DIM        0.615     -0.000938 
+ 46 Lucid, Lin            lucid_assistance      Lin        0.615     -0.000952 
+ 47 Lucid, DIM            lucid_caring          DIM        0.737     -0.000260 
+ 48 Lucid, Lin            lucid_caring          Lin        0.737     -0.000340 
+ 49 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.201     -0.000756 
+ 50 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.201     -0.00119  
+ 51 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0862    -0.000756 
+ 52 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0862    -0.00119  
+ 53 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0613    -0.000756 
+ 54 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0613    -0.00119  
+ 55 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0491    -0.000974 
+ 56 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0491    -0.00135  
+ 57 Lucid, DIM            lucid_assistance      DIM        0.607     -0.000756 
+ 58 Lucid, Lin            lucid_assistance      Lin        0.607     -0.00119  
+ 59 Lucid, DIM            lucid_caring          DIM        0.731     -0.000974 
+ 60 Lucid, Lin            lucid_caring          Lin        0.731     -0.00135  
+ 61 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.193     -0.00132  
+ 62 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.193     -0.00132  
+ 63 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0777    -0.00132  
+ 64 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0777    -0.00132  
+ 65 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0528    -0.00132  
+ 66 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0528    -0.00132  
+ 67 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0427    -0.0000802
+ 68 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0427    -0.000109 
+ 69 Lucid, DIM            lucid_assistance      DIM        0.615     -0.00132  
+ 70 Lucid, Lin            lucid_assistance      Lin        0.615     -0.00132  
+ 71 Lucid, DIM            lucid_caring          DIM        0.738     -0.0000802
+ 72 Lucid, Lin            lucid_caring          Lin        0.738     -0.000109 
+ 73 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.808     -0.00129  
+ 74 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.808     -0.00121  
+ 75 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.693     -0.00129  
+ 76 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.693     -0.00121  
+ 77 MTurk assistance, DIM diff_assistance_mturk DIM       -0.668     -0.00129  
+ 78 MTurk assistance, Lin diff_assistance_mturk Lin       -0.668     -0.00121  
+ 79 MTurk caring, DIM     diff_caring_mturk     DIM       -0.781      0.00225  
+ 80 MTurk caring, Lin     diff_caring_mturk     Lin       -0.781      0.00221  
+ 81 Lucid, DIM            lucid_assistance      DIM        0         -0.00129  
+ 82 Lucid, Lin            lucid_assistance      Lin        0         -0.00121  
+ 83 Lucid, DIM            lucid_caring          DIM        0          0.00225  
+ 84 Lucid, Lin            lucid_caring          Lin        0          0.00221  
+ 85 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.808      0.0000553
+ 86 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.808      0.0000682
+ 87 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.693      0.0000553
+ 88 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.693      0.0000682
+ 89 MTurk assistance, DIM diff_assistance_mturk DIM       -0.668      0.0000553
+ 90 MTurk assistance, Lin diff_assistance_mturk Lin       -0.668      0.0000682
+ 91 MTurk caring, DIM     diff_caring_mturk     DIM       -0.781     -0.000196 
+ 92 MTurk caring, Lin     diff_caring_mturk     Lin       -0.781     -0.000147 
+ 93 Lucid, DIM            lucid_assistance      DIM        0          0.0000553
+ 94 Lucid, Lin            lucid_assistance      Lin        0          0.0000682
+ 95 Lucid, DIM            lucid_caring          DIM        0         -0.000196 
+ 96 Lucid, Lin            lucid_caring          Lin        0         -0.000147 
+ 97 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.808     -0.000839 
+ 98 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.808     -0.000870 
+ 99 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.693     -0.000839 
+100 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.693     -0.000870 
+101 MTurk assistance, DIM diff_assistance_mturk DIM       -0.668     -0.000839 
+102 MTurk assistance, Lin diff_assistance_mturk Lin       -0.668     -0.000870 
+103 MTurk caring, DIM     diff_caring_mturk     DIM       -0.781     -0.00211  
+104 MTurk caring, Lin     diff_caring_mturk     Lin       -0.781     -0.00215  
+105 Lucid, DIM            lucid_assistance      DIM        0         -0.000839 
+106 Lucid, Lin            lucid_assistance      Lin        0         -0.000870 
+107 Lucid, DIM            lucid_caring          DIM        0         -0.00211  
+108 Lucid, Lin            lucid_caring          Lin        0         -0.00215  
+109 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.808     -0.000890 
+110 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.808     -0.000927 
+111 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.693     -0.000890 
+112 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.693     -0.000927 
+113 MTurk assistance, DIM diff_assistance_mturk DIM       -0.668     -0.000890 
+114 MTurk assistance, Lin diff_assistance_mturk Lin       -0.668     -0.000927 
+115 MTurk caring, DIM     diff_caring_mturk     DIM       -0.781     -0.000787 
+116 MTurk caring, Lin     diff_caring_mturk     Lin       -0.781     -0.000840 
+117 Lucid, DIM            lucid_assistance      DIM        0         -0.000890 
+118 Lucid, Lin            lucid_assistance      Lin        0         -0.000927 
+119 Lucid, DIM            lucid_caring          DIM        0         -0.000787 
+120 Lucid, Lin            lucid_caring          Lin        0         -0.000840 
+121 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.808      0.00406  
+122 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.808      0.00396  
+123 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.693      0.00406  
+124 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.693      0.00396  
+125 MTurk assistance, DIM diff_assistance_mturk DIM       -0.668      0.00406  
+126 MTurk assistance, Lin diff_assistance_mturk Lin       -0.668      0.00396  
+127 MTurk caring, DIM     diff_caring_mturk     DIM       -0.781      0.00965  
+128 MTurk caring, Lin     diff_caring_mturk     Lin       -0.781      0.00995  
+129 Lucid, DIM            lucid_assistance      DIM        0          0.00406  
+130 Lucid, Lin            lucid_assistance      Lin        0          0.00396  
+131 Lucid, DIM            lucid_caring          DIM        0          0.00965  
+132 Lucid, Lin            lucid_caring          Lin        0          0.00995  
+133 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.808      0.00186  
+134 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.808      0.00181  
+135 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.693      0.00186  
+136 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.693      0.00181  
+137 MTurk assistance, DIM diff_assistance_mturk DIM       -0.668      0.00186  
+138 MTurk assistance, Lin diff_assistance_mturk Lin       -0.668      0.00181  
+139 MTurk caring, DIM     diff_caring_mturk     DIM       -0.781      0.00103  
+140 MTurk caring, Lin     diff_caring_mturk     Lin       -0.781      0.00106  
+141 Lucid, DIM            lucid_assistance      DIM        0          0.00186  
+142 Lucid, Lin            lucid_assistance      Lin        0          0.00181  
+143 Lucid, DIM            lucid_caring          DIM        0          0.00103  
+144 Lucid, Lin            lucid_caring          Lin        0          0.00106  
+145 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.194     -0.00535  
+146 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.194     -0.00542  
+147 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0791    -0.00535  
+148 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0791    -0.00542  
+149 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0542    -0.00535  
+150 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0542    -0.00542  
+151 MTurk caring, DIM     diff_caring_mturk     DIM       -0.168     -0.00210  
+152 MTurk caring, Lin     diff_caring_mturk     Lin       -0.168     -0.00199  
+153 Lucid, DIM            lucid_assistance      DIM        0.614     -0.00535  
+154 Lucid, Lin            lucid_assistance      Lin        0.614     -0.00542  
+155 Lucid, DIM            lucid_caring          DIM        0.613     -0.00210  
+156 Lucid, Lin            lucid_caring          Lin        0.613     -0.00199  
+157 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.195      0.000583 
+158 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.195      0.000596 
+159 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0802     0.000583 
+160 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0802     0.000596 
+161 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0553     0.000583 
+162 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0553     0.000596 
+163 MTurk caring, DIM     diff_caring_mturk     DIM       -0.167      0.000530 
+164 MTurk caring, Lin     diff_caring_mturk     Lin       -0.167      0.000539 
+165 Lucid, DIM            lucid_assistance      DIM        0.613      0.000583 
+166 Lucid, Lin            lucid_assistance      Lin        0.613      0.000596 
+167 Lucid, DIM            lucid_caring          DIM        0.613      0.000530 
+168 Lucid, Lin            lucid_caring          Lin        0.613      0.000539 
+169 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.195      0.000567 
+170 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.195      0.000532 
+171 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0802     0.000567 
+172 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0802     0.000532 
+173 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0553     0.000567 
+174 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0553     0.000532 
+175 MTurk caring, DIM     diff_caring_mturk     DIM       -0.167     -0.000812 
+176 MTurk caring, Lin     diff_caring_mturk     Lin       -0.167     -0.000749 
+177 Lucid, DIM            lucid_assistance      DIM        0.613      0.000567 
+178 Lucid, Lin            lucid_assistance      Lin        0.613      0.000532 
+179 Lucid, DIM            lucid_caring          DIM        0.613     -0.000812 
+180 Lucid, Lin            lucid_caring          Lin        0.613     -0.000749 
+181 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.195      0.000511 
+182 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.195      0.000466 
+183 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0803     0.000511 
+184 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0803     0.000466 
+185 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0554     0.000511 
+186 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0554     0.000466 
+187 MTurk caring, DIM     diff_caring_mturk     DIM       -0.167     -0.000318 
+188 MTurk caring, Lin     diff_caring_mturk     Lin       -0.167     -0.000365 
+189 Lucid, DIM            lucid_assistance      DIM        0.613      0.000511 
+190 Lucid, Lin            lucid_assistance      Lin        0.613      0.000466 
+191 Lucid, DIM            lucid_caring          DIM        0.613     -0.000318 
+192 Lucid, Lin            lucid_caring          Lin        0.613     -0.000365 
+193 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.196      0.00212  
+194 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.196      0.00205  
+195 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0806     0.00212  
+196 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0806     0.00205  
+197 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0557     0.00212  
+198 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0557     0.00205  
+199 MTurk caring, DIM     diff_caring_mturk     DIM       -0.169     -0.00141  
+200 MTurk caring, Lin     diff_caring_mturk     Lin       -0.169     -0.00140  
+201 Lucid, DIM            lucid_assistance      DIM        0.613      0.00212  
+202 Lucid, Lin            lucid_assistance      Lin        0.613      0.00205  
+203 Lucid, DIM            lucid_caring          DIM        0.611     -0.00141  
+204 Lucid, Lin            lucid_caring          Lin        0.611     -0.00140  
+205 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.196     -0.0000956
+206 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.196     -0.000109 
+207 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0808    -0.0000956
+208 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0808    -0.000109 
+209 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0559    -0.0000956
+210 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0559    -0.000109 
+211 MTurk caring, DIM     diff_caring_mturk     DIM       -0.168      0.00161  
+212 MTurk caring, Lin     diff_caring_mturk     Lin       -0.168      0.00159  
+213 Lucid, DIM            lucid_assistance      DIM        0.612     -0.0000956
+214 Lucid, Lin            lucid_assistance      Lin        0.612     -0.000109 
+215 Lucid, DIM            lucid_caring          DIM        0.613      0.00161  
+216 Lucid, Lin            lucid_caring          Lin        0.613      0.00159  
+217 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.117      0.00500  
+218 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.117      0.00500  
+219 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.00224    0.00500  
+220 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.00224    0.00500  
+221 MTurk assistance, DIM diff_assistance_mturk DIM        0.0227     0.00500  
+222 MTurk assistance, Lin diff_assistance_mturk Lin        0.0227     0.00500  
+223 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0884     0.00454  
+224 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0884     0.00447  
+225 Lucid, DIM            lucid_assistance      DIM        0.691      0.00500  
+226 Lucid, Lin            lucid_assistance      Lin        0.691      0.00500  
+227 Lucid, DIM            lucid_caring          DIM        0.692      0.00454  
+228 Lucid, Lin            lucid_caring          Lin        0.692      0.00447  
+229 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.116     -0.000154 
+230 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.116     -0.000157 
+231 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.000527  -0.000154 
+232 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.000527  -0.000157 
+233 MTurk assistance, DIM diff_assistance_mturk DIM        0.0244    -0.000154 
+234 MTurk assistance, Lin diff_assistance_mturk Lin        0.0244    -0.000157 
+235 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0882    -0.000240 
+236 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0882    -0.000232 
+237 Lucid, DIM            lucid_assistance      DIM        0.693     -0.000154 
+238 Lucid, Lin            lucid_assistance      Lin        0.693     -0.000157 
+239 Lucid, DIM            lucid_caring          DIM        0.692     -0.000240 
+240 Lucid, Lin            lucid_caring          Lin        0.692     -0.000232 
+241 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.115      0.00273  
+242 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.115      0.00258  
+243 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.000362   0.00273  
+244 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.000362   0.00258  
+245 MTurk assistance, DIM diff_assistance_mturk DIM        0.0245     0.00273  
+246 MTurk assistance, Lin diff_assistance_mturk Lin        0.0245     0.00258  
+247 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0878    -0.000945 
+248 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0878    -0.00110  
+249 Lucid, DIM            lucid_assistance      DIM        0.693      0.00273  
+250 Lucid, Lin            lucid_assistance      Lin        0.693      0.00258  
+251 Lucid, DIM            lucid_caring          DIM        0.693     -0.000945 
+252 Lucid, Lin            lucid_caring          Lin        0.693     -0.00110  
+253 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.116     -0.00111  
+254 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.116     -0.00112  
+255 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.000529  -0.00111  
+256 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.000529  -0.00112  
+257 MTurk assistance, DIM diff_assistance_mturk DIM        0.0244    -0.00111  
+258 MTurk assistance, Lin diff_assistance_mturk Lin        0.0244    -0.00112  
+259 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0877    -0.00144  
+260 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0877    -0.00140  
+261 Lucid, DIM            lucid_assistance      DIM        0.693     -0.00111  
+262 Lucid, Lin            lucid_assistance      Lin        0.693     -0.00112  
+263 Lucid, DIM            lucid_caring          DIM        0.693     -0.00144  
+264 Lucid, Lin            lucid_caring          Lin        0.693     -0.00140  
+265 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.114     -0.000360 
+266 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.114     -0.000398 
+267 GSS 1984, DIM         diff_assistance_gss84 DIM        0.00146   -0.000360 
+268 GSS 1984, Lin         diff_assistance_gss84 Lin        0.00146   -0.000398 
+269 MTurk assistance, DIM diff_assistance_mturk DIM        0.0264    -0.000360 
+270 MTurk assistance, Lin diff_assistance_mturk Lin        0.0264    -0.000398 
+271 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0869     0.000481 
+272 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0869     0.000535 
+273 Lucid, DIM            lucid_assistance      DIM        0.695     -0.000360 
+274 Lucid, Lin            lucid_assistance      Lin        0.695     -0.000398 
+275 Lucid, DIM            lucid_caring          DIM        0.694      0.000481 
+276 Lucid, Lin            lucid_caring          Lin        0.694      0.000535 
+277 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.116     -0.00122  
+278 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.116     -0.00118  
+279 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.000949  -0.00122  
+280 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.000949  -0.00118  
+281 MTurk assistance, DIM diff_assistance_mturk DIM        0.0240    -0.00122  
+282 MTurk assistance, Lin diff_assistance_mturk Lin        0.0240    -0.00118  
+283 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0877    -0.000761 
+284 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0877    -0.000750 
+285 Lucid, DIM            lucid_assistance      DIM        0.692     -0.00122  
+286 Lucid, Lin            lucid_assistance      Lin        0.692     -0.00118  
+287 Lucid, DIM            lucid_caring          DIM        0.693     -0.000761 
+288 Lucid, Lin            lucid_caring          Lin        0.693     -0.000750 
+289 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.0000867 -0.00459  
+290 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.0000867 -0.00461  
+291 GSS 1984, DIM         diff_assistance_gss84 DIM        0.115     -0.00459  
+292 GSS 1984, Lin         diff_assistance_gss84 Lin        0.115     -0.00461  
+293 MTurk assistance, DIM diff_assistance_mturk DIM        0.140     -0.00459  
+294 MTurk assistance, Lin diff_assistance_mturk Lin        0.140     -0.00461  
+295 MTurk caring, DIM     diff_caring_mturk     DIM        0.0273    -0.00314  
+296 MTurk caring, Lin     diff_caring_mturk     Lin        0.0273    -0.00316  
+297 Lucid, DIM            lucid_assistance      DIM        0.808     -0.00459  
+298 Lucid, Lin            lucid_assistance      Lin        0.808     -0.00461  
+299 Lucid, DIM            lucid_caring          DIM        0.808     -0.00314  
+300 Lucid, Lin            lucid_caring          Lin        0.808     -0.00316  
+301 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.000254  -0.000845 
+302 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.000254  -0.000816 
+303 GSS 1984, DIM         diff_assistance_gss84 DIM        0.115     -0.000845 
+304 GSS 1984, Lin         diff_assistance_gss84 Lin        0.115     -0.000816 
+305 MTurk assistance, DIM diff_assistance_mturk DIM        0.140     -0.000845 
+306 MTurk assistance, Lin diff_assistance_mturk Lin        0.140     -0.000816 
+307 MTurk caring, DIM     diff_caring_mturk     DIM        0.0274    -0.00114  
+308 MTurk caring, Lin     diff_caring_mturk     Lin        0.0274    -0.00112  
+309 Lucid, DIM            lucid_assistance      DIM        0.808     -0.000845 
+310 Lucid, Lin            lucid_assistance      Lin        0.808     -0.000816 
+311 Lucid, DIM            lucid_caring          DIM        0.808     -0.00114  
+312 Lucid, Lin            lucid_caring          Lin        0.808     -0.00112  
+313 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.000108   0.00180  
+314 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.000108   0.00180  
+315 GSS 1984, DIM         diff_assistance_gss84 DIM        0.115      0.00180  
+316 GSS 1984, Lin         diff_assistance_gss84 Lin        0.115      0.00180  
+317 MTurk assistance, DIM diff_assistance_mturk DIM        0.140      0.00180  
+318 MTurk assistance, Lin diff_assistance_mturk Lin        0.140      0.00180  
+319 MTurk caring, DIM     diff_caring_mturk     DIM        0.0284     0.00114  
+320 MTurk caring, Lin     diff_caring_mturk     Lin        0.0284     0.00110  
+321 Lucid, DIM            lucid_assistance      DIM        0.808      0.00180  
+322 Lucid, Lin            lucid_assistance      Lin        0.808      0.00180  
+323 Lucid, DIM            lucid_caring          DIM        0.809      0.00114  
+324 Lucid, Lin            lucid_caring          Lin        0.809      0.00110  
+325 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.000397   0.00131  
+326 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.000397   0.00130  
+327 GSS 1984, DIM         diff_assistance_gss84 DIM        0.115      0.00131  
+328 GSS 1984, Lin         diff_assistance_gss84 Lin        0.115      0.00130  
+329 MTurk assistance, DIM diff_assistance_mturk DIM        0.140      0.00131  
+330 MTurk assistance, Lin diff_assistance_mturk Lin        0.140      0.00130  
+331 MTurk caring, DIM     diff_caring_mturk     DIM        0.0273     0.00137  
+332 MTurk caring, Lin     diff_caring_mturk     Lin        0.0273     0.00130  
+333 Lucid, DIM            lucid_assistance      DIM        0.808      0.00131  
+334 Lucid, Lin            lucid_assistance      Lin        0.808      0.00130  
+335 Lucid, DIM            lucid_caring          DIM        0.808      0.00137  
+336 Lucid, Lin            lucid_caring          Lin        0.808      0.00130  
+337 GSS 2014, DIM         diff_assistance_gss14 DIM        0.000930  -0.00213  
+338 GSS 2014, Lin         diff_assistance_gss14 Lin        0.000930  -0.00209  
+339 GSS 1984, DIM         diff_assistance_gss84 DIM        0.116     -0.00213  
+340 GSS 1984, Lin         diff_assistance_gss84 Lin        0.116     -0.00209  
+341 MTurk assistance, DIM diff_assistance_mturk DIM        0.141     -0.00213  
+342 MTurk assistance, Lin diff_assistance_mturk Lin        0.141     -0.00209  
+343 MTurk caring, DIM     diff_caring_mturk     DIM        0.0288     0.000189 
+344 MTurk caring, Lin     diff_caring_mturk     Lin        0.0288    -0.0000589
+345 Lucid, DIM            lucid_assistance      DIM        0.809     -0.00213  
+346 Lucid, Lin            lucid_assistance      Lin        0.809     -0.00209  
+347 Lucid, DIM            lucid_caring          DIM        0.809      0.000189 
+348 Lucid, Lin            lucid_caring          Lin        0.809     -0.0000589
+349 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.000193  -0.000509 
+350 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.000193  -0.000439 
+351 GSS 1984, DIM         diff_assistance_gss84 DIM        0.115     -0.000509 
+352 GSS 1984, Lin         diff_assistance_gss84 Lin        0.115     -0.000439 
+353 MTurk assistance, DIM diff_assistance_mturk DIM        0.140     -0.000509 
+354 MTurk assistance, Lin diff_assistance_mturk Lin        0.140     -0.000439 
+355 MTurk caring, DIM     diff_caring_mturk     DIM        0.0275    -0.000412 
+356 MTurk caring, Lin     diff_caring_mturk     Lin        0.0275    -0.000395 
+357 Lucid, DIM            lucid_assistance      DIM        0.808     -0.000509 
+358 Lucid, Lin            lucid_assistance      Lin        0.808     -0.000439 
+359 Lucid, DIM            lucid_caring          DIM        0.808     -0.000412 
+360 Lucid, Lin            lucid_caring          Lin        0.808     -0.000395 
+361 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.195      0.00204  
+362 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.195      0.00210  
+363 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0802     0.00204  
+364 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0802     0.00210  
+365 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0553     0.00204  
+366 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0553     0.00210  
+367 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0428     0.00172  
+368 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0428     0.00175  
+369 Lucid, DIM            lucid_assistance      DIM        0.613      0.00204  
+370 Lucid, Lin            lucid_assistance      Lin        0.613      0.00210  
+371 Lucid, DIM            lucid_caring          DIM        0.738      0.00172  
+372 Lucid, Lin            lucid_caring          Lin        0.738      0.00175  
+373 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.193      0.000401 
+374 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.193      0.000388 
+375 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0775     0.000401 
+376 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0775     0.000388 
+377 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0526     0.000401 
+378 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0526     0.000388 
+379 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0416    -0.00402  
+380 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0416    -0.00398  
+381 Lucid, DIM            lucid_assistance      DIM        0.616      0.000401 
+382 Lucid, Lin            lucid_assistance      Lin        0.616      0.000388 
+383 Lucid, DIM            lucid_caring          DIM        0.739     -0.00402  
+384 Lucid, Lin            lucid_caring          Lin        0.739     -0.00398  
+385 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.808      0.000399 
+386 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.808      0.000223 
+387 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.693      0.000399 
+388 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.693      0.000223 
+389 MTurk assistance, DIM diff_assistance_mturk DIM       -0.668      0.000399 
+390 MTurk assistance, Lin diff_assistance_mturk Lin       -0.668      0.000223 
+391 MTurk caring, DIM     diff_caring_mturk     DIM       -0.781      0.000792 
+392 MTurk caring, Lin     diff_caring_mturk     Lin       -0.781      0.000731 
+393 Lucid, DIM            lucid_assistance      DIM        0          0.000399 
+394 Lucid, Lin            lucid_assistance      Lin        0          0.000223 
+395 Lucid, DIM            lucid_caring          DIM        0          0.000792 
+396 Lucid, Lin            lucid_caring          Lin        0          0.000731 
+397 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.808      0.00164  
+398 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.808      0.00172  
+399 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.693      0.00164  
+400 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.693      0.00172  
+401 MTurk assistance, DIM diff_assistance_mturk DIM       -0.668      0.00164  
+402 MTurk assistance, Lin diff_assistance_mturk Lin       -0.668      0.00172  
+403 MTurk caring, DIM     diff_caring_mturk     DIM       -0.781      0.00165  
+404 MTurk caring, Lin     diff_caring_mturk     Lin       -0.781      0.00176  
+405 Lucid, DIM            lucid_assistance      DIM        0          0.00164  
+406 Lucid, Lin            lucid_assistance      Lin        0          0.00172  
+407 Lucid, DIM            lucid_caring          DIM        0          0.00165  
+408 Lucid, Lin            lucid_caring          Lin        0          0.00176  
+409 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.195      0.0000188
+410 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.195      0.0000798
+411 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0797     0.0000188
+412 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0797     0.0000798
+413 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0548     0.0000188
+414 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0548     0.0000798
+415 MTurk caring, DIM     diff_caring_mturk     DIM       -0.167      0.000483 
+416 MTurk caring, Lin     diff_caring_mturk     Lin       -0.167      0.000502 
+417 Lucid, DIM            lucid_assistance      DIM        0.613      0.0000188
+418 Lucid, Lin            lucid_assistance      Lin        0.613      0.0000798
+419 Lucid, DIM            lucid_caring          DIM        0.613      0.000483 
+420 Lucid, Lin            lucid_caring          Lin        0.613      0.000502 
+421 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.196      0.000156 
+422 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.196      0.000167 
+423 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.0806     0.000156 
+424 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.0806     0.000167 
+425 MTurk assistance, DIM diff_assistance_mturk DIM       -0.0557     0.000156 
+426 MTurk assistance, Lin diff_assistance_mturk Lin       -0.0557     0.000167 
+427 MTurk caring, DIM     diff_caring_mturk     DIM       -0.167     -0.00379  
+428 MTurk caring, Lin     diff_caring_mturk     Lin       -0.167     -0.00381  
+429 Lucid, DIM            lucid_assistance      DIM        0.612      0.000156 
+430 Lucid, Lin            lucid_assistance      Lin        0.612      0.000167 
+431 Lucid, DIM            lucid_caring          DIM        0.613     -0.00379  
+432 Lucid, Lin            lucid_caring          Lin        0.613     -0.00381  
+433 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.115     -0.00239  
+434 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.115     -0.00236  
+435 GSS 1984, DIM         diff_assistance_gss84 DIM        0.000130  -0.00239  
+436 GSS 1984, Lin         diff_assistance_gss84 Lin        0.000130  -0.00236  
+437 MTurk assistance, DIM diff_assistance_mturk DIM        0.0250    -0.00239  
+438 MTurk assistance, Lin diff_assistance_mturk Lin        0.0250    -0.00236  
+439 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0870    -0.00295  
+440 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0870    -0.00293  
+441 Lucid, DIM            lucid_assistance      DIM        0.693     -0.00239  
+442 Lucid, Lin            lucid_assistance      Lin        0.693     -0.00236  
+443 Lucid, DIM            lucid_caring          DIM        0.694     -0.00295  
+444 Lucid, Lin            lucid_caring          Lin        0.694     -0.00293  
+445 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.115     -0.000211 
+446 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.115     -0.000333 
+447 GSS 1984, DIM         diff_assistance_gss84 DIM       -0.000357  -0.000211 
+448 GSS 1984, Lin         diff_assistance_gss84 Lin       -0.000357  -0.000333 
+449 MTurk assistance, DIM diff_assistance_mturk DIM        0.0246    -0.000211 
+450 MTurk assistance, Lin diff_assistance_mturk Lin        0.0246    -0.000333 
+451 MTurk caring, DIM     diff_caring_mturk     DIM       -0.0875    -0.000493 
+452 MTurk caring, Lin     diff_caring_mturk     Lin       -0.0875    -0.000531 
+453 Lucid, DIM            lucid_assistance      DIM        0.693     -0.000211 
+454 Lucid, Lin            lucid_assistance      Lin        0.693     -0.000333 
+455 Lucid, DIM            lucid_caring          DIM        0.693     -0.000493 
+456 Lucid, Lin            lucid_caring          Lin        0.693     -0.000531 
+457 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.000594   0.00123  
+458 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.000594   0.00122  
+459 GSS 1984, DIM         diff_assistance_gss84 DIM        0.115      0.00123  
+460 GSS 1984, Lin         diff_assistance_gss84 Lin        0.115      0.00122  
+461 MTurk assistance, DIM diff_assistance_mturk DIM        0.139      0.00123  
+462 MTurk assistance, Lin diff_assistance_mturk Lin        0.139      0.00122  
+463 MTurk caring, DIM     diff_caring_mturk     DIM        0.0270     0.000192 
+464 MTurk caring, Lin     diff_caring_mturk     Lin        0.0270     0.000188 
+465 Lucid, DIM            lucid_assistance      DIM        0.808      0.00123  
+466 Lucid, Lin            lucid_assistance      Lin        0.808      0.00122  
+467 Lucid, DIM            lucid_caring          DIM        0.808      0.000192 
+468 Lucid, Lin            lucid_caring          Lin        0.808      0.000188 
+469 GSS 2014, DIM         diff_assistance_gss14 DIM       -0.000681   0.0000132
+470 GSS 2014, Lin         diff_assistance_gss14 Lin       -0.000681   0.0000693
+471 GSS 1984, DIM         diff_assistance_gss84 DIM        0.114      0.0000132
+472 GSS 1984, Lin         diff_assistance_gss84 Lin        0.114      0.0000693
+473 MTurk assistance, DIM diff_assistance_mturk DIM        0.139      0.0000132
+474 MTurk assistance, Lin diff_assistance_mturk Lin        0.139      0.0000693
+475 MTurk caring, DIM     diff_caring_mturk     DIM        0.0271    -0.0000826
+476 MTurk caring, Lin     diff_caring_mturk     Lin        0.0271    -0.0000856
+477 Lucid, DIM            lucid_assistance      DIM        0.808      0.0000132
+478 Lucid, Lin            lucid_assistance      Lin        0.808      0.0000693
+479 Lucid, DIM            lucid_caring          DIM        0.808     -0.0000826
+480 Lucid, Lin            lucid_caring          Lin        0.808     -0.0000856
+    sd_estimate   rmse power coverage
+          <dbl>  <dbl> <dbl>    <dbl>
+  1      0.0609 0.0518 0.9      0.978
+  2      0.0611 0.0519 0.9      0.976
+  3      0.0609 0.0518 0.228    0.978
+  4      0.0611 0.0519 0.228    0.976
+  5      0.0609 0.0518 0.128    0.978
+  6      0.0611 0.0519 0.138    0.976
+  7      0.0589 0.0496 0.114    0.99 
+  8      0.0588 0.0497 0.116    0.992
+  9      0.0609 0.0518 1        0.978
+ 10      0.0611 0.0519 1        0.976
+ 11      0.0589 0.0496 1        0.99 
+ 12      0.0588 0.0497 1        0.992
+ 13      0.0164 0.0135 1        0.976
+ 14      0.0163 0.0134 1        0.978
+ 15      0.0164 0.0135 0.992    0.976
+ 16      0.0163 0.0134 0.992    0.978
+ 17      0.0164 0.0135 0.902    0.976
+ 18      0.0163 0.0134 0.904    0.978
+ 19      0.0164 0.0133 0.734    0.988
+ 20      0.0164 0.0132 0.734    0.988
+ 21      0.0164 0.0135 1        0.976
+ 22      0.0163 0.0134 1        0.978
+ 23      0.0164 0.0133 1        0.988
+ 24      0.0164 0.0132 1        0.988
+ 25      0.0467 0.0366 0.986    0.986
+ 26      0.0467 0.0366 0.986    0.986
+ 27      0.0467 0.0366 0.428    0.986
+ 28      0.0467 0.0366 0.434    0.986
+ 29      0.0467 0.0366 0.238    0.986
+ 30      0.0467 0.0366 0.236    0.986
+ 31      0.0457 0.0351 0.208    0.986
+ 32      0.0457 0.0351 0.214    0.986
+ 33      0.0467 0.0366 1        0.986
+ 34      0.0467 0.0366 1        0.986
+ 35      0.0457 0.0351 1        0.986
+ 36      0.0457 0.0351 1        0.986
+ 37      0.0326 0.0278 1        0.976
+ 38      0.0327 0.0279 1        0.976
+ 39      0.0326 0.0278 0.684    0.976
+ 40      0.0327 0.0279 0.674    0.976
+ 41      0.0326 0.0278 0.34     0.976
+ 42      0.0327 0.0279 0.348    0.976
+ 43      0.0315 0.0251 0.25     0.99 
+ 44      0.0315 0.0252 0.25     0.99 
+ 45      0.0326 0.0278 1        0.976
+ 46      0.0327 0.0279 1        0.976
+ 47      0.0315 0.0251 1        0.99 
+ 48      0.0315 0.0252 1        0.99 
+ 49      0.0888 0.0719 0.64     0.986
+ 50      0.0890 0.0724 0.656    0.984
+ 51      0.0888 0.0719 0.15     0.986
+ 52      0.0890 0.0724 0.146    0.984
+ 53      0.0888 0.0719 0.094    0.986
+ 54      0.0890 0.0724 0.098    0.984
+ 55      0.0892 0.0712 0.102    0.982
+ 56      0.0891 0.0715 0.102    0.982
+ 57      0.0888 0.0719 1        0.986
+ 58      0.0890 0.0724 1        0.984
+ 59      0.0892 0.0712 1        0.982
+ 60      0.0891 0.0715 1        0.982
+ 61      0.0236 0.0187 1        0.986
+ 62      0.0236 0.0187 1        0.986
+ 63      0.0236 0.0187 0.916    0.986
+ 64      0.0236 0.0187 0.916    0.986
+ 65      0.0236 0.0187 0.63     0.986
+ 66      0.0236 0.0187 0.63     0.986
+ 67      0.0247 0.0199 0.472    0.978
+ 68      0.0247 0.0199 0.476    0.978
+ 69      0.0236 0.0187 1        0.986
+ 70      0.0236 0.0187 1        0.986
+ 71      0.0247 0.0199 1        0.978
+ 72      0.0247 0.0199 1        0.978
+ 73      0.0677 0.0677 1        0.936
+ 74      0.0677 0.0676 1        0.94 
+ 75      0.0677 0.0677 1        0.936
+ 76      0.0677 0.0676 1        0.94 
+ 77      0.0677 0.0677 1        0.936
+ 78      0.0677 0.0676 1        0.94 
+ 79      0.0618 0.0618 1        0.962
+ 80      0.0619 0.0618 1        0.962
+ 81      0.0677 0.0677 0.064    0.936
+ 82      0.0677 0.0676 0.06     0.94 
+ 83      0.0618 0.0618 0.038    0.962
+ 84      0.0619 0.0618 0.038    0.962
+ 85      0.0172 0.0172 1        0.96 
+ 86      0.0172 0.0171 1        0.962
+ 87      0.0172 0.0172 1        0.96 
+ 88      0.0172 0.0171 1        0.962
+ 89      0.0172 0.0172 1        0.96 
+ 90      0.0172 0.0171 1        0.962
+ 91      0.0174 0.0173 1        0.958
+ 92      0.0173 0.0173 1        0.956
+ 93      0.0172 0.0172 0.04     0.96 
+ 94      0.0172 0.0171 0.038    0.962
+ 95      0.0174 0.0173 0.042    0.958
+ 96      0.0173 0.0173 0.044    0.956
+ 97      0.0433 0.0433 1        0.968
+ 98      0.0434 0.0433 1        0.968
+ 99      0.0433 0.0433 1        0.968
+100      0.0434 0.0433 1        0.968
+101      0.0433 0.0433 1        0.968
+102      0.0434 0.0433 1        0.968
+103      0.0464 0.0464 1        0.956
+104      0.0464 0.0464 1        0.954
+105      0.0433 0.0433 0.032    0.968
+106      0.0434 0.0433 0.032    0.968
+107      0.0464 0.0464 0.044    0.956
+108      0.0464 0.0464 0.046    0.954
+109      0.0359 0.0359 1        0.946
+110      0.0358 0.0358 1        0.946
+111      0.0359 0.0359 1        0.946
+112      0.0358 0.0358 1        0.946
+113      0.0359 0.0359 1        0.946
+114      0.0358 0.0358 1        0.946
+115      0.0348 0.0348 1        0.948
+116      0.0348 0.0348 1        0.946
+117      0.0359 0.0359 0.054    0.946
+118      0.0358 0.0358 0.054    0.946
+119      0.0348 0.0348 0.052    0.948
+120      0.0348 0.0348 0.054    0.946
+121      0.0955 0.0955 1        0.938
+122      0.0952 0.0952 1        0.94 
+123      0.0955 0.0955 1        0.938
+124      0.0952 0.0952 1        0.94 
+125      0.0955 0.0955 1        0.938
+126      0.0952 0.0952 1        0.94 
+127      0.0877 0.0882 1        0.962
+128      0.0883 0.0888 1        0.96 
+129      0.0955 0.0955 0.062    0.938
+130      0.0952 0.0952 0.06     0.94 
+131      0.0877 0.0882 0.038    0.962
+132      0.0883 0.0888 0.04     0.96 
+133      0.0249 0.0250 1        0.938
+134      0.0249 0.0249 1        0.94 
+135      0.0249 0.0250 1        0.938
+136      0.0249 0.0249 1        0.94 
+137      0.0249 0.0250 1        0.938
+138      0.0249 0.0249 1        0.94 
+139      0.0255 0.0255 1        0.932
+140      0.0255 0.0255 1        0.932
+141      0.0249 0.0250 0.062    0.938
+142      0.0249 0.0249 0.06     0.94 
+143      0.0255 0.0255 0.068    0.932
+144      0.0255 0.0255 0.068    0.932
+145      0.0583 0.0561 0.922    0.96 
+146      0.0583 0.0561 0.922    0.956
+147      0.0583 0.0561 0.304    0.96 
+148      0.0583 0.0561 0.31     0.956
+149      0.0583 0.0561 0.174    0.96 
+150      0.0583 0.0561 0.17     0.956
+151      0.0591 0.0560 0.832    0.956
+152      0.0590 0.0560 0.828    0.954
+153      0.0583 0.0561 1        0.96 
+154      0.0583 0.0561 1        0.956
+155      0.0591 0.0560 1        0.956
+156      0.0590 0.0560 1        0.954
+157      0.0152 0.0149 1        0.956
+158      0.0152 0.0149 1        0.95 
+159      0.0152 0.0149 1        0.956
+160      0.0152 0.0149 1        0.95 
+161      0.0152 0.0149 0.946    0.956
+162      0.0152 0.0149 0.946    0.95 
+163      0.0149 0.0146 1        0.966
+164      0.0149 0.0146 1        0.966
+165      0.0152 0.0149 1        0.956
+166      0.0152 0.0149 1        0.95 
+167      0.0149 0.0146 1        0.966
+168      0.0149 0.0146 1        0.966
+169      0.0400 0.0382 0.998    0.972
+170      0.0400 0.0382 0.998    0.97 
+171      0.0400 0.0382 0.486    0.972
+172      0.0400 0.0382 0.49     0.97 
+173      0.0400 0.0382 0.27     0.972
+174      0.0400 0.0382 0.268    0.97 
+175      0.0393 0.0388 0.982    0.962
+176      0.0391 0.0387 0.982    0.962
+177      0.0400 0.0382 1        0.972
+178      0.0400 0.0382 1        0.97 
+179      0.0393 0.0388 1        0.962
+180      0.0391 0.0387 1        0.962
+181      0.0308 0.0297 1        0.966
+182      0.0308 0.0297 1        0.962
+183      0.0308 0.0297 0.744    0.966
+184      0.0308 0.0297 0.744    0.962
+185      0.0308 0.0297 0.414    0.966
+186      0.0308 0.0297 0.408    0.962
+187      0.0316 0.0304 1        0.962
+188      0.0316 0.0304 1        0.964
+189      0.0308 0.0297 1        0.966
+190      0.0308 0.0297 1        0.962
+191      0.0316 0.0304 1        0.962
+192      0.0316 0.0304 1        0.964
+193      0.0824 0.0794 0.652    0.954
+194      0.0823 0.0793 0.65     0.956
+195      0.0824 0.0794 0.146    0.954
+196      0.0823 0.0793 0.146    0.956
+197      0.0824 0.0794 0.098    0.954
+198      0.0823 0.0793 0.096    0.956
+199      0.0839 0.0807 0.504    0.946
+200      0.0843 0.0811 0.508    0.946
+201      0.0824 0.0794 1        0.954
+202      0.0823 0.0793 1        0.956
+203      0.0839 0.0807 1        0.946
+204      0.0843 0.0811 1        0.946
+205      0.0216 0.0208 1        0.96 
+206      0.0217 0.0209 1        0.962
+207      0.0216 0.0208 0.948    0.96 
+208      0.0217 0.0209 0.948    0.962
+209      0.0216 0.0208 0.722    0.96 
+210      0.0217 0.0209 0.726    0.962
+211      0.0216 0.0206 1        0.962
+212      0.0216 0.0206 1        0.96 
+213      0.0216 0.0208 1        0.96 
+214      0.0217 0.0209 1        0.962
+215      0.0216 0.0206 1        0.962
+216      0.0216 0.0206 1        0.96 
+217      0.0547 0.0528 0.518    0.962
+218      0.0549 0.0530 0.518    0.958
+219      0.0547 0.0528 0.054    0.962
+220      0.0549 0.0530 0.052    0.958
+221      0.0547 0.0528 0.072    0.962
+222      0.0549 0.0530 0.072    0.958
+223      0.0557 0.0541 0.308    0.96 
+224      0.0558 0.0542 0.312    0.958
+225      0.0547 0.0528 1        0.962
+226      0.0549 0.0530 1        0.958
+227      0.0557 0.0541 1        0.96 
+228      0.0558 0.0542 1        0.958
+229      0.0150 0.0145 1        0.958
+230      0.0150 0.0145 1        0.962
+231      0.0150 0.0145 0.04     0.958
+232      0.0150 0.0145 0.038    0.962
+233      0.0150 0.0145 0.378    0.958
+234      0.0150 0.0145 0.37     0.962
+235      0.0149 0.0144 1        0.944
+236      0.0149 0.0144 1        0.942
+237      0.0150 0.0145 1        0.958
+238      0.0150 0.0145 1        0.962
+239      0.0149 0.0144 1        0.944
+240      0.0149 0.0144 1        0.942
+241      0.0388 0.0378 0.826    0.964
+242      0.0388 0.0378 0.824    0.962
+243      0.0388 0.0378 0.056    0.964
+244      0.0388 0.0378 0.054    0.962
+245      0.0388 0.0378 0.092    0.964
+246      0.0388 0.0378 0.088    0.962
+247      0.0407 0.0384 0.62     0.946
+248      0.0408 0.0385 0.62     0.946
+249      0.0388 0.0378 1        0.964
+250      0.0388 0.0378 1        0.962
+251      0.0407 0.0384 1        0.946
+252      0.0408 0.0385 1        0.946
+253      0.0288 0.0282 0.974    0.966
+254      0.0287 0.0281 0.978    0.966
+255      0.0288 0.0282 0.048    0.966
+256      0.0287 0.0281 0.046    0.966
+257      0.0288 0.0282 0.1      0.966
+258      0.0287 0.0281 0.1      0.966
+259      0.0285 0.0281 0.872    0.962
+260      0.0285 0.0280 0.874    0.964
+261      0.0288 0.0282 1        0.966
+262      0.0287 0.0281 1        0.966
+263      0.0285 0.0281 1        0.962
+264      0.0285 0.0280 1        0.964
+265      0.0801 0.0769 0.292    0.966
+266      0.0802 0.0769 0.288    0.962
+267      0.0801 0.0769 0.056    0.966
+268      0.0802 0.0769 0.052    0.962
+269      0.0801 0.0769 0.068    0.966
+270      0.0802 0.0769 0.068    0.962
+271      0.0758 0.0719 0.176    0.964
+272      0.0759 0.0720 0.18     0.966
+273      0.0801 0.0769 1        0.966
+274      0.0802 0.0769 1        0.962
+275      0.0758 0.0719 1        0.964
+276      0.0759 0.0720 1        0.966
+277      0.0219 0.0206 1        0.95 
+278      0.0219 0.0206 1        0.952
+279      0.0219 0.0206 0.052    0.95 
+280      0.0219 0.0206 0.056    0.952
+281      0.0219 0.0206 0.2      0.95 
+282      0.0219 0.0206 0.196    0.952
+283      0.0208 0.0196 0.99     0.956
+284      0.0207 0.0196 0.99     0.958
+285      0.0219 0.0206 1        0.95 
+286      0.0219 0.0206 1        0.952
+287      0.0208 0.0196 1        0.956
+288      0.0207 0.0196 1        0.958
+289      0.0545 0.0502 0.048    0.97 
+290      0.0546 0.0504 0.048    0.97 
+291      0.0545 0.0502 0.544    0.97 
+292      0.0546 0.0504 0.53     0.97 
+293      0.0545 0.0502 0.672    0.97 
+294      0.0546 0.0504 0.678    0.97 
+295      0.0537 0.0505 0.074    0.962
+296      0.0537 0.0505 0.078    0.96 
+297      0.0545 0.0502 1        0.97 
+298      0.0546 0.0504 1        0.97 
+299      0.0537 0.0505 1        0.962
+300      0.0537 0.0505 1        0.96 
+301      0.0144 0.0136 0.052    0.958
+302      0.0144 0.0136 0.052    0.958
+303      0.0144 0.0136 1        0.958
+304      0.0144 0.0136 1        0.958
+305      0.0144 0.0136 1        0.958
+306      0.0144 0.0136 1        0.958
+307      0.0140 0.0135 0.446    0.962
+308      0.0140 0.0135 0.442    0.964
+309      0.0144 0.0136 1        0.958
+310      0.0144 0.0136 1        0.958
+311      0.0140 0.0135 1        0.962
+312      0.0140 0.0135 1        0.964
+313      0.0369 0.0349 0.042    0.956
+314      0.0368 0.0348 0.044    0.958
+315      0.0369 0.0349 0.874    0.956
+316      0.0368 0.0348 0.878    0.958
+317      0.0369 0.0349 0.964    0.956
+318      0.0368 0.0348 0.968    0.958
+319      0.0359 0.0341 0.128    0.974
+320      0.0359 0.0340 0.126    0.974
+321      0.0369 0.0349 1        0.956
+322      0.0368 0.0348 1        0.958
+323      0.0359 0.0341 1        0.974
+324      0.0359 0.0340 1        0.974
+325      0.0281 0.0262 0.046    0.978
+326      0.0280 0.0262 0.048    0.978
+327      0.0281 0.0262 0.978    0.978
+328      0.0280 0.0262 0.978    0.978
+329      0.0281 0.0262 1        0.978
+330      0.0280 0.0262 1        0.978
+331      0.0276 0.0260 0.142    0.978
+332      0.0275 0.0259 0.148    0.98 
+333      0.0281 0.0262 1        0.978
+334      0.0280 0.0262 1        0.978
+335      0.0276 0.0260 1        0.978
+336      0.0275 0.0259 1        0.98 
+337      0.0767 0.0728 0.046    0.946
+338      0.0763 0.0724 0.05     0.952
+339      0.0767 0.0728 0.328    0.946
+340      0.0763 0.0724 0.322    0.952
+341      0.0767 0.0728 0.454    0.946
+342      0.0763 0.0724 0.454    0.952
+343      0.0751 0.0705 0.072    0.966
+344      0.0749 0.0704 0.076    0.966
+345      0.0767 0.0728 1        0.946
+346      0.0763 0.0724 1        0.952
+347      0.0751 0.0705 1        0.966
+348      0.0749 0.0704 1        0.966
+349      0.0201 0.0192 0.048    0.958
+350      0.0201 0.0192 0.048    0.962
+351      0.0201 0.0192 1        0.958
+352      0.0201 0.0192 1        0.962
+353      0.0201 0.0192 1        0.958
+354      0.0201 0.0192 1        0.962
+355      0.0203 0.0193 0.29     0.968
+356      0.0203 0.0193 0.29     0.968
+357      0.0201 0.0192 1        0.958
+358      0.0201 0.0192 1        0.962
+359      0.0203 0.0193 1        0.968
+360      0.0203 0.0193 1        0.968
+361      0.0380 0.0321 1        0.984
+362      0.0381 0.0322 1        0.986
+363      0.0380 0.0321 0.556    0.984
+364      0.0381 0.0322 0.554    0.986
+365      0.0380 0.0321 0.276    0.984
+366      0.0381 0.0322 0.282    0.986
+367      0.0365 0.0317 0.198    0.976
+368      0.0364 0.0317 0.202    0.976
+369      0.0380 0.0321 1        0.984
+370      0.0381 0.0322 1        0.986
+371      0.0365 0.0317 1        0.976
+372      0.0364 0.0317 1        0.976
+373      0.0344 0.0279 1        0.978
+374      0.0343 0.0277 1        0.98 
+375      0.0344 0.0279 0.628    0.978
+376      0.0343 0.0277 0.628    0.98 
+377      0.0344 0.0279 0.376    0.978
+378      0.0343 0.0277 0.386    0.98 
+379      0.0304 0.0253 0.292    0.994
+380      0.0305 0.0253 0.296    0.994
+381      0.0344 0.0279 1        0.978
+382      0.0343 0.0277 1        0.98 
+383      0.0304 0.0253 1        0.994
+384      0.0305 0.0253 1        0.994
+385      0.0379 0.0379 1        0.958
+386      0.0378 0.0378 1        0.954
+387      0.0379 0.0379 1        0.958
+388      0.0378 0.0378 1        0.954
+389      0.0379 0.0379 1        0.958
+390      0.0378 0.0378 1        0.954
+391      0.0371 0.0370 1        0.96 
+392      0.0370 0.0370 1        0.96 
+393      0.0379 0.0379 0.042    0.958
+394      0.0378 0.0378 0.046    0.954
+395      0.0371 0.0370 0.04     0.96 
+396      0.0370 0.0370 0.04     0.96 
+397      0.0356 0.0356 1        0.936
+398      0.0358 0.0358 1        0.936
+399      0.0356 0.0356 1        0.936
+400      0.0358 0.0358 1        0.936
+401      0.0356 0.0356 1        0.936
+402      0.0358 0.0358 1        0.936
+403      0.0343 0.0343 1        0.95 
+404      0.0343 0.0343 1        0.948
+405      0.0356 0.0356 0.064    0.936
+406      0.0358 0.0358 0.064    0.936
+407      0.0343 0.0343 0.05     0.95 
+408      0.0343 0.0343 0.052    0.948
+409      0.0356 0.0348 1        0.968
+410      0.0355 0.0348 1        0.968
+411      0.0356 0.0348 0.612    0.968
+412      0.0355 0.0348 0.61     0.968
+413      0.0356 0.0348 0.324    0.968
+414      0.0355 0.0348 0.326    0.968
+415      0.0355 0.0348 1        0.952
+416      0.0355 0.0347 1        0.954
+417      0.0356 0.0348 1        0.968
+418      0.0355 0.0348 1        0.968
+419      0.0355 0.0348 1        0.952
+420      0.0355 0.0347 1        0.954
+421      0.0308 0.0289 1        0.954
+422      0.0307 0.0288 1        0.958
+423      0.0308 0.0289 0.746    0.954
+424      0.0307 0.0288 0.744    0.958
+425      0.0308 0.0289 0.454    0.954
+426      0.0307 0.0288 0.462    0.958
+427      0.0304 0.0291 1        0.96 
+428      0.0305 0.0292 1        0.96 
+429      0.0308 0.0289 1        0.954
+430      0.0307 0.0288 1        0.958
+431      0.0304 0.0291 1        0.96 
+432      0.0305 0.0292 1        0.96 
+433      0.0346 0.0342 0.922    0.962
+434      0.0346 0.0342 0.918    0.96 
+435      0.0346 0.0342 0.054    0.962
+436      0.0346 0.0342 0.052    0.96 
+437      0.0346 0.0342 0.098    0.962
+438      0.0346 0.0342 0.098    0.96 
+439      0.0348 0.0341 0.736    0.956
+440      0.0349 0.0342 0.732    0.954
+441      0.0346 0.0342 1        0.962
+442      0.0346 0.0342 1        0.96 
+443      0.0348 0.0341 1        0.956
+444      0.0349 0.0342 1        0.954
+445      0.0276 0.0267 0.98     0.968
+446      0.0276 0.0267 0.98     0.966
+447      0.0276 0.0267 0.044    0.968
+448      0.0276 0.0267 0.044    0.966
+449      0.0276 0.0267 0.138    0.968
+450      0.0276 0.0267 0.134    0.966
+451      0.0283 0.0274 0.872    0.95 
+452      0.0282 0.0273 0.876    0.952
+453      0.0276 0.0267 1        0.968
+454      0.0276 0.0267 1        0.966
+455      0.0283 0.0274 1        0.95 
+456      0.0282 0.0273 1        0.952
+457      0.0336 0.0327 0.05     0.95 
+458      0.0337 0.0328 0.05     0.95 
+459      0.0336 0.0327 0.932    0.95 
+460      0.0337 0.0328 0.932    0.95 
+461      0.0336 0.0327 0.988    0.95 
+462      0.0337 0.0328 0.984    0.95 
+463      0.0342 0.0331 0.128    0.958
+464      0.0343 0.0332 0.122    0.958
+465      0.0336 0.0327 1        0.95 
+466      0.0337 0.0328 1        0.95 
+467      0.0342 0.0331 1        0.958
+468      0.0343 0.0332 1        0.958
+469      0.0261 0.0255 0.038    0.968
+470      0.0260 0.0254 0.04     0.972
+471      0.0261 0.0255 0.988    0.968
+472      0.0260 0.0254 0.986    0.972
+473      0.0261 0.0255 0.998    0.968
+474      0.0260 0.0254 0.998    0.972
+475      0.0267 0.0254 0.168    0.96 
+476      0.0267 0.0254 0.17     0.96 
+477      0.0261 0.0255 1        0.968
+478      0.0260 0.0254 1        0.972
+479      0.0267 0.0254 1        0.96 
+480      0.0267 0.0254 1        0.96 

@@ -1,0 +1,7 @@
+estimator,inquiry,estimate,std.error
+"DIM, difference small",diff_small,0.01899622710145181,0.055819366326367095
+"DIM, difference large",diff_large,-0.09658115686092258,0.23585716251669028
+"Lin, original small",original_small,-0.16875772296559718,0.04742769622163325
+"Lin, original large",original_large,0.23487459756902793,0.22484321915541183
+"Lin, replication small",replication_small,-0.15170647434287998,0.029743104674348448
+"Lin, replication large",replication_large,0.07327010347095096,0.0738543997102196

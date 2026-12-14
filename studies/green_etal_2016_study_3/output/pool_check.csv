@@ -1,0 +1,4 @@
+n_treated,mean_treated,failed_draws_of_30000,accepted_share,min_probability,max_difference_from_deposit
+15,15,0,0.49996666666666667,0.0958,0.3837
+30,30,0,0.5720333333333333,0.0499,0.01599999999999996
+40,40,13,0.42541768099509786,6e-4,0.268

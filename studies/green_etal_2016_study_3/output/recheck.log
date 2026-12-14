@@ -1,0 +1,80 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+2026-12-13 08:12:41.540429 Sharp null
+2026-12-13 08:12:49.445745 Constant, observed DIM
+2026-12-13 08:12:55.983788 Copula OLS, rho = 0
+# A tibble: 24 × 10
+   design                 inquiry       estimator      n_sims mean_estimand
+   <chr>                  <chr>         <chr>           <int>         <dbl>
+ 1 Sharp null             ATE_direct    IPW              2000        0     
+ 2 Sharp null             ATE_direct    IPW Lin          2000        0     
+ 3 Sharp null             ATE_direct    IPW covariates   2000        0     
+ 4 Sharp null             ATE_direct    Unweighted DIM   2000        0     
+ 5 Sharp null             ATE_spillover IPW              2000        0     
+ 6 Sharp null             ATE_spillover IPW Lin          2000        0     
+ 7 Sharp null             ATE_spillover IPW covariates   2000        0     
+ 8 Sharp null             ATE_spillover Unweighted DIM   2000        0     
+ 9 Constant, observed DIM ATE_direct    IPW              2000        0.0415
+10 Constant, observed DIM ATE_direct    IPW Lin          2000        0.0415
+11 Constant, observed DIM ATE_direct    IPW covariates   2000        0.0415
+12 Constant, observed DIM ATE_direct    Unweighted DIM   2000        0.0415
+13 Constant, observed DIM ATE_spillover IPW              2000        0.0424
+14 Constant, observed DIM ATE_spillover IPW Lin          2000        0.0424
+15 Constant, observed DIM ATE_spillover IPW covariates   2000        0.0424
+16 Constant, observed DIM ATE_spillover Unweighted DIM   2000        0.0424
+17 Copula OLS, rho = 0    ATE_direct    IPW              2000        0.0145
+18 Copula OLS, rho = 0    ATE_direct    IPW Lin          2000        0.0145
+19 Copula OLS, rho = 0    ATE_direct    IPW covariates   2000        0.0145
+20 Copula OLS, rho = 0    ATE_direct    Unweighted DIM   2000        0.0145
+21 Copula OLS, rho = 0    ATE_spillover IPW              2000        0.0144
+22 Copula OLS, rho = 0    ATE_spillover IPW Lin          2000        0.0144
+23 Copula OLS, rho = 0    ATE_spillover IPW covariates   2000        0.0144
+24 Copula OLS, rho = 0    ATE_spillover Unweighted DIM   2000        0.0144
+         bias sd_estimate    rmse  power coverage
+        <dbl>       <dbl>   <dbl>  <dbl>    <dbl>
+ 1  0.0000601     0.0156  0.0156  0.0135    0.986
+ 2  0.000112      0.00832 0.00832 0.062     0.938
+ 3 -0.0000544     0.00824 0.00824 0.0635    0.936
+ 4  0.00272       0.0145  0.0147  0.0145    0.986
+ 5 -0.000170      0.0143  0.0143  0.021     0.979
+ 6  0.000125      0.00690 0.00690 0.066     0.934
+ 7 -0.000129      0.00688 0.00688 0.063     0.937
+ 8  0.00690       0.0121  0.0139  0.041     0.959
+ 9  0.0000730     0.0150  0.0150  0.62      0.981
+10 -0.0000781     0.00870 0.00870 0.990     0.926
+11 -0.000165      0.00866 0.00866 0.994     0.928
+12  0.00180       0.0143  0.0144  0.749     0.976
+13  0.0000338     0.0143  0.0142  0.748     0.964
+14 -0.000105      0.00737 0.00737 0.998     0.93 
+15 -0.000306      0.00735 0.00736 0.998     0.929
+16  0.00456       0.0124  0.0132  0.916     0.956
+17  0.000542      0.0135  0.0135  0.082     0.988
+18 -0.000252      0.00641 0.00641 0.500     0.972
+19 -0.000299      0.00629 0.00630 0.502     0.972
+20  0.00318       0.0127  0.0131  0.125     0.980
+21  0.000557      0.0126  0.0127  0.155     0.976
+22 -0.000205      0.00471 0.00471 0.762     0.979
+23 -0.000294      0.00466 0.00467 0.742     0.984
+24  0.00787       0.0109  0.0134  0.337     0.954

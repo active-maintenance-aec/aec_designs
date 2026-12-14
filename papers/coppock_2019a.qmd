@@ -1,0 +1,565 @@
+---
+title: "Coppock (2019)"
+subtitle: "Generalizing from survey experiments conducted on Mechanical Turk: a replication approach. *Political Science Research and Methods* 7 (3)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_2019a.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_2019a_study_10"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(method == "Additive", share == 0.5) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(
+    estimand = if_else(str_starts(inquiry, "diff_"), "Cross-sample difference", "Effect within a sample"),
+    mde = 2.8 * sd_estimate
+  )
+mde_range <- function(kind, size) str_flatten(sprintf("%.2f", range(mde$mde[mde$estimand == kind & mde$n == size])), " to ")
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+n_range <- function(kind, effect) {
+  needed <- signif((mde$mde * sqrt(mde$n))[mde$estimand == kind]^2 / effect^2, 2)
+  str_flatten(scales::label_comma()(range(needed)), " to ")
+}
+sd_spread <-
+  variations |>
+  filter(method == "Additive", share == 0.5) |>
+  mutate(ratio = sd_estimate / mean(sd_estimate), .by = c(inquiry, n)) |>
+  pull(ratio)
+check_row <- function(row_model, row_inquiry) {
+  row <- filter(variations, method == "Additive", share == 0.5, n == 6705, model == row_model, inquiry == row_inquiry)
+  tibble(normal = pnorm(abs(row$mean_estimand) / row$sd_estimate - 1.96), simulated = row$power, mde = 2.8 * row$sd_estimate, effect = abs(row$mean_estimand))
+}
+check_same <- check_row("Ex ante, both factors, same, effect = 0.2", "original_expert")
+check_diff <- check_row("Ex ante, both factors, differs, effect = 0.3", "diff_gfk_expert")
+grid_rows <- filter(variations, method == "Additive", share == 0.5, model == "Ex ante, both factors, differs, effect = 0.2")
+grid_power <- function(inquiries, size) str_flatten(unique(sprintf("%.2f", range(grid_rows$power[grid_rows$inquiry %in% inquiries & grid_rows$n == size]))), " to ")
+```
+
+**Abstract.** Coppock (2019) replicated fifteen survey experiments on Mechanical Turk. This page declares one of them, Hiscox's (2006) free-trade experiment (Studies 10 and 11), which was fielded in three samples: the original (1,610 respondents), a TESS/GfK replication (2,123), and an MTurk replication (2,972). In each, respondents were assigned independently to an expert statement and to one of four argument conditions. The declaration formalizes the three samples as one design, with the four effects in each sample, the eight differences between samples, and two cross-sample correlations as its inquiries and the paper's weighted per-sample regressions as its answer strategy, and it reproduces all twelve published per-sample estimates. The diagnosis finds that each sample detects the effects it is built around, that a difference between samples is much harder to detect (power of 0.33 to 0.40 when the expert statement's effect differs by 0.1), and that the paper's randomization-inference test of constant effects is miscalibrated on a binary outcome, rejecting 12 to 23 percent of the time under the sharp null. The redesign varies the total number of respondents and the share given the expert statement: the saturated estimator adds nothing to the published one, and moving the share away from one half biases the argument effects. The lesson for the next experiment is to size a replication for the cross-sample question: a difference of 0.1 first reaches power 0.8 at 20,000 respondents, the largest size simulated (`r grid_power("diff_gfk_expert", 20000)`), and only for the best-powered comparison, GfK minus MTurk on the expert statement. A second section declares the paper's headline comparison, all forty coefficients estimated in both an original sample and its MTurk replication, as a paired meta-analysis. The published correlation of 0.85 is attenuated by sampling error (corrected by moments, the true effects correlate at 0.97), and the published replication rate of 72.5 percent is the significance agreement that exact correspondence produces at these sample sizes (0.73 expected), so it measures the studies' power rather than whether their effects agree.
+
+## Studies 10 and 11: free trade (Hiscox 2006), three samples
+
+The paper replicates fifteen survey experiments on Mechanical Turk and asks how far their treatment effects agree with the original studies'. Studies 10 and 11 are one experiment, Hiscox's (2006) test of how expert economists' statements and one-sided or two-sided arguments move support for free trade, fielded in three samples: the original study (1,610 respondents, 2003), a TESS/GfK replication (2,123), and an MTurk replication (2,972). The page declares the three samples as one design, so the same declaration answers the per-sample question (the effect in each sample) and the cross-sample question the paper is about (how far the effects agree).
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed. The randomization-inference tests, the last three steps, are diagnosed separately because each simulation of them takes 8 seconds against 0.2 for everything else (`design_without_tests.R`, `diagnose_ri.R`).
+
+- **Model.** The 6,705 respondents of the three samples (original 1,610, GfK 2,123, MTurk 2,972), each with eight potential outcomes: the binary free-trade question (`Y_Hiscox`, 1 = favorable) under each of the eight cells of a 2 by 4 factorial. The paper reports the outcome on a standardized scale, `Y_Hiscox_s = 2.19 * Y_Hiscox`, 2.19 being the reciprocal of the original study's control-group SD (0.457) in every sample, so the models fill in the binary outcome and the inquiries are put on the paper's scale. The original and GfK samples carry survey weights (rescaled to mean 1 within the sample; Kish effective sizes 1,215 and 1,747 on the 1,610 and 2,084 who answered) and MTurk is unweighted. Thirty-nine GfK respondents did not answer the outcome, and the models hold that fixed across cells (their potential outcomes are NA). The deposit has no pre-treatment covariate, so each model conditions on the sample (the MTurk, GfK, and original indicators) and the log survey weight (a function of demographics). The cells are fit separately in the copula and forest models, so those models let every cell's mean, and therefore every effect, differ by sample. The constant-effect model at the observed difference in means and the ex ante "same" family give every sample the same effects; the constant model at each sample's own difference and the ex ante "differs" family (GfK and the original at half of MTurk's effects) put sample differences in by hand. The models are in the family list below.
+- **Inquiries.** The paper's four effects per sample, each in the standardized units: the expert statement (`expert`), and each valence condition (`positive`, `negative`, `both`) against control. Each averages the other factor's levels with equal weight (the expert effect over the four valence conditions, a valence effect over the two expert levels), so there are twelve (three samples by four effects), each weighted by the sample's survey weight. The cross-sample questions are eight differences, original minus MTurk and GfK minus MTurk for each of the four effects, and the two cross-sample correlations: the correlation of a sample's four effects with MTurk's (`cor_original_mt`, `cor_gfk_mt`), the paper's cross-sample correlation computed over this study's four effects. The paper's correlations (0.85 for MTurk and the original over all 40 estimates, and 0.90 for the ten that have a GfK version) pool all fifteen studies and cannot be reproduced from one; under the sharp null, where every effect is zero, the correlation of the true effects is undefined.
+- **Data strategy.** Each respondent is independently assigned to read the expert statement (probability 0.5 in MTurk and GfK and 0.4 in the original study; realized shares 0.498, 0.504, and 0.398) and, separately, to one of four valence conditions (control, positive, negative, or both a positive and a negative argument) with equal probability. The procedure is not documented: the cell sizes (MTurk's eight range from 353 to 397) are what independent draws give, and complete random assignment would equalize them to within one. The outcome is measured after assignment and rescaled by the paper's constant.
+- **Answer strategy.** The published estimator is the weighted regression of the standardized outcome on `expert` and `valence` with HC2 standard errors, fit separately in each sample ("Additive"). The alternative is the saturated regression, one fit per factor interacted with the other (centered), per sample ("Saturated"). The cross-sample differences are the interaction coefficients of one stock regression with both factors interacted with the sample (the paper does not report them); each equals the difference of the two per-sample fits and has the two fits' HC2 variance. The cross-sample correlation is a function of the four per-sample estimates and has no standard error; it is a custom estimator because no stock function returns it. The paper's Table 2 tests whether a comparison's effect is constant with a randomization-inference test (Ding, Feller, and Miratrix's shifted Kolmogorov-Smirnov statistic, 100 permutations at each of 25 effect values, rejecting when the largest p-value is at most 0.05), run unweighted within each sample on each of the four comparisons (the expert contrast over everyone, each valence condition against control over everyone, the other factor ignored); the declaration runs the deposit's function as a test for each sample.
+
+#### The real data
+
+On the real data the declared Additive estimators return every estimate and standard error in Table A1 and Online Appendix Table 11 (twelve estimates: three samples, four effects).
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The paper's Table 2 runs the randomization-inference test on every comparison. The statistic and the difference in means are deterministic and agree to machine precision with the maintained rewrite's (the declared test runs the deposit's function on the declared data); the p-values are permutation draws, so they agree up to simulation error (the largest gap is 0.12). In this experiment the test rejects constant effects for the expert statement (MTurk), the negative argument (MTurk and GfK), and the both-sides argument (MTurk), which is the one comparison the paper reports as rejecting in more than one sample.
+
+```{r}
+read_csv(file.path("studies", study, "output", "ri_check.csv"), show_col_types = FALSE) |>
+  mutate(comparison = if_else(comparison == "1", "expert", comparison), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Sample = sample, Comparison = comparison, `KS, published` = ks_published, `KS, declared` = ks_declared,
+    `Max p, published` = max_p_published, `Max p, declared` = max_p_declared, `Statistic and effect reproduce` = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The cross-sample differences and the saturated estimates are not in the paper. On the real data the differences are small relative to their standard errors: the largest is the expert statement, 0.102 lower in GfK than in MTurk (SE 0.059), and the both-sides argument is 0.076 lower in the original than in MTurk (SE 0.098). The correlations of a sample's four effects with MTurk's are 0.979 (original) and 0.975 (GfK), and the saturated estimates move the per-sample ones by at most 0.01.
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_extra.csv"), show_col_types = FALSE) |>
+  filter(str_detect(estimator, "differences|correlations")) |>
+  transmute(Inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")), Estimate = estimate, SE = std.error) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  sub_missing(missing_text = "none") |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's finding is that the three samples agree: the MTurk and original effects of the four treatments correlate at 0.85 across all fifteen studies. For this experiment the diagnosis asks how much a design of this size can say about agreement. Each sample detects the effects it is built around (the expert statement and the negative and both-sides arguments) but the cross-sample differences are another matter: a difference's SE combines two samples', so it is about 1.4 times larger, and the true differences are smaller than the effects.
+
+The ex ante models hypothesize effects in the paper's standardized units (an effect of 0.2 is one fifth of the original control group's SD, 9 points on the binary outcome). The cell effect is the sum of an expert effect (the four expert cells) and a valence effect: "expert" (only the statement moves the outcome), "valence" (the negative and both-sides arguments lower it, positive does nothing), and "both factors" (expert raises it by the size, positive, negative, and both-sides lower it by half the size, the size, and the size, the paper's pattern). Under "same" every sample has these effects; under "differs" MTurk has them and GfK and the original have half, so the cross-sample differences are minus half the MTurk effect. Each sample's estimand lands on the hypothesis (the shift is solved within the sample). In the first figure each panel is one inquiry, and its two lines are two estimators of the same effect: Additive, the published regression, and Saturated, which interacts each factor with the other (centered) and estimates the same average effect, not the interaction. The second figure shows the published estimator alone.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect the expert statement's effect and the positive argument's effect in each sample, by the hypothesized effect (the paper's pattern, the same in every sample). One panel per inquiry; the two lines are two estimators of that effect, Additive (the published regression) and Saturated (each factor interacted with the other). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "size", x_label = "Hypothesized size of the expert effect (half of it for the positive argument)",
+  keep = slope == 0 & arm == "both factors" & pattern == "same",
+  inquiries = c("mt_expert", "gfk_expert", "original_expert", "mt_positive", "gfk_positive", "original_positive"))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect a cross-sample difference when the effects in GfK and the original are half of MTurk's, by the size of MTurk's effect. Dotted lines mark 0.05 and 0.8. The difference is minus half of that size for the expert statement and the both-sides argument, and minus a quarter for the positive argument."
+power_plot(study, x = "size", x_label = "Hypothesized size of MTurk's expert effect",
+  keep = slope == 0 & arm == "both factors" & pattern == "differs",
+  inquiries = c("diff_original_expert", "diff_gfk_expert", "diff_original_negative", "diff_gfk_negative", "diff_original_both", "diff_gfk_both"))
+```
+
+With the effects at the paper's pattern and size 0.2, the published estimator detects the expert statement in every sample (power 1.00 in MTurk, 0.99 in GfK, 0.94 in the original) and the negative and both-sides arguments with power 0.99 to 1.00 in MTurk, 0.85 to 0.88 in GfK, and 0.68 to 0.69 in the original, but the positive argument (a half-sized effect) with power 0.60 in MTurk, 0.35 in GfK, and 0.26 in the original. Detecting a cross-sample difference is harder. With the effects in GfK and the original at half of MTurk's (a difference of 0.1 for the expert statement at size 0.2), power is 0.40 for GfK minus MTurk and 0.33 for the original minus MTurk, and 0.17 to 0.24 for the negative and both-sides arguments. The sample-specific effects in MTurk (n = 2,972) are better pinned down than the original's (n = 1,610 with Kish effective size 1,215), so the original is the weaker comparison. The cross-sample correlation of the four effects is close to 1 under the models that draw effects from the data, because the pattern is shared, and its estimate tracks it (0.94 to 0.98, a bias of at most 0.03), and also when the effects are the same in every sample at size 0.2 or more (0.96 to 0.99). A correlation over four effects is a statement about the shape of the effects and is badly estimated when the effects are small or one-dimensional: with the effects half-sized in GfK and the original the estimate is 0.84 to 0.89 at size 0.2 and 0.54 to 0.62 at 0.1, and a pattern in which only one factor moves the outcome and is the same in every sample gives 0.85 to 0.90 at size 0.2 and 0.52 to 0.64 at 0.1, against a truth of 1 in each case.
+
+The ex post models matter here for one reason: the published estimators weight the expert statement's two levels by the realized share, while the valence inquiries weight them equally, so the valence effects are biased where the share is not one half. That finding, and the randomization-inference test, stay visible below. The models are folded.
+
+<details><summary>The models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, for the binary outcome in all eight cells. The figures plot each respondent's control outcome against the outcome under the expert statement alone (`expert`) and under the expert statement with the negative argument (`expert_negative`) in each model (400 respondents); the dashed line is no effect. Points sit at 0 or 1, so they are jittered.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The outcome is binary, so every model draws 0 or 1: the copula from a logit (or a probability forest), the constant and ex ante shifts by rounding onto 0 and 1 at random with the rounding balanced within each sample so each sample's weighted effect is the hypothesis. A constant effect on a binary outcome is not a constant effect for every respondent: it is a shift in the share, so units whose control answer is already 0 cannot go down. Two models are study-specific. "Constant, observed DIM" is the model-set default, a constant effect at the observed weighted difference in means in each cell over all three samples pooled, so every sample has the same effects (and, because the original sample has fewer respondents in the expert cells, the effects differ a little from each sample's own). "Constant, sample-specific DIM" gives each sample its own observed effects. The copula and forest models are the ex post models in which effects differ by sample, as the data say, and the ex ante "same" and "differs" families bracket the cross-sample question. The deposit has no covariate other than the sample and the weight, so the models' respondent-level heterogeneity is mostly residual noise: the copula's rho = 0 and rho = 1 differ in how a respondent's answers are tied across cells.
+
+The table counts potential outcomes off their support (anything other than 0 or 1) in every model.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  summarize(`Models checked` = n(), `Off the support` = sum(off_support))  |>
+  gt() |>
+  fmt_integer(everything()) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each cell's observed distribution within each sample. For each ex post model, the imputed outcomes of the respondents outside a cell are compared with the cell's observed outcomes (`output/fidelity_check.csv`): the standard deviation ratios run from 0.93 to 1.14 (median 1.00), and the largest gap between a cell's imputed and observed mean is 0.04 under the copula and forest models. The constant models are less exact (a gap of up to 0.07), because the pooled effect is a poor fit to a sample with a different baseline.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "Y_Hiscox_Z_control", treated = "Y_Hiscox_Z_expert", axis_label = "Outcome", jitter = 0.04, ncol = 4)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "Y_Hiscox_Z_control", treated = "Y_Hiscox_Z_expert_negative", axis_label = "Outcome", jitter = 0.04, ncol = 4)
+```
+
+</details>
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+ex_post_plot(study, inquiries = c("diff_original_expert", "diff_original_positive", "diff_original_negative", "diff_original_both",
+  "diff_gfk_expert", "diff_gfk_positive", "diff_gfk_negative", "diff_gfk_both"))
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+ex_post_plot(study, inquiries = c("cor_original_mt", "cor_gfk_mt", "original_expert", "original_negative"))
+```
+
+Under the sharp null every estimator rejects at 0.04 to 0.06, and under every model coverage is 0.92 to 0.98 for the per-sample estimates and 0.93 to 0.98 for the differences. The largest bias is 0.046 (the difference between the original and MTurk on the negative argument, under Forest, rho = 0, with an SD of 0.09), and the constant-effect model puts the original's negative effect 0.03 off (an SD of 0.075). The cause is the inquiry's weighting: each valence effect is defined with the two expert levels weighted equally, while the additive and the saturated regressions weight them by the sample's realized expert share, 0.4 in the original, so any expert by valence interaction pulls the original's estimate toward the effect among those who did not see the expert statement. MTurk and GfK (0.5) have no such pull. The saturated estimator has the same bias and no smaller a standard deviation than the additive regression (its SD is 0.98 to 1.01 times the additive's in every model), so the published estimator is the right one for per-sample effects and nothing is lost to the additive restriction.
+
+<details><summary>Diagnosands under the ex post models</summary>
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+#### The randomization-inference test
+
+The paper's Table 2 counts the comparisons whose constant-effects test rejects. The declared test is the deposit's function, run on each sample's four comparisons (twelve tests per simulation, 200 simulations per model, six models; the rejection rule is the paper's, max p at most 0.05). On a binary outcome, constant effects are coherent only at zero. A respondent's effect is -1, 0, or 1, so any nonzero average effect is an average over respondents whose effects differ: effects can be homogeneous in probability (every respondent's chance of supporting free trade moves by the same amount) while the realized outcomes make them heterogeneous respondent by respondent. The test's null takes the estimated average effect as every respondent's effect and imputes each respondent's unrevealed outcome by shifting the observed one, which puts outcomes off 0 and 1. The permutation distribution therefore comes from a schedule no binary outcome can produce, and the test is miscalibrated even where every respondent's effect is exactly zero: under the sharp null it rejects 12 to 23 percent of the time in every sample and comparison, because the estimated effect it plugs in is never exactly zero. On a continuous outcome, where a constant shift stays on the support, the same function rejects 2 percent of the time under the null (60 draws of 700 respondents, checked outside the design). Under the constant, copula, and forest models, the test rejects the expert, negative, and both-sides comparisons in MTurk at 0.76 to 1.00 and in GfK and the original at 0.02 to 0.67, and the positive comparison, the smallest effect, at 0.00 to 0.14. Under the ex ante model with an effect of 0.2 the rates are 0.01 to 0.16, except for the expert statement in MTurk (0.65). The three MTurk rejections in Table 2 (the expert statement, the negative argument, and the both-sides argument) are what the test returns for 2,972 respondents with a binary outcome and effects this large. They reflect the gap between a null that states homogeneity and an outcome that cannot hold it, so on their own they cannot show that the treatments move some respondents' probabilities more than others'.
+
+```{r}
+read_csv(file.path("studies", study, "output", "ri_diagnosands.csv"), show_col_types = FALSE) |>
+  mutate(comparison = factor(comparison, levels = c("expert", "positive", "negative", "both")),
+    sample = factor(sample, levels = c("mt", "gfk", "original"))) |>
+  arrange(design, sample, comparison) |>
+  pivot_wider(names_from = c(sample, comparison), values_from = rejection_rate, names_sep = ", ") |>
+  rename(Model = design) |>
+  select(-n_sims) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 2) |>
+  tab_spanner_delim(delim = ", ") |>
+  tab_options(table.font.size = "small")
+```
+
+Rejection rate of the paper's test by model, sample, and comparison (200 simulations per model, so a rate is accurate to about 0.03). The sharp-null row is the test's size.
+
+### Redesign
+
+A follow-up would run the free-trade experiment on a new sample and ask how far its effects agree with the earlier samples', so the variations keep the per-sample effects and the eight cross-sample differences (original minus MTurk, GfK minus MTurk). They hold five models fixed: the ex ante "both factors" pattern with the same effects in every sample (0.2), which gives the size of the difference tests and the power for each sample; the same pattern with GfK and the original at half of MTurk's effects (0.2 and 0.3, so a cross-sample difference of half the MTurk effect: 0.1 or 0.15 on the expert statement and the negative and both-sides arguments, a quarter of it on the positive argument), which trace out the power of a difference; the constant effect at each sample's own observed difference, in which the samples differ as the data say; and Copula OLS at rho = 0, a heterogeneous-effects model that checks the standard errors. Both compared estimators rely only on random assignment, so no ex post model is chosen to break an assumption.
+
+The variations change one thing at a time from the design as run (6,705 respondents, expert statement with probability 0.5 in MTurk and GfK): the total number of respondents (3,000, 6,705, 12,000, and 20,000) and the probability of the expert statement in MTurk and GfK (0.3, 0.5, and 0.7; the original's stays 0.4). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, and the three samples keep their realized shares of the total (44, 32, and 24 percent; the shares vary from draw to draw). The as-run assignment (independent draws) is defined for any N, so the baseline is the design as run. Untested: blocking and covariate adjustment (the deposit has no pre-treatment covariate), moving respondents between samples (the resampling holds their shares), dropping a valence arm, and an estimator that weights the other factor's levels equally by averaging cell means (see the allocation result below).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power to detect a cross-sample difference when GfK's and the original's effects are half of MTurk's, by the total number of respondents (log scale). Solid lines: MTurk's expert and negative effects are 0.3; dashed: 0.2. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(share == 0.5, str_detect(model, "differs"), inquiry %in% c("diff_original_expert", "diff_gfk_expert", "diff_original_negative", "diff_gfk_negative")) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), `MTurk effect` = if_else(effect == 0.3, "a, 0.3", "b, 0.2"))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", linetype = "MTurk effect", x_label = "Respondents", base_size = 10)
+```
+
+The paper's own samples (6,705 respondents) detect a cross-sample difference only when it is large. If GfK's and the original's effects were half of MTurk's at the paper's size (MTurk's expert and negative effects at 0.3), the expert statement's difference is detected with power 0.72 (GfK minus MTurk) and 0.60 (original minus MTurk), and the negative argument's with 0.43 and 0.34; at MTurk effects of 0.2 the powers are 0.41 and 0.35 for the expert statement and 0.26 and 0.21 for the negative argument. The size is right: under the same effects in every sample, the tests reject at 0.03 to 0.07 at every N. A difference test needs more respondents than the as-run design to be informative about differences of this size: with MTurk's effects at 0.3, the expert statement's differences first pass power 0.8 at 12,000 respondents (0.94 and 0.83), and the negative argument's first pass at 20,000 (0.90 and 0.81, against 0.71 and 0.56 at 12,000). A difference of a quarter of the MTurk effect (the positive argument) is out of reach at any of these sizes (power 0.25 to 0.39 at 12,000 and 20,000 with MTurk's effect at 0.3).
+
+The estimators do not differ: the saturated estimator has the same standard deviation as the additive regression in every model (ratio 0.99 to 1.01 at every N), so the published estimator is enough. Allocation is not worth changing, and moving it costs more than precision. Under the two ex post models, the standard error of the expert estimates grows by 2 to 18 percent when the share leaves one half (0.3 or 0.7), but the valence effects become biased for the inquiry as defined, because the additive and the saturated regressions weight the two expert levels by their realized shares while the inquiry weights them equally and the expert statement changes how much a negative argument moves the outcome (the interaction). Under those models (the three ex ante models have no expert by valence interaction and show no such bias at any share), in GfK, with the share at 0.3 or 0.7, the negative argument's estimate is off by 0.09 to 0.10 (SD 0.07, coverage 0.71 to 0.73), and in MTurk by 0.04 to 0.05 (coverage 0.82 to 0.87); at one half the bias is at most 0.03 (coverage at least 0.91). A follow-up that wants an unequal share should declare the inquiry at the realized share, or estimate cell means and average them with equal weights.
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(model == "Copula OLS, rho = 0", n == 6705, method == "Additive", inquiry %in% c("mt_expert", "mt_negative", "gfk_negative", "original_negative")) |>
+  transmute(Inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")), Share = share, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Coverage = coverage) |>
+  arrange(Inquiry, Share) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Share, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(!str_starts(inquiry, "cor")) |>
+  arrange(inquiry, model, method, n, share) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Expert share` = share, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Expert share`, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The free-trade experiment says how large the next one has to be, and the answer depends on the estimand. With its 6,705 respondents in three samples, the published estimator detects an effect within one sample of `r mde_range("Effect within a sample", 6705)` standard deviations of the original control group (the paper's standardized units) with power 0.8, the range running from MTurk, the largest sample, to the original, the smallest. A difference between two samples is another matter: its minimum detectable effect is `r mde_range("Cross-sample difference", 6705)`, because a difference's standard error combines two samples'. When GfK's and the original's effects are half of MTurk's at 0.2, the expert statement and the negative and both-sides arguments differ across samples by 0.1, half of the MTurk effect. Only one of those six differences, GfK minus MTurk on the expert statement, reaches power 0.8 on the simulated grid: it first passes at 20,000 respondents, the largest size simulated (`r grid_power("diff_gfk_expert", 20000)`, against `r grid_power("diff_gfk_expert", 12000)` at 12,000). The other five reach `r grid_power(c("diff_original_expert", "diff_gfk_negative", "diff_original_negative", "diff_gfk_both", "diff_original_both"), 20000)` at 20,000, and the normal approximation puts the crossing for a difference of 0.1 at `r n_range("Cross-sample difference", 0.1)` respondents across the three samples, depending on which comparison is made. In the same model an effect of 0.1 within one sample first passes 0.8 at 12,000 respondents for GfK's expert statement (`r grid_power("gfk_expert", 12000)`) and at 20,000 for the original's (`r grid_power("original_expert", 20000)`), and the negative and both-sides arguments in those two samples reach only `r grid_power(c("gfk_negative", "gfk_both", "original_negative", "original_both"), 20000)` at 20,000; the approximation puts the crossing for an effect of 0.1 within a sample at `r n_range("Effect within a sample", 0.1)`.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in standard deviations of the original control group, by the total number of respondents across the three samples (log scale). One line per inquiry: the four treatment comparisons within each sample (twelve lines) and the eight cross-sample differences. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 6705, y_label = "Minimum detectable effect (control SD)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the published (Additive) estimates (the normal approximation for a two-sided test at 0.05), averaged over the five models the variations hold fixed, whose standard deviations stay within `r sprintf("%.0f", 100 * max(abs(sd_spread - 1)))` percent of their average (simulation error), with the expert statement given with probability 0.5 in MTurk and GfK as run. The simulated power agrees: the original's expert effect of `r sprintf("%.1f", check_same$effect)` is `r sprintf("%.2f", check_same$effect / check_same$mde)` times its minimum detectable effect of `r sprintf("%.2f", check_same$mde)`, and the normal approximation puts its power at `r sprintf("%.2f", check_same$normal)` against `r sprintf("%.2f", check_same$simulated)` simulated. The GfK minus MTurk difference in the expert statement's effect, `r sprintf("%.2f", check_diff$effect)` in the ex ante model with an MTurk effect of 0.3, has a minimum detectable effect of `r sprintf("%.2f", check_diff$mde)` and a normal-approximation power of `r sprintf("%.2f", check_diff$normal)` against `r sprintf("%.2f", check_diff$simulated)` simulated. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+The recommendation to a follow-up is to size the replication for the cross-sample question, not for the per-sample effects, which are detected with power 0.92 or more by 6,705 respondents for the expert statement and 0.69 or more for the negative argument (0.22 to 0.61 for the positive argument at the same N); and to say, if the replication is smaller, that it cannot distinguish agreement from a halving of the effect. The recommendation depends on the hypothesized half-sized differences (the models with GfK and the original at half of MTurk's effects) and on the three samples keeping their realized shares of the total.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`diagnose_ri.R`</summary>
+
+```{r}
+design_source(study, "diagnose_ri.R")
+```
+
+</details>
+
+<details><summary>`design_without_tests.R`</summary>
+
+```{r}
+design_source(study, "design_without_tests.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory's counts (MTurk 2,972, GfK 2,123, original 1,610) are the rows of the stacked file `coppock_generalizability_studies.RData` read from the maintained replication's `original/` folder; the paper's Table 1 reports 2,084 for GfK, the respondents who answered. The assignment procedure is not documented; the cell sizes and the original's 0.4 share fit independent draws. The inventory's "unweighted lm_robust HC2" is correct, with the survey weights for the original and GfK samples. The deposit holds no pre-treatment covariate and no sampling frame, so the models' heterogeneity comes from the sample, the weight, and residual noise. Not declared: how the three samples were drawn from their populations (each is the finite population of its realized respondents), the paper's other thirteen experiments (Studies 1 to 9 and 12 to 15; Studies 12 to 15 share these MTurk and GfK respondents), the power simulation (Figure 4), and the cross-study correlations and replication rates, which pool all fifteen experiments.
+## All fifteen studies: forty MTurk-original pairs
+
+```{r}
+meta_study <- "coppock_2019a_study_meta"
+meta_out <- file.path("studies", meta_study, "output")
+pars <- read_csv(file.path(meta_out, "parameters.csv"), show_col_types = FALSE)
+pairs <- read_csv(file.path(meta_out, "pairs.csv"), show_col_types = FALSE)
+check <- read_csv(file.path(meta_out, "real_data_check.csv"), show_col_types = FALSE)
+seeded <- read_csv(file.path(meta_out, "real_data_check_seeded_failure.csv"), show_col_types = FALSE)
+real <- read_csv(file.path(meta_out, "real_data_estimators.csv"), show_col_types = FALSE)
+errcor <- read_csv(file.path(meta_out, "error_correlation.csv"), show_col_types = FALSE)
+boot_se <- read_csv(file.path(meta_out, "error_boot_se.csv"), show_col_types = FALSE)
+models <- read_csv(file.path(meta_out, "meta_diagnosands.csv"), show_col_types = FALSE)
+meta_var <- read_csv(file.path(meta_out, "meta_variations.csv"), show_col_types = FALSE)
+f2 <- \(x) sprintf("%.2f", x)
+f3 <- \(x) sprintf("%.3f", x)
+pct <- \(x) sprintf("%.0f percent", 100 * x)
+e_pe <- "Pearson (the paper's)"
+e_rr <- "Replication rate (the paper's)"
+e_f3 <- "Figure 3 line (the paper's)"
+e_mom <- "Moments, study bootstrap"
+e_dem <- "Deming, all pairs"
+est_colors <- set_names(method_colors[1:5], c(e_pe, e_rr, e_f3, e_mom, e_dem))
+near <- \(x, y) !is.na(x) & abs(x - y) < 1e-9
+b_fit <- pars$b
+# One row of the diagnosands: a model, an estimator, an inquiry, and the parameters that pick out its row
+dg <- \(model_prefix, est, inq = "correlation", b = NULL, orig = NULL, share = NULL) {
+  out <- models |> filter(str_starts(model, model_prefix), estimator == est, inquiry == inq)
+  if (!is.null(b)) out <- out |> filter(near(.data$b, .env$b))
+  if (!is.null(orig)) out <- out |> filter(near(se_scale_orig, .env$orig))
+  if (!is.null(share)) out <- out |> filter(near(delta_study_share, .env$share))
+  stopifnot(nrow(out) == 1)
+  out
+}
+r_est <- \(est, inq = "correlation") real |> filter(estimator == est, inquiry == inq)
+v_at <- \(est, k_mult, n_mult, inq = "correlation") meta_var |> filter(estimator == est, inquiry == inq, near(study_multiplier, k_mult), near(respondent_multiplier, n_mult))
+model_names <- c("1." = "exact correspondence", "2." = "fitted", "3." = "face value (true correlation 0.85)", "4." = "half-size", "5." = "no correspondence")
+rr <- map(set_names(names(model_names)), \(m) dg(m, e_rr, "significance_agreement"))
+pe <- map(set_names(names(model_names)), \(m) dg(m, e_pe))
+mom <- map(set_names(names(model_names)), \(m) dg(m, e_mom))
+pe_orig <- map(c(quarter = 2, four = 0.5), \(o) dg("8.", e_pe, b = b_fit, orig = o))
+rr_orig <- map(c(quarter = 2, four = 0.5), \(o) dg("8.", e_rr, "significance_agreement", b = 1, orig = o))
+summary_inq <- c(b = "Forward slope b (original on MTurk)", sd_ratio = "SD ratio (symmetric)", reverse_slope = "Reverse slope (MTurk on original, inverted)", correlation = "Correlation of true effects", sigma_delta = "Departure SD sigma_delta", significance_agreement = "Expected significance agreement")
+real_cor <- r_est(e_mom)
+patriot <- errcor |> filter(study == "patriot_act")
+```
+
+The paper's headline claim pools all fifteen replications: across the `r pars$n_pairs` coefficients estimated in both an original sample and its MTurk replication, the estimates correlate at `r f2(r_est(e_pe)$estimate)`, and `r sprintf("%.1f percent", 100 * r_est(e_rr, "significance_agreement")$estimate)` of them agree on statistical significance. This section declares that comparison as a paired meta-analysis, in the frame of the [Coppock, Leeper, and Mullinix](coppock_leeper_mullinix_2018.qmd) and [Coppock and Green (2015)](coppock_green_2015.qmd) pages.
+
+### Declaration
+
+The unit is a pair: one standardized coefficient estimated in the original study's sample and in its MTurk replication. The twelve studies are the deposit's groups (Studies 10 and 11, 12 and 13, and 14 and 15 are one experiment each), and they contribute from one pair (concealed carry, death penalty) to nine (the Patriot Act frames). The inquiry is the correspondence between the true MTurk and original effects, and the questions are what the paper's correlation and replication rate estimate, how far the replication rate reflects correspondence rather than power, and how a replication literature should be sized.
+
+```{r}
+design_source(meta_study, "meta_design.R")
+```
+
+- **Model.** Study `s` has a true MTurk effect `m + sd_study * z_s`, and its coefficient `e` departs from it by `sd_within * z_se`. The true original effect is `a + b * tau_mt + delta`, with `delta` of SD `sigma_delta`, of which a share `delta_study_share` is shared by a study's coefficients. The parameters are the moments of the real pairs net of their sampling variances: the true MTurk effects have variance `r f3(pars$var_mt_net)` (SD `r f2(sqrt(pars$var_mt_net))`), the slope of original on MTurk is `r f2(b_fit)`, the departure SD is `r f2(pars$sigma_delta)`, and the correlation of the true effects is `r f2(pars$true_correlation)`. The intercept `a` moves no inquiry and is 0.
+- **Inquiry.** The correlation of the true effects, which the paper's 0.85 is read as; the forward slope `b` of original on MTurk (the axes of Figure 3), the reverse slope `var(tau_orig) / cov`, the SD ratio, and `sigma_delta`, which coincide or vanish only when the true effects lie on a line; and the expected significance agreement, the mean over pairs of the probability that the two estimates agree on significance at 0.05, given the pair's true effects and SEs. The last is what the paper's replication rate estimates, and it is less than 1 even when every original effect equals its MTurk counterpart, because neither study detects every effect. A meaningful difference is named in advance: a true correlation of 0.85, the published value taken at face value, against one near 1.
+- **Data strategy.** Each estimate is its true value plus a normal error at the published HC2 SE times `se_scale`. The samples are independent of each other. Within one study and sample, coefficients share respondents, so their errors are correlated; the correlations are taken from 1,000 bootstrap resamples of respondents within each sample, re-running the published regressions (`error_cov.R`; the bootstrap SDs are within `r pct(max(abs(boot_se$ratio - 1)))` of the HC2 SEs). They run from `r f2(min(errcor$correlation))` (Brader's two outcomes of one treatment) to `r f2(max(errcor$correlation))`, with the nine Patriot Act frames, which share a control group, at `r f2(min(patriot$correlation))` to `r f2(max(patriot$correlation))`. The published model draws them (`error_cor = 1`); model 6 sets them to zero. A number of studies `k` other than 12 resamples whole studies with their coefficients, SEs, and error correlations.
+- **Answer strategy.** The paper's three: the Pearson correlation of the 40 pairs of estimates (Introduction and Results I), the replication rate (the share of pairs whose significance at 0.05 agrees, sign ignored, Results I), and the line drawn through Figure 3 (weighted least squares of original on MTurk with weights `1 / se_mt^2`, `stat_smooth`'s classical interval). None of the first two carries an interval. Two alternatives: the method-of-moments correlation and slopes, with percentile intervals from a bootstrap that resamples whole studies, and the Deming slope of original on MTurk (`deming::deming`, jackknife interval), the Coppock, Leeper, and Mullinix page's estimator.
+
+#### The real data
+
+The declared estimators reproduce all `r nrow(check)` published values, each at its printed digits and against the maintained reproduction to within 1e-9: the four correlations of Results I (MTurk and original over all 40 and over the ten with a TESS/GfK version, and GfK with each), and the replication count (`r check$value[check$claim_id == "results_replicated"]` of `r check$value[check$claim_id == "results_orig_sig"]` significant originals significant on MTurk, `r check$value[check$claim_id == "results_nonsig_maintained"]` of `r check$value[check$claim_id == "results_orig_nonsig"]` nulls null on MTurk). Moving one MTurk estimate by two SEs makes `r sum(!seeded$reproduces)` of the `r nrow(seeded)` rows fail, so the check can fail; the printed 0.85 does not notice the move at two digits, and the maintained value does.
+
+```{r}
+real |>
+  transmute(Estimator = estimator, Inquiry = summary_inq[inquiry], Estimate = estimate, `Interval` = if_else(is.na(conf.low), NA_character_, str_c("[", f2(conf.low), ", ", f2(conf.high), "]"))) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(Estimate, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+Corrected for sampling error, the true effects correlate at `r f2(real_cor$estimate)` [`r f2(real_cor$conf.low)`, `r f2(real_cor$conf.high)`], the departure SD is `r f2(pars$sigma_delta)` on a spread of true effects of `r f2(sqrt(pars$var_mt_net))`, and the three slopes nearly coincide (`r f2(b_fit)`, `r f2(pars$sd_ratio)`, and `r f2(pars$reverse_slope)`). The Figure 3 line is lower, `r f2(r_est(e_f3, "b")$estimate)` [`r f2(r_est(e_f3, "b")$conf.low)`, `r f2(r_est(e_f3, "b")$conf.high)`], and its interval excludes 1; it regresses on an estimate measured with error.
+
+### Diagnosis
+
+Models vary the slope and the departure SD, then drop the error correlations, add study-level departures, and change the original samples' size alone, with 1,000 simulations each; a coverage near 0.95 has a simulation SE of about 0.007.
+
+**The replication rate measures power.** Under exact correspondence, where every original effect equals its MTurk counterpart, the expected significance agreement is `r f3(rr[["1."]]$mean_estimand)`, and the replication rate is unbiased for it (mean `r f3(rr[["1."]]$mean_estimate)`); `r pct(rr[["1."]]$share_at_or_below_0.725)` of simulations produce a rate at or below the published 72.5 percent. The published rate is what perfect correspondence gives at these sample sizes. It moves with correspondence, but slowly: the expected agreement is `r f3(rr[["2."]]$mean_estimand)` under the fitted model, `r f3(rr[["3."]]$mean_estimand)` with a true correlation of 0.85, `r f3(rr[["4."]]$mean_estimand)` when original effects are half of MTurk's, and `r f3(rr[["5."]]$mean_estimand)` with no correspondence at all, against a simulation SD of the rate of about `r f2(rr[["2."]]$sd_estimate)`. It moves as much with the sample sizes: with the original samples four times as large and exact correspondence, the expected agreement rises to `r f3(rr_orig$four$mean_estimand)`; with a quarter, it falls to `r f3(rr_orig$quarter$mean_estimand)`. A replication rate below 1 says that the studies were not powered to detect every effect, not that the effects differ.
+
+**The 0.85 as an estimate.** Sampling error in both sets of estimates pulls the Pearson correlation toward zero: under exact correspondence it averages `r f3(pe[["1."]]$mean_estimate)` and under the fitted model `r f3(pe[["2."]]$mean_estimate)` (true correlation `r f2(pe[["2."]]$mean_estimand)`). Read as a test against the published value taken at face value, the 0.85 is evidence of more correspondence than it states: when the true correlation is 0.85, the Pearson correlation averages `r f3(pe[["3."]]$mean_estimate)` and reaches 0.85 in `r pct(pe[["3."]]$share_at_or_above_0.85)` of simulations, against `r pct(pe[["1."]]$share_at_or_above_0.85)` under exact correspondence. With no correspondence it reaches 0.85 in `r if (pe[["5."]]$share_at_or_above_0.85 == 0) "none" else f3(pe[["5."]]$share_at_or_above_0.85)` of 1,000. How far it falls depends on the smaller samples, the originals (median SE `r f2(pars$median_se_orig)` against `r f2(pars$median_se_mt)` on MTurk): its bias is `r f3(pe_orig$quarter$bias)` with a quarter of the original respondents and `r f3(pe_orig$four$bias)` with four times as many. The moment correlation is close to unbiased (`r f3(mom[["2."]]$bias)` under the fitted model), but near a true value of 1 its study-bootstrap interval covers in only `r f3(mom[["2."]]$coverage)` of simulations: twelve clusters are few, and the estimate can exceed 1 where the truth cannot.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-cap: "The two published summaries under five models of correspondence. Left: the mean Pearson correlation of the estimates against the true correlation; the dotted line marks the published 0.85. Right: the expected significance agreement (the inquiry) and the mean replication rate; the dotted line marks the published 72.5 percent."
+gg_df <-
+  bind_rows(
+    map(names(model_names), \(m) dg(m, e_pe)) |> list_rbind() |> mutate(panel = "Pearson correlation", published = 0.85),
+    map(names(model_names), \(m) dg(m, e_rr, "significance_agreement")) |> list_rbind() |> mutate(panel = "Replication rate", published = 0.725)) |>
+  mutate(model_label = fct_inorder(model_names[str_sub(model, 1, 2)])) |>
+  select(panel, model_label, published, `True value` = mean_estimand, `Published estimator` = mean_estimate) |>
+  pivot_longer(c(`True value`, `Published estimator`), names_to = "quantity", values_to = "value")
+ggplot(gg_df, aes(value, model_label, color = quantity)) +
+  geom_vline(aes(xintercept = published), linetype = "dotted", color = "grey50") +
+  geom_point(size = 2.2) +
+  facet_wrap(~panel, scales = "free_x") +
+  scale_color_manual(values = c(`True value` = "grey30", `Published estimator` = method_colors[1])) +
+  scale_y_discrete(limits = rev) +
+  labs(x = NULL, y = NULL, color = NULL) +
+  theme_minimal(base_size = 9) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+**The slopes.** The Figure 3 line is attenuated by the error in the MTurk estimates (bias `r f3(dg("2.", e_f3, "b")$bias)` under the fitted model, coverage `r f3(dg("2.", e_f3, "b")$coverage)`), and the real line's `r f2(r_est(e_f3, "b")$estimate)` sits low even for it: under the fitted model the line averages `r f3(dg("2.", e_f3, "b")$mean_estimate)`. Deming is sound here because the fitted departure is small (median `r f3(dg("2.", e_dem, "b")$median_estimate)` against `r f3(b_fit)`), but with a departure large enough to make the true correlation 0.85 its median moves to `r f3(dg("3.", e_dem, "b")$median_estimate)` against a forward slope of 1, the lambda-weighted axis of the Coppock, Leeper, and Mullinix page, while the moment slope stays near 1 (`r f3(dg("3.", e_mom, "b")$median_estimate)`).
+
+```{r}
+map(names(summary_inq)[1:5], \(q) dg("2.", e_mom, q)) |>
+  list_rbind() |>
+  transmute(Summary = summary_inq[inquiry], `True value` = mean_estimand, `Mean estimate` = mean_estimate, `Median estimate` = median_estimate, Bias = bias, Coverage = coverage, `Mean interval width` = mean_ci_width) |>
+  gt() |>
+  fmt_number(-Summary, decimals = 3) |>
+  tab_caption("Under the fitted model: each summary of the true effects and its moment estimator with a study bootstrap.") |>
+  tab_options(table.font.size = "small")
+```
+
+**Error correlations and shared departures.** Dropping the within-study error correlations changes little: under the fitted model the Pearson correlation's bias is `r f3(dg("6.", e_pe, b = b_fit)$bias)` with independent errors against `r f3(pe[["2."]]$bias)` with them, and the moment correlation's coverage `r f3(dg("6.", e_mom, b = b_fit)$coverage)` against `r f3(mom[["2."]]$coverage)`. When the whole departure of the face-value model is shared by a study's coefficients, the moment correlation's coverage is `r f3(dg("7.", e_mom, share = 1)$coverage)`.
+
+<details><summary>All models</summary>
+
+```{r}
+models |>
+  transmute(Model = model, b, sigma_delta, `Errors` = if_else(is.na(error_cor), "bootstrap", "independent"), `Study share` = replace_na(delta_study_share, 0), `Original subjects` = 1 / replace_na(se_scale_orig, 1)^2, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, `Mean estimate` = mean_estimate, `Median estimate` = median_estimate, Bias = bias, RMSE = rmse, Coverage = coverage, `Share at or above 0.85` = share_at_or_above_0.85, `Share at or below 0.725` = share_at_or_below_0.725, Failed = failed, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(b, sigma_delta, Estimand, `Mean estimate`, `Median estimate`, Bias, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Coverage, `Share at or above 0.85`, `Share at or below 0.725`, Failed), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+The variations hold the fitted model and vary the number of studies (6, the published 12, 24, and 48) by the respondents per sample (half, as run, double, and four times, through `se_scale`), with `r meta_var$sims[1]` simulations each.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.8
+#| fig-cap: "Under the fitted model, by respondents per sample (a multiple of the published sizes, log scale) and number of studies: the mean width of the moment correlation's study-bootstrap interval (left) and the expected significance agreement (right). Solid lines are the published 12 studies."
+gg_df <-
+  meta_var |>
+  filter((estimator == e_mom & inquiry == "correlation") | (estimator == e_rr & inquiry == "significance_agreement")) |>
+  mutate(studies = factor(k, labels = str_c(sort(unique(k)), " studies")), value = if_else(inquiry == "correlation", mean_ci_width, mean_estimand),
+    panel = if_else(inquiry == "correlation", "Interval width, moment correlation", "Expected significance agreement"))
+ggplot(gg_df, aes(respondent_multiplier, value, linetype = studies)) +
+  geom_line(linewidth = 0.5, color = method_colors[1]) +
+  facet_wrap(~fct_rev(panel), scales = "free_y") +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4)) +
+  scale_linetype_manual(values = c("dotted", "solid", "dashed", "twodash")) +
+  labs(x = "Respondents per sample (multiple)", y = NULL, linetype = NULL) +
+  theme_minimal(base_size = 9) + theme(legend.position = "right", panel.grid.minor = element_blank())
+```
+
+Unlike the lab-field literature, where more studies narrow the interval most, this one is limited by the respondents within each sample: the moment correlation's interval is `r f2(v_at(e_mom, 1, 1)$mean_ci_width)` wide as run, `r f2(v_at(e_mom, 1, 4)$mean_ci_width)` with four times the respondents, and `r f2(v_at(e_mom, 4, 1)$mean_ci_width)` with four times the studies. The spread of the true effects here (SD `r f2(sqrt(pars$var_mt_net))`) is about twice the median original SE, so each pair says a lot about the cloud once its errors are small. The expected agreement does not depend on the number of studies at all and rises only to `r f3(v_at(e_rr, 1, 4, "significance_agreement")$mean_estimand)` with four times the respondents: a replication rate near 1 needs every effect to be large relative to its SE, which no realistic sample size achieves when some true effects are near zero.
+
+<details><summary>All variations</summary>
+
+```{r}
+meta_var |>
+  arrange(estimator, inquiry, k, respondent_multiplier) |>
+  transmute(Estimator = estimator, Inquiry = inquiry, Studies = k, `Respondent multiple` = respondent_multiplier, Estimand = mean_estimand, `Median estimate` = median_estimate, Bias = bias, RMSE = rmse, Coverage = coverage, `Mean interval width` = mean_ci_width, Failed = failed, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(Estimand, `Median estimate`, Bias, RMSE, `Mean interval width`), n_sigfig = 3) |>
+  fmt_number(c(Coverage, Failed), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+**A synthesis.** The paper's conclusion, that MTurk replications recover the original effects, is stronger than its numbers say. The correlation of 0.85 is attenuated by sampling error, and corrected it is `r f2(real_cor$estimate)`; a literature whose true correlation were 0.85 would rarely produce a raw 0.85. The replication rate of 72.5 percent is the agreement exact correspondence produces at these sample sizes, and it would read as a failure to replicate only against a benchmark of 1 that no design meets. A replication report should state the agreement expected under exact correspondence beside the observed rate, and report the corrected correlation with a study-clustered interval.
+
+**A new replication.** A new original-MTurk pair adds one study's coefficients to this cloud. To test whether its effects match the original's, the inquiry is the difference in effects, and the [free-trade section](#studies-10-and-11-free-trade-hiscox-2006-three-samples) shows how large a sample that takes. To add to the literature's correspondence, report each coefficient's estimate and SE in both samples and the covariance of a study's coefficients within a sample (here from a bootstrap of respondents); a reanalysis then corrects the correlation by moments. Significance agreement should not be the outcome measure, because it is mostly a function of power.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(meta_study, "data.R")
+```
+
+</details>
+
+<details><summary>`error_cov.R`</summary>
+
+```{r}
+design_source(meta_study, "error_cov.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(meta_study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`real_data_estimators.R`</summary>
+
+```{r}
+design_source(meta_study, "real_data_estimators.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(meta_study, "meta_diagnose.R")
+```
+
+</details>
+
+**Known issues.** The pairs are the maintained reproduction's per-sample estimates; the published values are the printed ones and the reproduction's. Significance in the declaration uses the normal critical value, the paper's `lm_robust` p-values the t distribution; with hundreds of respondents per sample the two agree. The MTurk omnibus surveys put Studies 7 and 9, and Studies 10 to 15, on the same respondents, but the deposit's IDs are study-specific, so cross-study error correlations are set to zero (independent assignments make them zero to first order). The bootstrap correlations among unrelated coefficients carry Monte Carlo noise of about 0.03. The ten TESS/GfK coefficients enter the real-data check but not the declaration; the free-trade section declares the three-sample design. Not declared here: Table 2's randomization-inference test of effect heterogeneity and Figure 4's power simulation for it, which are within-sample questions.

@@ -1,0 +1,77 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+12:39:04 All results, overreporting: model 11 of 18 done
+12:39:42 All results, overreporting: model 12 of 18 done
+12:40:08 All results, overreporting: model 17 of 18 done
+12:40:34 All results, overreporting: model 18 of 18 done
+12:44:16 All results, underreporting: model 11 of 18 done
+12:47:51 All results, underreporting: model 12 of 18 done
+12:49:48 All results, underreporting: model 17 of 18 done
+12:51:44 All results, underreporting: model 18 of 18 done
+12:52:06 Authoritarian regimes, overreporting: model 11 of 18 done
+12:52:27 Authoritarian regimes, overreporting: model 12 of 18 done
+12:52:44 Authoritarian regimes, overreporting: model 17 of 18 done
+12:53:01 Authoritarian regimes, overreporting: model 18 of 18 done
+12:53:22 Authoritarian regimes, underreporting: model 11 of 19 done
+12:53:41 Authoritarian regimes, underreporting: model 12 of 19 done
+12:53:59 Authoritarian regimes, underreporting: model 18 of 19 done
+12:54:18 Authoritarian regimes, underreporting: model 19 of 19 done
+12:54:40 Racial prejudice, underreporting: model 11 of 18 done
+12:55:03 Racial prejudice, underreporting: model 12 of 18 done
+12:55:25 Racial prejudice, underreporting: model 17 of 18 done
+12:55:48 Racial prejudice, underreporting: model 18 of 18 done
+12:56:09 Religious prejudice, underreporting: model 11 of 18 done
+12:56:30 Religious prejudice, underreporting: model 12 of 18 done
+12:56:50 Religious prejudice, underreporting: model 17 of 18 done
+12:57:10 Religious prejudice, underreporting: model 18 of 18 done
+12:57:30 Sexual orientation, overreporting: model 11 of 19 done
+12:57:48 Sexual orientation, overreporting: model 12 of 19 done
+12:58:06 Sexual orientation, overreporting: model 18 of 19 done
+12:58:24 Sexual orientation, overreporting: model 19 of 19 done
+12:58:44 Sexual orientation, underreporting: model 11 of 18 done
+12:59:04 Sexual orientation, underreporting: model 12 of 18 done
+12:59:23 Sexual orientation, underreporting: model 17 of 18 done
+12:59:41 Sexual orientation, underreporting: model 18 of 18 done
+13:00:01 Turnout, overreporting: model 11 of 18 done
+13:00:21 Turnout, overreporting: model 12 of 18 done
+13:00:42 Turnout, overreporting: model 17 of 18 done
+13:01:02 Turnout, overreporting: model 18 of 18 done
+13:01:22 Vote buying, underreporting: model 11 of 19 done
+13:01:43 Vote buying, underreporting: model 12 of 19 done
+13:02:02 Vote buying, underreporting: model 18 of 19 done
+13:02:21 Vote buying, underreporting: model 19 of 19 done
+Warning messages:
+1: Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile(). 
+2: Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile(). 
+3: Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile(). 
+4: Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile(). 
+5: Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile(). 
+6: Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile(). 

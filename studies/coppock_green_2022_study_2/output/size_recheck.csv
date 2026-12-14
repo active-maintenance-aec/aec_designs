@@ -1,0 +1,76 @@
+design,inquiry,estimator,mean_estimand,bias,sd_estimate,power,coverage,sims
+"Ex ante, effect = 0, slope = 0",diff_employers,diff_employers DIM,0,-0.003338653812108963,0.15518450794657002,0.054,0.946,2000
+"Ex ante, effect = 0, slope = 0",diff_officials,diff_officials DIM,0,-0.001926074924950867,0.035755211803007954,0.0585,0.9415,2000
+"Ex ante, effect = 0, slope = 0",diff_prayer,diff_prayer DIM,0,-0.004162303283414592,0.13474230967153633,0.0435,0.9565,2000
+"Ex ante, effect = 0, slope = 0",diff_prayer_amend,diff_prayer_amend DIM,0,5.486417418543168e-4,0.15339201718348122,0.049,0.951,2000
+"Ex ante, effect = 0, slope = 0",diff_ssm_amend,diff_ssm_amend DIM,0,-8.081831212524797e-4,0.16997408076711265,0.061,0.939,2000
+"Ex ante, effect = 0, slope = 0",original_employers,original_employers DIM,0,0.004286830999039444,0.13184792801891404,0.0505,0.9495,2000
+"Ex ante, effect = 0, slope = 0",original_employers,original_employers Lin,0,0.0052027115566250165,0.12153702895384241,0.046,0.954,2000
+"Ex ante, effect = 0, slope = 0",original_officials,original_officials DIM,0,0.0014084821709108846,0.03021816082964454,0.0505,0.9495,2000
+"Ex ante, effect = 0, slope = 0",original_officials,original_officials Lin,0,0.0014094797729211793,0.02902667073392699,0.05,0.95,2000
+"Ex ante, effect = 0, slope = 0",original_prayer,original_prayer DIM,0,0.004718489071929455,0.11477478162650963,0.0405,0.9595,2000
+"Ex ante, effect = 0, slope = 0",original_prayer,original_prayer Lin,0,0.004944906153857025,0.10993338285756062,0.039,0.961,2000
+"Ex ante, effect = 0, slope = 0",original_prayer_amend,original_prayer_amend DIM,0,0.001295612264601551,0.13353431191299311,0.0515,0.9485,2000
+"Ex ante, effect = 0, slope = 0",original_prayer_amend,original_prayer_amend Lin,0,0.0012697978627985236,0.12768297307007104,0.0495,0.9505,2000
+"Ex ante, effect = 0, slope = 0",original_ssm_amend,original_ssm_amend DIM,0,0.0021523086199581706,0.1463576306308937,0.0575,0.9425,2000
+"Ex ante, effect = 0, slope = 0",original_ssm_amend,original_ssm_amend Lin,0,0.0027578464364470152,0.13701503655859565,0.056,0.944,2000
+"Ex ante, effect = 0, slope = 0",replication_employers,replication_employers DIM,0,9.48177186918626e-4,0.07878354658591764,0.046,0.954,2000
+"Ex ante, effect = 0, slope = 0",replication_employers,replication_employers Lin,0,0.0019571126242976054,0.07161328588348159,0.0455,0.9545,2000
+"Ex ante, effect = 0, slope = 0",replication_officials,replication_officials DIM,0,-5.175927540400567e-4,0.017993275850564174,0.0535,0.9465,2000
+"Ex ante, effect = 0, slope = 0",replication_officials,replication_officials Lin,0,-4.797086518865014e-4,0.017246230203380463,0.057,0.943,2000
+"Ex ante, effect = 0, slope = 0",replication_prayer,replication_prayer DIM,0,5.561857885152202e-4,0.07271354980463021,0.051,0.949,2000
+"Ex ante, effect = 0, slope = 0",replication_prayer,replication_prayer Lin,0,8.156583098712721e-4,0.06751054052438173,0.05,0.95,2000
+"Ex ante, effect = 0, slope = 0",replication_prayer_amend,replication_prayer_amend DIM,0,0.0018442540064572454,0.07895870239081071,0.047,0.953,2000
+"Ex ante, effect = 0, slope = 0",replication_prayer_amend,replication_prayer_amend Lin,0,0.0019153515693858551,0.07387502236495738,0.0485,0.9515,2000
+"Ex ante, effect = 0, slope = 0",replication_ssm_amend,replication_ssm_amend DIM,0,0.0013441254986943907,0.08156905226013302,0.047,0.953,2000
+"Ex ante, effect = 0, slope = 0",replication_ssm_amend,replication_ssm_amend Lin,0,0.0020577399188978695,0.07806293687168345,0.049,0.951,2000
+"Ex ante, effect = 0.1, slope = 0",diff_employers,diff_employers DIM,-6.571165724811312e-5,0.006697845784014484,0.14801014715567304,0.0425,0.9575,2000
+"Ex ante, effect = 0.1, slope = 0",diff_officials,diff_officials DIM,0,4.478906149660478e-4,0.034011142083654404,0.0445,0.9555,2000
+"Ex ante, effect = 0.1, slope = 0",diff_prayer,diff_prayer DIM,0,0.004926405072906261,0.1379978099386983,0.0515,0.9485,2000
+"Ex ante, effect = 0.1, slope = 0",diff_prayer_amend,diff_prayer_amend DIM,0,0.0028625096883955585,0.1556601098018457,0.054,0.946,2000
+"Ex ante, effect = 0.1, slope = 0",diff_ssm_amend,diff_ssm_amend DIM,0,-2.903477471692315e-4,0.16204811381973094,0.047,0.953,2000
+"Ex ante, effect = 0.1, slope = 0",original_employers,original_employers DIM,0.21435142594296236,-0.003369427347623888,0.12594281199606913,0.3835,0.96,2000
+"Ex ante, effect = 0.1, slope = 0",original_employers,original_employers Lin,0.21435142594296236,-0.0038484217404764656,0.11815288311838049,0.4225,0.956,2000
+"Ex ante, effect = 0.1, slope = 0",original_officials,original_officials DIM,0,4.745715332277491e-4,0.029389164352712802,0.048,0.952,2000
+"Ex ante, effect = 0.1, slope = 0",original_officials,original_officials Lin,0,2.8894957641226102e-5,0.028350303195193886,0.0525,0.9475,2000
+"Ex ante, effect = 0.1, slope = 0",original_prayer,original_prayer DIM,0,-0.001226372385818277,0.11780422167739649,0.052,0.948,2000
+"Ex ante, effect = 0.1, slope = 0",original_prayer,original_prayer Lin,0,-0.002422965569969557,0.11327555384026239,0.053,0.947,2000
+"Ex ante, effect = 0.1, slope = 0",original_prayer_amend,original_prayer_amend DIM,0,-0.001430662474804042,0.13312306945583297,0.051,0.949,2000
+"Ex ante, effect = 0.1, slope = 0",original_prayer_amend,original_prayer_amend Lin,0,-0.003304153573566277,0.12702617248935222,0.05,0.95,2000
+"Ex ante, effect = 0.1, slope = 0",original_ssm_amend,original_ssm_amend DIM,0,0.0010245249016859184,0.14075730120273086,0.044,0.956,2000
+"Ex ante, effect = 0.1, slope = 0",original_ssm_amend,original_ssm_amend Lin,0,-5.474056811371713e-4,0.13440208869163547,0.0465,0.9535,2000
+"Ex ante, effect = 0.1, slope = 0",replication_employers,replication_employers DIM,0.21428571428571425,0.0033284184363777513,0.07825054737598361,0.788,0.953,2000
+"Ex ante, effect = 0.1, slope = 0",replication_employers,replication_employers Lin,0.21428571428571425,0.0019005880782834083,0.07311049548964016,0.8325,0.954,2000
+"Ex ante, effect = 0.1, slope = 0",replication_officials,replication_officials DIM,0,9.224621481937281e-4,0.017753333124785577,0.043,0.957,2000
+"Ex ante, effect = 0.1, slope = 0",replication_officials,replication_officials Lin,0,6.302759764833076e-4,0.016626282897788378,0.0455,0.9545,2000
+"Ex ante, effect = 0.1, slope = 0",replication_prayer,replication_prayer DIM,0,0.003700032687088256,0.07044234705112297,0.047,0.953,2000
+"Ex ante, effect = 0.1, slope = 0",replication_prayer,replication_prayer Lin,0,0.002458423712034365,0.06548453616308406,0.046,0.954,2000
+"Ex ante, effect = 0.1, slope = 0",replication_prayer_amend,replication_prayer_amend DIM,0,0.001431847213592025,0.08090626428933706,0.0445,0.9555,2000
+"Ex ante, effect = 0.1, slope = 0",replication_prayer_amend,replication_prayer_amend Lin,0,1.0401050744019657e-4,0.07589888917026638,0.047,0.953,2000
+"Ex ante, effect = 0.1, slope = 0",replication_ssm_amend,replication_ssm_amend DIM,0,7.341771545064477e-4,0.08705957144213577,0.0525,0.9475,2000
+"Ex ante, effect = 0.1, slope = 0",replication_ssm_amend,replication_ssm_amend Lin,0,-8.864342834494074e-4,0.08141120887108905,0.053,0.947,2000
+Sharp null,diff_employers,diff_employers DIM,0,-0.003856312314052412,0.1547850290880878,0.0505,0.9495,2000
+Sharp null,diff_officials,diff_officials DIM,0,-2.0107851800501552e-4,0.03460254294720321,0.0565,0.9435,2000
+Sharp null,diff_prayer,diff_prayer DIM,0,0.005117494210239671,0.14019051009923258,0.0555,0.9445,2000
+Sharp null,diff_prayer_amend,diff_prayer_amend DIM,0,0.0015486916976918729,0.15560991571791033,0.05,0.95,2000
+Sharp null,diff_ssm_amend,diff_ssm_amend DIM,0,0.0021507822402440607,0.17186961084625618,0.054,0.946,2000
+Sharp null,original_employers,original_employers DIM,0,0.0032685233689477722,0.13097253189002722,0.0415,0.9585,2000
+Sharp null,original_employers,original_employers Lin,0,0.004669255209753459,0.12269452430164061,0.0455,0.9545,2000
+Sharp null,original_officials,original_officials DIM,0,-1.1283504298571525e-4,0.02945864604942143,0.0595,0.9405,2000
+Sharp null,original_officials,original_officials Lin,0,2.1699401983532506e-4,0.028397080603592972,0.0515,0.9485,2000
+Sharp null,original_prayer,original_prayer DIM,0,-0.004369839839344319,0.11767983765603966,0.0585,0.9415,2000
+Sharp null,original_prayer,original_prayer Lin,0,-0.003103453237164441,0.11182413136795727,0.0585,0.9415,2000
+Sharp null,original_prayer_amend,original_prayer_amend DIM,0,-0.00230562300052297,0.13246063828873572,0.0455,0.9545,2000
+Sharp null,original_prayer_amend,original_prayer_amend Lin,0,-8.383113476302953e-4,0.12656139117914106,0.0465,0.9535,2000
+Sharp null,original_ssm_amend,original_ssm_amend DIM,0,-0.003344975102557326,0.14551795128435496,0.0525,0.9475,2000
+Sharp null,original_ssm_amend,original_ssm_amend Lin,0,-0.0015392498268932148,0.13691475760695687,0.0525,0.9475,2000
+Sharp null,replication_employers,replication_employers DIM,0,-5.877889451129974e-4,0.07963301524919138,0.056,0.944,2000
+Sharp null,replication_employers,replication_employers Lin,0,-9.411462995414836e-4,0.07243937304692268,0.051,0.949,2000
+Sharp null,replication_officials,replication_officials DIM,0,-3.139135609912125e-4,0.017637503821742524,0.049,0.951,2000
+Sharp null,replication_officials,replication_officials Lin,0,-3.951131081075318e-4,0.0170422345706181,0.0495,0.9505,2000
+Sharp null,replication_prayer,replication_prayer DIM,0,7.476543708953856e-4,0.07156138169540545,0.0465,0.9535,2000
+Sharp null,replication_prayer,replication_prayer Lin,0,4.893119110767009e-4,0.06611428647813337,0.0475,0.9525,2000
+Sharp null,replication_prayer_amend,replication_prayer_amend DIM,0,-7.569313028305058e-4,0.08032083252706432,0.053,0.947,2000
+Sharp null,replication_prayer_amend,replication_prayer_amend Lin,0,-9.493841959358937e-4,0.0764184717232182,0.055,0.945,2000
+Sharp null,replication_ssm_amend,replication_ssm_amend DIM,0,-0.001194192862324572,0.08575228281678356,0.055,0.945,2000
+Sharp null,replication_ssm_amend,replication_ssm_amend Lin,0,-0.001647082318396816,0.07936553251908762,0.052,0.948,2000

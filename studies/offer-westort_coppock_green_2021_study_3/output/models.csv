@@ -1,0 +1,11 @@
+design,family,rho,effect,scale
+Sharp null,Sharp null,NA,NA,NA
+"Additive probit, rho = 1",Additive probit,1,NA,NA
+"Additive probit, rho = 0",Additive probit,0,NA,NA
+"Additive probit with profile deviations, rho = 1",Additive probit,1,NA,NA
+"Ex ante, one best profile, effect = 0",Ex ante,NA,0,NA
+"Ex ante, one best profile, effect = 0.05",Ex ante,NA,0.05,NA
+"Ex ante, one best profile, effect = 0.1",Ex ante,NA,0.1,NA
+"Ex ante, one best profile, effect = 0.2",Ex ante,NA,0.2,NA
+"Ex ante, additive at half the fitted effects",Ex ante,NA,NA,0.5
+"Ex ante, additive at twice the fitted effects",Ex ante,NA,NA,2

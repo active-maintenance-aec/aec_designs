@@ -1,0 +1,288 @@
+---
+title: "Barari, Coppock, Graham, and Padgett (2024)"
+subtitle: "Did Trump's indictments rally his base? Evidence from the counterfactual format. *Public Opinion Quarterly* 88 (4)."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/barari_etal_2024.html)
+
+```{r}
+source("R/site.R")
+study <- "barari_etal_2024_study_1"
+```
+
+```{r}
+variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+mde <-
+  variations |>
+  filter(share == 0.5, !blocked, method == "DIM") |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(
+    mde = 2.8 * sd_estimate,
+    estimand = if_else(str_starts(inquiry, "docs"), "Belief about documents", "Vote question"),
+    group = str_extract(inquiry, "[a-z]+$"),
+    inquiry = str_replace_all(inquiry, "_", " ")
+  )
+# Points are hundredths of the [-1, 1] scale.
+mde_range <- function(kind, size, groups = unique(mde$group)) {
+  x <- 100 * mde$mde[mde$estimand %in% kind & mde$n == size & mde$group %in% groups]
+  str_flatten(unique(sprintf("%.1f", range(x))), " to ")
+}
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+n_range <- function(effect_points) {
+  n_needed <- mde |> summarize(k = mean(mde * sqrt(n)), .by = inquiry) |> mutate(n_needed = (100 * k / effect_points)^2)
+  str_flatten(scales::label_comma()(unique(signif(range(n_needed$n_needed), 2))), " to ")
+}
+sd_gap <-
+  variations |>
+  filter(share == 0.5, !blocked, method == "DIM") |>
+  summarize(ratio = max(sd_estimate) / min(sd_estimate), .by = c(inquiry, n))
+check <-
+  variations |>
+  filter(share == 0.5, !blocked, method == "DIM", n == 4771, model == "Ex ante, effect = 0.1, slope = 0") |>
+  mutate(normal_power = pnorm(mean_estimand / sd_estimate - qnorm(0.975)))
+grid_power <- function(effect, size, groups = c("democratic", "republican", "neither")) {
+  x <- variations$power[variations$share == 0.5 & !variations$blocked & variations$method == "DIM" & variations$n == size &
+    variations$model == sprintf("Ex ante, effect = %s, slope = 0", effect) & str_extract(variations$inquiry, "[a-z]+$") %in% groups]
+  str_flatten(unique(sprintf("%.2f", range(x))), " to ")
+}
+partisan <- c("democratic", "republican")
+```
+
+**Abstract.** Barari, Coppock, Graham, and Padgett (2024) asked 4,771 SurveyMonkey respondents how Trump's indictment changed their belief that he mishandled documents and their vote, and assigned half of them at random to a change format (more likely, no change, or less likely) and half to a counterfactual format (the opinion held, and the opinion had they not heard of the indictment). The declaration treats the two formats as two measurements of the same self-assessed effect, takes the weighted gap between the formats' mean reported effects in each of six topic by primary party cells as the inquiry, and reproduces the difference of the paper's Table 2 arm means in every cell. The diagnosis finds the estimators unbiased with conservative standard errors, and the gaps the paper found (20 to 65 points in five of the six cells) detected with power close to 1, while a 5 point gap goes undetected more often than not in every cell. The redesign varies the number of respondents, the share assigned to the change format, and blocking: putting 80 percent in the change format, whose answers are far more dispersed, narrows the estimates by up to 22 percent, and blocking adds nothing. The lesson for the next experiment is that its size turns on the smallest gap worth detecting: for the difference in means, a 10 point gap first reaches power 0.8 in every cell at 9,500 respondents (`r grid_power(0.1, 9500)`), and a 5 point gap needs 19,000 in the partisan cells (`r grid_power(0.05, 19000, partisan)`) and more than the largest size simulated among respondents who vote in neither primary.
+
+## Study 1: question format experiment on the Trump indictment
+
+### Declaration
+
+```{r}
+design_source(study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 4,771 SurveyMonkey respondents (June 22 to 27, 2023) whose question format is recorded. The paper reports 5,011 completes and the deposit holds 4,838; the 67 respondents the deposit lacks an arm for answered no outcome question, so they cannot enter a declaration. Each respondent answered two topics: whether Trump mishandled documents (`docs`), and a vote question (`vote`: the Republican primary for Republican primary voters, the general election for everyone else). The outcome is the respondent's reported effect of the indictment on a [-1, 1] scale: the change format scores "more likely", "no change", and "less likely" as 1, 0, and -1, and the counterfactual format scores the difference between the opinion held and the opinion had the respondent not heard of the indictment. Item nonresponse (126 respondents on `docs`, 208 on `vote`) is held fixed across arms: the responders are the population. It is not arm-independent in the data (the counterfactual format loses more respondents, up to 13 percent on the vote question among respondents who vote in neither primary (12 percent among Democratic primary voters) against 1 percent in the change format), so the declaration assumes away a difference the paper's estimates also ignore. The codebook does not give the question order; the political items used as covariates are assumed to precede the format questions.
+- **Inquiries.** The paper never contrasts the arms in a regression. Table 2 reports each format's weighted mean reported effect side by side, and the argument is that they disagree. The declared inquiry is that disagreement: the change format's mean reported effect minus the counterfactual format's, weighted, within each of Table 2's six topic by primary party cells (belief for Republican, Democratic, and neither-primary respondents, and the vote question for the same three groups). Both formats are measuring the same thing, a respondent's self-assessed effect of the indictment, so each respondent has a reported effect under each format and the contrast is an average effect of question format. The weights are the poll's raking weights. The inquiry is the weighted format effect, so the estimand is the effect in the weighted respondents rather than the unweighted sample.
+- **Data strategy.** Independent coin flips at 0.5 between the formats. The assignment procedure is not documented ("random halves"); the arms are 2,424 and 2,347, which is what coin flips would produce. A fixed split of all 4,838 cannot be ruled out, because the 67 respondents with no recorded arm are missing from the count.
+- **Answer strategy.** The weighted difference in means with HC2 standard errors in each cell, which equals the difference of Table 2's two arm means with its standard errors added in quadrature, and Lin's covariate adjustment on twelve covariates (Trump favorability, Biden approval, ideology, 2020 vote, party, age, education, gender, and race).
+
+#### The real data
+
+On the real data the declared estimator returns the difference of the paper's Table 2 arm means in every cell, with the standard errors added in quadrature (all values in points; `reproduces` compares the printed precision).
+
+```{r}
+read_csv(file.path("studies", study, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(
+    inquiry = str_replace(inquiry, "_", ": "),
+    inquiry = str_to_sentence(inquiry),
+    reproduces = if_else(reproduces, "yes", "no")
+  ) |>
+  select(Cell = inquiry, `Change format` = published_change, `Counterfactual format` = published_counterfactual,
+    `Published contrast` = published_contrast, `Declared contrast` = declared_contrast,
+    `Published SE` = published_contrast_se, `Declared SE` = declared_contrast_se, Reproduces = reproduces,
+    `Lin contrast` = lin_contrast, `Lin SE` = lin_contrast_se) |>
+  gt() |>
+  tab_options(table.font.size = "small")
+```
+
+The arm means themselves also reproduce: for example, the Republican primary voters' counterfactual-format mean on the documents question is 2.5 points (SE 0.6) and their change-format mean is -23.4 points (SE 2.8), as in Table 2 (`output/arm_check.csv` has all twelve).
+
+### Diagnosis
+
+The format effect is large in five of the six cells: 20 to 65 points against standard errors of 2 to 4. Power to detect the observed effects is therefore close to 1, and the diagnosis is mostly about precision and the standard errors. The exception is the vote question among respondents who intend to vote in neither primary, where the published contrast is -10.8 points (SE 4.1).
+
+The ex ante models fix the gap between the formats and leave each format's spread to the data. The change format's answers start from their own Copula OLS draw at rho = 0, so they keep the spread they have in the data (a standard deviation of 0.7 to 0.8, 36 to 40 percent of them 0), and only their mean moves, by the hypothesized effect. The counterfactual format's answers sit near 0 (a standard deviation of about 0.14). Each change-format answer is rounded onto -1, 0, or 1 with the probabilities that preserve the respondent's expected value, and the rounding is balanced within each topic by primary party cell (randomizr's `balanced_ra()`, holding the weighted total of steps up to its expectation), so each cell's weighted average effect is the hypothesized one to within 0.3 points. The figure shows the effects a future format comparison might care about (a 2.5 to 20 point shift), not the effects this study found. Each panel is one cell, and its two lines are two estimators of the same format effect, the difference in means and Lin's adjustment.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power by ex ante format effect, on the [-1, 1] scale. One panel per cell; the two lines in a panel are two estimators of that cell's format effect (the difference in means and Lin). Dotted lines mark 0.05 and 0.8."
+power_plot(study, x = "effect", x_label = "Format effect (change minus counterfactual), [-1, 1] scale", keep = slope == 0)
+```
+
+Under the ex ante models the tests are conservative (rejection rates of 0.00 to 0.01 under no effect, coverage 0.99 to 1.00 across every ex ante row). A 2.5 point shift is detected with power 0.03 to 0.10 depending on the cell, a 5 point shift with power 0.10 to 0.39, a 10 point shift with power 0.57 to 0.99, and a 20 point shift with power 1. The ex ante change-format answers keep the spread of the data, as the ex post models' do (a standard deviation of about 0.8 across -1, 0, and 1), so the noise in the contrast is about the same under both families: the standard deviation of the estimates is 0.018 to 0.036 under the ex ante models and 0.017 to 0.034 under the Copula OLS and Forest models. The contrast between a change format and a counterfactual format is therefore a noisy one, and a 5 point shift goes undetected more often than not in every cell.
+
+Both estimators rely only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each respondent's counterfactual-format outcome against their change-format outcome under each ex post model (belief that Trump mishandled documents, for 400 respondents); the dashed line is no effect. Control is the counterfactual format and treated is the change format.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The change format's answer is one of -1, 0, and 1, so a change-format outcome imputed for a counterfactual-format respondent must be one of the three, and every outcome must lie in [-1, 1]. The Copula OLS and Forest models respect both constraints. In the change format, Copula OLS fits an ordered logit and Forest a probability forest; a respondent's draw falls inside the interval of their own category, and the imputed answer is the category whose predicted probabilities contain the draw. In the counterfactual format, a respondent's residual is drawn only from those that keep the imputed answer inside [-1, 1]. The constant-effect model and the ex ante shifts round each target onto the two categories that bracket it (balanced, as above), so the sharp null and the constant model also stay on the support. The table counts potential outcomes off the support (outside [-1, 1], or a change-format outcome that is not -1, 0, or 1) under every model: there are none.
+
+```{r}
+read_csv(file.path("studies", study, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study, control = "docs_Z_counterfactual", treated = "docs_Z_change", axis_label = "Reported effect", jitter = 0.01, ncol = 4)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 8
+ex_post_plot(study)
+```
+
+Neither estimator is biased under any model (the largest bias is 0.003 on the [-1, 1] scale, under the constant-effect model, and no bias in the difference in means exceeds 0.11 of a standard deviation). The constant-effect model has the largest bias because it cannot reproduce the counterfactual format's shape: adding a constant to change-format answers on -1, 0, and 1 cannot produce a near-zero arm, and the counterfactual-format answers it imputes have a standard deviation 3.7 to 4.5 times the observed one (0.58 and 0.61 against 0.15 and 0.14 on the documents and vote questions; `output/fidelity_check.csv`). Coverage under the models that tie a respondent's two answers loosely (rho = 0) is 0.98 to 1.00, and 0.97 to 1.00 at rho = 1: the Neyman standard errors are conservative when effects vary across respondents, as they should be. Under the constant-effect model coverage is 0.94 to 0.97, and under the sharp null 0.94 to 0.96. Lin adjustment narrows the standard deviation of the estimates by 0.2 to 17 percent under the Copula OLS and Forest models, where the covariates predict the change-format answer, and by at most 13 percent under the ex ante models.
+
+```{r}
+diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study)
+```
+
+</details>
+
+### Redesign
+
+A future format comparison needs to know how many respondents it takes to pin down the gap between two question formats, and how to split them. The variations hold five models fixed. Three are ex ante format effects of 0, 0.05, and 0.1 on the [-1, 1] scale: the change format's mean sits that far from the counterfactual format's, and each format keeps its own spread. Two are Copula OLS at rho = 0 and 1, under which the change format's answers keep the spread they have in the data and the effects vary across respondents as the data allow. Both estimators rely only on random assignment, so the Copula OLS models serve to check the standard errors and the size of the noise rather than an estimator's assumption.
+
+The variations change one thing at a time from the design as run (4,771 respondents, half assigned to each format, no blocking): the number of respondents (2,400 to 19,000), the share assigned to the change format (0.5, 0.65, and 0.8), and blocking on primary party and Trump favorability. The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, weights included, and the groups keep their realized proportions (Democratic primary voters 40 percent, Republican 42, neither 18). The as-run assignment (independent coin flips) is defined for any N, so unlike the body-worn camera trial the baseline is the design as run. Untested: a format effect that varies by respondent beyond what the models give, nonresponse that differs by format, and a design with a third arm.
+
+Power says little for the gaps this study found (20 to 65 points), so the figure shows precision, the standard deviation of the estimates in points, in every cell.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+#| fig-cap: "Standard deviation of the estimates (points) by number of respondents (log scale), half assigned to each format. The two lines in a panel are the difference in means and Lin's adjustment."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(share == 0.5, !blocked, model %in% c("Ex ante, effect = 0.05, slope = 0", "Copula OLS, rho = 0", "Copula OLS, rho = 1")) |>
+  mutate(
+    sd_points = 100 * sd_estimate,
+    model = factor(model, levels = c("Ex ante, effect = 0.05, slope = 0", "Copula OLS, rho = 0", "Copula OLS, rho = 1"),
+      labels = c("Ex ante, 5 points", "Copula OLS, rho = 0", "Copula OLS, rho = 1")),
+    inquiry = str_replace_all(inquiry, "_", " ")
+  )
+variations_plot(gg_df, y = "sd_points", y_label = "SD of estimates (points)", cols = "model", rows = "inquiry", x_label = "Respondents", base_size = 10)
+```
+
+The standard deviation here is that of a future study that draws new respondents: each resample is a new population, so it includes the variation in the population's own format effect, and it is larger than the realized-sample standard deviations in the diagnosis above (RMSE in the table below, which measures error against each resample's own effect, is smaller). At the realized N it is close to the paper's published standard errors (2.3 to 4.1 points, against 2.5 to 4.4 under the two Copula OLS models), which is the check that the resampling reproduces what a new sample of this size would give.
+
+Under the Copula OLS models the standard deviation at the realized N falls between 2.5 points (documents, Democratic primary voters) and 4.4 points (documents, neither-primary respondents). Halving the standard deviation takes about four times the sample: 9,500 respondents give 1.7 to 3.1 points and 19,000 give 1.2 to 2.3. A standard deviation of 3 points or less (an interval of plus or minus 6) in every cell takes 19,000 respondents, the first simulated size at which it holds: at 9,500 the neither-primary cells, 18 percent of the sample, are still at 2.8 to 3.1. The ex ante models agree: their standard deviations for a 5 point effect are 2.9 to 4.8 points at the realized N, which is why that effect is detected with power of only 0.17 to 0.44 there.
+
+The allocation matters because the change format's answers (-1, 0, and 1) are far more dispersed than the counterfactual format's. Putting 80 percent of respondents in the change format shrinks the standard deviation by 6 to 22 percent (median 15) under the Copula OLS models, and 65 percent shrinks it by 5 to 17 percent.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Standard deviation of the estimates (points) by the share assigned to the change format, 4,771 respondents. Solid lines are Copula OLS at rho = 0, dotted lines rho = 1; the methods are labeled in one panel."
+gg_df <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  filter(n == 4771, !blocked, str_detect(model, "^Copula OLS")) |>
+  mutate(sd_points = 100 * sd_estimate, inquiry = str_replace_all(inquiry, "_", " "))
+label_df <- filter(gg_df, share == 0.8, model == "Copula OLS, rho = 0", inquiry == "vote neither")
+
+ggplot(gg_df, aes(share, sd_points, color = method, linetype = model)) +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.6) +
+  geom_text_repel(data = label_df, aes(label = method), direction = "y", nudge_x = 0.05, hjust = 0, size = 3, segment.color = "grey70", seed = 343) +
+  scale_x_continuous(breaks = c(0.5, 0.65, 0.8), limits = c(0.45, 0.9)) +
+  scale_y_continuous(limits = c(0, NA)) +
+  scale_color_manual(values = method_colors) +
+  facet_wrap(~inquiry) +
+  labs(x = "Share assigned to the change format", y = "SD of estimates (points)") +
+  theme_minimal(base_size = 10) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+Lin's adjustment narrows the standard deviation by 1 to 7 percent at the realized N under the Copula OLS models, in every cell. Blocking on primary party and Trump favorability is not worth the trouble. Across the 60 blocked-versus-unblocked comparisons it changes the standard deviation by -12 to +10 percent, and a ratio of two standard deviations from independent runs of 500 simulations carries a simulation error of about 4.5 percent, so most of the spread is noise: 56 of the 60 comparisons are within 9 percent (twice that error), and the 4 beyond it (two up, two down, all under the ex ante models) are about as many as chance alone would give. Under the Copula OLS models blocking changes the standard deviation by -8 to +4 percent (-2 on average), and it adds little once Lin adjusts for the same covariates. Coverage under the ex ante models is 0.98 to 1.00, and the no-effect ex ante model rejects at 0.03 to 0.11 at every sample size (0.03 to 0.08 for the difference in means), 19,000 respondents included. The balanced rounding is what holds that rate. Under the Copula OLS models, whose effects vary across respondents, coverage is 0.96 to 1.00: the standard errors are conservative, as they should be, so a future study's intervals will be no narrower than these.
+
+<details><summary>All variations</summary>
+
+```{r}
+read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), blocked = if_else(blocked, "yes", "no")) |>
+  arrange(inquiry, model, method, n, share, blocked) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Change share` = share, Blocked = blocked, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The format effects the study found are large, so the useful question for a follow-up is what it could see if the gap were smaller. With the paper's 4,771 respondents, half assigned to each format, the minimum detectable format effect (the gap between the change format's mean reported effect and the counterfactual format's, with power 0.8) is `r mde_range("Belief about documents", 4771)` points for beliefs about the documents and `r mde_range("Vote question", 4771)` points for the vote question, depending on the cell. The neither-primary cells are the widest, at `r mde_range(c("Belief about documents", "Vote question"), 4771, "neither")` points. Power below is for the difference in means; Lin's adjustment is never lower and is higher by up to 0.13. For a 10 point effect, simulated power is `r grid_power(0.1, 4771)` at 4,771 respondents and first passes 0.8 in every cell at 9,500, the next size simulated (`r grid_power(0.1, 9500)`); the normal approximation puts the crossing at `r n_range(10)`, depending on the cell. For a 5 point effect, simulated power first passes 0.8 in the Democratic and Republican primary cells at 19,000, the largest size simulated (`r grid_power(0.05, 19000, partisan)`, against `r grid_power(0.05, 9500, partisan)` at 9,500), and no simulated size reaches it in the neither-primary cells (`r grid_power(0.05, 19000, "neither")` at 19,000).
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest format effect detected with power 0.8, on the [-1, 1] scale (0.05 is 5 points), by number of respondents (log scale). One line per cell: belief that Trump mishandled documents and the vote question, each for Republican, Democratic, and neither-primary respondents. The dotted line marks the design as run."
+gg_df <- mde
+mde_plot(gg_df, as_run = 4771, y_label = "Minimum detectable effect ([-1, 1] scale)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), for the difference in means with half assigned to each format and no blocking, averaged over the five models the variations hold fixed. The models' standard deviations differ by at most `r sprintf("%.0f", 100 * (max(sd_gap$ratio) - 1))` percent within a cell and size. The simulated power agrees: at 4,771 respondents, the normal-approximation power implied by each cell's standard deviation and its ex ante effect of 0.1 is within `r sprintf("%.2f", max(abs(check$normal_power - check$power)))` of the simulated power in all six cells, which run from `r sprintf("%.2f", min(check$power))` to `r sprintf("%.2f", max(check$power))`. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+A follow-up that wants power of 0.8 for a 5 point format effect needs 19,000 respondents in the Democratic and Republican primary cells, the first simulated size at which the difference in means passes 0.8 there (0.90 to 0.91, against 0.60 to 0.64 at 9,500); interpolating between the two (linearly in the square root of N, on the normal quantile of power) puts the crossing near 14,000 to 15,000. In the neither-primary cells the difference in means reaches only 0.52 to 0.63 at 19,000, and no simulated size up to 19,000 passes. A 10 point effect is detected with power 0.8 or better in every cell at 9,500 respondents, and a 2.5 point effect is out of reach of this grid, since it takes a standard deviation near 0.9 points against 1.2 to 2.3 at 19,000. The Copula OLS and ex ante models agree on the noise, so the plan turns on the smallest effect a follow-up must detect: 9,500 respondents for 10 points, 19,000 for 5 points in the partisan cells, and more than the grid's largest size for 5 points among neither-primary respondents too. At any of these sizes, assign 65 to 80 percent to the change format if the counterfactual format's higher nonresponse and two-question cost do not outweigh the gain, and report Lin adjustment alongside the difference in means.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study, "variations.R")
+```
+
+</details>
+
+**Known issues.** The analysis-ready data are read from the maintained replication repository (`barari_etal_2024/maintained/clean_data/dat_clean.rds`, rebuilt from the deposit by `clean_data.R`).

@@ -1,0 +1,4 @@
+max_treated,mean_treated,min_treated,max_treated_drawn,min_probability,max_difference_from_deposit
+10,9.459700000000002,7,10,0.0758,0.5518
+17,16.082900000000002,14,17,0.0372,0.33440000000000003
+25,23.6622,21,25,1e-4,0.011799999999999977

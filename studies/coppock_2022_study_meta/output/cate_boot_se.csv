@@ -1,0 +1,529 @@
+facet,side,point,boot_sd,boot_draws,se,ratio
+Partisanship,1,patriot_act | Original Study | - | T1_contentControl,0.1475033384196653,500,0.14719442304289287,1.0020986894094648
+Partisanship,1,patriot_act | Original Study | - | T1_contentPro,0.08749300576260896,500,0.09048277575196981,0.9669575787821059
+Partisanship,1,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.12740118808438092,500,0.12041634402899104,1.0580057807909218
+Partisanship,1,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.06681073415971271,500,0.06778171035679184,0.98567495284542
+Partisanship,2,patriot_act | Original Study | - | T1_contentControl,0.17962616908957177,500,0.17671796153664787,1.0164567739896704
+Partisanship,2,patriot_act | Original Study | - | T1_contentPro,0.10081858456991713,500,0.09748930212153818,1.0341502336761872
+Partisanship,2,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.20296346046418226,500,0.1952005129290114,1.0397690939367257
+Partisanship,2,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.10517636526459155,500,0.1026880666185567,1.0242316242575473
+Partisanship,1,immigration | Original Study | - | Z_brader_pos_negcontrol,0.3106099575412714,500,0.323014893971073,0.961596394899015
+Partisanship,1,immigration | Original Study | - | Z_brader_pos_negpositive,0.24165969901685938,500,0.25490361149189217,0.9480434490609245
+Partisanship,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.06752145000365652,500,0.06743734669314312,1.0012471325554382
+Partisanship,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.05414683407109091,500,0.05569778724150664,0.9721541330952562
+Partisanship,2,immigration | Original Study | - | Z_brader_pos_negcontrol,0.19657360361606757,500,0.19609313517984747,1.0024502052852562
+Partisanship,2,immigration | Original Study | - | Z_brader_pos_negpositive,0.23365141703233316,500,0.23087656866145978,1.01201875264762
+Partisanship,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.11570042587054527,500,0.11835838974822718,0.977543088552185
+Partisanship,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.10110177716259346,500,0.10381181869766745,0.9738946724075176
+Partisanship,1,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.09312800524458685,500,0.0962886372172993,0.9671754418376521
+Partisanship,1,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.0436690257960682,500,0.04190860376880828,1.0420062199392615
+Partisanship,1,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.07435470679227948,500,0.07151197244948825,1.0397518659522247
+Partisanship,1,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.06457926997029409,500,0.0640684831363304,1.0079725133007564
+Partisanship,2,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.09508473900065552,500,0.09666725260827479,0.9836292688069651
+Partisanship,2,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.06761414088210485,500,0.0714942771733704,0.9457280156584227
+Partisanship,2,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.06782007428352327,500,0.0686214681057637,0.9883215290438662
+Partisanship,2,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.08259360126643742,500,0.08144365678434058,1.0141195094559892
+Partisanship,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.1325968175256619,500,0.12848988059306152,1.031963115800593
+Partisanship,1,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.13664410791524084,500,0.13115612408060093,1.0418431382683078
+Partisanship,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.13799049183671927,500,0.13374726614798066,1.0317257003522138
+Partisanship,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.059346271001134494,500,0.05813474883765625,1.0208398967519663
+Partisanship,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.061512298540649886,500,0.06025374239313888,1.020887601292867
+Partisanship,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.06648506986241534,500,0.06595249551299667,1.008075120513275
+Partisanship,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.09923567438398768,500,0.10062614172490286,0.9861818478073371
+Partisanship,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.09310522388741953,500,0.10016684390898296,0.9295014223670658
+Partisanship,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.09936199897160655,500,0.10345230603514786,0.9604619053909573
+Partisanship,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.09636066228894215,500,0.09515831809146358,1.0126351980740445
+Partisanship,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.08802863400665242,500,0.08875049540302266,0.9918663958652602
+Partisanship,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.09433684644106555,500,0.09524562493087652,0.9904585802185611
+Partisanship,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.14058027841530746,500,0.13641893321333234,1.0305041617314774
+Partisanship,2,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.13503993939094652,500,0.13992189756946175,0.965109405580412
+Partisanship,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.1560820164659378,500,0.148019922346153,1.0544662771875475
+Partisanship,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.10102972360631582,500,0.1027734232610113,0.9830335547910373
+Partisanship,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.10165673284039316,500,0.10434891647675965,0.9742001764151899
+Partisanship,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.10767922783612517,500,0.10877662799856,0.9899114342609576
+Partisanship,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.08926223399835469,500,0.09497671532462265,0.9398328178992469
+Partisanship,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.09356806276751216,500,0.09762282164138608,0.9584650514531434
+Partisanship,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.10518401713014959,500,0.10333338000157131,1.0179093834785056
+Partisanship,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.11324339960334494,500,0.11025416790981198,1.0271121876859852
+Partisanship,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.12554020938914842,500,0.11489141617440414,1.092685716386153
+Partisanship,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.1193844284001481,500,0.12115627947536901,0.985375491201171
+Partisanship,1,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.07040325599149644,500,0.06711194664050392,1.0490420784338585
+Partisanship,1,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.021246987283065327,500,0.020602268580352898,1.0312935781900863
+Partisanship,2,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.0665742446780182,500,0.06848276614438066,0.9721313613071825
+Partisanship,2,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.03306388899771259,500,0.03216878411230715,1.0278252632204086
+Partisanship,1,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.07401970797627042,500,0.07127302724953295,1.0385374500387237
+Partisanship,1,opeds | Mechanical Turk Sample | climate | Zclimate,0.05904281837353909,500,0.05961638394254136,0.9903790614077654
+Partisanship,1,opeds | Mechanical Turk Sample | flat | Zpaul,0.06986775049313716,500,0.07169407026694921,0.974526208834122
+Partisanship,1,opeds | Mechanical Turk Sample | veterans | Zveterans,0.06583093189833794,500,0.0689883478034293,0.954232620353688
+Partisanship,1,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.07075606302253254,500,0.0714024906662225,0.9909467073535047
+Partisanship,1,opeds | Policy Professional Sample | amtrak | Zamtrak,0.06590932158979473,500,0.06627687966849578,0.9944542036296895
+Partisanship,1,opeds | Policy Professional Sample | flat | Zpaul,0.08372546635201257,500,0.08501989070603189,0.984775040954887
+Partisanship,1,opeds | Policy Professional Sample | veterans | Zveterans,0.07806070402812496,500,0.07723106019728236,1.0107423597283698
+Partisanship,1,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.07696036255352982,500,0.08002236054660862,0.96173572021416
+Partisanship,2,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.12452971699172265,500,0.12709153594795725,0.9798427256612616
+Partisanship,2,opeds | Mechanical Turk Sample | climate | Zclimate,0.1288227398240182,500,0.12615469300440868,1.0211490096489417
+Partisanship,2,opeds | Mechanical Turk Sample | flat | Zpaul,0.10070987888702086,500,0.09775213136290281,1.030257626947667
+Partisanship,2,opeds | Mechanical Turk Sample | veterans | Zveterans,0.11365408273368792,500,0.11471156741051522,0.9907813597120253
+Partisanship,2,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.12194926242605286,500,0.12202202230486141,0.999403715186536
+Partisanship,2,opeds | Policy Professional Sample | amtrak | Zamtrak,0.1575294072258193,500,0.1568006622734545,1.0046475884846322
+Partisanship,2,opeds | Policy Professional Sample | flat | Zpaul,0.10409367327928686,500,0.0999258391509621,1.0417092732344058
+Partisanship,2,opeds | Policy Professional Sample | veterans | Zveterans,0.12130496452238237,500,0.11709452904415257,1.0359575764350373
+Partisanship,2,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.11178681804844487,500,0.11627485952677186,0.9614014457072414
+Partisanship,1,frame_breath | Original Study | - | Z,0.034292379498904596,500,0.03449734424581952,0.9940585354787199
+Partisanship,1,frame_breath | Mechanical Turk Replication | - | Z,0.031130777268194038,500,0.029953098263961912,1.0393174353402048
+Partisanship,1,frame_breath | GfK Replication | - | Z,0.03226842512676249,500,0.03437856598226208,0.9386204515747303
+Partisanship,2,frame_breath | Original Study | - | Z,0.039945668615206924,500,0.03919857600986311,1.019059177179187
+Partisanship,2,frame_breath | Mechanical Turk Replication | - | Z,0.04588504759867017,500,0.05016291617662465,0.9147204966535036
+Partisanship,2,frame_breath | GfK Replication | - | Z,0.03313610638492643,500,0.03979243798470146,0.8327237048824675
+Partisanship,1,death_penalty | Original Study | - | Z,0.11782070942592171,500,0.11613081263215981,1.0145516659658156
+Partisanship,1,death_penalty | Mechanical Turk Replication | - | Z,0.06387338990865932,500,0.06331508050347899,1.0088179530175223
+Partisanship,2,death_penalty | Original Study | - | Z,0.17900567757933908,500,0.18303248773122122,0.9779994786619771
+Partisanship,2,death_penalty | Mechanical Turk Replication | - | Z,0.09597738736795981,500,0.09294587399928747,1.0326159003969944
+Partisanship,1,flavin | - | - | ZTreatment,0.1142104630066526,500,0.11781727926304493,0.9693863558982756
+Partisanship,2,flavin | - | - | ZTreatment,0.12740291066214562,500,0.12997096969576005,0.9802412874226774
+Partisanship,1,gash_murakami | - | Ballot | conditionTreatment,0.17129901532635836,500,0.17073455129128776,1.003306091419701
+Partisanship,1,gash_murakami | - | Courts | conditionTreatment,0.15986045896985512,500,0.1486629641059632,1.0753213480656194
+Partisanship,1,gash_murakami | - | Legislature | conditionTreatment,0.14713929296804945,500,0.1478250308973562,0.9953611514562584
+Partisanship,2,gash_murakami | - | Ballot | conditionTreatment,0.16175636922078282,500,0.164236033442131,0.984901825930776
+Partisanship,2,gash_murakami | - | Courts | conditionTreatment,0.18782124123322397,500,0.19801946197108888,0.948498896844019
+Partisanship,2,gash_murakami | - | Legislature | conditionTreatment,0.1690774377114697,500,0.16518673667297817,1.0235533500864176
+Partisanship,1,mutz | - | - | ZJob lost to trade,0.15742183235090784,500,0.15692705357164552,1.0031529221252882
+Partisanship,2,mutz | - | - | ZJob lost to trade,0.13865406432845415,500,0.13529965368376518,1.024792455511595
+Partisanship,1,trump_white | - | - | ZTreatment,0.10407246514404313,500,0.10000915525166264,1.04062937920189
+Partisanship,2,trump_white | - | - | ZTreatment,0.102349117068553,500,0.1052461854915582,0.972473411654073
+Partisanship,1,kreps_wallace | - | - | ZTreatment,0.07841477581753932,500,0.07668753540310869,1.0225230919907828
+Partisanship,2,kreps_wallace | - | - | ZTreatment,0.08982865002939627,500,0.08990876662609025,0.9991089122929785
+Ideology,2,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.28558906871085504,500,0.276504684853379,1.0328543578286682
+Ideology,2,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.11198104694141665,500,0.1134362667964543,0.9871714761413223
+Ideology,1,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.14219141371262228,500,0.13670124807306958,1.0401617813805044
+Ideology,1,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.07455128062879353,500,0.07711379392310064,0.9667697157156799
+Ideology,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.1260749177495169,500,0.12402174950345159,1.0165549047186129
+Ideology,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.10945361618755675,500,0.11621241721178405,0.9418409737411266
+Ideology,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.07714483730156844,500,0.07595544403300888,1.015659091770205
+Ideology,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.061176103801606464,500,0.06113807894324406,1.0006219504933693
+Ideology,2,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.12873494756078394,500,0.12403628604181602,1.0378813464100647
+Ideology,2,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.07890234253436847,500,0.07913215340518376,0.9970958597621048
+Ideology,2,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.08609976163139615,500,0.08335775106313799,1.0328944883143654
+Ideology,2,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.07544291669345261,500,0.07451562771433667,1.012444221535257
+Ideology,1,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.14216412255943325,500,0.14349786925380684,0.9907054599395161
+Ideology,1,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.04836436807457728,500,0.04711663611782623,1.0264817707620468
+Ideology,1,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.08395881905910507,500,0.08950221797933201,0.938064116785273
+Ideology,1,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.06849558712201333,500,0.06899060580955665,0.9928248392410151
+Ideology,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.16031956972425912,500,0.15939216162195438,1.005818404699877
+Ideology,2,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.15902600417194074,500,0.16671901641341627,0.9538564201794532
+Ideology,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.17550903770089588,500,0.1723897983215982,1.0180941065519356
+Ideology,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.1061013660197222,500,0.11238170651348037,0.9441159892601841
+Ideology,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.11141183862694114,500,0.1152370407479181,0.9668057935525729
+Ideology,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.12277336325120698,500,0.12301830491730004,0.9980089006570386
+Ideology,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.11568670602661353,500,0.11742646102513107,0.9851843018743006
+Ideology,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.11587960701063117,500,0.11667904243435102,0.9931484231697423
+Ideology,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.11971827247862778,500,0.1197327464119138,0.9998791146639514
+Ideology,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.10075091569820752,500,0.10317201026335944,0.9765334167767811
+Ideology,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.11345765018614506,500,0.10863031678210555,1.0444381784665357
+Ideology,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.10638043666589454,500,0.11045865184501102,0.9630792598769105
+Ideology,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.19303869861467177,500,0.1939905531121445,0.9950932945846983
+Ideology,1,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.20624382044624595,500,0.20466189200817655,1.0077294723631607
+Ideology,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.22174205141721107,500,0.21474162392355783,1.0325993040648012
+Ideology,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.06338221795908981,500,0.0634399116086715,0.9990905780270065
+Ideology,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.06660905713849388,500,0.06674858080573005,0.997909713351925
+Ideology,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.07512549349466988,500,0.07319497385932572,1.0263750300540369
+Ideology,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.12351555559844651,500,0.12070069149887097,1.0233210271177433
+Ideology,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.1297422694306832,500,0.12825127240705902,1.0116255924455226
+Ideology,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.13627546087084472,500,0.1341491575716289,1.0158502918520416
+Ideology,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.10231950906275057,500,0.10157279210897191,1.0073515450178583
+Ideology,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.09412585958279406,500,0.094604180766302,0.9949439741496252
+Ideology,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.10920528088517484,500,0.10462734043202124,1.0437547244749854
+Ideology,2,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.076153990321126,500,0.07396377267437945,1.0296120325877487
+Ideology,2,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.037241978402097725,500,0.035119715493766586,1.0604293878379458
+Ideology,1,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.0989195204643806,500,0.09595564329843645,1.0308879922437293
+Ideology,1,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.024014839127468577,500,0.0234073565418248,1.0259526352135626
+Ideology,2,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.1439862135220129,500,0.14795728072904085,0.9731607178270578
+Ideology,2,opeds | Mechanical Turk Sample | climate | Zclimate,0.1546961420672253,500,0.15207391364707434,1.01724311788435
+Ideology,2,opeds | Mechanical Turk Sample | flat | Zpaul,0.12299409778961302,500,0.12020880547306594,1.023170451661889
+Ideology,2,opeds | Mechanical Turk Sample | veterans | Zveterans,0.14716452017820938,500,0.14013963103791444,1.0501277838985774
+Ideology,2,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.13971324707022253,500,0.14177007933980001,0.9854917745750316
+Ideology,2,opeds | Policy Professional Sample | amtrak | Zamtrak,0.18809877085440824,500,0.19189413497451493,0.980221573105344
+Ideology,2,opeds | Policy Professional Sample | flat | Zpaul,0.15435719421355212,500,0.15004287152773801,1.0287539330718323
+Ideology,2,opeds | Policy Professional Sample | veterans | Zveterans,0.16778099255292334,500,0.16443211819747824,1.0203663030809054
+Ideology,2,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.14636625516301752,500,0.14895119757029673,0.9826457091353075
+Ideology,1,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.08236259435922398,500,0.08008955591219842,1.0283812092742464
+Ideology,1,opeds | Mechanical Turk Sample | climate | Zclimate,0.06508753752401816,500,0.06553982040319692,0.9930991132353378
+Ideology,1,opeds | Mechanical Turk Sample | flat | Zpaul,0.08012430858759506,500,0.08382045397892901,0.9559040160738917
+Ideology,1,opeds | Mechanical Turk Sample | veterans | Zveterans,0.07568289112677647,500,0.07521689337804088,1.0061953868048428
+Ideology,1,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.0799624195316551,500,0.08326506078954236,0.9603358092029153
+Ideology,1,opeds | Policy Professional Sample | amtrak | Zamtrak,0.09848766792340599,500,0.10086948081598715,0.9763871800140795
+Ideology,1,opeds | Policy Professional Sample | flat | Zpaul,0.11726264890900825,500,0.12445462187916335,0.9422120861277615
+Ideology,1,opeds | Policy Professional Sample | veterans | Zveterans,0.10943135176561894,500,0.10987999395283575,0.9959169802338232
+Ideology,1,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.11835914404677009,500,0.11710178194248128,1.0107373439023022
+Ideology,2,frame_breath | Original Study | - | Z,0.042267271963821275,500,0.04353096189777809,0.9709703190817542
+Ideology,2,frame_breath | Mechanical Turk Replication | - | Z,0.05294102151819556,500,0.05912592134149064,0.8953944448903678
+Ideology,2,frame_breath | GfK Replication | - | Z,0.040556953638150546,500,0.04439959213453201,0.9134532928875075
+Ideology,1,frame_breath | Original Study | - | Z,0.049178808676238965,500,0.050364160234359405,0.9764643835496384
+Ideology,1,frame_breath | Mechanical Turk Replication | - | Z,0.03702680724605864,500,0.03461955854564418,1.0695343557671488
+Ideology,1,frame_breath | GfK Replication | - | Z,0.04394171962855501,500,0.04752441366983977,0.9246136087827543
+Ideology,2,death_penalty | Original Study | - | Z,0.20154674692227,500,0.19858308844586323,1.0149240224814748
+Ideology,2,death_penalty | Mechanical Turk Replication | - | Z,0.1119547070323291,500,0.10906988695813712,1.0264492808661223
+Ideology,1,death_penalty | Original Study | - | Z,0.1489026724721192,500,0.15438686349169764,0.9644776058302825
+Ideology,1,death_penalty | Mechanical Turk Replication | - | Z,0.07536113151749987,500,0.07208508180168564,1.0454469861715219
+Ideology,2,flavin | - | - | ZTreatment,0.1346375236327702,500,0.14071377924012318,0.9568183326454188
+Ideology,1,flavin | - | - | ZTreatment,0.16650866494845773,500,0.1691755469194415,0.9842360079837442
+Ideology,2,gash_murakami | - | Ballot | conditionTreatment,0.1811281857112304,500,0.1888676030007338,0.9590219965386371
+Ideology,2,gash_murakami | - | Courts | conditionTreatment,0.19337311127772225,500,0.19972539341056772,0.9681949199129259
+Ideology,2,gash_murakami | - | Legislature | conditionTreatment,0.1949584537951831,500,0.19890659243210104,0.9801507904356378
+Ideology,1,gash_murakami | - | Ballot | conditionTreatment,0.23782885090584147,500,0.2360946050538567,1.0073455547685604
+Ideology,1,gash_murakami | - | Courts | conditionTreatment,0.24492664770342987,500,0.23694850794292852,1.033670352389064
+Ideology,1,gash_murakami | - | Legislature | conditionTreatment,0.21549956558902716,500,0.21785683559714028,0.989179728964428
+Ideology,2,mutz | - | - | ZJob lost to trade,0.17828200991174387,500,0.1707492002473243,1.0441162222341807
+Ideology,1,mutz | - | - | ZJob lost to trade,0.17108132933472472,500,0.1783274050829498,0.9593664487807999
+Ideology,2,trump_white | - | - | ZTreatment,0.11972089621980218,500,0.11584159958572413,1.033487940842938
+Ideology,1,trump_white | - | - | ZTreatment,0.12844270109153957,500,0.1295348875691558,0.9915683990767883
+Ideology,2,kreps_wallace | - | - | ZTreatment,0.09905190682694714,500,0.10066314672528795,0.9839937459660593
+Ideology,1,kreps_wallace | - | - | ZTreatment,0.1121999390933618,500,0.10997676186037371,1.0202149726485914
+Race,2,patriot_act | Original Study | - | T1_contentControl,0.2103986586095268,500,0.2040919989251534,1.0309010628421855
+Race,2,patriot_act | Original Study | - | T1_contentPro,0.1850929712038848,500,0.18192157187568814,1.0174327832345456
+Race,2,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.36212880225037397,500,0.3473571093168992,1.042525955385005
+Race,2,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.23415656155908612,500,0.2397535079166689,0.9766554141116962
+Race,1,patriot_act | Original Study | - | T1_contentControl,0.12668899946561743,500,0.12749409275597273,0.9936852502500153
+Race,1,patriot_act | Original Study | - | T1_contentPro,0.0725868414743327,500,0.07021120173288,1.033835622846777
+Race,1,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.11803204359779926,500,0.11438758978950025,1.0318605699709702
+Race,1,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.06243329460509243,500,0.06235538846196985,1.0012493891072476
+Race,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.20237783122161235,500,0.20610811583681704,0.9819013210612333
+Race,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.17162612438478167,500,0.1729116027829586,0.9925656903441552
+Race,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.06674796512465117,500,0.06838949286263414,0.9759973693432686
+Race,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.0535384108241207,500,0.05604286075552159,0.955311882769044
+Race,2,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.20626056680749108,500,0.20849863486631354,0.9892657903479442
+Race,2,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.1157627864235028,500,0.1221201950870341,0.9479413813661169
+Race,2,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.16570460886955937,500,0.16621581044746078,0.9969244708037988
+Race,1,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.06984815046446245,500,0.07126817603666295,0.9800748994688739
+Race,1,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.03979021181264378,500,0.03979290397072647,0.9999323457748982
+Race,1,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.05563717938065761,500,0.05484681949829658,1.014410313844827
+Race,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.2817775460608541,500,0.28078717055952046,1.0035271394321903
+Race,2,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.2620321103298575,500,0.26684832460493463,0.9819514914241735
+Race,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.24896952485921553,500,0.278555913685158,0.8937865348664509
+Race,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.1833668178424635,500,0.17998518425169718,1.0187883997498224
+Race,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.16485736540913085,500,0.16448195915362118,1.0022823552044333
+Race,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.1973814050545305,500,0.18977238058354892,1.0400955315393308
+Race,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.23504862838743623,500,0.23546917060718242,0.9982140242875032
+Race,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.24841884997857394,500,0.2547797880407392,0.975033584449218
+Race,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.24527003300907949,500,0.23055944213946689,1.0638038968740828
+Race,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.10303770375561123,500,0.09871179339055691,1.0438236427124639
+Race,1,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.10343987625661526,500,0.10095783135148749,1.0245849665340616
+Race,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.10813887898480697,500,0.10644172469472911,1.0159444456104525
+Race,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.05588719200520489,500,0.05582098768519106,1.0011860112613413
+Race,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.05646553693264441,500,0.058130710338465244,0.9713546695692279
+Race,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.05948458548186192,500,0.061434175462064734,0.968265383794291
+Race,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.07690083481249296,500,0.07545193729380409,1.0192029200396404
+Race,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.07371196065542542,500,0.0760492942926023,0.9692655446849524
+Race,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.08188396790051679,500,0.0833470317657257,0.9824461191452944
+Race,2,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.12715093988209708,500,0.1278153410033282,0.9948018671623008
+Race,2,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.05897947962007715,500,0.06130104062156894,0.9621285221596231
+Race,1,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.0520951089858498,500,0.05230224739869231,0.9960395886764956
+Race,1,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.018754415730597735,500,0.018316139681251627,1.0239284072393664
+Race,2,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.2370890698654984,500,0.23331082182151325,1.0161940539855265
+Race,2,opeds | Mechanical Turk Sample | climate | Zclimate,0.22673929705466733,500,0.2254123124214577,1.0058869216989732
+Race,2,opeds | Mechanical Turk Sample | flat | Zpaul,0.22228002438591268,500,0.20602589106046998,1.078893644103556
+Race,2,opeds | Mechanical Turk Sample | veterans | Zveterans,0.24240140597361517,500,0.2316757525483725,1.0462959688584728
+Race,2,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.22218305237407968,500,0.22635092071450452,0.9815866958823563
+Race,2,opeds | Policy Professional Sample | amtrak | Zamtrak,0.29854366284355555,500,0.3082314024776937,0.9685699135251502
+Race,2,opeds | Policy Professional Sample | flat | Zpaul,0.42116476150506355,500,0.42527427083300384,0.9903368023654692
+Race,2,opeds | Policy Professional Sample | veterans | Zveterans,0.359862806246006,500,0.3593916201904545,1.0013110657819506
+Race,2,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.452430863913419,500,0.45670198577220383,0.9906479017130545
+Race,1,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.07365397685347261,500,0.07308545851368208,1.0077788160784966
+Race,1,opeds | Mechanical Turk Sample | climate | Zclimate,0.06886126638329393,500,0.07075113321004282,0.9732885292290889
+Race,1,opeds | Mechanical Turk Sample | flat | Zpaul,0.06545788257081644,500,0.06622866723085884,0.9883617670070938
+Race,1,opeds | Mechanical Turk Sample | veterans | Zveterans,0.05905998572508169,500,0.06170369283253212,0.9571547992334005
+Race,1,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.06877654383111947,500,0.06736646557723289,1.0209314566498964
+Race,1,opeds | Policy Professional Sample | amtrak | Zamtrak,0.0913206641447469,500,0.08781077199740729,1.0399710885976865
+Race,1,opeds | Policy Professional Sample | flat | Zpaul,0.08440597552856416,500,0.0831175844158056,1.015500824787126
+Race,1,opeds | Policy Professional Sample | veterans | Zveterans,0.07300774738260958,500,0.06879193290625081,1.0612835589618344
+Race,1,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.07143701510876843,500,0.07452827675732776,0.9585222980718471
+Race,2,frame_breath | Original Study | - | Z,0.08110356858528933,500,0.08103464036559702,1.0008506019077932
+Race,2,frame_breath | Mechanical Turk Replication | - | Z,0.0880546030637508,500,0.0887618852293995,0.992031690586328
+Race,2,frame_breath | GfK Replication | - | Z,0.0707356739594242,500,0.07616842892370158,0.9286744515930687
+Race,1,frame_breath | Original Study | - | Z,0.02831869513099479,500,0.02900377962916134,0.9763794751261402
+Race,1,frame_breath | Mechanical Turk Replication | - | Z,0.02745247145087499,500,0.027999546812144772,0.9804612780006678
+Race,1,frame_breath | GfK Replication | - | Z,0.02450958933750083,500,0.029050780392930155,0.8436809271900153
+Race,2,death_penalty | Original Study | - | Z,0.16092559532887538,500,0.15322117199474627,1.0502830205109857
+Race,2,death_penalty | Mechanical Turk Replication | - | Z,0.21658478340368434,500,0.21002329786479587,1.0312417032091006
+Race,1,death_penalty | Original Study | - | Z,0.0840610590370544,500,0.08463586528733959,0.9932084790728645
+Race,1,death_penalty | Mechanical Turk Replication | - | Z,0.06130971488966632,500,0.061757750350014934,0.9927452755676923
+Race,2,flavin | - | - | ZTreatment,0.28013982909822666,500,0.2808949714651737,0.9973116558014258
+Race,1,flavin | - | - | ZTreatment,0.09089615971705962,500,0.09540558877835822,0.9527341205159932
+Race,2,gash_murakami | - | Ballot | conditionTreatment,0.4780515774424117,500,0.48489192535395415,0.9858930463596621
+Race,2,gash_murakami | - | Courts | conditionTreatment,0.4627258308790642,500,0.46179642749326477,1.0020125824507662
+Race,2,gash_murakami | - | Legislature | conditionTreatment,0.38913206423965724,500,0.39845637916589494,0.9765989066463018
+Race,1,gash_murakami | - | Ballot | conditionTreatment,0.12595952479847378,500,0.1253709547979436,1.004694628045856
+Race,1,gash_murakami | - | Courts | conditionTreatment,0.12460305470625475,500,0.12550152242535248,0.9928409815137332
+Race,1,gash_murakami | - | Legislature | conditionTreatment,0.1249232411548091,500,0.12312553741557015,1.014600575777967
+Race,2,trump_white | - | - | ZTreatment,0.23089933801043025,500,0.23729235000124638,0.9730584993962825
+Race,1,trump_white | - | - | ZTreatment,0.07839178487088343,500,0.0788956007149287,0.9936141452821217
+Race,2,kreps_wallace | - | - | ZTreatment,0.15731905237251417,500,0.15763534677888033,0.9979935058168785
+Race,1,kreps_wallace | - | - | ZTreatment,0.06461918921306159,500,0.06471267400880935,0.9985553866042526
+Gender,2,patriot_act | Original Study | - | T1_contentControl,0.1555127372450184,500,0.15521637883366807,1.0019093243482244
+Gender,2,patriot_act | Original Study | - | T1_contentPro,0.08917265649834916,500,0.08751362530937236,1.0189574044397305
+Gender,2,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.14144982977291778,500,0.13583216696729072,1.0413573819151383
+Gender,2,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.06939870128211262,500,0.07092142967075482,0.9785293613550755
+Gender,1,patriot_act | Original Study | - | T1_contentControl,0.16080144200295177,500,0.1543229390706082,1.0419801681549068
+Gender,1,patriot_act | Original Study | - | T1_contentPro,0.07851524310228421,500,0.08086857672862954,0.9708992822485004
+Gender,1,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.13247359398771957,500,0.1319139388207092,1.0042425779414488
+Gender,1,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.07897952438366758,500,0.07726998431703264,1.0221242450318204
+Gender,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.08238509334812263,500,0.08287624589682537,0.9940736631662325
+Gender,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.07082208546824321,500,0.06983543000118175,1.0141282937191733
+Gender,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.08222831078687275,500,0.08284725475014715,0.9925290950781528
+Gender,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.06317034783107911,500,0.06572619817621037,0.9611136743634695
+Gender,2,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.09936955962020462,500,0.09373243368330979,1.060140612116621
+Gender,2,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.04401093597707364,500,0.045078773406870165,0.976311746103682
+Gender,2,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.06836016472845824,500,0.06776766346936142,1.0087431265704578
+Gender,2,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.06349617415021562,500,0.06286269014826808,1.0100772652340109
+Gender,1,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.08267135821222246,500,0.08264145955731628,1.0003617875950683
+Gender,1,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.048877447323524385,500,0.049924339815883546,0.9790304189054877
+Gender,1,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.07226550544393796,500,0.07046014036634936,1.0256225018599425
+Gender,1,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.06545535571931664,500,0.06724237357637058,0.9734242299608247
+Gender,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.12238181341812582,500,0.12405558004333672,0.9865079295536227
+Gender,2,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.1238513555002043,500,0.1303727639462891,0.9499787513228493
+Gender,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.13865062145510396,500,0.1389485130746791,0.9978561007024592
+Gender,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.06095557142172197,500,0.06260999627612233,0.9735757075099634
+Gender,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.06689414415246075,500,0.06609179871042062,1.0121398639119445
+Gender,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.07323789688337057,500,0.07175868844102949,1.0206136493639606
+Gender,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.09741767282958157,500,0.09544896144504302,1.0206258020489
+Gender,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.09792356509077253,500,0.0959374640344093,1.020702038315823
+Gender,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.10486553775061994,500,0.09990531831611547,1.0496492030465243
+Gender,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.08816808193125673,500,0.09042152573693549,0.9750784585051714
+Gender,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.09283984310070871,500,0.08785261285669915,1.0567681493109884
+Gender,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.09448735324616216,500,0.09319761553376779,1.013838741527964
+Gender,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.11684228966126108,500,0.11700654630193764,0.9985961756340308
+Gender,1,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.10930381618174895,500,0.11426260377652243,0.9566018327004695
+Gender,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.11955976366677366,500,0.11696932431100376,1.022146313753872
+Gender,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.06981148135231387,500,0.07073929036061943,0.9868841063632994
+Gender,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.07028490176398841,500,0.0715578120805928,0.9822114416358796
+Gender,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.07218269226637543,500,0.07568460677863774,0.9537301617684992
+Gender,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.09147174420532618,500,0.09714633247152646,0.9415872105324872
+Gender,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.09836007837099835,500,0.09889730169924921,0.994567866675629
+Gender,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.10189528655979885,500,0.10576701167080194,0.9633938309323349
+Gender,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.09829421494010313,500,0.0951429731233813,1.033121119860689
+Gender,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.09823979584091479,500,0.09456117767627407,1.0389019918642965
+Gender,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.09832596945590222,500,0.09987256852654908,0.9845142756067625
+Gender,2,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.07038881975536594,500,0.06888419065954299,1.021842879787316
+Gender,2,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.02450845789853832,500,0.02334456979798523,1.049856909363716
+Gender,1,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.06715274977491538,500,0.0639111414747684,1.050720550835831
+Gender,1,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.02281562557968083,500,0.021872392294171695,1.0431243767404665
+Gender,2,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.08902670046174993,500,0.08889487402783008,1.0014829475305693
+Gender,2,opeds | Mechanical Turk Sample | climate | Zclimate,0.08807812917306107,500,0.08414680052550286,1.0467198826694155
+Gender,2,opeds | Mechanical Turk Sample | flat | Zpaul,0.0842248261206199,500,0.08175309364659769,1.030234115478333
+Gender,2,opeds | Mechanical Turk Sample | veterans | Zveterans,0.07516634691736203,500,0.0764639455799985,0.9830299279903246
+Gender,2,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.08497851586925202,500,0.08200943339751952,1.0362041578478007
+Gender,2,opeds | Policy Professional Sample | amtrak | Zamtrak,0.10719707325889702,500,0.1030432883983305,1.040311066592803
+Gender,2,opeds | Policy Professional Sample | flat | Zpaul,0.09846599795694724,500,0.0955991873897587,1.0299878131338138
+Gender,2,opeds | Policy Professional Sample | veterans | Zveterans,0.08114812397132767,500,0.07740412887739301,1.0483694493851239
+Gender,2,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.08528011014393873,500,0.08494061405210962,1.0039968641105046
+Gender,1,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.08704156848727782,500,0.08878119788315957,0.9804054300081512
+Gender,1,opeds | Mechanical Turk Sample | climate | Zclimate,0.08250470719242503,500,0.0850639144990452,0.96991430124405
+Gender,1,opeds | Mechanical Turk Sample | flat | Zpaul,0.07872894156071875,500,0.07873781278977035,0.9998873320360665
+Gender,1,opeds | Mechanical Turk Sample | veterans | Zveterans,0.07979021932637076,500,0.08042794032830367,0.9920709022345996
+Gender,1,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.08934406474641547,500,0.08658254558836352,1.0318946404184157
+Gender,1,opeds | Policy Professional Sample | amtrak | Zamtrak,0.13149042277575912,500,0.12692136580488306,1.0359991160030542
+Gender,1,opeds | Policy Professional Sample | flat | Zpaul,0.11383049951269687,500,0.11884316259926465,0.9578211907447269
+Gender,1,opeds | Policy Professional Sample | veterans | Zveterans,0.10724611689991831,500,0.10450680612108226,1.0262117930928083
+Gender,1,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.10403893662603633,500,0.11091751178767374,0.9379847685836582
+Gender,2,frame_breath | Original Study | - | Z,0.03588813208317702,500,0.036428191356946235,0.985174688787665
+Gender,2,frame_breath | Mechanical Turk Replication | - | Z,0.035081392941398254,500,0.03542055513017308,0.9904247071360576
+Gender,2,frame_breath | GfK Replication | - | Z,0.03133785205942965,500,0.035153503148065375,0.8914574438694108
+Gender,1,frame_breath | Original Study | - | Z,0.03667718285386241,500,0.03617054652379946,1.0140068751720295
+Gender,1,frame_breath | Mechanical Turk Replication | - | Z,0.03137855859952646,500,0.033129194794033576,0.9471572971999187
+Gender,1,frame_breath | GfK Replication | - | Z,0.03309443148052011,500,0.03786013531037048,0.8741234337705874
+Gender,2,death_penalty | Original Study | - | Z,0.1517326961532487,500,0.15707873931476646,0.9659658386307458
+Gender,2,death_penalty | Mechanical Turk Replication | - | Z,0.06725550688092052,500,0.0648887932764297,1.0364733798393893
+Gender,1,death_penalty | Original Study | - | Z,0.1204157264598823,500,0.118504927055944,1.0161242190633664
+Gender,1,death_penalty | Mechanical Turk Replication | - | Z,0.07083308652329871,500,0.0745982308383141,0.9495276996156109
+Gender,2,flavin | - | - | ZTreatment,0.12544182818717603,500,0.1216684217296489,1.0310138522706553
+Gender,1,flavin | - | - | ZTreatment,0.12305399673859013,500,0.12270070862598687,1.0028792670927447
+Gender,2,gash_murakami | - | Ballot | conditionTreatment,0.17233706090142406,500,0.16661626316255804,1.0343351701105226
+Gender,2,gash_murakami | - | Courts | conditionTreatment,0.16655456252138923,500,0.16088246614279111,1.03525615012368
+Gender,2,gash_murakami | - | Legislature | conditionTreatment,0.16576358779005337,500,0.1577116162094339,1.0510550317988423
+Gender,1,gash_murakami | - | Ballot | conditionTreatment,0.16913805521718014,500,0.1712006674898344,0.9879520780911866
+Gender,1,gash_murakami | - | Courts | conditionTreatment,0.18947597912220698,500,0.17420110105548603,1.0876853129754653
+Gender,1,gash_murakami | - | Legislature | conditionTreatment,0.15673897345262475,500,0.15664603352170917,1.0005933117412942
+Gender,2,mutz | - | - | ZJob lost to trade,0.15965336383214368,500,0.154673907594129,1.0321932529892566
+Gender,1,mutz | - | - | ZJob lost to trade,0.1412950366130466,500,0.14584993416043712,0.9687699718645052
+Gender,2,trump_white | - | - | ZTreatment,0.09850907349301459,500,0.0978670086790375,1.0065605848451218
+Gender,1,trump_white | - | - | ZTreatment,0.09799707681088697,500,0.10345633564133751,0.9472312759135729
+Gender,2,kreps_wallace | - | - | ZTreatment,0.08116330246721508,500,0.08369275024122538,0.9697769786902719
+Gender,1,kreps_wallace | - | - | ZTreatment,0.07590865333251595,500,0.07685408394625365,0.9876983685811822
+Age,2,patriot_act | Original Study | - | T1_contentControl,0.19611842089436296,500,0.18357769776412053,1.0683128903073837
+Age,2,patriot_act | Original Study | - | T1_contentPro,0.11529510284856842,500,0.1178634264949226,0.9782093247860496
+Age,2,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.11108686488953064,500,0.10682770683241698,1.039869413875888
+Age,2,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.058777576484726646,500,0.05951782084815575,0.9875626433750381
+Age,1,patriot_act | Original Study | - | T1_contentControl,0.16676556859141134,500,0.16842906375851857,0.9901234672331123
+Age,1,patriot_act | Original Study | - | T1_contentPro,0.1072307676180879,500,0.10536617522669628,1.017696308966136
+Age,1,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.5136494924471313,484,0.532123888527641,0.965281776520826
+Age,1,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.28243567638504635,500,0.2970951085370351,0.9506574435904543
+Age,2,immigration | Original Study | - | Z_brader_pos_negcontrol,0.28337404440326625,500,0.29229785485465626,0.9694701473063244
+Age,2,immigration | Original Study | - | Z_brader_pos_negpositive,0.18371862522445007,500,0.18749913252730702,0.9798372011011498
+Age,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.06704499069702527,500,0.06678164140287471,1.0039434384752817
+Age,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.05407876288585031,500,0.053424177741337876,1.012252601203929
+Age,1,immigration | Original Study | - | Z_brader_pos_negcontrol,0.22036288431735193,500,0.21686203665311263,1.0161432020019214
+Age,1,immigration | Original Study | - | Z_brader_pos_negpositive,0.23195395360546528,500,0.2460950691136052,0.9425379973720158
+Age,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.32539877684038365,500,0.3184914968698175,1.0216874862859824
+Age,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.30048298078960833,500,0.29537675305987104,1.0172871685968539
+Age,2,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.10458317952479596,500,0.10096690836122922,1.035816399870627
+Age,2,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.04114526920283447,500,0.041351764314434415,0.9950063772362945
+Age,2,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.09040070036456976,500,0.08747183306796162,1.033483547719099
+Age,2,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.06582864096987162,500,0.06686465295489664,0.9845058347087532
+Age,1,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.125218622354935,500,0.12518813169416484,1.0002435587172485
+Age,1,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.1260290639002684,500,0.12419956167452181,1.014730343658869
+Age,1,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.08022438283288037,500,0.07882696726684695,1.0177276332514844
+Age,1,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.1016448365188683,500,0.09886340662711006,1.0281340688799967
+Age,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.14359090864791696,500,0.145183238234469,0.989032276687613
+Age,2,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.15091819279790336,500,0.14706233755991552,1.0262191891001113
+Age,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.1596157284564303,500,0.15758778160907813,1.0128686807228673
+Age,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.059510365321141505,500,0.0577311709343159,1.0308186090465739
+Age,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.05736901854647546,500,0.058680510835699334,0.9776502918848825
+Age,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.06317362614501952,500,0.0635172049655367,0.9945907755118696
+Age,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.11183593505824131,500,0.11913178209024086,0.9387581810328915
+Age,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.12156281889648352,500,0.12306864421575513,0.9877643462405281
+Age,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.1406267840678257,500,0.13384682068439502,1.0506546464739535
+Age,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.10628590649243039,500,0.09771354646764212,1.0877294943708447
+Age,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.09663673917545865,500,0.09484972295428867,1.0188405001671033
+Age,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.10788833267606676,500,0.10236990394632914,1.0539067491225824
+Age,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.17844158695771714,500,0.17793275576962497,1.0028596825013545
+Age,1,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.1704543266421196,500,0.1704476638050948,1.0000390902220426
+Age,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.18336386276960703,500,0.1757512700842257,1.0433145813497287
+Age,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.18257136967814427,500,0.18795638986463545,0.9713496296115848
+Age,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.1990033460860475,500,0.1991868281858674,0.9990788442112815
+Age,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.19464060343277978,500,0.20784131511009368,0.9364865851126785
+Age,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.1069590402575114,500,0.10967080850788245,0.9752735637927193
+Age,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.10803882552484173,500,0.11245541828065854,0.9607258340830304
+Age,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.12048784804117468,500,0.1207642846690242,0.9977109405433309
+Age,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.1334818303289632,500,0.14073252191769509,0.9484789195139108
+Age,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.1320812683447862,500,0.13553119866397678,0.974545120583313
+Age,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.14004673800435724,500,0.14006520422970334,0.9998681597942355
+Age,2,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.08563849718650586,500,0.08617822594428627,0.9937370634882953
+Age,2,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.018357356558864318,500,0.01841133101679436,0.9970684108671551
+Age,1,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.08777190763572806,500,0.08593291752045833,1.021400298841616
+Age,1,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.09111876809898188,500,0.08699427475307896,1.0474110894953688
+Age,2,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.07132265368231927,500,0.0711156719206074,1.002910494355491
+Age,2,opeds | Mechanical Turk Sample | climate | Zclimate,0.06672856023178393,500,0.06729806881507847,0.9915375196744586
+Age,2,opeds | Mechanical Turk Sample | flat | Zpaul,0.06454815052195653,500,0.0647160761223749,0.9974051949611279
+Age,2,opeds | Mechanical Turk Sample | veterans | Zveterans,0.06005034555421326,500,0.06335883274637193,0.9477817527762438
+Age,2,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.06577017967978036,500,0.06693816962771429,0.9825512117461551
+Age,2,opeds | Policy Professional Sample | amtrak | Zamtrak,0.1751072642206179,500,0.16847429738445502,1.0393707938785854
+Age,2,opeds | Policy Professional Sample | flat | Zpaul,0.14669849407329683,500,0.14692537240600342,0.998455826049706
+Age,2,opeds | Policy Professional Sample | veterans | Zveterans,0.12523835132696376,500,0.12722887674228162,0.9843547670443564
+Age,2,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.12384363823045173,500,0.1326048305638268,0.9339300665283228
+Age,1,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.36960080502145365,500,0.3789615805308222,0.9752988799121625
+Age,1,opeds | Mechanical Turk Sample | climate | Zclimate,0.4700179240845376,500,0.4860156705552676,0.9670838875370977
+Age,1,opeds | Mechanical Turk Sample | flat | Zpaul,0.37485115844840156,500,0.3756736932569605,0.9978105073010893
+Age,1,opeds | Mechanical Turk Sample | veterans | Zveterans,0.41931906792638984,500,0.40831675853212196,1.0269455249248662
+Age,1,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.47369080514798007,500,0.45440525436816515,1.0424413023274364
+Age,1,opeds | Policy Professional Sample | amtrak | Zamtrak,0.13706660903982726,500,0.14363451892309495,0.9542734578532317
+Age,1,opeds | Policy Professional Sample | flat | Zpaul,0.14194000239209806,500,0.14060539115538706,1.0094918923502447
+Age,1,opeds | Policy Professional Sample | veterans | Zveterans,0.11667863141222079,500,0.11409023153349628,1.0226873049860064
+Age,1,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.12310272367114121,500,0.1202700183793074,1.0235528798449172
+Age,2,frame_breath | Original Study | - | Z,0.04414564745431986,500,0.04545983713667932,0.9710911924649396
+Age,2,frame_breath | Mechanical Turk Replication | - | Z,0.03102069455153991,500,0.030133693033668526,1.0294355397090005
+Age,2,frame_breath | GfK Replication | - | Z,0.039252610198028504,500,0.04278015012025695,0.9175426006614663
+Age,1,frame_breath | Original Study | - | Z,0.04459802182819184,500,0.046122399528108864,0.9669492976186549
+Age,1,frame_breath | Mechanical Turk Replication | - | Z,0.09014792958471017,500,0.09435103439637094,0.9554524776696838
+Age,1,frame_breath | GfK Replication | - | Z,0.039076054320060984,500,0.04386372585139135,0.8908512343992204
+Age,2,death_penalty | Original Study | - | Z,0.15029624302121172,500,0.14262694175765095,1.0537717570681162
+Age,2,death_penalty | Mechanical Turk Replication | - | Z,0.05546053272031965,500,0.055501262640997875,0.9992661442507771
+Age,1,death_penalty | Original Study | - | Z,0.15774129803713383,500,0.16080425271721785,0.98095227813738
+Age,1,death_penalty | Mechanical Turk Replication | - | Z,0.23815320626842848,500,0.23743069941755424,1.0030430220382058
+Age,2,flavin | - | - | ZTreatment,0.14499892896580752,500,0.14458145209705076,1.002887485653945
+Age,1,flavin | - | - | ZTreatment,0.1560683729465211,500,0.15826685221395143,0.9861090352358918
+Age,2,mutz | - | - | ZJob lost to trade,0.15901523924870123,500,0.1646125770104247,0.9659969009453695
+Age,1,mutz | - | - | ZJob lost to trade,0.2070924021148051,500,0.20997203458529626,0.9862856381032904
+Education,2,patriot_act | Original Study | - | T1_contentControl,0.1372832221688683,500,0.14253915343804965,0.9631264032203917
+Education,2,patriot_act | Original Study | - | T1_contentPro,0.07617705300329575,500,0.07729843562181517,0.9854928161288307
+Education,2,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.13655820158968077,500,0.13271006595985815,1.0289965618055423
+Education,2,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.07598073869527121,500,0.07301424705268147,1.0406289424644664
+Education,1,patriot_act | Original Study | - | T1_contentControl,0.1737681570899799,500,0.1727825027685515,1.0057045956947892
+Education,1,patriot_act | Original Study | - | T1_contentPro,0.0945298887288089,500,0.09339434736546498,1.0121585662877475
+Education,1,patriot_act | Mechanical Turk Replication | - | T1_contentControl,0.13854815800395945,500,0.13659010328006171,1.0143352605853366
+Education,1,patriot_act | Mechanical Turk Replication | - | T1_contentPro,0.07271735706862073,500,0.07480335083943859,0.9721136319775924
+Education,2,immigration | Original Study | - | Z_brader_pos_negcontrol,0.1982434006726161,500,0.20598466370966204,0.96241825533207
+Education,2,immigration | Original Study | - | Z_brader_pos_negpositive,0.15874569942967293,500,0.16660776576523925,0.9528109251123116
+Education,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.08286494481128583,500,0.08580957396972036,0.9656841419644665
+Education,2,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.07118313354102601,500,0.07033051818210684,1.012122978487255
+Education,1,immigration | Original Study | - | Z_brader_pos_negcontrol,0.24706538991478186,500,0.25551688106953724,0.9669239420918911
+Education,1,immigration | Original Study | - | Z_brader_pos_negpositive,0.2192613126728637,500,0.23265352342104684,0.9424371032458148
+Education,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negcontrol,0.08266472777267873,500,0.07990939443547006,1.034480718527203
+Education,1,immigration | Mechanical Turk Replication | - | Z_brader_pos_negpositive,0.06380734815782393,500,0.06444120126266555,0.9901638533667615
+Education,2,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.07730063564265867,500,0.07930743597672385,0.9746959372806585
+Education,2,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.048429681504348586,500,0.04894222551516568,0.9895275704073108
+Education,2,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.061737980267717804,500,0.061740827074663523,0.9999538910137651
+Education,2,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.06431063172063768,500,0.06117212367409438,1.051306180953669
+Education,1,free_trade_expert | Original Study | - | Z_Hiscox_expertExpert treatment,0.08726128691756095,500,0.09367792878620455,0.9315031624654307
+Education,1,free_trade_expert | Mechanical Turk Replication | - | Z_Hiscox_expertExpert treatment,0.04507639244826135,500,0.04669418670627983,0.9653534118027394
+Education,1,free_trade_expert | GfK Replication | - | Z_Hiscox_expertExpert treatment,0.07183799104553054,500,0.07249927094552197,0.9908788062091226
+Education,1,free_trade_expert | Lucid Replication | - | Z_Hiscox_expertExpert treatment,0.06873281249364624,500,0.06726681260135643,1.021793806419486
+Education,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.11438132681117714,500,0.11082186644344767,1.0321187549168906
+Education,2,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.10510787288850312,500,0.11142818391659144,0.9432790627475421
+Education,2,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.11681032197665855,500,0.11367392120748093,1.0275912076918061
+Education,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.06778026939803378,500,0.06991240514741587,0.9695027549848083
+Education,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.0716191068713047,500,0.07193307101763201,0.995635329593389
+Education,2,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.07412047879765699,500,0.07606291750517391,0.9744627372808202
+Education,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.08261338418369511,500,0.08497247762879268,0.972236970005707
+Education,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.08368000480506066,500,0.08668435819484634,0.9653414589165834
+Education,2,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.09273831490328914,500,0.09124369338767507,1.0163805459875865
+Education,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.09345049546417279,500,0.08996402530031315,1.0387540481011304
+Education,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.09022076013169397,500,0.08638541205778368,1.044398098967738
+Education,2,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.091966809821219,500,0.09135515687259628,1.0066953302863433
+Education,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceControl,0.12836626950041696,500,0.12487251773295147,1.0279785482898418
+Education,1,free_trade_valence | Original Study | - | Z_Hiscox_valencePositive,0.1253714358491452,500,0.1280592620698119,0.9790110752067162
+Education,1,free_trade_valence | Original Study | - | Z_Hiscox_valenceBoth,0.13955768015024828,500,0.13960455865359597,0.9996642050675149
+Education,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceControl,0.06631658049462645,500,0.06428408310339359,1.0316174283448023
+Education,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valencePositive,0.06548731844250287,500,0.06616876142608309,0.9897014396386812
+Education,1,free_trade_valence | Mechanical Turk Replication | - | Z_Hiscox_valenceBoth,0.07157319759084356,500,0.07209153758831778,0.9928099744461795
+Education,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceControl,0.10205844386187254,500,0.10400949784070868,0.9812415787082812
+Education,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valencePositive,0.10548839029376236,500,0.10050750511520695,1.049557345721059
+Education,1,free_trade_valence | GfK Replication | - | Z_Hiscox_valenceBoth,0.10623722859754223,500,0.10555497556193319,1.0064634853257934
+Education,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceControl,0.08872960810937248,500,0.08921668749623207,0.9945404901198539
+Education,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valencePositive,0.10079433263877421,500,0.0977774529251726,1.0308545541261989
+Education,1,free_trade_valence | Lucid Replication | - | Z_Hiscox_valenceBoth,0.10232563742237112,500,0.098997721040704,1.033616090821917
+Education,2,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.05380058934601116,500,0.053248210525445414,1.0103736597927884
+Education,2,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.02371004236880806,500,0.022522109546020908,1.0527451844757159
+Education,1,expert_economist | Original Study | - | Z_expert_allExpert Treatment,0.09219936167523099,500,0.09152375267333547,1.00738178868503
+Education,1,expert_economist | Mechanical Turk Replication | - | Z_expert_allExpert Treatment,0.02155640819784499,500,0.02266216185618683,0.9512070531770574
+Education,2,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.09074997583121415,500,0.09152409464153553,0.9915419123963661
+Education,2,opeds | Mechanical Turk Sample | climate | Zclimate,0.0856394736448657,500,0.08567755204774585,0.9995555614980813
+Education,2,opeds | Mechanical Turk Sample | flat | Zpaul,0.07705016471262414,500,0.07931694869553244,0.9714211902980583
+Education,2,opeds | Mechanical Turk Sample | veterans | Zveterans,0.08099352262150603,500,0.08110674214760481,0.998604067638511
+Education,2,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.08640739315557851,500,0.08715480350550397,0.9914243355516456
+Education,2,opeds | Policy Professional Sample | amtrak | Zamtrak,0.7222529648834418,500,0.7120986082184579,1.0142597619877227
+Education,2,opeds | Policy Professional Sample | flat | Zpaul,0.45867180162810445,500,0.44256940206306244,1.0363838970565515
+Education,2,opeds | Policy Professional Sample | veterans | Zveterans,0.4138518763763537,500,0.4106651472373311,1.0077599210949861
+Education,2,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.42099383932635803,500,0.43187335757182094,0.9748085450173813
+Education,1,opeds | Mechanical Turk Sample | amtrak | Zamtrak,0.08884759135400569,500,0.0869914376228319,1.02133720032564
+Education,1,opeds | Mechanical Turk Sample | climate | Zclimate,0.08070855688113716,500,0.08326598506995164,0.9692860393512911
+Education,1,opeds | Mechanical Turk Sample | flat | Zpaul,0.07808340263863729,500,0.08213970894214218,0.9506169871339321
+Education,1,opeds | Mechanical Turk Sample | veterans | Zveterans,0.07613814412848241,500,0.07548693374860217,1.0086267960233886
+Education,1,opeds | Mechanical Turk Sample | wallstreet | Zwallstreet,0.07777686996185378,500,0.08109260566207634,0.9591117380783191
+Education,1,opeds | Policy Professional Sample | amtrak | Zamtrak,0.0855658468536395,500,0.08131729979337811,1.0522465338993874
+Education,1,opeds | Policy Professional Sample | flat | Zpaul,0.0776394946118201,500,0.07638065042732886,1.016481192258096
+Education,1,opeds | Policy Professional Sample | veterans | Zveterans,0.06638961080668361,500,0.06334415007111163,1.0480780108684555
+Education,1,opeds | Policy Professional Sample | wallstreet | Zwallstreet,0.06928730523005615,500,0.06992864086699437,0.9908287129710122
+Education,2,frame_breath | Original Study | - | Z,0.030696870659693447,500,0.031005367930179745,0.9900501980437388
+Education,2,frame_breath | Mechanical Turk Replication | - | Z,0.03470079022194884,500,0.034851259343723025,0.9956825341578
+Education,2,frame_breath | GfK Replication | - | Z,0.026575326325848834,500,0.031625912410610565,0.8403022806365817
+Education,1,frame_breath | Original Study | - | Z,0.04425005279692994,500,0.045003695866917846,0.983253751598168
+Education,1,frame_breath | Mechanical Turk Replication | - | Z,0.03170090522473927,500,0.033857485256847224,0.9363041875157632
+Education,1,frame_breath | GfK Replication | - | Z,0.04089713368471073,500,0.04446918311090368,0.9196735991915017
+Education,2,death_penalty | Original Study | - | Z,0.11887324121171226,500,0.11308167534653131,1.0512157769809571
+Education,2,death_penalty | Mechanical Turk Replication | - | Z,0.07817594923588395,500,0.07623625741925572,1.0254431668380708
+Education,1,death_penalty | Original Study | - | Z,0.16592796331918255,500,0.17320755644578525,0.9579718502126595
+Education,1,death_penalty | Mechanical Turk Replication | - | Z,0.06258171744032699,500,0.06402491381469357,0.9774588314395299
+Education,2,flavin | - | - | ZTreatment,0.10390775147453388,500,0.10588672458984132,0.9813104700048745
+Education,1,flavin | - | - | ZTreatment,0.1383140468947737,500,0.1406842907860324,0.9831520358242156
+Education,2,gash_murakami | - | Ballot | conditionTreatment,0.13945625852425414,500,0.1396450072656158,0.9986483674206652
+Education,2,gash_murakami | - | Courts | conditionTreatment,0.15337215444360405,500,0.14164696870770654,1.0827775267121518
+Education,2,gash_murakami | - | Legislature | conditionTreatment,0.1355303459631159,500,0.13096578189701244,1.034853104375713
+Education,1,gash_murakami | - | Ballot | conditionTreatment,0.21169931783129528,500,0.2052899770366325,1.031220914372839
+Education,1,gash_murakami | - | Courts | conditionTreatment,0.18911863018518726,500,0.1885704167299622,1.0029072081651604
+Education,1,gash_murakami | - | Legislature | conditionTreatment,0.1864377024118571,500,0.17904123651887335,1.0413115215064104
+Education,2,mutz | - | - | ZJob lost to trade,0.13702973166934354,500,0.13390024968824707,1.0233717411907945
+Education,1,mutz | - | - | ZJob lost to trade,0.17423425381966245,500,0.17021924624621992,1.0235872714865326
+Education,2,trump_white | - | - | ZTreatment,0.09326062664738695,500,0.0869062993240181,1.073116993506738
+Education,1,trump_white | - | - | ZTreatment,0.12668615768632505,500,0.12545849919464774,1.0097853752400832
+Education,2,kreps_wallace | - | - | ZTreatment,0.07084840574616852,500,0.07194232747493162,0.9847944629099707
+Education,1,kreps_wallace | - | - | ZTreatment,0.08875133631142341,500,0.08842617077274476,1.0036772545484791

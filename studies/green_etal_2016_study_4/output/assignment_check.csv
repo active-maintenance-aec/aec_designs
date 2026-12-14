@@ -1,0 +1,2 @@
+columns,units,districts_in_adjacency,unusable_districts,condition_mismatches,treated_per_column_min,treated_per_column_max,max_probability_difference,observed_column,observed_matches_a_column,duplicate_columns,adjacency_symmetric,names_match,min_probability,observed_weight_min,observed_weight_max,weight_mismatches
+10000,88,107,19,0,20,20,0,5623,TRUE,0,TRUE,TRUE,0.057,1.3915947676036737,9.216589861751153,0

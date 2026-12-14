@@ -1,0 +1,144 @@
+Loading required package: Matrix
+
+Attaching package: ‘Matrix’
+
+The following objects are masked from ‘package:tidyr’:
+
+    expand, pack, unpack
+
+Loading required package: metadat
+Loading required package: numDeriv
+
+Loading the 'metafor' package (version 5.0-1). For an
+introduction to the package please type: help(metafor)
+
+# A tibble: 9 × 20
+  cell                                                  k papers declared_mu
+  <chr>                                             <int>  <int>       <dbl>
+1 Religious endorsement | Average effect                8      7     0.0100 
+2 Religious endorsement | Difference by affiliation     5      5     0.00903
+3 Religious endorsement | Difference by religiosity     6      6    -0.0268 
+4 Religious gloss | Average effect                     14      8     0.00948
+5 Religious gloss | Difference by affiliation           6      4     0.00410
+6 Religious gloss | Difference by religiosity          13      7    -0.00652
+7 Religious message | Average effect                   36     18     0.0117 
+8 Religious message | Difference by affiliation        11      7     0.0145 
+9 Religious message | Difference by religiosity        25     14     0.00824
+  declared_mu_se declared_p declared_tau declared_q_p published_k published_mu
+           <dbl>      <dbl>        <dbl>        <dbl>       <int>        <dbl>
+1        0.0125       0.449      0.0282  0.00483                8        0.01 
+2        0.0250       0.739      0.0248  0.336                  5        0.009
+3        0.0143       0.145      0.00204 0.304                  6       -0.027
+4        0.0103       0.377      0.0243  0.0321                14        0.009
+5        0.0317       0.903      0.0479  0.139                  6        0.004
+6        0.0203       0.756      0.0193  0.0699                13       -0.007
+7        0.00817      0.162      0.0357  0.0000000254          36        0.012
+8        0.0219       0.527      0.0495  0.0238                11        0.014
+9        0.00659      0.303      0.00124 0.564                 25        0.008
+  published_mu_se published_p published_tau published_q_p     mu_gap  mu_se_gap
+            <dbl>       <dbl>         <dbl>         <dbl>      <dbl>      <dbl>
+1           0.013        0.45         0.028         0.005  0.0000473 -0.000494 
+2           0.025        0.74         0.025         0.336  0.0000256  0.0000219
+3           0.014        0.14         0.002         0.304  0.000236   0.000313 
+4           0.01         0.38         0.024         0.032  0.000478   0.000293 
+5           0.032        0.9          0.048         0.139  0.000101  -0.000302 
+6           0.02         0.76         0.019         0.07   0.000478   0.000254 
+7           0.008        0.16         0.036         0     -0.000255   0.000168 
+8           0.022        0.53         0.049         0.024  0.000481  -0.000145 
+9           0.007        0.3          0.001         0.564  0.000243  -0.000408 
+      p_gap    tau_gap       q_p_gap reproduces
+      <dbl>      <dbl>         <dbl> <lgl>     
+1 -0.000643  0.000229  -0.000166     TRUE      
+2 -0.000873 -0.000171   0.00000350   TRUE      
+3  0.00477   0.0000383 -0.000377     TRUE      
+4 -0.00333   0.000293   0.0000523    TRUE      
+5  0.00298  -0.0000684  0.000240     TRUE      
+6 -0.00430   0.000272  -0.0000846    TRUE      
+7  0.00188  -0.000298   0.0000000254 TRUE      
+8 -0.00336   0.000481  -0.000157     TRUE      
+9  0.00282   0.000236  -0.000208     TRUE      
+# A tibble: 9 × 5
+  cell                                       reproduces  mu_gap tau_gap  q_p_gap
+  <chr>                                      <lgl>        <dbl>   <dbl>    <dbl>
+1 Religious endorsement | Average effect     FALSE      2.51e-3 3.51e-3 -4.05e-3
+2 Religious endorsement | Difference by aff… FALSE      1.39e-2 2.23e-2 -2.21e-1
+3 Religious endorsement | Difference by rel… FALSE      8.76e-3 1.99e-4 -2.85e-2
+4 Religious gloss | Average effect           FALSE      2.63e-3 3.40e-3 -1.72e-2
+5 Religious gloss | Difference by affiliati… FALSE      8.53e-3 2.00e-2 -1.04e-1
+6 Religious gloss | Difference by religiosi… FALSE      1.45e-2 4.26e-2 -5.00e-2
+7 Religious message | Average effect         FALSE      9.51e-4 3.10e-3  1.42e-9
+8 Religious message | Difference by affilia… FALSE      5.26e-3 1.15e-3 -3.10e-3
+9 Religious message | Difference by religio… FALSE      1.60e-3 9.57e-4 -1.48e-1
+# A tibble: 9 × 16
+  cell                                                  k papers max_per_paper
+  <chr>                                             <int>  <int>         <int>
+1 Religious endorsement | Average effect                8      7             2
+2 Religious endorsement | Difference by affiliation     5      5             1
+3 Religious endorsement | Difference by religiosity     6      6             1
+4 Religious gloss | Average effect                     14      8             4
+5 Religious gloss | Difference by affiliation           6      4             2
+6 Religious gloss | Difference by religiosity          13      7             4
+7 Religious message | Average effect                   36     18             6
+8 Religious message | Difference by affiliation        11      7             4
+9 Religious message | Difference by religiosity        25     14             4
+  tau_flat tau_between tau_within icc_estimated lrt_p cor_estimate_se se_slope
+     <dbl>       <dbl>      <dbl>         <dbl> <dbl>           <dbl>    <dbl>
+1  0.0282  0.0142      0.0246         2.49 e- 1 0.907          0.263     1.39 
+2  0.0248  0.0176      0.0176         5    e- 1 1              0.572     3.00 
+3  0.00204 0.00000107  0.00000107     5.00 e- 1 1              0.560     1.03 
+4  0.0243  0.00000221  0.0243         8.27 e- 9 1             -0.254    -0.375
+5  0.0479  0.00000174  0.0479         1.32 e- 9 1             -0.477    -1.12 
+6  0.0193  0.0926      0.00000219     1.000e+ 0 0.269          0.366     1.31 
+7  0.0357  0.00000290  0.0357         6.60 e- 9 1              0.153     0.504
+8  0.0495  0.00000139  0.0495         7.87 e-10 1             -0.0246   -0.150
+9  0.00124 0.000000493 0.00000137     1.14 e- 1 1.000          0.665     0.275
+  mean_se mean_estimate plain_se icc_is_hypothesized icc_used
+    <dbl>         <dbl>    <dbl> <lgl>                  <dbl>
+1  0.0220       0.0119    0.0135 FALSE                  0.249
+2  0.0527       0.0201    0.0226 TRUE                   0.5  
+3  0.0514      -0.0105    0.0330 TRUE                   0.5  
+4  0.0334       0.00646   0.0132 TRUE                   0.5  
+5  0.0651      -0.00627   0.0311 TRUE                   0.5  
+6  0.0903       0.0256    0.0431 FALSE                  1.000
+7  0.0484       0.0215    0.0143 TRUE                   0.5  
+8  0.0642       0.0120    0.0267 TRUE                   0.5  
+9  0.0854       0.0345    0.0234 FALSE                  0.114
+# A tibble: 36 × 4
+   cell                                              method  estimate std.error
+   <chr>                                             <chr>      <dbl>     <dbl>
+ 1 Religious endorsement | Average effect            REML    0.0101     0.0126 
+ 2 Religious endorsement | Average effect            DL      0.01000    0.0124 
+ 3 Religious endorsement | Average effect            mean    0.0119     0.0138 
+ 4 Religious endorsement | Average effect            MV      0.0107     0.0127 
+ 5 Religious endorsement | Difference by affiliation REML    0.00900    0.0248 
+ 6 Religious endorsement | Difference by affiliation DL      0.00787    0.0236 
+ 7 Religious endorsement | Difference by affiliation mean    0.0201     0.0226 
+ 8 Religious endorsement | Difference by affiliation MV      0.00903    0.0250 
+ 9 Religious endorsement | Difference by religiosity REML   -0.0268     0.0166 
+10 Religious endorsement | Difference by religiosity DL     -0.0261     0.0188 
+11 Religious endorsement | Difference by religiosity mean   -0.0105     0.0330 
+12 Religious endorsement | Difference by religiosity MV     -0.0268     0.0143 
+13 Religious gloss | Average effect                  REML    0.00948    0.0103 
+14 Religious gloss | Average effect                  DL      0.00948    0.0105 
+15 Religious gloss | Average effect                  mean    0.00646    0.00941
+16 Religious gloss | Average effect                  MV      0.00948    0.00962
+17 Religious gloss | Difference by affiliation       REML    0.00411    0.0313 
+18 Religious gloss | Difference by affiliation       DL      0.00421    0.0310 
+19 Religious gloss | Difference by affiliation       mean   -0.00627    0.0276 
+20 Religious gloss | Difference by affiliation       MV      0.00410    0.0194 
+21 Religious gloss | Difference by religiosity       REML   -0.00646    0.0205 
+22 Religious gloss | Difference by religiosity       DL      0.000553   0.0269 
+23 Religious gloss | Difference by religiosity       mean    0.0256     0.0479 
+24 Religious gloss | Difference by religiosity       MV      0.0342     0.0441 
+25 Religious message | Average effect                REML    0.0118     0.00821
+26 Religious message | Average effect                DL      0.0109     0.00699
+27 Religious message | Average effect                mean    0.0215     0.0138 
+28 Religious message | Average effect                MV      0.0117     0.00766
+29 Religious message | Difference by affiliation     REML    0.0145     0.0221 
+30 Religious message | Difference by affiliation     DL      0.0146     0.0210 
+31 Religious message | Difference by affiliation     mean    0.0120     0.00988
+32 Religious message | Difference by affiliation     MV      0.0145     0.00777
+33 Religious message | Difference by religiosity     REML    0.00824    0.00837
+34 Religious message | Difference by religiosity     DL      0.00822    0.00834
+35 Religious message | Difference by religiosity     mean    0.0345     0.0222 
+36 Religious message | Difference by religiosity     MV      0.00822    0.00642

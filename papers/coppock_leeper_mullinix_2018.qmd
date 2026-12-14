@@ -1,0 +1,272 @@
+---
+title: "Coppock, Leeper, and Mullinix (2018)"
+subtitle: "Generalizability of heterogeneous treatment effect estimates across samples. *Proceedings of the National Academy of Sciences*."
+---
+
+[The paper on alexandercoppock.com](https://alexandercoppock.com/coppock_leeper_mullinix_2018.html)
+
+```{r}
+source("R/site.R")
+study <- "coppock_leeper_mullinix_2018_study_meta"
+output <- file.path("studies", study, "output")
+pars <- read_csv(file.path(output, "parameters.csv"), show_col_types = FALSE)
+check <- read_csv(file.path(output, "real_data_check.csv"), show_col_types = FALSE)
+seeded <- read_csv(file.path(output, "real_data_check_seeded_failure.csv"), show_col_types = FALSE)
+real <- read_csv(file.path(output, "real_data_estimators.csv"), show_col_types = FALSE)
+overlap <- read_csv(file.path(output, "error_overlap.csv"), show_col_types = FALSE)
+models <- read_csv(file.path(output, "meta_diagnosands.csv"), show_col_types = FALSE)
+variations <- read_csv(file.path(output, "meta_variations.csv"), show_col_types = FALSE)
+f2 <- \(x) sprintf("%.2f", x)
+f3 <- \(x) sprintf("%.3f", x)
+e_sub <- "Deming by subgroup (Table 2, the paper's)"
+e_study <- "Deming by study (Table 1, the paper's)"
+e_ols <- "OLS by subgroup"
+e_mom <- "Moments, all pairs, study bootstrap"
+e_share <- "Significant differences in CATEs (the paper's)"
+est_colors <- set_names(method_colors[1:4], c(e_sub, e_study, e_ols, e_mom))
+near <- \(x, y) !is.na(x) & abs(x - y) < 1e-9
+# One row of the diagnosands: a model, an estimator, an inquiry, and the parameters that pick out its row
+dg <- \(model_prefix, est, inq = "b", b = NULL, sd = NULL, share = NULL, within = NULL, orig = NULL) {
+  diagnosand_row(models, model_prefix, est, inq, b = b, sigma_delta = sd, delta_study_share = share, sd_within = within, se_scale_original = orig)
+}
+b_fit <- pars$b
+sd_fit <- pars$sigma_delta
+real_slopes <- \(est) real |> filter(estimator == est, inquiry == "b")
+real_mom <- real_slopes(e_mom)
+real_sd <- real |> filter(estimator == e_mom, inquiry == "sigma_delta")
+real_share <- real |> filter(estimator == e_share)
+t2 <- real_slopes(e_sub)
+t1 <- real_slopes(e_study)
+gate <- dg("1.", e_sub)
+eq1 <- dg("2.", e_sub, sd = sd_fit)
+eq2 <- dg("2.", e_sub, sd = 2 * sd_fit)
+fit_sub <- dg("3.", e_sub)
+fit_mom <- dg("3.", e_mom)
+fit_ols <- dg("3.", e_ols)
+share_null <- dg("1.", e_share, "share_different")
+share_fit <- dg("3.", e_share, "share_different")
+share_cor <- dg("5.", e_share, "share_different", b = 1)
+t1_null <- dg("1.", e_study)
+t1_cor <- dg("5.", e_study, b = 1)
+t1_within <- dg("7.", e_study, b = 1)
+cor_sub <- dg("5.", e_sub, b = b_fit)
+cor_mom <- dg("5.", e_mom, b = b_fit)
+# The summaries of the cloud of true effects under the fitted model, and Deming's limit at an error-variance ratio lambda
+summary_inq <- c(b = "Forward slope b (original on MTurk)", sd_ratio = "SD ratio (symmetric)", reverse_slope = "Reverse slope (MTurk on original, inverted)", correlation = "Correlation of true effects")
+fit_inq <- map(set_names(names(summary_inq)), \(q) dg("3.", e_mom, q))
+v_true <- pars$sd_study^2 + pars$sd_within^2
+cov_true <- b_fit * v_true
+v_orig_true <- b_fit^2 * v_true + sd_fit^2
+deming_limit <- \(lambda) ((v_orig_true - lambda * v_true) + sqrt((v_orig_true - lambda * v_true)^2 + 4 * lambda * cov_true^2)) / (2 * cov_true)
+lambda_med <- (pars$median_se_original / pars$median_se_mt)^2
+unequal_sub <- map(c(quarter = 2, four = 0.5), \(o) dg("8.", e_sub, b = b_fit, orig = o))
+unequal_mom <- map(c(quarter = 2, four = 0.5), \(o) dg("8.", e_mom, b = b_fit, orig = o))
+unequal_gate <- map(c(quarter = 2, four = 0.5), \(o) dg("8.", e_sub, b = 1, orig = o))
+real_inq <- \(q) real |> filter(estimator == e_mom, inquiry == q)
+v_at <- \(est, k_mult, n_mult) variations |> filter(estimator == est, near(study_multiplier, k_mult), near(respondent_multiplier, n_mult))
+v_mom <- variations |> filter(estimator == e_mom, inquiry == "b")
+first_precise <- v_mom |> filter(mean_ci_width < 0.2) |> arrange(study_multiplier * respondent_multiplier, desc(study_multiplier)) |> slice(1)
+```
+
+**Abstract.** Coppock, Leeper, and Mullinix (2018) ran `r pars$n_studies` survey experiments twice, once on a national probability sample and once on Mechanical Turk, and compared `r pars$n_pairs` pairs of subgroup CATEs (16 respondent subgroups defined by age, education, gender, ideology, party, and race). Within each subgroup a Deming regression of the original CATEs on the MTurk CATEs across studies gives slopes of `r f2(min(t2$estimate))` to `r f2(max(t2$estimate))` (Table 2), and `r round(100 * real_share$estimate)` percent of the paired differences in CATEs are significant. The declaration treats the literature as a paired meta-analysis: each true original CATE is `a + b` times the true MTurk CATE plus a departure with SD `sigma_delta`, both sides are measured with error at the published SEs, and the inquiries are the slope `b` and three other summaries of the true effects, the departure SD, and the share of pairs whose difference is significant. The declared estimators reproduce all `r nrow(check)` published slopes, SEs, intervals, and counts. The diagnosis finds the paper's Deming fit sound under exact correspondence (bias `r f3(gate$bias)`, coverage `r f3(gate$coverage)`). Once true effects depart from the line, the cloud of true effects no longer has one slope: the forward slope of original on MTurk (`r f2(b_fit)` under the fitted model), the symmetric ratio of their SDs (`r f2(fit_inq$sd_ratio$mean_estimand)`), and the reverse slope (`r f2(fit_inq$reverse_slope$mean_estimand)`) all summarize it. Deming's slope targets none of them in particular: it converges on an axis between the forward and reverse slopes whose position is set by the ratio of the two samples' sampling variances, so with the true effects held fixed its median moves from `r f2(unequal_sub$quarter$median_estimate)` to `r f2(unequal_sub$four$median_estimate)` when the original sample has a quarter or four times its respondents. The paper's `r round(100 * real_share$estimate)` percent of significant differences is what the fitted model predicts (`r f3(share_fit$mean_estimand)`), against `r f3(share_null$mean_estimand)` under exact correspondence, and the paper's within-study slopes (Table 1) estimate nothing, because the true CATEs barely vary across a study's subgroups. The redesign finds that more studies or respondents do not change what Deming estimates, and the lesson for the next paired replication is to estimate the variances and covariance of the true effects by moments, report the summary the question calls for with a study-clustered interval, and double either the studies or the respondents to pin the forward slope within 0.1.
+
+## Twenty-seven experiments, each run twice
+
+### Declaration
+
+A paired literature is declared as a meta-analysis whose unit is a pair: one study's CATE in one respondent subgroup, estimated in the original sample and in the MTurk replication. The paper asks whether the two samples give the same answers about who responds to treatment, so the inquiry is the correspondence between the two sets of true CATEs, and the questions the page answers are what the paper's Deming slope estimates when the correspondence is not exact, what its count of significant differences means, and how large a paired literature must be to pin the slope down. No respondents are drawn; the data are the `r pars$n_pairs` published pairs and their SEs.
+
+```{r}
+design_source(study, "meta_design.R")
+```
+
+- **Model.** Study `s` has a true MTurk effect `m + sd_study * z_s`, and its subgroup `g` departs from it by `sd_within * z_sg`. The true original CATE is `a + b * tau_mt + delta`, where `delta` has SD `sigma_delta`, of which a share `delta_study_share` is shared by a study's subgroups. The parameters are set from the moments of the real pairs, net of their sampling variances: the SD of true MTurk study effects is `r f2(pars$sd_study)`, the moment slope is `r f2(b_fit)`, the departure SD is `r f2(sd_fit)`, and the correlation of the true effects is `r f2(pars$true_correlation)`. The within-study SD of true subgroup CATEs is estimated at `r f2(pars$sd_within)` (the moment estimate is negative and is set to zero): the 16 subgroups of a study have, as far as these data can tell, the same true effect. Exact correspondence (`b = 1`, `sigma_delta = 0`) is Deming's own model and the gate.
+- **Inquiry.** The paper's question, whether the two samples' true CATEs correspond, has more than one numerical summary once true effects depart from a line, and the declaration names four. The forward slope `b` of true original CATEs on true MTurk CATEs treats MTurk as the predictor; the reverse slope, `var(tau_original) / cov`, treats the original sample as the predictor; the SD ratio, `sd(tau_original) / sd(tau_mt)` (the geometric-mean slope), treats neither; and the correlation of the true effects measures how close to a line they lie. The three slopes coincide when `sigma_delta = 0` and otherwise run in that order. Each is a fixed feature of the true effects, whatever the samples' sizes. The other inquiries are the departure SD `sigma_delta` and the share of pairs whose difference in CATEs is significant at 0.05 given the true effects, which is 0.05 when the true effects agree and grows with `sigma_delta` and `b`'s distance from 1. A meaningful departure from correspondence is named in advance: a slope 0.1 from 1, which would make a typical subgroup difference ten percent larger or smaller in one sample than in the other.
+- **Data strategy.** Each CATE is its true value plus a normal error at the published SE times `se_scale`. The two samples hold different respondents, so their errors are independent. Within one study and sample, subgroups from different covariates (women and Democrats, say) share respondents, so their errors are correlated; `error_cov.R` measures the overlap `|A and B| / sqrt(|A| |B|)` for every such pair in the microdata, which averages `r f2(pars$mean_overlap)` and lies between `r f2(min(overlap$overlap))` and `r f2(max(overlap$overlap))`. The published model, like the paper, has independent errors (`error_cor = 0`); `error_cor = 1` uses each study's measured overlap matrix. A number of studies `k` other than 27 resamples whole studies with their subgroups and SEs.
+- **Answer strategy.** The paper's two estimators: Deming regression (`deming::deming` with the two SEs as the known error SDs, jackknife interval) within each subgroup across studies (Table 2) and within each study across subgroups (Table 1); every unit's slope counts as one estimate of `b`. The paper's count of significant differences, a z test on two independent CATEs. Two alternatives: OLS within each subgroup (attenuated, as the foil) and a method-of-moments slope over all pairs, `cov(estimate_mt, estimate_original) / (var(estimate_mt) - mean(se_mt^2))`, with a percentile interval from a bootstrap that resamples whole studies; the same moments give `sigma_delta`, the reverse slope, the SD ratio, and the correlation.
+
+#### The real data
+
+The declared estimators reproduce every quantity in the maintained reproduction's Table 2 (`r sum(check$table == "Table 2")` rows: 16 slopes, SEs, and interval bounds), Table 1 (`r sum(check$table == "Table 1")` rows), and the text's two counts (`r check$published[check$quantity == "Difference-in-CATEs significant"]` significant differences of `r pars$n_pairs`; `r check$published[check$quantity == "Sign disagreements with both versions significant"]` sign disagreements among pairs significant in both samples), to within `r format(max(abs(check$difference)), digits = 1)`. Moving one MTurk CATE by one SE makes `r sum(!seeded$reproduces)` of the `r nrow(seeded)` rows fail, so the check can fail.
+
+```{r}
+real |>
+  filter(inquiry == "b") |>
+  summarize(Units = n(), `Median slope` = median(estimate), `Smallest` = min(estimate), `Largest` = max(estimate), `Median interval` = str_c("[", f2(median(conf.low)), ", ", f2(median(conf.high)), "]"), .by = estimator) |>
+  rename(Estimator = estimator) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(where(is.numeric) & !Units, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+On the real pairs the moment slope is `r f2(real_mom$estimate)` with a study-bootstrap interval of [`r f2(real_mom$conf.low)`, `r f2(real_mom$conf.high)`], and the moment departure SD is `r f2(real_sd$estimate)` [`r f2(real_sd$conf.low)`, `r f2(real_sd$conf.high)`]. The interval for `b` is about `r round((real_mom$conf.high - real_mom$conf.low) / v_at(e_mom, 1, 1)$mean_ci_width[v_at(e_mom, 1, 1)$inquiry == "b"], 1)` times as wide as the same interval in the simulations at the published size: the real study effects are more uneven than the normal model draws them (a few studies with large effects carry most of the variance of the MTurk CATEs), and resampling studies exposes that. The real data cannot reject `b = 1`. The other summaries of the true effects, by the same moments and bootstrap: SD ratio `r f2(real_inq("sd_ratio")$estimate)` [`r f2(real_inq("sd_ratio")$conf.low)`, `r f2(real_inq("sd_ratio")$conf.high)`], reverse slope `r f2(real_inq("reverse_slope")$estimate)` [`r f2(real_inq("reverse_slope")$conf.low)`, `r f2(real_inq("reverse_slope")$conf.high)`], and correlation `r f2(real_inq("correlation")$estimate)` [`r f2(real_inq("correlation")$conf.low)`, `r f2(real_inq("correlation")$conf.high)`].
+
+### Diagnosis
+
+Models cross the slope with the departure SD, then add the measured error correlation, study-level departures, and true within-study variation, with 1,000 simulations each; a coverage near 0.95 has a simulation SE of about 0.007.
+
+**The gate.** Under exact correspondence the paper's Deming slope by subgroup has bias `r f3(gate$bias)`, coverage `r f3(gate$coverage)`, and rejects `b = 1` in `r f3(gate$reject_b_1)` of simulations. The gate passes. The moment slope has bias `r f3(dg("1.", e_mom)$bias)` and coverage `r f3(dg("1.", e_mom)$coverage)` (27 clusters make the percentile bootstrap a little narrow), and OLS is attenuated as expected (bias `r f3(dg("1.", e_ols)$bias)`).
+
+**What Deming estimates when effects depart from the line.** Deming regression assumes that the points would lie exactly on a line but for the known sampling errors. When they do not, it reads part of the extra scatter as relationship, and its slope converges on the major axis of the true effects in a metric that weights the two samples by `lambda`, the ratio of the original sample's sampling variance to MTurk's: `((V_o - lambda V_m) + sqrt((V_o - lambda V_m)^2 + 4 lambda C^2)) / (2 C)`, where `V_m`, `V_o`, and `C` are the variances and covariance of the true effects. That limit lies between the forward slope (as `lambda` grows) and the reverse slope (as it shrinks). It is a reasonable symmetric summary when `lambda` is fixed by the question; here `lambda` is fixed by how many respondents each sample had. Under the fitted model and at the pairs' median `lambda` of `r f2(lambda_med)`, the formula gives `r f3(deming_limit(lambda_med))`, and the simulated median Deming slope is `r f3(fit_sub$median_estimate)`, against a forward slope of `r f3(b_fit)` and an SD ratio of `r f3(fit_inq$sd_ratio$mean_estimand)`. Model 8 holds the true effects fixed and changes only the original sample's size. Deming's median moves from `r f3(unequal_sub$quarter$median_estimate)` with a quarter of the original respondents to `r f3(unequal_sub$four$median_estimate)` with four times as many (the formula: `r f3(deming_limit(4 * lambda_med))` and `r f3(deming_limit(lambda_med / 4))`), while the moment slope stays at `r f3(unequal_mom$quarter$mean_estimate)` and `r f3(unequal_mom$four$mean_estimate)`. Under exact correspondence the same change leaves Deming's median at `r f3(unequal_gate$quarter$median_estimate)` and `r f3(unequal_gate$four$median_estimate)`. Measured against the forward slope, Deming's bias is `r f3(eq1$bias)` at `b = 1` with a departure SD of `r f2(sd_fit)` and `r f3(eq2$bias)` at twice that; under the fitted model its coverage of the forward slope is `r f3(fit_sub$coverage)`. Its target sits closer to 1 than the forward slope does, so when the true forward slope is `r f2(b_fit)` it rejects `b = 1` in `r f3(fit_sub$reject_b_1)` of simulations, against `r f3(fit_mom$reject_b_1)` for the moment slope. The substantive stakes in this literature are small: every summary is near 1 and the correlation of true effects is near 0.9.
+
+```{r}
+map(names(summary_inq), \(q) dg("3.", e_mom, q)) |>
+  list_rbind() |>
+  transmute(Summary = summary_inq[inquiry], `True value` = mean_estimand, `Moment estimate (mean)` = mean_estimate, Bias = bias, Coverage = coverage, `Mean interval width` = mean_ci_width) |>
+  bind_rows(tibble(Summary = "Deming by subgroup (the paper's)", `Moment estimate (mean)` = NA_real_)) |>
+  mutate(`Deming median` = c(rep(NA, length(summary_inq)), fit_sub$median_estimate)) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(-Summary, decimals = 3) |>
+  tab_caption("Under the fitted model: each summary of the true effects, its moment estimator, and the paper's Deming slope.") |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "Bias of each estimator against the forward slope b, by model. Points are the mean of the per-unit estimates for Deming and OLS (16 subgroups) and of the pooled estimate for moments; Deming by study (Table 1) is off the scale and shown in the table below. The dotted line marks zero."
+gg_df <-
+  models |>
+  filter(inquiry == "b", estimator != e_study) |>
+  mutate(model_label = str_c(str_remove(model, "^[0-9]\\. "), " (b = ", f2(b), ", sigma_delta = ", f2(sigma_delta), if_else(near(delta_study_share, 0) | is.na(delta_study_share), "", str_c(", study share ", delta_study_share)), if_else(is.na(sd_within) | near(sd_within, pars$sd_within), "", str_c(", sd_within ", sd_within)), if_else(is.na(se_scale_original), "", str_c(", original respondents x", 1 / se_scale_original^2)), ")")) |>
+  mutate(model_label = fct_inorder(model_label))
+ggplot(gg_df, aes(bias, model_label, color = estimator)) +
+  geom_vline(xintercept = 0, linetype = "dotted", color = "grey60") +
+  geom_point(size = 2.2) +
+  scale_color_manual(values = est_colors) +
+  scale_y_discrete(limits = rev) +
+  labs(x = "Bias against the forward slope b", y = NULL, color = NULL) +
+  theme_minimal(base_size = 9) +
+  guides(color = guide_legend(nrow = 2)) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+**What the count of significant differences measures.** Under exact correspondence the expected share of pairs whose difference is significant is `r f3(share_null$mean_estimand)` and the paper's count finds `r f3(share_null$mean_estimate)`; the measured error correlation leaves it at `r f3(share_cor$mean_estimate)`, because each test compares two independent samples. Under the fitted model the expected share is `r f3(share_fit$mean_estimand)`. The paper's `r f3(real_share$estimate)` is therefore not the five percent false positives that exact correspondence implies; it is about what a departure SD of `r f2(sd_fit)` produces. The count is a measure of `sigma_delta`, and the paper's 59 significant differences are evidence of real departures, small next to the spread of study effects (`r f2(sd_fit)` against `r f2(pars$sd_study)`).
+
+**The within-study slopes.** The paper's Table 1 fits a Deming slope within each study across its subgroups. The real data give no true variation across a study's subgroups to fit (the within-study SD is estimated at zero), so the slope is noise: under exact correspondence its median estimate is `r f2(t1_null$median_estimate)` and its mean bias `r f2(t1_null$bias)`, and the real slopes run from `r f2(min(t1$estimate))` to `r f2(max(t1$estimate))`. Its jackknife intervals are wide enough to cover (`r f3(t1_null$coverage)`), but the measured error correlation, which the jackknife ignores, drops coverage to `r f3(t1_cor$coverage)`. Even with a true within-study SD of 0.1, named in advance, the median is `r f2(t1_within$median_estimate)`. Table 1 cannot speak to correspondence within a study.
+
+```{r}
+models |>
+  filter(inquiry == "b", estimator == e_study) |>
+  transmute(Model = model, b, sigma_delta, `error_cor` = replace_na(error_cor, 0), `sd_within` = replace_na(sd_within, pars$sd_within), `Median slope` = median_estimate, `Mean bias` = bias, Coverage = coverage) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(b, sigma_delta, sd_within, `Median slope`, `Mean bias`), decimals = 2) |>
+  fmt_number(Coverage, decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+**Correlated errors and shared departures.** Across studies the subgroups are independent, so the measured error correlation does not touch Table 2 (Deming bias `r f3(cor_sub$bias)`, coverage `r f3(cor_sub$coverage)` under the fitted model) and leaves the moment slope's coverage at `r f3(cor_mom$coverage)`. When half or all of the departure is shared by a study's subgroups, Deming's bias stays at `r f3(dg("6.", e_sub, share = 0.5)$bias)` and `r f3(dg("6.", e_sub, share = 1)$bias)` and the moment slope's coverage is `r f3(dg("6.", e_mom, share = 0.5)$coverage)` and `r f3(dg("6.", e_mom, share = 1)$coverage)`: the study bootstrap absorbs a shared departure, though its estimate of `sigma_delta` falls (coverage `r f3(dg("6.", e_mom, "sigma_delta", share = 1)$coverage)`).
+
+<details><summary>All models</summary>
+
+```{r}
+models |>
+  transmute(Model = model, b, sigma_delta, `error_cor` = replace_na(error_cor, 0), `Study share` = replace_na(delta_study_share, 0), `sd_within` = replace_na(sd_within, pars$sd_within), `Original respondents` = 1 / replace_na(se_scale_original, 1)^2, Inquiry = inquiry, Estimator = estimator, Estimand = mean_estimand, `Mean estimate` = mean_estimate, `Median estimate` = median_estimate, Bias = bias, RMSE = rmse, Coverage = coverage, `Rejects b = 1` = reject_b_1, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(b, sigma_delta, sd_within, Estimand, `Mean estimate`, `Median estimate`, Bias, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Coverage, `Rejects b = 1`), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+The variations hold the fitted model (`b = ` `r f2(b_fit)`, `sigma_delta = ` `r f2(sd_fit)`) and vary the number of studies (14, 27, 54, and 108) by the respondents per sample (half, as run, double, and four times, through `se_scale`), with `r variations$sims[1]` simulations each.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3.8
+#| fig-cap: "Median estimate (left) and coverage (right) of the slope b under the fitted model, by respondents per sample (a multiple of the published sizes, log scale) and number of studies, for Deming by subgroup (the paper's), OLS by subgroup, and moments over all pairs. The thick grey line on the left is the true slope; the dotted line on the right is 0.95. Solid lines are the published 27 studies."
+gg_df <-
+  variations |>
+  filter(inquiry == "b", estimator != e_study) |>
+  mutate(studies = factor(k, labels = str_c(sort(unique(k)), " studies")))
+g1 <- ggplot(gg_df, aes(respondent_multiplier, median_estimate, color = estimator, group = interaction(estimator, studies))) +
+  geom_hline(yintercept = b_fit, color = "grey70", linewidth = 1) +
+  geom_line(aes(linetype = studies), linewidth = 0.5) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4)) +
+  scale_color_manual(values = est_colors) +
+  scale_linetype_manual(values = c("dotted", "solid", "dashed", "twodash")) +
+  labs(x = "Respondents per sample (multiple)", y = "Median slope estimate") +
+  theme_minimal(base_size = 9) + theme(legend.position = "none", panel.grid.minor = element_blank())
+g2 <- ggplot(gg_df, aes(respondent_multiplier, coverage, color = estimator, group = interaction(estimator, studies))) +
+  geom_hline(yintercept = 0.95, linetype = "dotted", color = "grey50") +
+  geom_line(aes(linetype = studies), linewidth = 0.5) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4)) +
+  scale_color_manual(values = est_colors) +
+  scale_linetype_manual(values = c("dotted", "solid", "dashed", "twodash")) +
+  labs(x = "Respondents per sample (multiple)", y = "Coverage", color = NULL, linetype = NULL) +
+  theme_minimal(base_size = 9) + theme(legend.position = "right", legend.text = element_text(size = 7), panel.grid.minor = element_blank())
+gridExtra::grid.arrange(g1, g2, ncol = 2, widths = c(1, 1.5))
+```
+
+Scaling both samples together leaves `lambda`, and so Deming's target, unchanged: its median stays near `r f2(median(variations$median_estimate[variations$estimator == e_sub & variations$inquiry == "b"]))` at every size, so as its intervals narrow they miss the forward slope more often (coverage `r f3(v_at(e_sub, 4, 4)$coverage)` at four times the studies and the respondents). OLS improves with respondents, because its attenuation comes from sampling error, but not with studies. The moment slope is unbiased throughout; its RMSE is `r f3(v_at(e_mom, 1, 1) |> filter(inquiry == "b") |> pull(rmse))` as run, `r f3(v_at(e_mom, 1, 2) |> filter(inquiry == "b") |> pull(rmse))` with double the respondents, and `r f3(v_at(e_mom, 2, 1) |> filter(inquiry == "b") |> pull(rmse))` with double the studies.
+
+<details><summary>All variations</summary>
+
+```{r}
+variations |>
+  filter(estimator != e_study) |>
+  arrange(estimator, inquiry, k, respondent_multiplier) |>
+  transmute(Estimator = estimator, Inquiry = inquiry, Studies = k, `Respondent multiple` = respondent_multiplier, `Median estimate` = median_estimate, Bias = bias, RMSE = rmse, Coverage = coverage, `Mean interval width` = mean_ci_width, `Rejects b = 1` = reject_b_1, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(`Median estimate`, Bias, RMSE, `Mean interval width`), n_sigfig = 3) |>
+  fmt_number(c(Coverage, `Rejects b = 1`), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+**A synthesis.** To tell a slope of 1 from a slope of 0.9 a paired literature needs an interval for `b` about 0.2 wide. Among the simulated designs, the moment slope first reaches a mean interval width below 0.2 at `r first_precise$k` studies and `r first_precise$respondent_multiplier` times the published respondents (width `r f3(first_precise$mean_ci_width)`, coverage `r f3(first_precise$coverage)`), against `r f3(v_at(e_mom, 1, 1) |> filter(inquiry == "b") |> pull(mean_ci_width))` as run. That width is the simulations' and assumes normal study effects; the real data's bootstrap interval is wider, so a new paired literature should expect to need more than the simulations say. The estimator matters more than the size: Deming's slope converges on a value set partly by the samples' relative sizes, and the count of significant differences measures `sigma_delta`, not correspondence.
+
+**A new paired replication.** A new study run in two samples adds one point per subgroup. If the inquiry is whether the two samples agree, the declaration says to estimate the variances and covariance of the true effects by moments and to report, with study-clustered intervals, the summary the question calls for: the forward slope if one sample is the benchmark the other should predict, the SD ratio or the correlation if neither is, and `sigma_delta` in either case; to name a meaningful departure in advance, and to read the share of significant differences against the share the fitted model predicts and not against 0.05. Subgroup CATEs within one study cannot test correspondence when the true effects do not vary across those subgroups; a design that wants within-study correspondence needs subgroups chosen because their effects are expected to differ.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study, "data.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`error_cov.R`</summary>
+
+```{r}
+design_source(study, "error_cov.R")
+```
+
+</details>
+
+<details><summary>`real_data_estimators.R`</summary>
+
+```{r}
+design_source(study, "real_data_estimators.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+**Known issues.** The data are the maintained reproduction's `cate_scatter.csv`, its own rerun of the deposit's CATE code, so an error in that code would pass here too. The overlap correlations ignore the survey weights and covariate adjustment some studies use, and are computed on all rows with an outcome and an assignment, before the arm filters a few studies apply. The moment estimates treat the published SEs as known and the effects as normal; the real study effects are uneven, which is why the real bootstrap interval is wider than the simulated ones. The bivariate random-effects model the plan proposed (`rma.mv` with an unstructured 2x2 tau matrix) is not declared; the moment slope stands in for it because it is fast enough to run inside the simulation. Not declared: the F tests of Table 1 as an inquiry of their own, the sign-agreement count (0 disagreements among pairs significant in both samples, which every model reproduces), and the paper's comparison of sample average effects across the 27 studies.

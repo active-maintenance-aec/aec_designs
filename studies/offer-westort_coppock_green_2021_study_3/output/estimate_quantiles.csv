@@ -1,0 +1,81 @@
+design,inquiry,estimator,estimand,mean_estimate,q025,q975
+Sharp null,best_value_adaptive,"Probit, adaptive arm",0.524514811031665,0.5672905943759272,0.524514811031665,0.6233319175652032
+Sharp null,chosen_is_best,"Probit, adaptive arm",1,1,1,1
+Sharp null,best_value_static,"Probit, static arm",0.3687436159346272,0.4112889092524879,0.3687436159346272,0.49204860521903576
+Sharp null,chosen_is_best,"Probit, static arm",1,1,1,1
+Sharp null,best_value_adaptive,"Linear probability, adaptive arm",0.524514811031665,0.5673007965570704,0.524514811031665,0.6230888541352216
+Sharp null,chosen_is_best,"Linear probability, adaptive arm",1,1,1,1
+Sharp null,best_value_static,"Linear probability, static arm",0.3687436159346272,0.4103566595364195,0.3687436159346272,0.4883315479655346
+Sharp null,chosen_is_best,"Linear probability, static arm",1,1,1,1
+"Additive probit, rho = 1",best_value_adaptive,"Probit, adaptive arm",0.6159346271705822,0.5974246992695849,0.5485188968335035,0.624195381524341
+"Additive probit, rho = 1",chosen_is_best,"Probit, adaptive arm",1,0.448,0,1
+"Additive probit, rho = 1",best_value_static,"Probit, static arm",0.6154239019407559,0.6108567617631188,0.5383043922369765,0.682611827139275
+"Additive probit, rho = 1",chosen_is_best,"Probit, static arm",1,0.366,0,1
+"Additive probit, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",0.6159346271705822,0.5972522112854857,0.5495148110316649,0.6239291727793622
+"Additive probit, rho = 1",chosen_is_best,"Linear probability, adaptive arm",1,0.45,0,1
+"Additive probit, rho = 1",best_value_static,"Linear probability, static arm",0.6154239019407559,0.6027311048311058,0.5383043922369765,0.6657501398830392
+"Additive probit, rho = 1",chosen_is_best,"Linear probability, static arm",1,0.372,0,1
+"Additive probit, rho = 0",best_value_adaptive,"Probit, adaptive arm",0.6215526046986721,0.6041367279386254,0.5542264904176982,0.6339800134830289
+"Additive probit, rho = 0",chosen_is_best,"Probit, adaptive arm",1,0.43,0,1
+"Additive probit, rho = 0",best_value_static,"Probit, static arm",0.6092951991828396,0.6083005622423086,0.5469867211440245,0.6815437473534126
+"Additive probit, rho = 0",chosen_is_best,"Probit, static arm",1,0.356,0,1
+"Additive probit, rho = 0",best_value_adaptive,"Linear probability, adaptive arm",0.6215526046986721,0.6043658007315976,0.5556348411405254,0.6332836234267246
+"Additive probit, rho = 0",chosen_is_best,"Linear probability, adaptive arm",1,0.45,0,1
+"Additive probit, rho = 0",best_value_static,"Linear probability, static arm",0.6092951991828396,0.6011298570776162,0.5469867211440245,0.6668203567429677
+"Additive probit, rho = 0",chosen_is_best,"Linear probability, static arm",1,0.348,0,1
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Probit, adaptive arm",0.7936670071501533,0.717878635043402,0.575076608784474,0.7936670071501533
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Probit, adaptive arm",1,0.452,0,1
+"Additive probit with profile deviations, rho = 1",best_value_static,"Probit, static arm",0.7870275791624106,0.6062396961149488,0.4433094994892748,0.7870275791624106
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Probit, static arm",1,0.064,0,1
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",0.7936670071501533,0.7170816618874286,0.5750505334675637,0.7936670071501533
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Linear probability, adaptive arm",1,0.446,0,1
+"Additive probit with profile deviations, rho = 1",best_value_static,"Linear probability, static arm",0.7870275791624106,0.6000425973622185,0.4433094994892748,0.7870275791624106
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Linear probability, static arm",1,0.07,0,1
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Probit, adaptive arm",0.36925434116445355,0.3954569889859553,0.36925434116445355,0.4373042486500759
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Probit, adaptive arm",1,1,1,1
+"Ex ante, one best profile, effect = 0",best_value_static,"Probit, static arm",0.36925434116445355,0.41226584289783563,0.36925434116445355,0.4924802501888551
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Probit, static arm",1,1,1,1
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Linear probability, adaptive arm",0.36925434116445355,0.3951085767447402,0.36925434116445355,0.4354212888626004
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Linear probability, adaptive arm",1,1,1,1
+"Ex ante, one best profile, effect = 0",best_value_static,"Linear probability, static arm",0.36925434116445355,0.4112413677860025,0.36925434116445355,0.488751200594017
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Linear probability, static arm",1,1,1,1
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Probit, adaptive arm",0.42134831460674155,0.3948277035404428,0.3707865168539326,0.43107926336170665
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Probit, adaptive arm",1,0.01,0,0
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Probit, static arm",0.4279877425944842,0.42995754808114905,0.3871297242083759,0.5090263107357611
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Probit, static arm",1,0,0,0
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Linear probability, adaptive arm",0.42134831460674155,0.3946305920224503,0.3707865168539326,0.4297710589580501
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Linear probability, adaptive arm",1,0.01,0,0
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Linear probability, static arm",0.4279877425944842,0.4292050844141536,0.3871297242083759,0.5057141278682524
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Linear probability, static arm",1,0.002,0,0
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Probit, adaptive arm",0.4698672114402451,0.39485361935305197,0.36772216547497444,0.4410765941871806
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Probit, adaptive arm",1,0.028,0,1
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Probit, static arm",0.48008171603677224,0.41446898801681037,0.3707865168539326,0.4935006613389643
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Probit, static arm",1,0.008,0,0
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Linear probability, adaptive arm",0.4698672114402451,0.39504536409262603,0.36772216547497444,0.441277984390496
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Linear probability, adaptive arm",1,0.036,0,1
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Linear probability, static arm",0.48008171603677224,0.4133486400482364,0.3707865168539326,0.4908744988566803
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Linear probability, static arm",1,0.006,0,0
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Probit, adaptive arm",0.5597548518896833,0.39193990620440444,0.3621041879468846,0.5597548518896833
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Probit, adaptive arm",1,0.074,0,1
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Probit, static arm",0.5638406537282942,0.4201768132189441,0.3748723186925434,0.4984113007398673
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Probit, static arm",1,0.016,0,0
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Linear probability, adaptive arm",0.5597548518896833,0.39231337205525746,0.3621041879468846,0.5597548518896833
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Linear probability, adaptive arm",1,0.078,0,1
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Linear probability, static arm",0.5638406537282942,0.4191977633097356,0.3748723186925434,0.4949745497454268
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Linear probability, static arm",1,0.016,0,0
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Probit, adaptive arm",0.4519918283963228,0.44154497935090475,0.3947906026557712,0.47487538709986793
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Probit, adaptive arm",1,0.158,0,1
+"Ex ante, additive at half the fitted effects",best_value_static,"Probit, static arm",0.49948927477017363,0.506105303351956,0.4371807967313585,0.5838864474944551
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Probit, static arm",1,0.15,0,1
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",0.4519918283963228,0.44105834918895825,0.3958120531154239,0.4727323412285102
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Linear probability, adaptive arm",1,0.16,0,1
+"Ex ante, additive at half the fitted effects",best_value_static,"Linear probability, static arm",0.49948927477017363,0.5030901396980851,0.4411644535240041,0.5760443924713186
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Linear probability, static arm",1,0.148,0,1
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Probit, adaptive arm",0.8457609805924413,0.8341934526200335,0.7950615825263029,0.8457646486212852
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Probit, adaptive arm",1,0.836,0,1
+"Ex ante, additive at twice the fitted effects",best_value_static,"Probit, static arm",0.8120531154239019,0.8119983756542412,0.7589376915219612,0.8550778677422638
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Probit, static arm",1,0.752,0,1
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",0.8457609805924413,0.8348513485626173,0.7965407891624539,0.8474643361938455
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Linear probability, adaptive arm",1,0.824,0,1
+"Ex ante, additive at twice the fitted effects",best_value_static,"Linear probability, static arm",0.8120531154239019,0.7977502582853367,0.7411527819001295,0.8397045778824422
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Linear probability, static arm",1,0.752,0,1

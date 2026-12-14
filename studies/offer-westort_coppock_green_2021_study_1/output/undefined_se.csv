@@ -1,0 +1,201 @@
+design,inquiry,estimator,share_undefined
+Sharp null,mean_mw_p1_Y,mw IPW,0
+Sharp null,mean_mw_p1_N,mw IPW,0
+Sharp null,mean_mw_p2_Y,mw IPW,0
+Sharp null,mean_mw_p2_N,mw IPW,0.002
+Sharp null,mean_mw_p3_Y,mw IPW,0.002
+Sharp null,mean_mw_p3_N,mw IPW,0
+Sharp null,mean_mw_p4_Y,mw IPW,0
+Sharp null,mean_mw_p4_N,mw IPW,0
+Sharp null,mean_mw_p5_Y,mw IPW,0
+Sharp null,mean_mw_p5_N,mw IPW,0
+Sharp null,mean_rtw_p1_CA,rtw IPW,0
+Sharp null,mean_rtw_p1_BM,rtw IPW,0.002
+Sharp null,mean_rtw_p2_CA,rtw IPW,0
+Sharp null,mean_rtw_p2_BM,rtw IPW,0
+Sharp null,mean_rtw_p3_CA,rtw IPW,0
+Sharp null,mean_rtw_p3_BM,rtw IPW,0
+Sharp null,mean_rtw_p4_CA,rtw IPW,0
+Sharp null,mean_rtw_p4_BM,rtw IPW,0
+Sharp null,best_mw,best mw IPW,0
+Sharp null,best_rtw,best rtw IPW,0
+"Constant, observed DIM",mean_mw_p1_Y,mw IPW,0
+"Constant, observed DIM",mean_mw_p1_N,mw IPW,0
+"Constant, observed DIM",mean_mw_p2_Y,mw IPW,0
+"Constant, observed DIM",mean_mw_p2_N,mw IPW,0
+"Constant, observed DIM",mean_mw_p3_Y,mw IPW,0
+"Constant, observed DIM",mean_mw_p3_N,mw IPW,0
+"Constant, observed DIM",mean_mw_p4_Y,mw IPW,0
+"Constant, observed DIM",mean_mw_p4_N,mw IPW,0
+"Constant, observed DIM",mean_mw_p5_Y,mw IPW,0
+"Constant, observed DIM",mean_mw_p5_N,mw IPW,0
+"Constant, observed DIM",mean_rtw_p1_CA,rtw IPW,0
+"Constant, observed DIM",mean_rtw_p1_BM,rtw IPW,0
+"Constant, observed DIM",mean_rtw_p2_CA,rtw IPW,0
+"Constant, observed DIM",mean_rtw_p2_BM,rtw IPW,0
+"Constant, observed DIM",mean_rtw_p3_CA,rtw IPW,0
+"Constant, observed DIM",mean_rtw_p3_BM,rtw IPW,0
+"Constant, observed DIM",mean_rtw_p4_CA,rtw IPW,0
+"Constant, observed DIM",mean_rtw_p4_BM,rtw IPW,0
+"Constant, observed DIM",best_mw,best mw IPW,0
+"Constant, observed DIM",best_rtw,best rtw IPW,0
+"Copula OLS, rho = 0",mean_mw_p1_Y,mw IPW,0
+"Copula OLS, rho = 0",mean_mw_p1_N,mw IPW,0
+"Copula OLS, rho = 0",mean_mw_p2_Y,mw IPW,0
+"Copula OLS, rho = 0",mean_mw_p2_N,mw IPW,0
+"Copula OLS, rho = 0",mean_mw_p3_Y,mw IPW,0
+"Copula OLS, rho = 0",mean_mw_p3_N,mw IPW,0
+"Copula OLS, rho = 0",mean_mw_p4_Y,mw IPW,0
+"Copula OLS, rho = 0",mean_mw_p4_N,mw IPW,0
+"Copula OLS, rho = 0",mean_mw_p5_Y,mw IPW,0
+"Copula OLS, rho = 0",mean_mw_p5_N,mw IPW,0
+"Copula OLS, rho = 0",mean_rtw_p1_CA,rtw IPW,0.002
+"Copula OLS, rho = 0",mean_rtw_p1_BM,rtw IPW,0
+"Copula OLS, rho = 0",mean_rtw_p2_CA,rtw IPW,0.002
+"Copula OLS, rho = 0",mean_rtw_p2_BM,rtw IPW,0
+"Copula OLS, rho = 0",mean_rtw_p3_CA,rtw IPW,0.002
+"Copula OLS, rho = 0",mean_rtw_p3_BM,rtw IPW,0
+"Copula OLS, rho = 0",mean_rtw_p4_CA,rtw IPW,0
+"Copula OLS, rho = 0",mean_rtw_p4_BM,rtw IPW,0
+"Copula OLS, rho = 0",best_mw,best mw IPW,0
+"Copula OLS, rho = 0",best_rtw,best rtw IPW,0
+"Copula OLS, rho = 1",mean_mw_p1_Y,mw IPW,0
+"Copula OLS, rho = 1",mean_mw_p1_N,mw IPW,0
+"Copula OLS, rho = 1",mean_mw_p2_Y,mw IPW,0
+"Copula OLS, rho = 1",mean_mw_p2_N,mw IPW,0
+"Copula OLS, rho = 1",mean_mw_p3_Y,mw IPW,0
+"Copula OLS, rho = 1",mean_mw_p3_N,mw IPW,0
+"Copula OLS, rho = 1",mean_mw_p4_Y,mw IPW,0
+"Copula OLS, rho = 1",mean_mw_p4_N,mw IPW,0.004
+"Copula OLS, rho = 1",mean_mw_p5_Y,mw IPW,0
+"Copula OLS, rho = 1",mean_mw_p5_N,mw IPW,0
+"Copula OLS, rho = 1",mean_rtw_p1_CA,rtw IPW,0
+"Copula OLS, rho = 1",mean_rtw_p1_BM,rtw IPW,0
+"Copula OLS, rho = 1",mean_rtw_p2_CA,rtw IPW,0
+"Copula OLS, rho = 1",mean_rtw_p2_BM,rtw IPW,0
+"Copula OLS, rho = 1",mean_rtw_p3_CA,rtw IPW,0
+"Copula OLS, rho = 1",mean_rtw_p3_BM,rtw IPW,0
+"Copula OLS, rho = 1",mean_rtw_p4_CA,rtw IPW,0
+"Copula OLS, rho = 1",mean_rtw_p4_BM,rtw IPW,0
+"Copula OLS, rho = 1",best_mw,best mw IPW,0
+"Copula OLS, rho = 1",best_rtw,best rtw IPW,0
+"Forest, rho = 0",mean_mw_p1_Y,mw IPW,0
+"Forest, rho = 0",mean_mw_p1_N,mw IPW,0
+"Forest, rho = 0",mean_mw_p2_Y,mw IPW,0
+"Forest, rho = 0",mean_mw_p2_N,mw IPW,0
+"Forest, rho = 0",mean_mw_p3_Y,mw IPW,0
+"Forest, rho = 0",mean_mw_p3_N,mw IPW,0
+"Forest, rho = 0",mean_mw_p4_Y,mw IPW,0
+"Forest, rho = 0",mean_mw_p4_N,mw IPW,0
+"Forest, rho = 0",mean_mw_p5_Y,mw IPW,0
+"Forest, rho = 0",mean_mw_p5_N,mw IPW,0
+"Forest, rho = 0",mean_rtw_p1_CA,rtw IPW,0
+"Forest, rho = 0",mean_rtw_p1_BM,rtw IPW,0
+"Forest, rho = 0",mean_rtw_p2_CA,rtw IPW,0
+"Forest, rho = 0",mean_rtw_p2_BM,rtw IPW,0
+"Forest, rho = 0",mean_rtw_p3_CA,rtw IPW,0
+"Forest, rho = 0",mean_rtw_p3_BM,rtw IPW,0
+"Forest, rho = 0",mean_rtw_p4_CA,rtw IPW,0
+"Forest, rho = 0",mean_rtw_p4_BM,rtw IPW,0
+"Forest, rho = 0",best_mw,best mw IPW,0
+"Forest, rho = 0",best_rtw,best rtw IPW,0
+"Forest, rho = 1",mean_mw_p1_Y,mw IPW,0
+"Forest, rho = 1",mean_mw_p1_N,mw IPW,0
+"Forest, rho = 1",mean_mw_p2_Y,mw IPW,0
+"Forest, rho = 1",mean_mw_p2_N,mw IPW,0
+"Forest, rho = 1",mean_mw_p3_Y,mw IPW,0
+"Forest, rho = 1",mean_mw_p3_N,mw IPW,0
+"Forest, rho = 1",mean_mw_p4_Y,mw IPW,0
+"Forest, rho = 1",mean_mw_p4_N,mw IPW,0
+"Forest, rho = 1",mean_mw_p5_Y,mw IPW,0
+"Forest, rho = 1",mean_mw_p5_N,mw IPW,0
+"Forest, rho = 1",mean_rtw_p1_CA,rtw IPW,0
+"Forest, rho = 1",mean_rtw_p1_BM,rtw IPW,0
+"Forest, rho = 1",mean_rtw_p2_CA,rtw IPW,0
+"Forest, rho = 1",mean_rtw_p2_BM,rtw IPW,0
+"Forest, rho = 1",mean_rtw_p3_CA,rtw IPW,0
+"Forest, rho = 1",mean_rtw_p3_BM,rtw IPW,0.002
+"Forest, rho = 1",mean_rtw_p4_CA,rtw IPW,0
+"Forest, rho = 1",mean_rtw_p4_BM,rtw IPW,0
+"Forest, rho = 1",best_mw,best mw IPW,0
+"Forest, rho = 1",best_rtw,best rtw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p1_Y,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p1_N,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p2_Y,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p2_N,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p3_Y,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p3_N,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p4_Y,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p4_N,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p5_Y,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_mw_p5_N,mw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_rtw_p1_CA,rtw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_rtw_p1_BM,rtw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_rtw_p2_CA,rtw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_rtw_p2_BM,rtw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_rtw_p3_CA,rtw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_rtw_p3_BM,rtw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_rtw_p4_CA,rtw IPW,0
+"Ex ante, effect = 0, slope = 0",mean_rtw_p4_BM,rtw IPW,0
+"Ex ante, effect = 0, slope = 0",best_mw,best mw IPW,0
+"Ex ante, effect = 0, slope = 0",best_rtw,best rtw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p1_Y,mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p1_N,mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p2_Y,mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p2_N,mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p3_Y,mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p3_N,mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p4_Y,mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p4_N,mw IPW,0.002
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p5_Y,mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_mw_p5_N,mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_rtw_p1_CA,rtw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_rtw_p1_BM,rtw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_rtw_p2_CA,rtw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_rtw_p2_BM,rtw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_rtw_p3_CA,rtw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_rtw_p3_BM,rtw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_rtw_p4_CA,rtw IPW,0
+"Ex ante, effect = 0.02, slope = 0",mean_rtw_p4_BM,rtw IPW,0
+"Ex ante, effect = 0.02, slope = 0",best_mw,best mw IPW,0
+"Ex ante, effect = 0.02, slope = 0",best_rtw,best rtw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p1_Y,mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p1_N,mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p2_Y,mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p2_N,mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p3_Y,mw IPW,0.002
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p3_N,mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p4_Y,mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p4_N,mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p5_Y,mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_mw_p5_N,mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_rtw_p1_CA,rtw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_rtw_p1_BM,rtw IPW,0.002
+"Ex ante, effect = 0.05, slope = 0",mean_rtw_p2_CA,rtw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_rtw_p2_BM,rtw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_rtw_p3_CA,rtw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_rtw_p3_BM,rtw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_rtw_p4_CA,rtw IPW,0
+"Ex ante, effect = 0.05, slope = 0",mean_rtw_p4_BM,rtw IPW,0
+"Ex ante, effect = 0.05, slope = 0",best_mw,best mw IPW,0
+"Ex ante, effect = 0.05, slope = 0",best_rtw,best rtw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p1_Y,mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p1_N,mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p2_Y,mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p2_N,mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p3_Y,mw IPW,0.002
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p3_N,mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p4_Y,mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p4_N,mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p5_Y,mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_mw_p5_N,mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_rtw_p1_CA,rtw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_rtw_p1_BM,rtw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_rtw_p2_CA,rtw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_rtw_p2_BM,rtw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_rtw_p3_CA,rtw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_rtw_p3_BM,rtw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_rtw_p4_CA,rtw IPW,0
+"Ex ante, effect = 0.1, slope = 0",mean_rtw_p4_BM,rtw IPW,0
+"Ex ante, effect = 0.1, slope = 0",best_mw,best mw IPW,0
+"Ex ante, effect = 0.1, slope = 0",best_rtw,best rtw IPW,0

@@ -1,0 +1,3 @@
+sample,n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason
+"Frame as run (weeks 1 and 3, then six cells in weeks 7, 8, 13)",5,11.032411836060287,17,0.1451258913571603,FALSE,0.01,simple,sizes consistent with independent draws
+"No-cue cell, the declared sample",5,0.5396852815133822,5,0.009401980272331937,FALSE,0.01,complete,sizes less dispersed than independent draws

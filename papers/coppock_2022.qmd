@@ -1,0 +1,392 @@
+---
+title: "Coppock (2022)"
+subtitle: "*Persuasion in Parallel: How Information Changes Minds about Politics.* University of Chicago Press."
+---
+
+[The book on alexandercoppock.com](https://alexandercoppock.com/coppock_2022.html)
+
+```{r}
+source("R/site.R")
+meta_study <- "coppock_2022_study_meta"
+meta_out <- file.path("studies", meta_study, "output")
+pairs <- read_csv(file.path(meta_out, "pairs.csv"), show_col_types = FALSE)
+check <- read_csv(file.path(meta_out, "real_data_check.csv"), show_col_types = FALSE)
+seeded <- read_csv(file.path(meta_out, "real_data_check_seeded_failure.csv"), show_col_types = FALSE)
+real <- read_csv(file.path(meta_out, "real_data_estimators.csv"), show_col_types = FALSE)
+boot_se <- read_csv(file.path(meta_out, "error_boot_se.csv"), show_col_types = FALSE)
+ratio_se <- read_csv(file.path(meta_out, "ratio_se_comparison.csv"), show_col_types = FALSE)
+models <- read_csv(file.path(meta_out, "meta_diagnosands.csv"), show_col_types = FALSE)
+meta_var <- read_csv(file.path(meta_out, "meta_variations.csv"), show_col_types = FALSE)
+f2 <- \(x) sprintf("%.2f", x)
+f3 <- \(x) sprintf("%.3f", x)
+pct <- \(x) sprintf("%.0f percent", 100 * x)
+e_dl <- "Table 6.2, DerSimonian-Laird (the book's)"
+e_reml <- "Figure 6.2, REML (the book's)"
+e_mom <- "Moments, cell bootstrap"
+near <- \(x, y) !is.na(x) & abs(x - y) < 1e-9
+# One row of the diagnosands: a model, an estimator, an inquiry, and (model 8) the scale of the immediate effects
+dg <- \(model_prefix, est, inq = "rho_overall", scale = NULL) diagnosand_row(models, model_prefix, est, inq, tau1_scale = scale)
+r_est <- \(est, inq) real |> filter(estimator == est, inquiry == inq)
+v_at <- \(est, k_mult, n_mult, inq = "rho_overall") meta_var |> filter(estimator == est, inquiry == inq, near(cell_multiplier, k_mult), near(respondent_multiplier, n_mult))
+ci <- \(x) str_c("[", f2(x$conf.low), ", ", f2(x$conf.high), "]")
+inq_names <- c(rho_overall = "Overall", rho_stronger = "Stronger-persistence group", rho_weaker = "Weaker-persistence group", rho_difference = "Difference (stronger minus weaker)")
+group_n <- count(pairs, prediction)
+ratio_small <- ratio_se |> filter(se_ratio_book < 1)
+rho_fit <- c(stronger = dg("1.", e_mom)$rho_stronger, weaker = dg("1.", e_mom)$rho_weaker)
+slope_w2_on_w1 <- median(boot_se$error_cor_w1w2 * boot_se$se_w2 / boot_se$se_w1)
+cate_pairs <- read_csv(file.path(meta_out, "cate_pairs.csv"), show_col_types = FALSE)
+cate_check <- read_csv(file.path(meta_out, "cate_real_data_check.csv"), show_col_types = FALSE)
+cate_seeded <- read_csv(file.path(meta_out, "cate_real_data_check_seeded_failure.csv"), show_col_types = FALSE)
+cate_real <- read_csv(file.path(meta_out, "cate_real_estimators.csv"), show_col_types = FALSE)
+cate_par <- read_csv(file.path(meta_out, "cate_parameters.csv"), show_col_types = FALSE)
+cate_boot_se <- read_csv(file.path(meta_out, "cate_boot_se.csv"), show_col_types = FALSE)
+cate_models <- read_csv(file.path(meta_out, "cate_diagnosands.csv"), show_col_types = FALSE)
+cate_var <- read_csv(file.path(meta_out, "cate_variations.csv"), show_col_types = FALSE)
+e_pearson <- "Pearson (the book's)"
+e_cmom <- "Moments net of error covariance, cluster bootstrap"
+facet_order <- c("Partisanship", "Ideology", "Race", "Gender", "Age", "Education")
+# One row of the CATE diagnosands: a facet, a model, an estimator, and the correlation inquiry
+cdg <- \(f, model_prefix, est) diagnosand_row(cate_models, model_prefix, est, "correlation", facet = f)
+c_real <- \(f, est, inq = "correlation") cate_real |> filter(facet == f, estimator == est, inquiry == inq)
+c_range <- \(x) str_c(f2(min(x)), " to ", f2(max(x)))
+parallel_pearson <- map_dbl(set_names(facet_order), \(f) cdg(f, "2.", e_pearson)$median_estimate)
+real_moments <- map_dbl(set_names(facet_order), \(f) c_real(f, e_cmom)$estimate)
+pearson_at <- \(f, mult) cate_var |> filter(facet == f, estimator == e_pearson, inquiry == "correlation", near(respondent_multiplier, mult))
+```
+
+The book reanalyzes and replicates dozens of survey experiments to argue that information moves the attitudes of every subgroup in the same direction and by about the same amount. Most of its experiments are declared on the page of the paper that first reported them, and the book's own inquiries across experiments are declared here, under the rule that an experiment is declared once and a new estimand gets its own declaration.
+
+- The op-eds on MTurk and the policy professionals: [Coppock, Ekins, and Kirby (2018)](coppock_ekins_kirby_2018.qmd#study-mturk-op-eds-and-their-persistence-with-the-elite-replication).
+- Gun control, minimum wage, and capital punishment information (the book's Guess and Coppock studies, including the Lord, Ross, and Lepper replication): [Guess and Coppock (2020)](guess_coppock_2020.qmd).
+- Free trade (Hiscox 2006) on MTurk, GfK, and the original sample: [Coppock (2019)](coppock_2019a.qmd#studies-10-and-11-free-trade-hiscox-2006-three-samples). The Patriot Act frames (Chong and Druckman 2010), immigration (Brader, Valentino, and Suhay 2008), expert economists (Johnston and Ballard 2016), and frame breadth (Hopkins and Mummolo 2017) enter that paper's [forty MTurk-original pairs](coppock_2019a.qmd#all-fifteen-studies-forty-mturk-original-pairs).
+- Inequality information (Trump and White): [Coppock and Green (2022), Study 3](coppock_green_2022.qmd#study-3-inequality-information-in-two-samples).
+
+**Persistence (Chapter 6).** `r nrow(pairs)` effects in `r n_distinct(pairs$cell)` study-sample cells were measured twice on the same respondents, immediately and about ten days later, and Table 6.2 pools the ratios of the two estimates: 0.35 overall, 0.50 in the studies the book predicted would persist more and 0.21 in the rest. Netting out the sampling covariance of the two waves, the ratios are `r f2(r_est(e_mom, "rho_stronger")$estimate)` and `r f2(r_est(e_mom, "rho_weaker")$estimate)`, and the difference the book predicts is `r f2(r_est(e_mom, "rho_difference")$estimate)` `r ci(r_est(e_mom, "rho_difference"))`. The diagnosis finds the book's pooling of ratios biased upward by about `r f2(dg("1.", e_dl)$bias)` under the fitted model, because the errors of an effect's two estimates are positively correlated, and covering `r f3(dg("4.", e_dl)$coverage)` when nothing persists; its test of the group difference holds its size (rejecting `r f3(dg("3.", e_dl, "rho_difference")$reject_0)` of the time when the groups persist equally). The moment estimator is unbiased in every model, but its cell-bootstrap interval undercovers with six cells a group. More cells make the book's estimator worse, not better: at four times the published cells its interval covers the overall ratio in `r pct(v_at(e_dl, 4, 1)$coverage)` of simulations.
+
+**Subgroup effects (Figure 5.16).** The book's six correlations of subgroup effects across experiments (`r str_c(f2(cate_check$estimate), collapse = ", ")`) are what perfectly parallel effects would produce: if every experiment's effect were the same in both groups, the book's Pearson correlation would have a median of `r c_range(parallel_pearson)` across the six contrasts, because each point's two estimates carry sampling error that a correlation of estimates counts as disagreement. Net of that error, the correlations of the true subgroup effects are `r c_range(real_moments)`.
+
+## Chapter 6: persistence, `r nrow(pairs)` effects measured twice
+
+The book's Chapter 6 asks how much of an immediate persuasion effect remains about ten days later. In every panel experiment the book re-contacted respondents, so each effect has a wave-1 estimate and a wave-2 estimate from the same people. The book sorts the studies into two groups in advance, `r group_n$n[group_n$prediction == "stronger persistence"]` effects in studies predicted to show stronger persistence (the op-eds, the Patriot Act frames, the minimum wage videos, and the capital punishment studies) and `r group_n$n[group_n$prediction == "weaker persistence"]` in the rest, and Table 6.2 pools each effect's ratio of wave-2 to wave-1 estimates by DerSimonian and Laird.
+
+### Declaration
+
+The unit is an effect: one treatment's estimate at wave 1 and at wave 2, standardized, in one study's sample. The `r n_distinct(pairs$cell)` cells are those samples, from two effects (the Patriot Act frames, the minimum wage videos) to five (Johnston and Ballard's topics, the MTurk op-eds). The inquiry is the persistence ratio, the share of the true immediate effect that remains at wave 2, in each group and in the difference between them.
+
+```{r}
+design_source(meta_study, "meta_design.R")
+```
+
+- **Model.** Each effect's true wave-1 effect `tau1` is fixed at its empirical Bayes value: the published estimate shrunk toward zero by the share of the estimates' variance that is not sampling error. Its true persistence ratio is its group's `rho_g` plus `sigma_rho * z`, and its true wave-2 effect is `rho_i * tau1`. In the fitted model each `rho_g` is the moment estimate from the real data (`r f2(r_est(e_mom, "rho_stronger")$estimate)` and `r f2(r_est(e_mom, "rho_weaker")$estimate)`) and `sigma_rho` is 0.
+- **Inquiry.** The mean persistence ratio over the effects (overall), in each group, and the difference between the groups, which is the book's prediction. A meaningful difference is named in advance: the book's own values, 0.50 against 0.21.
+- **Data strategy.** Each estimate is its true value plus a normal error at the published SE times `se_scale`. A wave-1 and a wave-2 estimate of one effect share respondents, and so do effects that share a control group; the errors are drawn with the correlations of 1,000 respondent bootstraps per cell, re-running both waves' regressions (`error_cov.R`; bootstrap SDs within `r pct(max(abs(c(boot_se$ratio_w1, boot_se$ratio_w2) - 1)))` of the published SEs). The correlation of an effect's two errors runs from `r f2(min(boot_se$error_cor_w1w2))` to `r f2(max(boot_se$error_cor_w1w2))` (median `r f2(median(boot_se$error_cor_w1w2))`): the same people answer both waves, so a treated group that happens to start high tends to stay high. Model 7 sets the correlations to zero (`error_cor = 0`). A number of cells `k` other than 12 resamples whole cells.
+- **Answer strategy.** The book's two: Table 6.2 (each effect's ratio of estimates, its SE from a bootstrap, pooled by DerSimonian and Laird overall and in each group) and Figure 6.2 (the same ratios pooled by REML in each group). The group difference is Table 6.2's two pooled ratios differenced, with their SEs added in quadrature; the book does not report it, but its prediction is about it. The alternative is a moment estimator: in each group, the sum of the products of the two estimates net of their sampling covariance, over the sum of the squared wave-1 estimates net of their sampling variance, with a percentile interval from 200 bootstraps of whole cells within each group. The book's ratio SEs come from 2,000 respondent bootstraps; a simulated draw has no respondents, so its ratio SEs come from 2,000 draws of the pair's two errors at their SEs and correlation.
+
+#### The real data
+
+The declared estimators reproduce all `r nrow(check)` published values: Table 6.2's three pooled ratios at the printed digits and the `r nrow(pairs)` per-effect ratios unrounded. The book's bootstrap is unseeded, so the pooled ratios move from run to run; the printed overall 0.34 and the maintained reproduction's 0.35 are both inside the range of 20 seeds, and the check requires the declared value to be in that range. Moving the MTurk veterans op-ed's wave-2 estimate up by two SEs makes `r sum(!seeded$pass)` of the `r nrow(seeded)` rows fail, so the check can fail. On the real data the declared ratio SEs track the book's (Spearman correlation `r f2(cor(ratio_se$se_ratio_book, ratio_se$se_ratio_declared, method = "spearman"))`; `r sum(abs(ratio_small$se_ratio_declared / ratio_small$se_ratio_book - 1) < 0.2)` of the `r nrow(ratio_small)` with a book SE below 1 within 20 percent), and Table 6.2 gives `r f3(r_est(e_dl, "rho_overall")$estimate)` on them against `r f3(r_est("Table 6.2 on the book's own ratio SEs", "rho_overall")$estimate)` on the book's.
+
+```{r}
+real |>
+  transmute(Estimator = estimator, Inquiry = inq_names[inquiry], Estimate = estimate, Interval = if_else(is.na(conf.low), NA_character_, str_c("[", f2(conf.low), ", ", f2(conf.high), "]"))) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(Estimate, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The book's two estimators agree with each other and the moment estimator sits below them in the stronger group: `r f2(r_est(e_mom, "rho_stronger")$estimate)` `r ci(r_est(e_mom, "rho_stronger"))` against Table 6.2's `r f2(r_est(e_dl, "rho_stronger")$estimate)` `r ci(r_est(e_dl, "rho_stronger"))`, and `r f2(r_est(e_mom, "rho_weaker")$estimate)` against `r f2(r_est(e_dl, "rho_weaker")$estimate)` in the weaker. The group difference is `r f2(r_est(e_mom, "rho_difference")$estimate)` `r ci(r_est(e_mom, "rho_difference"))` by moments, with an interval that includes zero, and `r f2(r_est(e_dl, "rho_difference")$estimate)` `r ci(r_est(e_dl, "rho_difference"))` by Table 6.2's pooled ratios. The moment intervals are percentiles of a bootstrap over six cells a group, wide and lopsided.
+
+### Diagnosis
+
+Eight models hold the true wave-1 effects at their empirical Bayes values and vary the persistence ratios, their heterogeneity, the error correlations, and the size of the immediate effects, with 1,000 simulations each; a coverage near 0.95 has a simulation SE of about 0.007. In models 1 to 5 and 7 every effect in a group shares one ratio, so every weighted mean of the ratios is the same number and the gap between an estimator's mean and the truth is the estimator's alone.
+
+**Table 6.2 is pulled up by the panel.** Under the fitted model, Table 6.2's overall ratio averages `r f3(dg("1.", e_dl)$mean_estimate)` against a true `r f3(dg("1.", e_dl)$mean_estimand)` (bias `r f3(dg("1.", e_dl)$bias)`, coverage `r f3(dg("1.", e_dl)$coverage)`). DerSimonian and Laird weight each ratio by its bootstrap SE, and that SE is smallest for a ratio near the slope of the wave-2 error on the wave-1 error (`r f2(slope_w2_on_w1)` at the median effect here), where the wave-2 estimate's error is the part the wave-1 error predicts. The weights favor ratios near that slope, which lies above the true ratios, and the pooled ratio is pulled toward it. The sign comes from the error correlation: with independent errors the slope is zero, the weights favor ratios near zero, and the bias is `r f3(dg("7.", e_dl)$bias)`. The moment estimator is unbiased in both (`r f3(dg("1.", e_mom)$bias)` and `r f3(dg("7.", e_mom)$bias)`). When nothing persists, Table 6.2's overall ratio averages `r f3(dg("4.", e_dl)$mean_estimate)`, its interval covers the true zero in `r f3(dg("4.", e_dl)$coverage)` of simulations, and it would report significant persistence `r pct(dg("4.", e_dl)$reject_0)` of the time.
+
+**The prediction is tested soundly.** The difference between the groups inherits about the same upward pull from both groups, so the pull largely cancels: when both groups persist at 0.35, Table 6.2's difference rejects zero in `r f3(dg("3.", e_dl, "rho_difference")$reject_0)` of simulations, and under the book's values at face value (0.50 against 0.21) in `r f3(dg("2.", e_dl, "rho_difference")$reject_0)`. Under the fitted model, a difference of `r f2(dg("1.", e_mom, "rho_difference")$mean_estimand)`, Table 6.2 detects it in `r f3(dg("1.", e_dl, "rho_difference")$reject_0)` and the moment estimator in `r f3(dg("1.", e_mom, "rho_difference")$reject_0)`. The moment estimator's lower power is the cost of its interval, which is built from six cells a group: it covers the difference in `r f3(dg("1.", e_mom, "rho_difference")$coverage)` of simulations and the group ratios in only `r f3(dg("1.", e_mom, "rho_stronger")$coverage)` and `r f3(dg("1.", e_mom, "rho_weaker")$coverage)`, and it rejects a true null difference in `r f3(dg("3.", e_mom, "rho_difference")$reject_0)`.
+
+**Ratios have tails.** A ratio whose wave-1 estimate is near zero can be any size, and `r sum(abs(pairs$estimate_w1 / pairs$se_w1) < 1.96)` of the `r nrow(pairs)` wave-1 estimates are within two SEs of zero. Under full persistence, Table 6.2's overall ratio has median `r f3(dg("5.", e_dl)$median_estimate)` but mean `r f2(dg("5.", e_dl)$mean_estimate)`; Figure 6.2's REML in the weaker group has a median of `r f3(dg("1.", e_reml, "rho_weaker")$median_estimate)` and a mean of `r f2(dg("1.", e_reml, "rho_weaker")$mean_estimate)` under the fitted model (SD `r f2(dg("1.", e_reml, "rho_weaker")$sd_estimate)`). With immediate effects half as large, Table 6.2's bias rises to `r f3(dg("8.", e_dl, scale = 0.5)$bias)`; with effects twice as large it is `r f3(dg("8.", e_dl, scale = 2)$bias)`. The moment estimator never divides by a single estimate and has none of these tails.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "The overall persistence ratio under nine models (model 8 at two scales of the immediate effects): the median error of each estimator (left; the mean is dominated by the ratios' tails) and the coverage of its 95 percent interval (right; the dotted line marks 0.95)."
+model_labels <- c("1." = "Fitted", "2." = "Book at face value", "3." = "Common persistence", "4." = "No persistence", "5." = "Full persistence", "6." = "Heterogeneous ratios", "7." = "Independent errors")
+gg_df <-
+  models |>
+  filter(inquiry == "rho_overall", estimator %in% c(e_dl, e_mom)) |>
+  mutate(
+    model_label = if_else(str_starts(model, "8."), str_c("Immediate effects x ", tau1_scale), model_labels[str_sub(model, 1, 2)]),
+    model_label = fct_rev(fct_inorder(model_label)),
+    estimator = if_else(estimator == e_dl, "Table 6.2", "Moments")) |>
+  select(model_label, estimator, `Median error` = median_error, Coverage = coverage) |>
+  pivot_longer(c(`Median error`, Coverage), names_to = "panel", values_to = "value") |>
+  mutate(panel = fct_inorder(panel), reference = if_else(panel == "Coverage", 0.95, 0))
+ggplot(gg_df, aes(value, model_label, color = estimator)) +
+  geom_vline(aes(xintercept = reference), linetype = "dotted", color = "grey50") +
+  geom_point(size = 2.2) +
+  geom_text(data = \(d) filter(d, model_label == "Fitted", panel == "Median error"), aes(label = estimator), vjust = -1, size = 2.8, show.legend = FALSE) +
+  facet_wrap(~panel, scales = "free_x") +
+  scale_color_manual(values = c(`Table 6.2` = method_colors[1], Moments = method_colors[2])) +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(base_size = 9) +
+  theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+**Heterogeneous ratios.** When each effect's ratio varies around its group's with SD 0.25, the inquiry is the unweighted mean ratio and the estimators target weighted ones. The moment estimator weights by the squared true wave-1 effect and is still close (bias `r f3(dg("6.", e_mom)$bias)`, coverage `r f3(dg("6.", e_mom)$coverage)`, the cells' spread now feeding its bootstrap); Table 6.2's bias is `r f3(dg("6.", e_dl)$bias)` and its coverage `r f3(dg("6.", e_dl)$coverage)`.
+
+<details><summary>All models</summary>
+
+```{r}
+models |>
+  transmute(Model = model, `Stronger` = replace_na(rho_stronger, rho_fit[["stronger"]]), `Weaker` = replace_na(rho_weaker, rho_fit[["weaker"]]), `sigma_rho` = replace_na(sigma_rho, 0), Errors = if_else(is.na(error_cor), "bootstrap", "independent"), `tau1 scale` = replace_na(tau1_scale, 1), Inquiry = inq_names[inquiry], Estimator = estimator, Estimand = mean_estimand, `Mean estimate` = mean_estimate, `Median estimate` = median_estimate, Bias = bias, `Median error` = median_error, RMSE = rmse, Coverage = coverage, `Reject 0` = reject_0, Failed = failed, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(Stronger, Weaker, Estimand, `Mean estimate`, `Median estimate`, Bias, `Median error`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Coverage, `Reject 0`, Failed), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+The variations hold the fitted model and vary the number of cells (6, the published 12, 24, and 48, resampled whole) by the respondents per cell (half, as run, double, and four times, through `se_scale`), with `r meta_var$sims[1]` simulations each.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.6
+#| fig-cap: "Under the fitted model: the coverage of each estimator's 95 percent interval for the overall persistence ratio, by respondents per cell (a multiple of the published sizes, log scale) and number of cells. The dotted line marks 0.95."
+gg_df <-
+  meta_var |>
+  filter(inquiry == "rho_overall", estimator %in% c(e_dl, e_mom)) |>
+  mutate(estimator = fct_relevel(if_else(estimator == e_dl, "Table 6.2, DerSimonian-Laird", "Moments, cell bootstrap"), "Table 6.2, DerSimonian-Laird"), cells = str_c(k, " cells"))
+ggplot(gg_df, aes(respondent_multiplier, coverage, group = cells)) +
+  geom_hline(yintercept = 0.95, linetype = "dotted", color = "grey50") +
+  geom_line(aes(linewidth = k == 12), color = method_colors[1]) +
+  ggrepel::geom_text_repel(data = \(d) filter(d, respondent_multiplier == 4), aes(label = cells), direction = "y", hjust = 0, nudge_x = 0.06, size = 2.8, segment.color = "grey70", min.segment.length = 0, seed = 343) +
+  facet_wrap(~estimator) +
+  scale_x_log10(breaks = c(0.5, 1, 2, 4), expand = expansion(mult = c(0.05, 0.3))) +
+  scale_linewidth_manual(values = c(`TRUE` = 1, `FALSE` = 0.4)) +
+  labs(x = "Respondents per cell (multiple)", y = "Coverage") +
+  theme_minimal(base_size = 9) + theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+Adding cells helps the moment estimator and hurts the book's. Table 6.2's bias does not shrink with more cells, while its interval does, so its coverage of the overall ratio falls from `r f3(v_at(e_dl, 1, 1)$coverage)` as run to `r f3(v_at(e_dl, 4, 1)$coverage)` with four times the cells; only more respondents per cell, which shrink the wave-1 errors that cause the bias, raise it (`r f3(v_at(e_dl, 1, 4)$coverage)` at four times). At six cells, half the published number, a resampled literature sometimes holds a wave-1 estimate near zero with a small bootstrap SE, and Table 6.2's mean error runs into the thousands (median error `r f3(v_at(e_dl, 0.5, 1)$median_error)`). The moment estimator's coverage rises toward 0.95 with cells, from `r f3(v_at(e_mom, 0.5, 1)$coverage)` at six to `r f3(v_at(e_mom, 4, 1)$coverage)` at 48, because its interval is a cluster bootstrap. The group difference is well powered by either estimator once the cells or the respondents double: the moment estimator detects the fitted difference in `r f3(v_at(e_mom, 2, 1, "rho_difference")$reject_0)` of simulations with twice the cells and `r f3(v_at(e_mom, 1, 2, "rho_difference")$reject_0)` with twice the respondents.
+
+<details><summary>All variations</summary>
+
+```{r}
+meta_var |>
+  arrange(estimator, inquiry, k, respondent_multiplier) |>
+  transmute(Estimator = estimator, Inquiry = inq_names[inquiry], Cells = k, `Respondent multiple` = respondent_multiplier, Estimand = mean_estimand, `Median estimate` = median_estimate, Bias = bias, `Median error` = median_error, Coverage = coverage, `Reject 0` = reject_0, `Mean interval width` = mean_ci_width, Failed = failed, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(Estimand, `Median estimate`, Bias, `Median error`, `Mean interval width`), n_sigfig = 3) |>
+  fmt_number(c(Coverage, `Reject 0`, Failed), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+**A synthesis.** The book's prediction survives: the studies it expected to persist more do, and Table 6.2's test of that difference has the right size. The levels are another matter. Pooling ratios of panel estimates leans upward when the two waves' errors are positively correlated, as they are whenever the same respondents answer both waves, so the book's 0.50 and 0.35 overstate how much of an effect remains; netting out the covariance gives `r f2(r_est(e_mom, "rho_stronger")$estimate)` and `r f2(r_est(e_mom, "rho_overall")$estimate)`. A persistence summary should be a ratio of sums net of the sampling covariance, not a mean of ratios, and should report the covariance it used.
+
+**A new panel experiment.** For a study that wants its own persistence ratio, the wave-1 effect has to be large relative to its SE, or the ratio has no stable distribution: the respondents who make the immediate effect precise are what make the persistence ratio estimable. Record the respondent-level covariance of the two waves' estimates (here a bootstrap that re-runs both regressions), since the correction needs it. For a literature, more cells help only an unbiased estimator; a biased one grows more confident in the wrong value.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(meta_study, "data.R")
+```
+
+</details>
+
+<details><summary>`error_cov.R`</summary>
+
+```{r}
+design_source(meta_study, "error_cov.R")
+```
+
+</details>
+
+<details><summary>`real_data_check.R`</summary>
+
+```{r}
+design_source(meta_study, "real_data_check.R")
+```
+
+</details>
+
+<details><summary>`real_data_estimators.R`</summary>
+
+```{r}
+design_source(meta_study, "real_data_estimators.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose.R`</summary>
+
+```{r}
+design_source(meta_study, "meta_diagnose.R")
+```
+
+</details>
+
+## Chapter 5: subgroup effects across experiments, `r nrow(cate_pairs)` pairs
+
+The book's Figure 5.16 is its summary of the argument that information moves every subgroup in the same direction and by about the same amount. For six contrasts (Democrats and Republicans, liberals and conservatives, White and Black respondents, women and men, respondents over 60 and under 40, and college graduates and the rest), it plots each experiment's effect in one group against its effect in the other and reports the Pearson correlation of the points. The correlations are `r str_c(cate_check$facet, " ", f2(cate_check$estimate), collapse = ", ")`. The question this section asks is what those numbers would be if the book's claim were exactly true.
+
+### Declaration
+
+The unit is a point of the figure: one experiment's effect (one regression term in one study, sample, and topic) estimated separately in the two groups. Each facet has `r min(cate_par$points)` to `r max(cate_par$points)` complete points in `r min(cate_par$clusters)` to `r max(cate_par$clusters)` clusters, where a cluster is one data file and sample: the arms of one experiment, its topics, and the two Hiscox contrasts of one free-trade study share respondents. The inquiry is the correlation of the true subgroup effects across experiments, and the slope of one group's true effects on the other's. Parallel effects are a correlation of 1 and a slope of 1.
+
+```{r}
+design_source(meta_study, "cate_design.R")
+```
+
+- **Model.** In each facet, an experiment's true effect in the first group is a mean, plus a cluster effect, plus a departure of its own; its true effect in the second group is `b` times that, plus a departure `delta` with SD `sigma_delta`. In the fitted model the parameters are the moment estimates from the real data, net of sampling error. In the parallel model `b` is 1 and `sigma_delta` is 0, so every experiment has the same effect in both groups.
+- **Inquiry.** The correlation of the true effects in the two groups, and the slope `b`.
+- **Data strategy.** Each estimate is its true value plus a normal error at its HC2 SE times `se_scale`. A point's two estimates come from disjoint respondents, so their errors are independent; two points' estimates in the same group and cluster share respondents, and their errors are drawn with the correlations of 500 respondent bootstraps (`cate_data.R`; median `r f2(min(cate_par$median_error_correlation))` to `r f2(max(cate_par$median_error_correlation))` by facet, bootstrap SDs within `r pct(max(abs(cate_boot_se$ratio - 1)))` of the HC2 SEs). Model 3 sets them to zero.
+- **Answer strategy.** The book's Pearson correlation of the estimates, and a moment estimator: the covariance of the two groups' estimates over the square root of the product of their variances, each variance net of the expected variance of its errors (which, with errors correlated within a cluster, is the sum of the error variances less the sum of all their covariances over n, all over n - 1). Its interval is a percentile interval from 200 bootstraps of whole clusters. The moment estimate is not bounded by 1: a noisy net variance can make it exceed 1.
+
+#### The real data
+
+The maintained reproduction writes the plotted points but not their SEs, so `cate_data.R` re-runs its regressions on the deposit and checks every one of the `r nrow(cate_pairs)` complete points' estimates against the maintained pairs, to 1e-10 (the figure has 272 rows; `r 272 - nrow(cate_pairs)` lack an estimate in one group). The declared Pearson estimator reproduces all `r nrow(cate_check)` printed correlations at two digits. Moving one point's Republican estimate up five SEs makes `r sum(!cate_seeded$pass)` of the `r nrow(cate_seeded)` fail, so the check can fail.
+
+```{r}
+cate_real |>
+  filter(estimator != "Moments net of error variance only, cluster bootstrap") |>
+  mutate(facet = factor(facet, facet_order), estimator = if_else(estimator == e_pearson, "Pearson (the book's)", "Moments, cluster bootstrap")) |>
+  arrange(facet) |>
+  transmute(Facet = facet, Estimator = estimator, Inquiry = if_else(inquiry == "b", "Slope", "Correlation"), Estimate = estimate, Interval = if_else(is.na(conf.low), NA_character_, str_c("[", f2(conf.low), ", ", f2(conf.high), "]"))) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(Estimate, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+Net of sampling error, the correlations are `r str_c(names(real_moments), " ", f2(real_moments), collapse = ", ")`, and the slopes of the second group's effects on the first's are `r c_range(map_dbl(c("Partisanship", "Ideology", "Race", "Gender"), \(f) c_real(f, e_cmom, "b")$estimate))` except in age and education (`r f2(c_real("Age", e_cmom, "b")$estimate)` and `r f2(c_real("Education", e_cmom, "b")$estimate)`, with wide intervals), where the effects among the young and among those without a college degree run somewhat larger. Netting out the within-cluster error covariance as well as the variances changes the correlations by at most `r f2(max(abs(real_moments - map_dbl(set_names(facet_order), \(f) c_real(f, "Moments net of error variance only, cluster bootstrap")$estimate))))`.
+
+### Diagnosis
+
+Three models in each facet, 500 simulations each: the fitted model, parallel effects, and the fitted model with independent errors.
+
+**The published correlations are what parallel effects produce.** When every experiment has the same effect in both groups, the true correlation is 1, and the book's Pearson correlation has a median of `r str_c(names(parallel_pearson), " ", f2(parallel_pearson), collapse = ", ")`. The published values sit inside the middle 90 percent of these draws in every facet. The gap is attenuation: the spread of the true effects across experiments is an SD of about `r f2(min(cate_par$sd_true_1))` to `r f2(max(cate_par$sd_true_1))` standard units, against subgroup SEs with medians of `r f2(min(c(cate_par$median_se_1, cate_par$median_se_2)))` to `r f2(max(c(cate_par$median_se_1, cate_par$median_se_2)))`, and the noise is largest for the smaller groups (Black respondents, those over 60), which is where the published correlations are lowest. A Pearson correlation of estimates measures the agreement of the subgroup effects and the precision of the subgroup estimates together, and the six facets differ mostly in the second: education's published correlation is low because its true effects spread least, not because its groups are small.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.4
+#| fig-cap: "Each facet's correlation of subgroup effects across experiments. Grey band: the middle 90 percent of the book's Pearson correlation under perfectly parallel effects (true correlation 1). Open circle: the published Pearson correlation. Filled point and line: the moment estimate net of sampling error, with its cluster-bootstrap 95 percent interval (clipped at 1.5)."
+gg_df <-
+  tibble(facet = facet_order) |>
+  mutate(
+    q05 = map_dbl(facet, \(f) cdg(f, "2.", e_pearson)$q05_estimate), q95 = map_dbl(facet, \(f) cdg(f, "2.", e_pearson)$q95_estimate),
+    published = map_dbl(facet, \(f) c_real(f, e_pearson)$estimate), moments = map_dbl(facet, \(f) c_real(f, e_cmom)$estimate),
+    low = map_dbl(facet, \(f) c_real(f, e_cmom)$conf.low), high = pmin(1.5, map_dbl(facet, \(f) c_real(f, e_cmom)$conf.high)),
+    facet = fct_rev(factor(facet, facet_order)))
+ggplot(gg_df, aes(y = facet)) +
+  geom_vline(xintercept = 1, linetype = "dotted", color = "grey50") +
+  geom_linerange(aes(xmin = q05, xmax = q95), linewidth = 5, color = "grey85") +
+  geom_linerange(aes(xmin = low, xmax = high), color = method_colors[2], position = position_nudge(y = -0.2)) +
+  geom_point(aes(x = moments), color = method_colors[2], size = 2.2, position = position_nudge(y = -0.2)) +
+  geom_point(aes(x = published), shape = 21, fill = "white", color = method_colors[1], size = 2.6, stroke = 1) +
+  geom_text(data = \(d) filter(d, facet == "Partisanship"), aes(x = published, label = "published"), vjust = -1.3, size = 2.8, color = method_colors[1]) +
+  geom_text(data = \(d) filter(d, facet == "Partisanship"), aes(x = moments, label = "net of error"), vjust = 2.6, hjust = -0.1, size = 2.8, color = method_colors[2]) +
+  geom_text(data = \(d) filter(d, facet == "Education"), aes(x = (q05 + q95) / 2, label = "Pearson if parallel"), vjust = 2.3, size = 2.8, color = "grey40") +
+  labs(x = "Correlation of subgroup effects", y = NULL) +
+  theme_minimal(base_size = 9) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank())
+```
+
+**The moment estimator is close to the truth, with an interval that is too short.** Under parallel effects its median is `r c_range(map_dbl(facet_order, \(f) cdg(f, "2.", e_cmom)$median_estimate))` across facets, and under the fitted model its bias is at most `r f2(max(abs(map_dbl(setdiff(facet_order, "Age"), \(f) cdg(f, "1.", e_cmom)$bias))))` outside age. Age has the noisiest group (median SE `r f2(cate_par$median_se_1[cate_par$facet == "Age"])` among those over 60) and the least spread in true effects, so its net variance is sometimes near zero: the estimate fails (a net variance at or below zero) in `r pct(cdg("Age", "1.", e_cmom)$failed)` of simulations and its mean is pulled up by a long tail (mean `r f2(cdg("Age", "1.", e_cmom)$mean_estimate)`, median `r f2(cdg("Age", "1.", e_cmom)$median_estimate)`). The cluster-bootstrap interval covers the true correlation in `r c_range(map_dbl(facet_order, \(f) cdg(f, "1.", e_cmom)$coverage))` of simulations: a percentile bootstrap over about 20 clusters is too narrow, and the slope's interval does a little better (`r c_range(cate_models |> filter(str_starts(model, "1."), inquiry == "b") |> pull(coverage))`). Setting the within-cluster error correlations to zero changes little in any facet (model 3): they are modest, median `r f2(median(cate_par$median_error_correlation))`.
+
+<details><summary>All models</summary>
+
+```{r}
+cate_models |>
+  mutate(facet = factor(facet, facet_order)) |>
+  arrange(facet, model, inquiry, estimator) |>
+  transmute(Facet = facet, Model = model, Inquiry = if_else(inquiry == "b", "Slope", "Correlation"), Estimator = estimator, Estimand = mean_estimand, `Mean estimate` = mean_estimate, `Median estimate` = median_estimate, Bias = bias, RMSE = rmse, Coverage = coverage, `5th pct` = q05_estimate, `95th pct` = q95_estimate, Failed = failed, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(Estimand, `Mean estimate`, `Median estimate`, Bias, RMSE, `5th pct`, `95th pct`), n_sigfig = 3) |>
+  fmt_number(c(Coverage, Failed), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Redesign
+
+Under parallel effects, the variations multiply the respondents in every subgroup by 1, 2, 4, and 8 (through `se_scale`), with `r cate_var$sims[1]` simulations each.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.4
+#| fig-cap: "Under perfectly parallel effects (true correlation 1): the median of the book's Pearson correlation by respondents per subgroup (a multiple of the published sizes, log scale), one line per facet. The dotted line marks 1."
+gg_df <-
+  cate_var |>
+  filter(estimator == e_pearson, inquiry == "correlation") |>
+  mutate(facet = factor(facet, facet_order))
+ggplot(gg_df, aes(respondent_multiplier, median_estimate, group = facet)) +
+  geom_hline(yintercept = 1, linetype = "dotted", color = "grey50") +
+  geom_line(color = method_colors[1]) +
+  geom_point(color = method_colors[1], size = 1.4) +
+  ggrepel::geom_text_repel(data = \(d) filter(d, respondent_multiplier == 8), aes(label = facet), direction = "y", hjust = 0, nudge_x = 0.08, size = 2.8, segment.color = "grey70", min.segment.length = 0, seed = 343) +
+  scale_x_log10(breaks = c(1, 2, 4, 8), expand = expansion(mult = c(0.05, 0.35))) +
+  labs(x = "Respondents per subgroup (multiple)", y = "Median Pearson correlation") +
+  theme_minimal(base_size = 9) + theme(legend.position = "none", panel.grid.minor = element_blank())
+```
+
+The Pearson correlation of perfectly parallel effects climbs toward 1 only slowly with sample size: with eight times the respondents in every subgroup its median is still `r f2(pearson_at("Age", 8)$median_estimate)` for age and `r f2(pearson_at("Race", 8)$median_estimate)` for race, and at four times the median runs from `r f2(pearson_at("Age", 4)$median_estimate)` (age) to `r f2(pearson_at("Gender", 4)$median_estimate)` (gender, whose two groups are each about half the sample). The moment estimator needs no such sizes: its median is within `r f2(max(abs(cate_var |> filter(estimator == e_cmom, inquiry == "correlation") |> pull(median_estimate) - 1)))` of 1 at every size.
+
+<details><summary>All variations</summary>
+
+```{r}
+cate_var |>
+  mutate(facet = factor(facet, facet_order)) |>
+  arrange(facet, inquiry, estimator, respondent_multiplier) |>
+  transmute(Facet = facet, Inquiry = if_else(inquiry == "b", "Slope", "Correlation"), Estimator = estimator, `Respondent multiple` = respondent_multiplier, Estimand = mean_estimand, `Median estimate` = median_estimate, `5th pct` = q05_estimate, Coverage = coverage, `Mean interval width` = mean_ci_width, Failed = failed, Sims = sims) |>
+  gt() |>
+  sub_missing(missing_text = "") |>
+  fmt_number(c(Estimand, `Median estimate`, `5th pct`, `Mean interval width`), n_sigfig = 3) |>
+  fmt_number(c(Coverage, Failed), decimals = 3) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+**A synthesis.** Figure 5.16 understates the book's own case. Its correlations read as "high but imperfect," and the imperfection is about what sampling error alone would produce if the subgroup effects were identical; net of that error, the true correlations are close to 1 in every contrast. The facets' differences (gender high, race and age low) track the precision of the subgroup estimates against the spread of the true effects, not differences in how parallel the effects are. A correlation of estimates is a statement about the agreement of the effects and the precision of the estimates together, and should be reported net of the sampling variances, or beside the value that perfect agreement would produce at the same SEs.
+
+**A new experiment.** A study that wants to show parallel subgroup effects across several treatments should report the disattenuated correlation, or the slope with its error-in-variables interval, rather than a correlation of estimates, and should keep the SEs of its subgroup estimates so that a later synthesis can do the same. The cluster-bootstrap interval needs more clusters than the 20 or so here to cover; with fewer, report the point estimate beside the parallel benchmark.
+
+<details><summary>`cate_data.R`</summary>
+
+```{r}
+design_source(meta_study, "cate_data.R")
+```
+
+</details>
+
+<details><summary>`cate_real_data.R`</summary>
+
+```{r}
+design_source(meta_study, "cate_real_data.R")
+```
+
+</details>
+
+<details><summary>`meta_diagnose_cates.R`</summary>
+
+```{r}
+design_source(meta_study, "meta_diagnose_cates.R")
+```
+
+</details>
+
+**Known issues.** The pairs are the maintained reproduction's `figure_6.2` table, and its estimates and SEs are the published ones; the maintained output labels the climate op-ed NA (its recode has no climate case), and `data.R` relabels it. The book's ratio SEs come from an unseeded bootstrap, so its pooled values are not reproducible to the digit; the check accepts the range of 20 seeds. The true wave-1 effects are fixed at empirical Bayes values, so the models do not vary the effects' spread except through `tau1_scale`. Error correlations across cells are zero: the samples are different respondents, except the MTurk omnibus surveys that carried several studies, whose deposit IDs are study-specific. Figure 5.16's points are re-estimated from the deposit because the maintained output carries no SEs; their estimates match it to 1e-10. Its true-effect model has a common cluster effect and independent point departures, and the split of the true variance between them is a moment estimate; the correlation inquiry uses only the total. Not declared here: the wave-3 measurements in the studies that have them, and the book's single experiments that have no page of their own (the California judicial retention cues and the TESS reanalyses of Gash and Murakami, Flavin, Kreps and Wallace, and Mutz). The Lucid free-trade arm is Coppock and McClellan's (2019).

@@ -1,0 +1,100 @@
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: randomizr
+Loading required package: fabricatr
+Loading required package: estimatr
+
+Attaching package: ‘DeclareDesign’
+
+The following object is masked from ‘package:dplyr’:
+
+    vars
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+There were 50 or more warnings (use warnings() to see the first 50)
+# A tibble: 72 × 5
+   design                                sample comparison n_sims rejection_rate
+   <chr>                                 <chr>  <chr>       <int>          <dbl>
+ 1 Sharp null                            gfk    both          200          0.145
+ 2 Sharp null                            gfk    expert        200          0.2  
+ 3 Sharp null                            gfk    negative      200          0.16 
+ 4 Sharp null                            gfk    positive      200          0.18 
+ 5 Sharp null                            mt     both          200          0.19 
+ 6 Sharp null                            mt     expert        200          0.155
+ 7 Sharp null                            mt     negative      200          0.125
+ 8 Sharp null                            mt     positive      200          0.18 
+ 9 Sharp null                            origi… both          200          0.225
+10 Sharp null                            origi… expert        200          0.17 
+11 Sharp null                            origi… negative      200          0.17 
+12 Sharp null                            origi… positive      200          0.185
+13 Constant, observed DIM                gfk    both          200          0.25 
+14 Constant, observed DIM                gfk    expert        200          0.49 
+15 Constant, observed DIM                gfk    negative      200          0.16 
+16 Constant, observed DIM                gfk    positive      200          0.05 
+17 Constant, observed DIM                mt     both          200          0.76 
+18 Constant, observed DIM                mt     expert        200          0.96 
+19 Constant, observed DIM                mt     negative      200          0.78 
+20 Constant, observed DIM                mt     positive      200          0.03 
+21 Constant, observed DIM                origi… both          200          0.2  
+22 Constant, observed DIM                origi… expert        200          0.305
+23 Constant, observed DIM                origi… negative      200          0.3  
+24 Constant, observed DIM                origi… positive      200          0.06 
+25 Constant, sample-specific DIM         gfk    both          200          0.025
+26 Constant, sample-specific DIM         gfk    expert        200          0.035
+27 Constant, sample-specific DIM         gfk    negative      200          0.415
+28 Constant, sample-specific DIM         gfk    positive      200          0.115
+29 Constant, sample-specific DIM         mt     both          200          0.925
+30 Constant, sample-specific DIM         mt     expert        200          0.99 
+31 Constant, sample-specific DIM         mt     negative      200          0.885
+32 Constant, sample-specific DIM         mt     positive      200          0.03 
+33 Constant, sample-specific DIM         origi… both          200          0.47 
+34 Constant, sample-specific DIM         origi… expert        200          0.17 
+35 Constant, sample-specific DIM         origi… negative      200          0.015
+36 Constant, sample-specific DIM         origi… positive      200          0.005
+37 Copula OLS, rho = 1                   gfk    both          200          0.02 
+38 Copula OLS, rho = 1                   gfk    expert        200          0.065
+39 Copula OLS, rho = 1                   gfk    negative      200          0.665
+40 Copula OLS, rho = 1                   gfk    positive      200          0.105
+41 Copula OLS, rho = 1                   mt     both          200          0.88 
+42 Copula OLS, rho = 1                   mt     expert        200          1    
+43 Copula OLS, rho = 1                   mt     negative      200          0.88 
+44 Copula OLS, rho = 1                   mt     positive      200          0.055
+45 Copula OLS, rho = 1                   origi… both          200          0.48 
+46 Copula OLS, rho = 1                   origi… expert        200          0.155
+47 Copula OLS, rho = 1                   origi… negative      200          0.12 
+48 Copula OLS, rho = 1                   origi… positive      200          0.03 
+49 Forest, rho = 1                       gfk    both          200          0.04 
+50 Forest, rho = 1                       gfk    expert        200          0.08 
+51 Forest, rho = 1                       gfk    negative      200          0.585
+52 Forest, rho = 1                       gfk    positive      200          0.135
+53 Forest, rho = 1                       mt     both          200          0.845
+54 Forest, rho = 1                       mt     expert        200          0.99 
+55 Forest, rho = 1                       mt     negative      200          0.9  
+56 Forest, rho = 1                       mt     positive      200          0.03 
+57 Forest, rho = 1                       origi… both          200          0.315
+58 Forest, rho = 1                       origi… expert        200          0.105
+59 Forest, rho = 1                       origi… negative      200          0.05 
+60 Forest, rho = 1                       origi… positive      200          0.04 
+61 Ex ante, both factors, same, effect … gfk    both          200          0.035
+62 Ex ante, both factors, same, effect … gfk    expert        200          0.16 
+63 Ex ante, both factors, same, effect … gfk    negative      200          0.01 
+64 Ex ante, both factors, same, effect … gfk    positive      200          0.04 
+65 Ex ante, both factors, same, effect … mt     both          200          0.08 
+66 Ex ante, both factors, same, effect … mt     expert        200          0.65 
+67 Ex ante, both factors, same, effect … mt     negative      200          0.085
+68 Ex ante, both factors, same, effect … mt     positive      200          0.02 
+69 Ex ante, both factors, same, effect … origi… both          200          0.015
+70 Ex ante, both factors, same, effect … origi… expert        200          0.05 
+71 Ex ante, both factors, same, effect … origi… negative      200          0.01 
+72 Ex ante, both factors, same, effect … origi… positive      200          0.05 

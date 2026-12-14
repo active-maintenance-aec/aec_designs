@@ -1,0 +1,121 @@
+design,inquiry,estimator,term,n_sims,mean_estimand,mean_estimate,bias,sd_estimate,rmse,power,coverage
+Sharp null,best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.524514811031665,0.524514811031665,0,0,0,NA,NA
+Sharp null,best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.524514811031665,0.6100867820824759,0.08557197105081088,0.008111705396495123,0.08595481600487238,NA,0.008
+Sharp null,best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.524514811031665,0.524514811031665,0,0,0,NA,NA
+Sharp null,best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.524514811031665,0.6100663777201896,0.08555156668852455,0.008116504512191326,0.0859349547801504,NA,0.014
+Sharp null,best_value_static,"Linear probability, static arm",oracle value,500,0.3687436159346272,0.3687436159346272,0,0,0,NA,NA
+Sharp null,best_value_static,"Linear probability, static arm",predicted value,500,0.3687436159346272,0.4519697031382117,0.08322608720358454,0.020766362037519324,0.08577272818272388,NA,0.378
+Sharp null,best_value_static,"Probit, static arm",oracle value,500,0.3687436159346272,0.3687436159346272,0,0,0,NA,NA
+Sharp null,best_value_static,"Probit, static arm",posterior mean,500,0.3687436159346272,0.4538342025703487,0.0850905866357215,0.021774513318609502,0.08782704085538237,NA,0.376
+Sharp null,chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,1,0,0,0,NA,NA
+Sharp null,chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,1,0,0,0,NA,NA
+Sharp null,chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,1,0,0,0,NA,NA
+Sharp null,chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,1,0,0,0,NA,NA
+"Additive probit, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.6159346271705822,0.5945842696629213,-0.02135035750766088,0.024029983651057123,0.03212667115881233,NA,NA
+"Additive probit, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.6159346271705822,0.5999201529080501,-0.016014474262532136,0.016819054923863087,0.023211596955404933,NA,0.968
+"Additive probit, rho = 1",best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.6159346271705822,0.594344228804903,-0.021590398365679265,0.024223164822991222,0.03243044082652041,NA,NA
+"Additive probit, rho = 1",best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.6159346271705822,0.6005051697342667,-0.015429457436315505,0.01692657690172748,0.022891136808335797,NA,0.964
+"Additive probit, rho = 1",best_value_static,"Linear probability, static arm",oracle value,500,0.6154239019407559,0.5901613891726252,-0.025262512768130768,0.027066557665237082,0.03700443079035108,NA,NA
+"Additive probit, rho = 1",best_value_static,"Linear probability, static arm",predicted value,500,0.6154239019407559,0.6153008204895866,-1.2308145116932457e-4,0.0297029903665195,0.029673527772810314,NA,0.99
+"Additive probit, rho = 1",best_value_static,"Probit, static arm",oracle value,500,0.6154239019407559,0.590317671092952,-0.025106230847803904,0.02680827605842335,0.03670925122196591,NA,NA
+"Additive probit, rho = 1",best_value_static,"Probit, static arm",posterior mean,500,0.6154239019407559,0.6313958524332854,0.015971950492529544,0.03084241038457176,0.03470525856854396,NA,0.96
+"Additive probit, rho = 1",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,0.45,-0.55,0.49799195975835586,0.7416198487095663,NA,NA
+"Additive probit, rho = 1",chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,0.372,-0.628,0.48382245538696667,0.792464510246358,NA,NA
+"Additive probit, rho = 1",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,0.448,-0.552,0.49778668440038915,0.7429670248402684,NA,NA
+"Additive probit, rho = 1",chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,0.366,-0.634,0.48219188922676015,0.7962411694957753,NA,NA
+"Additive probit, rho = 0",best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.6215526046986721,0.602444330949949,-0.01910827374872319,0.02319200248521878,0.030031972412280703,NA,NA
+"Additive probit, rho = 0",best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.6215526046986721,0.6062872705132464,-0.015265334185425757,0.018595040831979718,0.024044010070049367,NA,0.954
+"Additive probit, rho = 0",best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.6215526046986721,0.6015229826353422,-0.020029622063329932,0.023487165793440543,0.03085011220553954,NA,NA
+"Additive probit, rho = 0",best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.6215526046986721,0.6067504732419086,-0.014802131456763611,0.018538545568324245,0.02370850927638783,NA,0.936
+"Additive probit, rho = 0",best_value_static,"Linear probability, static arm",oracle value,500,0.6092951991828396,0.5860796731358529,-0.0232155260469867,0.022403931173980946,0.03224737058153263,NA,NA
+"Additive probit, rho = 0",best_value_static,"Linear probability, static arm",predicted value,500,0.6092951991828396,0.6161800410193795,0.006884841836539916,0.031009385529336363,0.03173420668678156,NA,0.978
+"Additive probit, rho = 0",best_value_static,"Probit, static arm",oracle value,500,0.6092951991828396,0.585846782431052,-0.023448416751787517,0.02364820084823358,0.033285840483863224,NA,NA
+"Additive probit, rho = 0",best_value_static,"Probit, static arm",posterior mean,500,0.6092951991828396,0.6307543420535651,0.02145914287072548,0.03173717545485995,0.038284835404988594,NA,0.952
+"Additive probit, rho = 0",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,0.45,-0.55,0.49799195975835586,0.7416198487095663,NA,NA
+"Additive probit, rho = 0",chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,0.348,-0.652,0.4768130675671606,0.807465169527454,NA,NA
+"Additive probit, rho = 0",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,0.43,-0.57,0.4955715713847289,0.7549834435270749,NA,NA
+"Additive probit, rho = 0",chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,0.356,-0.644,0.4792947390633321,0.8024961059095552,NA,NA
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.7936670071501533,0.7360122574055159,-0.0576547497446374,0.06839375899756671,0.08940034130468613,NA,NA
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.7936670071501533,0.6981510663693414,-0.09551594078081185,0.056162504352841564,0.11077550895679124,NA,0.108
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.7936670071501533,0.7373626149131768,-0.056304392236976523,0.06675658661348445,0.08727951396373829,NA,NA
+"Additive probit with profile deviations, rho = 1",best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.7936670071501533,0.6983946551736272,-0.09527235197652607,0.0558686987660783,0.110416891506464,NA,0.064
+"Additive probit with profile deviations, rho = 1",best_value_static,"Linear probability, static arm",oracle value,500,0.7870275791624106,0.5638243105209397,-0.2232032686414709,0.075219138203178,0.2355128490056569,NA,NA
+"Additive probit with profile deviations, rho = 1",best_value_static,"Linear probability, static arm",predicted value,500,0.7870275791624106,0.6362608842034974,-0.15076669495891323,0.029703287152204196,0.1536590934697488,NA,0.006
+"Additive probit with profile deviations, rho = 1",best_value_static,"Probit, static arm",oracle value,500,0.7870275791624106,0.563338100102145,-0.22368947906026557,0.07330622586289415,0.23537212703932067,NA,NA
+"Additive probit with profile deviations, rho = 1",best_value_static,"Probit, static arm",posterior mean,500,0.7870275791624106,0.6491412921277525,-0.13788628703465808,0.02989356904659662,0.14108318954293267,NA,0.006
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,0.446,-0.554,0.4975732692947173,0.7443117626371358,NA,NA
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,0.07,-0.93,0.25540254681941543,0.9643650760992956,NA,NA
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,0.452,-0.548,0.49818910543039685,0.7402702209328699,NA,NA
+"Additive probit with profile deviations, rho = 1",chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,0.064,-0.936,0.24499805733146618,0.9674709297958259,NA,NA
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.36925434116445355,0.36925434116445355,0,0,0,NA,NA
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.36925434116445355,0.42096281232502686,0.05170847116057329,0.008685914339327418,0.05243148107252124,NA,0.742
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.36925434116445355,0.36925434116445355,0,0,0,NA,NA
+"Ex ante, one best profile, effect = 0",best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.36925434116445355,0.4216596368074571,0.05240529564300355,0.009326122887291769,0.05322703848988084,NA,0.692
+"Ex ante, one best profile, effect = 0",best_value_static,"Linear probability, static arm",oracle value,500,0.36925434116445355,0.36925434116445355,0,0,0,NA,NA
+"Ex ante, one best profile, effect = 0",best_value_static,"Linear probability, static arm",predicted value,500,0.36925434116445355,0.45322839440755147,0.08397405324309794,0.020455438995260335,0.08642470568416467,NA,0.384
+"Ex ante, one best profile, effect = 0",best_value_static,"Probit, static arm",oracle value,500,0.36925434116445355,0.36925434116445355,0,0,0,NA,NA
+"Ex ante, one best profile, effect = 0",best_value_static,"Probit, static arm",posterior mean,500,0.36925434116445355,0.45527734463121766,0.08602300346676414,0.021411072192104204,0.0886423954427766,NA,0.354
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,1,0,0,0,NA,NA
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,1,0,0,0,NA,NA
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,1,0,0,0,NA,NA
+"Ex ante, one best profile, effect = 0",chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,1,0,0,0,NA,NA
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.42134831460674155,0.3712921348314607,-0.05005617977528086,0.005035873750365392,0.05030835356157063,NA,NA
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.42134831460674155,0.41796904921343997,-0.0033792653933015877,0.007233047553484029,0.007976952899165514,NA,1
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.42134831460674155,0.3712921348314607,-0.05005617977528086,0.005035873750365392,0.05030835356157063,NA,NA
+"Ex ante, one best profile, effect = 0.05",best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.42134831460674155,0.4183632722494249,-0.002985042357316692,0.007792191309162854,0.008337103021000204,NA,1
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Linear probability, static arm",oracle value,500,0.4279877425944842,0.3872114402451481,-0.04077630234933609,0.0018272261307454886,0.04081713991825842,NA,NA
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Linear probability, static arm",predicted value,500,0.4279877425944842,0.4711987285831591,0.043210985988674906,0.020284258295870786,0.04772648680196181,NA,0.946
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Probit, static arm",oracle value,500,0.4279877425944842,0.3871297242083759,-0.04085801838610831,0,0.04085801838610831,NA,NA
+"Ex ante, one best profile, effect = 0.05",best_value_static,"Probit, static arm",posterior mean,500,0.4279877425944842,0.4727853719539223,0.04479762935943808,0.020996792315614424,0.049465251977479543,NA,0.924
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,0.01,-0.99,0.09959839195167117,0.99498743710662,NA,NA
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,0.002,-0.998,0.044721359549995794,0.9989994994993742,NA,NA
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,0.01,-0.99,0.09959839195167117,0.99498743710662,NA,NA
+"Ex ante, one best profile, effect = 0.05",chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,0,-1,0,1,NA,NA
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.4698672114402451,0.3713993871297242,-0.09846782431052094,0.019047667656094145,0.10028958291018245,NA,NA
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.4698672114402451,0.4186913410555279,-0.05117587038471722,0.008774530524543462,0.0519211720860351,NA,0.832
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.4698672114402451,0.37058222676200203,-0.09928498467824311,0.01686802304552309,0.10070486246264546,NA,NA
+"Ex ante, one best profile, effect = 0.1",best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.4698672114402451,0.4191250119441019,-0.05074219949614322,0.00933306928598427,0.05159169293247495,NA,0.872
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Linear probability, static arm",oracle value,500,0.48008171603677224,0.3714422880490296,-0.1086394279877426,0.008448986819894208,0.1089668202758532,NA,NA
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Linear probability, static arm",predicted value,500,0.48008171603677224,0.4552549920474432,-0.024826723989329044,0.020531989877450786,0.03220381510245971,NA,0.998
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Probit, static arm",oracle value,500,0.48008171603677224,0.3716608784473953,-0.10842083758937693,0.009746229748360426,0.1088571405094827,NA,NA
+"Ex ante, one best profile, effect = 0.1",best_value_static,"Probit, static arm",posterior mean,500,0.48008171603677224,0.4572770975862254,-0.022804618450546828,0.021483227720238227,0.03131543769146575,NA,0.998
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,0.036,-0.964,0.18647666635316165,0.9818350166906862,NA,NA
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,0.006,-0.994,0.0773042812773498,0.9969954864491614,NA,NA
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,0.028,-0.972,0.16513794561567105,0.985900603509299,NA,NA
+"Ex ante, one best profile, effect = 0.1",chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,0.008,-0.992,0.08917344788453135,0.9959919678390986,NA,NA
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.5597548518896833,0.3775209397344229,-0.18223391215526044,0.053057376125212725,0.1897858101396964,NA,NA
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.5597548518896833,0.407105804376092,-0.15264904751359135,0.012349417030138452,0.15314677532220183,NA,0
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.5597548518896833,0.3767303370786517,-0.18302451481103163,0.05179100757203048,0.1901970474802619,NA,NA
+"Ex ante, one best profile, effect = 0.2",best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.5597548518896833,0.4071494753301572,-0.15260537655952613,0.013111789870669608,0.15316649813330635,NA,0
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Linear probability, static arm",oracle value,500,0.5638406537282942,0.3778958120531154,-0.18594484167517877,0.023734566639073196,0.18745049250360699,NA,NA
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Linear probability, static arm",predicted value,500,0.5638406537282942,0.46049971456635586,-0.1033409391619383,0.01953332523191958,0.10516718784819791,NA,0.098
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Probit, static arm",oracle value,500,0.5638406537282942,0.3778958120531154,-0.18594484167517877,0.023734566639073196,0.18745049250360699,NA,NA
+"Ex ante, one best profile, effect = 0.2",best_value_static,"Probit, static arm",posterior mean,500,0.5638406537282942,0.4624578143847728,-0.10138283934352137,0.02039095852262287,0.10340908915780396,NA,0.124
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,0.078,-0.922,0.26844016137769133,0.9602083107326244,NA,NA
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,0.016,-0.984,0.12560076075487922,0.9919677414109795,NA,NA
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,0.074,-0.926,0.26203305639802504,0.9622889378975527,NA,NA
+"Ex ante, one best profile, effect = 0.2",chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,0.016,-0.984,0.12560076075487922,0.9919677414109795,NA,NA
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.4519918283963228,0.42986108273748724,-0.022130745658835563,0.018339749191730877,0.028730534471722437,NA,NA
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.4519918283963228,0.45225561564042926,2.6378724410648955e-4,0.013925559826428633,0.013914127991241042,NA,0.996
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.4519918283963228,0.42960367722165477,-0.022388151174668042,0.018846193146744048,0.029252315312670956,NA,NA
+"Ex ante, additive at half the fitted effects",best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.4519918283963228,0.4534862814801547,0.0014944530838319125,0.014258542954421603,0.014322458766164925,NA,0.998
+"Ex ante, additive at half the fitted effects",best_value_static,"Linear probability, static arm",oracle value,500,0.49948927477017363,0.47470275791624106,-0.024786516853932572,0.01912747618469908,0.03129696538414102,NA,NA
+"Ex ante, additive at half the fitted effects",best_value_static,"Linear probability, static arm",predicted value,500,0.49948927477017363,0.5314775214799291,0.031988246709755495,0.02703719710010948,0.041866405799164216,NA,0.948
+"Ex ante, additive at half the fitted effects",best_value_static,"Probit, static arm",oracle value,500,0.49948927477017363,0.4744964249233912,-0.02499284984678242,0.01952155870846046,0.03170128728242537,NA,NA
+"Ex ante, additive at half the fitted effects",best_value_static,"Probit, static arm",posterior mean,500,0.49948927477017363,0.5377141817805209,0.038224907010347225,0.028486839142968845,0.04765522552982369,NA,0.922
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,0.16,-0.84,0.366973212479269,0.916515138991168,NA,NA
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,0.148,-0.852,0.3554556194446637,0.9230384607371461,NA,NA
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,0.158,-0.842,0.36510629303042813,0.9176055797563569,NA,NA
+"Ex ante, additive at half the fitted effects",chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,0.15,-0.85,0.3574290293499453,0.9219544457292888,NA,NA
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",oracle value,500,0.8457609805924413,0.8394259448416752,-0.006335035750766099,0.014969136806286946,0.016240676850900287,NA,NA
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Linear probability, adaptive arm",predicted value,500,0.8457609805924413,0.8302767522835596,-0.015484228308881763,0.01438940096212774,0.021128229378023146,NA,0.892
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Probit, adaptive arm",oracle value,500,0.8457609805924413,0.8397865168539326,-0.005974463738508692,0.014742517648191624,0.015893437636860762,NA,NA
+"Ex ante, additive at twice the fitted effects",best_value_adaptive,"Probit, adaptive arm",posterior mean,500,0.8457609805924413,0.8286003883861344,-0.017160592206306922,0.014170259725684437,0.022245911827639915,NA,0.834
+"Ex ante, additive at twice the fitted effects",best_value_static,"Linear probability, static arm",oracle value,500,0.8120531154239019,0.8051450459652707,-0.006908069458631235,0.013519184370590987,0.015169846175858646,NA,NA
+"Ex ante, additive at twice the fitted effects",best_value_static,"Linear probability, static arm",predicted value,500,0.8120531154239019,0.7903554706054028,-0.021697644818499135,0.02981074862754636,0.036846860964497775,NA,0.942
+"Ex ante, additive at twice the fitted effects",best_value_static,"Probit, static arm",oracle value,500,0.8120531154239019,0.8047568947906026,-0.007296220633299264,0.014440534432855026,0.016166224425228068,NA,NA
+"Ex ante, additive at twice the fitted effects",best_value_static,"Probit, static arm",posterior mean,500,0.8120531154239019,0.8192398565178797,0.007186741093977807,0.024699353489166725,0.025699945412570747,NA,0.966
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Linear probability, adaptive arm",oracle chosen is best,500,1,0.824,-0.176,0.38120155988468496,0.41952353926806063,NA,NA
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Linear probability, static arm",oracle chosen is best,500,1,0.752,-0.248,0.4322843271262074,0.4979959839195493,NA,NA
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Probit, adaptive arm",oracle chosen is best,500,1,0.836,-0.164,0.37064640496709267,0.4049691346263318,NA,NA
+"Ex ante, additive at twice the fitted effects",chosen_is_best,"Probit, static arm",oracle chosen is best,500,1,0.752,-0.248,0.4322843271262074,0.4979959839195493,NA,NA

@@ -1,0 +1,2049 @@
+sample,a,b,covariance
+mturk,nonpartisan|GenderMale,nonpartisan|GenderMale,1.6593709803687596e-4
+mturk,nonpartisan|GenderMale,nonpartisan|Age45,1.802368484333995e-5
+mturk,nonpartisan|GenderMale,nonpartisan|Age55,7.944049252061687e-6
+mturk,nonpartisan|GenderMale,nonpartisan|Age65,7.606933649809997e-6
+mturk,nonpartisan|GenderMale,nonpartisan|RaceAsian,6.7984519025450145e-6
+mturk,nonpartisan|GenderMale,nonpartisan|RaceBlack,-1.2859313179483015e-5
+mturk,nonpartisan|GenderMale,nonpartisan|RaceHispanic,-1.0492953671479962e-5
+mturk,nonpartisan|GenderMale,nonpartisan|JobAttorney,2.3157663012586055e-6
+mturk,nonpartisan|GenderMale,nonpartisan|JobBusiness Executive,-3.86617506436251e-6
+mturk,nonpartisan|GenderMale,nonpartisan|JobPolice Officer,9.71198451181442e-6
+mturk,nonpartisan|GenderMale,nonpartisan|JobSmall Business Owner,-4.329417748186814e-6
+mturk,nonpartisan|GenderMale,nonpartisan|PoliticalCity Council Member,9.01188641850551e-6
+mturk,nonpartisan|GenderMale,nonpartisan|PoliticalState Legislator,-1.8739069894906328e-6
+mturk,nonpartisan|GenderMale,nonpartisan|PoliticalMayor,3.3175035433866644e-6
+mturk,nonpartisan|GenderMale,nonpartisan|PoliticalRepresentative in Congress,-5.611448208960059e-6
+mturk,nonpartisan|GenderMale,partisan|GenderMale,8.626136495717683e-6
+mturk,nonpartisan|GenderMale,partisan|Age45,-1.277871017303631e-5
+mturk,nonpartisan|GenderMale,partisan|Age55,-5.880507767537521e-6
+mturk,nonpartisan|GenderMale,partisan|Age65,-5.4109049853219106e-6
+mturk,nonpartisan|GenderMale,partisan|RaceAsian,2.4424699681204653e-6
+mturk,nonpartisan|GenderMale,partisan|RaceBlack,5.525278508080479e-6
+mturk,nonpartisan|GenderMale,partisan|RaceHispanic,-4.0818272374421323e-7
+mturk,nonpartisan|GenderMale,partisan|JobAttorney,-5.994257377296074e-6
+mturk,nonpartisan|GenderMale,partisan|JobBusiness Executive,1.140629485109229e-6
+mturk,nonpartisan|GenderMale,partisan|JobPolice Officer,8.028577890130969e-7
+mturk,nonpartisan|GenderMale,partisan|JobSmall Business Owner,-3.655922976983877e-7
+mturk,nonpartisan|GenderMale,partisan|PoliticalCity Council Member,1.0434520139521318e-5
+mturk,nonpartisan|GenderMale,partisan|PoliticalState Legislator,1.1246351483681995e-5
+mturk,nonpartisan|GenderMale,partisan|PoliticalMayor,-5.610773804378832e-6
+mturk,nonpartisan|GenderMale,partisan|PoliticalRepresentative in Congress,-1.605700086321857e-6
+mturk,nonpartisan|GenderMale,partisan|PartyDemocrat,-2.3171291089227281e-7
+mturk,nonpartisan|GenderMale,partisan|PartyRepublican,6.815897458434256e-6
+mturk,nonpartisan|Age45,nonpartisan|GenderMale,1.802368484333995e-5
+mturk,nonpartisan|Age45,nonpartisan|Age45,3.217979704212933e-4
+mturk,nonpartisan|Age45,nonpartisan|Age55,1.6003712795334895e-4
+mturk,nonpartisan|Age45,nonpartisan|Age65,1.6874547622705463e-4
+mturk,nonpartisan|Age45,nonpartisan|RaceAsian,4.597041320493009e-6
+mturk,nonpartisan|Age45,nonpartisan|RaceBlack,1.8115271569854676e-5
+mturk,nonpartisan|Age45,nonpartisan|RaceHispanic,3.91325506607737e-6
+mturk,nonpartisan|Age45,nonpartisan|JobAttorney,6.646923388519798e-6
+mturk,nonpartisan|Age45,nonpartisan|JobBusiness Executive,1.2503901307916141e-5
+mturk,nonpartisan|Age45,nonpartisan|JobPolice Officer,1.6683861093559896e-5
+mturk,nonpartisan|Age45,nonpartisan|JobSmall Business Owner,6.5879524516463775e-6
+mturk,nonpartisan|Age45,nonpartisan|PoliticalCity Council Member,1.13615009829617e-5
+mturk,nonpartisan|Age45,nonpartisan|PoliticalState Legislator,1.1910211363875942e-5
+mturk,nonpartisan|Age45,nonpartisan|PoliticalMayor,-1.738533465448416e-6
+mturk,nonpartisan|Age45,nonpartisan|PoliticalRepresentative in Congress,1.1956092080614317e-7
+mturk,nonpartisan|Age45,partisan|GenderMale,1.3937454053705381e-5
+mturk,nonpartisan|Age45,partisan|Age45,2.430764630327992e-6
+mturk,nonpartisan|Age45,partisan|Age55,-2.4856350294172805e-6
+mturk,nonpartisan|Age45,partisan|Age65,1.3065219019463175e-6
+mturk,nonpartisan|Age45,partisan|RaceAsian,1.779885321692016e-5
+mturk,nonpartisan|Age45,partisan|RaceBlack,1.2488208647638448e-5
+mturk,nonpartisan|Age45,partisan|RaceHispanic,1.5019318657385944e-5
+mturk,nonpartisan|Age45,partisan|JobAttorney,-1.1930350485877892e-5
+mturk,nonpartisan|Age45,partisan|JobBusiness Executive,-9.1055795280818e-6
+mturk,nonpartisan|Age45,partisan|JobPolice Officer,-1.096272416234353e-5
+mturk,nonpartisan|Age45,partisan|JobSmall Business Owner,-9.365764968800177e-6
+mturk,nonpartisan|Age45,partisan|PoliticalCity Council Member,5.614727627733815e-6
+mturk,nonpartisan|Age45,partisan|PoliticalState Legislator,8.94424911856435e-6
+mturk,nonpartisan|Age45,partisan|PoliticalMayor,1.1894574772655196e-5
+mturk,nonpartisan|Age45,partisan|PoliticalRepresentative in Congress,1.2906568627688069e-5
+mturk,nonpartisan|Age45,partisan|PartyDemocrat,2.4104844026257287e-6
+mturk,nonpartisan|Age45,partisan|PartyRepublican,8.090342009347904e-6
+mturk,nonpartisan|Age55,nonpartisan|GenderMale,7.944049252061692e-6
+mturk,nonpartisan|Age55,nonpartisan|Age45,1.600371279533489e-4
+mturk,nonpartisan|Age55,nonpartisan|Age55,3.372699141691968e-4
+mturk,nonpartisan|Age55,nonpartisan|Age65,1.6942987482734064e-4
+mturk,nonpartisan|Age55,nonpartisan|RaceAsian,1.4362800069267507e-5
+mturk,nonpartisan|Age55,nonpartisan|RaceBlack,1.4563467445116787e-6
+mturk,nonpartisan|Age55,nonpartisan|RaceHispanic,8.972049188209761e-6
+mturk,nonpartisan|Age55,nonpartisan|JobAttorney,1.2028597772797764e-5
+mturk,nonpartisan|Age55,nonpartisan|JobBusiness Executive,4.528718313855805e-6
+mturk,nonpartisan|Age55,nonpartisan|JobPolice Officer,2.579870871817433e-5
+mturk,nonpartisan|Age55,nonpartisan|JobSmall Business Owner,-2.5293940713901775e-7
+mturk,nonpartisan|Age55,nonpartisan|PoliticalCity Council Member,1.6216223114980405e-5
+mturk,nonpartisan|Age55,nonpartisan|PoliticalState Legislator,2.110215335193846e-5
+mturk,nonpartisan|Age55,nonpartisan|PoliticalMayor,1.054067274594556e-6
+mturk,nonpartisan|Age55,nonpartisan|PoliticalRepresentative in Congress,1.2376850759253847e-7
+mturk,nonpartisan|Age55,partisan|GenderMale,9.97685348677585e-6
+mturk,nonpartisan|Age55,partisan|Age45,8.003249947246287e-6
+mturk,nonpartisan|Age55,partisan|Age55,9.604239422369656e-6
+mturk,nonpartisan|Age55,partisan|Age65,1.157930155564599e-5
+mturk,nonpartisan|Age55,partisan|RaceAsian,3.423655855977807e-6
+mturk,nonpartisan|Age55,partisan|RaceBlack,8.046110332924099e-10
+mturk,nonpartisan|Age55,partisan|RaceHispanic,2.98322624406206e-6
+mturk,nonpartisan|Age55,partisan|JobAttorney,-1.0252004686717318e-6
+mturk,nonpartisan|Age55,partisan|JobBusiness Executive,-2.794225965382862e-6
+mturk,nonpartisan|Age55,partisan|JobPolice Officer,-1.0313832088048345e-5
+mturk,nonpartisan|Age55,partisan|JobSmall Business Owner,-2.083371236334706e-5
+mturk,nonpartisan|Age55,partisan|PoliticalCity Council Member,9.092177005577642e-6
+mturk,nonpartisan|Age55,partisan|PoliticalState Legislator,1.618611624100912e-5
+mturk,nonpartisan|Age55,partisan|PoliticalMayor,1.4915875762120726e-6
+mturk,nonpartisan|Age55,partisan|PoliticalRepresentative in Congress,6.334578149971425e-7
+mturk,nonpartisan|Age55,partisan|PartyDemocrat,-4.502902898839111e-6
+mturk,nonpartisan|Age55,partisan|PartyRepublican,3.5794092882743804e-6
+mturk,nonpartisan|Age65,nonpartisan|GenderMale,7.6069336498099985e-6
+mturk,nonpartisan|Age65,nonpartisan|Age45,1.6874547622705457e-4
+mturk,nonpartisan|Age65,nonpartisan|Age55,1.6942987482734072e-4
+mturk,nonpartisan|Age65,nonpartisan|Age65,3.4174478948987034e-4
+mturk,nonpartisan|Age65,nonpartisan|RaceAsian,8.050082893299852e-6
+mturk,nonpartisan|Age65,nonpartisan|RaceBlack,2.1632537781715707e-6
+mturk,nonpartisan|Age65,nonpartisan|RaceHispanic,-1.4136710694536404e-5
+mturk,nonpartisan|Age65,nonpartisan|JobAttorney,7.931361627658963e-6
+mturk,nonpartisan|Age65,nonpartisan|JobBusiness Executive,2.203655905047247e-5
+mturk,nonpartisan|Age65,nonpartisan|JobPolice Officer,2.2136360647804135e-5
+mturk,nonpartisan|Age65,nonpartisan|JobSmall Business Owner,1.5715596691627224e-5
+mturk,nonpartisan|Age65,nonpartisan|PoliticalCity Council Member,8.68821118364909e-6
+mturk,nonpartisan|Age65,nonpartisan|PoliticalState Legislator,1.7418726244239007e-5
+mturk,nonpartisan|Age65,nonpartisan|PoliticalMayor,-1.352156244967258e-6
+mturk,nonpartisan|Age65,nonpartisan|PoliticalRepresentative in Congress,-4.5544371457613364e-6
+mturk,nonpartisan|Age65,partisan|GenderMale,4.540671802860087e-6
+mturk,nonpartisan|Age65,partisan|Age45,4.3657431563670416e-7
+mturk,nonpartisan|Age65,partisan|Age55,7.5415498502554905e-6
+mturk,nonpartisan|Age65,partisan|Age65,6.248264569241999e-8
+mturk,nonpartisan|Age65,partisan|RaceAsian,2.354466491134486e-6
+mturk,nonpartisan|Age65,partisan|RaceBlack,1.5636309289715683e-6
+mturk,nonpartisan|Age65,partisan|RaceHispanic,1.2285843756046822e-5
+mturk,nonpartisan|Age65,partisan|JobAttorney,-5.479551859423001e-6
+mturk,nonpartisan|Age65,partisan|JobBusiness Executive,-5.6213369660413355e-6
+mturk,nonpartisan|Age65,partisan|JobPolice Officer,-1.4037185633453226e-5
+mturk,nonpartisan|Age65,partisan|JobSmall Business Owner,-1.1455229619316228e-5
+mturk,nonpartisan|Age65,partisan|PoliticalCity Council Member,-7.702557804837713e-6
+mturk,nonpartisan|Age65,partisan|PoliticalState Legislator,5.879519688332017e-6
+mturk,nonpartisan|Age65,partisan|PoliticalMayor,-4.1673606754048986e-6
+mturk,nonpartisan|Age65,partisan|PoliticalRepresentative in Congress,-3.415659667928576e-6
+mturk,nonpartisan|Age65,partisan|PartyDemocrat,-1.5848139753493283e-6
+mturk,nonpartisan|Age65,partisan|PartyRepublican,6.089958266284758e-7
+mturk,nonpartisan|RaceAsian,nonpartisan|GenderMale,6.798451902545021e-6
+mturk,nonpartisan|RaceAsian,nonpartisan|Age45,4.597041320493019e-6
+mturk,nonpartisan|RaceAsian,nonpartisan|Age55,1.4362800069267507e-5
+mturk,nonpartisan|RaceAsian,nonpartisan|Age65,8.050082893299854e-6
+mturk,nonpartisan|RaceAsian,nonpartisan|RaceAsian,3.5250454363079154e-4
+mturk,nonpartisan|RaceAsian,nonpartisan|RaceBlack,1.5987432985741385e-4
+mturk,nonpartisan|RaceAsian,nonpartisan|RaceHispanic,1.7095943736735489e-4
+mturk,nonpartisan|RaceAsian,nonpartisan|JobAttorney,-1.3355867664959842e-5
+mturk,nonpartisan|RaceAsian,nonpartisan|JobBusiness Executive,3.511349822495176e-6
+mturk,nonpartisan|RaceAsian,nonpartisan|JobPolice Officer,6.78878102233014e-6
+mturk,nonpartisan|RaceAsian,nonpartisan|JobSmall Business Owner,4.150477081888431e-6
+mturk,nonpartisan|RaceAsian,nonpartisan|PoliticalCity Council Member,-1.8401038547023153e-5
+mturk,nonpartisan|RaceAsian,nonpartisan|PoliticalState Legislator,-1.1935179664623177e-5
+mturk,nonpartisan|RaceAsian,nonpartisan|PoliticalMayor,-1.3281466841305004e-5
+mturk,nonpartisan|RaceAsian,nonpartisan|PoliticalRepresentative in Congress,-1.8348491505250302e-5
+mturk,nonpartisan|RaceAsian,partisan|GenderMale,-1.7577668150355065e-6
+mturk,nonpartisan|RaceAsian,partisan|Age45,-8.451038279692802e-7
+mturk,nonpartisan|RaceAsian,partisan|Age55,9.442606889579766e-7
+mturk,nonpartisan|RaceAsian,partisan|Age65,6.4537928396336254e-6
+mturk,nonpartisan|RaceAsian,partisan|RaceAsian,7.942121701584606e-6
+mturk,nonpartisan|RaceAsian,partisan|RaceBlack,8.976182716078509e-6
+mturk,nonpartisan|RaceAsian,partisan|RaceHispanic,4.840019975088644e-6
+mturk,nonpartisan|RaceAsian,partisan|JobAttorney,1.788953962004851e-5
+mturk,nonpartisan|RaceAsian,partisan|JobBusiness Executive,1.8840603063464247e-5
+mturk,nonpartisan|RaceAsian,partisan|JobPolice Officer,8.92685054323477e-6
+mturk,nonpartisan|RaceAsian,partisan|JobSmall Business Owner,1.7293884949962358e-5
+mturk,nonpartisan|RaceAsian,partisan|PoliticalCity Council Member,-7.135624997115537e-6
+mturk,nonpartisan|RaceAsian,partisan|PoliticalState Legislator,1.0259427052038397e-5
+mturk,nonpartisan|RaceAsian,partisan|PoliticalMayor,-1.2732165085746694e-5
+mturk,nonpartisan|RaceAsian,partisan|PoliticalRepresentative in Congress,-1.0011803593655961e-5
+mturk,nonpartisan|RaceAsian,partisan|PartyDemocrat,-6.95739055714002e-6
+mturk,nonpartisan|RaceAsian,partisan|PartyRepublican,-1.4427055838731692e-5
+mturk,nonpartisan|RaceBlack,nonpartisan|GenderMale,-1.2859313179483015e-5
+mturk,nonpartisan|RaceBlack,nonpartisan|Age45,1.8115271569854683e-5
+mturk,nonpartisan|RaceBlack,nonpartisan|Age55,1.4563467445116758e-6
+mturk,nonpartisan|RaceBlack,nonpartisan|Age65,2.163253778171565e-6
+mturk,nonpartisan|RaceBlack,nonpartisan|RaceAsian,1.598743298574139e-4
+mturk,nonpartisan|RaceBlack,nonpartisan|RaceBlack,3.266760974842155e-4
+mturk,nonpartisan|RaceBlack,nonpartisan|RaceHispanic,1.5843053703554902e-4
+mturk,nonpartisan|RaceBlack,nonpartisan|JobAttorney,-1.522175963926742e-5
+mturk,nonpartisan|RaceBlack,nonpartisan|JobBusiness Executive,-3.1156430668951775e-6
+mturk,nonpartisan|RaceBlack,nonpartisan|JobPolice Officer,-8.498342141428821e-6
+mturk,nonpartisan|RaceBlack,nonpartisan|JobSmall Business Owner,2.3853545415673586e-6
+mturk,nonpartisan|RaceBlack,nonpartisan|PoliticalCity Council Member,1.1472984324755125e-5
+mturk,nonpartisan|RaceBlack,nonpartisan|PoliticalState Legislator,1.2677928352139885e-5
+mturk,nonpartisan|RaceBlack,nonpartisan|PoliticalMayor,1.231583419869294e-5
+mturk,nonpartisan|RaceBlack,nonpartisan|PoliticalRepresentative in Congress,-1.11854946344458e-5
+mturk,nonpartisan|RaceBlack,partisan|GenderMale,-7.1011191530885895e-6
+mturk,nonpartisan|RaceBlack,partisan|Age45,-9.986270487267049e-6
+mturk,nonpartisan|RaceBlack,partisan|Age55,-1.3192467896525542e-5
+mturk,nonpartisan|RaceBlack,partisan|Age65,-2.4209398835610487e-6
+mturk,nonpartisan|RaceBlack,partisan|RaceAsian,1.4013736471568947e-6
+mturk,nonpartisan|RaceBlack,partisan|RaceBlack,9.261625523271475e-7
+mturk,nonpartisan|RaceBlack,partisan|RaceHispanic,1.0704020147021751e-6
+mturk,nonpartisan|RaceBlack,partisan|JobAttorney,-8.206705481906404e-6
+mturk,nonpartisan|RaceBlack,partisan|JobBusiness Executive,2.5872566801894717e-6
+mturk,nonpartisan|RaceBlack,partisan|JobPolice Officer,4.069260210466763e-6
+mturk,nonpartisan|RaceBlack,partisan|JobSmall Business Owner,9.119754762906326e-8
+mturk,nonpartisan|RaceBlack,partisan|PoliticalCity Council Member,-1.8368143972805875e-6
+mturk,nonpartisan|RaceBlack,partisan|PoliticalState Legislator,7.90176090443785e-6
+mturk,nonpartisan|RaceBlack,partisan|PoliticalMayor,-1.3093343657271624e-5
+mturk,nonpartisan|RaceBlack,partisan|PoliticalRepresentative in Congress,-1.45841272103094e-5
+mturk,nonpartisan|RaceBlack,partisan|PartyDemocrat,1.3629056248153561e-5
+mturk,nonpartisan|RaceBlack,partisan|PartyRepublican,-1.1208059031995399e-5
+mturk,nonpartisan|RaceHispanic,nonpartisan|GenderMale,-1.049295367147996e-5
+mturk,nonpartisan|RaceHispanic,nonpartisan|Age45,3.91325506607737e-6
+mturk,nonpartisan|RaceHispanic,nonpartisan|Age55,8.972049188209752e-6
+mturk,nonpartisan|RaceHispanic,nonpartisan|Age65,-1.4136710694536409e-5
+mturk,nonpartisan|RaceHispanic,nonpartisan|RaceAsian,1.7095943736735494e-4
+mturk,nonpartisan|RaceHispanic,nonpartisan|RaceBlack,1.5843053703554896e-4
+mturk,nonpartisan|RaceHispanic,nonpartisan|RaceHispanic,3.3181094745379276e-4
+mturk,nonpartisan|RaceHispanic,nonpartisan|JobAttorney,-7.406219775577735e-6
+mturk,nonpartisan|RaceHispanic,nonpartisan|JobBusiness Executive,-4.457931288894497e-6
+mturk,nonpartisan|RaceHispanic,nonpartisan|JobPolice Officer,-1.9373477688781674e-5
+mturk,nonpartisan|RaceHispanic,nonpartisan|JobSmall Business Owner,5.44561127841919e-6
+mturk,nonpartisan|RaceHispanic,nonpartisan|PoliticalCity Council Member,4.523294832545985e-6
+mturk,nonpartisan|RaceHispanic,nonpartisan|PoliticalState Legislator,2.354976309174294e-6
+mturk,nonpartisan|RaceHispanic,nonpartisan|PoliticalMayor,4.294538326978607e-6
+mturk,nonpartisan|RaceHispanic,nonpartisan|PoliticalRepresentative in Congress,-8.955311567816534e-6
+mturk,nonpartisan|RaceHispanic,partisan|GenderMale,-8.154956514034042e-7
+mturk,nonpartisan|RaceHispanic,partisan|Age45,-2.78576190091088e-6
+mturk,nonpartisan|RaceHispanic,partisan|Age55,-3.049947918881212e-7
+mturk,nonpartisan|RaceHispanic,partisan|Age65,1.1083800513807358e-6
+mturk,nonpartisan|RaceHispanic,partisan|RaceAsian,4.959396475632833e-6
+mturk,nonpartisan|RaceHispanic,partisan|RaceBlack,6.123954718760723e-6
+mturk,nonpartisan|RaceHispanic,partisan|RaceHispanic,5.7427176187788445e-6
+mturk,nonpartisan|RaceHispanic,partisan|JobAttorney,1.3678382121126455e-5
+mturk,nonpartisan|RaceHispanic,partisan|JobBusiness Executive,1.4578358752343277e-5
+mturk,nonpartisan|RaceHispanic,partisan|JobPolice Officer,7.280266559759266e-6
+mturk,nonpartisan|RaceHispanic,partisan|JobSmall Business Owner,1.3736828760409607e-5
+mturk,nonpartisan|RaceHispanic,partisan|PoliticalCity Council Member,-4.88181965595474e-6
+mturk,nonpartisan|RaceHispanic,partisan|PoliticalState Legislator,8.578250106357596e-6
+mturk,nonpartisan|RaceHispanic,partisan|PoliticalMayor,-1.0308930696505424e-6
+mturk,nonpartisan|RaceHispanic,partisan|PoliticalRepresentative in Congress,-1.0565968328963462e-5
+mturk,nonpartisan|RaceHispanic,partisan|PartyDemocrat,1.7956561113984125e-6
+mturk,nonpartisan|RaceHispanic,partisan|PartyRepublican,-1.3740185989660561e-5
+mturk,nonpartisan|JobAttorney,nonpartisan|GenderMale,2.3157663012586156e-6
+mturk,nonpartisan|JobAttorney,nonpartisan|Age45,6.646923388519839e-6
+mturk,nonpartisan|JobAttorney,nonpartisan|Age55,1.2028597772797788e-5
+mturk,nonpartisan|JobAttorney,nonpartisan|Age65,7.931361627658983e-6
+mturk,nonpartisan|JobAttorney,nonpartisan|RaceAsian,-1.3355867664959834e-5
+mturk,nonpartisan|JobAttorney,nonpartisan|RaceBlack,-1.5221759639267412e-5
+mturk,nonpartisan|JobAttorney,nonpartisan|RaceHispanic,-7.406219775577726e-6
+mturk,nonpartisan|JobAttorney,nonpartisan|JobAttorney,4.655077204619617e-4
+mturk,nonpartisan|JobAttorney,nonpartisan|JobBusiness Executive,2.481912846845343e-4
+mturk,nonpartisan|JobAttorney,nonpartisan|JobPolice Officer,2.173489050871985e-4
+mturk,nonpartisan|JobAttorney,nonpartisan|JobSmall Business Owner,2.0912827363861214e-4
+mturk,nonpartisan|JobAttorney,nonpartisan|PoliticalCity Council Member,-9.249936098651661e-7
+mturk,nonpartisan|JobAttorney,nonpartisan|PoliticalState Legislator,-8.54104646872514e-6
+mturk,nonpartisan|JobAttorney,nonpartisan|PoliticalMayor,-1.4704630007381799e-05
+mturk,nonpartisan|JobAttorney,nonpartisan|PoliticalRepresentative in Congress,1.720978727831125e-5
+mturk,nonpartisan|JobAttorney,partisan|GenderMale,1.676243184606597e-5
+mturk,nonpartisan|JobAttorney,partisan|Age45,1.6891302650863138e-6
+mturk,nonpartisan|JobAttorney,partisan|Age55,6.243066748525797e-6
+mturk,nonpartisan|JobAttorney,partisan|Age65,-1.68504116603622e-6
+mturk,nonpartisan|JobAttorney,partisan|RaceAsian,9.07826885698362e-6
+mturk,nonpartisan|JobAttorney,partisan|RaceBlack,3.8346716615851485e-6
+mturk,nonpartisan|JobAttorney,partisan|RaceHispanic,-1.3001890236632761e-5
+mturk,nonpartisan|JobAttorney,partisan|JobAttorney,3.501017941583283e-5
+mturk,nonpartisan|JobAttorney,partisan|JobBusiness Executive,1.4819741843694848e-5
+mturk,nonpartisan|JobAttorney,partisan|JobPolice Officer,-8.867523973060873e-6
+mturk,nonpartisan|JobAttorney,partisan|JobSmall Business Owner,2.4840605585896174e-6
+mturk,nonpartisan|JobAttorney,partisan|PoliticalCity Council Member,1.465898881996101e-6
+mturk,nonpartisan|JobAttorney,partisan|PoliticalState Legislator,-1.7210119201196493e-5
+mturk,nonpartisan|JobAttorney,partisan|PoliticalMayor,-1.2269950829160719e-6
+mturk,nonpartisan|JobAttorney,partisan|PoliticalRepresentative in Congress,-6.360646145340584e-6
+mturk,nonpartisan|JobAttorney,partisan|PartyDemocrat,1.2241110158591787e-5
+mturk,nonpartisan|JobAttorney,partisan|PartyRepublican,2.340330942243009e-5
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|GenderMale,-3.866175064362507e-6
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|Age45,1.2503901307916143e-5
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|Age55,4.528718313855796e-6
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|Age65,2.203655905047247e-5
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|RaceAsian,3.5113498224951643e-6
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|RaceBlack,-3.1156430668951817e-6
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|RaceHispanic,-4.457931288894502e-6
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|JobAttorney,2.4819128468453434e-4
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|JobBusiness Executive,4.518888262399508e-4
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|JobPolice Officer,2.2732565069307243e-4
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|JobSmall Business Owner,2.50033954150321e-4
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|PoliticalCity Council Member,-2.2277966049412517e-5
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|PoliticalState Legislator,5.267811245848948e-7
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|PoliticalMayor,-7.65095689281833e-6
+mturk,nonpartisan|JobBusiness Executive,nonpartisan|PoliticalRepresentative in Congress,8.19814629698811e-6
+mturk,nonpartisan|JobBusiness Executive,partisan|GenderMale,9.839394332611872e-6
+mturk,nonpartisan|JobBusiness Executive,partisan|Age45,6.559220962316614e-6
+mturk,nonpartisan|JobBusiness Executive,partisan|Age55,1.9707791340733392e-6
+mturk,nonpartisan|JobBusiness Executive,partisan|Age65,1.303205393688262e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|RaceAsian,-2.4967829222422985e-6
+mturk,nonpartisan|JobBusiness Executive,partisan|RaceBlack,-2.2448427982182936e-6
+mturk,nonpartisan|JobBusiness Executive,partisan|RaceHispanic,-1.535102787240474e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|JobAttorney,2.9248702399505843e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|JobBusiness Executive,4.2847468441045046e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|JobPolice Officer,7.794394450525484e-6
+mturk,nonpartisan|JobBusiness Executive,partisan|JobSmall Business Owner,2.041106287338443e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|PoliticalCity Council Member,-3.255440875842161e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|PoliticalState Legislator,-2.5866533100459697e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|PoliticalMayor,-1.8961327743760242e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|PoliticalRepresentative in Congress,-2.4277186178541898e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|PartyDemocrat,-1.431389791789272e-5
+mturk,nonpartisan|JobBusiness Executive,partisan|PartyRepublican,1.833765946349504e-5
+mturk,nonpartisan|JobPolice Officer,nonpartisan|GenderMale,9.711984511814416e-6
+mturk,nonpartisan|JobPolice Officer,nonpartisan|Age45,1.6683861093559903e-5
+mturk,nonpartisan|JobPolice Officer,nonpartisan|Age55,2.579870871817433e-5
+mturk,nonpartisan|JobPolice Officer,nonpartisan|Age65,2.2136360647804124e-5
+mturk,nonpartisan|JobPolice Officer,nonpartisan|RaceAsian,6.788781022330149e-6
+mturk,nonpartisan|JobPolice Officer,nonpartisan|RaceBlack,-8.498342141428823e-6
+mturk,nonpartisan|JobPolice Officer,nonpartisan|RaceHispanic,-1.9373477688781667e-5
+mturk,nonpartisan|JobPolice Officer,nonpartisan|JobAttorney,2.173489050871985e-4
+mturk,nonpartisan|JobPolice Officer,nonpartisan|JobBusiness Executive,2.2732565069307249e-4
+mturk,nonpartisan|JobPolice Officer,nonpartisan|JobPolice Officer,4.479447904294962e-4
+mturk,nonpartisan|JobPolice Officer,nonpartisan|JobSmall Business Owner,2.244501335468708e-4
+mturk,nonpartisan|JobPolice Officer,nonpartisan|PoliticalCity Council Member,8.667417513984867e-6
+mturk,nonpartisan|JobPolice Officer,nonpartisan|PoliticalState Legislator,7.3879441356603475e-6
+mturk,nonpartisan|JobPolice Officer,nonpartisan|PoliticalMayor,2.141536942057751e-6
+mturk,nonpartisan|JobPolice Officer,nonpartisan|PoliticalRepresentative in Congress,3.702381502943489e-5
+mturk,nonpartisan|JobPolice Officer,partisan|GenderMale,1.1748711277430697e-5
+mturk,nonpartisan|JobPolice Officer,partisan|Age45,-1.6071746606277628e-6
+mturk,nonpartisan|JobPolice Officer,partisan|Age55,1.1149779614865752e-5
+mturk,nonpartisan|JobPolice Officer,partisan|Age65,7.778883811870215e-6
+mturk,nonpartisan|JobPolice Officer,partisan|RaceAsian,-6.965807240481184e-7
+mturk,nonpartisan|JobPolice Officer,partisan|RaceBlack,-5.38074572723459e-6
+mturk,nonpartisan|JobPolice Officer,partisan|RaceHispanic,-1.5603586626973753e-5
+mturk,nonpartisan|JobPolice Officer,partisan|JobAttorney,1.7217037634873717e-5
+mturk,nonpartisan|JobPolice Officer,partisan|JobBusiness Executive,3.075682090405322e-5
+mturk,nonpartisan|JobPolice Officer,partisan|JobPolice Officer,2.5566611169629203e-5
+mturk,nonpartisan|JobPolice Officer,partisan|JobSmall Business Owner,1.3334771036203203e-5
+mturk,nonpartisan|JobPolice Officer,partisan|PoliticalCity Council Member,-1.739501953532169e-5
+mturk,nonpartisan|JobPolice Officer,partisan|PoliticalState Legislator,-2.2195086986895873e-5
+mturk,nonpartisan|JobPolice Officer,partisan|PoliticalMayor,-6.318044873272764e-6
+mturk,nonpartisan|JobPolice Officer,partisan|PoliticalRepresentative in Congress,-1.8916064729583072e-5
+mturk,nonpartisan|JobPolice Officer,partisan|PartyDemocrat,7.223109941881639e-7
+mturk,nonpartisan|JobPolice Officer,partisan|PartyRepublican,2.343857638249788e-5
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|GenderMale,-4.329417748186815e-6
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|Age45,6.587952451646393e-6
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|Age55,-2.5293940713900764e-7
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|Age65,1.571559669162722e-5
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|RaceAsian,4.15047708188845e-6
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|RaceBlack,2.385354541567373e-6
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|RaceHispanic,5.445611278419207e-6
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|JobAttorney,2.0912827363861203e-4
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|JobBusiness Executive,2.5003395415032096e-4
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|JobPolice Officer,2.244501335468708e-4
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|JobSmall Business Owner,4.234422148661866e-4
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|PoliticalCity Council Member,2.675135087313193e-7
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|PoliticalState Legislator,-4.021000378262027e-6
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|PoliticalMayor,-1.4772219867467223e-5
+mturk,nonpartisan|JobSmall Business Owner,nonpartisan|PoliticalRepresentative in Congress,2.09762993789456e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|GenderMale,6.250324907133698e-6
+mturk,nonpartisan|JobSmall Business Owner,partisan|Age45,-1.1217739478314077e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|Age55,5.065354607489821e-6
+mturk,nonpartisan|JobSmall Business Owner,partisan|Age65,1.62021784464967e-6
+mturk,nonpartisan|JobSmall Business Owner,partisan|RaceAsian,1.6477546775747927e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|RaceBlack,7.218714815807474e-6
+mturk,nonpartisan|JobSmall Business Owner,partisan|RaceHispanic,4.572051637784012e-7
+mturk,nonpartisan|JobSmall Business Owner,partisan|JobAttorney,1.1990897683301696e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|JobBusiness Executive,2.047231659088846e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|JobPolice Officer,1.9716497863345775e-6
+mturk,nonpartisan|JobSmall Business Owner,partisan|JobSmall Business Owner,1.5372817546899897e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|PoliticalCity Council Member,-1.0780717833894519e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|PoliticalState Legislator,-1.614411053733343e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|PoliticalMayor,-1.1218507590786555e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|PoliticalRepresentative in Congress,-1.4420554220342399e-5
+mturk,nonpartisan|JobSmall Business Owner,partisan|PartyDemocrat,4.485390697453134e-6
+mturk,nonpartisan|JobSmall Business Owner,partisan|PartyRepublican,2.2177837539086714e-5
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|GenderMale,9.011886418505514e-6
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|Age45,1.1361500982961703e-5
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|Age55,1.621622311498039e-5
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|Age65,8.688211183649075e-6
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|RaceAsian,-1.840103854702317e-5
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|RaceBlack,1.1472984324755113e-5
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|RaceHispanic,4.52329483254599e-6
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|JobAttorney,-9.249936098651988e-7
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|JobBusiness Executive,-2.227796604941255e-5
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|JobPolice Officer,8.66741751398485e-6
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|JobSmall Business Owner,2.6751350873130793e-7
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|PoliticalCity Council Member,3.751236535995991e-4
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|PoliticalState Legislator,1.7126048077684405e-4
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|PoliticalMayor,1.6894488352541345e-4
+mturk,nonpartisan|PoliticalCity Council Member,nonpartisan|PoliticalRepresentative in Congress,1.6897507663289076e-4
+mturk,nonpartisan|PoliticalCity Council Member,partisan|GenderMale,7.85640013578436e-7
+mturk,nonpartisan|PoliticalCity Council Member,partisan|Age45,-7.50070891375735e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|Age55,7.195997486521166e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|Age65,-1.3388615581011103e-5
+mturk,nonpartisan|PoliticalCity Council Member,partisan|RaceAsian,-4.109142620950782e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|RaceBlack,-8.930390302020154e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|RaceHispanic,-1.0156825288064368e-5
+mturk,nonpartisan|PoliticalCity Council Member,partisan|JobAttorney,-1.3100713106700976e-5
+mturk,nonpartisan|PoliticalCity Council Member,partisan|JobBusiness Executive,-1.5273727107388944e-5
+mturk,nonpartisan|PoliticalCity Council Member,partisan|JobPolice Officer,-7.851880429242932e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|JobSmall Business Owner,-1.0358885339219774e-5
+mturk,nonpartisan|PoliticalCity Council Member,partisan|PoliticalCity Council Member,3.0904795768732964e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|PoliticalState Legislator,-6.872485782120446e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|PoliticalMayor,6.326933931950853e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|PoliticalRepresentative in Congress,-1.565258860494667e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|PartyDemocrat,2.379075242470349e-6
+mturk,nonpartisan|PoliticalCity Council Member,partisan|PartyRepublican,6.937119496471951e-7
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|GenderMale,-1.8739069894906299e-6
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|Age45,1.1910211363875959e-5
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|Age55,2.110215335193846e-5
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|Age65,1.7418726244239004e-5
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|RaceAsian,-1.1935179664623174e-5
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|RaceBlack,1.2677928352139878e-5
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|RaceHispanic,2.3549763091743162e-6
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|JobAttorney,-8.541046468725147e-6
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|JobBusiness Executive,5.267811245848979e-7
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|JobPolice Officer,7.387944135660358e-6
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|JobSmall Business Owner,-4.021000378262015e-6
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|PoliticalCity Council Member,1.712604807768441e-4
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|PoliticalState Legislator,3.970357295867412e-4
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|PoliticalMayor,1.7596000824130766e-4
+mturk,nonpartisan|PoliticalState Legislator,nonpartisan|PoliticalRepresentative in Congress,1.6936650977063844e-4
+mturk,nonpartisan|PoliticalState Legislator,partisan|GenderMale,-3.958209135411333e-6
+mturk,nonpartisan|PoliticalState Legislator,partisan|Age45,-6.391524400225564e-6
+mturk,nonpartisan|PoliticalState Legislator,partisan|Age55,-2.2858492607570147e-6
+mturk,nonpartisan|PoliticalState Legislator,partisan|Age65,-1.4684016600748283e-5
+mturk,nonpartisan|PoliticalState Legislator,partisan|RaceAsian,-2.785280102026746e-5
+mturk,nonpartisan|PoliticalState Legislator,partisan|RaceBlack,-4.424128853293822e-6
+mturk,nonpartisan|PoliticalState Legislator,partisan|RaceHispanic,-1.8411691355575907e-5
+mturk,nonpartisan|PoliticalState Legislator,partisan|JobAttorney,-9.714230323451269e-6
+mturk,nonpartisan|PoliticalState Legislator,partisan|JobBusiness Executive,-1.6535372968850672e-5
+mturk,nonpartisan|PoliticalState Legislator,partisan|JobPolice Officer,-1.7267436126395644e-5
+mturk,nonpartisan|PoliticalState Legislator,partisan|JobSmall Business Owner,-1.0523501095481922e-5
+mturk,nonpartisan|PoliticalState Legislator,partisan|PoliticalCity Council Member,1.002727042583821e-5
+mturk,nonpartisan|PoliticalState Legislator,partisan|PoliticalState Legislator,1.4305229572417242e-5
+mturk,nonpartisan|PoliticalState Legislator,partisan|PoliticalMayor,6.695149802563374e-6
+mturk,nonpartisan|PoliticalState Legislator,partisan|PoliticalRepresentative in Congress,9.17801265742621e-6
+mturk,nonpartisan|PoliticalState Legislator,partisan|PartyDemocrat,8.880137720163403e-6
+mturk,nonpartisan|PoliticalState Legislator,partisan|PartyRepublican,3.0280309615414824e-7
+mturk,nonpartisan|PoliticalMayor,nonpartisan|GenderMale,3.317503543386655e-6
+mturk,nonpartisan|PoliticalMayor,nonpartisan|Age45,-1.738533465448419e-6
+mturk,nonpartisan|PoliticalMayor,nonpartisan|Age55,1.0540672745945378e-6
+mturk,nonpartisan|PoliticalMayor,nonpartisan|Age65,-1.3521562449672807e-6
+mturk,nonpartisan|PoliticalMayor,nonpartisan|RaceAsian,-1.3281466841305021e-5
+mturk,nonpartisan|PoliticalMayor,nonpartisan|RaceBlack,1.2315834198692934e-5
+mturk,nonpartisan|PoliticalMayor,nonpartisan|RaceHispanic,4.2945383269786115e-6
+mturk,nonpartisan|PoliticalMayor,nonpartisan|JobAttorney,-1.4704630007381814e-5
+mturk,nonpartisan|PoliticalMayor,nonpartisan|JobBusiness Executive,-7.65095689281834e-6
+mturk,nonpartisan|PoliticalMayor,nonpartisan|JobPolice Officer,2.1415369420577415e-6
+mturk,nonpartisan|PoliticalMayor,nonpartisan|JobSmall Business Owner,-1.4772219867467225e-5
+mturk,nonpartisan|PoliticalMayor,nonpartisan|PoliticalCity Council Member,1.6894488352541353e-4
+mturk,nonpartisan|PoliticalMayor,nonpartisan|PoliticalState Legislator,1.7596000824130772e-4
+mturk,nonpartisan|PoliticalMayor,nonpartisan|PoliticalMayor,3.708044752680245e-4
+mturk,nonpartisan|PoliticalMayor,nonpartisan|PoliticalRepresentative in Congress,1.5228804413178998e-4
+mturk,nonpartisan|PoliticalMayor,partisan|GenderMale,4.371631641040834e-6
+mturk,nonpartisan|PoliticalMayor,partisan|Age45,1.4491392522452206e-6
+mturk,nonpartisan|PoliticalMayor,partisan|Age55,3.091820233785305e-6
+mturk,nonpartisan|PoliticalMayor,partisan|Age65,-1.5801510562509625e-5
+mturk,nonpartisan|PoliticalMayor,partisan|RaceAsian,-1.07635009600587e-6
+mturk,nonpartisan|PoliticalMayor,partisan|RaceBlack,3.969739512332662e-6
+mturk,nonpartisan|PoliticalMayor,partisan|RaceHispanic,-1.130670654611802e-6
+mturk,nonpartisan|PoliticalMayor,partisan|JobAttorney,-2.575502294106079e-5
+mturk,nonpartisan|PoliticalMayor,partisan|JobBusiness Executive,-1.985514963732219e-5
+mturk,nonpartisan|PoliticalMayor,partisan|JobPolice Officer,-9.363876332470364e-6
+mturk,nonpartisan|PoliticalMayor,partisan|JobSmall Business Owner,-2.633660495035769e-5
+mturk,nonpartisan|PoliticalMayor,partisan|PoliticalCity Council Member,2.645507690971509e-5
+mturk,nonpartisan|PoliticalMayor,partisan|PoliticalState Legislator,1.4662889170570102e-5
+mturk,nonpartisan|PoliticalMayor,partisan|PoliticalMayor,1.527410818493534e-5
+mturk,nonpartisan|PoliticalMayor,partisan|PoliticalRepresentative in Congress,1.0012054968257129e-5
+mturk,nonpartisan|PoliticalMayor,partisan|PartyDemocrat,1.4345702318232674e-6
+mturk,nonpartisan|PoliticalMayor,partisan|PartyRepublican,-1.1540859036497194e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|GenderMale,-5.6114482089600565e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|Age45,1.195609208061609e-7
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|Age55,1.2376850759254334e-7
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|Age65,-4.5544371457613415e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|RaceAsian,-1.83484915052503e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|RaceBlack,-1.1185494634445804e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|RaceHispanic,-8.95531156781652e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|JobAttorney,1.7209787278311235e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|JobBusiness Executive,8.198146296988104e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|JobPolice Officer,3.702381502943488e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|JobSmall Business Owner,2.0976299378945605e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalCity Council Member,1.6897507663289082e-4
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalState Legislator,1.6936650977063839e-4
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalMayor,1.5228804413178993e-4
+mturk,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalRepresentative in Congress,3.8435447292823894e-4
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|GenderMale,-4.771509209286619e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|Age45,4.217467828826595e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|Age55,2.987963617464693e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|Age65,-7.049004482882892e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|RaceAsian,-7.163746560650012e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|RaceBlack,9.230672487020309e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|RaceHispanic,-8.76271984633128e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|JobAttorney,-1.0644993914353692e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|JobBusiness Executive,-1.7335418943831713e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|JobPolice Officer,-2.4736827456585433e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|JobSmall Business Owner,-2.9764274260327856e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|PoliticalCity Council Member,1.0178326012106173e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|PoliticalState Legislator,1.526741792771026e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|PoliticalMayor,1.2100351153035819e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|PoliticalRepresentative in Congress,1.584839673171064e-5
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|PartyDemocrat,9.980070702659816e-6
+mturk,nonpartisan|PoliticalRepresentative in Congress,partisan|PartyRepublican,-8.672659399074149e-7
+mturk,partisan|GenderMale,nonpartisan|GenderMale,8.626136495717678e-6
+mturk,partisan|GenderMale,nonpartisan|Age45,1.3937454053705383e-5
+mturk,partisan|GenderMale,nonpartisan|Age55,9.976853486775848e-6
+mturk,partisan|GenderMale,nonpartisan|Age65,4.540671802860091e-6
+mturk,partisan|GenderMale,nonpartisan|RaceAsian,-1.7577668150355046e-6
+mturk,partisan|GenderMale,nonpartisan|RaceBlack,-7.10111915308859e-6
+mturk,partisan|GenderMale,nonpartisan|RaceHispanic,-8.154956514034032e-7
+mturk,partisan|GenderMale,nonpartisan|JobAttorney,1.676243184606599e-5
+mturk,partisan|GenderMale,nonpartisan|JobBusiness Executive,9.839394332611876e-6
+mturk,partisan|GenderMale,nonpartisan|JobPolice Officer,1.1748711277430698e-5
+mturk,partisan|GenderMale,nonpartisan|JobSmall Business Owner,6.250324907133699e-6
+mturk,partisan|GenderMale,nonpartisan|PoliticalCity Council Member,7.856400135784367e-7
+mturk,partisan|GenderMale,nonpartisan|PoliticalState Legislator,-3.9582091354113305e-6
+mturk,partisan|GenderMale,nonpartisan|PoliticalMayor,4.3716316410408334e-6
+mturk,partisan|GenderMale,nonpartisan|PoliticalRepresentative in Congress,-4.771509209286616e-6
+mturk,partisan|GenderMale,partisan|GenderMale,1.6194191012534344e-4
+mturk,partisan|GenderMale,partisan|Age45,-4.291991779423815e-6
+mturk,partisan|GenderMale,partisan|Age55,3.5490228789713054e-6
+mturk,partisan|GenderMale,partisan|Age65,8.067153395971683e-7
+mturk,partisan|GenderMale,partisan|RaceAsian,-8.317553390293623e-7
+mturk,partisan|GenderMale,partisan|RaceBlack,-7.240478590398339e-6
+mturk,partisan|GenderMale,partisan|RaceHispanic,-5.397790888447652e-6
+mturk,partisan|GenderMale,partisan|JobAttorney,-2.4294846138289884e-6
+mturk,partisan|GenderMale,partisan|JobBusiness Executive,7.649994712813556e-6
+mturk,partisan|GenderMale,partisan|JobPolice Officer,5.62980779532902e-6
+mturk,partisan|GenderMale,partisan|JobSmall Business Owner,-2.8541347388584356e-6
+mturk,partisan|GenderMale,partisan|PoliticalCity Council Member,3.143874156222116e-6
+mturk,partisan|GenderMale,partisan|PoliticalState Legislator,1.90580829245066e-6
+mturk,partisan|GenderMale,partisan|PoliticalMayor,-5.824927724149886e-6
+mturk,partisan|GenderMale,partisan|PoliticalRepresentative in Congress,1.3145157488161652e-5
+mturk,partisan|GenderMale,partisan|PartyDemocrat,2.745868028157113e-6
+mturk,partisan|GenderMale,partisan|PartyRepublican,4.322854398729973e-6
+mturk,partisan|Age45,nonpartisan|GenderMale,-1.2778710173036313e-5
+mturk,partisan|Age45,nonpartisan|Age45,2.4307646303279905e-6
+mturk,partisan|Age45,nonpartisan|Age55,8.003249947246287e-6
+mturk,partisan|Age45,nonpartisan|Age65,4.365743156367044e-7
+mturk,partisan|Age45,nonpartisan|RaceAsian,-8.451038279692795e-7
+mturk,partisan|Age45,nonpartisan|RaceBlack,-9.986270487267047e-6
+mturk,partisan|Age45,nonpartisan|RaceHispanic,-2.7857619009108793e-6
+mturk,partisan|Age45,nonpartisan|JobAttorney,1.6891302650863136e-6
+mturk,partisan|Age45,nonpartisan|JobBusiness Executive,6.559220962316616e-6
+mturk,partisan|Age45,nonpartisan|JobPolice Officer,-1.6071746606277675e-6
+mturk,partisan|Age45,nonpartisan|JobSmall Business Owner,-1.1217739478314073e-5
+mturk,partisan|Age45,nonpartisan|PoliticalCity Council Member,-7.500708913757353e-6
+mturk,partisan|Age45,nonpartisan|PoliticalState Legislator,-6.391524400225566e-6
+mturk,partisan|Age45,nonpartisan|PoliticalMayor,1.4491392522452147e-6
+mturk,partisan|Age45,nonpartisan|PoliticalRepresentative in Congress,4.217467828826584e-6
+mturk,partisan|Age45,partisan|GenderMale,-4.291991779423818e-6
+mturk,partisan|Age45,partisan|Age45,3.3839034777288063e-4
+mturk,partisan|Age45,partisan|Age55,1.7184935714137402e-4
+mturk,partisan|Age45,partisan|Age65,1.728928975041863e-4
+mturk,partisan|Age45,partisan|RaceAsian,-4.5912160810395314e-06
+mturk,partisan|Age45,partisan|RaceBlack,-1.7564743357243812e-7
+mturk,partisan|Age45,partisan|RaceHispanic,-1.1852443978361285e-5
+mturk,partisan|Age45,partisan|JobAttorney,-1.0129959886560926e-6
+mturk,partisan|Age45,partisan|JobBusiness Executive,-5.643548110630508e-6
+mturk,partisan|Age45,partisan|JobPolice Officer,5.892260013025594e-6
+mturk,partisan|Age45,partisan|JobSmall Business Owner,6.565914540106419e-6
+mturk,partisan|Age45,partisan|PoliticalCity Council Member,-6.399375782567418e-6
+mturk,partisan|Age45,partisan|PoliticalState Legislator,-1.1383749907589376e-5
+mturk,partisan|Age45,partisan|PoliticalMayor,-1.2738916686813257e-5
+mturk,partisan|Age45,partisan|PoliticalRepresentative in Congress,-2.948804379698881e-5
+mturk,partisan|Age45,partisan|PartyDemocrat,4.038473402402614e-6
+mturk,partisan|Age45,partisan|PartyRepublican,-1.0207673212341763e-5
+mturk,partisan|Age55,nonpartisan|GenderMale,-5.88050776753752e-6
+mturk,partisan|Age55,nonpartisan|Age45,-2.4856350294172856e-6
+mturk,partisan|Age55,nonpartisan|Age55,9.604239422369659e-6
+mturk,partisan|Age55,nonpartisan|Age65,7.541549850255494e-6
+mturk,partisan|Age55,nonpartisan|RaceAsian,9.442606889579786e-7
+mturk,partisan|Age55,nonpartisan|RaceBlack,-1.3192467896525539e-5
+mturk,partisan|Age55,nonpartisan|RaceHispanic,-3.049947918881187e-7
+mturk,partisan|Age55,nonpartisan|JobAttorney,6.2430667485258004e-6
+mturk,partisan|Age55,nonpartisan|JobBusiness Executive,1.9707791340733426e-6
+mturk,partisan|Age55,nonpartisan|JobPolice Officer,1.1149779614865754e-5
+mturk,partisan|Age55,nonpartisan|JobSmall Business Owner,5.065354607489825e-6
+mturk,partisan|Age55,nonpartisan|PoliticalCity Council Member,7.1959974865211665e-06
+mturk,partisan|Age55,nonpartisan|PoliticalState Legislator,-2.285849260757013e-6
+mturk,partisan|Age55,nonpartisan|PoliticalMayor,3.091820233785303e-6
+mturk,partisan|Age55,nonpartisan|PoliticalRepresentative in Congress,2.987963617464692e-6
+mturk,partisan|Age55,partisan|GenderMale,3.5490228789713054e-6
+mturk,partisan|Age55,partisan|Age45,1.7184935714137402e-4
+mturk,partisan|Age55,partisan|Age55,3.120192753311797e-4
+mturk,partisan|Age55,partisan|Age65,1.650227130160661e-4
+mturk,partisan|Age55,partisan|RaceAsian,-8.151524914183645e-7
+mturk,partisan|Age55,partisan|RaceBlack,2.02409814037144e-5
+mturk,partisan|Age55,partisan|RaceHispanic,1.912336710057701e-5
+mturk,partisan|Age55,partisan|JobAttorney,-9.261209844903415e-6
+mturk,partisan|Age55,partisan|JobBusiness Executive,-1.0919957252794557e-5
+mturk,partisan|Age55,partisan|JobPolice Officer,1.2925482567291618e-5
+mturk,partisan|Age55,partisan|JobSmall Business Owner,2.019181539223743e-5
+mturk,partisan|Age55,partisan|PoliticalCity Council Member,-8.129261755080118e-6
+mturk,partisan|Age55,partisan|PoliticalState Legislator,-1.668176180543376e-5
+mturk,partisan|Age55,partisan|PoliticalMayor,-1.7298902629469157e-5
+mturk,partisan|Age55,partisan|PoliticalRepresentative in Congress,-1.8434278258808132e-5
+mturk,partisan|Age55,partisan|PartyDemocrat,3.0039597817539072e-6
+mturk,partisan|Age55,partisan|PartyRepublican,1.975898235068955e-6
+mturk,partisan|Age65,nonpartisan|GenderMale,-5.410904985321912e-6
+mturk,partisan|Age65,nonpartisan|Age45,1.3065219019463152e-6
+mturk,partisan|Age65,nonpartisan|Age55,1.157930155564599e-5
+mturk,partisan|Age65,nonpartisan|Age65,6.248264569241983e-8
+mturk,partisan|Age65,nonpartisan|RaceAsian,6.453792839633628e-6
+mturk,partisan|Age65,nonpartisan|RaceBlack,-2.420939883561049e-6
+mturk,partisan|Age65,nonpartisan|RaceHispanic,1.1083800513807347e-6
+mturk,partisan|Age65,nonpartisan|JobAttorney,-1.6850411660362246e-6
+mturk,partisan|Age65,nonpartisan|JobBusiness Executive,1.3032053936882618e-5
+mturk,partisan|Age65,nonpartisan|JobPolice Officer,7.77888381187021e-6
+mturk,partisan|Age65,nonpartisan|JobSmall Business Owner,1.6202178446496689e-6
+mturk,partisan|Age65,nonpartisan|PoliticalCity Council Member,-1.3388615581011102e-5
+mturk,partisan|Age65,nonpartisan|PoliticalState Legislator,-1.4684016600748283e-5
+mturk,partisan|Age65,nonpartisan|PoliticalMayor,-1.5801510562509635e-5
+mturk,partisan|Age65,nonpartisan|PoliticalRepresentative in Congress,-7.04900448288289e-6
+mturk,partisan|Age65,partisan|GenderMale,8.067153395971701e-7
+mturk,partisan|Age65,partisan|Age45,1.7289289750418627e-4
+mturk,partisan|Age65,partisan|Age55,1.6502271301606605e-4
+mturk,partisan|Age65,partisan|Age65,3.235940098913849e-4
+mturk,partisan|Age65,partisan|RaceAsian,-1.8714755754758024e-5
+mturk,partisan|Age65,partisan|RaceBlack,-1.0344850048107246e-5
+mturk,partisan|Age65,partisan|RaceHispanic,-7.808393385962116e-6
+mturk,partisan|Age65,partisan|JobAttorney,-3.2513280232239947e-6
+mturk,partisan|Age65,partisan|JobBusiness Executive,-1.6535087054170418e-5
+mturk,partisan|Age65,partisan|JobPolice Officer,-2.51226335262159e-6
+mturk,partisan|Age65,partisan|JobSmall Business Owner,1.1412823274636845e-5
+mturk,partisan|Age65,partisan|PoliticalCity Council Member,-4.182683013819647e-6
+mturk,partisan|Age65,partisan|PoliticalState Legislator,-1.829019411709139e-5
+mturk,partisan|Age65,partisan|PoliticalMayor,-4.9558902415940995e-6
+mturk,partisan|Age65,partisan|PoliticalRepresentative in Congress,-2.0231886608001686e-5
+mturk,partisan|Age65,partisan|PartyDemocrat,-6.748778388272653e-6
+mturk,partisan|Age65,partisan|PartyRepublican,-1.4962521895064801e-5
+mturk,partisan|RaceAsian,nonpartisan|GenderMale,2.4424699681204644e-6
+mturk,partisan|RaceAsian,nonpartisan|Age45,1.7798853216920155e-5
+mturk,partisan|RaceAsian,nonpartisan|Age55,3.4236558559778064e-6
+mturk,partisan|RaceAsian,nonpartisan|Age65,2.3544664911344857e-6
+mturk,partisan|RaceAsian,nonpartisan|RaceAsian,7.942121701584604e-6
+mturk,partisan|RaceAsian,nonpartisan|RaceBlack,1.4013736471568951e-6
+mturk,partisan|RaceAsian,nonpartisan|RaceHispanic,4.959396475632833e-6
+mturk,partisan|RaceAsian,nonpartisan|JobAttorney,9.078268856983618e-6
+mturk,partisan|RaceAsian,nonpartisan|JobBusiness Executive,-2.4967829222423027e-6
+mturk,partisan|RaceAsian,nonpartisan|JobPolice Officer,-6.965807240481247e-7
+mturk,partisan|RaceAsian,nonpartisan|JobSmall Business Owner,1.6477546775747917e-5
+mturk,partisan|RaceAsian,nonpartisan|PoliticalCity Council Member,-4.1091426209507794e-6
+mturk,partisan|RaceAsian,nonpartisan|PoliticalState Legislator,-2.785280102026746e-5
+mturk,partisan|RaceAsian,nonpartisan|PoliticalMayor,-1.0763500960058661e-6
+mturk,partisan|RaceAsian,nonpartisan|PoliticalRepresentative in Congress,-7.163746560650011e-6
+mturk,partisan|RaceAsian,partisan|GenderMale,-8.31755339029361e-7
+mturk,partisan|RaceAsian,partisan|Age45,-4.5912160810395314e-06
+mturk,partisan|RaceAsian,partisan|Age55,-8.151524914183727e-7
+mturk,partisan|RaceAsian,partisan|Age65,-1.871475575475801e-5
+mturk,partisan|RaceAsian,partisan|RaceAsian,3.4956133351441235e-4
+mturk,partisan|RaceAsian,partisan|RaceBlack,1.7473501448050582e-4
+mturk,partisan|RaceAsian,partisan|RaceHispanic,0.00017527877521052147
+mturk,partisan|RaceAsian,partisan|JobAttorney,-1.068336943441187e-5
+mturk,partisan|RaceAsian,partisan|JobBusiness Executive,-6.042498841623256e-6
+mturk,partisan|RaceAsian,partisan|JobPolice Officer,-6.104577214482929e-6
+mturk,partisan|RaceAsian,partisan|JobSmall Business Owner,5.447399805948111e-6
+mturk,partisan|RaceAsian,partisan|PoliticalCity Council Member,-3.0197591765900364e-6
+mturk,partisan|RaceAsian,partisan|PoliticalState Legislator,-1.307946706395791e-5
+mturk,partisan|RaceAsian,partisan|PoliticalMayor,4.103259327499504e-7
+mturk,partisan|RaceAsian,partisan|PoliticalRepresentative in Congress,-1.5029564715002785e-7
+mturk,partisan|RaceAsian,partisan|PartyDemocrat,-1.5846621438630527e-6
+mturk,partisan|RaceAsian,partisan|PartyRepublican,-1.0543000372757023e-6
+mturk,partisan|RaceBlack,nonpartisan|GenderMale,5.525278508080475e-6
+mturk,partisan|RaceBlack,nonpartisan|Age45,1.248820864763845e-5
+mturk,partisan|RaceBlack,nonpartisan|Age55,8.046110332939817e-10
+mturk,partisan|RaceBlack,nonpartisan|Age65,1.56363092897157e-6
+mturk,partisan|RaceBlack,nonpartisan|RaceAsian,8.97618271607851e-6
+mturk,partisan|RaceBlack,nonpartisan|RaceBlack,9.261625523271474e-7
+mturk,partisan|RaceBlack,nonpartisan|RaceHispanic,6.123954718760722e-6
+mturk,partisan|RaceBlack,nonpartisan|JobAttorney,3.834671661585147e-6
+mturk,partisan|RaceBlack,nonpartisan|JobBusiness Executive,-2.2448427982182936e-6
+mturk,partisan|RaceBlack,nonpartisan|JobPolice Officer,-5.380745727234591e-6
+mturk,partisan|RaceBlack,nonpartisan|JobSmall Business Owner,7.218714815807477e-6
+mturk,partisan|RaceBlack,nonpartisan|PoliticalCity Council Member,-8.930390302020152e-6
+mturk,partisan|RaceBlack,nonpartisan|PoliticalState Legislator,-4.424128853293819e-6
+mturk,partisan|RaceBlack,nonpartisan|PoliticalMayor,3.969739512332663e-6
+mturk,partisan|RaceBlack,nonpartisan|PoliticalRepresentative in Congress,9.230672487020315e-6
+mturk,partisan|RaceBlack,partisan|GenderMale,-7.240478590398341e-6
+mturk,partisan|RaceBlack,partisan|Age45,-1.7564743357244196e-7
+mturk,partisan|RaceBlack,partisan|Age55,2.0240981403714398e-5
+mturk,partisan|RaceBlack,partisan|Age65,-1.0344850048107241e-5
+mturk,partisan|RaceBlack,partisan|RaceAsian,1.7473501448050585e-4
+mturk,partisan|RaceBlack,partisan|RaceBlack,3.204787763693439e-4
+mturk,partisan|RaceBlack,partisan|RaceHispanic,1.7637444570718435e-4
+mturk,partisan|RaceBlack,partisan|JobAttorney,-2.7693034519820356e-5
+mturk,partisan|RaceBlack,partisan|JobBusiness Executive,1.6470179724407045e-6
+mturk,partisan|RaceBlack,partisan|JobPolice Officer,-1.210965654618603e-5
+mturk,partisan|RaceBlack,partisan|JobSmall Business Owner,-3.0211583190989932e-6
+mturk,partisan|RaceBlack,partisan|PoliticalCity Council Member,-1.1689264859473585e-6
+mturk,partisan|RaceBlack,partisan|PoliticalState Legislator,-7.587452945578279e-6
+mturk,partisan|RaceBlack,partisan|PoliticalMayor,1.4141876669656637e-5
+mturk,partisan|RaceBlack,partisan|PoliticalRepresentative in Congress,7.452369807110579e-6
+mturk,partisan|RaceBlack,partisan|PartyDemocrat,3.818208549110919e-6
+mturk,partisan|RaceBlack,partisan|PartyRepublican,-9.250588660543906e-7
+mturk,partisan|RaceHispanic,nonpartisan|GenderMale,-4.0818272374421275e-7
+mturk,partisan|RaceHispanic,nonpartisan|Age45,1.5019318657385943e-5
+mturk,partisan|RaceHispanic,nonpartisan|Age55,2.9832262440620617e-6
+mturk,partisan|RaceHispanic,nonpartisan|Age65,1.2285843756046824e-5
+mturk,partisan|RaceHispanic,nonpartisan|RaceAsian,4.84001997508864e-6
+mturk,partisan|RaceHispanic,nonpartisan|RaceBlack,1.0704020147021747e-6
+mturk,partisan|RaceHispanic,nonpartisan|RaceHispanic,5.742717618778843e-6
+mturk,partisan|RaceHispanic,nonpartisan|JobAttorney,-1.300189023663276e-5
+mturk,partisan|RaceHispanic,nonpartisan|JobBusiness Executive,-1.535102787240474e-5
+mturk,partisan|RaceHispanic,nonpartisan|JobPolice Officer,-1.560358662697375e-5
+mturk,partisan|RaceHispanic,nonpartisan|JobSmall Business Owner,4.572051637784026e-7
+mturk,partisan|RaceHispanic,nonpartisan|PoliticalCity Council Member,-1.015682528806437e-5
+mturk,partisan|RaceHispanic,nonpartisan|PoliticalState Legislator,-1.841169135557591e-5
+mturk,partisan|RaceHispanic,nonpartisan|PoliticalMayor,-1.1306706546118073e-6
+mturk,partisan|RaceHispanic,nonpartisan|PoliticalRepresentative in Congress,-8.762719846331286e-6
+mturk,partisan|RaceHispanic,partisan|GenderMale,-5.397790888447655e-6
+mturk,partisan|RaceHispanic,partisan|Age45,-1.185244397836129e-5
+mturk,partisan|RaceHispanic,partisan|Age55,1.912336710057701e-5
+mturk,partisan|RaceHispanic,partisan|Age65,-7.808393385962113e-6
+mturk,partisan|RaceHispanic,partisan|RaceAsian,0.00017527877521052147
+mturk,partisan|RaceHispanic,partisan|RaceBlack,1.763744457071843e-4
+mturk,partisan|RaceHispanic,partisan|RaceHispanic,3.2311761216782976e-4
+mturk,partisan|RaceHispanic,partisan|JobAttorney,-5.237682091967261e-6
+mturk,partisan|RaceHispanic,partisan|JobBusiness Executive,1.0085721950767192e-5
+mturk,partisan|RaceHispanic,partisan|JobPolice Officer,-1.5681440827513554e-6
+mturk,partisan|RaceHispanic,partisan|JobSmall Business Owner,2.322019430588141e-5
+mturk,partisan|RaceHispanic,partisan|PoliticalCity Council Member,-4.473192632522469e-6
+mturk,partisan|RaceHispanic,partisan|PoliticalState Legislator,-4.844062759179983e-6
+mturk,partisan|RaceHispanic,partisan|PoliticalMayor,8.157163489504078e-6
+mturk,partisan|RaceHispanic,partisan|PoliticalRepresentative in Congress,1.5035805015745981e-5
+mturk,partisan|RaceHispanic,partisan|PartyDemocrat,5.027023622105804e-6
+mturk,partisan|RaceHispanic,partisan|PartyRepublican,-4.358939785769056e-6
+mturk,partisan|JobAttorney,nonpartisan|GenderMale,-5.99425737729607e-6
+mturk,partisan|JobAttorney,nonpartisan|Age45,-1.1930350485877895e-5
+mturk,partisan|JobAttorney,nonpartisan|Age55,-1.0252004686717329e-6
+mturk,partisan|JobAttorney,nonpartisan|Age65,-5.479551859423007e-6
+mturk,partisan|JobAttorney,nonpartisan|RaceAsian,1.7889539620048506e-5
+mturk,partisan|JobAttorney,nonpartisan|RaceBlack,-8.206705481906403e-6
+mturk,partisan|JobAttorney,nonpartisan|RaceHispanic,1.3678382121126454e-5
+mturk,partisan|JobAttorney,nonpartisan|JobAttorney,3.501017941583286e-5
+mturk,partisan|JobAttorney,nonpartisan|JobBusiness Executive,2.9248702399505846e-5
+mturk,partisan|JobAttorney,nonpartisan|JobPolice Officer,1.7217037634873717e-5
+mturk,partisan|JobAttorney,nonpartisan|JobSmall Business Owner,1.1990897683301698e-5
+mturk,partisan|JobAttorney,nonpartisan|PoliticalCity Council Member,-1.3100713106700971e-5
+mturk,partisan|JobAttorney,nonpartisan|PoliticalState Legislator,-9.714230323451269e-6
+mturk,partisan|JobAttorney,nonpartisan|PoliticalMayor,-2.5755022941060794e-5
+mturk,partisan|JobAttorney,nonpartisan|PoliticalRepresentative in Congress,-1.0644993914353682e-5
+mturk,partisan|JobAttorney,partisan|GenderMale,-2.4294846138289884e-6
+mturk,partisan|JobAttorney,partisan|Age45,-1.0129959886560833e-6
+mturk,partisan|JobAttorney,partisan|Age55,-9.261209844903423e-6
+mturk,partisan|JobAttorney,partisan|Age65,-3.25132802322398e-6
+mturk,partisan|JobAttorney,partisan|RaceAsian,-1.0683369434411859e-5
+mturk,partisan|JobAttorney,partisan|RaceBlack,-2.7693034519820352e-5
+mturk,partisan|JobAttorney,partisan|RaceHispanic,-5.237682091967251e-6
+mturk,partisan|JobAttorney,partisan|JobAttorney,3.961376323098778e-4
+mturk,partisan|JobAttorney,partisan|JobBusiness Executive,2.1415137064799444e-4
+mturk,partisan|JobAttorney,partisan|JobPolice Officer,2.0749252085122685e-4
+mturk,partisan|JobAttorney,partisan|JobSmall Business Owner,2.26624379215396e-4
+mturk,partisan|JobAttorney,partisan|PoliticalCity Council Member,-1.2490403079158055e-6
+mturk,partisan|JobAttorney,partisan|PoliticalState Legislator,4.584717696989826e-6
+mturk,partisan|JobAttorney,partisan|PoliticalMayor,-3.180796238149243e-6
+mturk,partisan|JobAttorney,partisan|PoliticalRepresentative in Congress,2.4653257310208045e-5
+mturk,partisan|JobAttorney,partisan|PartyDemocrat,-3.632630169212622e-6
+mturk,partisan|JobAttorney,partisan|PartyRepublican,9.715160509924778e-6
+mturk,partisan|JobBusiness Executive,nonpartisan|GenderMale,1.1406294851092322e-6
+mturk,partisan|JobBusiness Executive,nonpartisan|Age45,-9.105579528081797e-6
+mturk,partisan|JobBusiness Executive,nonpartisan|Age55,-2.7942259653828605e-6
+mturk,partisan|JobBusiness Executive,nonpartisan|Age65,-5.62133696604134e-6
+mturk,partisan|JobBusiness Executive,nonpartisan|RaceAsian,1.8840603063464244e-5
+mturk,partisan|JobBusiness Executive,nonpartisan|RaceBlack,2.5872566801894696e-6
+mturk,partisan|JobBusiness Executive,nonpartisan|RaceHispanic,1.4578358752343276e-5
+mturk,partisan|JobBusiness Executive,nonpartisan|JobAttorney,1.4819741843694862e-5
+mturk,partisan|JobBusiness Executive,nonpartisan|JobBusiness Executive,4.284746844104504e-5
+mturk,partisan|JobBusiness Executive,nonpartisan|JobPolice Officer,3.075682090405321e-5
+mturk,partisan|JobBusiness Executive,nonpartisan|JobSmall Business Owner,2.0472316590888447e-5
+mturk,partisan|JobBusiness Executive,nonpartisan|PoliticalCity Council Member,-1.5273727107388937e-5
+mturk,partisan|JobBusiness Executive,nonpartisan|PoliticalState Legislator,-1.6535372968850672e-5
+mturk,partisan|JobBusiness Executive,nonpartisan|PoliticalMayor,-1.985514963732219e-5
+mturk,partisan|JobBusiness Executive,nonpartisan|PoliticalRepresentative in Congress,-1.733541894383171e-5
+mturk,partisan|JobBusiness Executive,partisan|GenderMale,7.649994712813555e-6
+mturk,partisan|JobBusiness Executive,partisan|Age45,-5.643548110630499e-6
+mturk,partisan|JobBusiness Executive,partisan|Age55,-1.0919957252794558e-5
+mturk,partisan|JobBusiness Executive,partisan|Age65,-1.6535087054170408e-5
+mturk,partisan|JobBusiness Executive,partisan|RaceAsian,-6.042498841623249e-6
+mturk,partisan|JobBusiness Executive,partisan|RaceBlack,1.6470179724407005e-6
+mturk,partisan|JobBusiness Executive,partisan|RaceHispanic,1.0085721950767198e-5
+mturk,partisan|JobBusiness Executive,partisan|JobAttorney,2.1415137064799446e-4
+mturk,partisan|JobBusiness Executive,partisan|JobBusiness Executive,4.17851768064286e-4
+mturk,partisan|JobBusiness Executive,partisan|JobPolice Officer,2.0709040233930472e-4
+mturk,partisan|JobBusiness Executive,partisan|JobSmall Business Owner,2.1641870659004053e-4
+mturk,partisan|JobBusiness Executive,partisan|PoliticalCity Council Member,-8.724025159399103e-6
+mturk,partisan|JobBusiness Executive,partisan|PoliticalState Legislator,7.615959045774821e-6
+mturk,partisan|JobBusiness Executive,partisan|PoliticalMayor,3.512717648390354e-6
+mturk,partisan|JobBusiness Executive,partisan|PoliticalRepresentative in Congress,8.593350603768505e-6
+mturk,partisan|JobBusiness Executive,partisan|PartyDemocrat,7.673990709414904e-6
+mturk,partisan|JobBusiness Executive,partisan|PartyRepublican,7.287036292525006e-6
+mturk,partisan|JobPolice Officer,nonpartisan|GenderMale,8.028577890130964e-7
+mturk,partisan|JobPolice Officer,nonpartisan|Age45,-1.0962724162343526e-5
+mturk,partisan|JobPolice Officer,nonpartisan|Age55,-1.0313832088048342e-5
+mturk,partisan|JobPolice Officer,nonpartisan|Age65,-1.4037185633453231e-5
+mturk,partisan|JobPolice Officer,nonpartisan|RaceAsian,8.926850543234771e-6
+mturk,partisan|JobPolice Officer,nonpartisan|RaceBlack,4.069260210466762e-6
+mturk,partisan|JobPolice Officer,nonpartisan|RaceHispanic,7.280266559759265e-6
+mturk,partisan|JobPolice Officer,nonpartisan|JobAttorney,-8.867523973060857e-6
+mturk,partisan|JobPolice Officer,nonpartisan|JobBusiness Executive,7.794394450525491e-6
+mturk,partisan|JobPolice Officer,nonpartisan|JobPolice Officer,2.5566611169629203e-5
+mturk,partisan|JobPolice Officer,nonpartisan|JobSmall Business Owner,1.9716497863345783e-6
+mturk,partisan|JobPolice Officer,nonpartisan|PoliticalCity Council Member,-7.851880429242927e-6
+mturk,partisan|JobPolice Officer,nonpartisan|PoliticalState Legislator,-1.7267436126395647e-5
+mturk,partisan|JobPolice Officer,nonpartisan|PoliticalMayor,-9.363876332470369e-6
+mturk,partisan|JobPolice Officer,nonpartisan|PoliticalRepresentative in Congress,-2.4736827456585433e-5
+mturk,partisan|JobPolice Officer,partisan|GenderMale,5.629807795329017e-6
+mturk,partisan|JobPolice Officer,partisan|Age45,5.8922600130255855e-6
+mturk,partisan|JobPolice Officer,partisan|Age55,1.2925482567291603e-5
+mturk,partisan|JobPolice Officer,partisan|Age65,-2.5122633526215927e-6
+mturk,partisan|JobPolice Officer,partisan|RaceAsian,-6.104577214482929e-6
+mturk,partisan|JobPolice Officer,partisan|RaceBlack,-1.2109656546186043e-5
+mturk,partisan|JobPolice Officer,partisan|RaceHispanic,-1.5681440827513694e-6
+mturk,partisan|JobPolice Officer,partisan|JobAttorney,2.0749252085122701e-4
+mturk,partisan|JobPolice Officer,partisan|JobBusiness Executive,2.070904023393047e-4
+mturk,partisan|JobPolice Officer,partisan|JobPolice Officer,4.2234019094803353e-4
+mturk,partisan|JobPolice Officer,partisan|JobSmall Business Owner,2.210771251184226e-4
+mturk,partisan|JobPolice Officer,partisan|PoliticalCity Council Member,-5.8429053297019054e-6
+mturk,partisan|JobPolice Officer,partisan|PoliticalState Legislator,-1.6366301649906655e-5
+mturk,partisan|JobPolice Officer,partisan|PoliticalMayor,8.302116642489581e-6
+mturk,partisan|JobPolice Officer,partisan|PoliticalRepresentative in Congress,-8.292098851403826e-6
+mturk,partisan|JobPolice Officer,partisan|PartyDemocrat,2.771598480194548e-6
+mturk,partisan|JobPolice Officer,partisan|PartyRepublican,2.886240159359475e-6
+mturk,partisan|JobSmall Business Owner,nonpartisan|GenderMale,-3.6559229769838777e-7
+mturk,partisan|JobSmall Business Owner,nonpartisan|Age45,-9.365764968800175e-6
+mturk,partisan|JobSmall Business Owner,nonpartisan|Age55,-2.0833712363347054e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|Age65,-1.1455229619316236e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|RaceAsian,1.7293884949962358e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|RaceBlack,9.119754762906922e-8
+mturk,partisan|JobSmall Business Owner,nonpartisan|RaceHispanic,1.3736828760409607e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|JobAttorney,2.484060558589635e-6
+mturk,partisan|JobSmall Business Owner,nonpartisan|JobBusiness Executive,2.041106287338443e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|JobPolice Officer,1.3334771036203203e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|JobSmall Business Owner,1.5372817546899897e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|PoliticalCity Council Member,-1.0358885339219769e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|PoliticalState Legislator,-1.0523501095481924e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|PoliticalMayor,-2.6336604950357698e-5
+mturk,partisan|JobSmall Business Owner,nonpartisan|PoliticalRepresentative in Congress,-2.9764274260327853e-5
+mturk,partisan|JobSmall Business Owner,partisan|GenderMale,-2.85413473885844e-6
+mturk,partisan|JobSmall Business Owner,partisan|Age45,6.565914540106416e-6
+mturk,partisan|JobSmall Business Owner,partisan|Age55,2.0191815392237417e-5
+mturk,partisan|JobSmall Business Owner,partisan|Age65,1.1412823274636845e-5
+mturk,partisan|JobSmall Business Owner,partisan|RaceAsian,5.447399805948111e-6
+mturk,partisan|JobSmall Business Owner,partisan|RaceBlack,-3.021158319099002e-6
+mturk,partisan|JobSmall Business Owner,partisan|RaceHispanic,2.32201943058814e-5
+mturk,partisan|JobSmall Business Owner,partisan|JobAttorney,2.2662437921539601e-4
+mturk,partisan|JobSmall Business Owner,partisan|JobBusiness Executive,2.1641870659004048e-4
+mturk,partisan|JobSmall Business Owner,partisan|JobPolice Officer,2.2107712511842256e-4
+mturk,partisan|JobSmall Business Owner,partisan|JobSmall Business Owner,4.293157249604866e-4
+mturk,partisan|JobSmall Business Owner,partisan|PoliticalCity Council Member,-3.6898727851147385e-6
+mturk,partisan|JobSmall Business Owner,partisan|PoliticalState Legislator,-1.9896227319418897e-5
+mturk,partisan|JobSmall Business Owner,partisan|PoliticalMayor,-1.1225020535303657e-5
+mturk,partisan|JobSmall Business Owner,partisan|PoliticalRepresentative in Congress,-6.716625833089122e-6
+mturk,partisan|JobSmall Business Owner,partisan|PartyDemocrat,-8.14229945880192e-6
+mturk,partisan|JobSmall Business Owner,partisan|PartyRepublican,1.2573185520857023e-5
+mturk,partisan|PoliticalCity Council Member,nonpartisan|GenderMale,1.0434520139521327e-5
+mturk,partisan|PoliticalCity Council Member,nonpartisan|Age45,5.614727627733816e-6
+mturk,partisan|PoliticalCity Council Member,nonpartisan|Age55,9.092177005577649e-6
+mturk,partisan|PoliticalCity Council Member,nonpartisan|Age65,-7.70255780483771e-6
+mturk,partisan|PoliticalCity Council Member,nonpartisan|RaceAsian,-7.1356249971155335e-6
+mturk,partisan|PoliticalCity Council Member,nonpartisan|RaceBlack,-1.8368143972805853e-6
+mturk,partisan|PoliticalCity Council Member,nonpartisan|RaceHispanic,-4.881819655954736e-6
+mturk,partisan|PoliticalCity Council Member,nonpartisan|JobAttorney,1.465898881996104e-6
+mturk,partisan|PoliticalCity Council Member,nonpartisan|JobBusiness Executive,-3.25544087584216e-5
+mturk,partisan|PoliticalCity Council Member,nonpartisan|JobPolice Officer,-1.7395019535321696e-5
+mturk,partisan|PoliticalCity Council Member,nonpartisan|JobSmall Business Owner,-1.0780717833894522e-5
+mturk,partisan|PoliticalCity Council Member,nonpartisan|PoliticalCity Council Member,3.0904795768732985e-6
+mturk,partisan|PoliticalCity Council Member,nonpartisan|PoliticalState Legislator,1.0027270425838216e-5
+mturk,partisan|PoliticalCity Council Member,nonpartisan|PoliticalMayor,2.645507690971509e-5
+mturk,partisan|PoliticalCity Council Member,nonpartisan|PoliticalRepresentative in Congress,1.0178326012106224e-6
+mturk,partisan|PoliticalCity Council Member,partisan|GenderMale,3.143874156222116e-6
+mturk,partisan|PoliticalCity Council Member,partisan|Age45,-6.399375782567409e-6
+mturk,partisan|PoliticalCity Council Member,partisan|Age55,-8.129261755080118e-6
+mturk,partisan|PoliticalCity Council Member,partisan|Age65,-4.1826830138196356e-6
+mturk,partisan|PoliticalCity Council Member,partisan|RaceAsian,-3.019759176590037e-6
+mturk,partisan|PoliticalCity Council Member,partisan|RaceBlack,-1.1689264859473663e-6
+mturk,partisan|PoliticalCity Council Member,partisan|RaceHispanic,-4.473192632522456e-6
+mturk,partisan|PoliticalCity Council Member,partisan|JobAttorney,-1.2490403079157907e-6
+mturk,partisan|PoliticalCity Council Member,partisan|JobBusiness Executive,-8.724025159399083e-6
+mturk,partisan|PoliticalCity Council Member,partisan|JobPolice Officer,-5.842905329701892e-6
+mturk,partisan|PoliticalCity Council Member,partisan|JobSmall Business Owner,-3.689872785114721e-6
+mturk,partisan|PoliticalCity Council Member,partisan|PoliticalCity Council Member,4.143910681276629e-4
+mturk,partisan|PoliticalCity Council Member,partisan|PoliticalState Legislator,1.867767463989321e-4
+mturk,partisan|PoliticalCity Council Member,partisan|PoliticalMayor,1.877960009976148e-4
+mturk,partisan|PoliticalCity Council Member,partisan|PoliticalRepresentative in Congress,1.9872650794585208e-4
+mturk,partisan|PoliticalCity Council Member,partisan|PartyDemocrat,1.3278772244663234e-6
+mturk,partisan|PoliticalCity Council Member,partisan|PartyRepublican,1.4963152365847318e-6
+mturk,partisan|PoliticalState Legislator,nonpartisan|GenderMale,1.1246351483681999e-5
+mturk,partisan|PoliticalState Legislator,nonpartisan|Age45,8.944249118564352e-6
+mturk,partisan|PoliticalState Legislator,nonpartisan|Age55,1.618611624100913e-5
+mturk,partisan|PoliticalState Legislator,nonpartisan|Age65,5.879519688332021e-6
+mturk,partisan|PoliticalState Legislator,nonpartisan|RaceAsian,1.02594270520384e-5
+mturk,partisan|PoliticalState Legislator,nonpartisan|RaceBlack,7.901760904437852e-6
+mturk,partisan|PoliticalState Legislator,nonpartisan|RaceHispanic,8.578250106357601e-6
+mturk,partisan|PoliticalState Legislator,nonpartisan|JobAttorney,-1.7210119201196497e-5
+mturk,partisan|PoliticalState Legislator,nonpartisan|JobBusiness Executive,-2.5866533100459697e-5
+mturk,partisan|PoliticalState Legislator,nonpartisan|JobPolice Officer,-2.219508698689587e-5
+mturk,partisan|PoliticalState Legislator,nonpartisan|JobSmall Business Owner,-1.614411053733342e-5
+mturk,partisan|PoliticalState Legislator,nonpartisan|PoliticalCity Council Member,-6.872485782120445e-6
+mturk,partisan|PoliticalState Legislator,nonpartisan|PoliticalState Legislator,1.4305229572417245e-5
+mturk,partisan|PoliticalState Legislator,nonpartisan|PoliticalMayor,1.46628891705701e-5
+mturk,partisan|PoliticalState Legislator,nonpartisan|PoliticalRepresentative in Congress,1.526741792771026e-5
+mturk,partisan|PoliticalState Legislator,partisan|GenderMale,1.9058082924506582e-6
+mturk,partisan|PoliticalState Legislator,partisan|Age45,-1.138374990758937e-5
+mturk,partisan|PoliticalState Legislator,partisan|Age55,-1.6681761805433763e-5
+mturk,partisan|PoliticalState Legislator,partisan|Age65,-1.8290194117091378e-5
+mturk,partisan|PoliticalState Legislator,partisan|RaceAsian,-1.3079467063957891e-5
+mturk,partisan|PoliticalState Legislator,partisan|RaceBlack,-7.587452945578263e-6
+mturk,partisan|PoliticalState Legislator,partisan|RaceHispanic,-4.844062759179957e-6
+mturk,partisan|PoliticalState Legislator,partisan|JobAttorney,4.584717696989846e-6
+mturk,partisan|PoliticalState Legislator,partisan|JobBusiness Executive,7.615959045774842e-6
+mturk,partisan|PoliticalState Legislator,partisan|JobPolice Officer,-1.636630164990663e-5
+mturk,partisan|PoliticalState Legislator,partisan|JobSmall Business Owner,-1.989622731941887e-5
+mturk,partisan|PoliticalState Legislator,partisan|PoliticalCity Council Member,1.8677674639893212e-4
+mturk,partisan|PoliticalState Legislator,partisan|PoliticalState Legislator,3.795465206787264e-4
+mturk,partisan|PoliticalState Legislator,partisan|PoliticalMayor,1.7149351832354784e-4
+mturk,partisan|PoliticalState Legislator,partisan|PoliticalRepresentative in Congress,1.8707347016712306e-4
+mturk,partisan|PoliticalState Legislator,partisan|PartyDemocrat,8.0194610994811025e-06
+mturk,partisan|PoliticalState Legislator,partisan|PartyRepublican,1.4793879867528517e-5
+mturk,partisan|PoliticalMayor,nonpartisan|GenderMale,-5.610773804378824e-6
+mturk,partisan|PoliticalMayor,nonpartisan|Age45,1.1894574772655191e-5
+mturk,partisan|PoliticalMayor,nonpartisan|Age55,1.491587576212073e-6
+mturk,partisan|PoliticalMayor,nonpartisan|Age65,-4.167360675404897e-6
+mturk,partisan|PoliticalMayor,nonpartisan|RaceAsian,-1.273216508574669e-5
+mturk,partisan|PoliticalMayor,nonpartisan|RaceBlack,-1.3093343657271632e-5
+mturk,partisan|PoliticalMayor,nonpartisan|RaceHispanic,-1.030893069650541e-6
+mturk,partisan|PoliticalMayor,nonpartisan|JobAttorney,-1.2269950829160657e-6
+mturk,partisan|PoliticalMayor,nonpartisan|JobBusiness Executive,-1.8961327743760242e-5
+mturk,partisan|PoliticalMayor,nonpartisan|JobPolice Officer,-6.31804487327276e-6
+mturk,partisan|PoliticalMayor,nonpartisan|JobSmall Business Owner,-1.1218507590786553e-5
+mturk,partisan|PoliticalMayor,nonpartisan|PoliticalCity Council Member,6.3269339319508494e-06
+mturk,partisan|PoliticalMayor,nonpartisan|PoliticalState Legislator,6.695149802563371e-6
+mturk,partisan|PoliticalMayor,nonpartisan|PoliticalMayor,1.5274108184935338e-5
+mturk,partisan|PoliticalMayor,nonpartisan|PoliticalRepresentative in Congress,1.2100351153035815e-5
+mturk,partisan|PoliticalMayor,partisan|GenderMale,-5.824927724149884e-6
+mturk,partisan|PoliticalMayor,partisan|Age45,-1.273891668681324e-5
+mturk,partisan|PoliticalMayor,partisan|Age55,-1.7298902629469147e-5
+mturk,partisan|PoliticalMayor,partisan|Age65,-4.9558902415940775e-6
+mturk,partisan|PoliticalMayor,partisan|RaceAsian,4.1032593274996854e-7
+mturk,partisan|PoliticalMayor,partisan|RaceBlack,1.414187666965665e-5
+mturk,partisan|PoliticalMayor,partisan|RaceHispanic,8.157163489504099e-6
+mturk,partisan|PoliticalMayor,partisan|JobAttorney,-3.1807962381492216e-6
+mturk,partisan|PoliticalMayor,partisan|JobBusiness Executive,3.5127176483903745e-6
+mturk,partisan|PoliticalMayor,partisan|JobPolice Officer,8.302116642489597e-6
+mturk,partisan|PoliticalMayor,partisan|JobSmall Business Owner,-1.1225020535303635e-5
+mturk,partisan|PoliticalMayor,partisan|PoliticalCity Council Member,1.8779600099761478e-4
+mturk,partisan|PoliticalMayor,partisan|PoliticalState Legislator,1.7149351832354776e-4
+mturk,partisan|PoliticalMayor,partisan|PoliticalMayor,3.6526608178661534e-4
+mturk,partisan|PoliticalMayor,partisan|PoliticalRepresentative in Congress,1.8423777675897885e-4
+mturk,partisan|PoliticalMayor,partisan|PartyDemocrat,1.4451015819045563e-5
+mturk,partisan|PoliticalMayor,partisan|PartyRepublican,2.146309832009076e-5
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|GenderMale,-1.6057000863218533e-6
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|Age45,1.2906568627688064e-5
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|Age55,6.334578149971374e-7
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|Age65,-3.41565966792858e-6
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|RaceAsian,-1.0011803593655958e-5
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|RaceBlack,-1.4584127210309401e-5
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|RaceHispanic,-1.0565968328963462e-5
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|JobAttorney,-6.36064614534058e-6
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|JobBusiness Executive,-2.4277186178541898e-5
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|JobPolice Officer,-1.891606472958307e-5
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|JobSmall Business Owner,-1.442055422034239e-5
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalCity Council Member,-1.565258860494671e-6
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalState Legislator,9.17801265742621e-6
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalMayor,1.0012054968257124e-5
+mturk,partisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalRepresentative in Congress,1.5848396731710636e-5
+mturk,partisan|PoliticalRepresentative in Congress,partisan|GenderMale,1.3145157488161647e-5
+mturk,partisan|PoliticalRepresentative in Congress,partisan|Age45,-2.948804379698882e-5
+mturk,partisan|PoliticalRepresentative in Congress,partisan|Age55,-1.843427825880815e-5
+mturk,partisan|PoliticalRepresentative in Congress,partisan|Age65,-2.0231886608001693e-5
+mturk,partisan|PoliticalRepresentative in Congress,partisan|RaceAsian,-1.502956471500415e-7
+mturk,partisan|PoliticalRepresentative in Congress,partisan|RaceBlack,7.452369807110559e-6
+mturk,partisan|PoliticalRepresentative in Congress,partisan|RaceHispanic,1.5035805015745976e-5
+mturk,partisan|PoliticalRepresentative in Congress,partisan|JobAttorney,2.465325731020805e-5
+mturk,partisan|PoliticalRepresentative in Congress,partisan|JobBusiness Executive,8.593350603768505e-6
+mturk,partisan|PoliticalRepresentative in Congress,partisan|JobPolice Officer,-8.292098851403833e-6
+mturk,partisan|PoliticalRepresentative in Congress,partisan|JobSmall Business Owner,-6.716625833089118e-6
+mturk,partisan|PoliticalRepresentative in Congress,partisan|PoliticalCity Council Member,1.9872650794585203e-4
+mturk,partisan|PoliticalRepresentative in Congress,partisan|PoliticalState Legislator,1.8707347016712296e-4
+mturk,partisan|PoliticalRepresentative in Congress,partisan|PoliticalMayor,1.8423777675897885e-4
+mturk,partisan|PoliticalRepresentative in Congress,partisan|PoliticalRepresentative in Congress,4.004435172437796e-4
+mturk,partisan|PoliticalRepresentative in Congress,partisan|PartyDemocrat,-3.668562046487843e-6
+mturk,partisan|PoliticalRepresentative in Congress,partisan|PartyRepublican,2.1305542652438423e-5
+mturk,partisan|PartyDemocrat,nonpartisan|GenderMale,-2.317129108922708e-7
+mturk,partisan|PartyDemocrat,nonpartisan|Age45,2.4104844026257295e-6
+mturk,partisan|PartyDemocrat,nonpartisan|Age55,-4.502902898839113e-6
+mturk,partisan|PartyDemocrat,nonpartisan|Age65,-1.5848139753493287e-6
+mturk,partisan|PartyDemocrat,nonpartisan|RaceAsian,-6.957390557140022e-6
+mturk,partisan|PartyDemocrat,nonpartisan|RaceBlack,1.3629056248153546e-5
+mturk,partisan|PartyDemocrat,nonpartisan|RaceHispanic,1.7956561113984133e-6
+mturk,partisan|PartyDemocrat,nonpartisan|JobAttorney,1.2241110158591786e-5
+mturk,partisan|PartyDemocrat,nonpartisan|JobBusiness Executive,-1.4313897917892715e-5
+mturk,partisan|PartyDemocrat,nonpartisan|JobPolice Officer,7.223109941881631e-7
+mturk,partisan|PartyDemocrat,nonpartisan|JobSmall Business Owner,4.485390697453132e-6
+mturk,partisan|PartyDemocrat,nonpartisan|PoliticalCity Council Member,2.379075242470349e-6
+mturk,partisan|PartyDemocrat,nonpartisan|PoliticalState Legislator,8.8801377201634e-6
+mturk,partisan|PartyDemocrat,nonpartisan|PoliticalMayor,1.4345702318232645e-6
+mturk,partisan|PartyDemocrat,nonpartisan|PoliticalRepresentative in Congress,9.980070702659818e-6
+mturk,partisan|PartyDemocrat,partisan|GenderMale,2.7458680281571105e-6
+mturk,partisan|PartyDemocrat,partisan|Age45,4.038473402402616e-6
+mturk,partisan|PartyDemocrat,partisan|Age55,3.0039597817539123e-6
+mturk,partisan|PartyDemocrat,partisan|Age65,-6.748778388272652e-6
+mturk,partisan|PartyDemocrat,partisan|RaceAsian,-1.5846621438630565e-6
+mturk,partisan|PartyDemocrat,partisan|RaceBlack,3.818208549110918e-6
+mturk,partisan|PartyDemocrat,partisan|RaceHispanic,5.027023622105808e-6
+mturk,partisan|PartyDemocrat,partisan|JobAttorney,-3.6326301692126237e-6
+mturk,partisan|PartyDemocrat,partisan|JobBusiness Executive,7.67399070941489e-6
+mturk,partisan|PartyDemocrat,partisan|JobPolice Officer,2.7715984801945375e-6
+mturk,partisan|PartyDemocrat,partisan|JobSmall Business Owner,-8.142299458801922e-6
+mturk,partisan|PartyDemocrat,partisan|PoliticalCity Council Member,1.3278772244663221e-6
+mturk,partisan|PartyDemocrat,partisan|PoliticalState Legislator,8.01946109948109e-6
+mturk,partisan|PartyDemocrat,partisan|PoliticalMayor,1.4451015819045554e-5
+mturk,partisan|PartyDemocrat,partisan|PoliticalRepresentative in Congress,-3.6685620464878318e-6
+mturk,partisan|PartyDemocrat,partisan|PartyDemocrat,2.7016479798679056e-4
+mturk,partisan|PartyDemocrat,partisan|PartyRepublican,1.1654443231281155e-4
+mturk,partisan|PartyRepublican,nonpartisan|GenderMale,6.815897458434259e-6
+mturk,partisan|PartyRepublican,nonpartisan|Age45,8.090342009347902e-6
+mturk,partisan|PartyRepublican,nonpartisan|Age55,3.5794092882743783e-6
+mturk,partisan|PartyRepublican,nonpartisan|Age65,6.089958266284753e-7
+mturk,partisan|PartyRepublican,nonpartisan|RaceAsian,-1.4427055838731694e-5
+mturk,partisan|PartyRepublican,nonpartisan|RaceBlack,-1.1208059031995404e-5
+mturk,partisan|PartyRepublican,nonpartisan|RaceHispanic,-1.3740185989660561e-5
+mturk,partisan|PartyRepublican,nonpartisan|JobAttorney,2.3403309422430087e-5
+mturk,partisan|PartyRepublican,nonpartisan|JobBusiness Executive,1.8337659463495043e-5
+mturk,partisan|PartyRepublican,nonpartisan|JobPolice Officer,2.3438576382497884e-5
+mturk,partisan|PartyRepublican,nonpartisan|JobSmall Business Owner,2.2177837539086714e-5
+mturk,partisan|PartyRepublican,nonpartisan|PoliticalCity Council Member,6.937119496471922e-7
+mturk,partisan|PartyRepublican,nonpartisan|PoliticalState Legislator,3.028030961541459e-7
+mturk,partisan|PartyRepublican,nonpartisan|PoliticalMayor,-1.1540859036497194e-5
+mturk,partisan|PartyRepublican,nonpartisan|PoliticalRepresentative in Congress,-8.672659399074137e-7
+mturk,partisan|PartyRepublican,partisan|GenderMale,4.322854398729975e-6
+mturk,partisan|PartyRepublican,partisan|Age45,-1.0207673212341753e-5
+mturk,partisan|PartyRepublican,partisan|Age55,1.9758982350689604e-6
+mturk,partisan|PartyRepublican,partisan|Age65,-1.4962521895064793e-5
+mturk,partisan|PartyRepublican,partisan|RaceAsian,-1.0543000372756925e-6
+mturk,partisan|PartyRepublican,partisan|RaceBlack,-9.250588660543789e-7
+mturk,partisan|PartyRepublican,partisan|RaceHispanic,-4.3589397857690455e-6
+mturk,partisan|PartyRepublican,partisan|JobAttorney,9.715160509924785e-6
+mturk,partisan|PartyRepublican,partisan|JobBusiness Executive,7.287036292525011e-6
+mturk,partisan|PartyRepublican,partisan|JobPolice Officer,2.8862401593594817e-6
+mturk,partisan|PartyRepublican,partisan|JobSmall Business Owner,1.257318552085704e-5
+mturk,partisan|PartyRepublican,partisan|PoliticalCity Council Member,1.4963152365847487e-6
+mturk,partisan|PartyRepublican,partisan|PoliticalState Legislator,1.4793879867528524e-5
+mturk,partisan|PartyRepublican,partisan|PoliticalMayor,2.146309832009077e-5
+mturk,partisan|PartyRepublican,partisan|PoliticalRepresentative in Congress,2.130554265243845e-5
+mturk,partisan|PartyRepublican,partisan|PartyDemocrat,1.1654443231281153e-4
+mturk,partisan|PartyRepublican,partisan|PartyRepublican,2.6365237884407863e-4
+yougov,nonpartisan|GenderMale,nonpartisan|GenderMale,1.820539570074004e-4
+yougov,nonpartisan|GenderMale,nonpartisan|Age45,-7.834259064109792e-7
+yougov,nonpartisan|GenderMale,nonpartisan|Age55,-1.6321977847695093e-6
+yougov,nonpartisan|GenderMale,nonpartisan|Age65,-5.14493837311858e-6
+yougov,nonpartisan|GenderMale,nonpartisan|RaceAsian,-1.1724868850659269e-5
+yougov,nonpartisan|GenderMale,nonpartisan|RaceBlack,-2.4782526381706893e-5
+yougov,nonpartisan|GenderMale,nonpartisan|RaceHispanic,-8.2976250944712e-7
+yougov,nonpartisan|GenderMale,nonpartisan|JobAttorney,-3.160688094064774e-6
+yougov,nonpartisan|GenderMale,nonpartisan|JobBusiness Executive,1.158850429416898e-5
+yougov,nonpartisan|GenderMale,nonpartisan|JobPolice Officer,2.454120889308666e-6
+yougov,nonpartisan|GenderMale,nonpartisan|JobSmall Business Owner,1.1658981961113587e-5
+yougov,nonpartisan|GenderMale,nonpartisan|PoliticalCity Council Member,-1.2271227066687743e-5
+yougov,nonpartisan|GenderMale,nonpartisan|PoliticalState Legislator,1.5485621927082199e-6
+yougov,nonpartisan|GenderMale,nonpartisan|PoliticalMayor,-3.887166766358894e-6
+yougov,nonpartisan|GenderMale,nonpartisan|PoliticalRepresentative in Congress,-6.624432078527368e-6
+yougov,nonpartisan|GenderMale,partisan|GenderMale,-1.700468102088578e-6
+yougov,nonpartisan|GenderMale,partisan|Age45,2.5586770663087153e-6
+yougov,nonpartisan|GenderMale,partisan|Age55,-2.8492418574381764e-6
+yougov,nonpartisan|GenderMale,partisan|Age65,-8.705875571878166e-6
+yougov,nonpartisan|GenderMale,partisan|RaceAsian,-5.632258092144204e-6
+yougov,nonpartisan|GenderMale,partisan|RaceBlack,-1.3457328205643168e-5
+yougov,nonpartisan|GenderMale,partisan|RaceHispanic,-1.3216862706622672e-5
+yougov,nonpartisan|GenderMale,partisan|JobAttorney,-6.600380127498108e-6
+yougov,nonpartisan|GenderMale,partisan|JobBusiness Executive,-3.174447790745263e-7
+yougov,nonpartisan|GenderMale,partisan|JobPolice Officer,3.622010957570463e-6
+yougov,nonpartisan|GenderMale,partisan|JobSmall Business Owner,3.6666621675834757e-6
+yougov,nonpartisan|GenderMale,partisan|PoliticalCity Council Member,-3.910498051786064e-6
+yougov,nonpartisan|GenderMale,partisan|PoliticalState Legislator,-5.032800342458474e-6
+yougov,nonpartisan|GenderMale,partisan|PoliticalMayor,-4.618560990381912e-6
+yougov,nonpartisan|GenderMale,partisan|PoliticalRepresentative in Congress,-9.513607889220821e-6
+yougov,nonpartisan|GenderMale,partisan|PartyDemocrat,-5.774109662657287e-6
+yougov,nonpartisan|GenderMale,partisan|PartyRepublican,7.993644444631522e-6
+yougov,nonpartisan|Age45,nonpartisan|GenderMale,-7.834259064109793e-7
+yougov,nonpartisan|Age45,nonpartisan|Age45,3.3447560244898294e-4
+yougov,nonpartisan|Age45,nonpartisan|Age55,1.857736163373583e-4
+yougov,nonpartisan|Age45,nonpartisan|Age65,1.6849525878709522e-4
+yougov,nonpartisan|Age45,nonpartisan|RaceAsian,-7.201095139043741e-6
+yougov,nonpartisan|Age45,nonpartisan|RaceBlack,-1.458249782191925e-5
+yougov,nonpartisan|Age45,nonpartisan|RaceHispanic,-6.109207954203924e-6
+yougov,nonpartisan|Age45,nonpartisan|JobAttorney,-8.434186164499141e-6
+yougov,nonpartisan|Age45,nonpartisan|JobBusiness Executive,1.7654214226941244e-5
+yougov,nonpartisan|Age45,nonpartisan|JobPolice Officer,2.886909910417976e-5
+yougov,nonpartisan|Age45,nonpartisan|JobSmall Business Owner,2.8645744731445672e-5
+yougov,nonpartisan|Age45,nonpartisan|PoliticalCity Council Member,1.0892447592247415e-5
+yougov,nonpartisan|Age45,nonpartisan|PoliticalState Legislator,2.2600537066302987e-5
+yougov,nonpartisan|Age45,nonpartisan|PoliticalMayor,2.2440208686764167e-6
+yougov,nonpartisan|Age45,nonpartisan|PoliticalRepresentative in Congress,4.41699979145915e-6
+yougov,nonpartisan|Age45,partisan|GenderMale,5.361340772435979e-6
+yougov,nonpartisan|Age45,partisan|Age45,-1.4370212952769762e-5
+yougov,nonpartisan|Age45,partisan|Age55,-6.738496271647845e-7
+yougov,nonpartisan|Age45,partisan|Age65,-6.012025981629641e-6
+yougov,nonpartisan|Age45,partisan|RaceAsian,4.332919727350865e-6
+yougov,nonpartisan|Age45,partisan|RaceBlack,-4.188282928978841e-6
+yougov,nonpartisan|Age45,partisan|RaceHispanic,7.594435277223511e-6
+yougov,nonpartisan|Age45,partisan|JobAttorney,1.3713559861686243e-5
+yougov,nonpartisan|Age45,partisan|JobBusiness Executive,-1.8593758959307779e-6
+yougov,nonpartisan|Age45,partisan|JobPolice Officer,8.749537307955292e-6
+yougov,nonpartisan|Age45,partisan|JobSmall Business Owner,1.582976262127279e-5
+yougov,nonpartisan|Age45,partisan|PoliticalCity Council Member,7.743056001117885e-6
+yougov,nonpartisan|Age45,partisan|PoliticalState Legislator,9.875943753747937e-6
+yougov,nonpartisan|Age45,partisan|PoliticalMayor,-1.4595861842815186e-5
+yougov,nonpartisan|Age45,partisan|PoliticalRepresentative in Congress,-1.81127304870136e-5
+yougov,nonpartisan|Age45,partisan|PartyDemocrat,-6.709013045093981e-6
+yougov,nonpartisan|Age45,partisan|PartyRepublican,6.410500695103619e-7
+yougov,nonpartisan|Age55,nonpartisan|GenderMale,-1.6321977847695108e-6
+yougov,nonpartisan|Age55,nonpartisan|Age45,1.8577361633735843e-4
+yougov,nonpartisan|Age55,nonpartisan|Age55,3.638202370466108e-4
+yougov,nonpartisan|Age55,nonpartisan|Age65,1.8051722061590713e-4
+yougov,nonpartisan|Age55,nonpartisan|RaceAsian,-5.91765765676109e-6
+yougov,nonpartisan|Age55,nonpartisan|RaceBlack,-1.3076405590428247e-5
+yougov,nonpartisan|Age55,nonpartisan|RaceHispanic,-9.944240684957136e-7
+yougov,nonpartisan|Age55,nonpartisan|JobAttorney,1.2937450757690578e-5
+yougov,nonpartisan|Age55,nonpartisan|JobBusiness Executive,4.886591810209827e-5
+yougov,nonpartisan|Age55,nonpartisan|JobPolice Officer,4.732531841513326e-5
+yougov,nonpartisan|Age55,nonpartisan|JobSmall Business Owner,5.641954884652618e-5
+yougov,nonpartisan|Age55,nonpartisan|PoliticalCity Council Member,9.216067007503092e-6
+yougov,nonpartisan|Age55,nonpartisan|PoliticalState Legislator,9.037713472049094e-7
+yougov,nonpartisan|Age55,nonpartisan|PoliticalMayor,1.1132589859318985e-5
+yougov,nonpartisan|Age55,nonpartisan|PoliticalRepresentative in Congress,1.895878325247103e-5
+yougov,nonpartisan|Age55,partisan|GenderMale,3.8435952189497545e-6
+yougov,nonpartisan|Age55,partisan|Age45,-4.304426955345632e-6
+yougov,nonpartisan|Age55,partisan|Age55,7.416336351252795e-6
+yougov,nonpartisan|Age55,partisan|Age65,-7.892015514834121e-6
+yougov,nonpartisan|Age55,partisan|RaceAsian,1.2615051721841969e-5
+yougov,nonpartisan|Age55,partisan|RaceBlack,-1.0397606271815774e-6
+yougov,nonpartisan|Age55,partisan|RaceHispanic,8.277045961892275e-6
+yougov,nonpartisan|Age55,partisan|JobAttorney,7.046968198065802e-6
+yougov,nonpartisan|Age55,partisan|JobBusiness Executive,-4.639881908405125e-6
+yougov,nonpartisan|Age55,partisan|JobPolice Officer,5.125163746044583e-6
+yougov,nonpartisan|Age55,partisan|JobSmall Business Owner,3.6876393779898898e-6
+yougov,nonpartisan|Age55,partisan|PoliticalCity Council Member,2.138662958658401e-5
+yougov,nonpartisan|Age55,partisan|PoliticalState Legislator,1.6682140213299003e-5
+yougov,nonpartisan|Age55,partisan|PoliticalMayor,1.0822067770723204e-5
+yougov,nonpartisan|Age55,partisan|PoliticalRepresentative in Congress,1.5411398817615206e-5
+yougov,nonpartisan|Age55,partisan|PartyDemocrat,-2.273982831762414e-6
+yougov,nonpartisan|Age55,partisan|PartyRepublican,-8.531421947219694e-6
+yougov,nonpartisan|Age65,nonpartisan|GenderMale,-5.14493837311858e-6
+yougov,nonpartisan|Age65,nonpartisan|Age45,1.6849525878709517e-4
+yougov,nonpartisan|Age65,nonpartisan|Age55,1.8051722061590715e-4
+yougov,nonpartisan|Age65,nonpartisan|Age65,3.187952445925011e-4
+yougov,nonpartisan|Age65,nonpartisan|RaceAsian,4.479305798025111e-6
+yougov,nonpartisan|Age65,nonpartisan|RaceBlack,-1.5119366840717718e-6
+yougov,nonpartisan|Age65,nonpartisan|RaceHispanic,-5.147305953855081e-7
+yougov,nonpartisan|Age65,nonpartisan|JobAttorney,8.279011749273693e-7
+yougov,nonpartisan|Age65,nonpartisan|JobBusiness Executive,2.7352601223457482e-5
+yougov,nonpartisan|Age65,nonpartisan|JobPolice Officer,1.1928647119315592e-5
+yougov,nonpartisan|Age65,nonpartisan|JobSmall Business Owner,1.0713757498395678e-5
+yougov,nonpartisan|Age65,nonpartisan|PoliticalCity Council Member,2.0817926482137138e-5
+yougov,nonpartisan|Age65,nonpartisan|PoliticalState Legislator,6.435852850640394e-6
+yougov,nonpartisan|Age65,nonpartisan|PoliticalMayor,1.8505718676982796e-5
+yougov,nonpartisan|Age65,nonpartisan|PoliticalRepresentative in Congress,2.2050159136412758e-5
+yougov,nonpartisan|Age65,partisan|GenderMale,9.608786135963454e-6
+yougov,nonpartisan|Age65,partisan|Age45,-1.8334802015434358e-5
+yougov,nonpartisan|Age65,partisan|Age55,-5.487295707394956e-6
+yougov,nonpartisan|Age65,partisan|Age65,-8.808768074187295e-6
+yougov,nonpartisan|Age65,partisan|RaceAsian,4.698149533047299e-6
+yougov,nonpartisan|Age65,partisan|RaceBlack,3.3739346176918923e-7
+yougov,nonpartisan|Age65,partisan|RaceHispanic,1.092408583054888e-6
+yougov,nonpartisan|Age65,partisan|JobAttorney,5.907396236137841e-6
+yougov,nonpartisan|Age65,partisan|JobBusiness Executive,-7.902425779466143e-6
+yougov,nonpartisan|Age65,partisan|JobPolice Officer,6.0285950034096784e-6
+yougov,nonpartisan|Age65,partisan|JobSmall Business Owner,1.1880664799086183e-5
+yougov,nonpartisan|Age65,partisan|PoliticalCity Council Member,3.7672346467113173e-6
+yougov,nonpartisan|Age65,partisan|PoliticalState Legislator,2.3590633090805014e-6
+yougov,nonpartisan|Age65,partisan|PoliticalMayor,-3.259837730461519e-6
+yougov,nonpartisan|Age65,partisan|PoliticalRepresentative in Congress,-8.668060911604313e-6
+yougov,nonpartisan|Age65,partisan|PartyDemocrat,-8.178632175825934e-6
+yougov,nonpartisan|Age65,partisan|PartyRepublican,-9.51901859856907e-7
+yougov,nonpartisan|RaceAsian,nonpartisan|GenderMale,-1.172486885065926e-5
+yougov,nonpartisan|RaceAsian,nonpartisan|Age45,-7.201095139043744e-6
+yougov,nonpartisan|RaceAsian,nonpartisan|Age55,-5.917657656761083e-6
+yougov,nonpartisan|RaceAsian,nonpartisan|Age65,4.479305798025111e-6
+yougov,nonpartisan|RaceAsian,nonpartisan|RaceAsian,3.394856489331862e-4
+yougov,nonpartisan|RaceAsian,nonpartisan|RaceBlack,1.7692808313170968e-4
+yougov,nonpartisan|RaceAsian,nonpartisan|RaceHispanic,1.635537224651038e-4
+yougov,nonpartisan|RaceAsian,nonpartisan|JobAttorney,-1.8260604548922832e-5
+yougov,nonpartisan|RaceAsian,nonpartisan|JobBusiness Executive,-1.149679193082899e-5
+yougov,nonpartisan|RaceAsian,nonpartisan|JobPolice Officer,3.84535921617926e-6
+yougov,nonpartisan|RaceAsian,nonpartisan|JobSmall Business Owner,-1.703831781282615e-5
+yougov,nonpartisan|RaceAsian,nonpartisan|PoliticalCity Council Member,6.588090725223271e-6
+yougov,nonpartisan|RaceAsian,nonpartisan|PoliticalState Legislator,2.4382915881028353e-6
+yougov,nonpartisan|RaceAsian,nonpartisan|PoliticalMayor,2.0961858230718478e-5
+yougov,nonpartisan|RaceAsian,nonpartisan|PoliticalRepresentative in Congress,1.647332783119945e-5
+yougov,nonpartisan|RaceAsian,partisan|GenderMale,-2.4767969662064892e-6
+yougov,nonpartisan|RaceAsian,partisan|Age45,-8.055707365364915e-6
+yougov,nonpartisan|RaceAsian,partisan|Age55,-7.607734110735448e-6
+yougov,nonpartisan|RaceAsian,partisan|Age65,-1.9350407542734594e-6
+yougov,nonpartisan|RaceAsian,partisan|RaceAsian,9.694871345753462e-6
+yougov,nonpartisan|RaceAsian,partisan|RaceBlack,1.6154178953865986e-5
+yougov,nonpartisan|RaceAsian,partisan|RaceHispanic,9.320589895580197e-6
+yougov,nonpartisan|RaceAsian,partisan|JobAttorney,6.322851890528214e-6
+yougov,nonpartisan|RaceAsian,partisan|JobBusiness Executive,-1.4619513165734798e-5
+yougov,nonpartisan|RaceAsian,partisan|JobPolice Officer,8.644839915687762e-6
+yougov,nonpartisan|RaceAsian,partisan|JobSmall Business Owner,9.84346207332539e-8
+yougov,nonpartisan|RaceAsian,partisan|PoliticalCity Council Member,3.0521499315024315e-6
+yougov,nonpartisan|RaceAsian,partisan|PoliticalState Legislator,7.885445504117265e-6
+yougov,nonpartisan|RaceAsian,partisan|PoliticalMayor,-2.6878740592708737e-6
+yougov,nonpartisan|RaceAsian,partisan|PoliticalRepresentative in Congress,1.107615551103797e-5
+yougov,nonpartisan|RaceAsian,partisan|PartyDemocrat,-3.042398553838023e-6
+yougov,nonpartisan|RaceAsian,partisan|PartyRepublican,-7.655726277936448e-6
+yougov,nonpartisan|RaceBlack,nonpartisan|GenderMale,-2.4782526381706893e-5
+yougov,nonpartisan|RaceBlack,nonpartisan|Age45,-1.458249782191925e-5
+yougov,nonpartisan|RaceBlack,nonpartisan|Age55,-1.3076405590428235e-5
+yougov,nonpartisan|RaceBlack,nonpartisan|Age65,-1.511936684071765e-6
+yougov,nonpartisan|RaceBlack,nonpartisan|RaceAsian,1.7692808313170963e-4
+yougov,nonpartisan|RaceBlack,nonpartisan|RaceBlack,3.301064647875859e-4
+yougov,nonpartisan|RaceBlack,nonpartisan|RaceHispanic,1.7130906946474892e-4
+yougov,nonpartisan|RaceBlack,nonpartisan|JobAttorney,-1.4650760243863976e-5
+yougov,nonpartisan|RaceBlack,nonpartisan|JobBusiness Executive,-1.2681627545803965e-5
+yougov,nonpartisan|RaceBlack,nonpartisan|JobPolice Officer,-1.3753224269266446e-5
+yougov,nonpartisan|RaceBlack,nonpartisan|JobSmall Business Owner,-3.4119153548429515e-5
+yougov,nonpartisan|RaceBlack,nonpartisan|PoliticalCity Council Member,1.7090039288441035e-5
+yougov,nonpartisan|RaceBlack,nonpartisan|PoliticalState Legislator,9.459597054004908e-6
+yougov,nonpartisan|RaceBlack,nonpartisan|PoliticalMayor,4.258028016531186e-5
+yougov,nonpartisan|RaceBlack,nonpartisan|PoliticalRepresentative in Congress,2.9559827533642522e-5
+yougov,nonpartisan|RaceBlack,partisan|GenderMale,-3.652926593268512e-6
+yougov,nonpartisan|RaceBlack,partisan|Age45,-9.283425293123268e-6
+yougov,nonpartisan|RaceBlack,partisan|Age55,8.840683071473991e-7
+yougov,nonpartisan|RaceBlack,partisan|Age65,-3.2081107217198066e-6
+yougov,nonpartisan|RaceBlack,partisan|RaceAsian,1.9211511054558203e-5
+yougov,nonpartisan|RaceBlack,partisan|RaceBlack,2.5837221370277215e-5
+yougov,nonpartisan|RaceBlack,partisan|RaceHispanic,6.948649479378725e-6
+yougov,nonpartisan|RaceBlack,partisan|JobAttorney,7.499946794416352e-6
+yougov,nonpartisan|RaceBlack,partisan|JobBusiness Executive,-2.48556041388544e-5
+yougov,nonpartisan|RaceBlack,partisan|JobPolice Officer,3.480623881031284e-6
+yougov,nonpartisan|RaceBlack,partisan|JobSmall Business Owner,-8.337568960412855e-6
+yougov,nonpartisan|RaceBlack,partisan|PoliticalCity Council Member,-7.677028042080994e-6
+yougov,nonpartisan|RaceBlack,partisan|PoliticalState Legislator,7.180141406673406e-6
+yougov,nonpartisan|RaceBlack,partisan|PoliticalMayor,2.7943291315966055e-6
+yougov,nonpartisan|RaceBlack,partisan|PoliticalRepresentative in Congress,4.623083020350448e-6
+yougov,nonpartisan|RaceBlack,partisan|PartyDemocrat,4.954899628741897e-6
+yougov,nonpartisan|RaceBlack,partisan|PartyRepublican,-1.1729141004862221e-5
+yougov,nonpartisan|RaceHispanic,nonpartisan|GenderMale,-8.297625094471238e-7
+yougov,nonpartisan|RaceHispanic,nonpartisan|Age45,-6.1092079542039305e-6
+yougov,nonpartisan|RaceHispanic,nonpartisan|Age55,-9.944240684957136e-7
+yougov,nonpartisan|RaceHispanic,nonpartisan|Age65,-5.147305953855124e-7
+yougov,nonpartisan|RaceHispanic,nonpartisan|RaceAsian,1.6355372246510387e-4
+yougov,nonpartisan|RaceHispanic,nonpartisan|RaceBlack,1.71309069464749e-4
+yougov,nonpartisan|RaceHispanic,nonpartisan|RaceHispanic,3.4994786837044513e-4
+yougov,nonpartisan|RaceHispanic,nonpartisan|JobAttorney,-7.322359018455037e-6
+yougov,nonpartisan|RaceHispanic,nonpartisan|JobBusiness Executive,3.2109541703499405e-6
+yougov,nonpartisan|RaceHispanic,nonpartisan|JobPolice Officer,3.824637979621877e-6
+yougov,nonpartisan|RaceHispanic,nonpartisan|JobSmall Business Owner,-2.7340754884989342e-5
+yougov,nonpartisan|RaceHispanic,nonpartisan|PoliticalCity Council Member,1.334159604866745e-5
+yougov,nonpartisan|RaceHispanic,nonpartisan|PoliticalState Legislator,1.764149217804201e-5
+yougov,nonpartisan|RaceHispanic,nonpartisan|PoliticalMayor,3.599861029938018e-5
+yougov,nonpartisan|RaceHispanic,nonpartisan|PoliticalRepresentative in Congress,3.358203536452273e-5
+yougov,nonpartisan|RaceHispanic,partisan|GenderMale,2.969544727300033e-6
+yougov,nonpartisan|RaceHispanic,partisan|Age45,1.0938152038822613e-5
+yougov,nonpartisan|RaceHispanic,partisan|Age55,8.459969142617105e-6
+yougov,nonpartisan|RaceHispanic,partisan|Age65,1.3329796991341583e-6
+yougov,nonpartisan|RaceHispanic,partisan|RaceAsian,1.398569543361046e-5
+yougov,nonpartisan|RaceHispanic,partisan|RaceBlack,1.545118994614716e-5
+yougov,nonpartisan|RaceHispanic,partisan|RaceHispanic,6.29746349554696e-6
+yougov,nonpartisan|RaceHispanic,partisan|JobAttorney,4.71514009737238e-6
+yougov,nonpartisan|RaceHispanic,partisan|JobBusiness Executive,-1.2564912094999262e-5
+yougov,nonpartisan|RaceHispanic,partisan|JobPolice Officer,-1.2017948500828043e-6
+yougov,nonpartisan|RaceHispanic,partisan|JobSmall Business Owner,1.1565851006592174e-5
+yougov,nonpartisan|RaceHispanic,partisan|PoliticalCity Council Member,-8.168890743673018e-6
+yougov,nonpartisan|RaceHispanic,partisan|PoliticalState Legislator,3.2676100496056487e-6
+yougov,nonpartisan|RaceHispanic,partisan|PoliticalMayor,-5.877564376157326e-6
+yougov,nonpartisan|RaceHispanic,partisan|PoliticalRepresentative in Congress,-4.617882222491359e-6
+yougov,nonpartisan|RaceHispanic,partisan|PartyDemocrat,1.439249277781627e-5
+yougov,nonpartisan|RaceHispanic,partisan|PartyRepublican,-7.256326835336222e-6
+yougov,nonpartisan|JobAttorney,nonpartisan|GenderMale,-3.1606880940647797e-6
+yougov,nonpartisan|JobAttorney,nonpartisan|Age45,-8.43418616449914e-6
+yougov,nonpartisan|JobAttorney,nonpartisan|Age55,1.2937450757690564e-5
+yougov,nonpartisan|JobAttorney,nonpartisan|Age65,8.279011749273717e-7
+yougov,nonpartisan|JobAttorney,nonpartisan|RaceAsian,-1.8260604548922826e-5
+yougov,nonpartisan|JobAttorney,nonpartisan|RaceBlack,-1.4650760243863968e-5
+yougov,nonpartisan|JobAttorney,nonpartisan|RaceHispanic,-7.322359018455023e-6
+yougov,nonpartisan|JobAttorney,nonpartisan|JobAttorney,6.328765841024411e-4
+yougov,nonpartisan|JobAttorney,nonpartisan|JobBusiness Executive,3.4291011480780544e-4
+yougov,nonpartisan|JobAttorney,nonpartisan|JobPolice Officer,3.449610426321781e-4
+yougov,nonpartisan|JobAttorney,nonpartisan|JobSmall Business Owner,3.269010806726571e-4
+yougov,nonpartisan|JobAttorney,nonpartisan|PoliticalCity Council Member,5.93335051053223e-6
+yougov,nonpartisan|JobAttorney,nonpartisan|PoliticalState Legislator,1.0892778680341684e-5
+yougov,nonpartisan|JobAttorney,nonpartisan|PoliticalMayor,-9.559172272594342e-6
+yougov,nonpartisan|JobAttorney,nonpartisan|PoliticalRepresentative in Congress,-5.7663940182724925e-8
+yougov,nonpartisan|JobAttorney,partisan|GenderMale,1.170810232143152e-5
+yougov,nonpartisan|JobAttorney,partisan|Age45,-8.109275883380117e-6
+yougov,nonpartisan|JobAttorney,partisan|Age55,-3.366718190849956e-6
+yougov,nonpartisan|JobAttorney,partisan|Age65,-1.1003851420956045e-5
+yougov,nonpartisan|JobAttorney,partisan|RaceAsian,5.534482229722209e-6
+yougov,nonpartisan|JobAttorney,partisan|RaceBlack,1.6646456190596806e-5
+yougov,nonpartisan|JobAttorney,partisan|RaceHispanic,4.133495407699283e-6
+yougov,nonpartisan|JobAttorney,partisan|JobAttorney,2.886958115589472e-5
+yougov,nonpartisan|JobAttorney,partisan|JobBusiness Executive,3.1911885522338846e-5
+yougov,nonpartisan|JobAttorney,partisan|JobPolice Officer,2.6117007272375648e-5
+yougov,nonpartisan|JobAttorney,partisan|JobSmall Business Owner,2.1289224787945252e-5
+yougov,nonpartisan|JobAttorney,partisan|PoliticalCity Council Member,3.373862493738621e-5
+yougov,nonpartisan|JobAttorney,partisan|PoliticalState Legislator,2.1794056565147835e-05
+yougov,nonpartisan|JobAttorney,partisan|PoliticalMayor,1.6469739137974118e-5
+yougov,nonpartisan|JobAttorney,partisan|PoliticalRepresentative in Congress,2.4925778461518235e-5
+yougov,nonpartisan|JobAttorney,partisan|PartyDemocrat,1.7650109386004002e-6
+yougov,nonpartisan|JobAttorney,partisan|PartyRepublican,-5.665834444453856e-7
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|GenderMale,1.1588504294168978e-5
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|Age45,1.7654214226941237e-5
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|Age55,4.886591810209826e-5
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|Age65,2.7352601223457472e-5
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|RaceAsian,-1.1496791930829026e-5
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|RaceBlack,-1.2681627545804002e-5
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|RaceHispanic,3.2109541703499176e-6
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|JobAttorney,3.429101148078053e-4
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|JobBusiness Executive,6.685475483702563e-4
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|JobPolice Officer,3.504883610275947e-4
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|JobSmall Business Owner,3.6522928507592734e-4
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|PoliticalCity Council Member,-5.535902833320173e-6
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|PoliticalState Legislator,-2.4632126234565945e-6
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|PoliticalMayor,3.5855542593595166e-6
+yougov,nonpartisan|JobBusiness Executive,nonpartisan|PoliticalRepresentative in Congress,8.64142270458483e-6
+yougov,nonpartisan|JobBusiness Executive,partisan|GenderMale,-1.2885909476888499e-6
+yougov,nonpartisan|JobBusiness Executive,partisan|Age45,-1.8958301814907563e-6
+yougov,nonpartisan|JobBusiness Executive,partisan|Age55,-1.2429035184923903e-5
+yougov,nonpartisan|JobBusiness Executive,partisan|Age65,-2.349644138233465e-6
+yougov,nonpartisan|JobBusiness Executive,partisan|RaceAsian,5.516180054695023e-6
+yougov,nonpartisan|JobBusiness Executive,partisan|RaceBlack,-6.132317472269657e-6
+yougov,nonpartisan|JobBusiness Executive,partisan|RaceHispanic,-1.2803184835948694e-5
+yougov,nonpartisan|JobBusiness Executive,partisan|JobAttorney,2.5967101125145367e-5
+yougov,nonpartisan|JobBusiness Executive,partisan|JobBusiness Executive,4.941126704896194e-5
+yougov,nonpartisan|JobBusiness Executive,partisan|JobPolice Officer,2.639481229032721e-5
+yougov,nonpartisan|JobBusiness Executive,partisan|JobSmall Business Owner,3.767122636685564e-5
+yougov,nonpartisan|JobBusiness Executive,partisan|PoliticalCity Council Member,1.9150689149053437e-6
+yougov,nonpartisan|JobBusiness Executive,partisan|PoliticalState Legislator,1.8934743012049473e-6
+yougov,nonpartisan|JobBusiness Executive,partisan|PoliticalMayor,1.5111419636806149e-5
+yougov,nonpartisan|JobBusiness Executive,partisan|PoliticalRepresentative in Congress,2.7552882475807442e-5
+yougov,nonpartisan|JobBusiness Executive,partisan|PartyDemocrat,-1.6954262769608204e-5
+yougov,nonpartisan|JobBusiness Executive,partisan|PartyRepublican,5.626860011468013e-6
+yougov,nonpartisan|JobPolice Officer,nonpartisan|GenderMale,2.4541208893086645e-6
+yougov,nonpartisan|JobPolice Officer,nonpartisan|Age45,2.886909910417976e-5
+yougov,nonpartisan|JobPolice Officer,nonpartisan|Age55,4.7325318415133275e-5
+yougov,nonpartisan|JobPolice Officer,nonpartisan|Age65,1.1928647119315592e-5
+yougov,nonpartisan|JobPolice Officer,nonpartisan|RaceAsian,3.845359216179248e-6
+yougov,nonpartisan|JobPolice Officer,nonpartisan|RaceBlack,-1.3753224269266447e-5
+yougov,nonpartisan|JobPolice Officer,nonpartisan|RaceHispanic,3.824637979621889e-6
+yougov,nonpartisan|JobPolice Officer,nonpartisan|JobAttorney,3.449610426321781e-4
+yougov,nonpartisan|JobPolice Officer,nonpartisan|JobBusiness Executive,3.504883610275948e-4
+yougov,nonpartisan|JobPolice Officer,nonpartisan|JobPolice Officer,6.585193999743866e-4
+yougov,nonpartisan|JobPolice Officer,nonpartisan|JobSmall Business Owner,3.4353549702013263e-4
+yougov,nonpartisan|JobPolice Officer,nonpartisan|PoliticalCity Council Member,-4.661115635825295e-6
+yougov,nonpartisan|JobPolice Officer,nonpartisan|PoliticalState Legislator,-1.2507427205849927e-5
+yougov,nonpartisan|JobPolice Officer,nonpartisan|PoliticalMayor,-8.271016330298602e-6
+yougov,nonpartisan|JobPolice Officer,nonpartisan|PoliticalRepresentative in Congress,-1.0242692157711247e-5
+yougov,nonpartisan|JobPolice Officer,partisan|GenderMale,6.816352084634157e-6
+yougov,nonpartisan|JobPolice Officer,partisan|Age45,1.0283457778115259e-6
+yougov,nonpartisan|JobPolice Officer,partisan|Age55,-7.543605546735946e-6
+yougov,nonpartisan|JobPolice Officer,partisan|Age65,-1.2394328031090215e-5
+yougov,nonpartisan|JobPolice Officer,partisan|RaceAsian,7.3031567191260775e-6
+yougov,nonpartisan|JobPolice Officer,partisan|RaceBlack,-2.8093350495741654e-6
+yougov,nonpartisan|JobPolice Officer,partisan|RaceHispanic,-2.1550714141683155e-05
+yougov,nonpartisan|JobPolice Officer,partisan|JobAttorney,2.6280503853446184e-5
+yougov,nonpartisan|JobPolice Officer,partisan|JobBusiness Executive,3.4904982461175954e-5
+yougov,nonpartisan|JobPolice Officer,partisan|JobPolice Officer,3.0071693043603843e-5
+yougov,nonpartisan|JobPolice Officer,partisan|JobSmall Business Owner,1.5718949523508195e-5
+yougov,nonpartisan|JobPolice Officer,partisan|PoliticalCity Council Member,2.934994149959479e-5
+yougov,nonpartisan|JobPolice Officer,partisan|PoliticalState Legislator,4.014118852054654e-6
+yougov,nonpartisan|JobPolice Officer,partisan|PoliticalMayor,1.8526030613747704e-5
+yougov,nonpartisan|JobPolice Officer,partisan|PoliticalRepresentative in Congress,2.4688821493492783e-5
+yougov,nonpartisan|JobPolice Officer,partisan|PartyDemocrat,-1.642097994212653e-5
+yougov,nonpartisan|JobPolice Officer,partisan|PartyRepublican,1.8277544218433168e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|GenderMale,1.1658981961113572e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|Age45,2.864574473144567e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|Age55,5.641954884652615e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|Age65,1.0713757498395673e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|RaceAsian,-1.7038317812826147e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|RaceBlack,-3.4119153548429495e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|RaceHispanic,-2.734075488498932e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|JobAttorney,3.2690108067265713e-4
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|JobBusiness Executive,3.652292850759273e-4
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|JobPolice Officer,3.435354970201325e-4
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|JobSmall Business Owner,6.343251218433307e-4
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|PoliticalCity Council Member,-1.3126545417738274e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|PoliticalState Legislator,-2.1321284836254963e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|PoliticalMayor,-4.8618331947618584e-5
+yougov,nonpartisan|JobSmall Business Owner,nonpartisan|PoliticalRepresentative in Congress,-2.4931932320938658e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|GenderMale,8.857517235042852e-6
+yougov,nonpartisan|JobSmall Business Owner,partisan|Age45,-1.3469791555490126e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|Age55,-1.4803902277824567e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|Age65,-1.8604348630032005e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|RaceAsian,1.1586258339644302e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|RaceBlack,1.0604276761961063e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|RaceHispanic,7.917279680480973e-6
+yougov,nonpartisan|JobSmall Business Owner,partisan|JobAttorney,2.61035240582003e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|JobBusiness Executive,3.1452620452209904e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|JobPolice Officer,4.326704973130912e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|JobSmall Business Owner,4.33234864482306e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|PoliticalCity Council Member,1.9956807443041136e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|PoliticalState Legislator,8.881777637278757e-6
+yougov,nonpartisan|JobSmall Business Owner,partisan|PoliticalMayor,1.242263550099475e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|PoliticalRepresentative in Congress,2.4077465216922765e-5
+yougov,nonpartisan|JobSmall Business Owner,partisan|PartyDemocrat,-9.131439990902251e-6
+yougov,nonpartisan|JobSmall Business Owner,partisan|PartyRepublican,2.1084861694687392e-5
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|GenderMale,-1.2271227066687737e-5
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|Age45,1.0892447592247405e-5
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|Age55,9.216067007503087e-6
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|Age65,2.081792648213713e-5
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|RaceAsian,6.588090725223269e-6
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|RaceBlack,1.7090039288441018e-5
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|RaceHispanic,1.3341596048667452e-5
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|JobAttorney,5.933350510532208e-6
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|JobBusiness Executive,-5.535902833320184e-6
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|JobPolice Officer,-4.6611156358253025e-6
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|JobSmall Business Owner,-1.3126545417738283e-5
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|PoliticalCity Council Member,4.7467554508047845e-4
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|PoliticalState Legislator,2.446915886211006e-4
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|PoliticalMayor,2.5903283075352074e-4
+yougov,nonpartisan|PoliticalCity Council Member,nonpartisan|PoliticalRepresentative in Congress,2.574397712010929e-4
+yougov,nonpartisan|PoliticalCity Council Member,partisan|GenderMale,-1.5373147230911708e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|Age45,-7.15699445671157e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|Age55,-9.54980065387505e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|Age65,4.973769837069096e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|RaceAsian,-1.2082052485421906e-7
+yougov,nonpartisan|PoliticalCity Council Member,partisan|RaceBlack,7.0195473775096145e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|RaceHispanic,1.551464684654604e-5
+yougov,nonpartisan|PoliticalCity Council Member,partisan|JobAttorney,5.267905954227707e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|JobBusiness Executive,-4.56346782725561e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|JobPolice Officer,-7.235897797451047e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|JobSmall Business Owner,-2.9640189121814713e-5
+yougov,nonpartisan|PoliticalCity Council Member,partisan|PoliticalCity Council Member,1.2614394001227657e-5
+yougov,nonpartisan|PoliticalCity Council Member,partisan|PoliticalState Legislator,2.191710815682517e-5
+yougov,nonpartisan|PoliticalCity Council Member,partisan|PoliticalMayor,7.7353775736522e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|PoliticalRepresentative in Congress,2.239596781770676e-6
+yougov,nonpartisan|PoliticalCity Council Member,partisan|PartyDemocrat,-1.0385996548698967e-5
+yougov,nonpartisan|PoliticalCity Council Member,partisan|PartyRepublican,-1.0613919157589482e-5
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|GenderMale,1.5485621927082353e-6
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|Age45,2.2600537066303008e-5
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|Age55,9.037713472049406e-7
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|Age65,6.435852850640414e-6
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|RaceAsian,2.438291588102861e-6
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|RaceBlack,9.459597054004925e-6
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|RaceHispanic,1.764149217804204e-5
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|JobAttorney,1.0892778680341725e-5
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|JobBusiness Executive,-2.4632126234565484e-6
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|JobPolice Officer,-1.250742720584988e-5
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|JobSmall Business Owner,-2.1321284836254912e-5
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|PoliticalCity Council Member,2.446915886211006e-4
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|PoliticalState Legislator,5.431686202307579e-4
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|PoliticalMayor,2.795868202792354e-4
+yougov,nonpartisan|PoliticalState Legislator,nonpartisan|PoliticalRepresentative in Congress,2.8311368990597207e-4
+yougov,nonpartisan|PoliticalState Legislator,partisan|GenderMale,-4.761597717989498e-6
+yougov,nonpartisan|PoliticalState Legislator,partisan|Age45,-9.419254335638258e-6
+yougov,nonpartisan|PoliticalState Legislator,partisan|Age55,-1.3159633422459411e-05
+yougov,nonpartisan|PoliticalState Legislator,partisan|Age65,-2.532245787510925e-6
+yougov,nonpartisan|PoliticalState Legislator,partisan|RaceAsian,-6.582301521690334e-6
+yougov,nonpartisan|PoliticalState Legislator,partisan|RaceBlack,1.3777904537996525e-5
+yougov,nonpartisan|PoliticalState Legislator,partisan|RaceHispanic,-2.585193911966283e-6
+yougov,nonpartisan|PoliticalState Legislator,partisan|JobAttorney,-2.81385795839497e-5
+yougov,nonpartisan|PoliticalState Legislator,partisan|JobBusiness Executive,-2.1537925445079928e-5
+yougov,nonpartisan|PoliticalState Legislator,partisan|JobPolice Officer,-3.5856669093176653e-5
+yougov,nonpartisan|PoliticalState Legislator,partisan|JobSmall Business Owner,-3.3260611235667966e-5
+yougov,nonpartisan|PoliticalState Legislator,partisan|PoliticalCity Council Member,5.891364670317678e-6
+yougov,nonpartisan|PoliticalState Legislator,partisan|PoliticalState Legislator,6.2402486038787994e-6
+yougov,nonpartisan|PoliticalState Legislator,partisan|PoliticalMayor,2.4825824321961317e-5
+yougov,nonpartisan|PoliticalState Legislator,partisan|PoliticalRepresentative in Congress,1.034508911783226e-5
+yougov,nonpartisan|PoliticalState Legislator,partisan|PartyDemocrat,-1.2147399160802846e-5
+yougov,nonpartisan|PoliticalState Legislator,partisan|PartyRepublican,-9.783631039722832e-6
+yougov,nonpartisan|PoliticalMayor,nonpartisan|GenderMale,-3.887166766358882e-6
+yougov,nonpartisan|PoliticalMayor,nonpartisan|Age45,2.244020868676417e-6
+yougov,nonpartisan|PoliticalMayor,nonpartisan|Age55,1.1132589859318986e-5
+yougov,nonpartisan|PoliticalMayor,nonpartisan|Age65,1.8505718676982803e-5
+yougov,nonpartisan|PoliticalMayor,nonpartisan|RaceAsian,2.096185823071851e-5
+yougov,nonpartisan|PoliticalMayor,nonpartisan|RaceBlack,4.258028016531187e-5
+yougov,nonpartisan|PoliticalMayor,nonpartisan|RaceHispanic,3.5998610299380216e-5
+yougov,nonpartisan|PoliticalMayor,nonpartisan|JobAttorney,-9.559172272594313e-6
+yougov,nonpartisan|PoliticalMayor,nonpartisan|JobBusiness Executive,3.585554259359555e-6
+yougov,nonpartisan|PoliticalMayor,nonpartisan|JobPolice Officer,-8.271016330298568e-6
+yougov,nonpartisan|PoliticalMayor,nonpartisan|JobSmall Business Owner,-4.861833194761853e-5
+yougov,nonpartisan|PoliticalMayor,nonpartisan|PoliticalCity Council Member,2.590328307535208e-4
+yougov,nonpartisan|PoliticalMayor,nonpartisan|PoliticalState Legislator,2.7958682027923545e-4
+yougov,nonpartisan|PoliticalMayor,nonpartisan|PoliticalMayor,5.573616163109909e-4
+yougov,nonpartisan|PoliticalMayor,nonpartisan|PoliticalRepresentative in Congress,2.9278790015747934e-4
+yougov,nonpartisan|PoliticalMayor,partisan|GenderMale,-1.6023351104282552e-5
+yougov,nonpartisan|PoliticalMayor,partisan|Age45,-5.621020562474932e-6
+yougov,nonpartisan|PoliticalMayor,partisan|Age55,-7.731464409770518e-6
+yougov,nonpartisan|PoliticalMayor,partisan|Age65,-2.5298839020072133e-6
+yougov,nonpartisan|PoliticalMayor,partisan|RaceAsian,-1.8518464152941032e-5
+yougov,nonpartisan|PoliticalMayor,partisan|RaceBlack,-1.578702459124144e-5
+yougov,nonpartisan|PoliticalMayor,partisan|RaceHispanic,-7.901823695282189e-7
+yougov,nonpartisan|PoliticalMayor,partisan|JobAttorney,-1.3566096357146548e-6
+yougov,nonpartisan|PoliticalMayor,partisan|JobBusiness Executive,-7.870386889278877e-6
+yougov,nonpartisan|PoliticalMayor,partisan|JobPolice Officer,-1.013592009515481e-5
+yougov,nonpartisan|PoliticalMayor,partisan|JobSmall Business Owner,-2.896448187335527e-5
+yougov,nonpartisan|PoliticalMayor,partisan|PoliticalCity Council Member,3.068207175937984e-5
+yougov,nonpartisan|PoliticalMayor,partisan|PoliticalState Legislator,2.657669607839339e-5
+yougov,nonpartisan|PoliticalMayor,partisan|PoliticalMayor,3.87467930201844e-5
+yougov,nonpartisan|PoliticalMayor,partisan|PoliticalRepresentative in Congress,2.2659240184458867e-5
+yougov,nonpartisan|PoliticalMayor,partisan|PartyDemocrat,-1.9897945023602005e-6
+yougov,nonpartisan|PoliticalMayor,partisan|PartyRepublican,-1.4914622196581801e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|GenderMale,-6.6244320785273595e-6
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|Age45,4.416999791459148e-6
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|Age55,1.8958783252471044e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|Age65,2.205015913641276e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|RaceAsian,1.6473327831199463e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|RaceBlack,2.955982753364252e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|RaceHispanic,3.3582035364522743e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|JobAttorney,-5.7663940182711565e-8
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|JobBusiness Executive,8.641422704584837e-6
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|JobPolice Officer,-1.024269215771123e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|JobSmall Business Owner,-2.4931932320938644e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalCity Council Member,2.574397712010929e-4
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalState Legislator,2.831136899059721e-4
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalMayor,2.927879001574793e-4
+yougov,nonpartisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalRepresentative in Congress,5.285105222005586e-4
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|GenderMale,-7.90475413265402e-6
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|Age45,-7.416627407054535e-6
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|Age55,-1.1548002277280536e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|Age65,-7.161674391549962e-6
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|RaceAsian,-4.8893393106515526e-06
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|RaceBlack,-9.149462446824798e-6
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|RaceHispanic,-9.807216621034378e-7
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|JobAttorney,8.939176060576366e-6
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|JobBusiness Executive,-4.318724226399197e-6
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|JobPolice Officer,3.0096184806468324e-7
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|JobSmall Business Owner,-1.413350100731637e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|PoliticalCity Council Member,1.933482814982318e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|PoliticalState Legislator,2.5572802215341422e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|PoliticalMayor,1.9487560351731353e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|PoliticalRepresentative in Congress,3.433878962306426e-5
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|PartyDemocrat,-7.064574418469535e-7
+yougov,nonpartisan|PoliticalRepresentative in Congress,partisan|PartyRepublican,-2.4445310705638765e-6
+yougov,partisan|GenderMale,nonpartisan|GenderMale,-1.7004681020885776e-6
+yougov,partisan|GenderMale,nonpartisan|Age45,5.361340772435981e-6
+yougov,partisan|GenderMale,nonpartisan|Age55,3.8435952189497545e-6
+yougov,partisan|GenderMale,nonpartisan|Age65,9.608786135963456e-6
+yougov,partisan|GenderMale,nonpartisan|RaceAsian,-2.4767969662064913e-6
+yougov,partisan|GenderMale,nonpartisan|RaceBlack,-3.652926593268514e-6
+yougov,partisan|GenderMale,nonpartisan|RaceHispanic,2.96954472730003e-6
+yougov,partisan|GenderMale,nonpartisan|JobAttorney,1.1708102321431522e-5
+yougov,partisan|GenderMale,nonpartisan|JobBusiness Executive,-1.2885909476888482e-6
+yougov,partisan|GenderMale,nonpartisan|JobPolice Officer,6.816352084634161e-6
+yougov,partisan|GenderMale,nonpartisan|JobSmall Business Owner,8.857517235042852e-6
+yougov,partisan|GenderMale,nonpartisan|PoliticalCity Council Member,-1.5373147230911732e-6
+yougov,partisan|GenderMale,nonpartisan|PoliticalState Legislator,-4.7615977179895026e-6
+yougov,partisan|GenderMale,nonpartisan|PoliticalMayor,-1.6023351104282562e-5
+yougov,partisan|GenderMale,nonpartisan|PoliticalRepresentative in Congress,-7.90475413265402e-6
+yougov,partisan|GenderMale,partisan|GenderMale,1.8045215281430507e-4
+yougov,partisan|GenderMale,partisan|Age45,8.294227690243711e-6
+yougov,partisan|GenderMale,partisan|Age55,4.761263959271461e-6
+yougov,partisan|GenderMale,partisan|Age65,1.1010376727286863e-5
+yougov,partisan|GenderMale,partisan|RaceAsian,-5.408464751388004e-6
+yougov,partisan|GenderMale,partisan|RaceBlack,-1.3191067409988969e-5
+yougov,partisan|GenderMale,partisan|RaceHispanic,-2.6542104092306914e-6
+yougov,partisan|GenderMale,partisan|JobAttorney,-1.0503939313040065e-5
+yougov,partisan|GenderMale,partisan|JobBusiness Executive,7.670807127762715e-6
+yougov,partisan|GenderMale,partisan|JobPolice Officer,-1.2388176511995876e-5
+yougov,partisan|GenderMale,partisan|JobSmall Business Owner,-5.695923546467204e-6
+yougov,partisan|GenderMale,partisan|PoliticalCity Council Member,1.4954437387149785e-5
+yougov,partisan|GenderMale,partisan|PoliticalState Legislator,6.105414371493338e-6
+yougov,partisan|GenderMale,partisan|PoliticalMayor,1.593346666724848e-5
+yougov,partisan|GenderMale,partisan|PoliticalRepresentative in Congress,2.192541237242962e-6
+yougov,partisan|GenderMale,partisan|PartyDemocrat,-8.25681537157657e-6
+yougov,partisan|GenderMale,partisan|PartyRepublican,2.733374185845193e-6
+yougov,partisan|Age45,nonpartisan|GenderMale,2.5586770663087136e-6
+yougov,partisan|Age45,nonpartisan|Age45,-1.4370212952769767e-5
+yougov,partisan|Age45,nonpartisan|Age55,-4.304426955345637e-6
+yougov,partisan|Age45,nonpartisan|Age65,-1.833480201543435e-5
+yougov,partisan|Age45,nonpartisan|RaceAsian,-8.055707365364918e-6
+yougov,partisan|Age45,nonpartisan|RaceBlack,-9.28342529312326e-6
+yougov,partisan|Age45,nonpartisan|RaceHispanic,1.0938152038822624e-5
+yougov,partisan|Age45,nonpartisan|JobAttorney,-8.109275883380119e-6
+yougov,partisan|Age45,nonpartisan|JobBusiness Executive,-1.895830181490755e-6
+yougov,partisan|Age45,nonpartisan|JobPolice Officer,1.0283457778115263e-6
+yougov,partisan|Age45,nonpartisan|JobSmall Business Owner,-1.3469791555490124e-5
+yougov,partisan|Age45,nonpartisan|PoliticalCity Council Member,-7.156994456711562e-6
+yougov,partisan|Age45,nonpartisan|PoliticalState Legislator,-9.419254335638256e-6
+yougov,partisan|Age45,nonpartisan|PoliticalMayor,-5.621020562474933e-6
+yougov,partisan|Age45,nonpartisan|PoliticalRepresentative in Congress,-7.416627407054534e-6
+yougov,partisan|Age45,partisan|GenderMale,8.29422769024371e-6
+yougov,partisan|Age45,partisan|Age45,3.5661731032951056e-4
+yougov,partisan|Age45,partisan|Age55,1.761775080085837e-4
+yougov,partisan|Age45,partisan|Age65,1.7832157229973297e-4
+yougov,partisan|Age45,partisan|RaceAsian,-3.4461163708346775e-6
+yougov,partisan|Age45,partisan|RaceBlack,7.354408421637508e-6
+yougov,partisan|Age45,partisan|RaceHispanic,1.369215793229414e-5
+yougov,partisan|Age45,partisan|JobAttorney,8.70676675374577e-6
+yougov,partisan|Age45,partisan|JobBusiness Executive,-3.606190829185543e-6
+yougov,partisan|Age45,partisan|JobPolice Officer,-6.247798165029019e-6
+yougov,partisan|Age45,partisan|JobSmall Business Owner,-1.0467188089078325e-6
+yougov,partisan|Age45,partisan|PoliticalCity Council Member,2.6161239322363216e-6
+yougov,partisan|Age45,partisan|PoliticalState Legislator,6.198078864527192e-6
+yougov,partisan|Age45,partisan|PoliticalMayor,6.738885835617432e-6
+yougov,partisan|Age45,partisan|PoliticalRepresentative in Congress,1.7366826734630268e-5
+yougov,partisan|Age45,partisan|PartyDemocrat,-3.7636139238622207e-6
+yougov,partisan|Age45,partisan|PartyRepublican,-1.3044829770215333e-5
+yougov,partisan|Age55,nonpartisan|GenderMale,-2.849241857438176e-6
+yougov,partisan|Age55,nonpartisan|Age45,-6.738496271647842e-7
+yougov,partisan|Age55,nonpartisan|Age55,7.416336351252793e-6
+yougov,partisan|Age55,nonpartisan|Age65,-5.487295707394955e-6
+yougov,partisan|Age55,nonpartisan|RaceAsian,-7.60773411073545e-6
+yougov,partisan|Age55,nonpartisan|RaceBlack,8.840683071474013e-7
+yougov,partisan|Age55,nonpartisan|RaceHispanic,8.459969142617105e-6
+yougov,partisan|Age55,nonpartisan|JobAttorney,-3.3667181908499523e-6
+yougov,partisan|Age55,nonpartisan|JobBusiness Executive,-1.2429035184923896e-5
+yougov,partisan|Age55,nonpartisan|JobPolice Officer,-7.543605546735945e-6
+yougov,partisan|Age55,nonpartisan|JobSmall Business Owner,-1.480390227782456e-5
+yougov,partisan|Age55,nonpartisan|PoliticalCity Council Member,-9.54980065387505e-6
+yougov,partisan|Age55,nonpartisan|PoliticalState Legislator,-1.3159633422459407e-5
+yougov,partisan|Age55,nonpartisan|PoliticalMayor,-7.731464409770517e-6
+yougov,partisan|Age55,nonpartisan|PoliticalRepresentative in Congress,-1.1548002277280532e-5
+yougov,partisan|Age55,partisan|GenderMale,4.761263959271464e-6
+yougov,partisan|Age55,partisan|Age45,1.7617750800858376e-4
+yougov,partisan|Age55,partisan|Age55,3.629800373919061e-4
+yougov,partisan|Age55,partisan|Age65,1.8063763831268817e-4
+yougov,partisan|Age55,partisan|RaceAsian,6.4048913755296734e-6
+yougov,partisan|Age55,partisan|RaceBlack,6.62178179018585e-6
+yougov,partisan|Age55,partisan|RaceHispanic,3.6984791114677976e-6
+yougov,partisan|Age55,partisan|JobAttorney,-1.3068016103211865e-7
+yougov,partisan|Age55,partisan|JobBusiness Executive,-5.091205487539061e-6
+yougov,partisan|Age55,partisan|JobPolice Officer,-1.4216734338734966e-5
+yougov,partisan|Age55,partisan|JobSmall Business Owner,5.973812647955953e-6
+yougov,partisan|Age55,partisan|PoliticalCity Council Member,5.242216262910409e-6
+yougov,partisan|Age55,partisan|PoliticalState Legislator,3.410294461875941e-6
+yougov,partisan|Age55,partisan|PoliticalMayor,6.630302148234123e-6
+yougov,partisan|Age55,partisan|PoliticalRepresentative in Congress,8.151210746711927e-6
+yougov,partisan|Age55,partisan|PartyDemocrat,9.323721849961793e-6
+yougov,partisan|Age55,partisan|PartyRepublican,1.0071788725362749e-5
+yougov,partisan|Age65,nonpartisan|GenderMale,-8.705875571878166e-6
+yougov,partisan|Age65,nonpartisan|Age45,-6.012025981629641e-6
+yougov,partisan|Age65,nonpartisan|Age55,-7.892015514834123e-6
+yougov,partisan|Age65,nonpartisan|Age65,-8.808768074187291e-6
+yougov,partisan|Age65,nonpartisan|RaceAsian,-1.9350407542734603e-6
+yougov,partisan|Age65,nonpartisan|RaceBlack,-3.2081107217198027e-6
+yougov,partisan|Age65,nonpartisan|RaceHispanic,1.332979699134161e-6
+yougov,partisan|Age65,nonpartisan|JobAttorney,-1.1003851420956045e-5
+yougov,partisan|Age65,nonpartisan|JobBusiness Executive,-2.3496441382334674e-6
+yougov,partisan|Age65,nonpartisan|JobPolice Officer,-1.2394328031090225e-5
+yougov,partisan|Age65,nonpartisan|JobSmall Business Owner,-1.8604348630032012e-5
+yougov,partisan|Age65,nonpartisan|PoliticalCity Council Member,4.973769837069087e-6
+yougov,partisan|Age65,nonpartisan|PoliticalState Legislator,-2.53224578751093e-6
+yougov,partisan|Age65,nonpartisan|PoliticalMayor,-2.529883902007219e-6
+yougov,partisan|Age65,nonpartisan|PoliticalRepresentative in Congress,-7.161674391549966e-6
+yougov,partisan|Age65,partisan|GenderMale,1.1010376727286866e-5
+yougov,partisan|Age65,partisan|Age45,1.783215722997329e-4
+yougov,partisan|Age65,partisan|Age55,1.806376383126882e-4
+yougov,partisan|Age65,partisan|Age65,3.5519267009779924e-4
+yougov,partisan|Age65,partisan|RaceAsian,4.4553100233804296e-6
+yougov,partisan|Age65,partisan|RaceBlack,1.2370574168564592e-5
+yougov,partisan|Age65,partisan|RaceHispanic,1.5288526393639147e-5
+yougov,partisan|Age65,partisan|JobAttorney,-1.8488626916992426e-5
+yougov,partisan|Age65,partisan|JobBusiness Executive,-1.113194441222176e-6
+yougov,partisan|Age65,partisan|JobPolice Officer,-4.365502730371089e-6
+yougov,partisan|Age65,partisan|JobSmall Business Owner,-5.373775007937419e-6
+yougov,partisan|Age65,partisan|PoliticalCity Council Member,6.056329063193695e-6
+yougov,partisan|Age65,partisan|PoliticalState Legislator,-7.103930545752798e-7
+yougov,partisan|Age65,partisan|PoliticalMayor,7.498054667752232e-6
+yougov,partisan|Age65,partisan|PoliticalRepresentative in Congress,9.816075407391147e-6
+yougov,partisan|Age65,partisan|PartyDemocrat,5.1539881095870845e-6
+yougov,partisan|Age65,partisan|PartyRepublican,5.38978191056898e-6
+yougov,partisan|RaceAsian,nonpartisan|GenderMale,-5.632258092144204e-6
+yougov,partisan|RaceAsian,nonpartisan|Age45,4.3329197273508696e-6
+yougov,partisan|RaceAsian,nonpartisan|Age55,1.261505172184197e-5
+yougov,partisan|RaceAsian,nonpartisan|Age65,4.6981495330473e-6
+yougov,partisan|RaceAsian,nonpartisan|RaceAsian,9.694871345753455e-6
+yougov,partisan|RaceAsian,nonpartisan|RaceBlack,1.92115110545582e-5
+yougov,partisan|RaceAsian,nonpartisan|RaceHispanic,1.3985695433610455e-5
+yougov,partisan|RaceAsian,nonpartisan|JobAttorney,5.534482229722229e-6
+yougov,partisan|RaceAsian,nonpartisan|JobBusiness Executive,5.516180054695029e-6
+yougov,partisan|RaceAsian,nonpartisan|JobPolice Officer,7.303156719126087e-6
+yougov,partisan|RaceAsian,nonpartisan|JobSmall Business Owner,1.1586258339644306e-5
+yougov,partisan|RaceAsian,nonpartisan|PoliticalCity Council Member,-1.2082052485422202e-7
+yougov,partisan|RaceAsian,nonpartisan|PoliticalState Legislator,-6.582301521690339e-6
+yougov,partisan|RaceAsian,nonpartisan|PoliticalMayor,-1.851846415294103e-5
+yougov,partisan|RaceAsian,nonpartisan|PoliticalRepresentative in Congress,-4.8893393106515585e-6
+yougov,partisan|RaceAsian,partisan|GenderMale,-5.408464751388005e-6
+yougov,partisan|RaceAsian,partisan|Age45,-3.4461163708346716e-6
+yougov,partisan|RaceAsian,partisan|Age55,6.404891375529668e-6
+yougov,partisan|RaceAsian,partisan|Age65,4.455310023380428e-6
+yougov,partisan|RaceAsian,partisan|RaceAsian,3.58700199025693e-4
+yougov,partisan|RaceAsian,partisan|RaceBlack,1.904433758408281e-4
+yougov,partisan|RaceAsian,partisan|RaceHispanic,1.894202950676208e-4
+yougov,partisan|RaceAsian,partisan|JobAttorney,5.738799060631061e-6
+yougov,partisan|RaceAsian,partisan|JobBusiness Executive,1.9640194932455992e-5
+yougov,partisan|RaceAsian,partisan|JobPolice Officer,1.5648872901961552e-5
+yougov,partisan|RaceAsian,partisan|JobSmall Business Owner,2.9234251359628642e-5
+yougov,partisan|RaceAsian,partisan|PoliticalCity Council Member,-3.425349627224205e-6
+yougov,partisan|RaceAsian,partisan|PoliticalState Legislator,-3.4368278342008186e-6
+yougov,partisan|RaceAsian,partisan|PoliticalMayor,-1.6032411279983338e-5
+yougov,partisan|RaceAsian,partisan|PoliticalRepresentative in Congress,4.687824558274824e-6
+yougov,partisan|RaceAsian,partisan|PartyDemocrat,-6.3851952123159775e-6
+yougov,partisan|RaceAsian,partisan|PartyRepublican,-1.2414526292864432e-5
+yougov,partisan|RaceBlack,nonpartisan|GenderMale,-1.3457328205643163e-5
+yougov,partisan|RaceBlack,nonpartisan|Age45,-4.188282928978839e-6
+yougov,partisan|RaceBlack,nonpartisan|Age55,-1.0397606271815789e-6
+yougov,partisan|RaceBlack,nonpartisan|Age65,3.3739346176918817e-7
+yougov,partisan|RaceBlack,nonpartisan|RaceAsian,1.6154178953865986e-5
+yougov,partisan|RaceBlack,nonpartisan|RaceBlack,2.5837221370277212e-5
+yougov,partisan|RaceBlack,nonpartisan|RaceHispanic,1.545118994614716e-5
+yougov,partisan|RaceBlack,nonpartisan|JobAttorney,1.6646456190596813e-5
+yougov,partisan|RaceBlack,nonpartisan|JobBusiness Executive,-6.132317472269665e-6
+yougov,partisan|RaceBlack,nonpartisan|JobPolice Officer,-2.8093350495741633e-6
+yougov,partisan|RaceBlack,nonpartisan|JobSmall Business Owner,1.0604276761961065e-5
+yougov,partisan|RaceBlack,nonpartisan|PoliticalCity Council Member,7.0195473775096145e-6
+yougov,partisan|RaceBlack,nonpartisan|PoliticalState Legislator,1.3777904537996537e-5
+yougov,partisan|RaceBlack,nonpartisan|PoliticalMayor,-1.578702459124144e-5
+yougov,partisan|RaceBlack,nonpartisan|PoliticalRepresentative in Congress,-9.149462446824803e-6
+yougov,partisan|RaceBlack,partisan|GenderMale,-1.3191067409988974e-5
+yougov,partisan|RaceBlack,partisan|Age45,7.354408421637512e-6
+yougov,partisan|RaceBlack,partisan|Age55,6.621781790185844e-6
+yougov,partisan|RaceBlack,partisan|Age65,1.2370574168564587e-5
+yougov,partisan|RaceBlack,partisan|RaceAsian,1.9044337584082807e-4
+yougov,partisan|RaceBlack,partisan|RaceBlack,3.718532991375687e-4
+yougov,partisan|RaceBlack,partisan|RaceHispanic,1.8765685526495927e-4
+yougov,partisan|RaceBlack,partisan|JobAttorney,-2.263110645714048e-5
+yougov,partisan|RaceBlack,partisan|JobBusiness Executive,1.8997002426123293e-6
+yougov,partisan|RaceBlack,partisan|JobPolice Officer,-6.985664907569001e-6
+yougov,partisan|RaceBlack,partisan|JobSmall Business Owner,3.6297333857928224e-06
+yougov,partisan|RaceBlack,partisan|PoliticalCity Council Member,1.8644851378559792e-6
+yougov,partisan|RaceBlack,partisan|PoliticalState Legislator,-7.269710545331817e-6
+yougov,partisan|RaceBlack,partisan|PoliticalMayor,-2.0187973506123958e-5
+yougov,partisan|RaceBlack,partisan|PoliticalRepresentative in Congress,-9.775084717673607e-6
+yougov,partisan|RaceBlack,partisan|PartyDemocrat,4.840852475275592e-6
+yougov,partisan|RaceBlack,partisan|PartyRepublican,-2.0951932407926486e-5
+yougov,partisan|RaceHispanic,nonpartisan|GenderMale,-1.3216862706622672e-5
+yougov,partisan|RaceHispanic,nonpartisan|Age45,7.594435277223514e-6
+yougov,partisan|RaceHispanic,nonpartisan|Age55,8.277045961892282e-6
+yougov,partisan|RaceHispanic,nonpartisan|Age65,1.0924085830548918e-6
+yougov,partisan|RaceHispanic,nonpartisan|RaceAsian,9.320589895580195e-6
+yougov,partisan|RaceHispanic,nonpartisan|RaceBlack,6.9486494793787265e-6
+yougov,partisan|RaceHispanic,nonpartisan|RaceHispanic,6.29746349554696e-6
+yougov,partisan|RaceHispanic,nonpartisan|JobAttorney,4.1334954076992954e-6
+yougov,partisan|RaceHispanic,nonpartisan|JobBusiness Executive,-1.2803184835948695e-5
+yougov,partisan|RaceHispanic,nonpartisan|JobPolice Officer,-2.155071414168316e-5
+yougov,partisan|RaceHispanic,nonpartisan|JobSmall Business Owner,7.91727968048098e-6
+yougov,partisan|RaceHispanic,nonpartisan|PoliticalCity Council Member,1.5514646846546047e-5
+yougov,partisan|RaceHispanic,nonpartisan|PoliticalState Legislator,-2.5851939119662824e-6
+yougov,partisan|RaceHispanic,nonpartisan|PoliticalMayor,-7.901823695282123e-7
+yougov,partisan|RaceHispanic,nonpartisan|PoliticalRepresentative in Congress,-9.8072166210344e-7
+yougov,partisan|RaceHispanic,partisan|GenderMale,-2.654210409230693e-6
+yougov,partisan|RaceHispanic,partisan|Age45,1.369215793229415e-5
+yougov,partisan|RaceHispanic,partisan|Age55,3.6984791114677985e-6
+yougov,partisan|RaceHispanic,partisan|Age65,1.5288526393639147e-5
+yougov,partisan|RaceHispanic,partisan|RaceAsian,1.894202950676208e-4
+yougov,partisan|RaceHispanic,partisan|RaceBlack,1.876568552649593e-4
+yougov,partisan|RaceHispanic,partisan|RaceHispanic,3.4759384088683303e-4
+yougov,partisan|RaceHispanic,partisan|JobAttorney,7.201578535916683e-6
+yougov,partisan|RaceHispanic,partisan|JobBusiness Executive,2.5884179084837547e-5
+yougov,partisan|RaceHispanic,partisan|JobPolice Officer,2.2798364932135517e-6
+yougov,partisan|RaceHispanic,partisan|JobSmall Business Owner,1.9637095944998056e-5
+yougov,partisan|RaceHispanic,partisan|PoliticalCity Council Member,-2.343122560755141e-5
+yougov,partisan|RaceHispanic,partisan|PoliticalState Legislator,3.346031206380538e-6
+yougov,partisan|RaceHispanic,partisan|PoliticalMayor,-1.4481014513352955e-5
+yougov,partisan|RaceHispanic,partisan|PoliticalRepresentative in Congress,-1.8270289677317177e-5
+yougov,partisan|RaceHispanic,partisan|PartyDemocrat,1.0591149318034912e-5
+yougov,partisan|RaceHispanic,partisan|PartyRepublican,-3.980989228228315e-6
+yougov,partisan|JobAttorney,nonpartisan|GenderMale,-6.600380127498112e-6
+yougov,partisan|JobAttorney,nonpartisan|Age45,1.3713559861686251e-5
+yougov,partisan|JobAttorney,nonpartisan|Age55,7.046968198065804e-6
+yougov,partisan|JobAttorney,nonpartisan|Age65,5.907396236137838e-6
+yougov,partisan|JobAttorney,nonpartisan|RaceAsian,6.322851890528216e-6
+yougov,partisan|JobAttorney,nonpartisan|RaceBlack,7.499946794416337e-6
+yougov,partisan|JobAttorney,nonpartisan|RaceHispanic,4.715140097372378e-6
+yougov,partisan|JobAttorney,nonpartisan|JobAttorney,2.886958115589474e-5
+yougov,partisan|JobAttorney,nonpartisan|JobBusiness Executive,2.5967101125145378e-5
+yougov,partisan|JobAttorney,nonpartisan|JobPolice Officer,2.6280503853446198e-5
+yougov,partisan|JobAttorney,nonpartisan|JobSmall Business Owner,2.61035240582003e-5
+yougov,partisan|JobAttorney,nonpartisan|PoliticalCity Council Member,5.267905954227705e-6
+yougov,partisan|JobAttorney,nonpartisan|PoliticalState Legislator,-2.8138579583949692e-5
+yougov,partisan|JobAttorney,nonpartisan|PoliticalMayor,-1.3566096357146461e-6
+yougov,partisan|JobAttorney,nonpartisan|PoliticalRepresentative in Congress,8.939176060576374e-6
+yougov,partisan|JobAttorney,partisan|GenderMale,-1.0503939313040066e-5
+yougov,partisan|JobAttorney,partisan|Age45,8.706766753745775e-6
+yougov,partisan|JobAttorney,partisan|Age55,-1.306801610321151e-7
+yougov,partisan|JobAttorney,partisan|Age65,-1.8488626916992423e-5
+yougov,partisan|JobAttorney,partisan|RaceAsian,5.73879906063106e-6
+yougov,partisan|JobAttorney,partisan|RaceBlack,-2.2631106457140487e-5
+yougov,partisan|JobAttorney,partisan|RaceHispanic,7.201578535916666e-6
+yougov,partisan|JobAttorney,partisan|JobAttorney,6.327067423600888e-4
+yougov,partisan|JobAttorney,partisan|JobBusiness Executive,3.5007805793787583e-4
+yougov,partisan|JobAttorney,partisan|JobPolice Officer,3.392440309574841e-4
+yougov,partisan|JobAttorney,partisan|JobSmall Business Owner,3.324229145035335e-4
+yougov,partisan|JobAttorney,partisan|PoliticalCity Council Member,1.9468869590410917e-5
+yougov,partisan|JobAttorney,partisan|PoliticalState Legislator,2.564817741108755e-5
+yougov,partisan|JobAttorney,partisan|PoliticalMayor,-1.8168036659863594e-5
+yougov,partisan|JobAttorney,partisan|PoliticalRepresentative in Congress,2.0502276336806872e-5
+yougov,partisan|JobAttorney,partisan|PartyDemocrat,-3.939970274824964e-5
+yougov,partisan|JobAttorney,partisan|PartyRepublican,-1.5501104294116854e-5
+yougov,partisan|JobBusiness Executive,nonpartisan|GenderMale,-3.174447790745287e-7
+yougov,partisan|JobBusiness Executive,nonpartisan|Age45,-1.8593758959307751e-6
+yougov,partisan|JobBusiness Executive,nonpartisan|Age55,-4.639881908405124e-6
+yougov,partisan|JobBusiness Executive,nonpartisan|Age65,-7.902425779466151e-6
+yougov,partisan|JobBusiness Executive,nonpartisan|RaceAsian,-1.4619513165734792e-5
+yougov,partisan|JobBusiness Executive,nonpartisan|RaceBlack,-2.48556041388544e-5
+yougov,partisan|JobBusiness Executive,nonpartisan|RaceHispanic,-1.2564912094999255e-5
+yougov,partisan|JobBusiness Executive,nonpartisan|JobAttorney,3.191188552233887e-5
+yougov,partisan|JobBusiness Executive,nonpartisan|JobBusiness Executive,4.941126704896193e-5
+yougov,partisan|JobBusiness Executive,nonpartisan|JobPolice Officer,3.4904982461175954e-5
+yougov,partisan|JobBusiness Executive,nonpartisan|JobSmall Business Owner,3.145262045220992e-5
+yougov,partisan|JobBusiness Executive,nonpartisan|PoliticalCity Council Member,-4.563467827255614e-6
+yougov,partisan|JobBusiness Executive,nonpartisan|PoliticalState Legislator,-2.153792544507993e-5
+yougov,partisan|JobBusiness Executive,nonpartisan|PoliticalMayor,-7.870386889278877e-6
+yougov,partisan|JobBusiness Executive,nonpartisan|PoliticalRepresentative in Congress,-4.318724226399192e-6
+yougov,partisan|JobBusiness Executive,partisan|GenderMale,7.670807127762716e-6
+yougov,partisan|JobBusiness Executive,partisan|Age45,-3.6061908291855468e-6
+yougov,partisan|JobBusiness Executive,partisan|Age55,-5.091205487539066e-6
+yougov,partisan|JobBusiness Executive,partisan|Age65,-1.1131944412221721e-6
+yougov,partisan|JobBusiness Executive,partisan|RaceAsian,1.9640194932455975e-5
+yougov,partisan|JobBusiness Executive,partisan|RaceBlack,1.899700242612329e-6
+yougov,partisan|JobBusiness Executive,partisan|RaceHispanic,2.5884179084837534e-5
+yougov,partisan|JobBusiness Executive,partisan|JobAttorney,3.5007805793787567e-4
+yougov,partisan|JobBusiness Executive,partisan|JobBusiness Executive,6.477280929469096e-4
+yougov,partisan|JobBusiness Executive,partisan|JobPolice Officer,3.4060775262928093e-4
+yougov,partisan|JobBusiness Executive,partisan|JobSmall Business Owner,3.4651611421255706e-4
+yougov,partisan|JobBusiness Executive,partisan|PoliticalCity Council Member,1.3282429658112438e-5
+yougov,partisan|JobBusiness Executive,partisan|PoliticalState Legislator,3.948077011686853e-5
+yougov,partisan|JobBusiness Executive,partisan|PoliticalMayor,2.1147048529115536e-5
+yougov,partisan|JobBusiness Executive,partisan|PoliticalRepresentative in Congress,2.752904139716258e-6
+yougov,partisan|JobBusiness Executive,partisan|PartyDemocrat,-1.4690015819162727e-5
+yougov,partisan|JobBusiness Executive,partisan|PartyRepublican,4.109060302005661e-6
+yougov,partisan|JobPolice Officer,nonpartisan|GenderMale,3.6220109575704594e-6
+yougov,partisan|JobPolice Officer,nonpartisan|Age45,8.7495373079553e-6
+yougov,partisan|JobPolice Officer,nonpartisan|Age55,5.125163746044585e-6
+yougov,partisan|JobPolice Officer,nonpartisan|Age65,6.028595003409674e-6
+yougov,partisan|JobPolice Officer,nonpartisan|RaceAsian,8.644839915687767e-6
+yougov,partisan|JobPolice Officer,nonpartisan|RaceBlack,3.48062388103128e-6
+yougov,partisan|JobPolice Officer,nonpartisan|RaceHispanic,-1.2017948500828079e-6
+yougov,partisan|JobPolice Officer,nonpartisan|JobAttorney,2.6117007272375645e-5
+yougov,partisan|JobPolice Officer,nonpartisan|JobBusiness Executive,2.63948122903272e-5
+yougov,partisan|JobPolice Officer,nonpartisan|JobPolice Officer,3.0071693043603843e-5
+yougov,partisan|JobPolice Officer,nonpartisan|JobSmall Business Owner,4.326704973130911e-5
+yougov,partisan|JobPolice Officer,nonpartisan|PoliticalCity Council Member,-7.235897797451054e-6
+yougov,partisan|JobPolice Officer,nonpartisan|PoliticalState Legislator,-3.5856669093176653e-5
+yougov,partisan|JobPolice Officer,nonpartisan|PoliticalMayor,-1.0135920095154808e-5
+yougov,partisan|JobPolice Officer,nonpartisan|PoliticalRepresentative in Congress,3.009618480646808e-7
+yougov,partisan|JobPolice Officer,partisan|GenderMale,-1.238817651199588e-5
+yougov,partisan|JobPolice Officer,partisan|Age45,-6.247798165029014e-6
+yougov,partisan|JobPolice Officer,partisan|Age55,-1.4216734338734959e-5
+yougov,partisan|JobPolice Officer,partisan|Age65,-4.365502730371076e-6
+yougov,partisan|JobPolice Officer,partisan|RaceAsian,1.5648872901961582e-5
+yougov,partisan|JobPolice Officer,partisan|RaceBlack,-6.985664907568978e-6
+yougov,partisan|JobPolice Officer,partisan|RaceHispanic,2.279836493213563e-6
+yougov,partisan|JobPolice Officer,partisan|JobAttorney,3.392440309574842e-4
+yougov,partisan|JobPolice Officer,partisan|JobBusiness Executive,3.406077526292811e-4
+yougov,partisan|JobPolice Officer,partisan|JobPolice Officer,6.642773208201913e-4
+yougov,partisan|JobPolice Officer,partisan|JobSmall Business Owner,3.3618329818121175e-4
+yougov,partisan|JobPolice Officer,partisan|PoliticalCity Council Member,8.770452993926716e-6
+yougov,partisan|JobPolice Officer,partisan|PoliticalState Legislator,2.281100751886753e-5
+yougov,partisan|JobPolice Officer,partisan|PoliticalMayor,-1.2486504672543688e-5
+yougov,partisan|JobPolice Officer,partisan|PoliticalRepresentative in Congress,2.8227707191625836e-5
+yougov,partisan|JobPolice Officer,partisan|PartyDemocrat,-2.514720247746255e-5
+yougov,partisan|JobPolice Officer,partisan|PartyRepublican,7.081360640103352e-6
+yougov,partisan|JobSmall Business Owner,nonpartisan|GenderMale,3.6666621675834728e-6
+yougov,partisan|JobSmall Business Owner,nonpartisan|Age45,1.582976262127279e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|Age55,3.6876393779898885e-6
+yougov,partisan|JobSmall Business Owner,nonpartisan|Age65,1.1880664799086169e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|RaceAsian,9.843462073325685e-8
+yougov,partisan|JobSmall Business Owner,nonpartisan|RaceBlack,-8.337568960412866e-6
+yougov,partisan|JobSmall Business Owner,nonpartisan|RaceHispanic,1.1565851006592174e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|JobAttorney,2.1289224787945262e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|JobBusiness Executive,3.7671226366855645e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|JobPolice Officer,1.5718949523508212e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|JobSmall Business Owner,4.3323486448230606e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|PoliticalCity Council Member,-2.9640189121814723e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|PoliticalState Legislator,-3.3260611235667966e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|PoliticalMayor,-2.8964481873355263e-5
+yougov,partisan|JobSmall Business Owner,nonpartisan|PoliticalRepresentative in Congress,-1.413350100731637e-5
+yougov,partisan|JobSmall Business Owner,partisan|GenderMale,-5.695923546467202e-6
+yougov,partisan|JobSmall Business Owner,partisan|Age45,-1.046718808907818e-6
+yougov,partisan|JobSmall Business Owner,partisan|Age55,5.9738126479559615e-6
+yougov,partisan|JobSmall Business Owner,partisan|Age65,-5.373775007937405e-6
+yougov,partisan|JobSmall Business Owner,partisan|RaceAsian,2.923425135962864e-5
+yougov,partisan|JobSmall Business Owner,partisan|RaceBlack,3.629733385792822e-6
+yougov,partisan|JobSmall Business Owner,partisan|RaceHispanic,1.9637095944998045e-5
+yougov,partisan|JobSmall Business Owner,partisan|JobAttorney,3.324229145035335e-4
+yougov,partisan|JobSmall Business Owner,partisan|JobBusiness Executive,3.465161142125572e-4
+yougov,partisan|JobSmall Business Owner,partisan|JobPolice Officer,3.3618329818121165e-4
+yougov,partisan|JobSmall Business Owner,partisan|JobSmall Business Owner,6.410462894922945e-4
+yougov,partisan|JobSmall Business Owner,partisan|PoliticalCity Council Member,-2.0184675460954522e-5
+yougov,partisan|JobSmall Business Owner,partisan|PoliticalState Legislator,-9.942410278367409e-7
+yougov,partisan|JobSmall Business Owner,partisan|PoliticalMayor,-2.089409651387495e-5
+yougov,partisan|JobSmall Business Owner,partisan|PoliticalRepresentative in Congress,-1.4630234729938492e-5
+yougov,partisan|JobSmall Business Owner,partisan|PartyDemocrat,-1.3127353303037264e-5
+yougov,partisan|JobSmall Business Owner,partisan|PartyRepublican,1.8613232231560638e-5
+yougov,partisan|PoliticalCity Council Member,nonpartisan|GenderMale,-3.910498051786063e-6
+yougov,partisan|PoliticalCity Council Member,nonpartisan|Age45,7.743056001117889e-6
+yougov,partisan|PoliticalCity Council Member,nonpartisan|Age55,2.138662958658401e-5
+yougov,partisan|PoliticalCity Council Member,nonpartisan|Age65,3.767234646711322e-6
+yougov,partisan|PoliticalCity Council Member,nonpartisan|RaceAsian,3.0521499315024277e-6
+yougov,partisan|PoliticalCity Council Member,nonpartisan|RaceBlack,-7.677028042081001e-6
+yougov,partisan|PoliticalCity Council Member,nonpartisan|RaceHispanic,-8.168890743673018e-6
+yougov,partisan|PoliticalCity Council Member,nonpartisan|JobAttorney,3.373862493738622e-5
+yougov,partisan|PoliticalCity Council Member,nonpartisan|JobBusiness Executive,1.91506891490535e-6
+yougov,partisan|PoliticalCity Council Member,nonpartisan|JobPolice Officer,2.9349941499594805e-5
+yougov,partisan|PoliticalCity Council Member,nonpartisan|JobSmall Business Owner,1.995680744304115e-5
+yougov,partisan|PoliticalCity Council Member,nonpartisan|PoliticalCity Council Member,1.2614394001227653e-5
+yougov,partisan|PoliticalCity Council Member,nonpartisan|PoliticalState Legislator,5.891364670317678e-6
+yougov,partisan|PoliticalCity Council Member,nonpartisan|PoliticalMayor,3.0682071759379846e-5
+yougov,partisan|PoliticalCity Council Member,nonpartisan|PoliticalRepresentative in Congress,1.933482814982318e-5
+yougov,partisan|PoliticalCity Council Member,partisan|GenderMale,1.495443738714979e-5
+yougov,partisan|PoliticalCity Council Member,partisan|Age45,2.6161239322363326e-6
+yougov,partisan|PoliticalCity Council Member,partisan|Age55,5.242216262910403e-6
+yougov,partisan|PoliticalCity Council Member,partisan|Age65,6.056329063193706e-6
+yougov,partisan|PoliticalCity Council Member,partisan|RaceAsian,-3.425349627224202e-6
+yougov,partisan|PoliticalCity Council Member,partisan|RaceBlack,1.8644851378559843e-6
+yougov,partisan|PoliticalCity Council Member,partisan|RaceHispanic,-2.3431225607551412e-5
+yougov,partisan|PoliticalCity Council Member,partisan|JobAttorney,1.946886959041094e-5
+yougov,partisan|PoliticalCity Council Member,partisan|JobBusiness Executive,1.328242965811246e-5
+yougov,partisan|PoliticalCity Council Member,partisan|JobPolice Officer,8.77045299392673e-6
+yougov,partisan|PoliticalCity Council Member,partisan|JobSmall Business Owner,-2.0184675460954495e-5
+yougov,partisan|PoliticalCity Council Member,partisan|PoliticalCity Council Member,5.156823454262008e-4
+yougov,partisan|PoliticalCity Council Member,partisan|PoliticalState Legislator,2.602646765927939e-4
+yougov,partisan|PoliticalCity Council Member,partisan|PoliticalMayor,2.53633481086443e-4
+yougov,partisan|PoliticalCity Council Member,partisan|PoliticalRepresentative in Congress,2.485766260589533e-4
+yougov,partisan|PoliticalCity Council Member,partisan|PartyDemocrat,-1.3856138622981696e-6
+yougov,partisan|PoliticalCity Council Member,partisan|PartyRepublican,2.398549556836585e-5
+yougov,partisan|PoliticalState Legislator,nonpartisan|GenderMale,-5.032800342458474e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|Age45,9.875943753747934e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|Age55,1.6682140213299e-5
+yougov,partisan|PoliticalState Legislator,nonpartisan|Age65,2.3590633090805064e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|RaceAsian,7.88544550411726e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|RaceBlack,7.180141406673406e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|RaceHispanic,3.2676100496056453e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|JobAttorney,2.179405656514783e-5
+yougov,partisan|PoliticalState Legislator,nonpartisan|JobBusiness Executive,1.8934743012049473e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|JobPolice Officer,4.014118852054661e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|JobSmall Business Owner,8.881777637278759e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|PoliticalCity Council Member,2.191710815682517e-5
+yougov,partisan|PoliticalState Legislator,nonpartisan|PoliticalState Legislator,6.2402486038788e-6
+yougov,partisan|PoliticalState Legislator,nonpartisan|PoliticalMayor,2.657669607839339e-5
+yougov,partisan|PoliticalState Legislator,nonpartisan|PoliticalRepresentative in Congress,2.557280221534142e-5
+yougov,partisan|PoliticalState Legislator,partisan|GenderMale,6.105414371493331e-6
+yougov,partisan|PoliticalState Legislator,partisan|Age45,6.198078864527176e-6
+yougov,partisan|PoliticalState Legislator,partisan|Age55,3.4102944618759035e-6
+yougov,partisan|PoliticalState Legislator,partisan|Age65,-7.103930545753064e-7
+yougov,partisan|PoliticalState Legislator,partisan|RaceAsian,-3.436827834200845e-6
+yougov,partisan|PoliticalState Legislator,partisan|RaceBlack,-7.269710545331837e-6
+yougov,partisan|PoliticalState Legislator,partisan|RaceHispanic,3.346031206380497e-6
+yougov,partisan|PoliticalState Legislator,partisan|JobAttorney,2.5648177411087525e-5
+yougov,partisan|PoliticalState Legislator,partisan|JobBusiness Executive,3.948077011686851e-5
+yougov,partisan|PoliticalState Legislator,partisan|JobPolice Officer,2.2811007518867503e-5
+yougov,partisan|PoliticalState Legislator,partisan|JobSmall Business Owner,-9.94241027836758e-7
+yougov,partisan|PoliticalState Legislator,partisan|PoliticalCity Council Member,2.602646765927939e-4
+yougov,partisan|PoliticalState Legislator,partisan|PoliticalState Legislator,5.108316810856328e-4
+yougov,partisan|PoliticalState Legislator,partisan|PoliticalMayor,2.716156484307235e-4
+yougov,partisan|PoliticalState Legislator,partisan|PoliticalRepresentative in Congress,2.5970767497296166e-4
+yougov,partisan|PoliticalState Legislator,partisan|PartyDemocrat,-2.560878334616414e-5
+yougov,partisan|PoliticalState Legislator,partisan|PartyRepublican,1.4316869973079322e-5
+yougov,partisan|PoliticalMayor,nonpartisan|GenderMale,-4.618560990381912e-6
+yougov,partisan|PoliticalMayor,nonpartisan|Age45,-1.4595861842815188e-5
+yougov,partisan|PoliticalMayor,nonpartisan|Age55,1.0822067770723204e-5
+yougov,partisan|PoliticalMayor,nonpartisan|Age65,-3.259837730461513e-6
+yougov,partisan|PoliticalMayor,nonpartisan|RaceAsian,-2.6878740592708766e-6
+yougov,partisan|PoliticalMayor,nonpartisan|RaceBlack,2.7943291315966064e-6
+yougov,partisan|PoliticalMayor,nonpartisan|RaceHispanic,-5.877564376157326e-6
+yougov,partisan|PoliticalMayor,nonpartisan|JobAttorney,1.6469739137974118e-5
+yougov,partisan|PoliticalMayor,nonpartisan|JobBusiness Executive,1.5111419636806144e-5
+yougov,partisan|PoliticalMayor,nonpartisan|JobPolice Officer,1.8526030613747704e-5
+yougov,partisan|PoliticalMayor,nonpartisan|JobSmall Business Owner,1.2422635500994746e-5
+yougov,partisan|PoliticalMayor,nonpartisan|PoliticalCity Council Member,7.735377573652192e-6
+yougov,partisan|PoliticalMayor,nonpartisan|PoliticalState Legislator,2.482582432196131e-5
+yougov,partisan|PoliticalMayor,nonpartisan|PoliticalMayor,3.874679302018439e-5
+yougov,partisan|PoliticalMayor,nonpartisan|PoliticalRepresentative in Congress,1.9487560351731346e-5
+yougov,partisan|PoliticalMayor,partisan|GenderMale,1.593346666724848e-5
+yougov,partisan|PoliticalMayor,partisan|Age45,6.738885835617443e-6
+yougov,partisan|PoliticalMayor,partisan|Age55,6.6303021482340975e-6
+yougov,partisan|PoliticalMayor,partisan|Age65,7.498054667752228e-6
+yougov,partisan|PoliticalMayor,partisan|RaceAsian,-1.603241127998334e-5
+yougov,partisan|PoliticalMayor,partisan|RaceBlack,-2.018797350612395e-5
+yougov,partisan|PoliticalMayor,partisan|RaceHispanic,-1.4481014513352968e-5
+yougov,partisan|PoliticalMayor,partisan|JobAttorney,-1.8168036659863577e-5
+yougov,partisan|PoliticalMayor,partisan|JobBusiness Executive,2.114704852911554e-5
+yougov,partisan|PoliticalMayor,partisan|JobPolice Officer,-1.248650467254369e-5
+yougov,partisan|PoliticalMayor,partisan|JobSmall Business Owner,-2.0894096513874943e-5
+yougov,partisan|PoliticalMayor,partisan|PoliticalCity Council Member,2.53633481086443e-4
+yougov,partisan|PoliticalMayor,partisan|PoliticalState Legislator,2.7161564843072357e-4
+yougov,partisan|PoliticalMayor,partisan|PoliticalMayor,5.224677255210202e-4
+yougov,partisan|PoliticalMayor,partisan|PoliticalRepresentative in Congress,2.581091626995568e-4
+yougov,partisan|PoliticalMayor,partisan|PartyDemocrat,-3.105506419280405e-6
+yougov,partisan|PoliticalMayor,partisan|PartyRepublican,1.1572691102802143e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|GenderMale,-9.513607889220818e-6
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|Age45,-1.8112730487013596e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|Age55,1.5411398817615206e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|Age65,-8.668060911604305e-6
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|RaceAsian,1.107615551103797e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|RaceBlack,4.623083020350448e-6
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|RaceHispanic,-4.61788222249136e-6
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|JobAttorney,2.4925778461518228e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|JobBusiness Executive,2.755288247580744e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|JobPolice Officer,2.468882149349279e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|JobSmall Business Owner,2.407746521692276e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalCity Council Member,2.239596781770682e-6
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalState Legislator,1.0345089117832258e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalMayor,2.2659240184458867e-5
+yougov,partisan|PoliticalRepresentative in Congress,nonpartisan|PoliticalRepresentative in Congress,3.4338789623064263e-5
+yougov,partisan|PoliticalRepresentative in Congress,partisan|GenderMale,2.1925412372429555e-6
+yougov,partisan|PoliticalRepresentative in Congress,partisan|Age45,1.7366826734630258e-5
+yougov,partisan|PoliticalRepresentative in Congress,partisan|Age55,8.151210746711896e-6
+yougov,partisan|PoliticalRepresentative in Congress,partisan|Age65,9.816075407391124e-6
+yougov,partisan|PoliticalRepresentative in Congress,partisan|RaceAsian,4.6878245582748094e-6
+yougov,partisan|PoliticalRepresentative in Congress,partisan|RaceBlack,-9.775084717673603e-6
+yougov,partisan|PoliticalRepresentative in Congress,partisan|RaceHispanic,-1.8270289677317188e-5
+yougov,partisan|PoliticalRepresentative in Congress,partisan|JobAttorney,2.0502276336806852e-5
+yougov,partisan|PoliticalRepresentative in Congress,partisan|JobBusiness Executive,2.7529041397162322e-6
+yougov,partisan|PoliticalRepresentative in Congress,partisan|JobPolice Officer,2.8227707191625805e-5
+yougov,partisan|PoliticalRepresentative in Congress,partisan|JobSmall Business Owner,-1.4630234729938503e-5
+yougov,partisan|PoliticalRepresentative in Congress,partisan|PoliticalCity Council Member,2.485766260589533e-4
+yougov,partisan|PoliticalRepresentative in Congress,partisan|PoliticalState Legislator,2.5970767497296177e-4
+yougov,partisan|PoliticalRepresentative in Congress,partisan|PoliticalMayor,2.581091626995568e-4
+yougov,partisan|PoliticalRepresentative in Congress,partisan|PoliticalRepresentative in Congress,5.524923565511115e-4
+yougov,partisan|PoliticalRepresentative in Congress,partisan|PartyDemocrat,2.9745275804628126e-6
+yougov,partisan|PoliticalRepresentative in Congress,partisan|PartyRepublican,1.2873122509447145e-5
+yougov,partisan|PartyDemocrat,nonpartisan|GenderMale,-5.774109662657291e-6
+yougov,partisan|PartyDemocrat,nonpartisan|Age45,-6.709013045093983e-6
+yougov,partisan|PartyDemocrat,nonpartisan|Age55,-2.273982831762414e-6
+yougov,partisan|PartyDemocrat,nonpartisan|Age65,-8.178632175825938e-6
+yougov,partisan|PartyDemocrat,nonpartisan|RaceAsian,-3.042398553838022e-6
+yougov,partisan|PartyDemocrat,nonpartisan|RaceBlack,4.954899628741896e-6
+yougov,partisan|PartyDemocrat,nonpartisan|RaceHispanic,1.4392492777816274e-5
+yougov,partisan|PartyDemocrat,nonpartisan|JobAttorney,1.7650109386004006e-6
+yougov,partisan|PartyDemocrat,nonpartisan|JobBusiness Executive,-1.695426276960821e-5
+yougov,partisan|PartyDemocrat,nonpartisan|JobPolice Officer,-1.6420979942126534e-5
+yougov,partisan|PartyDemocrat,nonpartisan|JobSmall Business Owner,-9.131439990902246e-6
+yougov,partisan|PartyDemocrat,nonpartisan|PoliticalCity Council Member,-1.0385996548698966e-5
+yougov,partisan|PartyDemocrat,nonpartisan|PoliticalState Legislator,-1.2147399160802843e-5
+yougov,partisan|PartyDemocrat,nonpartisan|PoliticalMayor,-1.989794502360199e-6
+yougov,partisan|PartyDemocrat,nonpartisan|PoliticalRepresentative in Congress,-7.06457441846952e-7
+yougov,partisan|PartyDemocrat,partisan|GenderMale,-8.25681537157656e-6
+yougov,partisan|PartyDemocrat,partisan|Age45,-3.7636139238622186e-6
+yougov,partisan|PartyDemocrat,partisan|Age55,9.32372184996179e-6
+yougov,partisan|PartyDemocrat,partisan|Age65,5.153988109587086e-6
+yougov,partisan|PartyDemocrat,partisan|RaceAsian,-6.385195212315982e-6
+yougov,partisan|PartyDemocrat,partisan|RaceBlack,4.840852475275584e-6
+yougov,partisan|PartyDemocrat,partisan|RaceHispanic,1.0591149318034908e-5
+yougov,partisan|PartyDemocrat,partisan|JobAttorney,-3.939970274824965e-5
+yougov,partisan|PartyDemocrat,partisan|JobBusiness Executive,-1.469001581916273e-5
+yougov,partisan|PartyDemocrat,partisan|JobPolice Officer,-2.5147202477462546e-5
+yougov,partisan|PartyDemocrat,partisan|JobSmall Business Owner,-1.3127353303037254e-5
+yougov,partisan|PartyDemocrat,partisan|PoliticalCity Council Member,-1.3856138622981745e-6
+yougov,partisan|PartyDemocrat,partisan|PoliticalState Legislator,-2.5608783346164132e-5
+yougov,partisan|PartyDemocrat,partisan|PoliticalMayor,-3.1055064192804076e-6
+yougov,partisan|PartyDemocrat,partisan|PoliticalRepresentative in Congress,2.9745275804628236e-6
+yougov,partisan|PartyDemocrat,partisan|PartyDemocrat,2.9043070973280746e-4
+yougov,partisan|PartyDemocrat,partisan|PartyRepublican,1.0946617558879512e-4
+yougov,partisan|PartyRepublican,nonpartisan|GenderMale,7.99364444463152e-6
+yougov,partisan|PartyRepublican,nonpartisan|Age45,6.410500695103606e-7
+yougov,partisan|PartyRepublican,nonpartisan|Age55,-8.531421947219696e-6
+yougov,partisan|PartyRepublican,nonpartisan|Age65,-9.519018598569089e-7
+yougov,partisan|PartyRepublican,nonpartisan|RaceAsian,-7.655726277936448e-6
+yougov,partisan|PartyRepublican,nonpartisan|RaceBlack,-1.1729141004862228e-5
+yougov,partisan|PartyRepublican,nonpartisan|RaceHispanic,-7.25632683533622e-6
+yougov,partisan|PartyRepublican,nonpartisan|JobAttorney,-5.665834444453885e-7
+yougov,partisan|PartyRepublican,nonpartisan|JobBusiness Executive,5.62686001146801e-6
+yougov,partisan|PartyRepublican,nonpartisan|JobPolice Officer,1.8277544218433168e-5
+yougov,partisan|PartyRepublican,nonpartisan|JobSmall Business Owner,2.1084861694687392e-5
+yougov,partisan|PartyRepublican,nonpartisan|PoliticalCity Council Member,-1.061391915758948e-5
+yougov,partisan|PartyRepublican,nonpartisan|PoliticalState Legislator,-9.783631039722832e-6
+yougov,partisan|PartyRepublican,nonpartisan|PoliticalMayor,-1.4914622196581801e-5
+yougov,partisan|PartyRepublican,nonpartisan|PoliticalRepresentative in Congress,-2.4445310705638744e-6
+yougov,partisan|PartyRepublican,partisan|GenderMale,2.7333741858451913e-6
+yougov,partisan|PartyRepublican,partisan|Age45,-1.3044829770215333e-5
+yougov,partisan|PartyRepublican,partisan|Age55,1.0071788725362742e-5
+yougov,partisan|PartyRepublican,partisan|Age65,5.389781910568984e-6
+yougov,partisan|PartyRepublican,partisan|RaceAsian,-1.2414526292864442e-5
+yougov,partisan|PartyRepublican,partisan|RaceBlack,-2.0951932407926486e-5
+yougov,partisan|PartyRepublican,partisan|RaceHispanic,-3.980989228228318e-6
+yougov,partisan|PartyRepublican,partisan|JobAttorney,-1.5501104294116854e-5
+yougov,partisan|PartyRepublican,partisan|JobBusiness Executive,4.109060302005637e-6
+yougov,partisan|PartyRepublican,partisan|JobPolice Officer,7.081360640103339e-6
+yougov,partisan|PartyRepublican,partisan|JobSmall Business Owner,1.8613232231560628e-5
+yougov,partisan|PartyRepublican,partisan|PoliticalCity Council Member,2.3985495568365842e-5
+yougov,partisan|PartyRepublican,partisan|PoliticalState Legislator,1.4316869973079334e-5
+yougov,partisan|PartyRepublican,partisan|PoliticalMayor,1.1572691102802143e-5
+yougov,partisan|PartyRepublican,partisan|PoliticalRepresentative in Congress,1.2873122509447154e-5
+yougov,partisan|PartyRepublican,partisan|PartyDemocrat,1.0946617558879509e-4
+yougov,partisan|PartyRepublican,partisan|PartyRepublican,2.836424874499409e-4

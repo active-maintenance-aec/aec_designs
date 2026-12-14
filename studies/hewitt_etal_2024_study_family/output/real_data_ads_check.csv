@@ -1,0 +1,10 @@
+cell,ads,largest_estimate_gap,largest_se_gap
+favorability | 2018,132,0,3.552713678800501e-15
+favorability | 2020 Downballot,131,0,0
+favorability | 2020 Presidential,170,0,0
+votechoice | 2018,102,0,1.7763568394002505e-15
+votechoice | 2020 Downballot,181,0,0
+votechoice | 2020 Presidential,292,0,0
+votechoice_dichotomized | 2018,102,0,2.6645352591003757e-15
+votechoice_dichotomized | 2020 Downballot,181,0,0
+votechoice_dichotomized | 2020 Presidential,292,0,0

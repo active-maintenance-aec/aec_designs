@@ -1,0 +1,2 @@
+f_observed,declared_p,published_p,b_treated,p_treated,b_adjacent,p_adjacent,seeded_p,seeded_p_treated,seeded_p_adjacent,reproduces,seeded_moves
+0.12867107504951988,0.8974,0.8974,-0.014277800966352667,0.79,0.00428044547072841,0.9265,0.9082,0.8186,0.9342,TRUE,TRUE

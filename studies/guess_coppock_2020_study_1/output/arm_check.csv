@@ -1,0 +1,5 @@
+Z,sample,rows,answered_scale,answered_support
+control,wave 2 respondents,730,716,724
+pro_information,wave 2 respondents,702,685,692
+con_information,wave 2 respondents,690,676,683
+all arms,wave 1 rows in the deposit (no arm and no weight for the 556 who did not complete wave 2),2678,NA,NA
