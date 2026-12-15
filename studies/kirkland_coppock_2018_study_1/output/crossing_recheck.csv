@@ -1,0 +1,142 @@
+model,n,tasks,inquiry,method,sims,power_new,power_old,sims_old,se_new,z_old_vs_new
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: 45,Published,4000,0.16775,0.142,500,0.00590783245996363,1.5427891136728982
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: 55,Published,4000,0.17575,0.15,500,0.00601793024012409,1.5089331568355906
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: 65,Published,4000,0.17225,0.154,500,0.00597034206515841,1.0603782788860825
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Asian,Published,4000,0.1635,0.168,500,0.00584738723704869,-0.2540533011328186
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Attorney,Published,4000,0.14375,0.164,500,0.00554720509581176,-1.159550625847647
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Black,Published,4000,0.1615,0.154,500,0.00581845662525725,0.4370949727288277
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Business Executive,Published,4000,0.137,0.124,500,0.0054367039647198,0.8274956425652413
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: City Council Member,Published,4000,0.12875,0.118,500,0.00529559811305578,0.6994759454289565
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Hispanic,Published,4000,0.1565,0.148,500,0.00574473128179203,0.5033253231927387
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Male,Published,4000,0.28325,0.268,500,0.00712424447748671,0.724461994466585
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Mayor,Published,4000,0.1415,0.142,500,0.00551084725790871,-0.03020382086448088
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Police Officer,Published,4000,0.14,0.134,500,0.00548634668973808,0.37054831695345
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Representative in Congress,Published,4000,0.1415,0.148,500,0.00551084725790871,-0.38668463086041466
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: Small Business Owner,Published,4000,0.1425,0.14,500,0.00552706409407381,0.15176664937439516
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Difference: State Legislator,Published,4000,0.12925,0.138,500,0.00530434815740822,-0.5364484125925364
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: 45,Published,4000,0.78075,0.796,500,0.00654177799799106,-0.7954337847674982
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: 55,Published,4000,0.78575,0.806,500,0.00648742894951459,-1.0750389617668823
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: 65,Published,4000,0.77375,0.786,500,0.00661552978793082,-0.628268549457298
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Asian,Published,4000,0.7795,0.814,500,0.00655514587938361,-1.855326959643373
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Attorney,Published,4000,0.69175,0.73,500,0.00730123170259648,-1.808135801150873
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Black,Published,4000,0.78725,0.796,500,0.006470846882364,-0.4569705519293195
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Business Executive,Published,4000,0.6905,0.68,500,0.00730940746572524,0.4750073985704942
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: City Council Member,Published,4000,0.6905,0.696,500,0.00730940746572524,-0.2519345610509082
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Hispanic,Published,4000,0.78675,0.778,500,0.00647638860592846,0.4445718057954688
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Male,Published,4000,0.97375,0.964,500,0.00252789129018634,1.1198892376084817
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Mayor,Published,4000,0.69,0.716,500,0.00731266025465425,-1.2120415275921772
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Police Officer,Published,4000,0.68575,0.688,500,0.00733990697318433,-0.10235881314581637
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Representative in Congress,Published,4000,0.68825,0.678,500,0.00732396643732069,0.4629191056552819
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: Small Business Owner,Published,4000,0.69725,0.722,500,0.00726451026394759,-1.1613127538775505
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Nonpartisan: State Legislator,Published,4000,0.6885,0.71,500,0.0073223587388218,-0.9965919340036608
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: 45,Published,4000,0.277,0.28,500,0.00707585683857439,-0.14091065857314947
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: 55,Published,4000,0.27975,0.278,500,0.00709735756285393,0.08233088429704828
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: 65,Published,4000,0.27775,0.278,500,0.00708175362286771,-0.01176443579192012
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Asian,Published,4000,0.29175,0.268,500,0.00718734891145546,1.1271124471519538
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Attorney,Published,4000,0.237,0.236,500,0.00672367087237321,0.0496404318309147
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Black,Published,4000,0.28675,0.28,500,0.00715060202885043,0.3166777387708262
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Business Executive,Published,4000,0.236,0.232,500,0.00671386624829538,0.19964395303264756
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: City Council Member,Published,4000,0.233,0.252,500,0.00668414168012617,-0.92526764887021
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Democrat,Published,4000,0.35375,0.34,500,0.00755994274945253,0.611290609746634
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Hispanic,Published,4000,0.28475,0.294,500,0.00713560504617513,-0.4284773523791876
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Male,Published,4000,0.49675,0.468,500,0.00790552714086796,1.2144220960611631
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Mayor,Published,4000,0.235,0.242,500,0.00670400999402596,-0.3449423866074793
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Police Officer,Published,4000,0.2315,0.252,500,0.00666910320058102,-0.9985528944179412
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Representative in Congress,Published,4000,0.234,0.238,500,0.00669410188150733,-0.19814537009359745
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Republican,Published,4000,0.36025,0.344,500,0.00759061818134728,0.7203071613660972
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: Small Business Owner,Published,4000,0.233,0.25,500,0.00668414168012617,-0.8298334728996357
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,5,Partisan: State Legislator,Published,4000,0.23725,0.216,500,0.00672611398766033,1.084510338562541
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: 45,Published,4000,0.479,0.454,500,0.00789871825045051,1.0581848245895706
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: 55,Published,4000,0.47225,0.462,500,0.00789350900265528,0.4333662351043744
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: 65,Published,4000,0.4925,0.46,500,0.00790480470979517,1.3742521058188988
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Asian,Published,4000,0.471,0.5,500,0.0078923855709158,-1.2229759439087815
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Attorney,Published,4000,0.41025,0.382,500,0.00777728965482191,1.2240588072928922
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Black,Published,4000,0.46325,0.502,500,0.00788431096386995,-1.6343456649199075
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Business Executive,Published,4000,0.40925,0.376,500,0.00777438803861757,1.4447114931723617
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: City Council Member,Published,4000,0.409,0.416,500,0.00777365744035585,-0.29948521326907296
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Hispanic,Published,4000,0.47025,0.49,500,0.0078916876759664,-0.8330451162897852
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Male,Published,4000,0.7725,0.782,500,0.00662841892912631,-0.4842353105265017
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Mayor,Published,4000,0.4085,0.41,500,0.00777219000668408,-0.0642997407864859
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Police Officer,Published,4000,0.40425,0.392,500,0.00775938041179835,0.5286856007122387
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Representative in Congress,Published,4000,0.4005,0.398,500,0.00774757623389405,0.10766095947368218
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: Small Business Owner,Published,4000,0.41525,0.378,500,0.00779130023648171,1.616609189972378
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Difference: State Legislator,Published,4000,0.41125,0.408,500,0.00778015805591377,0.13939349098465853
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: 45,Published,4000,1,0.998,500,0,1.0010015025043832
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: 55,Published,4000,1,1,500,0,NA
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: 65,Published,4000,0.9995,1,500,3.5346499119429955e-4,-1.4145672484013987
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Asian,Published,4000,0.9995,1,500,3.5346499119429955e-4,-1.4145672484013987
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Attorney,Published,4000,0.99825,0.996,500,6.608588162383908e-4,0.7761050724229807
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Black,Published,4000,0.9995,1,500,3.5346499119429955e-4,-1.4145672484013987
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Business Executive,Published,4000,0.99875,0.994,500,5.586674995021577e-4,1.3576910663190274
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: City Council Member,Published,4000,0.99775,0.998,500,7.491557748559332e-4,-0.1171601733810742
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Hispanic,Published,4000,0.99975,1,500,2.4996874804661704e-4,-1.000125023442329
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Male,Published,4000,1,1,500,0,NA
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Mayor,Published,4000,0.9985,0.998,500,6.119129840099706e-4,0.23927998910742793
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Police Officer,Published,4000,0.99775,0.996,500,7.491557748559332e-4,0.5992154801409322
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Representative in Congress,Published,4000,0.998,1,500,7.063993204979748e-4,-2.831259801595089
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: Small Business Owner,Published,4000,0.99875,1,500,5.586674995021577e-4,-2.2374668315480655
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Nonpartisan: State Legislator,Published,4000,0.999,1,500,4.997499374687306e-4,-2.0010007506255483
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: 45,Published,4000,0.79025,0.806,500,0.00643729247238309,-0.8369059868370298
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: 55,Published,4000,0.783,0.81,500,0.00651749568469362,-1.4426384015371487
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: 65,Published,4000,0.786,0.796,500,0.0064846742400833,-0.5221245196272667
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Asian,Published,4000,0.79275,0.792,500,0.00640892809875411,0.03896188750353906
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Attorney,Published,4000,0.7065,0.728,500,0.00719996093739403,-1.0159253016455707
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Black,Published,4000,0.8025,0.766,500,0.00629471504517877,1.8293235993428736
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Business Executive,Published,4000,0.70175,0.738,500,0.00723354922392873,-1.730046708444932
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: City Council Member,Published,4000,0.69225,0.698,500,0.00729794384570065,-0.2638692095396478
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Democrat,Published,4000,0.8905,0.894,500,0.00493735126358253,-0.23930795310059788
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Hispanic,Published,4000,0.79375,0.784,500,0.00639747875143012,0.5004175280780022
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Male,Published,4000,0.974,0.978,500,0.002516147849392,-0.5693236414083033
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Mayor,Published,4000,0.6925,0.722,500,0.00729629614941718,-1.3834862628695386
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Police Officer,Published,4000,0.70475,0.712,500,0.00721244475715412,-0.3372525845593234
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Representative in Congress,Published,4000,0.69625,0.678,500,0.00727127804275149,0.8248689860381133
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Republican,Published,4000,0.8795,0.894,500,0.00514732333353948,-0.9865476548800072
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: Small Business Owner,Published,4000,0.70575,0.744,500,0.00720532680556544,-1.8385073489127544
+"Ex ante, effect = 0.05, partisan ratio = 0.5",4800,5,Partisan: State Legislator,Published,4000,0.68825,0.716,500,0.00732396643732069,-1.2933887016954086
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: 45,Published,4000,0.482,0.536,500,0.00790056959971874,-2.2822690440554756
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: 55,Published,4000,0.48675,0.488,500,0.00790291777604955,-0.05272018315060611
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: 65,Published,4000,0.4975,0.456,500,0.00790559532862642,1.7558497661527264
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Asian,Published,4000,0.498,0.468,500,0.00790563090461476,1.26722120196811
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Attorney,Published,4000,0.411,0.424,500,0.00777944406754107,-0.5548427765601587
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Black,Published,4000,0.49125,0.454,500,0.00790448349830651,1.5765667205805844
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Business Executive,Published,4000,0.40975,0.398,500,0.00777584300092279,0.5058007494337248
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: City Council Member,Published,4000,0.4035,0.376,500,0.00775705727064071,1.1951778823768109
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Hispanic,Published,4000,0.48375,0.466,500,0.00790151785260275,0.7499927203468871
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Male,Published,4000,0.77175,0.788,500,0.00663611214303977,-0.8356440436181006
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Mayor,Published,4000,0.402,0.4,500,0.00775235448105928,0.08605840825649531
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Police Officer,Published,4000,0.404,0.41,500,0.00775860812259518,-0.257248823483233
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Representative in Congress,Published,4000,0.40225,0.376,500,0.00775314351569735,1.1409170254663283
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: Small Business Owner,Published,4000,0.41125,0.414,500,0.00778015805591377,-0.11771728969247132
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Difference: State Legislator,Published,4000,0.40225,0.392,500,0.00775314351569735,0.44240944889835887
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: 45,Published,4000,1,1,500,0,NA
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: 55,Published,4000,1,0.996,500,0,1.4170505031628402
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: 65,Published,4000,0.99975,1,500,2.4996874804661704e-4,-1.000125023442329
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Asian,Published,4000,0.99975,1,500,2.4996874804661704e-4,-1.000125023442329
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Attorney,Published,4000,0.9975,1,500,7.895805848676795e-4,-3.166237934306484
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Black,Published,4000,0.99975,1,500,2.4996874804661704e-4,-1.000125023442329
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Business Executive,Published,4000,0.99975,0.998,500,2.4996874804661704e-4,0.869100967002928
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: City Council Member,Published,4000,0.99875,0.998,500,5.586674995021577e-4,0.361509416279333
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Hispanic,Published,4000,1,1,500,0,NA
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Male,Published,4000,1,1,500,0,NA
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Mayor,Published,4000,0.9995,1,500,3.5346499119429955e-4,-1.4145672484013987
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Police Officer,Published,4000,0.99875,0.998,500,5.586674995021577e-4,0.361509416279333
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Representative in Congress,Published,4000,0.9985,1,500,6.119129840099706e-4,-2.451328929434033
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: Small Business Owner,Published,4000,0.998,0.998,500,7.063993204979748e-4,0
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Nonpartisan: State Legislator,Published,4000,0.99875,0.994,500,5.586674995021577e-4,1.3576910663190274
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: 45,Published,4000,0.805,0.776,500,0.0062644832189096,1.474359061704334
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: 55,Published,4000,0.797,0.79,500,0.00635985455808542,0.36281229774472806
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: 65,Published,4000,0.7915,0.806,500,0.00642315635026892,-0.7706827012376442
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Asian,Published,4000,0.78575,0.808,500,0.00648742894951459,-1.1853251372998674
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Attorney,Published,4000,0.693,0.682,500,0.00729299321266652,0.498488416480263
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Black,Published,4000,0.784,0.818,500,0.00650661202162846,-1.843670314266017
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Business Executive,Published,4000,0.691,0.678,500,0.00730614467417666,0.587273095646055
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: City Council Member,Published,4000,0.6955,0.7,500,0.00727632719852536,-0.2069222648279021
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Democrat,Published,4000,0.89025,0.876,500,0.00494229039768,0.9166418652367068
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Hispanic,Published,4000,0.778,0.782,500,0.00657107297174517,-0.20408933608711025
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Male,Published,4000,0.974,0.982,500,0.002516147849392,-1.239111828664152
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Mayor,Published,4000,0.696,0.71,500,0.00727296363252285,-0.6494467810539344
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Police Officer,Published,4000,0.68825,0.678,500,0.00732396643732069,0.4629191056552819
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Representative in Congress,Published,4000,0.70925,0.68,500,0.00718008421782084,1.3257794411288626
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Republican,Published,4000,0.89075,0.886,500,0.00493240401579189,0.3157302596744108
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: Small Business Owner,Published,4000,0.70025,0.686,500,0.00724396192528646,0.6482075901154072
+"Ex ante, effect = 0.05, partisan ratio = 0.5",1204,20,Partisan: State Legislator,Published,4000,0.702,0.702,500,0.00723180475400159,0

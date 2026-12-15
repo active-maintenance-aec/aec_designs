@@ -1,0 +1,10 @@
+model,n_blocks,blocked,inquiry,method,sims,power_new,se_new,sims_old,power_old,z_old_vs_new
+"Ex ante household, effect = 0.03",7458,TRUE,ATE_evaluation,Block FE,4000,0.23975,0.00675036920286587,500,0.238,0.08660825129830203
+"Ex ante household, effect = 0.03",7458,TRUE,ATE_evaluation,OLS pre,4000,0.7975,0.006354009560899323,500,0.806,-0.4523443633023569
+"Ex ante household, effect = 0.03",7458,TRUE,ATE_evaluation,Published,4000,0.6795,0.007378681284619901,500,0.658,0.9571953595480331
+"Ex ante household, effect = 0.03",7458,TRUE,ATE_identification,Block FE,4000,0.25975,0.006933252077849182,500,0.22,2.0095502316590013
+"Ex ante household, effect = 0.03",7458,TRUE,ATE_identification,OLS pre,4000,0.79,0.006440108694734895,500,0.814,-1.293461339044455
+"Ex ante household, effect = 0.03",7458,TRUE,ATE_identification,Published,4000,0.7215,0.007087625660261693,500,0.698,1.081874106157167
+"Ex ante household, effect = 0.03",7458,TRUE,ATE_party_id,Block FE,4000,0.24625,0.00681195525344963,500,0.226,1.0172787849220322
+"Ex ante household, effect = 0.03",7458,TRUE,ATE_party_id,OLS pre,4000,0.76675,0.006686636626511119,500,0.776,-0.466981700940069
+"Ex ante household, effect = 0.03",7458,TRUE,ATE_party_id,Published,4000,0.69875,0.007254282140570492,500,0.694,0.21740721822127992

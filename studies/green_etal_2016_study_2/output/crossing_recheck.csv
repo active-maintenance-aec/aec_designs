@@ -1,0 +1,9 @@
+model,districts,n_drawn,inquiry,method,power_new,sims_new,se_new,power_old,sims_old
+"Ex ante, effect = 0.5, slope = 0",276,18,ATE_direct,IPW,0.818,4000,0.00610073766031617,0.818,500
+"Ex ante, effect = 0.5, slope = 0",276,18,ATE_direct,IPW covariates,0.84125,4000,0.005778157956909796,0.85,500
+"Ex ante, effect = 0.5, slope = 0",276,18,ATE_direct,"RI, IPW covariates",0.8315,4000,0.005918355979492953,0.828,500
+"Ex ante, effect = 0.5, slope = 0",276,18,ATE_direct,Unweighted DIM,0.7675,4000,0.006679141973337593,0.78,500
+"Ex ante, effect = 0.5, slope = 0",276,18,ATE_spillover,IPW,0.925,4000,0.00416458281223942,0.906,500
+"Ex ante, effect = 0.5, slope = 0",276,18,ATE_spillover,IPW covariates,0.94525,4000,0.0035969583504677936,0.93,500
+"Ex ante, effect = 0.5, slope = 0",276,18,ATE_spillover,"RI, IPW covariates",0.942,4000,0.0036958084365940843,0.952,500
+"Ex ante, effect = 0.5, slope = 0",276,18,ATE_spillover,Unweighted DIM,0.777,4000,0.0065816221404757045,0.804,500

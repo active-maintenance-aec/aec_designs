@@ -18,7 +18,15 @@ s2_diag <-
   left_join(s2_models, by = "design") |>
   mutate(method = str_extract(estimator, "[A-Za-z]+$"))
 s2_range <- function(x, digits = 2) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x, na.rm = TRUE))), " to ")
-s2_var <- read_csv(file.path("studies", s2, "output", "variations.csv"), show_col_types = FALSE)
+# The 4,000-simulation rechecks replace the 500-simulation power for the cells they cover (Studies 2 and 4 and the welfare wording experiment).
+s2_recheck <-
+  read_csv(file.path("studies", s2, "output", "crossing_recheck.csv"), show_col_types = FALSE) |>
+  select(model, n, share, inquiry, method, power_new)
+s2_var <-
+  read_csv(file.path("studies", s2, "output", "variations.csv"), show_col_types = FALSE) |>
+  left_join(s2_recheck, by = c("model", "n", "share", "inquiry", "method")) |>
+  mutate(rechecked = !is.na(power_new), power = coalesce(power_new, power)) |>
+  select(-power_new)
 s2_real <- read_csv(file.path("studies", s2, "output", "real_data_check.csv"), show_col_types = FALSE)
 s2_extra <- read_csv(file.path("studies", s2, "output", "real_data_extra.csv"), show_col_types = FALSE)
 s2_assign <- read_csv(file.path("studies", s2, "output", "assignment_check.csv"), show_col_types = FALSE)
@@ -63,7 +71,14 @@ s1_mde <- function(on, size = 2976) {
 ```
 
 ```{r}
-variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+s4_recheck <-
+  read_csv(file.path("studies", study, "output", "crossing_recheck.csv"), show_col_types = FALSE) |>
+  select(model, n, share, screen_first, inquiry, method, power_new)
+variations <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  left_join(s4_recheck, by = c("model", "n", "share", "screen_first", "inquiry", "method")) |>
+  mutate(rechecked = !is.na(power_new), power = coalesce(power_new, power)) |>
+  select(-power_new)
 dim_rows <- filter(variations, share == 0.5, !screen_first, method == "DIM", str_starts(inquiry, "replication"))
 # The SD of the estimates differs a little across models, so the MDE rests on the three ex ante models that the power claims use.
 mde <-
@@ -85,7 +100,9 @@ power_check <-
   mutate(mde = 2.8 * sd_estimate, ratio = mean_estimand / mde) |>
   slice_min(abs(ratio - 1))
 # The first simulated size at which the published estimator passes power 0.8 under an ex ante effect.
-first_pass <- function(group, effect) dim_rows |> filter(family == "Ex ante", str_detect(inquiry, group), near(.data$effect, .env$effect), power > 0.8) |> slice_min(n)
+first_pass <- function(group, effect) dim_rows |> filter(family == "Ex ante", str_detect(inquiry, group), near(.data$effect, .env$effect), power > 0.8, !(rechecked & abs(power - 0.8) <= 0.013)) |> slice_min(n)
+# The rechecked power (4,000 simulations) at a size, to three decimals.
+rechecked_power <- function(group, effect, size) sprintf("%.3f", dim_rows$power[dim_rows$family == "Ex ante" & str_detect(dim_rows$inquiry, group) & near(dim_rows$effect, effect) & dim_rows$n == size])
 diagnosands <- read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE)
 diagnosis_power <- function(inquiry) str_flatten(unique(sprintf("%.2f", range(diagnosands$power[diagnosands$design == "Ex ante, effect = 0.1, slope = 0" & diagnosands$inquiry == inquiry]))), " to ")
 ```
@@ -98,7 +115,7 @@ Study 3 gave respondents information about income inequality in Trump and White'
 
 Study 4 screened respondents in two Lucid samples (1,087 in the original and 2,952 in the replication) for conflicting answers on the size of government and on education spending, and assigned each respondent with probability one half to a correction that pointed the conflict out. The declaration formalizes the two samples as one design, with the correction's effect defined within the screened small-government and large-government groups, and the declared estimator reproduces every estimate in the paper's Table 4. The diagnosis finds the estimators unbiased, with standard errors that cover, and power of `r diagnosis_power("replication_small")` for an effect of 0.1 in the replication's small-government group but `r diagnosis_power("replication_large")` in its large-government group, into which 3.8 percent of respondents screen. The redesign varies the number of respondents screened, the probability of the correction, and whether only the screened are assigned, and only the number of respondents matters. The lesson for the next experiment is that an effect of 0.1 in the small-government group is detected at the replication's size, while the large-government group needs about `r scales::label_comma()(first_pass("large", 0.1)$n)` respondents screened, or an oversample of that group.
 
-The welfare wording experiment, a second randomization in the same two Lucid surveys, asked every respondent whether the government spends too much or too little on 'aid to the poor' or on 'welfare', then two items asked identically in both arms. The declared estimators reproduce every estimate in Appendix Table C4. The diagnosis finds the estimators unbiased with standard errors that cover, and power of 0.78 for an effect of 0.1 control standard deviations on the target question in the replication (0.81 with covariate adjustment). The lesson for the next experiment is that the wording's effect (0.46 points, 6.4 times the minimum detectable effect) is easy to find while the two null items are not: the inequality item's minimum detectable effect is 0.46 of the target effect, and ruling out a tenth of it needs about 64,000 respondents.
+The welfare wording experiment, a second randomization in the same two Lucid surveys, asked every respondent whether the government spends too much or too little on 'aid to the poor' or on 'welfare', then two items asked identically in both arms. The declared estimators reproduce every estimate in Appendix Table C4. The diagnosis finds the estimators unbiased with standard errors that cover, and power of 0.798 for an effect of 0.1 control standard deviations on the target question in the replication, at the threshold (0.842 with covariate adjustment; 4,000 simulations). The lesson for the next experiment is that the wording's effect (0.46 points, 6.4 times the minimum detectable effect) is easy to find while the two null items are not: the inequality item's minimum detectable effect is 0.46 of the target effect, and ruling out a tenth of it needs about 64,000 respondents.
 
 ## Study 1: the op-eds, in the Lucid replication
 
@@ -569,13 +586,14 @@ variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", linetyp
 ```
 
 ```{r}
-s2_first <- function(eff, meth) s2_var |> filter(family == "Ex ante", share == 0.5, effect == eff, method == meth, inquiry == "replication_employers", power > 0.8) |> slice_min(n)
+# A rechecked cell within 0.013 of 0.8 is at the threshold, not a pass.
+s2_first <- function(eff, meth) s2_var |> filter(family == "Ex ante", share == 0.5, effect == eff, method == meth, inquiry == "replication_employers", power > 0.8, !(rechecked & abs(power - 0.8) <= 0.013)) |> slice_min(n)
 s2_at <- function(eff, meth, size, share_ = 0.5) s2_var |> filter(family == "Ex ante", share == share_, effect == eff, method == meth, inquiry == "replication_employers", n == size)
 s2_sd_ratio <- s2_var |> filter(family == "Ex ante", share == 0.5, n == 2976) |> select(inquiry, effect, method, sd_estimate) |> pivot_wider(names_from = method, values_from = sd_estimate) |> mutate(ratio = Lin / DIM)
 s2_share_ratio <- function(share_) s2_at(0.1, "DIM", 2976, share_)$sd_estimate / s2_at(0.1, "DIM", 2976)$sd_estimate
 ```
 
-The lines are the two estimators at each hypothesized effect. For an effect of 0.1 standard deviation the published estimator's power is `r sprintf("%.3f", s2_at(0.1, "DIM", 2976)$power)` at the replication's size, short of 0.8, and first passes 0.8 at `r scales::label_comma()(s2_first(0.1, "DIM")$n)` respondents (`r sprintf("%.3f", s2_first(0.1, "DIM")$power)`; `r sprintf("%.3f", s2_at(0.1, "DIM", 2000)$power)` at 2,000). Lin's adjustment passes at the replication's size (`r sprintf("%.3f", s2_at(0.1, "Lin", 2976)$power)`), because its standard deviation is `r sprintf("%.2f", mean(s2_sd_ratio$ratio[s2_sd_ratio$inquiry == "replication_employers"]))` of the difference in means: party identification, sex, education, and age predict these answers a little, worth about the same as `r sprintf("%.0f", 100 * (1 / mean(s2_sd_ratio$ratio[s2_sd_ratio$inquiry == "replication_employers"])^2 - 1))` percent more respondents. For an effect of 0.05 standard deviation, `r scales::label_comma()(s2_first(0.05, "DIM")$n)` respondents are the first simulated size past 0.8 for the difference in means (`r sprintf("%.3f", s2_first(0.05, "DIM")$power)`; `r sprintf("%.3f", s2_at(0.05, "DIM", 12000)$power)` at 12,000) and `r scales::label_comma()(s2_first(0.05, "Lin")$n)` for Lin (`r sprintf("%.3f", s2_first(0.05, "Lin")$power)`). Allocation matters little: moving the share to 0.3 or 0.7 raises the standard deviation by `r sprintf("%.0f", 100 * (s2_share_ratio(0.7) - 1))` to `r sprintf("%.0f", 100 * (s2_share_ratio(0.3) - 1))` percent (power for the 0.1 effect falls from `r sprintf("%.3f", s2_at(0.1, "DIM", 2976)$power)` to `r sprintf("%.3f", s2_at(0.1, "DIM", 2976, 0.7)$power)` and `r sprintf("%.3f", s2_at(0.1, "DIM", 2976, 0.3)$power)`).
+The lines are the two estimators at each hypothesized effect. For an effect of 0.1 standard deviation the published estimator's power is `r sprintf("%.3f", s2_at(0.1, "DIM", 2976)$power)` at the replication's size, short of 0.8, and first passes 0.8 at `r scales::label_comma()(s2_first(0.1, "DIM")$n)` respondents (`r sprintf("%.3f", s2_first(0.1, "DIM")$power)`; `r sprintf("%.3f", s2_at(0.1, "DIM", 2000)$power)` at 2,000). Lin's adjustment passes at the replication's size (`r sprintf("%.3f", s2_at(0.1, "Lin", 2976)$power)`; these cells rest on 4,000 simulations, `output/crossing_recheck.csv`), because its standard deviation is `r sprintf("%.2f", mean(s2_sd_ratio$ratio[s2_sd_ratio$inquiry == "replication_employers"]))` of the difference in means: party identification, sex, education, and age predict these answers a little, worth about the same as `r sprintf("%.0f", 100 * (1 / mean(s2_sd_ratio$ratio[s2_sd_ratio$inquiry == "replication_employers"])^2 - 1))` percent more respondents. For an effect of 0.05 standard deviation, `r scales::label_comma()(s2_first(0.05, "DIM")$n)` respondents are the first simulated size past 0.8 for the difference in means (`r sprintf("%.3f", s2_first(0.05, "DIM")$power)`; `r sprintf("%.3f", s2_at(0.05, "DIM", 12000)$power)` at 12,000) and for Lin (`r sprintf("%.3f", s2_first(0.05, "Lin")$power)`), for whom 12,000 is at the threshold (`r sprintf("%.3f", s2_at(0.05, "Lin", 12000)$power)`). Allocation matters little: moving the share to 0.3 or 0.7 raises the standard deviation by `r sprintf("%.0f", 100 * (s2_share_ratio(0.7) - 1))` to `r sprintf("%.0f", 100 * (s2_share_ratio(0.3) - 1))` percent (power for the 0.1 effect falls from `r sprintf("%.3f", s2_at(0.1, "DIM", 2976)$power)` to `r sprintf("%.3f", s2_at(0.1, "DIM", 2976, 0.7)$power)` and `r sprintf("%.3f", s2_at(0.1, "DIM", 2976, 0.3)$power)`).
 
 ```{r}
 s2_var |>
@@ -629,7 +647,7 @@ s2_mde |>
   tab_options(table.font.size = "small")
 ```
 
-The target effect is easy to find: the observed 0.41 is `r sprintf("%.1f", s2_real$declared_estimate[s2_real$inquiry == "replication_employers"] / s2_mde$mde[s2_mde$inquiry == "replication_employers"])` times the replication's minimum detectable effect. A spillover onto a church-state item is much harder to see: the minimum detectable effects on the 1 to 7 items are `r sprintf("%.2f", min(s2_mde$share_of_target[!str_detect(s2_mde$inquiry, "officials|employers")]))` to `r sprintf("%.2f", max(s2_mde$share_of_target[!str_detect(s2_mde$inquiry, "officials|employers")]))` of the target effect, so the replication can exclude a spillover only if it is about half the target effect or larger (the 0 to 1 local-officials item, with a minimum detectable effect of `r sprintf("%.3f", s2_mde$mde[s2_mde$inquiry == "replication_officials"])`, is the exception because its scale is a share). Ruling out a spillover of a tenth of the target effect on a 1 to 7 item needs on the order of `r scales::label_comma()(min(s2_mde$n_tenth[!str_detect(s2_mde$inquiry, "officials|employers")]))` to `r scales::label_comma()(max(s2_mde$n_tenth[!str_detect(s2_mde$inquiry, "officials|employers")]))` respondents. For the target effect itself, an effect of 0.1 control standard deviations (`r sprintf("%.2f", s2_estimand("replication_employers", 0.1))` points) needs `r scales::label_comma()(s2_first(0.1, "DIM")$n)` respondents with the published estimator (power `r sprintf("%.3f", s2_first(0.1, "DIM")$power)`) and the replication's size with Lin's adjustment (`r sprintf("%.3f", s2_at(0.1, "Lin", 2976)$power)`); an effect of 0.05 needs `r scales::label_comma()(s2_first(0.05, "Lin")$n)` with Lin's adjustment. A follow-up that wants to show the four items do not move should say what size of spillover it means to exclude and size on that, with Lin's adjustment for the four covariates.
+The target effect is easy to find: the observed 0.41 is `r sprintf("%.1f", s2_real$declared_estimate[s2_real$inquiry == "replication_employers"] / s2_mde$mde[s2_mde$inquiry == "replication_employers"])` times the replication's minimum detectable effect. A spillover onto a church-state item is much harder to see: the minimum detectable effects on the 1 to 7 items are `r sprintf("%.2f", min(s2_mde$share_of_target[!str_detect(s2_mde$inquiry, "officials|employers")]))` to `r sprintf("%.2f", max(s2_mde$share_of_target[!str_detect(s2_mde$inquiry, "officials|employers")]))` of the target effect, so the replication can exclude a spillover only if it is about half the target effect or larger (the 0 to 1 local-officials item, with a minimum detectable effect of `r sprintf("%.3f", s2_mde$mde[s2_mde$inquiry == "replication_officials"])`, is the exception because its scale is a share). Ruling out a spillover of a tenth of the target effect on a 1 to 7 item needs on the order of `r scales::label_comma()(min(s2_mde$n_tenth[!str_detect(s2_mde$inquiry, "officials|employers")]))` to `r scales::label_comma()(max(s2_mde$n_tenth[!str_detect(s2_mde$inquiry, "officials|employers")]))` respondents. For the target effect itself, an effect of 0.1 control standard deviations (`r sprintf("%.2f", s2_estimand("replication_employers", 0.1))` points) needs `r scales::label_comma()(s2_first(0.1, "DIM")$n)` respondents with the published estimator (power `r sprintf("%.3f", s2_first(0.1, "DIM")$power)`) and the replication's size with Lin's adjustment (`r sprintf("%.3f", s2_at(0.1, "Lin", 2976)$power)`); an effect of 0.05 needs `r scales::label_comma()(s2_first(0.05, "Lin")$n)` with Lin's adjustment (12,000 is at the threshold, `r sprintf("%.3f", s2_at(0.05, "Lin", 12000)$power)`). A follow-up that wants to show the four items do not move should say what size of spillover it means to exclude and size on that, with Lin's adjustment for the four covariates.
 
 The recommendation rests on the ex ante models for the target effect and on the standard deviations of the estimates, which are close across the five models held fixed (the constant model and the copula give `r s2_range(s2_var$sd_estimate[s2_var$model %in% c("Constant, observed DIM", "Copula OLS, rho = 0") & s2_var$n == 2976 & s2_var$share == 0.5 & s2_var$inquiry == "replication_employers" & s2_var$method == "DIM"], 3)` for the target question at the replication's size).
 
@@ -1053,7 +1071,7 @@ Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean
 ex_post_plot(study)
 ```
 
-Under the sharp null every estimator rejects at 0.04 to 0.05 and covers at 0.95 to 0.96, so the size is right even in the 26-respondent cell. Under the ex post models coverage is 0.93 to 0.96 for the constant effect, 0.94 to 0.99 under the forest, and 0.98 to 1.00 under the copula at rho = 0, where the effect varies across respondents and the Neyman standard error is conservative. The bias is at most 0.02. Lin's adjustment buys nothing in the three cells with enough respondents: its standard deviation is 0.98 to 1.03 of the difference in means in every model, because party identification and education predict spending within the screened groups only weakly. In the 26-respondent cell it moves the standard deviation by a factor of 0.77 to 0.86 under the ex ante models and 1.03 to 1.21 under the ex post models.
+Under the sharp null, in 2,000 simulations (`output/size_recheck.csv`), the seven estimators that do not use the original sample's large-government cell reject at 0.045 to 0.052. The three that use it, a cell of 26 answering respondents, run slightly liberal: in 100,000 draws of the assignment on the same schedule (`output/size_recheck_direct.csv`), the difference in means rejects at 0.054, Lin's adjustment at 0.060, and the difference between samples at 0.061. Lin's adjustment fits six coefficients on 26 respondents, and the difference between samples takes its degrees of freedom from every screened large-government respondent in both samples, though nearly all of its variance comes from the small cell. Under the ex post models coverage is 0.93 to 0.96 for the constant effect, 0.94 to 0.99 under the forest, and 0.98 to 1.00 under the copula at rho = 0, where the effect varies across respondents and the Neyman standard error is conservative. The bias is at most 0.02. Lin's adjustment buys nothing in the three cells with enough respondents: its standard deviation is 0.98 to 1.03 of the difference in means in every model, because party identification and education predict spending within the screened groups only weakly. In the 26-respondent cell it moves the standard deviation by a factor of 0.77 to 0.86 under the ex ante models and 1.03 to 1.21 under the ex post models.
 
 ```{r}
 diagnosand_table(study, c("Sharp null", "Constant", "Copula OLS", "Forest"))
@@ -1088,18 +1106,18 @@ The variations change one thing at a time from the design as run (2,952 responde
 #| fig-height: 5
 #| fig-cap: "Power to detect the correction's effect in the replication's two groups, by the number of respondents screened (log scale). The two colors are the two estimators (DIM and Lin). Solid lines: a hypothesized effect of 0.1; dashed: 0.05. Dotted lines mark 0.05 and 0.8."
 gg_df <-
-  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  variations |>
   filter(share == 0.5, !screen_first, effect %in% c(0.05, 0.1), family == "Ex ante") |>
   mutate(inquiry = str_replace_all(inquiry, "_", " "), `Hypothesized effect` = if_else(effect == 0.1, "a, 0.1", "b, 0.05"))
 variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", linetype = "Hypothesized effect", x_label = "Respondents screened", base_size = 10)
 ```
 
-The lines are the two estimators, the published difference in means and Lin's adjustment, at each hypothesized effect. The paper's replication (2,952 respondents) is well sized for the small-government group and far too small for the large-government group. With the correction's effect at 0.1, power for the small-government group is 0.94 at the as-run size, the first simulated size past 0.8 (0.47 at 1,000); at 0.05 it first passes 0.8 at 12,000 (0.92). The large-government group is 3.8 percent of respondents, so a subgroup of 450 means screening 12,000 respondents, where the 0.1 effect reaches power 0.81, the first simulated size past 0.8 (0.54 at 6,000 and 0.98 at 24,000, 900 in the group); at 0.05 no simulated size up to 24,000 passes (power 0.59 at 24,000).
+The lines are the two estimators, the published difference in means and Lin's adjustment, at each hypothesized effect. The paper's replication (2,952 respondents) is well sized for the small-government group and far too small for the large-government group. With the correction's effect at 0.1, power for the small-government group is 0.94 at the as-run size, the first simulated size past 0.8 (0.47 at 1,000); at 0.05 it first passes 0.8 at 12,000 (0.92). The large-government group is 3.8 percent of respondents, so a subgroup of 450 means screening 12,000 respondents, where the 0.1 effect is at the threshold (`r rechecked_power("large", 0.1, 12000)`, 4,000 simulations, `output/crossing_recheck.csv`; 0.54 at 6,000) and 24,000 clears it (0.98, 900 in the group); at 0.05 no simulated size up to 24,000 passes (power 0.59 at 24,000).
 
 The estimators do not differ: Lin's standard deviation is 0.97 to 0.99 of the difference in means at the as-run size, so the published estimator is enough. Allocation and the order of screening do not matter either. Moving the share to 0.3 or 0.7 raises the standard deviation by 10 to 15 percent in both groups (power for the small-government group falls from 0.94 to 0.91 and 0.89), and assigning only the screened, completely within each group, changes it by under 3 percent (power 0.95 against 0.94), because the random imbalance in arm size among the screened is small at these sizes.
 
 ```{r}
-read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+variations |>
   filter(model == "Ex ante, effect = 0.1, slope = 0", n == 2952, inquiry %in% c("replication_small", "replication_large"), method == "DIM") |>
   transmute(Inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")), Share = share, `Screen first` = if_else(screen_first, "yes", "no"),
     Estimand = mean_estimand, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage) |>
@@ -1113,7 +1131,7 @@ read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types
 <details><summary>All variations</summary>
 
 ```{r}
-read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+variations |>
   arrange(inquiry, model, method, n, share, screen_first) |>
   select(Inquiry = inquiry, Model = model, Respondents = n, `Subgroup size` = subgroup_n, Share = share, `Screen first` = screen_first, Estimator = method,
     Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
@@ -1128,7 +1146,7 @@ read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types
 
 ### Lessons for the next experiment
 
-The correction experiment says how many respondents the next one has to screen, and the answer depends on the group. At the replication's size (`r scales::label_comma()(2952)` respondents, of whom `r scales::label_comma()(round(subgroup_n("small")))` are screened in preferring smaller government and `r scales::label_comma()(round(subgroup_n("large")))` larger), the correction's effect is detected with power 0.8 if it is `r sprintf("%.2f", mde_at("Small", 2952))` points on the spending scale in the small-government group and `r sprintf("%.2f", mde_at("Large", 2952))` in the large-government group, `r sprintf("%.1f", mde_at("Large", 2952) / mde_at("Small", 2952))` times as large. For an effect of 0.1, simulated power first passes 0.8 at `r scales::label_comma()(first_pass("small", 0.1)$n)` respondents for the small-government group (`r sprintf("%.2f", first_pass("small", 0.1)$power)`) and at `r scales::label_comma()(first_pass("large", 0.1)$n)` for the large-government group (`r sprintf("%.2f", first_pass("large", 0.1)$power)`; 0.54 at 6,000), because few respondents screen in on that side (`r sprintf("%.1f", 100 * subgroup_n("large") / 2952)` percent at the replication's rate). The normal approximation puts the crossings between simulated sizes, near `r scales::label_comma()(n_for("Small", 0.1))` and `r scales::label_comma()(n_for("Large", 0.1))`.
+The correction experiment says how many respondents the next one has to screen, and the answer depends on the group. At the replication's size (`r scales::label_comma()(2952)` respondents, of whom `r scales::label_comma()(round(subgroup_n("small")))` are screened in preferring smaller government and `r scales::label_comma()(round(subgroup_n("large")))` larger), the correction's effect is detected with power 0.8 if it is `r sprintf("%.2f", mde_at("Small", 2952))` points on the spending scale in the small-government group and `r sprintf("%.2f", mde_at("Large", 2952))` in the large-government group, `r sprintf("%.1f", mde_at("Large", 2952) / mde_at("Small", 2952))` times as large. For an effect of 0.1, simulated power first passes 0.8 at `r scales::label_comma()(first_pass("small", 0.1)$n)` respondents for the small-government group (`r sprintf("%.2f", first_pass("small", 0.1)$power)`) and at `r scales::label_comma()(first_pass("large", 0.1)$n)` for the large-government group (`r sprintf("%.2f", first_pass("large", 0.1)$power)`; 12,000 is at the threshold, `r rechecked_power("large", 0.1, 12000)`, and 0.54 at 6,000), because few respondents screen in on that side (`r sprintf("%.1f", 100 * subgroup_n("large") / 2952)` percent at the replication's rate). The normal approximation puts the crossings between simulated sizes, near `r scales::label_comma()(n_for("Small", 0.1))` and `r scales::label_comma()(n_for("Large", 0.1))`.
 
 ```{r}
 #| fig-width: 8
@@ -1179,12 +1197,42 @@ design_source(study, "variations.R")
 ```{r}
 sw <- "coppock_green_2022_study_welfare"
 sw_models <- read_csv(file.path("studies", sw, "output", "models.csv"), show_col_types = FALSE)
+sw_recheck_all <- read_csv(file.path("studies", sw, "output", "crossing_recheck.csv"), show_col_types = FALSE)
+# The figures and tables read the diagnosands through read_study(); this wrapper puts the 4,000-simulation power into the rechecked welfare cells.
+sw_diag_recheck <- filter(sw_recheck_all, source == "diagnosis") |> transmute(design = model, estimator = str_c(inquiry, " ", method), power_new)
+read_study <- local({
+  base <- read_study
+  function(study, file = "diagnosands.csv") {
+    out <- base(study, file)
+    if (study == sw && file == "diagnosands.csv") {
+      out <- out |>
+        mutate(design_chr = as.character(design)) |>
+        left_join(rename(sw_diag_recheck, design_chr = design), by = c("design_chr", "estimator")) |>
+        mutate(power = coalesce(power_new, power)) |>
+        select(-power_new, -design_chr)
+    }
+    out
+  }
+})
 sw_diag <-
   read_csv(file.path("studies", sw, "output", "diagnosands.csv"), show_col_types = FALSE) |>
+  left_join(
+    filter(sw_recheck_all, source == "diagnosis") |> transmute(design = model, estimator = str_c(inquiry, " ", method), power_new),
+    by = c("design", "estimator")
+  ) |>
+  mutate(power = coalesce(power_new, power)) |>
+  select(-power_new) |>
   left_join(sw_models, by = "design") |>
   mutate(method = str_extract(estimator, "[A-Za-z]+$"))
 sw_range <- function(x, digits = 2) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x, na.rm = TRUE))), " to ")
-sw_var <- read_csv(file.path("studies", sw, "output", "variations.csv"), show_col_types = FALSE)
+sw_var <-
+  read_csv(file.path("studies", sw, "output", "variations.csv"), show_col_types = FALSE) |>
+  left_join(
+    filter(sw_recheck_all, source == "variations") |> select(model, n, share, inquiry, method, power_new),
+    by = c("model", "n", "share", "inquiry", "method")
+  ) |>
+  mutate(rechecked = !is.na(power_new), power = coalesce(power_new, power)) |>
+  select(-power_new)
 sw_real <- read_csv(file.path("studies", sw, "output", "real_data_check.csv"), show_col_types = FALSE)
 sw_extra <- read_csv(file.path("studies", sw, "output", "real_data_extra.csv"), show_col_types = FALSE)
 sw_assign <- read_csv(file.path("studies", sw, "output", "assignment_check.csv"), show_col_types = FALSE)
@@ -1195,7 +1243,7 @@ sw_ex_ante <- filter(sw_diag, family == "Ex ante", slope == 0, method == "DIM")
 sw_power <- function(inq, eff) sw_ex_ante$power[sw_ex_ante$inquiry == inq & sw_ex_ante$effect == eff]
 sw_estimand <- function(inq, eff) sw_ex_ante$mean_estimand[sw_ex_ante$inquiry == inq & sw_ex_ante$effect == eff]
 sw_est <- function(inq, col = "declared_estimate") sw_real[[col]][sw_real$inquiry == inq]
-sw_first <- function(eff, meth) sw_var |> filter(family == "Ex ante", share == 0.5, effect == eff, method == meth, inquiry == "replication_welfare_good", power > 0.8) |> slice_min(n)
+sw_first <- function(eff, meth) sw_var |> filter(family == "Ex ante", share == 0.5, effect == eff, method == meth, inquiry == "replication_welfare_good", power > 0.8, !(rechecked & abs(power - 0.8) <= 0.013)) |> slice_min(n)
 sw_at <- function(eff, meth, size, share_ = 0.5) sw_var |> filter(family == "Ex ante", share == share_, effect == eff, method == meth, inquiry == "replication_welfare_good", n == size)
 sw_sd_check <- read_csv(file.path("studies", sw, "output", "outcome_sd_check.csv"), show_col_types = FALSE)
 sw_sd <- function(sample_, arm) sprintf("%.2f", sw_sd_check$sd[sw_sd_check$outcome == "welfare_good" & sw_sd_check$sample == sample_ & sw_sd_check$Z == arm])
@@ -1269,7 +1317,7 @@ The paper's claim is that the wording moves the target question and neither of t
 power_plot(sw, x = "effect", x_label = "Effect (control SD of the target question)", inquiries = c("original_welfare_good", "replication_welfare_good", "diff_welfare_good"))
 ```
 
-At a hypothesized effect of 0.1 standard deviation the published estimator detects the target effect with power `r sprintf("%.2f", sw_power("replication_welfare_good", 0.1))` in the replication (2,954 respondents who answered) and `r sprintf("%.2f", sw_power("original_welfare_good", 0.1))` in the original (1,087); at 0.2 the replication reaches `r sprintf("%.2f", sw_power("replication_welfare_good", 0.2))` and the original `r sprintf("%.2f", sw_power("original_welfare_good", 0.2))`. The observed effects (about 0.8 standard deviations in the original and 0.7 in the replication) sit far above both samples' detectable effect, which is why both reproduce the finding, and the replication's effect is smaller than the original's by `r sprintf("%.2f", sw_extra$estimate[sw_extra$inquiry == "diff_welfare_good"])` points, a difference of `r sprintf("%.1f", sw_extra$estimate[sw_extra$inquiry == "diff_welfare_good"] / sw_extra$std.error[sw_extra$inquiry == "diff_welfare_good"])` standard errors. The cross-sample difference's power equals its size throughout the ex ante family because the ex ante effect is the same in both samples; its power under the constant effect at the observed difference is `r sprintf("%.2f", sw_diag$power[sw_diag$design == "Constant, observed DIM" & sw_diag$estimator == "diff_welfare_good DIM"])`. The two null results are the paper's other claim, and the ex ante models cannot speak to them. What the estimators can rule out is read from their standard errors (the redesign reports the minimum detectable effect on each item). Both estimators rely only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+At a hypothesized effect of 0.1 standard deviation the published estimator detects the target effect with power `r sprintf("%.3f", sw_power("replication_welfare_good", 0.1))` in the replication (2,954 respondents who answered; at the threshold, 4,000 simulations, `output/crossing_recheck.csv`) and `r sprintf("%.2f", sw_power("original_welfare_good", 0.1))` in the original (1,087); at 0.2 the replication reaches `r sprintf("%.2f", sw_power("replication_welfare_good", 0.2))` and the original `r sprintf("%.2f", sw_power("original_welfare_good", 0.2))`. The observed effects (about 0.8 standard deviations in the original and 0.7 in the replication) sit far above both samples' detectable effect, which is why both reproduce the finding, and the replication's effect is smaller than the original's by `r sprintf("%.2f", sw_extra$estimate[sw_extra$inquiry == "diff_welfare_good"])` points, a difference of `r sprintf("%.1f", sw_extra$estimate[sw_extra$inquiry == "diff_welfare_good"] / sw_extra$std.error[sw_extra$inquiry == "diff_welfare_good"])` standard errors. The cross-sample difference's power equals its size throughout the ex ante family because the ex ante effect is the same in both samples; its power under the constant effect at the observed difference is `r sprintf("%.2f", sw_diag$power[sw_diag$design == "Constant, observed DIM" & sw_diag$estimator == "diff_welfare_good DIM"])`. The two null results are the paper's other claim, and the ex ante models cannot speak to them. What the estimators can rule out is read from their standard errors (the redesign reports the minimum detectable effect on each item). Both estimators rely only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
 
 <details><summary>The models, and the estimators under the ex post models</summary>
 

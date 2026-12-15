@@ -12,6 +12,18 @@ study <- "coppock_ekins_kirby_2018_study_mturk"
 
 ```{r}
 variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+# The 4,000-simulation recheck (wave 3, the ex ante effects 0.3 at 7,000 and 0.2 at 14,000) replaces the 500-simulation power for the cells it covers.
+recheck <-
+  read_csv(file.path("studies", study, "output", "crossing_recheck.csv"), show_col_types = FALSE) |>
+  filter(inquiry != "average over issues") |>
+  mutate(share = round(share, 6)) |>
+  select(model, n, share, inquiry, method, power_new)
+variations <-
+  variations |>
+  mutate(share_key = round(share, 6)) |>
+  left_join(rename(recheck, share_key = share), by = c("model", "n", "share_key", "inquiry", "method")) |>
+  mutate(power = coalesce(power_new, power)) |>
+  select(-power_new, -share_key)
 as_run <- filter(variations, abs(share - 1 / 6) < 1e-8, str_starts(inquiry, "mturk"), method == "Published")
 mde <-
   as_run |>
@@ -209,21 +221,21 @@ The variations change one thing at a time from the design as run (3,571 subjects
 #| fig-height: 6
 #| fig-cap: "Power to detect an op-ed's effect on its own issue, by number of subjects enrolled in wave 1 (log scale), at each wave, averaged over the five issues, for ex ante wave 1 effects of 0.1, 0.2, and 0.3 (the effect is 0.53 and 0.47 of its size at waves 2 and 3). The two lines in each panel are the two estimators, the published regression and Lin's. Dotted lines mark 0.05 and 0.8."
 gg_df <-
-  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  variations |>
   filter(family == "Ex ante", abs(share - 1 / 6) < 1e-8) |>
   mutate(wave = str_c("wave ", str_extract(inquiry, "[123]$")), effect = str_c("wave 1 effect ", effect)) |>
   summarize(power = mean(power), .by = c(effect, wave, method, n))
 variations_plot(gg_df, y = "power", y_label = "Power", cols = "wave", rows = "effect", x_label = "Subjects enrolled in wave 1", base_size = 10)
 ```
 
-Enrollment is the lever, and the third wave is what sets it. The two lines in each panel of the figure are the two estimators, not two inquiries. Power to detect the effect of 0.2 averaged over the issues is 0.93 to 0.96 at wave 1 at the original N, 0.41 to 0.46 at wave 2, and 0.27 to 0.29 at wave 3 (the published estimator and Lin's, respectively). Doubling to 7,000 subjects lifts wave 3 to 0.46 to 0.52 and wave 2 to 0.66 to 0.71, and 14,000 subjects lift them to 0.76 to 0.81 and 0.91 to 0.94. An effect of 0.3, a little over half the observed average of 0.52, reaches 0.80 at wave 3 with 7,000 subjects, averaged over the five issues (0.80 published, 0.85 Lin; 0.78 to 0.82 across the issues for the published estimator), about 4,800 of whom answer wave 3, and at the original N it reaches 0.54 to 0.59. An effect of 0.1 is out of reach: 14,000 subjects give wave 3 power of 0.27 to 0.30.
+Enrollment is the lever, and the third wave is what sets it. The two lines in each panel of the figure are the two estimators, not two inquiries. Power to detect the effect of 0.2 averaged over the issues is 0.93 to 0.96 at wave 1 at the original N, 0.41 to 0.46 at wave 2, and 0.27 to 0.29 at wave 3 (the published estimator and Lin's, respectively). Doubling to 7,000 subjects lifts wave 3 to 0.46 to 0.52 and wave 2 to 0.66 to 0.71, and 14,000 subjects lift them to 0.76 to 0.81 and 0.91 to 0.94. An effect of 0.3, a little over half the observed average of 0.52, reaches 0.80 at wave 3 with 7,000 subjects, averaged over the five issues (0.811 published, 0.855 Lin; 0.804 to 0.8205 across the issues for the published estimator, none below 0.8 but four of the five within 0.013 of it; 4,000 simulations, `output/crossing_recheck.csv`), about 4,800 of whom answer wave 3, and at the original N it reaches 0.54 to 0.59. An effect of 0.1 is out of reach: 14,000 subjects give wave 3 power of 0.27 to 0.30.
 
 Lin's adjustment buys a few points of power (0.02 to 0.05 at the original N for effects of 0.2 and 0.3 at waves 2 and 3; wave 3 power 0.27 to 0.29 for the effect of 0.2) for covariates the survey collects anyway, and it is worth fielding. Raising the control share from one sixth to one quarter narrows the standard deviation of the estimates by about 6 percent at every wave (0.068 to 0.064 at wave 3 for the published estimator), because five comparisons share the control arm; one third to 0.35 buys nothing more. Coverage is 0.92 to 0.99 across the variations and the largest bias is 0.008. The recommendations depend on the ex ante effects and the observed persistence ratio (0.53 and 0.47), which the wave 2 and wave 3 effects of the five op-eds supply: a design that expected more decay would need more subjects.
 
 <details><summary>All variations</summary>
 
 ```{r}
-read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+variations |>
   filter(inquiry %in% c("mturk_vets_w1", "mturk_vets_w2", "mturk_vets_w3")) |>
   arrange(inquiry, model, method, n, share) |>
   select(Inquiry = inquiry, Model = model, Subjects = n, `Control share` = share, Estimator = method, Estimand = mean_estimand,
@@ -250,7 +262,7 @@ mde_plot(gg_df, as_run = 3571, x_label = "Subjects enrolled in wave 1", y_label 
 
 The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), for the published estimator at the as-run control share of one sixth, averaged over the four models the variations hold fixed, which agree on it to within `r sprintf("%.0f", 100 * (model_spread - 1))` percent. The effect at a later wave is the effect carried at the observed persistence, so a wave 1 effect that persists is smaller where it is measured. The simulated power agrees: under the ex ante model with an effect of `r power_check$effect`, the effect in the `r str_replace_all(str_remove(power_check$inquiry, "^mturk_"), "_", " ")` inquiry is `r sprintf("%.3f", power_check$mean_estimand)` against a minimum detectable effect of `r sprintf("%.3f", power_check$mde)`, and power is `r sprintf("%.2f", power_check$power)`.
 
-A follow-up that wants power 0.8 at 30 days for a wave 1 effect of 0.3 (a little over half the observed average, persisting to 0.14) should enroll 7,000 subjects, about 4,800 of whom answer wave 3: power is `r sprintf("%.2f", grid_at("3", 0.3, 7000)$power)` averaged over the five issues, `r power_range("3", 0.3, 7000)` across them (climate and veterans fall below 0.8), and 0.85 with Lin's adjustment. For a wave 1 effect of 0.2, no simulated size passes for the published estimator (`r sprintf("%.2f", grid_at("3", 0.2, 14000)$power)` at 14,000); with Lin's adjustment 14,000 does (0.81, about 9,600 of whom answer wave 3). No simulated cell sits at half the observed size, so no size is recommended for it. The observed size needs no more than the original 3,571 at wave 3 (power 0.91 to 0.92 for the published estimator, 0.91 to 0.96 with Lin's). Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+A follow-up that wants power 0.8 at 30 days for a wave 1 effect of 0.3 (a little over half the observed average, persisting to 0.14) should enroll 7,000 subjects, about 4,800 of whom answer wave 3: power is `r sprintf("%.2f", grid_at("3", 0.3, 7000)$power)` averaged over the five issues, `r power_range("3", 0.3, 7000)` across them, none below 0.8, and 0.85 with Lin's adjustment (4,000 simulations, `output/crossing_recheck.csv`). For a wave 1 effect of 0.2, no simulated size passes for the published estimator (`r sprintf("%.2f", grid_at("3", 0.2, 14000)$power)` at 14,000); with Lin's adjustment 14,000 passes on average (0.808, about 9,600 of whom answer wave 3) but not on every issue (0.759 to 0.868: veterans falls short, and flat, Amtrak, and Wall Street are at the threshold at 0.798, 0.807, and 0.8085). No simulated cell sits at half the observed size, so no size is recommended for it. The observed size needs no more than the original 3,571 at wave 3 (power 0.91 to 0.92 for the published estimator, 0.91 to 0.96 with Lin's). Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
 
 ### Known issues
 

@@ -1,0 +1,4 @@
+estimator,sims,power,se,n_original_large
+"DIM, original large",100000,0.05377,7.132936779475898e-4,27
+"Lin, original large",99944,0.05980348995437445,7.500569133376028e-4,27
+"DIM, difference large",100000,0.06145,7.594333249206278e-4,27

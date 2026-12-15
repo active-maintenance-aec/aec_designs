@@ -1,0 +1,11 @@
+model,inquiry,estimator,mean_estimand,bias,sd_estimate,power,coverage,sims
+Sharp null,diff_large,"DIM, difference large",0,0.0013359597577867427,0.2492448944706499,0.066,0.934,2000
+Sharp null,diff_small,"DIM, difference small",0,-3.664978492078091e-4,0.05642462168499491,0.051,0.949,2000
+Sharp null,original_large,"DIM, original large",0,-0.002070862193362192,0.23784532274139442,0.0615,0.9385,2000
+Sharp null,original_large,"Lin, original large",0,-0.002633602716756626,0.25497271489595696,0.062,0.938,2000
+Sharp null,original_small,"DIM, original small",0,3.1849557447159927e-4,0.04695917786558033,0.0455,0.9545,2000
+Sharp null,original_small,"Lin, original small",0,2.474465659529691e-4,0.04702741863713189,0.047,0.953,2000
+Sharp null,replication_large,"DIM, replication large",0,-7.349024355750253e-4,0.07495860528170203,0.045,0.955,2000
+Sharp null,replication_large,"Lin, replication large",0,-6.536066433631599e-4,0.07530647392274176,0.047,0.953,2000
+Sharp null,replication_small,"DIM, replication small",0,-4.80022747363331e-5,0.03083978131328239,0.052,0.948,2000
+Sharp null,replication_small,"Lin, replication small",0,4.523362664562113e-5,0.030329093685887504,0.05,0.95,2000

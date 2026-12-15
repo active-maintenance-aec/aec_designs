@@ -11,7 +11,16 @@ study <- "coppock_etal_2023_study_1"
 ```
 
 ```{r}
-variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+# The 4,000-simulation rechecks (crossing_recheck.csv) replace the 500-simulation power for the cells they cover.
+crossing <-
+  read_csv(file.path("studies", study, "output", "crossing_recheck.csv"), show_col_types = FALSE) |>
+  transmute(model, n, scale, n_experiments, share_key = round(share, 9), inquiry, method, power_cross = power_new)
+variations <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  mutate(share_key = round(share, 9)) |>
+  left_join(crossing, by = c("model", "n", "scale", "n_experiments", "share_key", "inquiry", "method")) |>
+  mutate(power = coalesce(power_cross, power)) |>
+  select(-power_cross, -share_key)
 mde <-
   variations |>
   filter(
@@ -219,7 +228,7 @@ The variations change one thing at a time from the design as run (17,629 respond
 #| fig-height: 4
 #| fig-cap: "Power for the pooled effects (the misinformation effect at an ex ante effect of 2 points, the correction effect at -4 points), by respondent-topic rows (log scale). Solid lines vary the respondents with 24 experiments; dashed lines vary the number of experiments (6, 12, 24) at the as-run respondents per experiment. Colors are the four pooled estimators of each inquiry. Dotted lines mark 0.05 and 0.8."
 gg_df <-
-  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  variations |>
   filter(share == 1 / 3,
     (model == "Ex ante, misinformation arm, effect = 2, slope = 0" & inquiry == "control_pooled") |
     (model == "Ex ante, factcheck arm, effect = -4, slope = 0" & inquiry == "factcheck_pooled")) |>
@@ -245,7 +254,7 @@ Coverage of the paper's REML pools is 0.93 to 0.98 under the ex ante models and 
 <details><summary>All variations</summary>
 
 ```{r}
-read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+variations |>
   filter(!(str_detect(model, "misinformation arm") & inquiry == "factcheck_pooled"), !(str_detect(model, "factcheck arm") & inquiry == "control_pooled")) |>
   mutate(inquiry = str_replace_all(inquiry, "_", " ")) |>
   arrange(inquiry, model, method, n_experiments, share, scale) |>
@@ -272,7 +281,7 @@ gg_df <- mde
 mde_plot(gg_df, as_run = 52887, x_label = "Respondent-topic rows", y_label = "Minimum detectable effect (points)")
 ```
 
-The minimum detectable effect is 2.8 times the standard deviation of the pooled estimates (the normal approximation for a two-sided test at 0.05), under the ex ante model that moves the contrast's own arm (2 points for misinformation, -4 for the fact-check arm); the models agree on it to within `r sprintf("%.0f", 100 * (max(sd_ratio$ratio) - 1))` percent at the as-run size. The simulated power is near 0.8 at that size: at `r scales::label_comma()(check$n)` rows a misinformation effect of `r sprintf("%.2f", abs(check$mean_estimand))` points (a minimum detectable effect of `r sprintf("%.2f", check$mde)`) is detected with power `r sprintf("%.2f", check$power)`, against `r sprintf("%.2f", check$power_at_effect)` from the normal approximation.
+The minimum detectable effect is 2.8 times the standard deviation of the pooled estimates (the normal approximation for a two-sided test at 0.05), under the ex ante model that moves the contrast's own arm (2 points for misinformation, -4 for the fact-check arm); the models agree on it to within `r sprintf("%.0f", 100 * (max(sd_ratio$ratio) - 1))` percent at the as-run size. The simulated power is near 0.8 at that size: at `r scales::label_comma()(check$n)` rows a misinformation effect of `r sprintf("%.2f", abs(check$mean_estimand))` points (a minimum detectable effect of `r sprintf("%.2f", check$mde)`) is detected with power `r sprintf("%.2f", check$power)` (4,000 simulations, `output/crossing_recheck.csv`), against `r sprintf("%.2f", check$power_at_effect)` from the normal approximation.
 
 The recommendation, from the ex ante models for power and the copula for standard errors: plan on `r scales::label_comma()(first_pass("Misinformation effect"))` respondent-topic rows, about `r scales::label_comma()(round(first_pass("Misinformation effect") / 3, -2))` respondents each seeing three topics, for a pooled misinformation effect of 2 points, and field the covariates and adjust. Both recommendations depend on the ex ante effects of 2 and -4 points, on the covariates predicting belief certainty as they do here, and on the 24 experiments' effects being representative of the follow-up's (the variations resample respondents, not experiments).
 

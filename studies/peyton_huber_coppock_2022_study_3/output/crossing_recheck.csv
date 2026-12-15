@@ -1,0 +1,4 @@
+model,n,inquiry,method,sims,power_new,sims_old,power_old,se_new,z_old_vs_new
+"Ex ante, effect = 0.05, slope = 0",3413,framing_effect,DIM,4000,0.7765,500,0.796,0.0065868761564189145,-1.0162938480694406
+"Ex ante, effect = 0.05, slope = 0",3413,framing_effect,Lin,4000,0.783,500,0.788,0.006517495684693623,-0.2576533281687278
+"Ex ante, effect = 0.05, slope = 0",3413,framing_effect,Pooled by weeks,4000,0.76525,500,0.77,0.006701537836571543,-0.23776447897070543

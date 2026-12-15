@@ -1,0 +1,2 @@
+model,n,inquiry,method,power_new,power_old,sims_old,sims_new,se_new,z_vs_old
+"Copula OLS, rho = 0",2500,ate,Lin,0.772,0.798,500,4000,0.006633551085203158,-1.3583071478284254

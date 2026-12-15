@@ -81,7 +81,15 @@ pp_v <- function(model, estimator, inquiry, multiplier) {
 ```
 
 ```{r}
-variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+# The 4,000-simulation rechecks (crossing_recheck.csv) replace the 500-simulation power for the cells they cover.
+crossing <-
+  read_csv(file.path("studies", study, "output", "crossing_recheck.csv"), show_col_types = FALSE) |>
+  select(model, n, tasks, inquiry, method, power_cross = power_new)
+variations <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  left_join(crossing, by = c("model", "n", "tasks", "inquiry", "method")) |>
+  mutate(power = coalesce(power_cross, power)) |>
+  select(-power_cross)
 mde <-
   variations |>
   filter(tasks == 5) |>
@@ -112,6 +120,9 @@ power_range <- function(x) str_flatten(unique(sprintf("%.2f", range(x))), " to "
 np5 <- filter(first_pass, kind == "Nonpartisan", effect_points == 5)
 np2 <- filter(grid_power, kind == "Nonpartisan", effect_points == 2, n == 4800)
 diff_4800 <- filter(grid_power, kind == "Difference", n == 4800)
+# Levels whose 5 point power at the design as run is within 0.013 of 0.8 (two SEs of the 4,000-simulation recheck) without passing it.
+np5_thr <- grid_power |> filter(kind == "Nonpartisan", effect_points == 5, n == 1204, power <= 0.8, abs(power - 0.8) <= 0.013)
+stopifnot(nrow(np5_thr) == 1)
 ```
 
 **Abstract.** Kirkland and Coppock (2018) asked 1,204 MTurk workers to choose between two candidates in each of five elections, each election partisan or nonpartisan by a coin flip and every candidate attribute drawn at random. The declaration formalizes the conjoint as a response function for each worker, with the 47 AMCEs and differences between election types of the paper's Figure 3 as inquiries and the paper's clustered regressions as the answer strategy, and the declared estimator reproduces every published coefficient and standard error. The diagnosis finds the estimators unbiased under every model, with standard errors that cover, and power near 1 for the paper's large political experience effects, but power of 0.66 for a 3 point gender AMCE and 0.27 for a 2.5 point gender difference between election types. The redesign varies the number of workers and the number of elections each judges, and finds the two nearly interchangeable: the standard deviation of an estimate falls with the square root of the total number of elections. The lesson for the next experiment is that differences between election types are the demanding estimand: as run, the design detects a nonpartisan AMCE of `r mde_range("Nonpartisan AMCE", 1204)` points with power 0.8, a 5 point nonpartisan AMCE passes 0.8 on every level by 2,400 workers, and a 2.5 point difference reaches 0.8 at no simulated size up to 4,800 workers.
@@ -290,14 +301,14 @@ ggplot(gg_df, aes(total, sd_points, color = axis, group = axis)) +
 
 The two ways of adding elections are nearly interchangeable. At 24,000 elections the standard deviation of an AMCE estimate is the same whether they come from 4,800 workers judging 5 each or 1,204 workers judging 20 each (1.0 and 0.9 points for a political experience level, 0.6 and 0.6 for gender, 0.9 and 0.9 for the gender difference between election types, and 1.35 and 1.36 for the political experience difference, in the by-party model). A worker's elections are almost independent given the attributes, so the clustered standard error behaves like an independent one: the standard deviation falls with the square root of the total number of elections. Under the random-scale model, where workers differ in attentiveness and position bias, the two are within 12 percent of each other (median 4 percent). A study should therefore buy elections where they are cheapest. A longer task sequence per worker is cheaper per election than another worker, provided the elections stay as informative as the first five, which these models assume and the paper's satisficing check (Appendix B) probes only for the number of displayed attributes.
 
-What the paper's design (6,020 elections) can and cannot detect follows from the standard deviations of 1.3 points for a binary attribute and 2 points for a level of a five-level attribute (1.8 and 2.9 points for a difference between election types). The variations do not simulate a 3 point AMCE (power 0.66 for gender at 6,020 elections, in the diagnosis); for a 2 point nonpartisan gender AMCE, doubling the elections to 12,000 takes the power from 0.37 to 0.58, and the first simulated size at which it passes 0.8 is 24,000 elections (0.88, from 4,800 workers judging 5 each). The ex ante models with a 2.5 point difference between election types (5 points nonpartisan, 2.5 partisan) show how hard differences are: power is 0.27 for a gender difference and 0.14 for a political experience level at 6,020 elections, 0.51 and 0.22 at 12,000, and only 0.78 and 0.41 at 24,000, four times the paper. For a difference between election types of 2.5 points, no simulated size up to 24,000 elections passes 0.8 on any attribute (power at most 0.78 for gender at 4,800 workers judging 5 each and 0.79 at 1,204 judging 20).
+What the paper's design (6,020 elections) can and cannot detect follows from the standard deviations of 1.3 points for a binary attribute and 2 points for a level of a five-level attribute (1.8 and 2.9 points for a difference between election types). The variations do not simulate a 3 point AMCE (power 0.66 for gender at 6,020 elections, in the diagnosis); for a 2 point nonpartisan gender AMCE, doubling the elections to 12,000 takes the power from 0.37 to 0.58, and the first simulated size at which it passes 0.8 is 24,000 elections (0.88, from 4,800 workers judging 5 each). The ex ante models with a 2.5 point difference between election types (5 points nonpartisan, 2.5 partisan) show how hard differences are: power is 0.27 for a gender difference and 0.14 for a political experience level at 6,020 elections, 0.51 and 0.22 at 12,000, and only 0.77 and 0.41 at 24,000, four times the paper. For a difference between election types of 2.5 points, no simulated size up to 24,000 elections passes 0.8 on any attribute (power at most 0.77 for gender at 4,800 workers judging 5 each and 0.77 at 1,204 judging 20, 4,000 simulations each, `output/crossing_recheck.csv`).
 
 Size holds under the 2 point and 5 point models where the estimand is zero (rejection rates of 0.03 to 0.08 for the difference under the 2 point model) and coverage is 0.92 to 0.98 under the ex ante models and 0.92 to 0.99 under the ex post ones, so the intervals of a future study will be about as wide as these say.
 
 <details><summary>All variations</summary>
 
 ```{r}
-read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+variations |>
   arrange(inquiry, model, n, tasks) |>
   select(Inquiry = inquiry, Model = model, Workers = n, Elections = tasks, Estimand = mean_estimand,
     Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
@@ -312,7 +323,7 @@ read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types
 
 ### Lessons for the next experiment
 
-The conjoint says how large the next one has to be, and the answer depends on the estimand. With its 1,204 workers judging 5 elections each, the design detects a nonpartisan AMCE of `r mde_range("Nonpartisan AMCE", 1204)` percentage points with power 0.8, and a partisan AMCE of `r mde_range("Partisan AMCE", 1204)`, depending on the attribute. A difference between the two election types is harder: its minimum detectable effect is `r mde_range("Difference", 1204)` percentage points. For a nonpartisan AMCE of 5 points, simulated power first passes 0.8 at 1,204 workers, the design as run, for `r sum(np5$first == 1204)` of the 15 levels (`r power_range(np5$first_power[np5$first == 1204])`, gender the highest) and at 2,400 for the other `r sum(np5$first == 2400)` (`r power_range(np5$first_power[np5$first == 2400])`). For a nonpartisan AMCE of 2 points only gender passes 0.8 at any simulated size, at 4,800 workers (`r sprintf("%.2f", np2$power[np2$inquiry == "Nonpartisan: Male"])`); the other levels reach `r power_range(np2$power[np2$inquiry != "Nonpartisan: Male"])` there. The variations do not simulate an AMCE of 3 points: the normal approximation puts its crossing of 0.8 between the simulated sizes, at about `r workers_for("Nonpartisan AMCE", 3)` workers at five elections each. A difference between election types of 2.5 points passes 0.8 at no simulated size: at 4,800 workers, the largest, power is `r power_range(diff_4800$power)`, and the approximation puts the crossing beyond the grid, at about `r workers_for("Difference", 2.5)`.
+The conjoint says how large the next one has to be, and the answer depends on the estimand. With its 1,204 workers judging 5 elections each, the design detects a nonpartisan AMCE of `r mde_range("Nonpartisan AMCE", 1204)` percentage points with power 0.8, and a partisan AMCE of `r mde_range("Partisan AMCE", 1204)`, depending on the attribute. A difference between the two election types is harder: its minimum detectable effect is `r mde_range("Difference", 1204)` percentage points. For a nonpartisan AMCE of 5 points, simulated power first passes 0.8 at 1,204 workers, the design as run, for `r sum(np5$first == 1204)` of the 15 levels (`r power_range(np5$first_power[np5$first == 1204])`, gender the highest) and at 2,400 for the other `r sum(np5$first == 2400)` (`r power_range(np5$first_power[np5$first == 2400])`); `r str_remove(np5_thr$inquiry, "^Nonpartisan: ")` is at the threshold at 1,204 (`r sprintf("%.3f", np5_thr$power)`, 4,000 simulations, `output/crossing_recheck.csv`). For a nonpartisan AMCE of 2 points only gender passes 0.8 at any simulated size, at 4,800 workers (`r sprintf("%.2f", np2$power[np2$inquiry == "Nonpartisan: Male"])`); the other levels reach `r power_range(np2$power[np2$inquiry != "Nonpartisan: Male"])` there. The variations do not simulate an AMCE of 3 points: the normal approximation puts its crossing of 0.8 between the simulated sizes, at about `r workers_for("Nonpartisan AMCE", 3)` workers at five elections each. A difference between election types of 2.5 points passes 0.8 at no simulated size: at 4,800 workers, the largest, power is `r power_range(diff_4800$power)`, and the approximation puts the crossing beyond the grid, at about `r workers_for("Difference", 2.5)`.
 
 ```{r}
 #| fig-width: 8

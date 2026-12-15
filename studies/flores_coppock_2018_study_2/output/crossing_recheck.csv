@@ -1,0 +1,9 @@
+model,n,factorial,inquiry,method,power_new,sims_new,se_new,power_old,sims_old
+"Ex ante, effect = 0.1, slope = 0",3400,TRUE,ad_coffman_cares,Additive,0.867,4000,0.005369147977100278,0.84,500
+"Ex ante, effect = 0.1, slope = 0",3400,TRUE,ad_coffman_confidence,Additive,0.8255,4000,0.006001036368828304,0.836,500
+"Ex ante, effect = 0.1, slope = 0",3400,TRUE,ad_coffman_general,Additive,0.82125,4000,0.006058020252112071,0.794,500
+"Ex ante, effect = 0.1, slope = 0",3400,TRUE,ad_coffman_like,Additive,0.85075,4000,0.005634146729984941,0.822,500
+"Ex ante, effect = 0.1, slope = 0",3400,TRUE,ad_vela_cares,Additive,0.8775,4000,0.00518395963525952,0.876,500
+"Ex ante, effect = 0.1, slope = 0",3400,TRUE,ad_vela_confidence,Additive,0.80475,4000,0.006267524182242938,0.822,500
+"Ex ante, effect = 0.1, slope = 0",3400,TRUE,ad_vela_general,Additive,0.83175,4000,0.005914852861652604,0.83,500
+"Ex ante, effect = 0.1, slope = 0",3400,TRUE,ad_vela_like,Additive,0.83825,4000,0.005822090206704118,0.838,500

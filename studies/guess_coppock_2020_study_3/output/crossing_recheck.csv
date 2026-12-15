@@ -1,0 +1,49 @@
+model,n,null_share,blocked,inquiry,method,sims,power_new,sims_old,power_old,se_new,z_old_vs_new
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_neg_opponent,Covariates,4000,0.78475,500,0.762,0.006498412065651116,1.130538437860094
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_neg_opponent,T1 outcomes,4000,0.74375,500,0.732,0.006902643288987198,0.5601602359472291
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_neg_opponent,Unadjusted,4000,0.61875,500,0.594,0.007679492781102148,1.063788137108466
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_neg_proponent,Covariates,4000,0.69275,500,0.716,0.007294645938974695,-1.0841548546381825
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_neg_proponent,T1 outcomes,4000,0.524,500,0.544,0.0078965815388685745,-0.8463005593139203
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_neg_proponent,Unadjusted,4000,0.457,500,0.472,0.007876404636634662,-0.6336000024654626
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_pos_opponent,Covariates,4000,0.78475,500,0.776,0.006498412065651116,0.4431431546717737
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_pos_opponent,T1 outcomes,4000,0.73525,500,0.716,0.006975984473534901,0.9021046849117494
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_pos_opponent,Unadjusted,4000,0.62725,500,0.58,0.007645381571576398,2.022758305713243
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_pos_proponent,Covariates,4000,0.67075,500,0.65,0.007430417846595171,0.9186353334869124
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_pos_proponent,T1 outcomes,4000,0.50525,500,0.494,0.007905258337018469,0.47437491573267676
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,deter_pos_proponent,Unadjusted,4000,0.4425,500,0.412,0.007853243756563271,1.3050579031378888
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_neg_opponent,Covariates,4000,0.93975,500,0.96,0.0037623110417667497,-2.123302033876023
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_neg_opponent,T1 outcomes,4000,0.878,500,0.898,0.0051748429927873174,-1.3802264233233796
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_neg_opponent,Unadjusted,4000,0.788,500,0.804,0.006462507253380842,-0.846890458515225
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_neg_proponent,Covariates,4000,0.7955,500,0.788,0.006377298605208949,0.3874109907460644
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_neg_proponent,T1 outcomes,4000,0.687,500,0.7,0.007331967675869827,-0.5972624185613022
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_neg_proponent,Unadjusted,4000,0.5265,500,0.536,0.00789458279454969,-0.40154420939677965
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_pos_opponent,Covariates,4000,0.926,500,0.942,0.004138961222335864,-1.4231192457476487
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_pos_opponent,T1 outcomes,4000,0.85825,500,0.856,0.005514910187391995,0.13520349624296835
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_pos_opponent,Unadjusted,4000,0.7695,500,0.79,0.006659011751003298,-1.0570065870963905
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_pos_proponent,Covariates,4000,0.798,500,0.8,0.00634814933661772,-0.10536550846640241
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_pos_proponent,T1 outcomes,4000,0.7055,500,0.698,0.007207110204513318,0.3446557110238534
+"Ex ante, backlash, effect = 0.1, slope = 0",3000,0.16666666666666666,FALSE,support_pos_proponent,Unadjusted,4000,0.546,500,0.512,0.007872166156783024,1.434608095468993
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_neg_opponent,Covariates,4000,0.97375,500,0.966,0.002527891290186348,0.9128504472637812
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_neg_opponent,T1 outcomes,4000,0.95725,500,0.95,0.003198532378294769,0.7067518661502129
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_neg_opponent,Unadjusted,4000,0.89925,500,0.88,0.004759186839681754,1.258815776781925
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_neg_proponent,Covariates,4000,0.9375,500,0.946,0.0038273277230987156,-0.786442448964356
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_neg_proponent,T1 outcomes,4000,0.81125,500,0.836,0.006187152768034744,-1.4000963836898304
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_neg_proponent,Unadjusted,4000,0.7435,500,0.746,0.006904848839764706,-0.12103381159712358
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_pos_opponent,Covariates,4000,0.9735,500,0.956,0.0025395742753461636,1.8387726426664188
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_pos_opponent,T1 outcomes,4000,0.957,500,0.932,0.0032074522599720807,2.135584351148589
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_pos_opponent,Unadjusted,4000,0.9005,500,0.872,0.004732857223707473,1.8184545173014544
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_pos_proponent,Covariates,4000,0.9265,500,0.932,0.004126068043549452,-0.45868953337068424
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_pos_proponent,T1 outcomes,4000,0.79275,500,0.81,0.006408928098754113,-0.9235375826180042
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,deter_pos_proponent,Unadjusted,4000,0.737,500,0.716,0.006961160104465347,0.9843375413342594
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_neg_opponent,Covariates,4000,0.9985,500,0.998,6.119129840099706e-4,0.23927998910742793
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_neg_opponent,T1 outcomes,4000,0.9935,500,0.988,0.0012706051707749293,1.0928879489091032
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_neg_opponent,Unadjusted,4000,0.97475,500,0.968,0.002480546184814949,0.8179258339337475
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_neg_proponent,Covariates,4000,0.97675,500,0.966,0.0023827210023416503,1.2725203483675172
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_neg_proponent,T1 outcomes,4000,0.94275,500,0.92,0.0036732967991982357,1.7946624406198155
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_neg_proponent,Unadjusted,4000,0.83875,500,0.806,0.005814818086148526,1.7592783177586433
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_pos_opponent,Covariates,4000,0.998,500,1,7.063993204979748e-4,-2.831259801595089
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_pos_opponent,T1 outcomes,4000,0.991,500,0.992,0.0014932347437693787,-0.23503888525871436
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_pos_opponent,Unadjusted,4000,0.9645,500,0.97,0.0029257370866159513,-0.6731389621089148
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_pos_proponent,Covariates,4000,0.9835,500,0.982,0.002014184077982941,0.23894277108943876
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_pos_proponent,T1 outcomes,4000,0.955,500,0.952,0.003277766007511825,0.29684679449280005
+"Ex ante, backlash, effect = 0.1, slope = 0",6000,0.16666666666666666,FALSE,support_pos_proponent,Unadjusted,4000,0.84675,500,0.804,0.005695709734089335,2.292928669867936

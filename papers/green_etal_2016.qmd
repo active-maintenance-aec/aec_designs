@@ -74,6 +74,17 @@ e2_read <- \(file) read_csv(file.path(e2_out, file), show_col_types = FALSE)
 e2_d <- read_study(e2)
 e2_v <- e2_read("variations.csv")
 e2_rv <- e2_read("ri_variations.csv")
+# The 4,000-simulation rechecks at 276 districts (crossing_recheck.csv) replace the 500-simulation power for the cells they cover.
+e2_cross <- e2_read("crossing_recheck.csv") |>
+  select(model, districts, n_drawn, inquiry, method, power_cross = power_new)
+e2_v <- e2_v |>
+  left_join(e2_cross, by = c("model", "districts", "n_drawn", "inquiry", "method")) |>
+  mutate(power = coalesce(power_cross, power)) |>
+  select(-power_cross)
+e2_rv <- e2_rv |>
+  left_join(e2_cross, by = c("model", "districts", "n_drawn", "inquiry", "method")) |>
+  mutate(power = coalesce(power_cross, power)) |>
+  select(-power_cross)
 e2_real <- e2_read("real_data_check.csv")
 e2_recheck <- e2_read("size_recheck.csv")
 e2_ri <- e2_read("ri_diagnosands.csv")
@@ -200,6 +211,14 @@ em_real <- em_read("real_data_check.csv")
 em_all <- em_read("real_data_pooled_all.csv")
 em_models <- em_read("meta_diagnosands.csv")
 em_v <- em_read("meta_variations.csv")
+# The 4,000-simulation rechecks of the cells near 0.8 (crossing_recheck.csv) replace the 500-simulation power.
+em_cross <- em_read("crossing_recheck.csv") |>
+  transmute(cell, mu = round(mu, 9), tau = round(tau, 9), k, n_multiplier, estimator, inquiry = "mu", power_cross = power_new)
+em_v <- em_v |>
+  mutate(mu = round(mu, 9), tau = round(tau, 9)) |>
+  left_join(em_cross, by = c("cell", "mu", "tau", "k", "n_multiplier", "estimator", "inquiry")) |>
+  mutate(power = coalesce(power_cross, power)) |>
+  select(-power_cross)
 em_new <- em_read("new_experiment.csv")
 em_new_check <- em_read("new_experiment_check.csv")
 em_se <- em_read("se_check.csv")
@@ -630,7 +649,7 @@ gg_df <-
 variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Analysed districts", base_size = 10)
 ```
 
-The first simulated size with power above 0.8 for the randomization test at 0.5 standard deviations (`r e2_pct(0.5 * e2_fit$control_sd)` points) is `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct")` for the direct effect and `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover")` for the spillover; at 1 standard deviation `r e2_first_pass("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_direct")` and `r e2_first_pass("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_spillover")`; and at 0.25 standard deviations (`r e2_pct(0.25 * e2_fit$control_sd)` points), direct: `r e2_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_direct")`; spillover: `r e2_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_spillover")`. On the same draws the HC2 test of IPW covariates first passes at 0.5 standard deviations at `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct")` and `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover")`, and unadjusted IPW at `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct")` and `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_spillover")`. With no effect the randomization test rejects at `r e2_3(min(e2_rv$power[e2_rv$model == "Ex ante, effect = 0, slope = 0" & e2_rv$method == "RI, IPW covariates" & e2_rv$n_drawn == 18]))` to `r e2_3(max(e2_rv$power[e2_rv$model == "Ex ante, effect = 0, slope = 0" & e2_rv$method == "RI, IPW covariates" & e2_rv$n_drawn == 18]))` across the sizes at 18 drawn (500 simulations each). Across the held models and sizes at 18 drawn per region, coverage is `r e2_2(min(e2_v$coverage[e2_v$method == "IPW" & e2_v$n_drawn == 18]))` to `r e2_2(max(e2_v$coverage[e2_v$method == "IPW" & e2_v$n_drawn == 18]))` for IPW and `r e2_2(min(e2_v$coverage[e2_v$method == "IPW covariates" & e2_v$n_drawn == 18]))` to `r e2_2(max(e2_v$coverage[e2_v$method == "IPW covariates" & e2_v$n_drawn == 18]))` for IPW covariates; `variations_size_recheck.csv` reruns the zero-effect model over the sizes at 2,000 simulations.
+The first simulated size with power above 0.8 for the randomization test at 0.5 standard deviations (`r e2_pct(0.5 * e2_fit$control_sd)` points) is `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_direct")` for the direct effect and `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "RI, IPW covariates", "ATE_spillover")` for the spillover; at 1 standard deviation `r e2_first_pass("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_direct")` and `r e2_first_pass("Ex ante, effect = 1, slope = 0", "RI, IPW covariates", "ATE_spillover")`; and at 0.25 standard deviations (`r e2_pct(0.25 * e2_fit$control_sd)` points), direct: `r e2_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_direct")`; spillover: `r e2_first_pass("Ex ante, effect = 0.25, slope = 0", "RI, IPW covariates", "ATE_spillover")`. On the same draws the HC2 test of IPW covariates first passes at 0.5 standard deviations at `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_direct")` and `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW covariates", "ATE_spillover")`, and unadjusted IPW at `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_direct")` and `r e2_first_pass("Ex ante, effect = 0.5, slope = 0", "IPW", "ATE_spillover")`. The powers at 276 districts, the first size that passes at 0.5 standard deviations, are 4,000-simulation values (`output/crossing_recheck.csv`). With no effect the randomization test rejects at `r e2_3(min(e2_rv$power[e2_rv$model == "Ex ante, effect = 0, slope = 0" & e2_rv$method == "RI, IPW covariates" & e2_rv$n_drawn == 18]))` to `r e2_3(max(e2_rv$power[e2_rv$model == "Ex ante, effect = 0, slope = 0" & e2_rv$method == "RI, IPW covariates" & e2_rv$n_drawn == 18]))` across the sizes at 18 drawn (500 simulations each). Across the held models and sizes at 18 drawn per region, coverage is `r e2_2(min(e2_v$coverage[e2_v$method == "IPW" & e2_v$n_drawn == 18]))` to `r e2_2(max(e2_v$coverage[e2_v$method == "IPW" & e2_v$n_drawn == 18]))` for IPW and `r e2_2(min(e2_v$coverage[e2_v$method == "IPW covariates" & e2_v$n_drawn == 18]))` to `r e2_2(max(e2_v$coverage[e2_v$method == "IPW covariates" & e2_v$n_drawn == 18]))` for IPW covariates; `variations_size_recheck.csv` reruns the zero-effect model over the sizes at 2,000 simulations.
 
 ```{r}
 #| fig-width: 9
@@ -1337,7 +1356,7 @@ ggplot(gg_df, aes(n_multiplier, power, color = k_label, linetype = estimator, gr
   theme(panel.grid.minor = element_blank(), legend.position = "bottom")
 ```
 
-At the published sample sizes, the first number of experiments that gives the fixed-effects estimator power above 0.8 at tau zero is, for the direct effect, `r em_first_k("direct", 0, fe_label)`, and for the spillover effect, `r em_first_k("spillover", 0, fe_label)`. At a tau of 1 point the first numbers are `r em_first_k("direct", 1, fe_label)` (direct) and `r em_first_k("spillover", 1, fe_label)` (spillover), but that power is not trustworthy, because the fixed-effects interval covers at only `r em_pr(em_vr("direct", 1, 8, 1, fe_label, "coverage"))` and `r em_pr(em_vr("spillover", 1, 8, 1, fe_label, "coverage"))` there. DerSimonian-Laird, whose coverage is closer to nominal, first passes at tau zero with `r em_first_k("direct", 0, "DerSimonian-Laird")` (direct) and `r em_first_k("spillover", 0, "DerSimonian-Laird")` (spillover), and at a tau of 1 point with `r em_first_k("direct", 1, "DerSimonian-Laird")` (direct) and `r em_first_k("spillover", 1, "DerSimonian-Laird")` (spillover). The simulated numbers of experiments are 4, 8, 16, and 32, so each of these is the first grid size that passes, not a minimum. More respondents per experiment sharpen each experiment's estimate but not the pooled mean's exposure to heterogeneity: at K of 4 and a tau of 1 point, eight times the respondents leaves the fixed-effects coverage at `r em_pr(em_vr("direct", 1, 4, 8, fe_label, "coverage"))` (direct) and `r em_pr(em_vr("spillover", 1, 4, 8, fe_label, "coverage"))` (spillover), because the interval's error is the spread of true effects, which more respondents do not shrink.
+At the published sample sizes, the first number of experiments that gives the fixed-effects estimator power above 0.8 at tau zero is, for the direct effect, `r em_first_k("direct", 0, fe_label)`, and for the spillover effect, `r em_first_k("spillover", 0, fe_label)`. At a tau of 1 point the first numbers are `r em_first_k("direct", 1, fe_label)` (direct) and `r em_first_k("spillover", 1, fe_label)` (spillover), but that power is not trustworthy, because the fixed-effects interval covers at only `r em_pr(em_vr("direct", 1, 8, 1, fe_label, "coverage"))` and `r em_pr(em_vr("spillover", 1, 8, 1, fe_label, "coverage"))` there. DerSimonian-Laird, whose coverage is closer to nominal, first passes at tau zero with `r em_first_k("direct", 0, "DerSimonian-Laird")` (direct) and `r em_first_k("spillover", 0, "DerSimonian-Laird")` (spillover), and at a tau of 1 point with `r em_first_k("direct", 1, "DerSimonian-Laird")` (direct) and `r em_first_k("spillover", 1, "DerSimonian-Laird")` (spillover). The simulated numbers of experiments are 4, 8, 16, and 32, so each of these is the first grid size that passes, not a minimum. The cells near 0.8 (K of 8 at tau zero and 1 point) rest on 4,000 simulations (`output/crossing_recheck.csv`). More respondents per experiment sharpen each experiment's estimate but not the pooled mean's exposure to heterogeneity: at K of 4 and a tau of 1 point, eight times the respondents leaves the fixed-effects coverage at `r em_pr(em_vr("direct", 1, 4, 8, fe_label, "coverage"))` (direct) and `r em_pr(em_vr("spillover", 1, 4, 8, fe_label, "coverage"))` (spillover), because the interval's error is the spread of true effects, which more respondents do not shrink.
 
 ### Lessons for the next experiment
 

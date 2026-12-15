@@ -1,0 +1,3 @@
+model,n,share,estimator,inquiry,mean_estimand,power_new,sims_new,se_new,power_old,sims_old,z_old_vs_new
+"Ex ante, effect = 0.35, interaction = -0.4",1629,0.5,interaction Adjusted,interaction,-0.38673458840646585,0.78725,4000,0.006470846882364008,0.768,500,0.964644062129673
+"Ex ante, effect = 0.35, interaction = -0.4",1629,0.5,interaction Published,interaction,-0.38673458840646585,0.7845,4000,0.006501148936918766,0.778,500,0.33011645400562084

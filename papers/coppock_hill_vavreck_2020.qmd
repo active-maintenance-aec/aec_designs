@@ -35,7 +35,13 @@ mde_vote <-
 mde_vote_run <- mde_vote |> filter(n == 34)
 grid_vote <-
   read_csv(file.path("studies", study, "output", "meta_vote_choice_variations.csv"), show_col_types = FALSE) |>
-  filter(estimator == "DL", inquiry == "mu", tau > 0, mu == 0.0072)
+  filter(estimator == "DL", inquiry == "mu", tau > 0, mu == 0.0072) |>
+  # The 4,000-simulation rechecks (output/crossing_recheck.csv) replace the 1,000-simulation power in the cells they cover.
+  left_join(
+    read_csv(file.path("studies", study, "output", "crossing_recheck.csv"), show_col_types = FALSE) |> select(mu, tau, k_experiments, n_multiplier, estimator, inquiry, power_new),
+    by = c("mu", "tau", "k_experiments", "n_multiplier", "estimator", "inquiry")
+  ) |>
+  mutate(power = coalesce(power_new, power))
 grid_vote_max <- grid_vote |> filter(n_multiplier == 1) |> slice_max(k_experiments)
 grid_vote_4x <- grid_vote |> filter(n_multiplier == 4, power > 0.8) |> slice_min(k_experiments)
 ```
@@ -536,7 +542,7 @@ ggplot(gg_df, aes(k_experiments, power, color = respondents, group = respondents
   theme(legend.position = "none", panel.grid.minor = element_blank(), panel.spacing = unit(1.2, "lines"))
 ```
 
-The pattern is the favorability cell's. For a two-point average effect at the published tau, doubling K to 68 at the as-run sizes lifts power from 0.79 to 0.98, while doubling every experiment's sample at K = 34 lifts it to 0.93, for the same number of respondents. For tau the order reverses: doubling the samples lifts the Q test's power from 0.39 to 0.78, doubling K lifts it to 0.59. An effect the size of the published one (0.0072) is out of reach of any program near this one: at the published tau, no simulated program of the as-run size passes 0.8 (power `r sprintf("%.2f", grid_vote_max$power)` at `r grid_vote_max$k_experiments` experiments, the largest simulated), and at four times the size power first passes 0.8 at `r grid_vote_4x$k_experiments` experiments (`r sprintf("%.2f", grid_vote_4x$power)`). With tau = 0 the Q test's rejection rate stays between 0.05 and 0.08 in every design. Coverage for mu is 0.93 to 0.98; the cells below 0.935 are DL and REML at 17 experiments of four times the size under heterogeneity, where their normal-theory intervals ignore the uncertainty in tau.
+The pattern is the favorability cell's. For a two-point average effect at the published tau, doubling K to 68 at the as-run sizes lifts power from 0.79 to 0.98, while doubling every experiment's sample at K = 34 lifts it to 0.93, for the same number of respondents. For tau the order reverses: doubling the samples lifts the Q test's power from 0.39 to 0.78, doubling K lifts it to 0.59. An effect the size of the published one (0.0072) is out of reach of any program near this one: at the published tau, no simulated program of the as-run size passes 0.8, and the largest, `r grid_vote_max$k_experiments` experiments, is at the threshold (`r sprintf("%.3f", grid_vote_max$power)`, 4,000 simulations, `output/crossing_recheck.csv`); at four times the size power first passes 0.8 at `r grid_vote_4x$k_experiments` experiments (`r sprintf("%.2f", grid_vote_4x$power)`, 4,000 simulations). With tau = 0 the Q test's rejection rate stays between 0.05 and 0.08 in every design. Coverage for mu is 0.93 to 0.98; the cells below 0.935 are DL and REML at 17 experiments of four times the size under heterogeneity, where their normal-theory intervals ignore the uncertainty in tau.
 
 <details><summary>All vote-choice variations</summary>
 
@@ -555,7 +561,7 @@ read_csv(file.path("studies", study, "output", "meta_vote_choice_variations.csv"
 
 #### Lessons for the next experiment
 
-A follow-up on vote choice has to be larger than the 34 experiments to rule out a small average effect. At the published tau of `r mde_vote_run$tau` and the weekly samples as run, the 34 experiments detect an average effect of `r sprintf("%.3f", mde_vote_run$mde)` on the probability of voting for the target candidate with power 0.8: the meaningful two points, and `r sprintf("%.1f", mde_vote_run$mde / 0.0072)` times the published 0.0072. An average effect of 0.0072 is beyond every simulated program at the weekly samples as run: at `r grid_vote_max$k_experiments` experiments, the largest simulated, power is `r sprintf("%.2f", grid_vote_max$power)`: no simulated size up to that passes. At four times the weekly samples, power first passes 0.8 at `r grid_vote_4x$k_experiments` experiments (`r sprintf("%.2f", grid_vote_4x$power)`). The variations above report the cost of detecting heterogeneity.
+A follow-up on vote choice has to be larger than the 34 experiments to rule out a small average effect. At the published tau of `r mde_vote_run$tau` and the weekly samples as run, the 34 experiments detect an average effect of `r sprintf("%.3f", mde_vote_run$mde)` on the probability of voting for the target candidate with power 0.8: the meaningful two points, and `r sprintf("%.1f", mde_vote_run$mde / 0.0072)` times the published 0.0072. An average effect of 0.0072 is beyond every simulated program at the weekly samples as run: at `r grid_vote_max$k_experiments` experiments, the largest simulated, power is `r sprintf("%.3f", grid_vote_max$power)`, at the threshold (4,000 simulations), and no smaller size passes. At four times the weekly samples, power first passes 0.8 at `r grid_vote_4x$k_experiments` experiments (`r sprintf("%.2f", grid_vote_4x$power)`, 4,000 simulations). The variations above report the cost of detecting heterogeneity.
 
 ```{r}
 #| fig-width: 8

@@ -11,7 +11,15 @@ study <- "coppock_green_porter_2022_study_1"
 ```
 
 ```{r}
-variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+# The 4,000-simulation recheck replaces the 500-simulation power for the cells it covers (an effect of 2 points at 154 and 1,000 clusters).
+recheck <-
+  read_csv(file.path("studies", study, "output", "crossing_recheck.csv"), show_col_types = FALSE) |>
+  select(model, k_zips, inquiry, method, power_new)
+variations <-
+  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  left_join(recheck, by = c("model", "k_zips", "inquiry", "method")) |>
+  mutate(power = coalesce(power_new, power)) |>
+  select(-power_new)
 mde <-
   variations |>
   filter(family == "Ex ante", method == "Pair FE") |>
@@ -30,6 +38,8 @@ check <- variations |> filter(family == "Ex ante", method == "Pair FE", k_zips =
 ols <- variations |> filter(family == "Ex ante", method == "OLS", k_zips == 154, near(effect, 0.02))
 # The first simulated size at which an estimator passes power 0.8 under an ex ante effect.
 first_pass <- function(estimator, effect) variations |> filter(family == "Ex ante", method == estimator, near(.data$effect, .env$effect), power > 0.8) |> slice_min(k_zips)
+lin <- variations |> filter(family == "Ex ante", method == "Lin", k_zips == 154, near(effect, 0.02))
+dim_1000 <- variations |> filter(family == "Ex ante", method == "DIM", k_zips == 1000, near(effect, 0.02))
 pair_300 <- variations |> filter(family == "Ex ante", method == "Pair FE", k_zips == 300, near(effect, 0.01))
 diagnosands <- read_csv(file.path("studies", study, "output", "diagnosands.csv"), show_col_types = FALSE)
 diagnosis_power <- function(effect) str_flatten(unique(sprintf("%.2f", range(diagnosands$power[diagnosands$design == str_glue("Ex ante ZIP, effect = {effect}") & diagnosands$inquiry == "ATE_any" & !str_starts(diagnosands$estimator, "DIM")]))), " to ")
@@ -145,20 +155,20 @@ How many ZIP clusters would a follow-up need? The variations hold four ex ante Z
 #| fig-height: 3.5
 #| fig-cap: "Power by number of ZIP clusters (log scale), matched-pair assignment. One panel per effect; the lines are the four estimators of the average effect of either ad (DIM, OLS, Lin, and Pair FE). Dotted lines mark 0.05 and 0.8."
 gg_df <-
-  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  variations |>
   filter(family == "Ex ante") |>
   mutate(n = k_zips, effect = factor(if_else(effect == 0, "No effect (size)", str_glue("{100 * effect} point effect")), levels = c("No effect (size)", "1 point effect", "2 point effect", "3 point effect")))
 variations_plot(gg_df, cols = "effect", x_label = "ZIP clusters", base_size = 10)
 ```
 
-The answer depends on the effect a follow-up wants to detect. The lines in a panel are the four estimators, not four effects. For a 1 point effect of either ad, the adjusted estimators first pass power 0.8 at 600 ZIP clusters (0.87, against 0.23 at the as-run 154), and so does the pair fixed effects estimator (1.00 at 600, 0.74 at 300). A 2 point effect is detected with power 0.76 at 154 clusters by the adjusted estimators and 0.81 by pair fixed effects; the unadjusted difference in means needs about 1,000 clusters. These counts are clusters, not precincts: each resampled ZIP brings its 5.5 precincts on average, and the precincts within a ZIP are highly correlated, so adding precincts inside the same ZIPs buys little.
+The answer depends on the effect a follow-up wants to detect. The lines in a panel are the four estimators, not four effects. For a 1 point effect of either ad, the adjusted estimators first pass power 0.8 at 600 ZIP clusters (0.87, against 0.23 at the as-run 154), and so does the pair fixed effects estimator (1.00 at 600, 0.74 at 300). A 2 point effect is detected with power `r sprintf("%.2f", ols$power)` (OLS) and `r sprintf("%.2f", lin$power)` (Lin) at 154 clusters by the adjusted estimators and `r sprintf("%.2f", check$power)` by pair fixed effects (4,000 simulations, `output/crossing_recheck.csv`); the unadjusted difference in means reaches the threshold only at 1,000 clusters, the largest size simulated (`r sprintf("%.3f", dim_1000$power)`). These counts are clusters, not precincts: each resampled ZIP brings its 5.5 precincts on average, and the precincts within a ZIP are highly correlated, so adding precincts inside the same ZIPs buys little.
 
 Matching ZIPs on their 2016 Democratic share and then ignoring the pairs is wasteful. Every ZIP-clustered estimator has coverage of 0.97 to 1.00 under the ex ante and ZIP models (the pairing shrinks the true sampling variance but the clustered standard errors do not know it), while pair fixed effects with pair-clustered errors has coverage 0.93 to 0.97 under the ex ante models and the highest power wherever power is below 0.95. The paper's analysis (Table 4) includes no pair terms, so the published standard errors are conservative if the authors' pairs were matched on something prognostic. The unadjusted standard deviation of the estimates is 0.012 at 154 clusters under pairing on the 2016 share, against 0.022 under the authors' as-run pairs, so the as-run matching was far less prognostic than this stand-in; the recommendation depends on a follow-up pairing on a strong pre-treatment covariate, and the as-run assignment is untested. All of it rests on the ZIP-correlated ex ante models; under the ZIP copula the adjusted estimators reach power of only 0.32 to 0.34 at 1,000 clusters, because that model's average effect (0.5 points) is small.
 
 <details><summary>All variations</summary>
 
 ```{r}
-read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+variations |>
   arrange(model, method, k_zips) |>
   select(Model = model, `ZIP clusters` = k_zips, Estimator = method, Estimand = mean_estimand,
     Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>

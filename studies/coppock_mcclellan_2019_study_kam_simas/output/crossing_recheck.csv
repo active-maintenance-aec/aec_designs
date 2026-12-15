@@ -1,0 +1,3 @@
+model,n,share,estimator,inquiry,mean_estimand,power_new,sims_new,se_new,power_old,sims_old
+"Copula OLS, rho = 0",12000,0.5,interaction Adjusted,interaction,-0.14129647654215988,0.7755,4000,0.006597343215264764,0.83,500
+"Copula OLS, rho = 0",12000,0.5,interaction Published,interaction,-0.14129647654215988,0.7675,4000,0.006679141973337593,0.814,500

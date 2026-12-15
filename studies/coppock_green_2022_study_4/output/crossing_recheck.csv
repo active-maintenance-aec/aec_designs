@@ -1,0 +1,5 @@
+model,n,share,screen_first,inquiry,method,sims,power_new,se_new,sims_old,power_old,z_old_vs_new
+"Ex ante, effect = 0.1, slope = 0",12000,0.5,FALSE,replication_large,DIM,4000,0.8115,0.006184006589582518,500,0.814,-0.13537267835403036
+"Ex ante, effect = 0.1, slope = 0",12000,0.5,FALSE,replication_large,Lin,4000,0.84825,0.00567278453451213,500,0.846,0.1315028576506998
+"Ex ante, effect = 0.1, slope = 0",12000,0.5,FALSE,replication_small,DIM,4000,1,0,500,1,NA
+"Ex ante, effect = 0.1, slope = 0",12000,0.5,FALSE,replication_small,Lin,4000,1,0,500,1,NA

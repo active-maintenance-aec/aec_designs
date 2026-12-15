@@ -518,23 +518,44 @@ model_set_table(study2)
 ### Redesign
 
 ```{r}
+# The 4,000-simulation rechecks (crossing_recheck.csv) replace the 500-simulation power for the cells they cover.
+s2_cross <-
+  read_csv(file.path(s2_out, "crossing_recheck.csv"), show_col_types = FALSE) |>
+  select(model, n, adaptive, party, inquiry, method, power_cross = power_new)
 s2_v <-
   read_csv(file.path(s2_out, "variations.csv"), show_col_types = FALSE) |>
+  left_join(s2_cross, by = c("model", "n", "adaptive", "party", "inquiry", "method")) |>
+  mutate(rechecked = !is.na(power_cross), power = coalesce(power_cross, power)) |>
+  select(-power_cross) |>
   mutate(
     design = case_when(!adaptive ~ "Static", method == "IPW" ~ "Adaptive, weighted", .default = "Adaptive, plain"),
     arm = str_extract(inquiry, "[a-z]+$")
   )
 s2_lottery <- s2_v |> filter(arm == "lottery", design != "Adaptive, plain" | adaptive) |> filter(!(design == "Static" & method == "Plain"))
-# The first simulated size at which power is strictly above 0.8, by model, party, and design
-s2_first_size <-
-  s2_lottery |>
-  filter(power > 0.8) |>
-  slice_min(n, by = c(model, party, design)) |>
-  select(model, party, design, n, power)
-s2_size <- function(prefix, party, design) {
-  row <- filter(s2_first_size, str_starts(.data$model, .env$prefix), .data$party == .env$party, .data$design == .env$design)
-  if (nrow(row) == 0) str_c("no simulated size up to ", scales::label_comma()(max(s2_v$n))) else
-    str_c(scales::label_comma()(row$n), " (power ", sprintf("%.3f", row$power), ")")
+# A rechecked size (4,000 simulations) whose power is within 0.013 of 0.8, two simulation SEs, is at the threshold: give it, then the next simulated size.
+s2_size <- function(prefix, party, design, short = FALSE) {
+  cells <- s2_lottery |>
+    filter(str_starts(.data$model, .env$prefix), .data$party == .env$party, .data$design == .env$design) |>
+    arrange(n)
+  cells <- mutate(cells, threshold = rechecked & abs(power - 0.8) <= 0.013)
+  clear <- filter(cells, power > 0.8, !threshold)
+  at <- filter(cells, threshold, n < min(c(Inf, clear$n)))
+  num <- \(x) scales::label_comma()(x)
+  if (nrow(at) > 0) {
+    nxt <- filter(cells, n > at$n[1])[1, ]
+    if (short) {
+      str_c(num(at$n[1]), " (", sprintf("%.3f", at$power[1]), ", at the threshold)", if (nrow(clear) > 0) str_c("; ", num(nxt$n), " (", sprintf("%.3f", nxt$power), ")") else "")
+    } else {
+      str_c(num(at$n[1]), " (power ", sprintf("%.3f", at$power[1]), ", at the threshold in 4,000 simulations, `output/crossing_recheck.csv`",
+        if (nrow(clear) > 0) str_c("; ", num(nxt$n), " clears it, power ", sprintf("%.3f", nxt$power)) else "", ")")
+    }
+  } else if (nrow(clear) == 0) {
+    str_c(if (short) "none up to " else "no simulated size up to ", num(max(s2_v$n)))
+  } else if (short) {
+    str_c(num(clear$n[1]), " (", sprintf("%.3f", clear$power[1]), ")")
+  } else {
+    str_c(num(clear$n[1]), " (power ", sprintf("%.3f", clear$power[1]), ")")
+  }
 }
 s2_at <- function(prefix, party, design, size, what = "power") {
   row <- filter(s2_v, str_starts(.data$model, .env$prefix), .data$party == .env$party, .data$design == .env$design, n == .env$size, arm == "lottery", !(design == "Static" & method == "Plain"))
@@ -583,18 +604,18 @@ s2_v |>
 The first simulated size at which the weighted estimator's power for the lottery's effect passes 0.8 depends on the party, the model, and the allocation rule.
 
 ```{r}
-s2_first_size |>
+s2_lottery |>
+  distinct(model, party, design) |>
+  filter(design %in% c("Adaptive, weighted", "Static")) |>
+  mutate(cell = pmap_chr(list(model, party, design), \(m, p, d) s2_size(m, p, d, short = TRUE))) |>
   mutate(model = str_replace(model, "Ex ante, lottery arm, ", "Lottery only, ")) |>
-  mutate(cell = str_c(scales::label_comma()(n), " (", sprintf("%.3f", power), ")")) |>
-  select(model, party, design, cell) |>
-  complete(model, party, design, fill = list(cell = str_c("none up to ", scales::label_comma()(max(s2_v$n))))) |>
   pivot_wider(names_from = design, values_from = cell) |>
   select(Model = model, Party = party, `Adaptive, weighted`, Static) |>
   gt() |>
   tab_options(table.font.size = "small")
 ```
 
-Respondents are the total across both parties, in their realized proportions, and the power is in parentheses. Under the lottery-only models with a 0.05 effect, the adaptive design reaches 0.8 at `r s2_size("Ex ante, lottery arm, effect = 0.05", "Republicans", "Adaptive, weighted")` respondents among Republicans against `r s2_size("Ex ante, lottery arm, effect = 0.05", "Republicans", "Static")` for the static design, and among Democrats at `r s2_size("Ex ante, lottery arm, effect = 0.05", "Democrats", "Adaptive, weighted")` against `r s2_size("Ex ante, lottery arm, effect = 0.05", "Democrats", "Static")`. At the paper's own effects (the constant model) the adaptive design needs `r s2_size("Constant", "Democrats", "Adaptive, weighted")` among Democrats and `r s2_size("Constant", "Republicans", "Adaptive, weighted")` among Republicans, and the static design `r s2_size("Constant", "Democrats", "Static")` and `r s2_size("Constant", "Republicans", "Static")`.
+Respondents are the total across both parties, in their realized proportions, and the power is in parentheses. A size within 0.013 of 0.8 after the 4,000-simulation recheck (`output/crossing_recheck.csv`) is marked as at the threshold, with the next simulated size beside it. Under the lottery-only models with a 0.05 effect, the first size at which the adaptive design passes 0.8 is `r s2_size("Ex ante, lottery arm, effect = 0.05", "Republicans", "Adaptive, weighted")` respondents among Republicans against `r s2_size("Ex ante, lottery arm, effect = 0.05", "Republicans", "Static")` for the static design, and among Democrats `r s2_size("Ex ante, lottery arm, effect = 0.05", "Democrats", "Adaptive, weighted")` against `r s2_size("Ex ante, lottery arm, effect = 0.05", "Democrats", "Static")`. At the paper's own effects (the constant model) the adaptive design needs `r s2_size("Constant", "Democrats", "Adaptive, weighted")` among Democrats and `r s2_size("Constant", "Republicans", "Adaptive, weighted")` among Republicans, and the static design `r s2_size("Constant", "Democrats", "Static")` and `r s2_size("Constant", "Republicans", "Static")`.
 
 ```{r}
 #| fig-width: 8
@@ -609,7 +630,7 @@ mde_plot(gg_df, as_run = 2657, y_label = "Minimum detectable effect (points)")
 
 The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05). At the as-run size of 2,657 respondents it is `r sprintf("%.0f", 280 * as.numeric(s2_at("Constant", "Democrats", "Adaptive, weighted", 2657, "sd_estimate")))` points among Democrats and `r sprintf("%.0f", 280 * as.numeric(s2_at("Constant", "Republicans", "Adaptive, weighted", 2657, "sd_estimate")))` among Republicans under the control-augmented sampler, against `r sprintf("%.0f", 280 * as.numeric(s2_at("Constant", "Democrats", "Static", 2657, "sd_estimate")))` and `r sprintf("%.0f", 280 * as.numeric(s2_at("Constant", "Republicans", "Static", 2657, "sd_estimate")))` under static assignment, so the paper's weighted lottery effects (`r sprintf("%.1f", 100 * s2_row("Constant, observed DIM", "ate_democrat_lottery")$mean_estimand)` and `r sprintf("%.1f", 100 * s2_row("Constant, observed DIM", "ate_republican_lottery")$mean_estimand)` points) sit near or below the smallest effect the design detects.
 
-A future study that wants one encouragement's effect measured well should use the control-augmented bandit when one encouragement clearly leads in each party, which is where it reaches power 0.8 at about half the static design's sample (Republicans, 0.05 lottery advantage), and should use static assignment, or accept a larger sample, when several encouragements are close (the Democrats' accuracy and lottery), because the bandit then spreads the sample and the abandoned encouragements are biased and undercovered (0.924 to 0.930, Diagnosis). It should report the weighted estimator, since the plain regression is biased by the outcome-dependent assignment. The recommendation depends on the model: the sizes above hold under the lottery-only ex ante models and the constant model, and under the copula at rho = 0, which lets effects vary across respondents, the Democrats' lottery effect is not detected at 0.8 by either design up to 10,628 respondents.
+A future study that wants one encouragement's effect measured well should use the control-augmented bandit when one encouragement clearly leads in each party, which is where it gets to the threshold of power 0.8 at half the static design's sample but not past it sooner (Republicans, 0.05 lottery advantage: `r s2_size("Ex ante, lottery arm, effect = 0.05", "Republicans", "Adaptive, weighted")` against `r s2_size("Ex ante, lottery arm, effect = 0.05", "Republicans", "Static")` for the static design), and should use static assignment, or accept a larger sample, when several encouragements are close (the Democrats' accuracy and lottery), because the bandit then spreads the sample and the abandoned encouragements are biased and undercovered (0.924 to 0.930, Diagnosis). It should report the weighted estimator, since the plain regression is biased by the outcome-dependent assignment. The recommendation depends on the model: the sizes above hold under the lottery-only ex ante models and the constant model, and under the copula at rho = 0, which lets effects vary across respondents, the Democrats' lottery effect is not detected at 0.8 by either design up to 10,628 respondents.
 
 <details><summary>`data.R`</summary>
 

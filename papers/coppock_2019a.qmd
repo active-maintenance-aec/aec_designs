@@ -12,6 +12,15 @@ study <- "coppock_2019a_study_10"
 
 ```{r}
 variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+# The 4,000-simulation recheck replaces the 500-simulation power for the cells it covers.
+recheck <-
+  read_csv(file.path("studies", study, "output", "crossing_recheck.csv"), show_col_types = FALSE) |>
+  select(model, n, inquiry, method, share, power_new)
+variations <-
+  variations |>
+  left_join(recheck, by = c("model", "n", "inquiry", "method", "share")) |>
+  mutate(power = coalesce(power_new, power)) |>
+  select(-power_new)
 mde <-
   variations |>
   filter(method == "Additive", share == 0.5) |>
@@ -239,18 +248,18 @@ The variations change one thing at a time from the design as run (6,705 responde
 #| fig-height: 5
 #| fig-cap: "Power to detect a cross-sample difference when GfK's and the original's effects are half of MTurk's, by the total number of respondents (log scale). Solid lines: MTurk's expert and negative effects are 0.3; dashed: 0.2. Dotted lines mark 0.05 and 0.8."
 gg_df <-
-  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  variations |>
   filter(share == 0.5, str_detect(model, "differs"), inquiry %in% c("diff_original_expert", "diff_gfk_expert", "diff_original_negative", "diff_gfk_negative")) |>
   mutate(inquiry = str_replace_all(inquiry, "_", " "), `MTurk effect` = if_else(effect == 0.3, "a, 0.3", "b, 0.2"))
 variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", linetype = "MTurk effect", x_label = "Respondents", base_size = 10)
 ```
 
-The paper's own samples (6,705 respondents) detect a cross-sample difference only when it is large. If GfK's and the original's effects were half of MTurk's at the paper's size (MTurk's expert and negative effects at 0.3), the expert statement's difference is detected with power 0.72 (GfK minus MTurk) and 0.60 (original minus MTurk), and the negative argument's with 0.43 and 0.34; at MTurk effects of 0.2 the powers are 0.41 and 0.35 for the expert statement and 0.26 and 0.21 for the negative argument. The size is right: under the same effects in every sample, the tests reject at 0.03 to 0.07 at every N. A difference test needs more respondents than the as-run design to be informative about differences of this size: with MTurk's effects at 0.3, the expert statement's differences first pass power 0.8 at 12,000 respondents (0.94 and 0.83), and the negative argument's first pass at 20,000 (0.90 and 0.81, against 0.71 and 0.56 at 12,000). A difference of a quarter of the MTurk effect (the positive argument) is out of reach at any of these sizes (power 0.25 to 0.39 at 12,000 and 20,000 with MTurk's effect at 0.3).
+The paper's own samples (6,705 respondents) detect a cross-sample difference only when it is large. If GfK's and the original's effects were half of MTurk's at the paper's size (MTurk's expert and negative effects at 0.3), the expert statement's difference is detected with power 0.72 (GfK minus MTurk) and 0.60 (original minus MTurk), and the negative argument's with 0.43 and 0.34; at MTurk effects of 0.2 the powers are 0.41 and 0.35 for the expert statement and 0.26 and 0.21 for the negative argument. The size is right: under the same effects in every sample, the tests reject at 0.03 to 0.07 at every N. A difference test needs more respondents than the as-run design to be informative about differences of this size: with MTurk's effects at 0.3, the expert statement's differences first pass power 0.8 at 12,000 respondents (0.94 and 0.85), and the negative argument's first passes at 20,000 for GfK minus MTurk (0.90, against 0.71 at 12,000) but only reaches the threshold for original minus MTurk (0.795, against 0.56 at 12,000; 4,000 simulations, `output/crossing_recheck.csv`). The both-sides argument is similar: GfK minus MTurk reaches 0.90 at 20,000 and original minus MTurk is at the threshold (0.805, 4,000 simulations). A difference of a quarter of the MTurk effect (the positive argument) is out of reach at any of these sizes (power 0.25 to 0.39 at 12,000 and 20,000 with MTurk's effect at 0.3).
 
 The estimators do not differ: the saturated estimator has the same standard deviation as the additive regression in every model (ratio 0.99 to 1.01 at every N), so the published estimator is enough. Allocation is not worth changing, and moving it costs more than precision. Under the two ex post models, the standard error of the expert estimates grows by 2 to 18 percent when the share leaves one half (0.3 or 0.7), but the valence effects become biased for the inquiry as defined, because the additive and the saturated regressions weight the two expert levels by their realized shares while the inquiry weights them equally and the expert statement changes how much a negative argument moves the outcome (the interaction). Under those models (the three ex ante models have no expert by valence interaction and show no such bias at any share), in GfK, with the share at 0.3 or 0.7, the negative argument's estimate is off by 0.09 to 0.10 (SD 0.07, coverage 0.71 to 0.73), and in MTurk by 0.04 to 0.05 (coverage 0.82 to 0.87); at one half the bias is at most 0.03 (coverage at least 0.91). A follow-up that wants an unequal share should declare the inquiry at the realized share, or estimate cell means and average them with equal weights.
 
 ```{r}
-read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+variations |>
   filter(model == "Copula OLS, rho = 0", n == 6705, method == "Additive", inquiry %in% c("mt_expert", "mt_negative", "gfk_negative", "original_negative")) |>
   transmute(Inquiry = str_to_sentence(str_replace_all(inquiry, "_", " ")), Share = share, Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, Coverage = coverage) |>
   arrange(Inquiry, Share) |>
@@ -263,7 +272,7 @@ read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types
 <details><summary>All variations</summary>
 
 ```{r}
-read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+variations |>
   filter(!str_starts(inquiry, "cor")) |>
   arrange(inquiry, model, method, n, share) |>
   select(Inquiry = inquiry, Model = model, Respondents = n, `Expert share` = share, Estimator = method, Estimand = mean_estimand,

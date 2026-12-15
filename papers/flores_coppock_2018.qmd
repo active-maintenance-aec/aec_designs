@@ -37,7 +37,16 @@ power_at <- function(size) str_flatten(sprintf("%.2f", range(variations$power[va
 study_2 <- "flores_coppock_2018_study_2"
 out_2 <- file.path("studies", study_2, "output")
 diag_2 <- read_csv(file.path(out_2, "diagnosands.csv"), show_col_types = FALSE) |> mutate(family = str_extract(design, "^[A-Za-z ]+?(?=,|$)"))
-var_2 <- read_csv(file.path(out_2, "variations.csv"), show_col_types = FALSE)
+# The 4,000-simulation recheck (output/crossing_recheck.csv) replaces the 500-simulation power in the cells it covers;
+# `at_threshold` marks a rechecked power within 0.013 (two simulation SEs) of 0.8.
+var_2 <-
+  read_csv(file.path(out_2, "variations.csv"), show_col_types = FALSE) |>
+  left_join(
+    read_csv(file.path(out_2, "crossing_recheck.csv"), show_col_types = FALSE) |> select(model, n, factorial, inquiry, method, power_new),
+    by = c("model", "n", "factorial", "inquiry", "method")
+  ) |>
+  mutate(rechecked = !is.na(power_new), power = coalesce(power_new, power), at_threshold = rechecked & abs(power - 0.8) <= 0.013) |>
+  select(-power_new)
 real_2 <- read_csv(file.path(out_2, "real_data_check.csv"), show_col_types = FALSE)
 screen_2 <- read_csv(file.path(out_2, "screen_check.csv"), show_col_types = FALSE)
 assign_2 <- read_csv(file.path(out_2, "assignment_check.csv"), show_col_types = FALSE)
@@ -558,7 +567,7 @@ var_2 |>
 
 ### Lessons for the next experiment
 
-The size of the next experiment depends on the estimand. With its 1,681 respondents, the 2 x 2 x 2 detects an average effect of a candidate's ad language of `r mde_range_2("Vela ad language|Coffman ad language", 1681)` control-cell standard deviations with power 0.8, on every outcome. The interaction of ad language with survey language is another matter: its minimum detectable effect is `r mde_range_2("by survey", 1681)` standard deviations, twice as large. For an ad effect of 0.1 standard deviations, simulated power is `r rng_2(ex_ante_01_2$power, 2)` at the realized size, and the first simulated size at which power exceeds 0.8 is 3,400 respondents for `r sum(first_pass_2$first == 3400)` of the 9 inquiries (power `r rng_2(first_pass_2$power[first_pass_2$first == 3400], 3)`); general-election support for Coffman, at `r f2(var_2$power[var_2$model == "Ex ante, effect = 0.1, slope = 0" & var_2$factorial & var_2$method == "Additive" & var_2$n == 3400 & var_2$inquiry == "ad_coffman_general"], 3)` there, first passes at 6,700 (power `r f2(first_pass_2$power[first_pass_2$inquiry == "ad_coffman_general"], 3)`). No simulated size detects an interaction of 0.1: at 6,700 respondents, the largest, its minimum detectable effect is still `r mde_range_2("by survey", 6700)`.
+The size of the next experiment depends on the estimand. With its 1,681 respondents, the 2 x 2 x 2 detects an average effect of a candidate's ad language of `r mde_range_2("Vela ad language|Coffman ad language", 1681)` control-cell standard deviations with power 0.8, on every outcome. The interaction of ad language with survey language is another matter: its minimum detectable effect is `r mde_range_2("by survey", 1681)` standard deviations, twice as large. For an ad effect of 0.1 standard deviations, simulated power is `r rng_2(ex_ante_01_2$power, 2)` at the realized size, and the first simulated size at which power exceeds 0.8 is 3,400 respondents for `r sum(first_pass_2$first == 3400)` of the 9 inquiries (power `r rng_2(first_pass_2$power[first_pass_2$first == 3400], 3)`; the eight ad inquiries are 4,000-simulation rechecks, `output/crossing_recheck.csv`). Vela's confidence, at `r f2(var_2$power[var_2$model == "Ex ante, effect = 0.1, slope = 0" & var_2$factorial & var_2$method == "Additive" & var_2$n == 3400 & var_2$inquiry == "ad_vela_confidence"], 3)` there, is at the threshold, and 6,700 clears it (`r f2(var_2$power[var_2$model == "Ex ante, effect = 0.1, slope = 0" & var_2$factorial & var_2$method == "Additive" & var_2$n == 6700 & var_2$inquiry == "ad_vela_confidence"], 3)`). No simulated size detects an interaction of 0.1: at 6,700 respondents, the largest, its minimum detectable effect is still `r mde_range_2("by survey", 6700)`.
 
 ```{r}
 #| fig-width: 9
@@ -570,7 +579,7 @@ mde_plot(gg_df, as_run = 1681, y_label = "Minimum detectable effect (control-cel
 
 The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the five models the variations hold fixed; the models' standard deviations differ by up to `r f2(100 * (max_spread_2 - 1), 0)` percent for the same inquiry and size, the copula models having the larger spread. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
 
-The recommendation, from the ex ante models for power and the copula for standard errors: keep the three-language design if the survey language's effect or the interactions matter, since it costs nothing on the ad contrasts; plan on 3,400 respondents for an ad effect of 0.1 standard deviation on most outcomes (6,700 for Coffman's general-election support); and report Lin alongside Additive, since the covariates buy up to `r f2(-100 * gain_2_lo, 0)` percent in standard deviation on some outcomes.
+The recommendation, from the ex ante models for power and the copula for standard errors: keep the three-language design if the survey language's effect or the interactions matter, since it costs nothing on the ad contrasts; plan on 3,400 respondents for an ad effect of 0.1 standard deviation on every outcome (3,400 is only at the threshold for Vela's confidence, which 6,700 clears); and report Lin alongside Additive, since the covariates buy up to `r f2(-100 * gain_2_lo, 0)` percent in standard deviation on some outcomes.
 
 <details><summary>`data.R`</summary>
 

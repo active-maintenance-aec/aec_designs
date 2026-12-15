@@ -1,0 +1,2 @@
+model,n,inquiry,method,power_new,power_old,sims_old,sims_new,se_new,z_vs_old
+"Ex ante, effect = 0.12, slope = 0",1000,ate,Lin,0.7995,0.81,500,4000,0.006330476877771532,-0.5629602467991429

@@ -193,7 +193,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="https://alexandercoppock.com/coppock_guess_ternovski_2016.html">The paper on alexandercoppock.com</a></p>
 <p><strong>Abstract.</strong> Coppock, Guess, and Ternovski (2016) ran two petition drives for the League of Conservation Voters over Twitter, in February and July 2014, each with two randomizations. Both are declared here.</p>
 <p>In Study 1 the first randomization assigned 6,687 followers to a direct message from a “follower”, a direct message from an “organizer”, or the public tweet alone; the second exposed 1,176 of them at random to a tweet from a petition signer they follow. The declaration formalizes the two as separate designs, the first with complete random assignment over three arms and the second with independent exposure at each user’s known probability and two-sided noncompliance, and the declared estimators reproduce the published estimates and standard errors (Tables 4 and 6). The diagnosis finds the direct messages powered near 1 for any effect above one point, because nobody in the public tweet arm signed or tweeted, and the exposure design underpowered: about a third for a one point intent-to-treat effect, with oversized tests on tweeting, which only 8 users did. The redesign varies the number of users in both designs and the public tweet share in the first, and finds that covariate adjustment adds nothing in either. The lesson for the next experiment is that the two cost very different amounts: a one point effect of a direct message needs 3,000 users at the as-run allocation (power 0.90 to 0.92), and a one point effect of exposure on signing needs 4,800 users (power 0.82), four times the second design’s sample.</p>
-<p>Study 2 repeats the design with 8,507 followers, assignment blocked in 100 strata of follower counts, and 1,975 users in the exposure design. The declared estimators reproduce Tables 7 and 9. The diagnosis again finds the direct messages powered near 1 and the exposure design underpowered (0.48 for a one point intent-to-treat effect on signing), and finds the first stage’s standard error too small (coverage 0.81 to 0.87) because 82 users were nearly certain to be exposed and carry extreme weights when they are not. The redesign finds that a one point effect of a direct message needs 2,000 users (power 0.83 to 0.86) and a one point effect of exposure on signing needs 4,000 (power 0.80). The lesson for the next network experiment is to leave out users whose exposure probability is above 0.99, which restores the first stage’s coverage and stabilizes the instrumental variables estimator.</p>
+<p>Study 2 repeats the design with 8,507 followers, assignment blocked in 100 strata of follower counts, and 1,975 users in the exposure design. The declared estimators reproduce Tables 7 and 9. The diagnosis again finds the direct messages powered near 1 and the exposure design underpowered (0.48 for a one point intent-to-treat effect on signing), and finds the first stage’s standard error too small (coverage 0.81 to 0.87) because 82 users were nearly certain to be exposed and carry extreme weights when they are not. The redesign finds that a one point effect of a direct message needs 2,000 users (power 0.83 to 0.86) and a one point effect of exposure on signing needs 4,000 users, at the threshold (0.805, 4,000 simulations), and 8,000 clears it (0.98). The lesson for the next network experiment is to leave out users whose exposure probability is above 0.99, which restores the first stage’s coverage and stabilizes the instrumental variables estimator.</p>
 <section id="study-1-lcv-petition-on-twitter-february-2014" class="level2">
 <h2 class="anchored" data-anchor-id="study-1-lcv-petition-on-twitter-february-2014">Study 1: LCV petition on Twitter, February 2014</h2>
 <p>The experiment has two randomizations that make two designs. The first assigns 6,687 Twitter users to a direct message or to nothing beyond a public tweet. The second randomly exposes a subset of those users to a tweet from a petition signer they follow, and it is the first design on this site with noncompliance: being exposed does not mean being shown the tweet. The two designs are declared separately because they have different samples, assignments, and inquiries.</p>
@@ -258,23 +258,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>On the real data the declared estimators reproduce Table 4 for every inquiry and both published estimators, estimate and standard error, at the printed three decimals.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="xmuzpacarz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xmuzpacarz table {
+<div id="wudfprqvar" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wudfprqvar table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xmuzpacarz thead, #xmuzpacarz tbody, #xmuzpacarz tfoot, #xmuzpacarz tr, #xmuzpacarz td, #xmuzpacarz th {
+#wudfprqvar thead, #wudfprqvar tbody, #wudfprqvar tfoot, #wudfprqvar tr, #wudfprqvar td, #wudfprqvar th {
   border-style: none;
 }
 
-#xmuzpacarz p {
+#wudfprqvar p {
   margin: 0;
   padding: 0;
 }
 
-#xmuzpacarz .gt_table {
+#wudfprqvar .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -300,12 +300,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_caption {
+#wudfprqvar .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xmuzpacarz .gt_title {
+#wudfprqvar .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -317,7 +317,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#xmuzpacarz .gt_subtitle {
+#wudfprqvar .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -329,7 +329,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#xmuzpacarz .gt_heading {
+#wudfprqvar .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -341,13 +341,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_bottom_border {
+#wudfprqvar .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_col_headings {
+#wudfprqvar .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -362,7 +362,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_col_heading {
+#wudfprqvar .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -382,7 +382,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#xmuzpacarz .gt_column_spanner_outer {
+#wudfprqvar .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -394,15 +394,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#xmuzpacarz .gt_column_spanner_outer:first-child {
+#wudfprqvar .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xmuzpacarz .gt_column_spanner_outer:last-child {
+#wudfprqvar .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xmuzpacarz .gt_column_spanner {
+#wudfprqvar .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -414,11 +414,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#xmuzpacarz .gt_spanner_row {
+#wudfprqvar .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xmuzpacarz .gt_group_heading {
+#wudfprqvar .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -444,7 +444,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#xmuzpacarz .gt_empty_group_heading {
+#wudfprqvar .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -459,15 +459,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#xmuzpacarz .gt_from_md > :first-child {
+#wudfprqvar .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xmuzpacarz .gt_from_md > :last-child {
+#wudfprqvar .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xmuzpacarz .gt_row {
+#wudfprqvar .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -486,7 +486,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#xmuzpacarz .gt_stub {
+#wudfprqvar .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -499,7 +499,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#xmuzpacarz .gt_stub_row_group {
+#wudfprqvar .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -513,15 +513,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#xmuzpacarz .gt_row_group_first td {
+#wudfprqvar .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xmuzpacarz .gt_row_group_first th {
+#wudfprqvar .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xmuzpacarz .gt_summary_row {
+#wudfprqvar .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -531,16 +531,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#xmuzpacarz .gt_first_summary_row {
+#wudfprqvar .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_first_summary_row.thick {
+#wudfprqvar .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xmuzpacarz .gt_last_summary_row {
+#wudfprqvar .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -550,7 +550,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_grand_summary_row {
+#wudfprqvar .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -560,7 +560,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#xmuzpacarz .gt_first_grand_summary_row {
+#wudfprqvar .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -570,7 +570,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_last_grand_summary_row_top {
+#wudfprqvar .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -580,11 +580,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_striped {
+#wudfprqvar .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xmuzpacarz .gt_table_body {
+#wudfprqvar .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -593,7 +593,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_footnotes {
+#wudfprqvar .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -607,7 +607,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_footnote {
+#wudfprqvar .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -616,7 +616,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#xmuzpacarz .gt_sourcenotes {
+#wudfprqvar .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -630,7 +630,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#xmuzpacarz .gt_sourcenote {
+#wudfprqvar .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -638,72 +638,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#xmuzpacarz .gt_left {
+#wudfprqvar .gt_left {
   text-align: left;
 }
 
-#xmuzpacarz .gt_center {
+#wudfprqvar .gt_center {
   text-align: center;
 }
 
-#xmuzpacarz .gt_right {
+#wudfprqvar .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xmuzpacarz .gt_font_normal {
+#wudfprqvar .gt_font_normal {
   font-weight: normal;
 }
 
-#xmuzpacarz .gt_font_bold {
+#wudfprqvar .gt_font_bold {
   font-weight: bold;
 }
 
-#xmuzpacarz .gt_font_italic {
+#wudfprqvar .gt_font_italic {
   font-style: italic;
 }
 
-#xmuzpacarz .gt_super {
+#wudfprqvar .gt_super {
   font-size: 65%;
 }
 
-#xmuzpacarz .gt_footnote_marks {
+#wudfprqvar .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xmuzpacarz .gt_asterisk {
+#wudfprqvar .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xmuzpacarz .gt_indent_1 {
+#wudfprqvar .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xmuzpacarz .gt_indent_2 {
+#wudfprqvar .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xmuzpacarz .gt_indent_3 {
+#wudfprqvar .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xmuzpacarz .gt_indent_4 {
+#wudfprqvar .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xmuzpacarz .gt_indent_5 {
+#wudfprqvar .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xmuzpacarz .katex-display {
+#wudfprqvar .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xmuzpacarz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wudfprqvar div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -898,23 +898,23 @@ The models, and the estimators under the ex post models
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="benubbmkxh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#benubbmkxh table {
+<div id="edjsaohlzj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#edjsaohlzj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#benubbmkxh thead, #benubbmkxh tbody, #benubbmkxh tfoot, #benubbmkxh tr, #benubbmkxh td, #benubbmkxh th {
+#edjsaohlzj thead, #edjsaohlzj tbody, #edjsaohlzj tfoot, #edjsaohlzj tr, #edjsaohlzj td, #edjsaohlzj th {
   border-style: none;
 }
 
-#benubbmkxh p {
+#edjsaohlzj p {
   margin: 0;
   padding: 0;
 }
 
-#benubbmkxh .gt_table {
+#edjsaohlzj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -940,12 +940,12 @@ The models, and the estimators under the ex post models
   border-left-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_caption {
+#edjsaohlzj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#benubbmkxh .gt_title {
+#edjsaohlzj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -957,7 +957,7 @@ The models, and the estimators under the ex post models
   border-bottom-width: 0;
 }
 
-#benubbmkxh .gt_subtitle {
+#edjsaohlzj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -969,7 +969,7 @@ The models, and the estimators under the ex post models
   border-top-width: 0;
 }
 
-#benubbmkxh .gt_heading {
+#edjsaohlzj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -981,13 +981,13 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_bottom_border {
+#edjsaohlzj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_col_headings {
+#edjsaohlzj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1002,7 +1002,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_col_heading {
+#edjsaohlzj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1022,7 +1022,7 @@ The models, and the estimators under the ex post models
   overflow-x: hidden;
 }
 
-#benubbmkxh .gt_column_spanner_outer {
+#edjsaohlzj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1034,15 +1034,15 @@ The models, and the estimators under the ex post models
   padding-right: 4px;
 }
 
-#benubbmkxh .gt_column_spanner_outer:first-child {
+#edjsaohlzj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#benubbmkxh .gt_column_spanner_outer:last-child {
+#edjsaohlzj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#benubbmkxh .gt_column_spanner {
+#edjsaohlzj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1054,11 +1054,11 @@ The models, and the estimators under the ex post models
   width: 100%;
 }
 
-#benubbmkxh .gt_spanner_row {
+#edjsaohlzj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#benubbmkxh .gt_group_heading {
+#edjsaohlzj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1084,7 +1084,7 @@ The models, and the estimators under the ex post models
   text-align: left;
 }
 
-#benubbmkxh .gt_empty_group_heading {
+#edjsaohlzj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1099,15 +1099,15 @@ The models, and the estimators under the ex post models
   vertical-align: middle;
 }
 
-#benubbmkxh .gt_from_md > :first-child {
+#edjsaohlzj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#benubbmkxh .gt_from_md > :last-child {
+#edjsaohlzj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#benubbmkxh .gt_row {
+#edjsaohlzj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1126,7 +1126,7 @@ The models, and the estimators under the ex post models
   overflow-x: hidden;
 }
 
-#benubbmkxh .gt_stub {
+#edjsaohlzj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1139,7 +1139,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#benubbmkxh .gt_stub_row_group {
+#edjsaohlzj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1153,15 +1153,15 @@ The models, and the estimators under the ex post models
   vertical-align: top;
 }
 
-#benubbmkxh .gt_row_group_first td {
+#edjsaohlzj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#benubbmkxh .gt_row_group_first th {
+#edjsaohlzj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#benubbmkxh .gt_summary_row {
+#edjsaohlzj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1171,16 +1171,16 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#benubbmkxh .gt_first_summary_row {
+#edjsaohlzj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_first_summary_row.thick {
+#edjsaohlzj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#benubbmkxh .gt_last_summary_row {
+#edjsaohlzj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1190,7 +1190,7 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_grand_summary_row {
+#edjsaohlzj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1200,7 +1200,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#benubbmkxh .gt_first_grand_summary_row {
+#edjsaohlzj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1210,7 +1210,7 @@ The models, and the estimators under the ex post models
   border-top-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_last_grand_summary_row_top {
+#edjsaohlzj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1220,11 +1220,11 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_striped {
+#edjsaohlzj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#benubbmkxh .gt_table_body {
+#edjsaohlzj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1233,7 +1233,7 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_footnotes {
+#edjsaohlzj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1247,7 +1247,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_footnote {
+#edjsaohlzj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1256,7 +1256,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#benubbmkxh .gt_sourcenotes {
+#edjsaohlzj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1270,7 +1270,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#benubbmkxh .gt_sourcenote {
+#edjsaohlzj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1278,72 +1278,72 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#benubbmkxh .gt_left {
+#edjsaohlzj .gt_left {
   text-align: left;
 }
 
-#benubbmkxh .gt_center {
+#edjsaohlzj .gt_center {
   text-align: center;
 }
 
-#benubbmkxh .gt_right {
+#edjsaohlzj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#benubbmkxh .gt_font_normal {
+#edjsaohlzj .gt_font_normal {
   font-weight: normal;
 }
 
-#benubbmkxh .gt_font_bold {
+#edjsaohlzj .gt_font_bold {
   font-weight: bold;
 }
 
-#benubbmkxh .gt_font_italic {
+#edjsaohlzj .gt_font_italic {
   font-style: italic;
 }
 
-#benubbmkxh .gt_super {
+#edjsaohlzj .gt_super {
   font-size: 65%;
 }
 
-#benubbmkxh .gt_footnote_marks {
+#edjsaohlzj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#benubbmkxh .gt_asterisk {
+#edjsaohlzj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#benubbmkxh .gt_indent_1 {
+#edjsaohlzj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#benubbmkxh .gt_indent_2 {
+#edjsaohlzj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#benubbmkxh .gt_indent_3 {
+#edjsaohlzj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#benubbmkxh .gt_indent_4 {
+#edjsaohlzj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#benubbmkxh .gt_indent_5 {
+#edjsaohlzj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#benubbmkxh .katex-display {
+#edjsaohlzj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#benubbmkxh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#edjsaohlzj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2168,23 +2168,23 @@ All ex ante models
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="lxeemflryz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lxeemflryz table {
+<div id="tkhmhlxunt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tkhmhlxunt table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lxeemflryz thead, #lxeemflryz tbody, #lxeemflryz tfoot, #lxeemflryz tr, #lxeemflryz td, #lxeemflryz th {
+#tkhmhlxunt thead, #tkhmhlxunt tbody, #tkhmhlxunt tfoot, #tkhmhlxunt tr, #tkhmhlxunt td, #tkhmhlxunt th {
   border-style: none;
 }
 
-#lxeemflryz p {
+#tkhmhlxunt p {
   margin: 0;
   padding: 0;
 }
 
-#lxeemflryz .gt_table {
+#tkhmhlxunt .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2210,12 +2210,12 @@ All ex ante models
   border-left-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_caption {
+#tkhmhlxunt .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lxeemflryz .gt_title {
+#tkhmhlxunt .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2227,7 +2227,7 @@ All ex ante models
   border-bottom-width: 0;
 }
 
-#lxeemflryz .gt_subtitle {
+#tkhmhlxunt .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2239,7 +2239,7 @@ All ex ante models
   border-top-width: 0;
 }
 
-#lxeemflryz .gt_heading {
+#tkhmhlxunt .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2251,13 +2251,13 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_bottom_border {
+#tkhmhlxunt .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_col_headings {
+#tkhmhlxunt .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2272,7 +2272,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_col_heading {
+#tkhmhlxunt .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2292,7 +2292,7 @@ All ex ante models
   overflow-x: hidden;
 }
 
-#lxeemflryz .gt_column_spanner_outer {
+#tkhmhlxunt .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2304,15 +2304,15 @@ All ex ante models
   padding-right: 4px;
 }
 
-#lxeemflryz .gt_column_spanner_outer:first-child {
+#tkhmhlxunt .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lxeemflryz .gt_column_spanner_outer:last-child {
+#tkhmhlxunt .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lxeemflryz .gt_column_spanner {
+#tkhmhlxunt .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2324,11 +2324,11 @@ All ex ante models
   width: 100%;
 }
 
-#lxeemflryz .gt_spanner_row {
+#tkhmhlxunt .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lxeemflryz .gt_group_heading {
+#tkhmhlxunt .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2354,7 +2354,7 @@ All ex ante models
   text-align: left;
 }
 
-#lxeemflryz .gt_empty_group_heading {
+#tkhmhlxunt .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2369,15 +2369,15 @@ All ex ante models
   vertical-align: middle;
 }
 
-#lxeemflryz .gt_from_md > :first-child {
+#tkhmhlxunt .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lxeemflryz .gt_from_md > :last-child {
+#tkhmhlxunt .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lxeemflryz .gt_row {
+#tkhmhlxunt .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2396,7 +2396,7 @@ All ex ante models
   overflow-x: hidden;
 }
 
-#lxeemflryz .gt_stub {
+#tkhmhlxunt .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2409,7 +2409,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#lxeemflryz .gt_stub_row_group {
+#tkhmhlxunt .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2423,15 +2423,15 @@ All ex ante models
   vertical-align: top;
 }
 
-#lxeemflryz .gt_row_group_first td {
+#tkhmhlxunt .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lxeemflryz .gt_row_group_first th {
+#tkhmhlxunt .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lxeemflryz .gt_summary_row {
+#tkhmhlxunt .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2441,16 +2441,16 @@ All ex ante models
   padding-right: 5px;
 }
 
-#lxeemflryz .gt_first_summary_row {
+#tkhmhlxunt .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_first_summary_row.thick {
+#tkhmhlxunt .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lxeemflryz .gt_last_summary_row {
+#tkhmhlxunt .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2460,7 +2460,7 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_grand_summary_row {
+#tkhmhlxunt .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2470,7 +2470,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#lxeemflryz .gt_first_grand_summary_row {
+#tkhmhlxunt .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2480,7 +2480,7 @@ All ex ante models
   border-top-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_last_grand_summary_row_top {
+#tkhmhlxunt .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2490,11 +2490,11 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_striped {
+#tkhmhlxunt .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lxeemflryz .gt_table_body {
+#tkhmhlxunt .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2503,7 +2503,7 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_footnotes {
+#tkhmhlxunt .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2517,7 +2517,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_footnote {
+#tkhmhlxunt .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2526,7 +2526,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#lxeemflryz .gt_sourcenotes {
+#tkhmhlxunt .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2540,7 +2540,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#lxeemflryz .gt_sourcenote {
+#tkhmhlxunt .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2548,72 +2548,72 @@ All ex ante models
   padding-right: 5px;
 }
 
-#lxeemflryz .gt_left {
+#tkhmhlxunt .gt_left {
   text-align: left;
 }
 
-#lxeemflryz .gt_center {
+#tkhmhlxunt .gt_center {
   text-align: center;
 }
 
-#lxeemflryz .gt_right {
+#tkhmhlxunt .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lxeemflryz .gt_font_normal {
+#tkhmhlxunt .gt_font_normal {
   font-weight: normal;
 }
 
-#lxeemflryz .gt_font_bold {
+#tkhmhlxunt .gt_font_bold {
   font-weight: bold;
 }
 
-#lxeemflryz .gt_font_italic {
+#tkhmhlxunt .gt_font_italic {
   font-style: italic;
 }
 
-#lxeemflryz .gt_super {
+#tkhmhlxunt .gt_super {
   font-size: 65%;
 }
 
-#lxeemflryz .gt_footnote_marks {
+#tkhmhlxunt .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lxeemflryz .gt_asterisk {
+#tkhmhlxunt .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lxeemflryz .gt_indent_1 {
+#tkhmhlxunt .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lxeemflryz .gt_indent_2 {
+#tkhmhlxunt .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lxeemflryz .gt_indent_3 {
+#tkhmhlxunt .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lxeemflryz .gt_indent_4 {
+#tkhmhlxunt .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lxeemflryz .gt_indent_5 {
+#tkhmhlxunt .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lxeemflryz .katex-display {
+#tkhmhlxunt .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lxeemflryz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tkhmhlxunt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3306,23 +3306,23 @@ Model set
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="soctrdnxlh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#soctrdnxlh table {
+<div id="uuczjvmnzu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uuczjvmnzu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#soctrdnxlh thead, #soctrdnxlh tbody, #soctrdnxlh tfoot, #soctrdnxlh tr, #soctrdnxlh td, #soctrdnxlh th {
+#uuczjvmnzu thead, #uuczjvmnzu tbody, #uuczjvmnzu tfoot, #uuczjvmnzu tr, #uuczjvmnzu td, #uuczjvmnzu th {
   border-style: none;
 }
 
-#soctrdnxlh p {
+#uuczjvmnzu p {
   margin: 0;
   padding: 0;
 }
 
-#soctrdnxlh .gt_table {
+#uuczjvmnzu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3348,12 +3348,12 @@ Model set
   border-left-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_caption {
+#uuczjvmnzu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#soctrdnxlh .gt_title {
+#uuczjvmnzu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3365,7 +3365,7 @@ Model set
   border-bottom-width: 0;
 }
 
-#soctrdnxlh .gt_subtitle {
+#uuczjvmnzu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3377,7 +3377,7 @@ Model set
   border-top-width: 0;
 }
 
-#soctrdnxlh .gt_heading {
+#uuczjvmnzu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3389,13 +3389,13 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_bottom_border {
+#uuczjvmnzu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_col_headings {
+#uuczjvmnzu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3410,7 +3410,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_col_heading {
+#uuczjvmnzu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3430,7 +3430,7 @@ Model set
   overflow-x: hidden;
 }
 
-#soctrdnxlh .gt_column_spanner_outer {
+#uuczjvmnzu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3442,15 +3442,15 @@ Model set
   padding-right: 4px;
 }
 
-#soctrdnxlh .gt_column_spanner_outer:first-child {
+#uuczjvmnzu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#soctrdnxlh .gt_column_spanner_outer:last-child {
+#uuczjvmnzu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#soctrdnxlh .gt_column_spanner {
+#uuczjvmnzu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3462,11 +3462,11 @@ Model set
   width: 100%;
 }
 
-#soctrdnxlh .gt_spanner_row {
+#uuczjvmnzu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#soctrdnxlh .gt_group_heading {
+#uuczjvmnzu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3492,7 +3492,7 @@ Model set
   text-align: left;
 }
 
-#soctrdnxlh .gt_empty_group_heading {
+#uuczjvmnzu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3507,15 +3507,15 @@ Model set
   vertical-align: middle;
 }
 
-#soctrdnxlh .gt_from_md > :first-child {
+#uuczjvmnzu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#soctrdnxlh .gt_from_md > :last-child {
+#uuczjvmnzu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#soctrdnxlh .gt_row {
+#uuczjvmnzu .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3534,7 +3534,7 @@ Model set
   overflow-x: hidden;
 }
 
-#soctrdnxlh .gt_stub {
+#uuczjvmnzu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3547,7 +3547,7 @@ Model set
   padding-right: 5px;
 }
 
-#soctrdnxlh .gt_stub_row_group {
+#uuczjvmnzu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3561,15 +3561,15 @@ Model set
   vertical-align: top;
 }
 
-#soctrdnxlh .gt_row_group_first td {
+#uuczjvmnzu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#soctrdnxlh .gt_row_group_first th {
+#uuczjvmnzu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#soctrdnxlh .gt_summary_row {
+#uuczjvmnzu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3579,16 +3579,16 @@ Model set
   padding-right: 5px;
 }
 
-#soctrdnxlh .gt_first_summary_row {
+#uuczjvmnzu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_first_summary_row.thick {
+#uuczjvmnzu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#soctrdnxlh .gt_last_summary_row {
+#uuczjvmnzu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3598,7 +3598,7 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_grand_summary_row {
+#uuczjvmnzu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3608,7 +3608,7 @@ Model set
   padding-right: 5px;
 }
 
-#soctrdnxlh .gt_first_grand_summary_row {
+#uuczjvmnzu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3618,7 +3618,7 @@ Model set
   border-top-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_last_grand_summary_row_top {
+#uuczjvmnzu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3628,11 +3628,11 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_striped {
+#uuczjvmnzu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#soctrdnxlh .gt_table_body {
+#uuczjvmnzu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3641,7 +3641,7 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_footnotes {
+#uuczjvmnzu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3655,7 +3655,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_footnote {
+#uuczjvmnzu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3664,7 +3664,7 @@ Model set
   padding-right: 5px;
 }
 
-#soctrdnxlh .gt_sourcenotes {
+#uuczjvmnzu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3678,7 +3678,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#soctrdnxlh .gt_sourcenote {
+#uuczjvmnzu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3686,72 +3686,72 @@ Model set
   padding-right: 5px;
 }
 
-#soctrdnxlh .gt_left {
+#uuczjvmnzu .gt_left {
   text-align: left;
 }
 
-#soctrdnxlh .gt_center {
+#uuczjvmnzu .gt_center {
   text-align: center;
 }
 
-#soctrdnxlh .gt_right {
+#uuczjvmnzu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#soctrdnxlh .gt_font_normal {
+#uuczjvmnzu .gt_font_normal {
   font-weight: normal;
 }
 
-#soctrdnxlh .gt_font_bold {
+#uuczjvmnzu .gt_font_bold {
   font-weight: bold;
 }
 
-#soctrdnxlh .gt_font_italic {
+#uuczjvmnzu .gt_font_italic {
   font-style: italic;
 }
 
-#soctrdnxlh .gt_super {
+#uuczjvmnzu .gt_super {
   font-size: 65%;
 }
 
-#soctrdnxlh .gt_footnote_marks {
+#uuczjvmnzu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#soctrdnxlh .gt_asterisk {
+#uuczjvmnzu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#soctrdnxlh .gt_indent_1 {
+#uuczjvmnzu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#soctrdnxlh .gt_indent_2 {
+#uuczjvmnzu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#soctrdnxlh .gt_indent_3 {
+#uuczjvmnzu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#soctrdnxlh .gt_indent_4 {
+#uuczjvmnzu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#soctrdnxlh .gt_indent_5 {
+#uuczjvmnzu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#soctrdnxlh .katex-display {
+#uuczjvmnzu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#soctrdnxlh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#uuczjvmnzu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3836,23 +3836,23 @@ All variations
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="suoxvlrjyg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#suoxvlrjyg table {
+<div id="mdizjmwpol" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mdizjmwpol table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#suoxvlrjyg thead, #suoxvlrjyg tbody, #suoxvlrjyg tfoot, #suoxvlrjyg tr, #suoxvlrjyg td, #suoxvlrjyg th {
+#mdizjmwpol thead, #mdizjmwpol tbody, #mdizjmwpol tfoot, #mdizjmwpol tr, #mdizjmwpol td, #mdizjmwpol th {
   border-style: none;
 }
 
-#suoxvlrjyg p {
+#mdizjmwpol p {
   margin: 0;
   padding: 0;
 }
 
-#suoxvlrjyg .gt_table {
+#mdizjmwpol .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3878,12 +3878,12 @@ All variations
   border-left-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_caption {
+#mdizjmwpol .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#suoxvlrjyg .gt_title {
+#mdizjmwpol .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3895,7 +3895,7 @@ All variations
   border-bottom-width: 0;
 }
 
-#suoxvlrjyg .gt_subtitle {
+#mdizjmwpol .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3907,7 +3907,7 @@ All variations
   border-top-width: 0;
 }
 
-#suoxvlrjyg .gt_heading {
+#mdizjmwpol .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3919,13 +3919,13 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_bottom_border {
+#mdizjmwpol .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_col_headings {
+#mdizjmwpol .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3940,7 +3940,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_col_heading {
+#mdizjmwpol .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3960,7 +3960,7 @@ All variations
   overflow-x: hidden;
 }
 
-#suoxvlrjyg .gt_column_spanner_outer {
+#mdizjmwpol .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3972,15 +3972,15 @@ All variations
   padding-right: 4px;
 }
 
-#suoxvlrjyg .gt_column_spanner_outer:first-child {
+#mdizjmwpol .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#suoxvlrjyg .gt_column_spanner_outer:last-child {
+#mdizjmwpol .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#suoxvlrjyg .gt_column_spanner {
+#mdizjmwpol .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3992,11 +3992,11 @@ All variations
   width: 100%;
 }
 
-#suoxvlrjyg .gt_spanner_row {
+#mdizjmwpol .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#suoxvlrjyg .gt_group_heading {
+#mdizjmwpol .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4022,7 +4022,7 @@ All variations
   text-align: left;
 }
 
-#suoxvlrjyg .gt_empty_group_heading {
+#mdizjmwpol .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -4037,15 +4037,15 @@ All variations
   vertical-align: middle;
 }
 
-#suoxvlrjyg .gt_from_md > :first-child {
+#mdizjmwpol .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#suoxvlrjyg .gt_from_md > :last-child {
+#mdizjmwpol .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#suoxvlrjyg .gt_row {
+#mdizjmwpol .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4064,7 +4064,7 @@ All variations
   overflow-x: hidden;
 }
 
-#suoxvlrjyg .gt_stub {
+#mdizjmwpol .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4077,7 +4077,7 @@ All variations
   padding-right: 5px;
 }
 
-#suoxvlrjyg .gt_stub_row_group {
+#mdizjmwpol .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -4091,15 +4091,15 @@ All variations
   vertical-align: top;
 }
 
-#suoxvlrjyg .gt_row_group_first td {
+#mdizjmwpol .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#suoxvlrjyg .gt_row_group_first th {
+#mdizjmwpol .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#suoxvlrjyg .gt_summary_row {
+#mdizjmwpol .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4109,16 +4109,16 @@ All variations
   padding-right: 5px;
 }
 
-#suoxvlrjyg .gt_first_summary_row {
+#mdizjmwpol .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_first_summary_row.thick {
+#mdizjmwpol .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#suoxvlrjyg .gt_last_summary_row {
+#mdizjmwpol .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4128,7 +4128,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_grand_summary_row {
+#mdizjmwpol .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -4138,7 +4138,7 @@ All variations
   padding-right: 5px;
 }
 
-#suoxvlrjyg .gt_first_grand_summary_row {
+#mdizjmwpol .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4148,7 +4148,7 @@ All variations
   border-top-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_last_grand_summary_row_top {
+#mdizjmwpol .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -4158,11 +4158,11 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_striped {
+#mdizjmwpol .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#suoxvlrjyg .gt_table_body {
+#mdizjmwpol .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -4171,7 +4171,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_footnotes {
+#mdizjmwpol .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4185,7 +4185,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_footnote {
+#mdizjmwpol .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -4194,7 +4194,7 @@ All variations
   padding-right: 5px;
 }
 
-#suoxvlrjyg .gt_sourcenotes {
+#mdizjmwpol .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -4208,7 +4208,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#suoxvlrjyg .gt_sourcenote {
+#mdizjmwpol .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -4216,72 +4216,72 @@ All variations
   padding-right: 5px;
 }
 
-#suoxvlrjyg .gt_left {
+#mdizjmwpol .gt_left {
   text-align: left;
 }
 
-#suoxvlrjyg .gt_center {
+#mdizjmwpol .gt_center {
   text-align: center;
 }
 
-#suoxvlrjyg .gt_right {
+#mdizjmwpol .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#suoxvlrjyg .gt_font_normal {
+#mdizjmwpol .gt_font_normal {
   font-weight: normal;
 }
 
-#suoxvlrjyg .gt_font_bold {
+#mdizjmwpol .gt_font_bold {
   font-weight: bold;
 }
 
-#suoxvlrjyg .gt_font_italic {
+#mdizjmwpol .gt_font_italic {
   font-style: italic;
 }
 
-#suoxvlrjyg .gt_super {
+#mdizjmwpol .gt_super {
   font-size: 65%;
 }
 
-#suoxvlrjyg .gt_footnote_marks {
+#mdizjmwpol .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#suoxvlrjyg .gt_asterisk {
+#mdizjmwpol .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#suoxvlrjyg .gt_indent_1 {
+#mdizjmwpol .gt_indent_1 {
   text-indent: 5px;
 }
 
-#suoxvlrjyg .gt_indent_2 {
+#mdizjmwpol .gt_indent_2 {
   text-indent: 10px;
 }
 
-#suoxvlrjyg .gt_indent_3 {
+#mdizjmwpol .gt_indent_3 {
   text-indent: 15px;
 }
 
-#suoxvlrjyg .gt_indent_4 {
+#mdizjmwpol .gt_indent_4 {
   text-indent: 20px;
 }
 
-#suoxvlrjyg .gt_indent_5 {
+#mdizjmwpol .gt_indent_5 {
   text-indent: 25px;
 }
 
-#suoxvlrjyg .katex-display {
+#mdizjmwpol .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#suoxvlrjyg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#mdizjmwpol div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -6895,23 +6895,23 @@ All variations
 <p>The declared estimators reproduce Table 6, estimates and standard errors, at the printed precision. The paper’s estimates are small and imprecise: the first stage is 0.63, the ITT on signing is 0.005 (SE 0.006), and the IV estimate is 0.008 (SE 0.010).</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="hyyovbhlek" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hyyovbhlek table {
+<div id="nhxuzccctb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nhxuzccctb table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hyyovbhlek thead, #hyyovbhlek tbody, #hyyovbhlek tfoot, #hyyovbhlek tr, #hyyovbhlek td, #hyyovbhlek th {
+#nhxuzccctb thead, #nhxuzccctb tbody, #nhxuzccctb tfoot, #nhxuzccctb tr, #nhxuzccctb td, #nhxuzccctb th {
   border-style: none;
 }
 
-#hyyovbhlek p {
+#nhxuzccctb p {
   margin: 0;
   padding: 0;
 }
 
-#hyyovbhlek .gt_table {
+#nhxuzccctb .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -6937,12 +6937,12 @@ All variations
   border-left-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_caption {
+#nhxuzccctb .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hyyovbhlek .gt_title {
+#nhxuzccctb .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -6954,7 +6954,7 @@ All variations
   border-bottom-width: 0;
 }
 
-#hyyovbhlek .gt_subtitle {
+#nhxuzccctb .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -6966,7 +6966,7 @@ All variations
   border-top-width: 0;
 }
 
-#hyyovbhlek .gt_heading {
+#nhxuzccctb .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -6978,13 +6978,13 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_bottom_border {
+#nhxuzccctb .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_col_headings {
+#nhxuzccctb .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -6999,7 +6999,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_col_heading {
+#nhxuzccctb .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7019,7 +7019,7 @@ All variations
   overflow-x: hidden;
 }
 
-#hyyovbhlek .gt_column_spanner_outer {
+#nhxuzccctb .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7031,15 +7031,15 @@ All variations
   padding-right: 4px;
 }
 
-#hyyovbhlek .gt_column_spanner_outer:first-child {
+#nhxuzccctb .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hyyovbhlek .gt_column_spanner_outer:last-child {
+#nhxuzccctb .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hyyovbhlek .gt_column_spanner {
+#nhxuzccctb .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -7051,11 +7051,11 @@ All variations
   width: 100%;
 }
 
-#hyyovbhlek .gt_spanner_row {
+#nhxuzccctb .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hyyovbhlek .gt_group_heading {
+#nhxuzccctb .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7081,7 +7081,7 @@ All variations
   text-align: left;
 }
 
-#hyyovbhlek .gt_empty_group_heading {
+#nhxuzccctb .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -7096,15 +7096,15 @@ All variations
   vertical-align: middle;
 }
 
-#hyyovbhlek .gt_from_md > :first-child {
+#nhxuzccctb .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hyyovbhlek .gt_from_md > :last-child {
+#nhxuzccctb .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hyyovbhlek .gt_row {
+#nhxuzccctb .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7123,7 +7123,7 @@ All variations
   overflow-x: hidden;
 }
 
-#hyyovbhlek .gt_stub {
+#nhxuzccctb .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7136,7 +7136,7 @@ All variations
   padding-right: 5px;
 }
 
-#hyyovbhlek .gt_stub_row_group {
+#nhxuzccctb .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7150,15 +7150,15 @@ All variations
   vertical-align: top;
 }
 
-#hyyovbhlek .gt_row_group_first td {
+#nhxuzccctb .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hyyovbhlek .gt_row_group_first th {
+#nhxuzccctb .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hyyovbhlek .gt_summary_row {
+#nhxuzccctb .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -7168,16 +7168,16 @@ All variations
   padding-right: 5px;
 }
 
-#hyyovbhlek .gt_first_summary_row {
+#nhxuzccctb .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_first_summary_row.thick {
+#nhxuzccctb .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hyyovbhlek .gt_last_summary_row {
+#nhxuzccctb .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7187,7 +7187,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_grand_summary_row {
+#nhxuzccctb .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -7197,7 +7197,7 @@ All variations
   padding-right: 5px;
 }
 
-#hyyovbhlek .gt_first_grand_summary_row {
+#nhxuzccctb .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7207,7 +7207,7 @@ All variations
   border-top-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_last_grand_summary_row_top {
+#nhxuzccctb .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7217,11 +7217,11 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_striped {
+#nhxuzccctb .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hyyovbhlek .gt_table_body {
+#nhxuzccctb .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -7230,7 +7230,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_footnotes {
+#nhxuzccctb .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7244,7 +7244,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_footnote {
+#nhxuzccctb .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -7253,7 +7253,7 @@ All variations
   padding-right: 5px;
 }
 
-#hyyovbhlek .gt_sourcenotes {
+#nhxuzccctb .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7267,7 +7267,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#hyyovbhlek .gt_sourcenote {
+#nhxuzccctb .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -7275,72 +7275,72 @@ All variations
   padding-right: 5px;
 }
 
-#hyyovbhlek .gt_left {
+#nhxuzccctb .gt_left {
   text-align: left;
 }
 
-#hyyovbhlek .gt_center {
+#nhxuzccctb .gt_center {
   text-align: center;
 }
 
-#hyyovbhlek .gt_right {
+#nhxuzccctb .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hyyovbhlek .gt_font_normal {
+#nhxuzccctb .gt_font_normal {
   font-weight: normal;
 }
 
-#hyyovbhlek .gt_font_bold {
+#nhxuzccctb .gt_font_bold {
   font-weight: bold;
 }
 
-#hyyovbhlek .gt_font_italic {
+#nhxuzccctb .gt_font_italic {
   font-style: italic;
 }
 
-#hyyovbhlek .gt_super {
+#nhxuzccctb .gt_super {
   font-size: 65%;
 }
 
-#hyyovbhlek .gt_footnote_marks {
+#nhxuzccctb .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hyyovbhlek .gt_asterisk {
+#nhxuzccctb .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hyyovbhlek .gt_indent_1 {
+#nhxuzccctb .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hyyovbhlek .gt_indent_2 {
+#nhxuzccctb .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hyyovbhlek .gt_indent_3 {
+#nhxuzccctb .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hyyovbhlek .gt_indent_4 {
+#nhxuzccctb .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hyyovbhlek .gt_indent_5 {
+#nhxuzccctb .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hyyovbhlek .katex-display {
+#nhxuzccctb .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hyyovbhlek div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nhxuzccctb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -7479,23 +7479,23 @@ The models, and the estimators under the ex post models
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="ihvglojivh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ihvglojivh table {
+<div id="bpyqrabplw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bpyqrabplw table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ihvglojivh thead, #ihvglojivh tbody, #ihvglojivh tfoot, #ihvglojivh tr, #ihvglojivh td, #ihvglojivh th {
+#bpyqrabplw thead, #bpyqrabplw tbody, #bpyqrabplw tfoot, #bpyqrabplw tr, #bpyqrabplw td, #bpyqrabplw th {
   border-style: none;
 }
 
-#ihvglojivh p {
+#bpyqrabplw p {
   margin: 0;
   padding: 0;
 }
 
-#ihvglojivh .gt_table {
+#bpyqrabplw .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -7521,12 +7521,12 @@ The models, and the estimators under the ex post models
   border-left-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_caption {
+#bpyqrabplw .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ihvglojivh .gt_title {
+#bpyqrabplw .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -7538,7 +7538,7 @@ The models, and the estimators under the ex post models
   border-bottom-width: 0;
 }
 
-#ihvglojivh .gt_subtitle {
+#bpyqrabplw .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -7550,7 +7550,7 @@ The models, and the estimators under the ex post models
   border-top-width: 0;
 }
 
-#ihvglojivh .gt_heading {
+#bpyqrabplw .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -7562,13 +7562,13 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_bottom_border {
+#bpyqrabplw .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_col_headings {
+#bpyqrabplw .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -7583,7 +7583,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_col_heading {
+#bpyqrabplw .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7603,7 +7603,7 @@ The models, and the estimators under the ex post models
   overflow-x: hidden;
 }
 
-#ihvglojivh .gt_column_spanner_outer {
+#bpyqrabplw .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7615,15 +7615,15 @@ The models, and the estimators under the ex post models
   padding-right: 4px;
 }
 
-#ihvglojivh .gt_column_spanner_outer:first-child {
+#bpyqrabplw .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ihvglojivh .gt_column_spanner_outer:last-child {
+#bpyqrabplw .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ihvglojivh .gt_column_spanner {
+#bpyqrabplw .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -7635,11 +7635,11 @@ The models, and the estimators under the ex post models
   width: 100%;
 }
 
-#ihvglojivh .gt_spanner_row {
+#bpyqrabplw .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ihvglojivh .gt_group_heading {
+#bpyqrabplw .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7665,7 +7665,7 @@ The models, and the estimators under the ex post models
   text-align: left;
 }
 
-#ihvglojivh .gt_empty_group_heading {
+#bpyqrabplw .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -7680,15 +7680,15 @@ The models, and the estimators under the ex post models
   vertical-align: middle;
 }
 
-#ihvglojivh .gt_from_md > :first-child {
+#bpyqrabplw .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ihvglojivh .gt_from_md > :last-child {
+#bpyqrabplw .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ihvglojivh .gt_row {
+#bpyqrabplw .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7707,7 +7707,7 @@ The models, and the estimators under the ex post models
   overflow-x: hidden;
 }
 
-#ihvglojivh .gt_stub {
+#bpyqrabplw .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7720,7 +7720,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#ihvglojivh .gt_stub_row_group {
+#bpyqrabplw .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7734,15 +7734,15 @@ The models, and the estimators under the ex post models
   vertical-align: top;
 }
 
-#ihvglojivh .gt_row_group_first td {
+#bpyqrabplw .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ihvglojivh .gt_row_group_first th {
+#bpyqrabplw .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ihvglojivh .gt_summary_row {
+#bpyqrabplw .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -7752,16 +7752,16 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#ihvglojivh .gt_first_summary_row {
+#bpyqrabplw .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_first_summary_row.thick {
+#bpyqrabplw .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ihvglojivh .gt_last_summary_row {
+#bpyqrabplw .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7771,7 +7771,7 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_grand_summary_row {
+#bpyqrabplw .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -7781,7 +7781,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#ihvglojivh .gt_first_grand_summary_row {
+#bpyqrabplw .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7791,7 +7791,7 @@ The models, and the estimators under the ex post models
   border-top-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_last_grand_summary_row_top {
+#bpyqrabplw .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7801,11 +7801,11 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_striped {
+#bpyqrabplw .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ihvglojivh .gt_table_body {
+#bpyqrabplw .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -7814,7 +7814,7 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_footnotes {
+#bpyqrabplw .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7828,7 +7828,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_footnote {
+#bpyqrabplw .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -7837,7 +7837,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#ihvglojivh .gt_sourcenotes {
+#bpyqrabplw .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7851,7 +7851,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#ihvglojivh .gt_sourcenote {
+#bpyqrabplw .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -7859,72 +7859,72 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#ihvglojivh .gt_left {
+#bpyqrabplw .gt_left {
   text-align: left;
 }
 
-#ihvglojivh .gt_center {
+#bpyqrabplw .gt_center {
   text-align: center;
 }
 
-#ihvglojivh .gt_right {
+#bpyqrabplw .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ihvglojivh .gt_font_normal {
+#bpyqrabplw .gt_font_normal {
   font-weight: normal;
 }
 
-#ihvglojivh .gt_font_bold {
+#bpyqrabplw .gt_font_bold {
   font-weight: bold;
 }
 
-#ihvglojivh .gt_font_italic {
+#bpyqrabplw .gt_font_italic {
   font-style: italic;
 }
 
-#ihvglojivh .gt_super {
+#bpyqrabplw .gt_super {
   font-size: 65%;
 }
 
-#ihvglojivh .gt_footnote_marks {
+#bpyqrabplw .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ihvglojivh .gt_asterisk {
+#bpyqrabplw .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ihvglojivh .gt_indent_1 {
+#bpyqrabplw .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ihvglojivh .gt_indent_2 {
+#bpyqrabplw .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ihvglojivh .gt_indent_3 {
+#bpyqrabplw .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ihvglojivh .gt_indent_4 {
+#bpyqrabplw .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ihvglojivh .gt_indent_5 {
+#bpyqrabplw .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ihvglojivh .katex-display {
+#bpyqrabplw .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ihvglojivh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bpyqrabplw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -8551,23 +8551,23 @@ All ex ante models
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="xfamyqcxli" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xfamyqcxli table {
+<div id="ueraezfskc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ueraezfskc table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xfamyqcxli thead, #xfamyqcxli tbody, #xfamyqcxli tfoot, #xfamyqcxli tr, #xfamyqcxli td, #xfamyqcxli th {
+#ueraezfskc thead, #ueraezfskc tbody, #ueraezfskc tfoot, #ueraezfskc tr, #ueraezfskc td, #ueraezfskc th {
   border-style: none;
 }
 
-#xfamyqcxli p {
+#ueraezfskc p {
   margin: 0;
   padding: 0;
 }
 
-#xfamyqcxli .gt_table {
+#ueraezfskc .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -8593,12 +8593,12 @@ All ex ante models
   border-left-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_caption {
+#ueraezfskc .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xfamyqcxli .gt_title {
+#ueraezfskc .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -8610,7 +8610,7 @@ All ex ante models
   border-bottom-width: 0;
 }
 
-#xfamyqcxli .gt_subtitle {
+#ueraezfskc .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -8622,7 +8622,7 @@ All ex ante models
   border-top-width: 0;
 }
 
-#xfamyqcxli .gt_heading {
+#ueraezfskc .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -8634,13 +8634,13 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_bottom_border {
+#ueraezfskc .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_col_headings {
+#ueraezfskc .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -8655,7 +8655,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_col_heading {
+#ueraezfskc .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -8675,7 +8675,7 @@ All ex ante models
   overflow-x: hidden;
 }
 
-#xfamyqcxli .gt_column_spanner_outer {
+#ueraezfskc .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -8687,15 +8687,15 @@ All ex ante models
   padding-right: 4px;
 }
 
-#xfamyqcxli .gt_column_spanner_outer:first-child {
+#ueraezfskc .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xfamyqcxli .gt_column_spanner_outer:last-child {
+#ueraezfskc .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xfamyqcxli .gt_column_spanner {
+#ueraezfskc .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -8707,11 +8707,11 @@ All ex ante models
   width: 100%;
 }
 
-#xfamyqcxli .gt_spanner_row {
+#ueraezfskc .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xfamyqcxli .gt_group_heading {
+#ueraezfskc .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8737,7 +8737,7 @@ All ex ante models
   text-align: left;
 }
 
-#xfamyqcxli .gt_empty_group_heading {
+#ueraezfskc .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -8752,15 +8752,15 @@ All ex ante models
   vertical-align: middle;
 }
 
-#xfamyqcxli .gt_from_md > :first-child {
+#ueraezfskc .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xfamyqcxli .gt_from_md > :last-child {
+#ueraezfskc .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xfamyqcxli .gt_row {
+#ueraezfskc .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8779,7 +8779,7 @@ All ex ante models
   overflow-x: hidden;
 }
 
-#xfamyqcxli .gt_stub {
+#ueraezfskc .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -8792,7 +8792,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#xfamyqcxli .gt_stub_row_group {
+#ueraezfskc .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -8806,15 +8806,15 @@ All ex ante models
   vertical-align: top;
 }
 
-#xfamyqcxli .gt_row_group_first td {
+#ueraezfskc .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xfamyqcxli .gt_row_group_first th {
+#ueraezfskc .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xfamyqcxli .gt_summary_row {
+#ueraezfskc .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -8824,16 +8824,16 @@ All ex ante models
   padding-right: 5px;
 }
 
-#xfamyqcxli .gt_first_summary_row {
+#ueraezfskc .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_first_summary_row.thick {
+#ueraezfskc .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xfamyqcxli .gt_last_summary_row {
+#ueraezfskc .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8843,7 +8843,7 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_grand_summary_row {
+#ueraezfskc .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -8853,7 +8853,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#xfamyqcxli .gt_first_grand_summary_row {
+#ueraezfskc .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8863,7 +8863,7 @@ All ex ante models
   border-top-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_last_grand_summary_row_top {
+#ueraezfskc .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -8873,11 +8873,11 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_striped {
+#ueraezfskc .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xfamyqcxli .gt_table_body {
+#ueraezfskc .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -8886,7 +8886,7 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_footnotes {
+#ueraezfskc .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -8900,7 +8900,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_footnote {
+#ueraezfskc .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -8909,7 +8909,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#xfamyqcxli .gt_sourcenotes {
+#ueraezfskc .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -8923,7 +8923,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#xfamyqcxli .gt_sourcenote {
+#ueraezfskc .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -8931,72 +8931,72 @@ All ex ante models
   padding-right: 5px;
 }
 
-#xfamyqcxli .gt_left {
+#ueraezfskc .gt_left {
   text-align: left;
 }
 
-#xfamyqcxli .gt_center {
+#ueraezfskc .gt_center {
   text-align: center;
 }
 
-#xfamyqcxli .gt_right {
+#ueraezfskc .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xfamyqcxli .gt_font_normal {
+#ueraezfskc .gt_font_normal {
   font-weight: normal;
 }
 
-#xfamyqcxli .gt_font_bold {
+#ueraezfskc .gt_font_bold {
   font-weight: bold;
 }
 
-#xfamyqcxli .gt_font_italic {
+#ueraezfskc .gt_font_italic {
   font-style: italic;
 }
 
-#xfamyqcxli .gt_super {
+#ueraezfskc .gt_super {
   font-size: 65%;
 }
 
-#xfamyqcxli .gt_footnote_marks {
+#ueraezfskc .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xfamyqcxli .gt_asterisk {
+#ueraezfskc .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xfamyqcxli .gt_indent_1 {
+#ueraezfskc .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xfamyqcxli .gt_indent_2 {
+#ueraezfskc .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xfamyqcxli .gt_indent_3 {
+#ueraezfskc .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xfamyqcxli .gt_indent_4 {
+#ueraezfskc .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xfamyqcxli .gt_indent_5 {
+#ueraezfskc .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xfamyqcxli .katex-display {
+#ueraezfskc .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xfamyqcxli div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ueraezfskc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -9425,23 +9425,23 @@ Model set
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="nbrkotoiub" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#nbrkotoiub table {
+<div id="xjtfienfoo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xjtfienfoo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#nbrkotoiub thead, #nbrkotoiub tbody, #nbrkotoiub tfoot, #nbrkotoiub tr, #nbrkotoiub td, #nbrkotoiub th {
+#xjtfienfoo thead, #xjtfienfoo tbody, #xjtfienfoo tfoot, #xjtfienfoo tr, #xjtfienfoo td, #xjtfienfoo th {
   border-style: none;
 }
 
-#nbrkotoiub p {
+#xjtfienfoo p {
   margin: 0;
   padding: 0;
 }
 
-#nbrkotoiub .gt_table {
+#xjtfienfoo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -9467,12 +9467,12 @@ Model set
   border-left-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_caption {
+#xjtfienfoo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#nbrkotoiub .gt_title {
+#xjtfienfoo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -9484,7 +9484,7 @@ Model set
   border-bottom-width: 0;
 }
 
-#nbrkotoiub .gt_subtitle {
+#xjtfienfoo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -9496,7 +9496,7 @@ Model set
   border-top-width: 0;
 }
 
-#nbrkotoiub .gt_heading {
+#xjtfienfoo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -9508,13 +9508,13 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_bottom_border {
+#xjtfienfoo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_col_headings {
+#xjtfienfoo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -9529,7 +9529,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_col_heading {
+#xjtfienfoo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -9549,7 +9549,7 @@ Model set
   overflow-x: hidden;
 }
 
-#nbrkotoiub .gt_column_spanner_outer {
+#xjtfienfoo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -9561,15 +9561,15 @@ Model set
   padding-right: 4px;
 }
 
-#nbrkotoiub .gt_column_spanner_outer:first-child {
+#xjtfienfoo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#nbrkotoiub .gt_column_spanner_outer:last-child {
+#xjtfienfoo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#nbrkotoiub .gt_column_spanner {
+#xjtfienfoo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -9581,11 +9581,11 @@ Model set
   width: 100%;
 }
 
-#nbrkotoiub .gt_spanner_row {
+#xjtfienfoo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#nbrkotoiub .gt_group_heading {
+#xjtfienfoo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -9611,7 +9611,7 @@ Model set
   text-align: left;
 }
 
-#nbrkotoiub .gt_empty_group_heading {
+#xjtfienfoo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -9626,15 +9626,15 @@ Model set
   vertical-align: middle;
 }
 
-#nbrkotoiub .gt_from_md > :first-child {
+#xjtfienfoo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#nbrkotoiub .gt_from_md > :last-child {
+#xjtfienfoo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#nbrkotoiub .gt_row {
+#xjtfienfoo .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -9653,7 +9653,7 @@ Model set
   overflow-x: hidden;
 }
 
-#nbrkotoiub .gt_stub {
+#xjtfienfoo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -9666,7 +9666,7 @@ Model set
   padding-right: 5px;
 }
 
-#nbrkotoiub .gt_stub_row_group {
+#xjtfienfoo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -9680,15 +9680,15 @@ Model set
   vertical-align: top;
 }
 
-#nbrkotoiub .gt_row_group_first td {
+#xjtfienfoo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#nbrkotoiub .gt_row_group_first th {
+#xjtfienfoo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#nbrkotoiub .gt_summary_row {
+#xjtfienfoo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -9698,16 +9698,16 @@ Model set
   padding-right: 5px;
 }
 
-#nbrkotoiub .gt_first_summary_row {
+#xjtfienfoo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_first_summary_row.thick {
+#xjtfienfoo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#nbrkotoiub .gt_last_summary_row {
+#xjtfienfoo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -9717,7 +9717,7 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_grand_summary_row {
+#xjtfienfoo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -9727,7 +9727,7 @@ Model set
   padding-right: 5px;
 }
 
-#nbrkotoiub .gt_first_grand_summary_row {
+#xjtfienfoo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -9737,7 +9737,7 @@ Model set
   border-top-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_last_grand_summary_row_top {
+#xjtfienfoo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -9747,11 +9747,11 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_striped {
+#xjtfienfoo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#nbrkotoiub .gt_table_body {
+#xjtfienfoo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -9760,7 +9760,7 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_footnotes {
+#xjtfienfoo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -9774,7 +9774,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_footnote {
+#xjtfienfoo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -9783,7 +9783,7 @@ Model set
   padding-right: 5px;
 }
 
-#nbrkotoiub .gt_sourcenotes {
+#xjtfienfoo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -9797,7 +9797,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#nbrkotoiub .gt_sourcenote {
+#xjtfienfoo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -9805,72 +9805,72 @@ Model set
   padding-right: 5px;
 }
 
-#nbrkotoiub .gt_left {
+#xjtfienfoo .gt_left {
   text-align: left;
 }
 
-#nbrkotoiub .gt_center {
+#xjtfienfoo .gt_center {
   text-align: center;
 }
 
-#nbrkotoiub .gt_right {
+#xjtfienfoo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#nbrkotoiub .gt_font_normal {
+#xjtfienfoo .gt_font_normal {
   font-weight: normal;
 }
 
-#nbrkotoiub .gt_font_bold {
+#xjtfienfoo .gt_font_bold {
   font-weight: bold;
 }
 
-#nbrkotoiub .gt_font_italic {
+#xjtfienfoo .gt_font_italic {
   font-style: italic;
 }
 
-#nbrkotoiub .gt_super {
+#xjtfienfoo .gt_super {
   font-size: 65%;
 }
 
-#nbrkotoiub .gt_footnote_marks {
+#xjtfienfoo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#nbrkotoiub .gt_asterisk {
+#xjtfienfoo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#nbrkotoiub .gt_indent_1 {
+#xjtfienfoo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#nbrkotoiub .gt_indent_2 {
+#xjtfienfoo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#nbrkotoiub .gt_indent_3 {
+#xjtfienfoo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#nbrkotoiub .gt_indent_4 {
+#xjtfienfoo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#nbrkotoiub .gt_indent_5 {
+#xjtfienfoo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#nbrkotoiub .katex-display {
+#xjtfienfoo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#nbrkotoiub div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xjtfienfoo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -9951,23 +9951,23 @@ All variations
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="phnvxjdgaf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#phnvxjdgaf table {
+<div id="qftnhaugio" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qftnhaugio table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#phnvxjdgaf thead, #phnvxjdgaf tbody, #phnvxjdgaf tfoot, #phnvxjdgaf tr, #phnvxjdgaf td, #phnvxjdgaf th {
+#qftnhaugio thead, #qftnhaugio tbody, #qftnhaugio tfoot, #qftnhaugio tr, #qftnhaugio td, #qftnhaugio th {
   border-style: none;
 }
 
-#phnvxjdgaf p {
+#qftnhaugio p {
   margin: 0;
   padding: 0;
 }
 
-#phnvxjdgaf .gt_table {
+#qftnhaugio .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -9993,12 +9993,12 @@ All variations
   border-left-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_caption {
+#qftnhaugio .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#phnvxjdgaf .gt_title {
+#qftnhaugio .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -10010,7 +10010,7 @@ All variations
   border-bottom-width: 0;
 }
 
-#phnvxjdgaf .gt_subtitle {
+#qftnhaugio .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -10022,7 +10022,7 @@ All variations
   border-top-width: 0;
 }
 
-#phnvxjdgaf .gt_heading {
+#qftnhaugio .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -10034,13 +10034,13 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_bottom_border {
+#qftnhaugio .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_col_headings {
+#qftnhaugio .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -10055,7 +10055,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_col_heading {
+#qftnhaugio .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -10075,7 +10075,7 @@ All variations
   overflow-x: hidden;
 }
 
-#phnvxjdgaf .gt_column_spanner_outer {
+#qftnhaugio .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -10087,15 +10087,15 @@ All variations
   padding-right: 4px;
 }
 
-#phnvxjdgaf .gt_column_spanner_outer:first-child {
+#qftnhaugio .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#phnvxjdgaf .gt_column_spanner_outer:last-child {
+#qftnhaugio .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#phnvxjdgaf .gt_column_spanner {
+#qftnhaugio .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -10107,11 +10107,11 @@ All variations
   width: 100%;
 }
 
-#phnvxjdgaf .gt_spanner_row {
+#qftnhaugio .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#phnvxjdgaf .gt_group_heading {
+#qftnhaugio .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -10137,7 +10137,7 @@ All variations
   text-align: left;
 }
 
-#phnvxjdgaf .gt_empty_group_heading {
+#qftnhaugio .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -10152,15 +10152,15 @@ All variations
   vertical-align: middle;
 }
 
-#phnvxjdgaf .gt_from_md > :first-child {
+#qftnhaugio .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#phnvxjdgaf .gt_from_md > :last-child {
+#qftnhaugio .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#phnvxjdgaf .gt_row {
+#qftnhaugio .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -10179,7 +10179,7 @@ All variations
   overflow-x: hidden;
 }
 
-#phnvxjdgaf .gt_stub {
+#qftnhaugio .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -10192,7 +10192,7 @@ All variations
   padding-right: 5px;
 }
 
-#phnvxjdgaf .gt_stub_row_group {
+#qftnhaugio .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -10206,15 +10206,15 @@ All variations
   vertical-align: top;
 }
 
-#phnvxjdgaf .gt_row_group_first td {
+#qftnhaugio .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#phnvxjdgaf .gt_row_group_first th {
+#qftnhaugio .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#phnvxjdgaf .gt_summary_row {
+#qftnhaugio .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -10224,16 +10224,16 @@ All variations
   padding-right: 5px;
 }
 
-#phnvxjdgaf .gt_first_summary_row {
+#qftnhaugio .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_first_summary_row.thick {
+#qftnhaugio .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#phnvxjdgaf .gt_last_summary_row {
+#qftnhaugio .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -10243,7 +10243,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_grand_summary_row {
+#qftnhaugio .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -10253,7 +10253,7 @@ All variations
   padding-right: 5px;
 }
 
-#phnvxjdgaf .gt_first_grand_summary_row {
+#qftnhaugio .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -10263,7 +10263,7 @@ All variations
   border-top-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_last_grand_summary_row_top {
+#qftnhaugio .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -10273,11 +10273,11 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_striped {
+#qftnhaugio .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#phnvxjdgaf .gt_table_body {
+#qftnhaugio .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -10286,7 +10286,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_footnotes {
+#qftnhaugio .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -10300,7 +10300,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_footnote {
+#qftnhaugio .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -10309,7 +10309,7 @@ All variations
   padding-right: 5px;
 }
 
-#phnvxjdgaf .gt_sourcenotes {
+#qftnhaugio .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -10323,7 +10323,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#phnvxjdgaf .gt_sourcenote {
+#qftnhaugio .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -10331,72 +10331,72 @@ All variations
   padding-right: 5px;
 }
 
-#phnvxjdgaf .gt_left {
+#qftnhaugio .gt_left {
   text-align: left;
 }
 
-#phnvxjdgaf .gt_center {
+#qftnhaugio .gt_center {
   text-align: center;
 }
 
-#phnvxjdgaf .gt_right {
+#qftnhaugio .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#phnvxjdgaf .gt_font_normal {
+#qftnhaugio .gt_font_normal {
   font-weight: normal;
 }
 
-#phnvxjdgaf .gt_font_bold {
+#qftnhaugio .gt_font_bold {
   font-weight: bold;
 }
 
-#phnvxjdgaf .gt_font_italic {
+#qftnhaugio .gt_font_italic {
   font-style: italic;
 }
 
-#phnvxjdgaf .gt_super {
+#qftnhaugio .gt_super {
   font-size: 65%;
 }
 
-#phnvxjdgaf .gt_footnote_marks {
+#qftnhaugio .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#phnvxjdgaf .gt_asterisk {
+#qftnhaugio .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#phnvxjdgaf .gt_indent_1 {
+#qftnhaugio .gt_indent_1 {
   text-indent: 5px;
 }
 
-#phnvxjdgaf .gt_indent_2 {
+#qftnhaugio .gt_indent_2 {
   text-indent: 10px;
 }
 
-#phnvxjdgaf .gt_indent_3 {
+#qftnhaugio .gt_indent_3 {
   text-indent: 15px;
 }
 
-#phnvxjdgaf .gt_indent_4 {
+#qftnhaugio .gt_indent_4 {
   text-indent: 20px;
 }
 
-#phnvxjdgaf .gt_indent_5 {
+#qftnhaugio .gt_indent_5 {
   text-indent: 25px;
 }
 
-#phnvxjdgaf .katex-display {
+#qftnhaugio .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#phnvxjdgaf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qftnhaugio div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -12862,23 +12862,23 @@ All variations
 <p>On the real data the declared estimators reproduce Table 7 for every inquiry and both published estimators, estimate and standard error, at the printed three decimals.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="vfkkoluuly" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vfkkoluuly table {
+<div id="hkknqgjnvf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hkknqgjnvf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vfkkoluuly thead, #vfkkoluuly tbody, #vfkkoluuly tfoot, #vfkkoluuly tr, #vfkkoluuly td, #vfkkoluuly th {
+#hkknqgjnvf thead, #hkknqgjnvf tbody, #hkknqgjnvf tfoot, #hkknqgjnvf tr, #hkknqgjnvf td, #hkknqgjnvf th {
   border-style: none;
 }
 
-#vfkkoluuly p {
+#hkknqgjnvf p {
   margin: 0;
   padding: 0;
 }
 
-#vfkkoluuly .gt_table {
+#hkknqgjnvf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -12904,12 +12904,12 @@ All variations
   border-left-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_caption {
+#hkknqgjnvf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vfkkoluuly .gt_title {
+#hkknqgjnvf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -12921,7 +12921,7 @@ All variations
   border-bottom-width: 0;
 }
 
-#vfkkoluuly .gt_subtitle {
+#hkknqgjnvf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -12933,7 +12933,7 @@ All variations
   border-top-width: 0;
 }
 
-#vfkkoluuly .gt_heading {
+#hkknqgjnvf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -12945,13 +12945,13 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_bottom_border {
+#hkknqgjnvf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_col_headings {
+#hkknqgjnvf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -12966,7 +12966,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_col_heading {
+#hkknqgjnvf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -12986,7 +12986,7 @@ All variations
   overflow-x: hidden;
 }
 
-#vfkkoluuly .gt_column_spanner_outer {
+#hkknqgjnvf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -12998,15 +12998,15 @@ All variations
   padding-right: 4px;
 }
 
-#vfkkoluuly .gt_column_spanner_outer:first-child {
+#hkknqgjnvf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vfkkoluuly .gt_column_spanner_outer:last-child {
+#hkknqgjnvf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vfkkoluuly .gt_column_spanner {
+#hkknqgjnvf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -13018,11 +13018,11 @@ All variations
   width: 100%;
 }
 
-#vfkkoluuly .gt_spanner_row {
+#hkknqgjnvf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vfkkoluuly .gt_group_heading {
+#hkknqgjnvf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13048,7 +13048,7 @@ All variations
   text-align: left;
 }
 
-#vfkkoluuly .gt_empty_group_heading {
+#hkknqgjnvf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -13063,15 +13063,15 @@ All variations
   vertical-align: middle;
 }
 
-#vfkkoluuly .gt_from_md > :first-child {
+#hkknqgjnvf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vfkkoluuly .gt_from_md > :last-child {
+#hkknqgjnvf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vfkkoluuly .gt_row {
+#hkknqgjnvf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13090,7 +13090,7 @@ All variations
   overflow-x: hidden;
 }
 
-#vfkkoluuly .gt_stub {
+#hkknqgjnvf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -13103,7 +13103,7 @@ All variations
   padding-right: 5px;
 }
 
-#vfkkoluuly .gt_stub_row_group {
+#hkknqgjnvf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -13117,15 +13117,15 @@ All variations
   vertical-align: top;
 }
 
-#vfkkoluuly .gt_row_group_first td {
+#hkknqgjnvf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vfkkoluuly .gt_row_group_first th {
+#hkknqgjnvf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vfkkoluuly .gt_summary_row {
+#hkknqgjnvf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -13135,16 +13135,16 @@ All variations
   padding-right: 5px;
 }
 
-#vfkkoluuly .gt_first_summary_row {
+#hkknqgjnvf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_first_summary_row.thick {
+#hkknqgjnvf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vfkkoluuly .gt_last_summary_row {
+#hkknqgjnvf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13154,7 +13154,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_grand_summary_row {
+#hkknqgjnvf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -13164,7 +13164,7 @@ All variations
   padding-right: 5px;
 }
 
-#vfkkoluuly .gt_first_grand_summary_row {
+#hkknqgjnvf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13174,7 +13174,7 @@ All variations
   border-top-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_last_grand_summary_row_top {
+#hkknqgjnvf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13184,11 +13184,11 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_striped {
+#hkknqgjnvf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vfkkoluuly .gt_table_body {
+#hkknqgjnvf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -13197,7 +13197,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_footnotes {
+#hkknqgjnvf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -13211,7 +13211,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_footnote {
+#hkknqgjnvf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -13220,7 +13220,7 @@ All variations
   padding-right: 5px;
 }
 
-#vfkkoluuly .gt_sourcenotes {
+#hkknqgjnvf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -13234,7 +13234,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#vfkkoluuly .gt_sourcenote {
+#hkknqgjnvf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -13242,72 +13242,72 @@ All variations
   padding-right: 5px;
 }
 
-#vfkkoluuly .gt_left {
+#hkknqgjnvf .gt_left {
   text-align: left;
 }
 
-#vfkkoluuly .gt_center {
+#hkknqgjnvf .gt_center {
   text-align: center;
 }
 
-#vfkkoluuly .gt_right {
+#hkknqgjnvf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vfkkoluuly .gt_font_normal {
+#hkknqgjnvf .gt_font_normal {
   font-weight: normal;
 }
 
-#vfkkoluuly .gt_font_bold {
+#hkknqgjnvf .gt_font_bold {
   font-weight: bold;
 }
 
-#vfkkoluuly .gt_font_italic {
+#hkknqgjnvf .gt_font_italic {
   font-style: italic;
 }
 
-#vfkkoluuly .gt_super {
+#hkknqgjnvf .gt_super {
   font-size: 65%;
 }
 
-#vfkkoluuly .gt_footnote_marks {
+#hkknqgjnvf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vfkkoluuly .gt_asterisk {
+#hkknqgjnvf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vfkkoluuly .gt_indent_1 {
+#hkknqgjnvf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vfkkoluuly .gt_indent_2 {
+#hkknqgjnvf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vfkkoluuly .gt_indent_3 {
+#hkknqgjnvf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vfkkoluuly .gt_indent_4 {
+#hkknqgjnvf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vfkkoluuly .gt_indent_5 {
+#hkknqgjnvf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vfkkoluuly .katex-display {
+#hkknqgjnvf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vfkkoluuly div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hkknqgjnvf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -13502,23 +13502,23 @@ The models, and the estimators under the ex post models
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="zvqnvigfdm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zvqnvigfdm table {
+<div id="mfeizpeufk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mfeizpeufk table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zvqnvigfdm thead, #zvqnvigfdm tbody, #zvqnvigfdm tfoot, #zvqnvigfdm tr, #zvqnvigfdm td, #zvqnvigfdm th {
+#mfeizpeufk thead, #mfeizpeufk tbody, #mfeizpeufk tfoot, #mfeizpeufk tr, #mfeizpeufk td, #mfeizpeufk th {
   border-style: none;
 }
 
-#zvqnvigfdm p {
+#mfeizpeufk p {
   margin: 0;
   padding: 0;
 }
 
-#zvqnvigfdm .gt_table {
+#mfeizpeufk .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -13544,12 +13544,12 @@ The models, and the estimators under the ex post models
   border-left-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_caption {
+#mfeizpeufk .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zvqnvigfdm .gt_title {
+#mfeizpeufk .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -13561,7 +13561,7 @@ The models, and the estimators under the ex post models
   border-bottom-width: 0;
 }
 
-#zvqnvigfdm .gt_subtitle {
+#mfeizpeufk .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -13573,7 +13573,7 @@ The models, and the estimators under the ex post models
   border-top-width: 0;
 }
 
-#zvqnvigfdm .gt_heading {
+#mfeizpeufk .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -13585,13 +13585,13 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_bottom_border {
+#mfeizpeufk .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_col_headings {
+#mfeizpeufk .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -13606,7 +13606,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_col_heading {
+#mfeizpeufk .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -13626,7 +13626,7 @@ The models, and the estimators under the ex post models
   overflow-x: hidden;
 }
 
-#zvqnvigfdm .gt_column_spanner_outer {
+#mfeizpeufk .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -13638,15 +13638,15 @@ The models, and the estimators under the ex post models
   padding-right: 4px;
 }
 
-#zvqnvigfdm .gt_column_spanner_outer:first-child {
+#mfeizpeufk .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zvqnvigfdm .gt_column_spanner_outer:last-child {
+#mfeizpeufk .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zvqnvigfdm .gt_column_spanner {
+#mfeizpeufk .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -13658,11 +13658,11 @@ The models, and the estimators under the ex post models
   width: 100%;
 }
 
-#zvqnvigfdm .gt_spanner_row {
+#mfeizpeufk .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zvqnvigfdm .gt_group_heading {
+#mfeizpeufk .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13688,7 +13688,7 @@ The models, and the estimators under the ex post models
   text-align: left;
 }
 
-#zvqnvigfdm .gt_empty_group_heading {
+#mfeizpeufk .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -13703,15 +13703,15 @@ The models, and the estimators under the ex post models
   vertical-align: middle;
 }
 
-#zvqnvigfdm .gt_from_md > :first-child {
+#mfeizpeufk .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zvqnvigfdm .gt_from_md > :last-child {
+#mfeizpeufk .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zvqnvigfdm .gt_row {
+#mfeizpeufk .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13730,7 +13730,7 @@ The models, and the estimators under the ex post models
   overflow-x: hidden;
 }
 
-#zvqnvigfdm .gt_stub {
+#mfeizpeufk .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -13743,7 +13743,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zvqnvigfdm .gt_stub_row_group {
+#mfeizpeufk .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -13757,15 +13757,15 @@ The models, and the estimators under the ex post models
   vertical-align: top;
 }
 
-#zvqnvigfdm .gt_row_group_first td {
+#mfeizpeufk .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zvqnvigfdm .gt_row_group_first th {
+#mfeizpeufk .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zvqnvigfdm .gt_summary_row {
+#mfeizpeufk .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -13775,16 +13775,16 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zvqnvigfdm .gt_first_summary_row {
+#mfeizpeufk .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_first_summary_row.thick {
+#mfeizpeufk .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zvqnvigfdm .gt_last_summary_row {
+#mfeizpeufk .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13794,7 +13794,7 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_grand_summary_row {
+#mfeizpeufk .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -13804,7 +13804,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zvqnvigfdm .gt_first_grand_summary_row {
+#mfeizpeufk .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13814,7 +13814,7 @@ The models, and the estimators under the ex post models
   border-top-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_last_grand_summary_row_top {
+#mfeizpeufk .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -13824,11 +13824,11 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_striped {
+#mfeizpeufk .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zvqnvigfdm .gt_table_body {
+#mfeizpeufk .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -13837,7 +13837,7 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_footnotes {
+#mfeizpeufk .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -13851,7 +13851,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_footnote {
+#mfeizpeufk .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -13860,7 +13860,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zvqnvigfdm .gt_sourcenotes {
+#mfeizpeufk .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -13874,7 +13874,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#zvqnvigfdm .gt_sourcenote {
+#mfeizpeufk .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -13882,72 +13882,72 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zvqnvigfdm .gt_left {
+#mfeizpeufk .gt_left {
   text-align: left;
 }
 
-#zvqnvigfdm .gt_center {
+#mfeizpeufk .gt_center {
   text-align: center;
 }
 
-#zvqnvigfdm .gt_right {
+#mfeizpeufk .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zvqnvigfdm .gt_font_normal {
+#mfeizpeufk .gt_font_normal {
   font-weight: normal;
 }
 
-#zvqnvigfdm .gt_font_bold {
+#mfeizpeufk .gt_font_bold {
   font-weight: bold;
 }
 
-#zvqnvigfdm .gt_font_italic {
+#mfeizpeufk .gt_font_italic {
   font-style: italic;
 }
 
-#zvqnvigfdm .gt_super {
+#mfeizpeufk .gt_super {
   font-size: 65%;
 }
 
-#zvqnvigfdm .gt_footnote_marks {
+#mfeizpeufk .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zvqnvigfdm .gt_asterisk {
+#mfeizpeufk .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zvqnvigfdm .gt_indent_1 {
+#mfeizpeufk .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zvqnvigfdm .gt_indent_2 {
+#mfeizpeufk .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zvqnvigfdm .gt_indent_3 {
+#mfeizpeufk .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zvqnvigfdm .gt_indent_4 {
+#mfeizpeufk .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zvqnvigfdm .gt_indent_5 {
+#mfeizpeufk .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zvqnvigfdm .katex-display {
+#mfeizpeufk .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zvqnvigfdm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#mfeizpeufk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -14772,23 +14772,23 @@ All ex ante models
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="gmnbdvsadk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gmnbdvsadk table {
+<div id="fgiiygvxcm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fgiiygvxcm table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gmnbdvsadk thead, #gmnbdvsadk tbody, #gmnbdvsadk tfoot, #gmnbdvsadk tr, #gmnbdvsadk td, #gmnbdvsadk th {
+#fgiiygvxcm thead, #fgiiygvxcm tbody, #fgiiygvxcm tfoot, #fgiiygvxcm tr, #fgiiygvxcm td, #fgiiygvxcm th {
   border-style: none;
 }
 
-#gmnbdvsadk p {
+#fgiiygvxcm p {
   margin: 0;
   padding: 0;
 }
 
-#gmnbdvsadk .gt_table {
+#fgiiygvxcm .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -14814,12 +14814,12 @@ All ex ante models
   border-left-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_caption {
+#fgiiygvxcm .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gmnbdvsadk .gt_title {
+#fgiiygvxcm .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -14831,7 +14831,7 @@ All ex ante models
   border-bottom-width: 0;
 }
 
-#gmnbdvsadk .gt_subtitle {
+#fgiiygvxcm .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -14843,7 +14843,7 @@ All ex ante models
   border-top-width: 0;
 }
 
-#gmnbdvsadk .gt_heading {
+#fgiiygvxcm .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -14855,13 +14855,13 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_bottom_border {
+#fgiiygvxcm .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_col_headings {
+#fgiiygvxcm .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -14876,7 +14876,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_col_heading {
+#fgiiygvxcm .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -14896,7 +14896,7 @@ All ex ante models
   overflow-x: hidden;
 }
 
-#gmnbdvsadk .gt_column_spanner_outer {
+#fgiiygvxcm .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -14908,15 +14908,15 @@ All ex ante models
   padding-right: 4px;
 }
 
-#gmnbdvsadk .gt_column_spanner_outer:first-child {
+#fgiiygvxcm .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gmnbdvsadk .gt_column_spanner_outer:last-child {
+#fgiiygvxcm .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gmnbdvsadk .gt_column_spanner {
+#fgiiygvxcm .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -14928,11 +14928,11 @@ All ex ante models
   width: 100%;
 }
 
-#gmnbdvsadk .gt_spanner_row {
+#fgiiygvxcm .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gmnbdvsadk .gt_group_heading {
+#fgiiygvxcm .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -14958,7 +14958,7 @@ All ex ante models
   text-align: left;
 }
 
-#gmnbdvsadk .gt_empty_group_heading {
+#fgiiygvxcm .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -14973,15 +14973,15 @@ All ex ante models
   vertical-align: middle;
 }
 
-#gmnbdvsadk .gt_from_md > :first-child {
+#fgiiygvxcm .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gmnbdvsadk .gt_from_md > :last-child {
+#fgiiygvxcm .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gmnbdvsadk .gt_row {
+#fgiiygvxcm .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -15000,7 +15000,7 @@ All ex ante models
   overflow-x: hidden;
 }
 
-#gmnbdvsadk .gt_stub {
+#fgiiygvxcm .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -15013,7 +15013,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#gmnbdvsadk .gt_stub_row_group {
+#fgiiygvxcm .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -15027,15 +15027,15 @@ All ex ante models
   vertical-align: top;
 }
 
-#gmnbdvsadk .gt_row_group_first td {
+#fgiiygvxcm .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gmnbdvsadk .gt_row_group_first th {
+#fgiiygvxcm .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gmnbdvsadk .gt_summary_row {
+#fgiiygvxcm .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -15045,16 +15045,16 @@ All ex ante models
   padding-right: 5px;
 }
 
-#gmnbdvsadk .gt_first_summary_row {
+#fgiiygvxcm .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_first_summary_row.thick {
+#fgiiygvxcm .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gmnbdvsadk .gt_last_summary_row {
+#fgiiygvxcm .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -15064,7 +15064,7 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_grand_summary_row {
+#fgiiygvxcm .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -15074,7 +15074,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#gmnbdvsadk .gt_first_grand_summary_row {
+#fgiiygvxcm .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -15084,7 +15084,7 @@ All ex ante models
   border-top-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_last_grand_summary_row_top {
+#fgiiygvxcm .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -15094,11 +15094,11 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_striped {
+#fgiiygvxcm .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gmnbdvsadk .gt_table_body {
+#fgiiygvxcm .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -15107,7 +15107,7 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_footnotes {
+#fgiiygvxcm .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -15121,7 +15121,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_footnote {
+#fgiiygvxcm .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -15130,7 +15130,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#gmnbdvsadk .gt_sourcenotes {
+#fgiiygvxcm .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -15144,7 +15144,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#gmnbdvsadk .gt_sourcenote {
+#fgiiygvxcm .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -15152,72 +15152,72 @@ All ex ante models
   padding-right: 5px;
 }
 
-#gmnbdvsadk .gt_left {
+#fgiiygvxcm .gt_left {
   text-align: left;
 }
 
-#gmnbdvsadk .gt_center {
+#fgiiygvxcm .gt_center {
   text-align: center;
 }
 
-#gmnbdvsadk .gt_right {
+#fgiiygvxcm .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gmnbdvsadk .gt_font_normal {
+#fgiiygvxcm .gt_font_normal {
   font-weight: normal;
 }
 
-#gmnbdvsadk .gt_font_bold {
+#fgiiygvxcm .gt_font_bold {
   font-weight: bold;
 }
 
-#gmnbdvsadk .gt_font_italic {
+#fgiiygvxcm .gt_font_italic {
   font-style: italic;
 }
 
-#gmnbdvsadk .gt_super {
+#fgiiygvxcm .gt_super {
   font-size: 65%;
 }
 
-#gmnbdvsadk .gt_footnote_marks {
+#fgiiygvxcm .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gmnbdvsadk .gt_asterisk {
+#fgiiygvxcm .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gmnbdvsadk .gt_indent_1 {
+#fgiiygvxcm .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gmnbdvsadk .gt_indent_2 {
+#fgiiygvxcm .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gmnbdvsadk .gt_indent_3 {
+#fgiiygvxcm .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gmnbdvsadk .gt_indent_4 {
+#fgiiygvxcm .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gmnbdvsadk .gt_indent_5 {
+#fgiiygvxcm .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gmnbdvsadk .katex-display {
+#fgiiygvxcm .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gmnbdvsadk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fgiiygvxcm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -15910,23 +15910,23 @@ Model set
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="goiawgmvgu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#goiawgmvgu table {
+<div id="febrzjfcjd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#febrzjfcjd table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#goiawgmvgu thead, #goiawgmvgu tbody, #goiawgmvgu tfoot, #goiawgmvgu tr, #goiawgmvgu td, #goiawgmvgu th {
+#febrzjfcjd thead, #febrzjfcjd tbody, #febrzjfcjd tfoot, #febrzjfcjd tr, #febrzjfcjd td, #febrzjfcjd th {
   border-style: none;
 }
 
-#goiawgmvgu p {
+#febrzjfcjd p {
   margin: 0;
   padding: 0;
 }
 
-#goiawgmvgu .gt_table {
+#febrzjfcjd .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -15952,12 +15952,12 @@ Model set
   border-left-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_caption {
+#febrzjfcjd .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#goiawgmvgu .gt_title {
+#febrzjfcjd .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -15969,7 +15969,7 @@ Model set
   border-bottom-width: 0;
 }
 
-#goiawgmvgu .gt_subtitle {
+#febrzjfcjd .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -15981,7 +15981,7 @@ Model set
   border-top-width: 0;
 }
 
-#goiawgmvgu .gt_heading {
+#febrzjfcjd .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -15993,13 +15993,13 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_bottom_border {
+#febrzjfcjd .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_col_headings {
+#febrzjfcjd .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -16014,7 +16014,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_col_heading {
+#febrzjfcjd .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -16034,7 +16034,7 @@ Model set
   overflow-x: hidden;
 }
 
-#goiawgmvgu .gt_column_spanner_outer {
+#febrzjfcjd .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -16046,15 +16046,15 @@ Model set
   padding-right: 4px;
 }
 
-#goiawgmvgu .gt_column_spanner_outer:first-child {
+#febrzjfcjd .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#goiawgmvgu .gt_column_spanner_outer:last-child {
+#febrzjfcjd .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#goiawgmvgu .gt_column_spanner {
+#febrzjfcjd .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -16066,11 +16066,11 @@ Model set
   width: 100%;
 }
 
-#goiawgmvgu .gt_spanner_row {
+#febrzjfcjd .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#goiawgmvgu .gt_group_heading {
+#febrzjfcjd .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16096,7 +16096,7 @@ Model set
   text-align: left;
 }
 
-#goiawgmvgu .gt_empty_group_heading {
+#febrzjfcjd .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -16111,15 +16111,15 @@ Model set
   vertical-align: middle;
 }
 
-#goiawgmvgu .gt_from_md > :first-child {
+#febrzjfcjd .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#goiawgmvgu .gt_from_md > :last-child {
+#febrzjfcjd .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#goiawgmvgu .gt_row {
+#febrzjfcjd .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16138,7 +16138,7 @@ Model set
   overflow-x: hidden;
 }
 
-#goiawgmvgu .gt_stub {
+#febrzjfcjd .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -16151,7 +16151,7 @@ Model set
   padding-right: 5px;
 }
 
-#goiawgmvgu .gt_stub_row_group {
+#febrzjfcjd .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -16165,15 +16165,15 @@ Model set
   vertical-align: top;
 }
 
-#goiawgmvgu .gt_row_group_first td {
+#febrzjfcjd .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#goiawgmvgu .gt_row_group_first th {
+#febrzjfcjd .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#goiawgmvgu .gt_summary_row {
+#febrzjfcjd .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -16183,16 +16183,16 @@ Model set
   padding-right: 5px;
 }
 
-#goiawgmvgu .gt_first_summary_row {
+#febrzjfcjd .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_first_summary_row.thick {
+#febrzjfcjd .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#goiawgmvgu .gt_last_summary_row {
+#febrzjfcjd .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16202,7 +16202,7 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_grand_summary_row {
+#febrzjfcjd .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -16212,7 +16212,7 @@ Model set
   padding-right: 5px;
 }
 
-#goiawgmvgu .gt_first_grand_summary_row {
+#febrzjfcjd .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16222,7 +16222,7 @@ Model set
   border-top-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_last_grand_summary_row_top {
+#febrzjfcjd .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16232,11 +16232,11 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_striped {
+#febrzjfcjd .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#goiawgmvgu .gt_table_body {
+#febrzjfcjd .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -16245,7 +16245,7 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_footnotes {
+#febrzjfcjd .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -16259,7 +16259,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_footnote {
+#febrzjfcjd .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -16268,7 +16268,7 @@ Model set
   padding-right: 5px;
 }
 
-#goiawgmvgu .gt_sourcenotes {
+#febrzjfcjd .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -16282,7 +16282,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#goiawgmvgu .gt_sourcenote {
+#febrzjfcjd .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -16290,72 +16290,72 @@ Model set
   padding-right: 5px;
 }
 
-#goiawgmvgu .gt_left {
+#febrzjfcjd .gt_left {
   text-align: left;
 }
 
-#goiawgmvgu .gt_center {
+#febrzjfcjd .gt_center {
   text-align: center;
 }
 
-#goiawgmvgu .gt_right {
+#febrzjfcjd .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#goiawgmvgu .gt_font_normal {
+#febrzjfcjd .gt_font_normal {
   font-weight: normal;
 }
 
-#goiawgmvgu .gt_font_bold {
+#febrzjfcjd .gt_font_bold {
   font-weight: bold;
 }
 
-#goiawgmvgu .gt_font_italic {
+#febrzjfcjd .gt_font_italic {
   font-style: italic;
 }
 
-#goiawgmvgu .gt_super {
+#febrzjfcjd .gt_super {
   font-size: 65%;
 }
 
-#goiawgmvgu .gt_footnote_marks {
+#febrzjfcjd .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#goiawgmvgu .gt_asterisk {
+#febrzjfcjd .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#goiawgmvgu .gt_indent_1 {
+#febrzjfcjd .gt_indent_1 {
   text-indent: 5px;
 }
 
-#goiawgmvgu .gt_indent_2 {
+#febrzjfcjd .gt_indent_2 {
   text-indent: 10px;
 }
 
-#goiawgmvgu .gt_indent_3 {
+#febrzjfcjd .gt_indent_3 {
   text-indent: 15px;
 }
 
-#goiawgmvgu .gt_indent_4 {
+#febrzjfcjd .gt_indent_4 {
   text-indent: 20px;
 }
 
-#goiawgmvgu .gt_indent_5 {
+#febrzjfcjd .gt_indent_5 {
   text-indent: 25px;
 }
 
-#goiawgmvgu .katex-display {
+#febrzjfcjd .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#goiawgmvgu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#febrzjfcjd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -16440,23 +16440,23 @@ All variations
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="temwsgdnrx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#temwsgdnrx table {
+<div id="hokuqpxkdb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hokuqpxkdb table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#temwsgdnrx thead, #temwsgdnrx tbody, #temwsgdnrx tfoot, #temwsgdnrx tr, #temwsgdnrx td, #temwsgdnrx th {
+#hokuqpxkdb thead, #hokuqpxkdb tbody, #hokuqpxkdb tfoot, #hokuqpxkdb tr, #hokuqpxkdb td, #hokuqpxkdb th {
   border-style: none;
 }
 
-#temwsgdnrx p {
+#hokuqpxkdb p {
   margin: 0;
   padding: 0;
 }
 
-#temwsgdnrx .gt_table {
+#hokuqpxkdb .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -16482,12 +16482,12 @@ All variations
   border-left-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_caption {
+#hokuqpxkdb .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#temwsgdnrx .gt_title {
+#hokuqpxkdb .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -16499,7 +16499,7 @@ All variations
   border-bottom-width: 0;
 }
 
-#temwsgdnrx .gt_subtitle {
+#hokuqpxkdb .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -16511,7 +16511,7 @@ All variations
   border-top-width: 0;
 }
 
-#temwsgdnrx .gt_heading {
+#hokuqpxkdb .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -16523,13 +16523,13 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_bottom_border {
+#hokuqpxkdb .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_col_headings {
+#hokuqpxkdb .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -16544,7 +16544,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_col_heading {
+#hokuqpxkdb .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -16564,7 +16564,7 @@ All variations
   overflow-x: hidden;
 }
 
-#temwsgdnrx .gt_column_spanner_outer {
+#hokuqpxkdb .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -16576,15 +16576,15 @@ All variations
   padding-right: 4px;
 }
 
-#temwsgdnrx .gt_column_spanner_outer:first-child {
+#hokuqpxkdb .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#temwsgdnrx .gt_column_spanner_outer:last-child {
+#hokuqpxkdb .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#temwsgdnrx .gt_column_spanner {
+#hokuqpxkdb .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -16596,11 +16596,11 @@ All variations
   width: 100%;
 }
 
-#temwsgdnrx .gt_spanner_row {
+#hokuqpxkdb .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#temwsgdnrx .gt_group_heading {
+#hokuqpxkdb .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16626,7 +16626,7 @@ All variations
   text-align: left;
 }
 
-#temwsgdnrx .gt_empty_group_heading {
+#hokuqpxkdb .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -16641,15 +16641,15 @@ All variations
   vertical-align: middle;
 }
 
-#temwsgdnrx .gt_from_md > :first-child {
+#hokuqpxkdb .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#temwsgdnrx .gt_from_md > :last-child {
+#hokuqpxkdb .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#temwsgdnrx .gt_row {
+#hokuqpxkdb .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16668,7 +16668,7 @@ All variations
   overflow-x: hidden;
 }
 
-#temwsgdnrx .gt_stub {
+#hokuqpxkdb .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -16681,7 +16681,7 @@ All variations
   padding-right: 5px;
 }
 
-#temwsgdnrx .gt_stub_row_group {
+#hokuqpxkdb .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -16695,15 +16695,15 @@ All variations
   vertical-align: top;
 }
 
-#temwsgdnrx .gt_row_group_first td {
+#hokuqpxkdb .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#temwsgdnrx .gt_row_group_first th {
+#hokuqpxkdb .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#temwsgdnrx .gt_summary_row {
+#hokuqpxkdb .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -16713,16 +16713,16 @@ All variations
   padding-right: 5px;
 }
 
-#temwsgdnrx .gt_first_summary_row {
+#hokuqpxkdb .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_first_summary_row.thick {
+#hokuqpxkdb .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#temwsgdnrx .gt_last_summary_row {
+#hokuqpxkdb .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16732,7 +16732,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_grand_summary_row {
+#hokuqpxkdb .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -16742,7 +16742,7 @@ All variations
   padding-right: 5px;
 }
 
-#temwsgdnrx .gt_first_grand_summary_row {
+#hokuqpxkdb .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16752,7 +16752,7 @@ All variations
   border-top-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_last_grand_summary_row_top {
+#hokuqpxkdb .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -16762,11 +16762,11 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_striped {
+#hokuqpxkdb .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#temwsgdnrx .gt_table_body {
+#hokuqpxkdb .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -16775,7 +16775,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_footnotes {
+#hokuqpxkdb .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -16789,7 +16789,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_footnote {
+#hokuqpxkdb .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -16798,7 +16798,7 @@ All variations
   padding-right: 5px;
 }
 
-#temwsgdnrx .gt_sourcenotes {
+#hokuqpxkdb .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -16812,7 +16812,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#temwsgdnrx .gt_sourcenote {
+#hokuqpxkdb .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -16820,72 +16820,72 @@ All variations
   padding-right: 5px;
 }
 
-#temwsgdnrx .gt_left {
+#hokuqpxkdb .gt_left {
   text-align: left;
 }
 
-#temwsgdnrx .gt_center {
+#hokuqpxkdb .gt_center {
   text-align: center;
 }
 
-#temwsgdnrx .gt_right {
+#hokuqpxkdb .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#temwsgdnrx .gt_font_normal {
+#hokuqpxkdb .gt_font_normal {
   font-weight: normal;
 }
 
-#temwsgdnrx .gt_font_bold {
+#hokuqpxkdb .gt_font_bold {
   font-weight: bold;
 }
 
-#temwsgdnrx .gt_font_italic {
+#hokuqpxkdb .gt_font_italic {
   font-style: italic;
 }
 
-#temwsgdnrx .gt_super {
+#hokuqpxkdb .gt_super {
   font-size: 65%;
 }
 
-#temwsgdnrx .gt_footnote_marks {
+#hokuqpxkdb .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#temwsgdnrx .gt_asterisk {
+#hokuqpxkdb .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#temwsgdnrx .gt_indent_1 {
+#hokuqpxkdb .gt_indent_1 {
   text-indent: 5px;
 }
 
-#temwsgdnrx .gt_indent_2 {
+#hokuqpxkdb .gt_indent_2 {
   text-indent: 10px;
 }
 
-#temwsgdnrx .gt_indent_3 {
+#hokuqpxkdb .gt_indent_3 {
   text-indent: 15px;
 }
 
-#temwsgdnrx .gt_indent_4 {
+#hokuqpxkdb .gt_indent_4 {
   text-indent: 20px;
 }
 
-#temwsgdnrx .gt_indent_5 {
+#hokuqpxkdb .gt_indent_5 {
   text-indent: 25px;
 }
 
-#temwsgdnrx .katex-display {
+#hokuqpxkdb .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#temwsgdnrx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hokuqpxkdb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -20331,23 +20331,23 @@ All variations
 <p>The declared estimators reproduce Table 9, estimates and standard errors, at the printed precision. The paper’s estimates are small and imprecise except for the first stage: the first stage is 0.35 (SE 0.031), the ITT on signing is 0.020 (SE 0.006), and the IV estimate is 0.056 (SE 0.018).</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="cfolwlugvh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#cfolwlugvh table {
+<div id="brewqdmtjb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#brewqdmtjb table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#cfolwlugvh thead, #cfolwlugvh tbody, #cfolwlugvh tfoot, #cfolwlugvh tr, #cfolwlugvh td, #cfolwlugvh th {
+#brewqdmtjb thead, #brewqdmtjb tbody, #brewqdmtjb tfoot, #brewqdmtjb tr, #brewqdmtjb td, #brewqdmtjb th {
   border-style: none;
 }
 
-#cfolwlugvh p {
+#brewqdmtjb p {
   margin: 0;
   padding: 0;
 }
 
-#cfolwlugvh .gt_table {
+#brewqdmtjb .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -20373,12 +20373,12 @@ All variations
   border-left-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_caption {
+#brewqdmtjb .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#cfolwlugvh .gt_title {
+#brewqdmtjb .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -20390,7 +20390,7 @@ All variations
   border-bottom-width: 0;
 }
 
-#cfolwlugvh .gt_subtitle {
+#brewqdmtjb .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -20402,7 +20402,7 @@ All variations
   border-top-width: 0;
 }
 
-#cfolwlugvh .gt_heading {
+#brewqdmtjb .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -20414,13 +20414,13 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_bottom_border {
+#brewqdmtjb .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_col_headings {
+#brewqdmtjb .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -20435,7 +20435,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_col_heading {
+#brewqdmtjb .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -20455,7 +20455,7 @@ All variations
   overflow-x: hidden;
 }
 
-#cfolwlugvh .gt_column_spanner_outer {
+#brewqdmtjb .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -20467,15 +20467,15 @@ All variations
   padding-right: 4px;
 }
 
-#cfolwlugvh .gt_column_spanner_outer:first-child {
+#brewqdmtjb .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#cfolwlugvh .gt_column_spanner_outer:last-child {
+#brewqdmtjb .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#cfolwlugvh .gt_column_spanner {
+#brewqdmtjb .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -20487,11 +20487,11 @@ All variations
   width: 100%;
 }
 
-#cfolwlugvh .gt_spanner_row {
+#brewqdmtjb .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#cfolwlugvh .gt_group_heading {
+#brewqdmtjb .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -20517,7 +20517,7 @@ All variations
   text-align: left;
 }
 
-#cfolwlugvh .gt_empty_group_heading {
+#brewqdmtjb .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -20532,15 +20532,15 @@ All variations
   vertical-align: middle;
 }
 
-#cfolwlugvh .gt_from_md > :first-child {
+#brewqdmtjb .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#cfolwlugvh .gt_from_md > :last-child {
+#brewqdmtjb .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#cfolwlugvh .gt_row {
+#brewqdmtjb .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -20559,7 +20559,7 @@ All variations
   overflow-x: hidden;
 }
 
-#cfolwlugvh .gt_stub {
+#brewqdmtjb .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -20572,7 +20572,7 @@ All variations
   padding-right: 5px;
 }
 
-#cfolwlugvh .gt_stub_row_group {
+#brewqdmtjb .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -20586,15 +20586,15 @@ All variations
   vertical-align: top;
 }
 
-#cfolwlugvh .gt_row_group_first td {
+#brewqdmtjb .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#cfolwlugvh .gt_row_group_first th {
+#brewqdmtjb .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#cfolwlugvh .gt_summary_row {
+#brewqdmtjb .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -20604,16 +20604,16 @@ All variations
   padding-right: 5px;
 }
 
-#cfolwlugvh .gt_first_summary_row {
+#brewqdmtjb .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_first_summary_row.thick {
+#brewqdmtjb .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#cfolwlugvh .gt_last_summary_row {
+#brewqdmtjb .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -20623,7 +20623,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_grand_summary_row {
+#brewqdmtjb .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -20633,7 +20633,7 @@ All variations
   padding-right: 5px;
 }
 
-#cfolwlugvh .gt_first_grand_summary_row {
+#brewqdmtjb .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -20643,7 +20643,7 @@ All variations
   border-top-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_last_grand_summary_row_top {
+#brewqdmtjb .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -20653,11 +20653,11 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_striped {
+#brewqdmtjb .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#cfolwlugvh .gt_table_body {
+#brewqdmtjb .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -20666,7 +20666,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_footnotes {
+#brewqdmtjb .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -20680,7 +20680,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_footnote {
+#brewqdmtjb .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -20689,7 +20689,7 @@ All variations
   padding-right: 5px;
 }
 
-#cfolwlugvh .gt_sourcenotes {
+#brewqdmtjb .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -20703,7 +20703,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#cfolwlugvh .gt_sourcenote {
+#brewqdmtjb .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -20711,72 +20711,72 @@ All variations
   padding-right: 5px;
 }
 
-#cfolwlugvh .gt_left {
+#brewqdmtjb .gt_left {
   text-align: left;
 }
 
-#cfolwlugvh .gt_center {
+#brewqdmtjb .gt_center {
   text-align: center;
 }
 
-#cfolwlugvh .gt_right {
+#brewqdmtjb .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#cfolwlugvh .gt_font_normal {
+#brewqdmtjb .gt_font_normal {
   font-weight: normal;
 }
 
-#cfolwlugvh .gt_font_bold {
+#brewqdmtjb .gt_font_bold {
   font-weight: bold;
 }
 
-#cfolwlugvh .gt_font_italic {
+#brewqdmtjb .gt_font_italic {
   font-style: italic;
 }
 
-#cfolwlugvh .gt_super {
+#brewqdmtjb .gt_super {
   font-size: 65%;
 }
 
-#cfolwlugvh .gt_footnote_marks {
+#brewqdmtjb .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#cfolwlugvh .gt_asterisk {
+#brewqdmtjb .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#cfolwlugvh .gt_indent_1 {
+#brewqdmtjb .gt_indent_1 {
   text-indent: 5px;
 }
 
-#cfolwlugvh .gt_indent_2 {
+#brewqdmtjb .gt_indent_2 {
   text-indent: 10px;
 }
 
-#cfolwlugvh .gt_indent_3 {
+#brewqdmtjb .gt_indent_3 {
   text-indent: 15px;
 }
 
-#cfolwlugvh .gt_indent_4 {
+#brewqdmtjb .gt_indent_4 {
   text-indent: 20px;
 }
 
-#cfolwlugvh .gt_indent_5 {
+#brewqdmtjb .gt_indent_5 {
   text-indent: 25px;
 }
 
-#cfolwlugvh .katex-display {
+#brewqdmtjb .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#cfolwlugvh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#brewqdmtjb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -20915,23 +20915,23 @@ The models, and the estimators under the ex post models
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="zaxqzojwjr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zaxqzojwjr table {
+<div id="ulouzwidso" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ulouzwidso table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zaxqzojwjr thead, #zaxqzojwjr tbody, #zaxqzojwjr tfoot, #zaxqzojwjr tr, #zaxqzojwjr td, #zaxqzojwjr th {
+#ulouzwidso thead, #ulouzwidso tbody, #ulouzwidso tfoot, #ulouzwidso tr, #ulouzwidso td, #ulouzwidso th {
   border-style: none;
 }
 
-#zaxqzojwjr p {
+#ulouzwidso p {
   margin: 0;
   padding: 0;
 }
 
-#zaxqzojwjr .gt_table {
+#ulouzwidso .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -20957,12 +20957,12 @@ The models, and the estimators under the ex post models
   border-left-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_caption {
+#ulouzwidso .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zaxqzojwjr .gt_title {
+#ulouzwidso .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -20974,7 +20974,7 @@ The models, and the estimators under the ex post models
   border-bottom-width: 0;
 }
 
-#zaxqzojwjr .gt_subtitle {
+#ulouzwidso .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -20986,7 +20986,7 @@ The models, and the estimators under the ex post models
   border-top-width: 0;
 }
 
-#zaxqzojwjr .gt_heading {
+#ulouzwidso .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -20998,13 +20998,13 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_bottom_border {
+#ulouzwidso .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_col_headings {
+#ulouzwidso .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -21019,7 +21019,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_col_heading {
+#ulouzwidso .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -21039,7 +21039,7 @@ The models, and the estimators under the ex post models
   overflow-x: hidden;
 }
 
-#zaxqzojwjr .gt_column_spanner_outer {
+#ulouzwidso .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -21051,15 +21051,15 @@ The models, and the estimators under the ex post models
   padding-right: 4px;
 }
 
-#zaxqzojwjr .gt_column_spanner_outer:first-child {
+#ulouzwidso .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zaxqzojwjr .gt_column_spanner_outer:last-child {
+#ulouzwidso .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zaxqzojwjr .gt_column_spanner {
+#ulouzwidso .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -21071,11 +21071,11 @@ The models, and the estimators under the ex post models
   width: 100%;
 }
 
-#zaxqzojwjr .gt_spanner_row {
+#ulouzwidso .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zaxqzojwjr .gt_group_heading {
+#ulouzwidso .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -21101,7 +21101,7 @@ The models, and the estimators under the ex post models
   text-align: left;
 }
 
-#zaxqzojwjr .gt_empty_group_heading {
+#ulouzwidso .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -21116,15 +21116,15 @@ The models, and the estimators under the ex post models
   vertical-align: middle;
 }
 
-#zaxqzojwjr .gt_from_md > :first-child {
+#ulouzwidso .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zaxqzojwjr .gt_from_md > :last-child {
+#ulouzwidso .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zaxqzojwjr .gt_row {
+#ulouzwidso .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -21143,7 +21143,7 @@ The models, and the estimators under the ex post models
   overflow-x: hidden;
 }
 
-#zaxqzojwjr .gt_stub {
+#ulouzwidso .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -21156,7 +21156,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zaxqzojwjr .gt_stub_row_group {
+#ulouzwidso .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -21170,15 +21170,15 @@ The models, and the estimators under the ex post models
   vertical-align: top;
 }
 
-#zaxqzojwjr .gt_row_group_first td {
+#ulouzwidso .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zaxqzojwjr .gt_row_group_first th {
+#ulouzwidso .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zaxqzojwjr .gt_summary_row {
+#ulouzwidso .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -21188,16 +21188,16 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zaxqzojwjr .gt_first_summary_row {
+#ulouzwidso .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_first_summary_row.thick {
+#ulouzwidso .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zaxqzojwjr .gt_last_summary_row {
+#ulouzwidso .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -21207,7 +21207,7 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_grand_summary_row {
+#ulouzwidso .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -21217,7 +21217,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zaxqzojwjr .gt_first_grand_summary_row {
+#ulouzwidso .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -21227,7 +21227,7 @@ The models, and the estimators under the ex post models
   border-top-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_last_grand_summary_row_top {
+#ulouzwidso .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -21237,11 +21237,11 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_striped {
+#ulouzwidso .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zaxqzojwjr .gt_table_body {
+#ulouzwidso .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -21250,7 +21250,7 @@ The models, and the estimators under the ex post models
   border-bottom-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_footnotes {
+#ulouzwidso .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -21264,7 +21264,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_footnote {
+#ulouzwidso .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -21273,7 +21273,7 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zaxqzojwjr .gt_sourcenotes {
+#ulouzwidso .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -21287,7 +21287,7 @@ The models, and the estimators under the ex post models
   border-right-color: #D3D3D3;
 }
 
-#zaxqzojwjr .gt_sourcenote {
+#ulouzwidso .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -21295,72 +21295,72 @@ The models, and the estimators under the ex post models
   padding-right: 5px;
 }
 
-#zaxqzojwjr .gt_left {
+#ulouzwidso .gt_left {
   text-align: left;
 }
 
-#zaxqzojwjr .gt_center {
+#ulouzwidso .gt_center {
   text-align: center;
 }
 
-#zaxqzojwjr .gt_right {
+#ulouzwidso .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zaxqzojwjr .gt_font_normal {
+#ulouzwidso .gt_font_normal {
   font-weight: normal;
 }
 
-#zaxqzojwjr .gt_font_bold {
+#ulouzwidso .gt_font_bold {
   font-weight: bold;
 }
 
-#zaxqzojwjr .gt_font_italic {
+#ulouzwidso .gt_font_italic {
   font-style: italic;
 }
 
-#zaxqzojwjr .gt_super {
+#ulouzwidso .gt_super {
   font-size: 65%;
 }
 
-#zaxqzojwjr .gt_footnote_marks {
+#ulouzwidso .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zaxqzojwjr .gt_asterisk {
+#ulouzwidso .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zaxqzojwjr .gt_indent_1 {
+#ulouzwidso .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zaxqzojwjr .gt_indent_2 {
+#ulouzwidso .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zaxqzojwjr .gt_indent_3 {
+#ulouzwidso .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zaxqzojwjr .gt_indent_4 {
+#ulouzwidso .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zaxqzojwjr .gt_indent_5 {
+#ulouzwidso .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zaxqzojwjr .katex-display {
+#ulouzwidso .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zaxqzojwjr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ulouzwidso div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -21987,23 +21987,23 @@ All ex ante models
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="tpagdhqqel" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tpagdhqqel table {
+<div id="mefjmmxbxy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mefjmmxbxy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tpagdhqqel thead, #tpagdhqqel tbody, #tpagdhqqel tfoot, #tpagdhqqel tr, #tpagdhqqel td, #tpagdhqqel th {
+#mefjmmxbxy thead, #mefjmmxbxy tbody, #mefjmmxbxy tfoot, #mefjmmxbxy tr, #mefjmmxbxy td, #mefjmmxbxy th {
   border-style: none;
 }
 
-#tpagdhqqel p {
+#mefjmmxbxy p {
   margin: 0;
   padding: 0;
 }
 
-#tpagdhqqel .gt_table {
+#mefjmmxbxy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -22029,12 +22029,12 @@ All ex ante models
   border-left-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_caption {
+#mefjmmxbxy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tpagdhqqel .gt_title {
+#mefjmmxbxy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -22046,7 +22046,7 @@ All ex ante models
   border-bottom-width: 0;
 }
 
-#tpagdhqqel .gt_subtitle {
+#mefjmmxbxy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -22058,7 +22058,7 @@ All ex ante models
   border-top-width: 0;
 }
 
-#tpagdhqqel .gt_heading {
+#mefjmmxbxy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -22070,13 +22070,13 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_bottom_border {
+#mefjmmxbxy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_col_headings {
+#mefjmmxbxy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -22091,7 +22091,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_col_heading {
+#mefjmmxbxy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -22111,7 +22111,7 @@ All ex ante models
   overflow-x: hidden;
 }
 
-#tpagdhqqel .gt_column_spanner_outer {
+#mefjmmxbxy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -22123,15 +22123,15 @@ All ex ante models
   padding-right: 4px;
 }
 
-#tpagdhqqel .gt_column_spanner_outer:first-child {
+#mefjmmxbxy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tpagdhqqel .gt_column_spanner_outer:last-child {
+#mefjmmxbxy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tpagdhqqel .gt_column_spanner {
+#mefjmmxbxy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -22143,11 +22143,11 @@ All ex ante models
   width: 100%;
 }
 
-#tpagdhqqel .gt_spanner_row {
+#mefjmmxbxy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tpagdhqqel .gt_group_heading {
+#mefjmmxbxy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -22173,7 +22173,7 @@ All ex ante models
   text-align: left;
 }
 
-#tpagdhqqel .gt_empty_group_heading {
+#mefjmmxbxy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -22188,15 +22188,15 @@ All ex ante models
   vertical-align: middle;
 }
 
-#tpagdhqqel .gt_from_md > :first-child {
+#mefjmmxbxy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tpagdhqqel .gt_from_md > :last-child {
+#mefjmmxbxy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tpagdhqqel .gt_row {
+#mefjmmxbxy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -22215,7 +22215,7 @@ All ex ante models
   overflow-x: hidden;
 }
 
-#tpagdhqqel .gt_stub {
+#mefjmmxbxy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -22228,7 +22228,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#tpagdhqqel .gt_stub_row_group {
+#mefjmmxbxy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -22242,15 +22242,15 @@ All ex ante models
   vertical-align: top;
 }
 
-#tpagdhqqel .gt_row_group_first td {
+#mefjmmxbxy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tpagdhqqel .gt_row_group_first th {
+#mefjmmxbxy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tpagdhqqel .gt_summary_row {
+#mefjmmxbxy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -22260,16 +22260,16 @@ All ex ante models
   padding-right: 5px;
 }
 
-#tpagdhqqel .gt_first_summary_row {
+#mefjmmxbxy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_first_summary_row.thick {
+#mefjmmxbxy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tpagdhqqel .gt_last_summary_row {
+#mefjmmxbxy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -22279,7 +22279,7 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_grand_summary_row {
+#mefjmmxbxy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -22289,7 +22289,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#tpagdhqqel .gt_first_grand_summary_row {
+#mefjmmxbxy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -22299,7 +22299,7 @@ All ex ante models
   border-top-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_last_grand_summary_row_top {
+#mefjmmxbxy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -22309,11 +22309,11 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_striped {
+#mefjmmxbxy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tpagdhqqel .gt_table_body {
+#mefjmmxbxy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -22322,7 +22322,7 @@ All ex ante models
   border-bottom-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_footnotes {
+#mefjmmxbxy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -22336,7 +22336,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_footnote {
+#mefjmmxbxy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -22345,7 +22345,7 @@ All ex ante models
   padding-right: 5px;
 }
 
-#tpagdhqqel .gt_sourcenotes {
+#mefjmmxbxy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -22359,7 +22359,7 @@ All ex ante models
   border-right-color: #D3D3D3;
 }
 
-#tpagdhqqel .gt_sourcenote {
+#mefjmmxbxy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -22367,72 +22367,72 @@ All ex ante models
   padding-right: 5px;
 }
 
-#tpagdhqqel .gt_left {
+#mefjmmxbxy .gt_left {
   text-align: left;
 }
 
-#tpagdhqqel .gt_center {
+#mefjmmxbxy .gt_center {
   text-align: center;
 }
 
-#tpagdhqqel .gt_right {
+#mefjmmxbxy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tpagdhqqel .gt_font_normal {
+#mefjmmxbxy .gt_font_normal {
   font-weight: normal;
 }
 
-#tpagdhqqel .gt_font_bold {
+#mefjmmxbxy .gt_font_bold {
   font-weight: bold;
 }
 
-#tpagdhqqel .gt_font_italic {
+#mefjmmxbxy .gt_font_italic {
   font-style: italic;
 }
 
-#tpagdhqqel .gt_super {
+#mefjmmxbxy .gt_super {
   font-size: 65%;
 }
 
-#tpagdhqqel .gt_footnote_marks {
+#mefjmmxbxy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tpagdhqqel .gt_asterisk {
+#mefjmmxbxy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tpagdhqqel .gt_indent_1 {
+#mefjmmxbxy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tpagdhqqel .gt_indent_2 {
+#mefjmmxbxy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tpagdhqqel .gt_indent_3 {
+#mefjmmxbxy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tpagdhqqel .gt_indent_4 {
+#mefjmmxbxy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tpagdhqqel .gt_indent_5 {
+#mefjmmxbxy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tpagdhqqel .katex-display {
+#mefjmmxbxy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tpagdhqqel div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#mefjmmxbxy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -22861,23 +22861,23 @@ Model set
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="qsgimxgxgf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qsgimxgxgf table {
+<div id="szyokrkpvp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#szyokrkpvp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qsgimxgxgf thead, #qsgimxgxgf tbody, #qsgimxgxgf tfoot, #qsgimxgxgf tr, #qsgimxgxgf td, #qsgimxgxgf th {
+#szyokrkpvp thead, #szyokrkpvp tbody, #szyokrkpvp tfoot, #szyokrkpvp tr, #szyokrkpvp td, #szyokrkpvp th {
   border-style: none;
 }
 
-#qsgimxgxgf p {
+#szyokrkpvp p {
   margin: 0;
   padding: 0;
 }
 
-#qsgimxgxgf .gt_table {
+#szyokrkpvp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -22903,12 +22903,12 @@ Model set
   border-left-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_caption {
+#szyokrkpvp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qsgimxgxgf .gt_title {
+#szyokrkpvp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -22920,7 +22920,7 @@ Model set
   border-bottom-width: 0;
 }
 
-#qsgimxgxgf .gt_subtitle {
+#szyokrkpvp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -22932,7 +22932,7 @@ Model set
   border-top-width: 0;
 }
 
-#qsgimxgxgf .gt_heading {
+#szyokrkpvp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -22944,13 +22944,13 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_bottom_border {
+#szyokrkpvp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_col_headings {
+#szyokrkpvp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -22965,7 +22965,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_col_heading {
+#szyokrkpvp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -22985,7 +22985,7 @@ Model set
   overflow-x: hidden;
 }
 
-#qsgimxgxgf .gt_column_spanner_outer {
+#szyokrkpvp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -22997,15 +22997,15 @@ Model set
   padding-right: 4px;
 }
 
-#qsgimxgxgf .gt_column_spanner_outer:first-child {
+#szyokrkpvp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qsgimxgxgf .gt_column_spanner_outer:last-child {
+#szyokrkpvp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qsgimxgxgf .gt_column_spanner {
+#szyokrkpvp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -23017,11 +23017,11 @@ Model set
   width: 100%;
 }
 
-#qsgimxgxgf .gt_spanner_row {
+#szyokrkpvp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qsgimxgxgf .gt_group_heading {
+#szyokrkpvp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23047,7 +23047,7 @@ Model set
   text-align: left;
 }
 
-#qsgimxgxgf .gt_empty_group_heading {
+#szyokrkpvp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -23062,15 +23062,15 @@ Model set
   vertical-align: middle;
 }
 
-#qsgimxgxgf .gt_from_md > :first-child {
+#szyokrkpvp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qsgimxgxgf .gt_from_md > :last-child {
+#szyokrkpvp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qsgimxgxgf .gt_row {
+#szyokrkpvp .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23089,7 +23089,7 @@ Model set
   overflow-x: hidden;
 }
 
-#qsgimxgxgf .gt_stub {
+#szyokrkpvp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -23102,7 +23102,7 @@ Model set
   padding-right: 5px;
 }
 
-#qsgimxgxgf .gt_stub_row_group {
+#szyokrkpvp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -23116,15 +23116,15 @@ Model set
   vertical-align: top;
 }
 
-#qsgimxgxgf .gt_row_group_first td {
+#szyokrkpvp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qsgimxgxgf .gt_row_group_first th {
+#szyokrkpvp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qsgimxgxgf .gt_summary_row {
+#szyokrkpvp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -23134,16 +23134,16 @@ Model set
   padding-right: 5px;
 }
 
-#qsgimxgxgf .gt_first_summary_row {
+#szyokrkpvp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_first_summary_row.thick {
+#szyokrkpvp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qsgimxgxgf .gt_last_summary_row {
+#szyokrkpvp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23153,7 +23153,7 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_grand_summary_row {
+#szyokrkpvp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -23163,7 +23163,7 @@ Model set
   padding-right: 5px;
 }
 
-#qsgimxgxgf .gt_first_grand_summary_row {
+#szyokrkpvp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23173,7 +23173,7 @@ Model set
   border-top-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_last_grand_summary_row_top {
+#szyokrkpvp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23183,11 +23183,11 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_striped {
+#szyokrkpvp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qsgimxgxgf .gt_table_body {
+#szyokrkpvp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -23196,7 +23196,7 @@ Model set
   border-bottom-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_footnotes {
+#szyokrkpvp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -23210,7 +23210,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_footnote {
+#szyokrkpvp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -23219,7 +23219,7 @@ Model set
   padding-right: 5px;
 }
 
-#qsgimxgxgf .gt_sourcenotes {
+#szyokrkpvp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -23233,7 +23233,7 @@ Model set
   border-right-color: #D3D3D3;
 }
 
-#qsgimxgxgf .gt_sourcenote {
+#szyokrkpvp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -23241,72 +23241,72 @@ Model set
   padding-right: 5px;
 }
 
-#qsgimxgxgf .gt_left {
+#szyokrkpvp .gt_left {
   text-align: left;
 }
 
-#qsgimxgxgf .gt_center {
+#szyokrkpvp .gt_center {
   text-align: center;
 }
 
-#qsgimxgxgf .gt_right {
+#szyokrkpvp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qsgimxgxgf .gt_font_normal {
+#szyokrkpvp .gt_font_normal {
   font-weight: normal;
 }
 
-#qsgimxgxgf .gt_font_bold {
+#szyokrkpvp .gt_font_bold {
   font-weight: bold;
 }
 
-#qsgimxgxgf .gt_font_italic {
+#szyokrkpvp .gt_font_italic {
   font-style: italic;
 }
 
-#qsgimxgxgf .gt_super {
+#szyokrkpvp .gt_super {
   font-size: 65%;
 }
 
-#qsgimxgxgf .gt_footnote_marks {
+#szyokrkpvp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qsgimxgxgf .gt_asterisk {
+#szyokrkpvp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qsgimxgxgf .gt_indent_1 {
+#szyokrkpvp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qsgimxgxgf .gt_indent_2 {
+#szyokrkpvp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qsgimxgxgf .gt_indent_3 {
+#szyokrkpvp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qsgimxgxgf .gt_indent_4 {
+#szyokrkpvp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qsgimxgxgf .gt_indent_5 {
+#szyokrkpvp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qsgimxgxgf .katex-display {
+#szyokrkpvp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qsgimxgxgf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#szyokrkpvp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -23380,30 +23380,30 @@ Model set
 </div>
 </div>
 </div>
-<p>An ITT of one point on signing first reaches power 0.8 at 4,000 users with the difference in means (0.80), about twice the study’s 1,975. Adjustment does not move the ITT (the SD of the estimates under Lin is within 4 percent of the difference in means at every size) but it moves the CACE a great deal: the SD of the unadjusted IV estimate is 0.198 at 1,975 users against 0.014 for the adjusted one, and at 8,000 users 0.0129 against 0.0074, because the exposure probability and arm predict who is shown a tweet and so stabilize the weak first stage. The adjusted IV estimator first reaches power 0.8 at 4,000 users (0.81), the unadjusted one at 8,000 (0.96). Trimming does the same work as adjustment. At the as-run size and a one point ITT, leaving out the users with exposure probabilities above 0.99 takes the SD of the unadjusted IV estimate from 0.223 to 0.013, the same as the adjusted one’s on the trimmed sample (0.013), because a few draws with a first stage near zero no longer occur. It leaves the power of the ITT on signing about where it was (0.49 to 0.48). A stricter cut at 0.95 drops 185 users and lowers that power to 0.43. Trimming was simulated at the as-run size only. Tweeting is oversized at these event rates (rejection 0.07 to 0.08 under no effect at 32,000 users), so its power figures are optimistic.</p>
+<p>An ITT of one point on signing with the difference in means is at the threshold of power 0.8 at 4,000 users, about twice the study’s 1,975 (0.805, 4,000 simulations, <code>output/crossing_recheck.csv</code>), and 8,000 users clears it (0.98). Adjustment does not move the ITT (the SD of the estimates under Lin is within 4 percent of the difference in means at every size) but it moves the CACE a great deal: the SD of the unadjusted IV estimate is 0.198 at 1,975 users against 0.014 for the adjusted one, and at 8,000 users 0.0129 against 0.0074, because the exposure probability and arm predict who is shown a tweet and so stabilize the weak first stage. The adjusted IV estimator reaches power 0.8 at 4,000 users, at the threshold (0.797, 4,000 simulations), and 8,000 clears it (0.97), and the unadjusted one first reaches it at 8,000 (0.96, against 0.77 at 4,000). Trimming does the same work as adjustment. At the as-run size and a one point ITT, leaving out the users with exposure probabilities above 0.99 takes the SD of the unadjusted IV estimate from 0.223 to 0.013, the same as the adjusted one’s on the trimmed sample (0.013), because a few draws with a first stage near zero no longer occur. It leaves the power of the ITT on signing about where it was (0.49 to 0.48). A stricter cut at 0.95 drops 185 users and lowers that power to 0.43. Trimming was simulated at the as-run size only. Tweeting is oversized at these event rates (rejection 0.07 to 0.08 under no effect at 32,000 users), so its power figures are optimistic.</p>
 <details>
 <summary>
 All variations
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="qszhkdmxoj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qszhkdmxoj table {
+<div id="qlpsxjekkz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qlpsxjekkz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qszhkdmxoj thead, #qszhkdmxoj tbody, #qszhkdmxoj tfoot, #qszhkdmxoj tr, #qszhkdmxoj td, #qszhkdmxoj th {
+#qlpsxjekkz thead, #qlpsxjekkz tbody, #qlpsxjekkz tfoot, #qlpsxjekkz tr, #qlpsxjekkz td, #qlpsxjekkz th {
   border-style: none;
 }
 
-#qszhkdmxoj p {
+#qlpsxjekkz p {
   margin: 0;
   padding: 0;
 }
 
-#qszhkdmxoj .gt_table {
+#qlpsxjekkz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -23429,12 +23429,12 @@ All variations
   border-left-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_caption {
+#qlpsxjekkz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qszhkdmxoj .gt_title {
+#qlpsxjekkz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -23446,7 +23446,7 @@ All variations
   border-bottom-width: 0;
 }
 
-#qszhkdmxoj .gt_subtitle {
+#qlpsxjekkz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -23458,7 +23458,7 @@ All variations
   border-top-width: 0;
 }
 
-#qszhkdmxoj .gt_heading {
+#qlpsxjekkz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -23470,13 +23470,13 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_bottom_border {
+#qlpsxjekkz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_col_headings {
+#qlpsxjekkz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -23491,7 +23491,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_col_heading {
+#qlpsxjekkz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -23511,7 +23511,7 @@ All variations
   overflow-x: hidden;
 }
 
-#qszhkdmxoj .gt_column_spanner_outer {
+#qlpsxjekkz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -23523,15 +23523,15 @@ All variations
   padding-right: 4px;
 }
 
-#qszhkdmxoj .gt_column_spanner_outer:first-child {
+#qlpsxjekkz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qszhkdmxoj .gt_column_spanner_outer:last-child {
+#qlpsxjekkz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qszhkdmxoj .gt_column_spanner {
+#qlpsxjekkz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -23543,11 +23543,11 @@ All variations
   width: 100%;
 }
 
-#qszhkdmxoj .gt_spanner_row {
+#qlpsxjekkz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qszhkdmxoj .gt_group_heading {
+#qlpsxjekkz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23573,7 +23573,7 @@ All variations
   text-align: left;
 }
 
-#qszhkdmxoj .gt_empty_group_heading {
+#qlpsxjekkz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -23588,15 +23588,15 @@ All variations
   vertical-align: middle;
 }
 
-#qszhkdmxoj .gt_from_md > :first-child {
+#qlpsxjekkz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qszhkdmxoj .gt_from_md > :last-child {
+#qlpsxjekkz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qszhkdmxoj .gt_row {
+#qlpsxjekkz .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23615,7 +23615,7 @@ All variations
   overflow-x: hidden;
 }
 
-#qszhkdmxoj .gt_stub {
+#qlpsxjekkz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -23628,7 +23628,7 @@ All variations
   padding-right: 5px;
 }
 
-#qszhkdmxoj .gt_stub_row_group {
+#qlpsxjekkz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -23642,15 +23642,15 @@ All variations
   vertical-align: top;
 }
 
-#qszhkdmxoj .gt_row_group_first td {
+#qlpsxjekkz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qszhkdmxoj .gt_row_group_first th {
+#qlpsxjekkz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qszhkdmxoj .gt_summary_row {
+#qlpsxjekkz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -23660,16 +23660,16 @@ All variations
   padding-right: 5px;
 }
 
-#qszhkdmxoj .gt_first_summary_row {
+#qlpsxjekkz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_first_summary_row.thick {
+#qlpsxjekkz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qszhkdmxoj .gt_last_summary_row {
+#qlpsxjekkz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23679,7 +23679,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_grand_summary_row {
+#qlpsxjekkz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -23689,7 +23689,7 @@ All variations
   padding-right: 5px;
 }
 
-#qszhkdmxoj .gt_first_grand_summary_row {
+#qlpsxjekkz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23699,7 +23699,7 @@ All variations
   border-top-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_last_grand_summary_row_top {
+#qlpsxjekkz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -23709,11 +23709,11 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_striped {
+#qlpsxjekkz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qszhkdmxoj .gt_table_body {
+#qlpsxjekkz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -23722,7 +23722,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_footnotes {
+#qlpsxjekkz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -23736,7 +23736,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_footnote {
+#qlpsxjekkz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -23745,7 +23745,7 @@ All variations
   padding-right: 5px;
 }
 
-#qszhkdmxoj .gt_sourcenotes {
+#qlpsxjekkz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -23759,7 +23759,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#qszhkdmxoj .gt_sourcenote {
+#qlpsxjekkz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -23767,72 +23767,72 @@ All variations
   padding-right: 5px;
 }
 
-#qszhkdmxoj .gt_left {
+#qlpsxjekkz .gt_left {
   text-align: left;
 }
 
-#qszhkdmxoj .gt_center {
+#qlpsxjekkz .gt_center {
   text-align: center;
 }
 
-#qszhkdmxoj .gt_right {
+#qlpsxjekkz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qszhkdmxoj .gt_font_normal {
+#qlpsxjekkz .gt_font_normal {
   font-weight: normal;
 }
 
-#qszhkdmxoj .gt_font_bold {
+#qlpsxjekkz .gt_font_bold {
   font-weight: bold;
 }
 
-#qszhkdmxoj .gt_font_italic {
+#qlpsxjekkz .gt_font_italic {
   font-style: italic;
 }
 
-#qszhkdmxoj .gt_super {
+#qlpsxjekkz .gt_super {
   font-size: 65%;
 }
 
-#qszhkdmxoj .gt_footnote_marks {
+#qlpsxjekkz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qszhkdmxoj .gt_asterisk {
+#qlpsxjekkz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qszhkdmxoj .gt_indent_1 {
+#qlpsxjekkz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qszhkdmxoj .gt_indent_2 {
+#qlpsxjekkz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qszhkdmxoj .gt_indent_3 {
+#qlpsxjekkz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qszhkdmxoj .gt_indent_4 {
+#qlpsxjekkz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qszhkdmxoj .gt_indent_5 {
+#qlpsxjekkz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qszhkdmxoj .katex-display {
+#qlpsxjekkz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qszhkdmxoj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qlpsxjekkz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -24174,7 +24174,7 @@ All variations
 <td class="gt_row gt_right" headers="Bias">0.0000249</td>
 <td class="gt_row gt_right" headers="SD of estimates">0.0101</td>
 <td class="gt_row gt_right" headers="RMSE">0.00898</td>
-<td class="gt_row gt_right" headers="Power">0.81</td>
+<td class="gt_row gt_right" headers="Power">0.80</td>
 <td class="gt_row gt_right" headers="Coverage">0.98</td>
 </tr>
 <tr class="even">
@@ -24654,7 +24654,7 @@ All variations
 <td class="gt_row gt_right" headers="Bias">0.000139</td>
 <td class="gt_row gt_right" headers="SD of estimates">0.00756</td>
 <td class="gt_row gt_right" headers="RMSE">0.00635</td>
-<td class="gt_row gt_right" headers="Power">0.95</td>
+<td class="gt_row gt_right" headers="Power">0.94</td>
 <td class="gt_row gt_right" headers="Coverage">0.99</td>
 </tr>
 <tr class="even">
@@ -25134,7 +25134,7 @@ All variations
 <td class="gt_row gt_right" headers="Bias">0.0000868</td>
 <td class="gt_row gt_right" headers="SD of estimates">0.00343</td>
 <td class="gt_row gt_right" headers="RMSE">0.00304</td>
-<td class="gt_row gt_right" headers="Power">0.83</td>
+<td class="gt_row gt_right" headers="Power">0.81</td>
 <td class="gt_row gt_right" headers="Coverage">0.98</td>
 </tr>
 <tr class="even">
@@ -25554,7 +25554,7 @@ All variations
 <td class="gt_row gt_right" headers="Bias">0.0000697</td>
 <td class="gt_row gt_right" headers="SD of estimates">0.00254</td>
 <td class="gt_row gt_right" headers="RMSE">0.00210</td>
-<td class="gt_row gt_right" headers="Power">0.96</td>
+<td class="gt_row gt_right" headers="Power">0.95</td>
 <td class="gt_row gt_right" headers="Coverage">0.99</td>
 </tr>
 <tr class="odd">
@@ -25614,7 +25614,7 @@ All variations
 <td class="gt_row gt_right" headers="Bias">0.0000384</td>
 <td class="gt_row gt_right" headers="SD of estimates">0.00266</td>
 <td class="gt_row gt_right" headers="RMSE">0.00225</td>
-<td class="gt_row gt_right" headers="Power">0.96</td>
+<td class="gt_row gt_right" headers="Power">0.94</td>
 <td class="gt_row gt_right" headers="Coverage">0.99</td>
 </tr>
 <tr class="even">
@@ -25783,7 +25783,7 @@ All variations
 </section>
 <section id="lessons-for-the-next-experiment-3" class="level4">
 <h4 class="anchored" data-anchor-id="lessons-for-the-next-experiment-3">Lessons for the next experiment</h4>
-<p>The size of the next network experiment depends on the estimand and on the estimator. With the 1,975 users as run, the intent-to-treat effect of exposure on signing has a minimum detectable effect of 1.3 percentage points, and the complier effect (adjusted IV) 4.1: the complier effect is the larger because the intent-to-treat effect is divided by a first stage near 0.35. The unadjusted IV estimate has a minimum detectable effect of 55 points at this size (the SD of its estimates is 0.198), which is no information. For an intent-to-treat effect of 1 point on signing, simulated power is 0.51 at 1,975 users, and it first passes 0.8 at 4,000 (0.80). The same exposure effect as a complier effect of 2.8 points first passes 0.8 at 4,000 users with the adjusted IV estimator (0.81) and at 8,000 with the unadjusted one. Tweeting looks easier (power 0.96 for a one point effect at 4,000 users, the first simulated size above 0.8) but its tests are oversized at this event rate, so that figure is optimistic. The recommendation: plan on 4,000 users for a one point exposure effect on signing, and decide before the experiment to leave out users whose exposure probability is above 0.99. Trimming makes the first stage’s standard error right and stabilizes the IV estimator, at the cost of an inquiry about the remaining users (1,893 of 1,975 here). Without trimming, estimate the complier effect with the covariate-adjusted IV estimator. The recommended size depends on the ex ante models, whose control outcomes follow the observed rate of signing among unexposed users.</p>
+<p>The size of the next network experiment depends on the estimand and on the estimator. With the 1,975 users as run, the intent-to-treat effect of exposure on signing has a minimum detectable effect of 1.3 percentage points, and the complier effect (adjusted IV) 4.1: the complier effect is the larger because the intent-to-treat effect is divided by a first stage near 0.35. The unadjusted IV estimate has a minimum detectable effect of 55 points at this size (the SD of its estimates is 0.198), which is no information. For an intent-to-treat effect of 1 point on signing, simulated power is 0.51 at 1,975 users, and it reaches 0.8 at 4,000 users, at the threshold (0.805, 4,000 simulations), and 8,000 clears it (0.98) (<code>output/crossing_recheck.csv</code>). The same exposure effect as a complier effect of 2.8 points reaches 0.8 at 4,000 users, at the threshold (0.797, 4,000 simulations), and 8,000 clears it (0.97) with the adjusted IV estimator, and first passes it at 8,000 with the unadjusted one. Tweeting looks easier (power 0.95 for a one point effect at 4,000 users, the first simulated size above 0.8) but its tests are oversized at this event rate, so that figure is optimistic. The recommendation: plan on 8,000 users for a one point exposure effect on signing (4,000 is only at the threshold), and decide before the experiment to leave out users whose exposure probability is above 0.99. Trimming makes the first stage’s standard error right and stabilizes the IV estimator, at the cost of an inquiry about the remaining users (1,893 of 1,975 here). Without trimming, estimate the complier effect with the covariate-adjusted IV estimator. The recommended size depends on the ex ante models, whose control outcomes follow the observed rate of signing among unexposed users.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">

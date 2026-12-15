@@ -1,0 +1,3 @@
+model,n,share,estimator,inquiry,mean_estimand,power_new,sims_new,se_new,power_old,sims_old,z_old_vs_new
+"Ex ante, effect = 0.05, slope = 0",3000,0.5,ATE DIM,ATE,0.050172,0.79975,4000,0.006327518026446073,0.78,500,1.0088651255362309
+"Ex ante, effect = 0.05, slope = 0",3000,0.5,ATE Lin,ATE,0.050172,0.8015,4000,0.006306697828499476,0.782,500,0.9993741088104857

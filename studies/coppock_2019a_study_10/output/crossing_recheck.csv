@@ -1,0 +1,5 @@
+model,n,inquiry,method,share,power_new,power_old,sims_old,sims_new,se_new,z_vs_old
+"Ex ante, both factors, differs, effect = 0.2",12000,gfk_expert,Additive,0.5,0.82175,0.814,500,4000,0.006051382848159584,0.4206572319637419
+"Ex ante, both factors, differs, effect = 0.3",12000,diff_original_expert,Additive,0.5,0.848,0.834,500,4000,0.005676618711874174,0.7962878755870628
+"Ex ante, both factors, differs, effect = 0.3",20000,diff_original_negative,Additive,0.5,0.795,0.806,500,4000,0.006383083110848549,-0.585080104294723
+"Ex ante, both factors, differs, effect = 0.3",20000,diff_original_both,Additive,0.5,0.80525,0.798,500,4000,0.006261438283254096,0.3812635007971123

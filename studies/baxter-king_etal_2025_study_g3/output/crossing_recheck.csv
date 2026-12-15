@@ -1,0 +1,4 @@
+model,n,inquiry,method,power_new,power_old,sims_old,sims_new,se_new,z_vs_old
+"Ex ante, effect = 0.03, slope = 0",20000,ate,DIM,0.82375,0.818,500,4000,0.006024656369868741,0.31460316820995193
+"Ex ante, effect = 0.015, slope = 0",70000,ate,DIM,0.779,0.812,500,4000,0.006560468733253745,-1.7680923356413163
+"Forest, rho = 0",70000,ate,Lin,0.8205,0.8,500,4000,0.006067943432498361,1.085248775895878

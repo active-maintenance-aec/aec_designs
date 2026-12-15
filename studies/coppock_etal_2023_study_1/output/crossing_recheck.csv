@@ -1,0 +1,9 @@
+model,n,scale,n_experiments,share,inquiry,method,sims,power_new,power_old,sims_old,se_new,z_old_vs_new
+"Ex ante, misinformation arm, effect = 2, slope = 0",13222,0.25,24,0.3333333333333333,control_pooled,"Fixed effects, HC2",4000,0.759,0.76,500,0.006762377540480862,-0.049354605244586514
+"Ex ante, misinformation arm, effect = 2, slope = 0",13222,0.25,24,0.3333333333333333,control_pooled,"Fixed effects, clustered",4000,0.76125,0.758,500,0.006740705406335453,0.16005597672281266
+"Ex ante, misinformation arm, effect = 2, slope = 0",13222,0.25,24,0.3333333333333333,control_pooled,"REML, covariates",4000,0.77275,0.78,500,0.00662584782310913,-0.3684897211161421
+"Ex ante, misinformation arm, effect = 2, slope = 0",13222,0.25,24,0.3333333333333333,control_pooled,"REML, no covariates",4000,0.7125,0.724,500,0.007156181768233671,-0.5415985572040852
+"Ex ante, misinformation arm, effect = 2, slope = 0",13222,0.25,24,0.3333333333333333,factcheck_pooled,"Fixed effects, HC2",4000,0.7615,0.736,500,0.006738281494565214,1.2240216311013974
+"Ex ante, misinformation arm, effect = 2, slope = 0",13222,0.25,24,0.3333333333333333,factcheck_pooled,"Fixed effects, clustered",4000,0.76275,0.74,500,0.006726113987660334,1.0970506187072526
+"Ex ante, misinformation arm, effect = 2, slope = 0",13222,0.25,24,0.3333333333333333,factcheck_pooled,"REML, covariates",4000,0.78025,0.804,500,0.006547135585506077,-1.2551686824011645
+"Ex ante, misinformation arm, effect = 2, slope = 0",13222,0.25,24,0.3333333333333333,factcheck_pooled,"REML, no covariates",4000,0.725,0.722,500,0.0070600106232214695,0.1412213166985695

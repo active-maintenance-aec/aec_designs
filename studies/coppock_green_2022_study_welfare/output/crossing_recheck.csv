@@ -1,0 +1,5 @@
+source,model,n,share,inquiry,method,sims,power_new,se_new,sims_old,power_old,z_old_vs_new
+variations,"Ex ante, effect = 0.1, slope = 0",2976,0.5,replication_welfare_good,DIM,4000,0.782,0.006528322908680299,500,0.776,0.303717862952235
+variations,"Ex ante, effect = 0.1, slope = 0",2976,0.5,replication_welfare_good,Lin,4000,0.828,0.005966908747416874,500,0.814,0.7610359251371993
+diagnosis,"Ex ante, effect = 0.1, slope = 0",NA,NA,replication_welfare_good,DIM,4000,0.79825,0.006345213501136112,500,0.794,0.22173049243992568
+diagnosis,"Ex ante, effect = 0.1, slope = 0",NA,NA,replication_welfare_good,Lin,4000,0.8415,0.005774464260864379,500,0.82,1.1861548817682466
