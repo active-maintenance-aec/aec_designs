@@ -56,7 +56,918 @@ check <-
   mutate(normal_power = pnorm(abs(mean_estimand) / sd_estimate - qnorm(0.975)))
 ```
 
-**Abstract.** Graham and Coppock (2021) asked Lucid respondents in May 2019 whether the Mueller comments had changed their 2016 vote for Trump, and assigned each of 1,081 rows by coin flip to the change question alone or to the change question after a question about the level of their support. The declaration formalizes that two-arm design with the paper's two inquiries, the share reporting any change and the mean reported change, overall and within each party, and the declared estimators reproduce every published estimate and standard error. The diagnosis finds both estimators unbiased under every model, with standard errors that cover. The redesign varies the number of rows, the share assigned to each format, and blocking on party: half to each format is already the best allocation, and blocking helps only the overall mean. The lesson for the next experiment is that the subgroup sets the size: under a model of response substitution that matches the paper's 10-point drop in the share reporting any change, power for the difference in means is `r power_at("any_all", 1081)` overall at the size as run (0.90 with Lin's adjustment), while within a party it is `r party_power` and first passes 0.8 among Democrats at `r first_pass("any_democrat")` and among independents only at `r first_pass("any_independent")` rows, the largest size simulated.
+```{r}
+s1 <- "graham_coppock_2021_study_1"
+s1_topics <- c(blocked = "blocked whistleblower", death = "death penalty", disputed = "disputed accusation", trump = "endorsed Trump", immigration = "immigration", charters = "charter schools", tax = "tax cuts", undisputed = "undisputed accusation")
+s1_kind <- c(ate = "Effect of the information on the level", ml_change = "Mean change, change format", ml_change_level = "Mean change, change plus level", ml_cf = "Mean change, counterfactual format", any = "Share reporting any change", mean = "Mean reported change")
+# One row per diagnosand row, with the inquiry split into its kind, topic, and party.
+s1_d <-
+  read_study(s1) |>
+  mutate(
+    kind = str_extract(inquiry, "^(ate|ml_change_level|ml_change|ml_cf|any|mean)"),
+    party = str_to_sentence(str_extract(inquiry, "(democrat|republican)$")),
+    topic = s1_topics[str_extract(inquiry, str_c("(", str_flatten(names(s1_topics), "|"), ")(?=_(democrat|republican)$)"))]
+  )
+s1_real <- read_csv(file.path("studies", s1, "output", "real_data_check.csv"), show_col_types = FALSE)
+s1_dim <- s1_real |> filter(method == "DIM")
+s1_cate <- s1_real |> filter(method == "CATE")
+s1_arms <- read_csv(file.path("studies", s1, "output", "arm_check.csv"), show_col_types = FALSE)
+s1_assign <- read_csv(file.path("studies", s1, "output", "assignment_check.csv"), show_col_types = FALSE)
+s1_var <- read_csv(file.path("studies", s1, "output", "variations.csv"), show_col_types = FALSE)
+s1_nonresponse <- read_csv(file.path("studies", s1, "output", "nonresponse_check.csv"), show_col_types = FALSE)
+s1_fid <- read_csv(file.path("studies", s1, "output", "fidelity_check.csv"), show_col_types = FALSE)
+```
+
+```{r}
+s2a <- "graham_coppock_2021_study_2a"
+s2a_topics <- c(biden_hill = "Biden and Hill", dream = "DREAM Act", torture = "Obama torture order", coal = "Trump coal policy", kav_against = "Kavanaugh (senator against)", kav_for = "Kavanaugh (senator for)")
+# One row per diagnosand row, with the inquiry split into its kind, topic, and party.
+s2a_d <-
+  read_study(s2a) |>
+  mutate(
+    kind = str_extract(inquiry, "^(ate|ml_change|ml_cf)"),
+    party = str_to_sentence(str_extract(inquiry, "(democrat|republican)$")),
+    topic = s2a_topics[str_extract(inquiry, str_c("(", str_flatten(names(s2a_topics), "|"), ")(?=_(democrat|republican)$)"))]
+  )
+s2a_real <- read_csv(file.path("studies", s2a, "output", "real_data_check.csv"), show_col_types = FALSE)
+s2a_dim <- s2a_real |> filter(method == "DIM")
+s2a_cate <- s2a_real |> filter(method == "CATE")
+s2a_arms <- read_csv(file.path("studies", s2a, "output", "arm_check.csv"), show_col_types = FALSE)
+s2a_assign <- read_csv(file.path("studies", s2a, "output", "assignment_check.csv"), show_col_types = FALSE)
+s2a_var <- read_csv(file.path("studies", s2a, "output", "variations.csv"), show_col_types = FALSE)
+s2a_nonresponse <- read_csv(file.path("studies", s2a, "output", "nonresponse_check.csv"), show_col_types = FALSE)
+s2a_fid <- read_csv(file.path("studies", s2a, "output", "fidelity_check.csv"), show_col_types = FALSE)
+```
+
+```{r}
+s2b <- "graham_coppock_2021_study_2b"
+s2b_topics <- c(biden_hill = "Biden and Hill", dream = "DREAM Act", torture = "Obama torture order", coal = "Trump coal policy")
+# One row per diagnosand row, with the inquiry split into its kind, topic, and party.
+s2b_d <-
+  read_study(s2b) |>
+  mutate(
+    kind = str_extract(inquiry, "^(ate|ml_change|ml_cf|ml_simultaneous)"),
+    party = str_to_sentence(str_extract(inquiry, "(democrat|republican)$")),
+    topic = s2b_topics[str_extract(inquiry, str_c("(", str_flatten(names(s2b_topics), "|"), ")(?=_(democrat|republican)$)"))]
+  )
+s2b_real <- read_csv(file.path("studies", s2b, "output", "real_data_check.csv"), show_col_types = FALSE)
+s2b_dim <- s2b_real |> filter(method == "DIM")
+s2b_cate <- s2b_real |> filter(method == "CATE")
+s2b_sim <- s2b_real |> filter(method == "Simultaneous")
+s2b_arms <- read_csv(file.path("studies", s2b, "output", "arm_check.csv"), show_col_types = FALSE)
+s2b_assign <- read_csv(file.path("studies", s2b, "output", "assignment_check.csv"), show_col_types = FALSE)
+s2b_var <- read_csv(file.path("studies", s2b, "output", "variations.csv"), show_col_types = FALSE)
+s2b_nonresponse <- read_csv(file.path("studies", s2b, "output", "nonresponse_check.csv"), show_col_types = FALSE)
+s2b_fid <- read_csv(file.path("studies", s2b, "output", "fidelity_check.csv"), show_col_types = FALSE)
+```
+
+```{r}
+# Numbers for the paper-level Abstract, from each study's own outputs: the first simulated size at which the median cell passes 0.8 for the benchmark, and the counterfactual-format estimate's rejection rate under the sharp null.
+ab_first <- function(var, model) {
+  x <- var |> filter(model == !!model, method == "DIM", str_starts(inquiry, "ate_")) |> summarize(power = median(power), .by = n) |> filter(power > 0.8)
+  if (nrow(x) == 0) NA_real_ else min(x$n)
+}
+ab_first_1 <- ab_first(filter(s1_var, cf_share == 0.5, !blocked), "Ex ante, effect = 0.5, slope = 0")
+ab_first_2a <- ab_first(filter(s2a_var, near(cf_share, 2 / 3), !blocked), "Ex ante, effect = 0.25, slope = 0")
+ab_first_2b <- ab_first(filter(s2b_var, near(cf_share, 0.5), !blocked), "Ex ante, effect = 0.05, slope = 0")
+ab_cate_null <- \(d) mean(d$power[d$design == "Sharp null" & d$method == "CATE" & d$kind == "ate"])
+ab_cate_range <- range(ab_cate_null(s1_d), ab_cate_null(s2a_d), ab_cate_null(s2b_d))
+```
+
+**Abstract.** Graham and Coppock (2021) asked respondents whether information about a political figure or policy had changed their view, assigning respondents to question formats by randomization. Study 1 gave each of `r sum(s1_arms$respondents)` respondents one of four formats over eight topics, Study 2a one of three formats over five topics (`r scales::label_comma()(sum(s2a_arms$respondents))` respondents), Study 2b one of four formats over four topics (`r scales::label_comma()(sum(s2b_arms$respondents))` respondents), and Study 3 asked 1,023 Lucid respondents about the Mueller comments in two formats. Studies 1, 2a, and 2b are declared as separate randomizations: a respondent is assigned one question format, the same for every topic, and the counterfactual format also randomizes whether the information is shown. The declarations reproduce every published estimate and standard error (`r sum(!is.na(s1_real$published_estimate))` estimators in Study 1, `r sum(!is.na(s2a_real$published_estimate))` in Study 2a, `r sum(!is.na(s2b_real$published_estimate))` in Study 2b, and Study 3's). The diagnoses find the difference in means unbiased and correctly sized under every model and the counterfactual-format estimate biased toward respondents' guesses: under no effect it rejects `r str_flatten(sprintf("%.2f", ab_cate_range), " to ")` of the time in Studies 1 to 2b. The redesigns vary the number of respondents, the share in the counterfactual formats, and blocking on party. The lesson for the next experiment is that the topic-by-party cell sets the size: an effect of 0.5 scale points is first detected with median power above 0.8 at `r scales::label_comma()(ab_first_1)` respondents in Study 1's design, 0.25 points at `r scales::label_comma()(ab_first_2a)` in Study 2a's, and an effect of 0.05 in Study 2b's design is not detected with median power 0.8 at any simulated size up to `r scales::label_comma()(max(s2b_var$n))`.
+
+Study 3 asked Lucid respondents in May 2019 whether the Mueller comments had changed their 2016 vote for Trump, and assigned each of 1,081 rows by coin flip to the change question alone or to the change question after a question about the level of their support. The declaration formalizes that two-arm design with the paper's two inquiries, the share reporting any change and the mean reported change, overall and within each party, and the declared estimators reproduce every published estimate and standard error. The diagnosis finds both estimators unbiased under every model, with standard errors that cover. The redesign varies the number of rows, the share assigned to each format, and blocking on party: half to each format is already the best allocation, and blocking helps only the overall mean. The lesson for the next experiment is that the subgroup sets the size: under a model of response substitution that matches the paper's 10-point drop in the share reporting any change, power for the difference in means is `r power_at("any_all", 1081)` overall at the size as run (0.90 with Lin's adjustment), while within a party it is `r party_power` and first passes 0.8 among Democrats at `r first_pass("any_democrat")` and among independents only at `r first_pass("any_independent")` rows, the largest size simulated.
+
+## Study 1: four question formats over eight topics
+
+### Declaration
+
+```{r}
+design_source(s1)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `diagnose_each()` and holds everything else fixed.
+
+- **Model.** The `r sum(s1_arms$respondents)` respondents of a survey (the paper's N), each of whom answered about the same eight topics: a blocked whistleblower, the death penalty, a disputed accusation, a Trump endorsement, immigration, charter schools, tax cuts, and an undisputed accusation. The deposit holds one row per respondent and topic; the declared unit is the respondent, with a column per topic and outcome, because the format is a respondent-level assignment. Three outcomes per topic. The level `Y` (1 to 7) is asked in the two counterfactual formats. The counterfactual-format effect estimate `tau` (-6 to 6) is the respondent's level with the information minus the level without it, one of which is a guess; it is also asked only there. The change answer `YC` (more, no change, or less, scored 1, 0, or -1) is asked in the change formats and, in the counterfactual format, is the sign of `tau`. Covariates are party (two dummies; pure independents are in the sample and the schedule), ideology, age, sex, education, and race. The models fill in what each format did not reveal, in blocks, each built on the respondents who measured it. The level block (`Y` and `tau`, under the information and without it, `r s1_nonresponse$respondents[1]` respondents in the counterfactual formats) and the format block (`YC` under the change format and the change-plus-level format, `r s1_nonresponse$respondents[3]` respondents) are completed by `model_set()`. A respondent outside a block takes the whole row of a donor drawn at random from the block's respondents of the same party (a hot deck, fixed once so every model shares it), so a re-randomized respondent has a schedule in any format. Item nonresponse is held fixed across arms: `r s1_nonresponse$missing[1]` of `r s1_nonresponse$asked[1]` level answers, `r s1_nonresponse$missing[2]` of `r s1_nonresponse$asked[2]` `tau` answers, and `r s1_nonresponse$missing[3]` of `r s1_nonresponse$asked[3]` change answers are missing.
+- **Inquiries.** For each topic and for Democrats and Republicans separately (the paper does not analyse pure independents), six quantities, 96 inquiries in all. `ate_` is the effect of the information on the level, the experimental benchmark that only the counterfactual formats can provide. `ml_change_`, `ml_change_level_`, and `ml_cf_` are the mean reported change under each format, the more-minus-less statistic of Figures 2 and 4; for the counterfactual format the inquiry averages the two informations equally. The paper sets these beside the benchmark, mainly by their sign (the change format has the opposite sign to the experimental effect in 12 of 20 comparisons), and never contrasts them as a difference, so the contrast its argument rests on is the pair `ate_` and `ml_`. `any_` and `mean_` are the effect of asking the level question first on the share reporting any change and on the mean reported change (Figure 3), the paper's test of response substitution.
+- **Data strategy.** Complete random assignment of respondents to four formats with probability one quarter each, the information shown or withheld within the counterfactual format being part of the same draw. The procedure is not documented. The realized sizes (`r str_flatten(s1_arms$respondents, ", ")` in the change, change-plus-level, counterfactual-with-information, and counterfactual-without-information formats) are less dispersed than independent draws would give (chi-square `r sprintf("%.3f", s1_assign$chi2)` on `r s1_assign$df` df, lower tail `r sprintf("%.4f", s1_assign$p_lower)`), so `assignment_procedure()` calls them complete. The arm is recovered for every respondent from `format_whichFirst` (the deposit's `Z_label` is missing for respondents with a missing outcome). The measurement step reveals the level and `tau` only in the counterfactual formats and builds the change answer from the arm: the format's own answer in the change formats and the sign of `tau` in the counterfactual format.
+- **Answer strategy.** The paper's estimators, per topic and party. The difference in means of the level between the two counterfactual formats (HC2, Figure 4's benchmark) and the mean of `tau` over both (HC2, the counterfactual-format estimate) both target `ate_`; the first is the paper's estimator of the benchmark, the second its proposed replacement, and they differ because `tau` carries the respondents' guesses. Lin's adjustment for ideology, age, sex, education, and race is added for `ate_`. The more-minus-less statistic is the mean change answer in a format (clustered on respondent, which here is a singleton cluster). Figure 3's two effects are the difference in the share reporting any change (clustered) and in the mean change (HC2) between the change-plus-level and change formats. Not estimated: the paper's tallies of sign agreement, the effects pooled over topics (Figure 3's pooled rows include Study 3), and the descriptive tables of accuracy (Table D.4).
+
+#### The real data
+
+On the real data the declared estimators return every published estimate and standard error the maintained replication reports for Study 1: the difference in means and the counterfactual-format estimate (Figure 4), the more-minus-less statistic in each of three formats (Figures 2 and 4), and the two effects of the level question (Figures 3a and 3b), each for eight topics and two parties. The maintained code takes the same regressions from the deposit; `reproduces` compares to eight decimals.
+
+```{r}
+s1_real |>
+  filter(!is.na(published_estimate)) |>
+  summarize(
+    Estimators = n(), Published = sum(!is.na(published_estimate)), Reproduced = sum(reproduces, na.rm = TRUE),
+    `Largest estimate difference` = max(abs(declared_estimate - published_estimate), na.rm = TRUE),
+    `Largest SE difference` = max(abs(declared_se - published_se), na.rm = TRUE),
+    .by = method
+  ) |>
+  mutate(Estimator = recode_values(method, "DIM" ~ "Difference in means (ate)", "CATE" ~ "Counterfactual format (ate)", "Lin" ~ "Lin (ate)",
+    "ML" ~ "More-minus-less (ml)", "Sub" ~ "Level question first (any, mean)")) |>
+  select(Estimator, Estimators, Published, Reproduced, `Largest estimate difference`, `Largest SE difference`) |>
+  gt() |>
+  fmt_scientific(starts_with("Largest"), decimals = 1) |>
+  tab_options(table.font.size = "small")
+```
+
+Lin's adjustment has no published value (16 more estimators). The 16 benchmark estimates run from -2.01 (Republicans on the disputed accusation) to 0.85 (Democrats on the death penalty), with standard errors of 0.26 to 0.41; the counterfactual-format estimates are closer to zero than the benchmark in `r sum(abs(s1_cate$published_estimate) < abs(s1_dim$published_estimate))` of 16 cells and have standard errors of 0.09 to 0.18. The table is folded below.
+
+<details><summary>Every estimate, published and declared</summary>
+
+```{r}
+s1_real |>
+  mutate(estimator = str_c(inquiry, " ", method)) |>
+  select(Estimator = estimator, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  mutate(Reproduces = case_when(is.na(Reproduces) ~ "not published", Reproduces ~ "yes", .default = "no")) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Diagnosis
+
+```{r}
+s1_rng <- function(x, digits = 2) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x))), " to ")
+s1_pow <- function(design, method = "DIM", kind = "ate") s1_d |> filter(str_starts(design, !!design), .data$method == !!method, .data$kind == !!kind)
+s1_null <- s1_d |> filter(design == "Sharp null")
+```
+
+The paper's benchmark effects are large next to their standard errors only in a few cells: the information lowers the level by `r sprintf("%.2f", -min(s1_dim$published_estimate))` points among Republicans on the disputed accusation and by `r sprintf("%.2f", -sort(s1_dim$published_estimate)[2])` among Democrats on the undisputed one, and in `r sum(abs(s1_dim$published_estimate / s1_dim$published_se) > 1.96)` of the 16 cells the estimate is more than 1.96 standard errors from zero. The diagnosis asks what the design could detect and how well each estimator recovers its target.
+
+The ex ante models add a hypothesized effect to every topic's level, in points of the 1 to 7 scale (and, paired by row, a shift in the mean change answer of asking the level question first, in [-1, 1] units), and round each result onto the outcome's own values so the average effect holds. The figure shows power for the benchmark inquiries, one panel per topic and party. The two lines in a panel are two estimators of that panel's effect: the difference in means (DIM) and Lin's adjustment. The counterfactual-format estimate has no line: it estimates the respondents' guess at the effect, which the ex ante models do not move (see below).
+
+```{r}
+#| fig-width: 9
+#| fig-height: 9
+#| fig-cap: "Power by ex ante effect of the information on the level, in points of the 1 to 7 scale. One panel per topic and party; the lines are the estimators of that inquiry (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+power_plot(s1, x = "effect", x_label = "Effect of the information on the level (scale points)", keep = slope == 0 & method %in% c("DIM", "Lin"),
+  inquiries = str_subset(unique(s1_d$inquiry), "^ate_"))
+```
+
+Size holds: under the sharp null the rejection rate of the difference in means is `r s1_rng(s1_null$power[s1_null$method == "DIM" & s1_null$kind == "ate"], 3)` across the 16 benchmark inquiries (the simulation standard error of a 0.05 rate in 500 simulations is 0.01), Lin's adjustment `r s1_rng(s1_null$power[s1_null$method == "Lin"], 3)`, and the level-question tests `r s1_rng(s1_null$power[s1_null$method == "Sub"], 3)`. Coverage under the ex ante models is `r s1_rng(filter(s1_d, family == "Ex ante", method == "DIM", kind == "ate")$coverage, 2)` for DIM and `r s1_rng(filter(s1_d, family == "Ex ante", method == "Lin")$coverage, 2)` for Lin. With about 50 respondents per format in a party the design is weak. An effect of 0.5 scale points, about the size of the median benchmark estimate in the paper (`r sprintf("%.2f", median(abs(s1_dim$published_estimate)))`), is detected with median power `r sprintf("%.2f", median(s1_pow("Ex ante, effect = 0.5, slope = 0")$power))` across the 16 cells (`r s1_rng(s1_pow("Ex ante, effect = 0.5, slope = 0")$power)`), and an effect of 0.25 with `r sprintf("%.2f", median(s1_pow("Ex ante, effect = 0.25, slope = 0")$power))`. The standard deviation of the DIM estimates is `r s1_rng(filter(s1_d, design == "Ex ante, effect = 0.25, slope = 0", method == "DIM", kind == "ate")$sd_estimate)` points, and Lin's adjustment changes it by `r s1_rng(100 * (filter(s1_d, design == "Ex ante, effect = 0.25, slope = 0", method == "Lin")$sd_estimate / filter(s1_d, design == "Ex ante, effect = 0.25, slope = 0", method == "DIM", kind == "ate")$sd_estimate - 1), 1)` percent: the covariates predict the level poorly.
+
+The counterfactual-format estimate is a different animal. It averages `tau`, each respondent's own estimate of the effect, so it targets what respondents believe the information does, not what it does. The ex post models carry the observed guesses, and under them the estimate is far from the benchmark: under the sharp null, where the information does nothing to the level, its average absolute bias over the 16 cells is `r sprintf("%.2f", mean(abs(s1_null$bias[s1_null$method == "CATE" & s1_null$kind == "ate"])))` points and it rejects `r sprintf("%.2f", mean(s1_null$power[s1_null$method == "CATE" & s1_null$kind == "ate"]))` of the time, with a standard deviation of only `r sprintf("%.2f", mean(s1_null$sd_estimate[s1_null$method == "CATE" & s1_null$kind == "ate"]))`. On the real data the two estimates differ by less than one standard error of the benchmark in `r sum(abs(s1_dim$published_estimate - s1_cate$published_estimate) < s1_dim$published_se)` of the 16 cells. Where respondents' guesses are accurate the counterfactual-format estimate recovers the benchmark, and where they are off the estimate has no way to know.
+
+The level-question tests (`any_` and `mean_`) rely only on random assignment. Under the ex ante shift of -0.1 in the mean change answer the mean tests have median power `r sprintf("%.2f", median(s1_pow("Ex ante, effect = 0.5, slope = 0", "Sub", "mean")$power))` (`r s1_rng(s1_pow("Ex ante, effect = 0.5, slope = 0", "Sub", "mean")$power)`), and a mean shift does not target the share reporting any change, so the share is read from the model that carries the observed responses in the variations below.
+
+Every estimator here relies only on random assignment or reports a guess, so the ex post models cannot catch a benchmark estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots the level with and without the information for the blocked whistleblower topic under each ex post model (400 draws of respondents; the 208 who measured it in the counterfactual formats keep one observed value, and everyone else is imputed or a donor's); the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The level and `tau` are discrete (1 to 7 and -6 to 6), and the change answer takes three values, so the copulas draw categories from an ordered logit or a probability forest, the constant model and the ex ante shifts round onto the observed values, and the shifts are solved within party so each party's mean effect is the hypothesis. Party enters the fits as two dummies, and the two arms of each block are fit separately. The hot-deck donors are drawn within party, so a donor-filled respondent has the party's distribution of answers. The table counts potential outcomes off their support, summed over every outcome and arm: there are none.
+
+```{r}
+read_csv(file.path("studies", s1, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+The models reproduce each arm's observed distribution only roughly in these small arms. For each ex post model, the imputed answers of the respondents outside an arm are compared with the arm's observed answers (`output/fidelity_check.csv`), by block: the standard deviation ratios run from `r sprintf("%.2f", min(s1_fid$sd_ratio, na.rm = TRUE))` to `r sprintf("%.2f", max(s1_fid$sd_ratio, na.rm = TRUE))` over the `r nrow(s1_fid)` outcome-arm comparisons, with about 100 respondents on each side, so differences of that size are within sampling noise. The forest and the constant-effect model have the largest gaps.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(s1, control = "Y_blocked_info_control", treated = "Y_blocked_info_treatment", axis_label = "Level, blocked whistleblower (1 to 7)", jitter = 0.08, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centered on its tick is unbiased; its width is the true sampling variability. The benchmark inquiries are shown, with the three estimators of the effect: DIM, Lin, and CATE (the counterfactual-format estimate).
+
+```{r}
+#| fig-width: 10
+#| fig-height: 12
+ex_post_plot(s1, inquiries = str_subset(unique(s1_d$inquiry), "^ate_"), fig_width = 10)
+```
+
+Neither DIM nor Lin is biased under any model (the largest bias is `r sprintf("%.3f", max(abs(filter(s1_d, family != "Ex ante", method %in% c("DIM", "Lin"))$bias)))`). Coverage of DIM is `r s1_rng(filter(s1_d, family != "Ex ante", method == "DIM", kind == "ate")$coverage, 2)` under the ex post models, highest at rho = 0 where respondents' levels with and without the information are independent and the Neyman standard error is conservative. The more-minus-less estimators cover `r s1_rng(filter(s1_d, str_starts(kind, "ml"), family != "Ex ante")$coverage, 2)`, conservatively because the estimator sees one format's respondents and the inquiry is the mean over all of them. Lin's coverage dips to `r sprintf("%.2f", min(filter(s1_d, method == "Lin")$coverage))` in some cells, as covariate adjustment on 50 respondents does.
+
+```{r}
+diagnosand_table(s1, c("Sharp null", "Constant", "Copula OLS", "Forest"), inquiries = str_subset(unique(s1_d$inquiry), "^ate_"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(s1, "Ex ante", inquiries = str_subset(unique(s1_d$inquiry), "^(ate|mean)_"))
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(s1)
+```
+
+</details>
+
+### Redesign
+
+A follow-up that asks again whether the information moves each topic's level, and whether the level question lowers the share reporting a change, needs to know how many respondents pin that down, topic by topic and party by party. The variations hold four models fixed: ex ante effects of 0 and 0.5 scale points on the level (with, paired by row, shifts of 0 and -0.1 in the mean change answer of the level question first), the constant-effect model at the observed differences in means, and Copula OLS at rho = 1 (heterogeneous effects, carrying the observed responses to the level question, which trace out power for the share reporting any change). The estimators compared (DIM, Lin, and the level-question tests) rely only on random assignment, so no ex post model is chosen to break an assumption. The counterfactual-format estimate is not varied: its target is a belief, and its standard deviation is already in the diagnosis. The mean change under each format is descriptive and is not varied either.
+
+The variations change one thing at a time from the design as run (417 respondents, half in the counterfactual formats and a quarter in each of the others, no blocking): the number of respondents (417 to 4,000), the share in the counterfactual formats (0.34, 0.5, and 0.66, split equally within the counterfactual formats and within the others), and blocking on party. The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement; parties keep their realized proportions (49 percent Democrats, 13 independents, and 38 Republicans). The as-run assignment (complete random assignment over four formats) is defined for any N, so the baseline is the design as run. The variations use HC2 standard errors rather than clustering on respondent, because a resampled respondent with a repeated id is a copy that a new sample would not contain. Untested: more than eight topics per respondent, a topic whose information is not shown in the change formats, and nonresponse that differs by format.
+
+```{r}
+s1_first <- function(x, level = 0.8) {
+  # The first simulated size at which power passes 0.8, with that power.
+  y <- x |> filter(power > level) |> slice_min(n)
+  if (nrow(y) == 0) sprintf("no simulated size up to %s", scales::label_comma()(max(x$n))) else sprintf("%s (%.2f)", scales::label_comma()(y$n), y$power)
+}
+s1_at <- function(model, method, kind, size) {
+  x <- s1_var |> filter(model == !!model, method == !!method, str_starts(inquiry, !!kind), n == size, cf_share == 0.5, !blocked)
+  list(med = median(x$power), lo = min(x$power), hi = max(x$power), n_pass = sum(x$power > 0.8), cells = nrow(x))
+}
+s1_med <- function(model, method, kind) {
+  s1_var |> filter(model == !!model, method == !!method, str_starts(inquiry, !!kind), cf_share == 0.5, !blocked) |> summarize(power = median(power), .by = n)
+}
+s1_ate <- "Ex ante, effect = 0.5, slope = 0"
+```
+
+```{r}
+#| fig-width: 11
+#| fig-height: 5.5
+#| fig-cap: "Power to detect an effect of 0.5 scale points of the information on the level, by number of respondents (log scale). One panel per topic and party; the lines are the estimators of that inquiry (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s1_var |>
+  filter(cf_share == 0.5, !blocked, model == s1_ate, str_starts(inquiry, "ate_"), method %in% c("DIM", "Lin")) |>
+  mutate(
+    party = str_to_sentence(str_extract(inquiry, "(democrat|republican)$")),
+    topic = str_to_sentence(s1_topics[str_extract(inquiry, str_c("(", str_flatten(names(s1_topics), "|"), ")(?=_(democrat|republican)$)"))])
+  )
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "topic", rows = "party", x_label = "Respondents", base_size = 9)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "Power of the level-question tests, by number of respondents (log scale), as the median over the 16 topic-and-party cells (line) with the cells' range (band). Left: the mean reported change under the ex ante shift of -0.1. Right: the share reporting any change under Copula OLS at rho = 1, which carries the observed responses."
+gg_df <-
+  bind_rows(
+    s1_var |> filter(model == s1_ate, str_starts(inquiry, "mean_"), method == "Sub") |> mutate(panel = "Mean reported change, shift of -0.1"),
+    s1_var |> filter(model == "Copula OLS, rho = 1", str_starts(inquiry, "any_"), method == "Sub") |> mutate(panel = "Share reporting any change, observed responses")
+  ) |>
+  filter(cf_share == 0.5, !blocked) |>
+  summarize(med = median(power), lo = min(power), hi = max(power), .by = c(panel, n))
+ggplot(gg_df, aes(n, med)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.2, fill = method_colors[1]) +
+  geom_line(color = method_colors[1]) +
+  geom_point(color = method_colors[1]) +
+  scale_x_log10(breaks = sort(unique(gg_df$n)), labels = scales::label_comma()) +
+  scale_y_continuous(limits = c(0, 1)) +
+  facet_wrap(~panel) +
+  labs(x = "Respondents", y = "Power") +
+  theme_minimal(base_size = 10) +
+  theme(panel.grid.minor = element_blank())
+```
+
+An effect of 0.5 scale points on the level is detected with median power `r sprintf("%.2f", s1_at(s1_ate, "DIM", "ate_", 417)$med)` across the 16 cells at the 417 respondents as run (`r sprintf("%.2f", s1_at(s1_ate, "DIM", "ate_", 417)$lo)` to `r sprintf("%.2f", s1_at(s1_ate, "DIM", "ate_", 417)$hi)`; no cell passes 0.8), `r sprintf("%.2f", s1_at(s1_ate, "DIM", "ate_", 1000)$med)` at 1,000 (`r s1_at(s1_ate, "DIM", "ate_", 1000)$n_pass` of 16 cells pass), `r sprintf("%.2f", s1_at(s1_ate, "DIM", "ate_", 2000)$med)` at 2,000 (`r s1_at(s1_ate, "DIM", "ate_", 2000)$n_pass` of 16), and `r sprintf("%.2f", s1_at(s1_ate, "DIM", "ate_", 4000)$med)` at 4,000 (all 16). The median first passes 0.8 at `r s1_first(s1_med(s1_ate, "DIM", "ate_"))` for DIM and `r s1_first(s1_med(s1_ate, "Lin", "ate_"))` for Lin. The level-question tests are much weaker: the median power for a -0.1 shift in the mean change answer is `r sprintf("%.2f", s1_at(s1_ate, "Sub", "mean_", 4000)$med)` at 4,000 and passes 0.8 in `r s1_at(s1_ate, "Sub", "mean_", 4000)$n_pass` of 16 cells there, so no simulated size up to 4,000 gives the median cell power 0.8. For the share reporting any change under the model that carries the observed responses (a mean absolute effect of 0.12), the median is `r sprintf("%.2f", s1_at("Copula OLS, rho = 1", "Sub", "any_", 4000)$med)` at 4,000 and `r s1_at("Copula OLS, rho = 1", "Sub", "any_", 4000)$n_pass` of 16 cells pass.
+
+```{r}
+s1_sd_ratio <- function(cond, kinds) {
+  ref <- s1_var |> filter(n == 417, cf_share == 0.5, !blocked, method %in% c("DIM", "Sub")) |> select(model, inquiry, method, sd0 = sd_estimate)
+  s1_var |> filter(n == 417, method %in% c("DIM", "Sub"), {{ cond }}) |> left_join(ref, by = c("model", "inquiry", "method")) |>
+    filter(str_starts(inquiry, kinds)) |> summarize(ratio = mean(sd_estimate / sd0)) |> pull(ratio)
+}
+```
+
+Allocation trades the two kinds of inquiry against each other. Sending two thirds to the counterfactual formats lowers the standard deviation of the benchmark estimates by `r sprintf("%.0f", 100 * (1 - s1_sd_ratio(cf_share == 0.66 & !blocked, "ate_")))` percent and raises that of the level-question tests by `r sprintf("%.0f", 100 * (s1_sd_ratio(cf_share == 0.66 & !blocked, "(any|mean)_") - 1))` percent; sending a third has the opposite effect (`r sprintf("%.0f", 100 * (s1_sd_ratio(cf_share == 0.34 & !blocked, "ate_") - 1))` percent more for the benchmark, `r sprintf("%.0f", 100 * (1 - s1_sd_ratio(cf_share == 0.34 & !blocked, "(any|mean)_")))` percent less for the tests). Blocking on party changes the standard deviation by under 1 percent. Coverage is `r sprintf("%.2f", min(filter(s1_var, method %in% c("DIM", "Lin", "Sub"))$coverage))` to `r sprintf("%.2f", max(filter(s1_var, method %in% c("DIM", "Lin", "Sub"))$coverage))` across the variations, and the rejection rate under no effect is `r str_flatten(sprintf("%.2f", range(filter(s1_var, model == "Ex ante, effect = 0, slope = 0", method %in% c("DIM", "Lin", "Sub"))$power)), " to ")`.
+
+<details><summary>All variations</summary>
+
+```{r}
+s1_var |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), blocked = if_else(blocked, "yes", "no")) |>
+  arrange(inquiry, model, method, n, cf_share, blocked) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Counterfactual share` = cf_share, Blocked = blocked, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+```{r}
+s1_mde <-
+  s1_var |>
+  filter(cf_share == 0.5, !blocked, method %in% c("DIM", "Sub"), str_detect(inquiry, "^(ate|any|mean)_")) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(
+    mde = 2.8 * sd_estimate,
+    kind = str_extract(inquiry, "^(ate|any|mean)"),
+    panel = recode_values(kind, "ate" ~ "Effect of the information on the level (scale points)", "any" ~ "Share reporting any change", "mean" ~ "Mean reported change ([-1, 1])"),
+    estimand = str_to_sentence(str_extract(inquiry, "(democrat|republican)$"))
+  )
+s1_mde_at <- function(kind, size) str_flatten(sprintf("%.2f", range(s1_mde$mde[s1_mde$kind == kind & s1_mde$n == size])), " to ")
+```
+
+The experiment says how large the next one has to be, and the answer depends on the inquiry. With 417 respondents, the minimum detectable effect is `r s1_mde_at("ate", 417)` scale points on the level within a topic and party (`r s1_mde_at("any", 417)` for the share reporting any change and `r s1_mde_at("mean", 417)` for the mean change), against benchmark effects in the paper of 0 to 2 points. Detecting 0.5 points in a typical cell first reaches power 0.8 at `r s1_first(s1_med(s1_ate, "DIM", "ate_"))`; the level-question tests would need more than 4,000 respondents for a shift of -0.1 in the mean change answer.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: "The smallest effect detected with power 0.8, by number of respondents (log scale), for the difference in means, for each topic and party. Each panel is one kind of inquiry on its own scale. The dotted line marks the design as run."
+gg_df <- s1_mde |> mutate(estimand = fct_relevel(estimand, "Democrat", "Republican"))
+mde_plot(gg_df, as_run = 417, x_label = "Respondents", y_label = "Minimum detectable effect", facet = "panel", base_size = 10)
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the models the variations hold fixed. Three recommendations follow. A follow-up that wants the benchmark topic by topic needs about 2,000 respondents; one that wants the pooled effect over topics needs far fewer, because the eight topics share respondents, and the design here does not estimate a pooled inquiry. The counterfactual-format estimate is cheap (its standard deviation is about `r sprintf("%.0f", 100 * mean(s1_d$sd_estimate[s1_d$method == "CATE" & s1_d$kind == "ate"]) / mean(s1_d$sd_estimate[s1_d$method == "DIM" & s1_d$kind == "ate"]))` percent of the benchmark's) but answers a different question, so a follow-up that reports it should report the difference-in-means benchmark beside it. A follow-up that wants the response-substitution test needs to put more respondents in the change formats than in the counterfactual ones, since the allocation that helps the benchmark hurts the test.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(s1, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(s1, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(s1, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(s1, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory's 417 is the paper's N and the deposit's respondent count; the arm sizes sum to it. The deposit's `Z_label` is missing for respondents with a missing outcome, so the arm is read from `format_whichFirst`. The inventory row calls the design a factorial of question format and information; it is four arms of one assignment, because the information is crossed with the format only within the counterfactual format. The Study 1 data are read from the maintained replication repository (`graham_coppock_2021/maintained/output/data_study1-3_clean.rds`, built from the deposit by `clean_studies.R`). Not declared: independents' effects, effects pooled over topics, the counterfactual-format accuracy tables (D.3 to D.5), and the paper's sign-agreement tallies. Respondents' answers across topics are modeled only through donors, not through a within-respondent correlation.
+
+## Study 2a: three question formats over five topics
+
+### Declaration
+
+```{r}
+design_source(s2a)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `diagnose_each()` and holds everything else fixed.
+
+- **Model.** The `r sum(s2a_arms$respondents)` respondents of a survey (the paper's N), each of whom answered about the same five topics: the Biden and Hill accusation, the DREAM Act, Obama's torture executive order, Trump's coal policy, and Brett Kavanaugh's confirmation. The Kavanaugh vignette depends on the respondent's own senator's vote, a pre-treatment attribute, so it is two columns, each missing for the respondents who saw the other version (814 saw the version in which the senator voted for, 1,661 against). The deposit holds one row per respondent and topic; the declared unit is the respondent, with a column per topic and outcome, because the format is a respondent-level assignment. Three outcomes per topic. The level `Y` (1 to 6) is asked in the two counterfactual formats. The counterfactual-format effect estimate `tau` (-5 to 5) is the respondent's level with the information minus the level without it, one of which is a guess; it is also asked only there. The change answer `YC` (more, no change, or less, scored 1, 0, or -1) is asked in the change format and, in the counterfactual format, is the sign of `tau`. Covariates are party (two dummies; pure independents are in the sample and the schedule), ideology, age, sex, education, race, and the Kavanaugh version. The level block (`Y` and `tau` under the information and without it, `r s2a_nonresponse$respondents[1]` respondents in the counterfactual formats) is completed by `model_set()`. The change block (`YC`, `r s2a_nonresponse$respondents[3]` respondents in the change format) has one format, so nobody reveals a second answer to contrast and its columns are the observed answers. A respondent outside a block takes the whole row of a donor drawn at random from the block's respondents of the same party and Kavanaugh version (a hot deck, fixed once so every model shares it), so a re-randomized respondent has a schedule in any format. The change answers do not vary by model: no model says how a respondent's change answer relates to the effect on the level, so the comparison of the two is the data's. Item nonresponse is held fixed across arms: `r s2a_nonresponse$missing[1]` of `r s2a_nonresponse$asked[1]` level cells, `r s2a_nonresponse$missing[2]` of `r s2a_nonresponse$asked[2]` `tau` cells, and `r s2a_nonresponse$missing[3]` of `r s2a_nonresponse$asked[3]` change cells are missing, counting the other Kavanaugh version's cells.
+- **Inquiries.** For each topic and for Democrats and Republicans separately (the paper does not analyse pure independents), three quantities, 36 inquiries in all. `ate_` is the effect of the information on the level, the experimental benchmark that only the counterfactual formats can provide. `ml_change_` and `ml_cf_` are the mean reported change under each format, the more-minus-less statistic of Figure 4; for the counterfactual format the inquiry averages the two informations equally. The paper sets these beside the benchmark, mainly by their sign, and never contrasts them as a difference, so the contrast its argument rests on is the pair `ate_` and `ml_`. Study 2a has no change-plus-level format, so the response-substitution test of Study 1 is not declared here.
+- **Data strategy.** Complete random assignment of respondents to three formats with probability one third each, the information shown or withheld within the counterfactual format being part of the same draw. The procedure is not documented. The realized sizes (`r str_flatten(s2a_arms$respondents, ", ")` in the change, counterfactual-with-information, and counterfactual-without-information formats) are less dispersed than independent draws would give (chi-square `r sprintf("%.3f", s2a_assign$chi2)` on `r s2a_assign$df` df, lower tail `r sprintf("%.4f", s2a_assign$p_lower)`), so `assignment_procedure()` calls them complete. The arm is recovered for every respondent from `format_whichFirst`. The measurement step reveals the level and `tau` only in the counterfactual formats and builds the change answer from the arm: the observed answer in the change format and the sign of `tau` in the counterfactual format.
+- **Answer strategy.** The paper's estimators, per topic and party. The difference in means of the level between the two counterfactual formats (HC2, Figure 4's benchmark) and the mean of `tau` over both (HC2, the counterfactual-format estimate) both target `ate_`; they differ because `tau` carries the respondents' guesses. Lin's adjustment for ideology, age, sex, education, race, and the Kavanaugh version is added for `ate_`. The more-minus-less statistic is the mean change answer in a format (clustered on respondent, which here is a singleton cluster). Not estimated: the paper's sign-agreement tallies, effects pooled over topics, and the descriptive tables of accuracy (Tables D.4 and D.5).
+
+#### The real data
+
+On the real data the declared estimators return every published estimate and standard error the maintained replication reports for Study 2a: the difference in means and the counterfactual-format estimate (Figure 4) and the more-minus-less statistic in each of two formats, each for six topic versions and two parties. The maintained code takes the same regressions from the deposit; `reproduces` compares to eight decimals.
+
+```{r}
+s2a_real |>
+  filter(!is.na(published_estimate)) |>
+  summarize(
+    Estimators = n(), Reproduced = sum(reproduces, na.rm = TRUE),
+    `Largest estimate difference` = max(abs(declared_estimate - published_estimate)),
+    `Largest SE difference` = max(abs(declared_se - published_se)),
+    .by = method
+  ) |>
+  mutate(Estimator = recode_values(method, "DIM" ~ "Difference in means (ate)", "CATE" ~ "Counterfactual format (ate)", "ML" ~ "More-minus-less (ml)")) |>
+  select(Estimator, Estimators, Reproduced, `Largest estimate difference`, `Largest SE difference`) |>
+  gt() |>
+  fmt_scientific(starts_with("Largest"), decimals = 1) |>
+  tab_options(table.font.size = "small")
+```
+
+Lin's adjustment has no published value (12 more estimators). The 12 benchmark estimates run from `r sprintf("%.2f", min(s2a_dim$published_estimate))` to `r sprintf("%.2f", max(s2a_dim$published_estimate))`, with standard errors of `r str_flatten(sprintf("%.2f", range(s2a_dim$published_se)), " to ")`; the counterfactual-format estimates are closer to zero than the benchmark in `r sum(abs(s2a_cate$published_estimate) < abs(s2a_dim$published_estimate))` of 12 cells and have standard errors of `r str_flatten(sprintf("%.2f", range(s2a_cate$published_se)), " to ")`. The full comparison is folded below.
+
+<details><summary>Every estimate, published and declared</summary>
+
+```{r}
+s2a_real |>
+  mutate(estimator = str_c(inquiry, " ", method)) |>
+  select(Estimator = estimator, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  mutate(Reproduces = case_when(is.na(Reproduces) ~ "not published", Reproduces ~ "yes", .default = "no")) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Diagnosis
+
+```{r}
+s2a_rng <- function(x, digits = 2) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x))), " to ")
+s2a_pow <- function(design, method = "DIM", kind = "ate") s2a_d |> filter(str_starts(design, !!design), .data$method == !!method, .data$kind == !!kind)
+s2a_null <- s2a_d |> filter(design == "Sharp null")
+```
+
+The paper's benchmark effects are large next to their standard errors: `r sum(abs(s2a_dim$published_estimate / s2a_dim$published_se) > 1.96)` of the 12 estimates are more than 1.96 standard errors from zero. The diagnosis asks what the design could detect and how well each estimator recovers its target.
+
+The ex ante models add a hypothesized effect to every topic's level, in points of the 1 to 6 scale, and round each result onto the outcome's own values so the average effect holds. The figure shows power for the benchmark inquiries, one panel per topic and party; the two lines in a panel are the difference in means (DIM) and Lin's adjustment. The counterfactual-format estimate has no line: it estimates the respondents' guess at the effect, which the ex ante models do not move.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+#| fig-cap: "Power by ex ante effect of the information on the level, in points of the 1 to 6 scale. One panel per topic and party; the lines are the estimators of that inquiry (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+power_plot(s2a, x = "effect", x_label = "Effect of the information on the level (scale points)", keep = slope == 0 & method %in% c("DIM", "Lin"),
+  inquiries = str_subset(unique(s2a_d$inquiry), "^ate_"))
+```
+
+Size holds: under the sharp null the rejection rate of the difference in means is `r s2a_rng(s2a_null$power[s2a_null$method == "DIM" & s2a_null$kind == "ate"], 3)` across the 12 benchmark inquiries and Lin's adjustment's `r s2a_rng(s2a_null$power[s2a_null$method == "Lin"], 3)` (the simulation standard error of a 0.05 rate in 500 simulations is 0.01). Coverage under the ex ante models is `r s2a_rng(filter(s2a_d, family == "Ex ante", method == "DIM", kind == "ate")$coverage, 2)` for DIM and `r s2a_rng(filter(s2a_d, family == "Ex ante", method == "Lin")$coverage, 2)` for Lin. An effect of 0.25 scale points, about the size of the median benchmark estimate in the paper (`r sprintf("%.2f", median(abs(s2a_dim$published_estimate)))`), is detected with median power `r sprintf("%.2f", median(s2a_pow("Ex ante, effect = 0.25, slope = 0")$power))` across the 12 cells (`r s2a_rng(s2a_pow("Ex ante, effect = 0.25, slope = 0")$power)`), and an effect of 0.5 with `r sprintf("%.2f", median(s2a_pow("Ex ante, effect = 0.5, slope = 0")$power))`. The standard deviation of the DIM estimates is `r s2a_rng(filter(s2a_d, design == "Ex ante, effect = 0.25, slope = 0", method == "DIM", kind == "ate")$sd_estimate)` points, and Lin's adjustment changes it by `r s2a_rng(100 * (filter(s2a_d, design == "Ex ante, effect = 0.25, slope = 0", method == "Lin")$sd_estimate / filter(s2a_d, design == "Ex ante, effect = 0.25, slope = 0", method == "DIM", kind == "ate")$sd_estimate - 1), 1)` percent.
+
+The counterfactual-format estimate averages `tau`, each respondent's own estimate of the effect, so it targets what respondents believe the information does. The ex post models carry the observed guesses, and under the sharp null, where the information does nothing to the level, its average absolute bias over the 12 cells is `r sprintf("%.2f", mean(abs(s2a_null$bias[s2a_null$method == "CATE" & s2a_null$kind == "ate"])))` points and it rejects `r sprintf("%.2f", mean(s2a_null$power[s2a_null$method == "CATE" & s2a_null$kind == "ate"]))` of the time, with a standard deviation of only `r sprintf("%.2f", mean(s2a_null$sd_estimate[s2a_null$method == "CATE" & s2a_null$kind == "ate"]))`. On the real data the two estimates differ by less than one standard error of the benchmark in `r sum(abs(s2a_dim$published_estimate - s2a_cate$published_estimate) < s2a_dim$published_se)` of the 12 cells. Where respondents' guesses are accurate the estimate recovers the benchmark, and where they are off it has no way to know.
+
+Every benchmark estimator here relies only on random assignment, so the ex post models cannot catch it out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots the level with and without the information for the Biden and Hill topic under each ex post model (400 draws of respondents; the 1,652 who measured it in the counterfactual formats keep one observed value, and everyone else is imputed or a donor's); the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The level and `tau` are discrete (1 to 6 and -5 to 5), so the copulas draw categories from an ordered logit or a probability forest, the constant model and the ex ante shifts round onto the observed values, and the shifts are solved within party so each party's mean effect is the hypothesis. Party enters the fits as two dummies, and the two arms are fit separately. The table counts potential outcomes off their support, summed over every outcome and arm: there are none.
+
+```{r}
+read_csv(file.path("studies", s2a, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+For each ex post model, the imputed answers of the respondents outside an arm are compared with the arm's observed answers (`output/fidelity_check.csv`): the standard deviation ratios run from `r sprintf("%.2f", min(s2a_fid$sd_ratio, na.rm = TRUE))` to `r sprintf("%.2f", max(s2a_fid$sd_ratio, na.rm = TRUE))` over the `r nrow(s2a_fid)` outcome-arm comparisons.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(s2a, control = "Y_biden_hill_info_control", treated = "Y_biden_hill_info_treatment", axis_label = "Level, Biden and Hill (1 to 6)", jitter = 0.08, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centered on its tick is unbiased; its width is the true sampling variability. The benchmark inquiries are shown, with the three estimators of the effect: DIM, Lin, and CATE (the counterfactual-format estimate).
+
+```{r}
+#| fig-width: 10
+#| fig-height: 9
+ex_post_plot(s2a, inquiries = str_subset(unique(s2a_d$inquiry), "^ate_"), fig_width = 10)
+```
+
+Neither DIM nor Lin is biased under any model (the largest bias is `r sprintf("%.3f", max(abs(filter(s2a_d, family != "Ex ante", method %in% c("DIM", "Lin"))$bias)))`). Coverage of DIM is `r s2a_rng(filter(s2a_d, family != "Ex ante", method == "DIM", kind == "ate")$coverage, 2)` under the ex post models. The more-minus-less estimators cover `r s2a_rng(filter(s2a_d, str_starts(kind, "ml"), family != "Ex ante")$coverage, 2)`, conservatively because the estimator sees one format's respondents and the inquiry is the mean over all of them.
+
+```{r}
+diagnosand_table(s2a, c("Sharp null", "Constant", "Copula OLS", "Forest"), inquiries = str_subset(unique(s2a_d$inquiry), "^ate_"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(s2a, "Ex ante", inquiries = str_subset(unique(s2a_d$inquiry), "^ate_"))
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(s2a)
+```
+
+</details>
+
+### Redesign
+
+A follow-up that asks again whether the information moves each topic's level needs to know how many respondents pin that down, topic by topic and party by party. The variations hold four models fixed: ex ante effects of 0 and 0.25 scale points on the level, the constant-effect model at the observed differences in means, and Copula OLS at rho = 1 (heterogeneous effects, carrying the counterfactual format's guesses as observed). The estimators compared (DIM and Lin) rely only on random assignment, so no ex post model is chosen to break an assumption. The counterfactual-format estimate is not varied: its target is a belief, and its standard deviation is already in the diagnosis. The mean change under each format is descriptive and is not varied either.
+
+The variations change one thing at a time from the design as run (2,475 respondents, two thirds in the counterfactual formats and a third in the change format, no blocking): the number of respondents (2,475 to 10,000), the share in the counterfactual formats (0.5, 0.67, and 0.8, split equally between the two counterfactual formats), and blocking on party. The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement; parties and Kavanaugh versions keep their realized proportions. The as-run assignment (complete random assignment over three formats) is defined for any N, so the baseline is the design as run. Untested: more than five topics per respondent, and nonresponse that differs by format. Because the benchmark uses only the counterfactual formats, sending more of the sample to them is the lever; the change format's share matters only for the mean change, which has no hypothesis here.
+
+```{r}
+s2a_base <- function(x) filter(x, near(cf_share, 2 / 3), !blocked)
+s2a_first <- function(x, level = 0.8) {
+  # The first simulated size at which power passes 0.8, with that power.
+  y <- x |> filter(power > level) |> slice_min(n)
+  if (nrow(y) == 0) sprintf("no simulated size up to %s", scales::label_comma()(max(x$n))) else sprintf("%s (%.2f)", scales::label_comma()(y$n), y$power)
+}
+s2a_at <- function(model, method, kind, size) {
+  x <- s2a_var |> s2a_base() |> filter(model == !!model, method == !!method, str_starts(inquiry, !!kind), n == size)
+  list(med = median(x$power), lo = min(x$power), hi = max(x$power), n_pass = sum(x$power > 0.8), cells = nrow(x))
+}
+s2a_med <- function(model, method, kind) {
+  s2a_var |> s2a_base() |> filter(model == !!model, method == !!method, str_starts(inquiry, !!kind)) |> summarize(power = median(power), .by = n)
+}
+s2a_ate <- "Ex ante, effect = 0.25, slope = 0"
+```
+
+```{r}
+#| fig-width: 11
+#| fig-height: 5
+#| fig-cap: "Power to detect an effect of 0.25 scale points of the information on the level, by number of respondents (log scale). One panel per topic and party; the lines are the estimators of that inquiry (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s2a_var |>
+  s2a_base() |>
+  filter(model == s2a_ate, str_starts(inquiry, "ate_"), method %in% c("DIM", "Lin")) |>
+  mutate(
+    party = str_to_sentence(str_extract(inquiry, "(democrat|republican)$")),
+    topic = s2a_topics[str_extract(inquiry, str_c("(", str_flatten(names(s2a_topics), "|"), ")(?=_(democrat|republican)$)"))]
+  )
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "topic", rows = "party", x_label = "Respondents", base_size = 9)
+```
+
+An effect of 0.25 scale points on the level is detected with median power `r sprintf("%.2f", s2a_at(s2a_ate, "DIM", "ate_", 2475)$med)` across the 12 cells at the 2,475 respondents as run (`r sprintf("%.2f", s2a_at(s2a_ate, "DIM", "ate_", 2475)$lo)` to `r sprintf("%.2f", s2a_at(s2a_ate, "DIM", "ate_", 2475)$hi)`; `r s2a_at(s2a_ate, "DIM", "ate_", 2475)$n_pass` of 12 cells pass 0.8), `r sprintf("%.2f", s2a_at(s2a_ate, "DIM", "ate_", 5000)$med)` at 5,000 (`r s2a_at(s2a_ate, "DIM", "ate_", 5000)$n_pass` of 12), and `r sprintf("%.2f", s2a_at(s2a_ate, "DIM", "ate_", 10000)$med)` at 10,000 (`r s2a_at(s2a_ate, "DIM", "ate_", 10000)$n_pass` of 12). The median first passes 0.8 at `r s2a_first(s2a_med(s2a_ate, "DIM", "ate_"))` for DIM and `r s2a_first(s2a_med(s2a_ate, "Lin", "ate_"))` for Lin.
+
+```{r}
+s2a_sd_ratio <- function(cond) {
+  ref <- s2a_var |> filter(n == 2475, near(cf_share, 2 / 3), !blocked, method == "DIM") |> select(model, inquiry, sd0 = sd_estimate)
+  s2a_var |> filter(n == 2475, method == "DIM", {{ cond }}) |> left_join(ref, by = c("model", "inquiry")) |>
+    filter(str_starts(inquiry, "ate_")) |> summarize(ratio = mean(sd_estimate / sd0)) |> pull(ratio)
+}
+```
+
+Allocation matters for the benchmark: sending 0.8 of the sample to the counterfactual formats changes the standard deviation of the benchmark estimates by `r sprintf("%+.0f", 100 * (s2a_sd_ratio(near(cf_share, 0.8) & !blocked) - 1))` percent and sending half changes it by `r sprintf("%+.0f", 100 * (s2a_sd_ratio(near(cf_share, 0.5) & !blocked) - 1))` percent, against the as-run two thirds. Blocking on party changes it by `r sprintf("%+.1f", 100 * (s2a_sd_ratio(blocked) - 1))` percent. Coverage is `r sprintf("%.2f", min(filter(s2a_var, method %in% c("DIM", "Lin"))$coverage))` to `r sprintf("%.2f", max(filter(s2a_var, method %in% c("DIM", "Lin"))$coverage))` across the variations, and the rejection rate under no effect is `r str_flatten(sprintf("%.2f", range(filter(s2a_var, model == "Ex ante, effect = 0, slope = 0", method %in% c("DIM", "Lin"))$power)), " to ")`.
+
+<details><summary>All variations</summary>
+
+```{r}
+s2a_var |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), blocked = if_else(blocked, "yes", "no")) |>
+  arrange(inquiry, model, method, n, cf_share, blocked) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Counterfactual share` = cf_share, Blocked = blocked, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Counterfactual share`), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+```{r}
+s2a_mde <-
+  s2a_var |>
+  s2a_base() |>
+  filter(method == "DIM", str_starts(inquiry, "ate_")) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(mde = 2.8 * sd_estimate, estimand = str_to_sentence(str_extract(inquiry, "(democrat|republican)$")))
+```
+
+With 2,475 respondents the minimum detectable effect is `r str_flatten(sprintf("%.2f", range(s2a_mde$mde[s2a_mde$n == 2475])), " to ")` scale points on the level within a topic and party, against benchmark estimates of `r sprintf("%.2f", min(s2a_dim$published_estimate))` to `r sprintf("%.2f", max(s2a_dim$published_estimate))` in the paper. Detecting 0.25 points in a typical cell first reaches power 0.8 at `r s2a_first(s2a_med(s2a_ate, "DIM", "ate_"))`.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: "The smallest effect detected with power 0.8, by number of respondents (log scale), for the difference in means, for each topic and party, in points of the 1 to 6 scale. The dotted line marks the design as run."
+gg_df <- s2a_mde |> mutate(estimand = fct_relevel(estimand, "Democrat", "Republican"))
+mde_plot(gg_df, as_run = 2475, x_label = "Respondents", y_label = "Minimum detectable effect (scale points)", base_size = 10)
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the models the variations hold fixed. A follow-up that wants the benchmark topic by topic and party by party needs the sizes above; one that wants an effect pooled over topics needs far fewer, because the five topics share respondents, and this design does not estimate a pooled inquiry. The counterfactual-format estimate is cheap, with a standard deviation a fraction of the benchmark's, but answers a different question, so a follow-up that reports it should report the difference-in-means benchmark beside it.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(s2a, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(s2a, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(s2a, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(s2a, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory's 2,475 is the paper's N and the deposit's respondent count; the arm sizes sum to it. The deposit's `Z_label` is missing for respondents with a missing outcome, so the arm is read from `format_whichFirst`. The inventory row calls the design a factorial of format and information; it is three arms of one assignment, because the information is crossed with the format only within the counterfactual format. The Study 2a data are read from the maintained replication repository (`graham_coppock_2021/maintained/output/data_study1-3_clean.rds`, built from the deposit by `clean_studies.R`). Not declared: independents' effects, effects pooled over topics, the counterfactual-format accuracy tables (D.3 to D.5), the paper's sign-agreement tallies, and Figure 5's nonrandomized counterfactual analysis of respondents who may have met the information before the survey. Respondents' answers across topics are modeled only through donors, not through a within-respondent correlation.
+
+## Study 2b: four question formats over four topics
+
+### Declaration
+
+```{r}
+design_source(s2b)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `diagnose_each()` and holds everything else fixed.
+
+- **Model.** The `r sum(s2b_arms$respondents)` respondents of a survey with a format (the paper's N; four of the 1,114 in the deposit have none), each of whom answered about the same four topics: the Biden and Hill accusation, the DREAM Act, Obama's torture executive order, and Trump's coal policy. The deposit holds one row per respondent and topic; the declared unit is the respondent, with a column per topic and outcome, because the format is a respondent-level assignment. Four outcomes per topic. The level `Y` (0 or 1, so effects are in probability points) is asked in the two counterfactual formats (the simultaneous format asks it too, but the declaration uses only its effect estimate). The counterfactual-format effect estimate `tau` (-1, 0, or 1) is the respondent's level with the information minus the level without it, one of which is a guess; `tau_sim` is the same estimate from the simultaneous format, where both levels are asked together (the paper's appendix E). The change answer `YC` (more, no change, or less, scored 1, 0, or -1) is asked in the change format and, in the counterfactual and simultaneous formats, is the sign of `tau`. Covariates are party (two dummies; pure independents are in the sample and the schedule), ideology, age, sex, education, and race. The level block (`Y` and `tau` under the information and without it, `r s2b_nonresponse$respondents[1]` respondents in the counterfactual formats) is completed by `model_set()`. The change block (`YC`, `r s2b_nonresponse$respondents[3]` respondents in the change format) and the simultaneous block (`tau_sim`, `r s2b_nonresponse$respondents[4]` respondents) each have one format, so nobody reveals a second answer to contrast and their columns are the observed answers. A respondent outside a block takes the whole row of a donor drawn at random from the block's respondents of the same party (a hot deck, fixed once so every model shares it), so a re-randomized respondent has a schedule in any format. The change and simultaneous answers do not vary by model: no model says how they relate to the effect on the level, so the comparison is the data's. Item nonresponse is held fixed across arms: `r s2b_nonresponse$missing[1]` of `r s2b_nonresponse$asked[1]` level cells, `r s2b_nonresponse$missing[2]` of `r s2b_nonresponse$asked[2]` `tau` cells, `r s2b_nonresponse$missing[3]` of `r s2b_nonresponse$asked[3]` change cells, and `r s2b_nonresponse$missing[4]` of `r s2b_nonresponse$asked[4]` simultaneous cells are missing.
+- **Inquiries.** For each topic and for Democrats and Republicans separately (the paper does not analyse pure independents), four quantities, 32 inquiries in all. `ate_` is the effect of the information on the level, the experimental benchmark that only the counterfactual formats can provide. `ml_change_`, `ml_cf_`, and `ml_simultaneous_` are the mean reported change under each format, the more-minus-less statistic; for the counterfactual format the inquiry averages the two informations equally. The paper sets these beside the benchmark, mainly by their sign, and never contrasts them as a difference, so the contrast its argument rests on is the pair `ate_` and `ml_`.
+- **Data strategy.** Simple random assignment of respondents to four formats with probability one quarter each, the information shown or withheld within the counterfactual format being part of the same draw. The procedure is not documented. The realized sizes (`r str_flatten(s2b_arms$respondents[match(c("change", "cf_treatment", "cf_control", "simultaneous"), s2b_arms$arm)], ", ")` in the change, counterfactual-with-information, counterfactual-without-information, and simultaneous formats) are consistent with independent draws (chi-square `r sprintf("%.2f", s2b_assign$chi2)` on `r s2b_assign$df` df, lower tail `r sprintf("%.2f", s2b_assign$p_lower)`), so `assignment_procedure()` calls them simple. The arm is recovered for every respondent from `format_whichFirst`. The measurement step reveals the level and `tau` only in the counterfactual formats, `tau_sim` only in the simultaneous format, and builds the change answer from the arm: the observed answer in the change format and the sign of `tau` elsewhere.
+- **Answer strategy.** The paper's estimators, per topic and party. The difference in means of the level between the two counterfactual formats (HC2, the benchmark) and the mean of `tau` over both (HC2, the counterfactual-format estimate) both target `ate_`, as does the mean of `tau_sim` in the simultaneous format (the simultaneous estimate); they differ because `tau` and `tau_sim` carry the respondents' guesses. Lin's adjustment for ideology, age, sex, education, race, is added for `ate_`. The more-minus-less statistic is the mean change answer in a format (clustered on respondent, which here is a singleton cluster). Not estimated: the paper's sign-agreement tallies, effects pooled over topics, and the descriptive tables of accuracy (Tables D.4 and D.5).
+
+#### The real data
+
+On the real data the declared estimators return every published estimate and standard error the maintained replication reports for Study 2b: the difference in means the counterfactual-format estimate, the simultaneous-format estimate, and the more-minus-less statistic in each of three formats, each for four topics and two parties. The maintained code takes the same regressions from the deposit; `reproduces` compares to eight decimals.
+
+```{r}
+s2b_real |>
+  filter(!is.na(published_estimate)) |>
+  summarize(
+    Estimators = n(), Reproduced = sum(reproduces, na.rm = TRUE),
+    `Largest estimate difference` = max(abs(declared_estimate - published_estimate)),
+    `Largest SE difference` = max(abs(declared_se - published_se)),
+    .by = method
+  ) |>
+  mutate(Estimator = recode_values(method, "DIM" ~ "Difference in means (ate)", "CATE" ~ "Counterfactual format (ate)", "Simultaneous" ~ "Simultaneous format (ate)", "ML" ~ "More-minus-less (ml)")) |>
+  select(Estimator, Estimators, Reproduced, `Largest estimate difference`, `Largest SE difference`) |>
+  gt() |>
+  fmt_scientific(starts_with("Largest"), decimals = 1) |>
+  tab_options(table.font.size = "small")
+```
+
+Lin's adjustment has no published value (8 more estimators). The 8 benchmark estimates run from `r sprintf("%.2f", min(s2b_dim$published_estimate))` to `r sprintf("%.2f", max(s2b_dim$published_estimate))`, with standard errors of `r str_flatten(sprintf("%.2f", range(s2b_dim$published_se)), " to ")`; the counterfactual-format estimates are closer to zero than the benchmark in `r sum(abs(s2b_cate$published_estimate) < abs(s2b_dim$published_estimate))` of 8 cells and have standard errors of `r str_flatten(sprintf("%.2f", range(s2b_cate$published_se)), " to ")`; the simultaneous-format estimates have standard errors of `r str_flatten(sprintf("%.2f", range(s2b_sim$published_se)), " to ")`. The full comparison is folded below.
+
+<details><summary>Every estimate, published and declared</summary>
+
+```{r}
+s2b_real |>
+  mutate(estimator = str_c(inquiry, " ", method)) |>
+  select(Estimator = estimator, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  mutate(Reproduces = case_when(is.na(Reproduces) ~ "not published", Reproduces ~ "yes", .default = "no")) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Diagnosis
+
+```{r}
+s2b_rng <- function(x, digits = 2) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x))), " to ")
+s2b_pow <- function(design, method = "DIM", kind = "ate") s2b_d |> filter(str_starts(design, !!design), .data$method == !!method, .data$kind == !!kind)
+s2b_null <- s2b_d |> filter(design == "Sharp null")
+```
+
+The paper's benchmark effects are large next to their standard errors: `r sum(abs(s2b_dim$published_estimate / s2b_dim$published_se) > 1.96)` of the 8 estimates are more than 1.96 standard errors from zero. The diagnosis asks what the design could detect and how well each estimator recovers its target.
+
+The ex ante models add a hypothesized effect to every topic's level, in probability points (the level is 0 or 1), and round each result onto the outcome's own values so the average effect holds. The figure shows power for the benchmark inquiries, one panel per topic and party; the two lines in a panel are the difference in means (DIM) and Lin's adjustment. The counterfactual-format estimate has no line: it estimates the respondents' guess at the effect, which the ex ante models do not move.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+#| fig-cap: "Power by ex ante effect of the information on the level, in probability points. One panel per topic and party; the lines are the estimators of that inquiry (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+power_plot(s2b, x = "effect", x_label = "Effect of the information on the level (probability points)", keep = slope == 0 & method %in% c("DIM", "Lin"),
+  inquiries = str_subset(unique(s2b_d$inquiry), "^ate_"))
+```
+
+Size holds: under the sharp null the rejection rate of the difference in means is `r s2b_rng(s2b_null$power[s2b_null$method == "DIM" & s2b_null$kind == "ate"], 3)` across the 8 benchmark inquiries and Lin's adjustment's `r s2b_rng(s2b_null$power[s2b_null$method == "Lin"], 3)` (the simulation standard error of a 0.05 rate in 500 simulations is 0.01). Coverage under the ex ante models is `r s2b_rng(filter(s2b_d, family == "Ex ante", method == "DIM", kind == "ate")$coverage, 2)` for DIM and `r s2b_rng(filter(s2b_d, family == "Ex ante", method == "Lin")$coverage, 2)` for Lin. An effect of 0.05, about the size of the median benchmark estimate in the paper (`r sprintf("%.2f", median(abs(s2b_dim$published_estimate)))`), is detected with median power `r sprintf("%.2f", median(s2b_pow("Ex ante, effect = 0.05, slope = 0")$power))` across the 8 cells (`r s2b_rng(s2b_pow("Ex ante, effect = 0.05, slope = 0")$power)`), and an effect of 0.1 with `r sprintf("%.2f", median(s2b_pow("Ex ante, effect = 0.1, slope = 0")$power))`. The standard deviation of the DIM estimates is `r s2b_rng(filter(s2b_d, design == "Ex ante, effect = 0.05, slope = 0", method == "DIM", kind == "ate")$sd_estimate)` probability points, and Lin's adjustment changes it by `r s2b_rng(100 * (filter(s2b_d, design == "Ex ante, effect = 0.05, slope = 0", method == "Lin")$sd_estimate / filter(s2b_d, design == "Ex ante, effect = 0.05, slope = 0", method == "DIM", kind == "ate")$sd_estimate - 1), 1)` percent.
+
+The counterfactual-format estimate averages `tau`, each respondent's own estimate of the effect, so it targets what respondents believe the information does. The ex post models carry the observed guesses, and under the sharp null, where the information does nothing to the level, its average absolute bias over the 8 cells is `r sprintf("%.3f", mean(abs(s2b_null$bias[s2b_null$method == "CATE" & s2b_null$kind == "ate"])))` points and it rejects `r sprintf("%.2f", mean(s2b_null$power[s2b_null$method == "CATE" & s2b_null$kind == "ate"]))` of the time, with a standard deviation of only `r sprintf("%.2f", mean(s2b_null$sd_estimate[s2b_null$method == "CATE" & s2b_null$kind == "ate"]))`. On the real data the two estimates differ by less than one standard error of the benchmark in `r sum(abs(s2b_dim$published_estimate - s2b_cate$published_estimate) < s2b_dim$published_se)` of the 8 cells. Where respondents' guesses are accurate the estimate recovers the benchmark, and where they are off it has no way to know.
+
+Every benchmark estimator here relies only on random assignment, so the ex post models cannot catch it out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots the level with and without the information for the Biden and Hill topic under each ex post model (400 draws of respondents; the respondents who measured it in the counterfactual formats keep one observed value, and everyone else is imputed or a donor's); the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The level and `tau` are discrete (0 or 1 and -1 to 1), so the copulas draw categories from a logit or a probability forest, the constant model and the ex ante shifts round onto the observed values, and the shifts are solved within party so each party's mean effect is the hypothesis. Party enters the fits as two dummies, and the two arms are fit separately. The table counts potential outcomes off their support, summed over every outcome and arm: there are none.
+
+```{r}
+read_csv(file.path("studies", s2b, "output", "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+For each ex post model, the imputed answers of the respondents outside an arm are compared with the arm's observed answers (`output/fidelity_check.csv`): the standard deviation ratios run from `r sprintf("%.2f", min(s2b_fid$sd_ratio, na.rm = TRUE))` to `r sprintf("%.2f", max(s2b_fid$sd_ratio, na.rm = TRUE))` over the `r nrow(s2b_fid)` outcome-arm comparisons.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(s2b, control = "Y_biden_hill_info_control", treated = "Y_biden_hill_info_treatment", axis_label = "Level, Biden and Hill (0 or 1)", jitter = 0.08, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centered on its tick is unbiased; its width is the true sampling variability. The benchmark inquiries are shown, with the three estimators of the effect: DIM, Lin, and CATE (the counterfactual-format estimate).
+
+```{r}
+#| fig-width: 10
+#| fig-height: 9
+ex_post_plot(s2b, inquiries = str_subset(unique(s2b_d$inquiry), "^ate_"), fig_width = 10)
+```
+
+Neither DIM nor Lin is biased under any model (the largest bias is `r sprintf("%.3f", max(abs(filter(s2b_d, family != "Ex ante", method %in% c("DIM", "Lin"))$bias)))`). Coverage of DIM is `r s2b_rng(filter(s2b_d, family != "Ex ante", method == "DIM", kind == "ate")$coverage, 2)` under the ex post models. The more-minus-less estimators cover `r s2b_rng(filter(s2b_d, str_starts(kind, "ml"), family != "Ex ante")$coverage, 2)`, conservatively because the estimator sees one format's respondents and the inquiry is the mean over all of them.
+
+```{r}
+diagnosand_table(s2b, c("Sharp null", "Constant", "Copula OLS", "Forest"), inquiries = str_subset(unique(s2b_d$inquiry), "^ate_"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(s2b, "Ex ante", inquiries = str_subset(unique(s2b_d$inquiry), "^ate_"))
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(s2b)
+```
+
+</details>
+
+### Redesign
+
+A follow-up that asks again whether the information moves each topic's level needs to know how many respondents pin that down, topic by topic and party by party. The variations hold four models fixed: ex ante effects of 0 and 0.05 on the level (probability points), the constant-effect model at the observed differences in means, and Copula OLS at rho = 1 (heterogeneous effects, carrying the counterfactual format's guesses as observed). The estimators compared (DIM and Lin) rely only on random assignment, so no ex post model is chosen to break an assumption. The counterfactual-format estimate is not varied: its target is a belief, and its standard deviation is already in the diagnosis. The mean change under each format is descriptive and is not varied either.
+
+The variations change one thing at a time from the design as run (1,110 respondents, half in the counterfactual formats and a quarter in each of the others, no blocking): the number of respondents (1,110 to 5,000), the share in the counterfactual formats (0.34, 0.5, and 0.66, split equally within the counterfactual formats and within the others), and blocking on party. The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement; parties and Kavanaugh versions keep their realized proportions. The as-run assignment (complete random assignment over three formats) is defined for any N, so the baseline is the design as run. Untested: more than five topics per respondent, and nonresponse that differs by format. Because the benchmark uses only the counterfactual formats, sending more of the sample to them is the lever; the change format's share matters only for the mean change, which has no hypothesis here.
+
+```{r}
+s2b_base <- function(x) filter(x, near(cf_share, 0.5), !blocked)
+s2b_first <- function(x, level = 0.8) {
+  # The first simulated size at which power passes 0.8, with that power.
+  y <- x |> filter(power > level) |> slice_min(n)
+  if (nrow(y) == 0) sprintf("no simulated size up to %s", scales::label_comma()(max(x$n))) else sprintf("%s (%.2f)", scales::label_comma()(y$n), y$power)
+}
+s2b_at <- function(model, method, kind, size) {
+  x <- s2b_var |> s2b_base() |> filter(model == !!model, method == !!method, str_starts(inquiry, !!kind), n == size)
+  list(med = median(x$power), lo = min(x$power), hi = max(x$power), n_pass = sum(x$power > 0.8), cells = nrow(x))
+}
+s2b_med <- function(model, method, kind) {
+  s2b_var |> s2b_base() |> filter(model == !!model, method == !!method, str_starts(inquiry, !!kind)) |> summarize(power = median(power), .by = n)
+}
+s2b_ate <- "Ex ante, effect = 0.05, slope = 0"
+```
+
+```{r}
+#| fig-width: 11
+#| fig-height: 5
+#| fig-cap: "Power to detect an effect of 0.05 (probability points) of the information on the level, by number of respondents (log scale). One panel per topic and party; the lines are the estimators of that inquiry (DIM and Lin). Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s2b_var |>
+  s2b_base() |>
+  filter(model == s2b_ate, str_starts(inquiry, "ate_"), method %in% c("DIM", "Lin")) |>
+  mutate(
+    party = str_to_sentence(str_extract(inquiry, "(democrat|republican)$")),
+    topic = s2b_topics[str_extract(inquiry, str_c("(", str_flatten(names(s2b_topics), "|"), ")(?=_(democrat|republican)$)"))]
+  )
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "topic", rows = "party", x_label = "Respondents", base_size = 9)
+```
+
+An effect of 0.05 on the level is detected with median power `r sprintf("%.2f", s2b_at(s2b_ate, "DIM", "ate_", 1110)$med)` across the 8 cells at the 1,110 respondents as run (`r sprintf("%.2f", s2b_at(s2b_ate, "DIM", "ate_", 1110)$lo)` to `r sprintf("%.2f", s2b_at(s2b_ate, "DIM", "ate_", 1110)$hi)`; `r s2b_at(s2b_ate, "DIM", "ate_", 1110)$n_pass` of 8 cells pass 0.8), `r sprintf("%.2f", s2b_at(s2b_ate, "DIM", "ate_", 2500)$med)` at 2,500 (`r s2b_at(s2b_ate, "DIM", "ate_", 2500)$n_pass` of 8), and `r sprintf("%.2f", s2b_at(s2b_ate, "DIM", "ate_", 5000)$med)` at 5,000 (`r s2b_at(s2b_ate, "DIM", "ate_", 5000)$n_pass` of 8). The median first passes 0.8 at `r s2b_first(s2b_med(s2b_ate, "DIM", "ate_"))` for DIM and `r s2b_first(s2b_med(s2b_ate, "Lin", "ate_"))` for Lin.
+
+```{r}
+s2b_sd_ratio <- function(cond) {
+  ref <- s2b_var |> filter(n == 1110, near(cf_share, 0.5), !blocked, method == "DIM") |> select(model, inquiry, sd0 = sd_estimate)
+  s2b_var |> filter(n == 1110, method == "DIM", {{ cond }}) |> left_join(ref, by = c("model", "inquiry")) |>
+    filter(str_starts(inquiry, "ate_")) |> summarize(ratio = mean(sd_estimate / sd0)) |> pull(ratio)
+}
+```
+
+Allocation matters for the benchmark: sending 0.66 of the sample to the counterfactual formats changes the standard deviation of the benchmark estimates by `r sprintf("%+.0f", 100 * (s2b_sd_ratio(near(cf_share, 0.66) & !blocked) - 1))` percent and sending 0.34 changes it by `r sprintf("%+.0f", 100 * (s2b_sd_ratio(near(cf_share, 0.34) & !blocked) - 1))` percent, against the as-run half. Blocking on party (complete assignment within party, the nearest blocked design to the simple assignment as run) changes it by `r sprintf("%+.1f", 100 * (s2b_sd_ratio(blocked) - 1))` percent. Coverage is `r sprintf("%.2f", min(filter(s2b_var, method %in% c("DIM", "Lin"))$coverage))` to `r sprintf("%.2f", max(filter(s2b_var, method %in% c("DIM", "Lin"))$coverage))` across the variations, and the rejection rate under no effect is `r str_flatten(sprintf("%.2f", range(filter(s2b_var, model == "Ex ante, effect = 0, slope = 0", method %in% c("DIM", "Lin"))$power)), " to ")`.
+
+<details><summary>All variations</summary>
+
+```{r}
+s2b_var |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), blocked = if_else(blocked, "yes", "no")) |>
+  arrange(inquiry, model, method, n, cf_share, blocked) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Counterfactual share` = cf_share, Blocked = blocked, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `Counterfactual share`), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+```{r}
+s2b_mde <-
+  s2b_var |>
+  s2b_base() |>
+  filter(method == "DIM", str_starts(inquiry, "ate_")) |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(mde = 2.8 * sd_estimate, estimand = str_to_sentence(str_extract(inquiry, "(democrat|republican)$")))
+```
+
+With 1,110 respondents the minimum detectable effect is `r str_flatten(sprintf("%.2f", range(s2b_mde$mde[s2b_mde$n == 1110])), " to ")` probability points on the level within a topic and party, against benchmark estimates of `r sprintf("%.2f", min(s2b_dim$published_estimate))` to `r sprintf("%.2f", max(s2b_dim$published_estimate))` in the paper. Detecting 0.05 in a typical cell first reaches power 0.8 at `r s2b_first(s2b_med(s2b_ate, "DIM", "ate_"))`.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: "The smallest effect detected with power 0.8, by number of respondents (log scale), for the difference in means, for each topic and party, in probability points. The dotted line marks the design as run."
+gg_df <- s2b_mde |> mutate(estimand = fct_relevel(estimand, "Democrat", "Republican"))
+mde_plot(gg_df, as_run = 1110, x_label = "Respondents", y_label = "Minimum detectable effect (probability points)", base_size = 10)
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the models the variations hold fixed. A follow-up that wants the benchmark topic by topic and party by party needs the sizes above; one that wants an effect pooled over topics needs far fewer, because the four topics share respondents, and this design does not estimate a pooled inquiry. The counterfactual-format estimate is cheap, with a standard deviation a fraction of the benchmark's, but answers a different question, so a follow-up that reports it should report the difference-in-means benchmark beside it.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(s2b, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(s2b, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(s2b, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(s2b, "variations.R")
+```
+
+</details>
+
+**Known issues.** The inventory's 1,110 is the paper's N; the deposit has 1,114 respondents, four of whom have no assigned format and are outside the declared sample. The deposit's `Z_label` is missing for respondents with a missing outcome, so the arm is read from `format_whichFirst`. The inventory row calls the design a factorial of format and information; it is four arms of one assignment, because the information is crossed with the format only within the counterfactual format. The Study 2b data are read from the maintained replication repository (`graham_coppock_2021/maintained/output/data_study1-3_clean.rds`, built from the deposit by `clean_studies.R`). Not declared: independents' effects, effects pooled over topics, the counterfactual-format accuracy tables (D.3 to D.5), the paper's sign-agreement tallies. Respondents' answers across topics are modeled only through donors, not through a within-respondent correlation.
 
 ## Study 3
 

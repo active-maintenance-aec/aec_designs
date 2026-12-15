@@ -88,7 +88,7 @@ diagnose_models <- function(models, sims, stage) {
 
 if (smoke) {
   p <- parameters |> filter(cell == "field")
-  models <- model_grid(p)[c(1, 5, 12), ]
+  models <- model_grid(p)[c(1, 5, 6), ]
   smoke_out <- diagnose_models(models, 4, "smoke")
   print(smoke_out |> count(cell, model, estimator))
   print(smoke_out |> filter(inquiry == "slope") |> select(model, estimator, mean_estimate, power, failed, sims), n = Inf)
@@ -114,18 +114,3 @@ if (stage %in% c("all", "models")) {
   write_csv(meta_diagnosands, file.path(output_dir, "meta_diagnosands.csv"))
 }
 
-# Selection models, rerun under the study-level rule ----
-# The first run redrew a rejected estimate and kept its study's shared effect; selection acts on the study (see
-# draw_estimates). This stage reruns only the selection models (stage = "selection"), writes output/cells/selection/ and
-# output/selection_diagnosands.csv, and replaces the `selection` rows of meta_diagnosands.csv, leaving every other row as run.
-if (stage == "selection") {
-  sel <-
-    parameters |>
-    arrange(match(cell, c("field", "survey", "ethnicity"))) |>
-    split(~cell) |>
-    map(\(p) diagnose_models(model_grid(p) |> filter(label == "selection"), if (p$cell == "ethnicity") round(models_sims * 0.75) else models_sims, "selection")) |>
-    list_rbind()
-  write_csv(sel, file.path(output_dir, "selection_diagnosands.csv"))
-  old <- read_csv(file.path(output_dir, "meta_diagnosands.csv"), show_col_types = FALSE)
-  write_csv(old |> filter(model != "selection") |> bind_rows(sel) |> arrange(match(cell, c("field", "survey", "ethnicity"))), file.path(output_dir, "meta_diagnosands_merged.csv"))
-}

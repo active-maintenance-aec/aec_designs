@@ -196,7 +196,96 @@ bz_share_sd <- function(share_value) mean(filter(bz_variations, model == "Ex ant
 bz_at <- function(model_name, inquiry_name, n_value, share_value = 0.2, method_name = "DIM") filter(bz_variations, model == model_name, inquiry == inquiry_name, method == method_name, abs(share - share_value) < 1e-9, n == n_value)
 ```
 
-**Abstract.** Coppock and McClellan (2019) replicated five survey experiments on a sample of 3,504 Lucid respondents. Four of the five are declared here: the welfare wording experiment, the Asian disease framing experiment, the Kam and Simas risk framing experiment, and the Berinsky death-panel rumor correction experiment.
+```{r}
+hx_study <- "coppock_mcclellan_2019_study_hiscox"
+hx_out <- file.path("studies", hx_study, "output")
+comma <- scales::label_comma()
+hx_variations <- read_csv(file.path(hx_out, "variations.csv"), show_col_types = FALSE)
+hx_recheck <- read_csv(file.path(hx_out, "variations_size_recheck.csv"), show_col_types = FALSE)
+hx_split <- read_csv(file.path(hx_out, "split_check.csv"), show_col_types = FALSE) |> deframe()
+hx_assign <- read_csv(file.path(hx_out, "assignment_check.csv"), show_col_types = FALSE) |> column_to_rownames("test")
+hx_cross <- read_csv(file.path(hx_out, "crossing_check.csv"), show_col_types = FALSE)
+hx_real <- read_csv(file.path(hx_out, "real_data_check.csv"), show_col_types = FALSE)
+hx_extra <- read_csv(file.path(hx_out, "real_data_extra.csv"), show_col_types = FALSE)
+hx_bench <- read_csv(file.path(hx_out, "benchmarks.csv"), show_col_types = FALSE)
+hx_diagnosands <- read_csv(file.path(hx_out, "diagnosands.csv"), show_col_types = FALSE) |> left_join(read_csv(file.path(hx_out, "models.csv"), show_col_types = FALSE), by = "design") |> mutate(method = str_extract(estimator, "[A-Za-z]+$"))
+hx_fidelity <- read_csv(file.path(hx_out, "fidelity_check.csv"), show_col_types = FALSE)
+hx_n <- hx_real$declared_n[1]
+hx_cells <- read_csv(file.path(hx_out, "crossing_check.csv"), show_col_types = FALSE)
+hx_est <- function(name) hx_real$declared_estimate[hx_real$inquiry == name]
+hx_se <- function(name) hx_real$declared_se[hx_real$inquiry == name]
+# One diagnosand row: a model, an inquiry, and a method
+hx_diag <- function(model_name, inquiry_name, method_name = "Additive") {
+  row <- filter(hx_diagnosands, design == model_name, estimator == str_c(inquiry_name, " ", method_name))
+  stopifnot(nrow(row) == 1)
+  list(power = row$power, coverage = row$coverage, sd = row$sd_estimate, estimand = row$mean_estimand, bias = row$bias)
+}
+hx_power <- function(model_name, inquiry_name, method_name = "Additive") sprintf("%.2f", hx_diag(model_name, inquiry_name, method_name)$power)
+hx_effects <- c("expert", "positive", "negative", "both")
+hx_diff_both <- hx_extra[hx_extra$inquiry == "diff_original_both" & str_starts(hx_extra$estimator, "Additive"), ]
+hx_max_bias <- max(abs(hx_diagnosands$bias))
+hx_null <- filter(hx_diagnosands, design == "Sharp null", inquiry %in% hx_effects)
+hx_null_range <- str_flatten(sprintf("%.3f", range(hx_null$power)), " to ")
+hx_null_cov <- str_flatten(sprintf("%.3f", range(hx_null$coverage)), " to ")
+hx_post_cov <- str_flatten(sprintf("%.2f", range(filter(hx_diagnosands, str_starts(design, "Constant|Copula|Forest"))$coverage)), " to ")
+hx_ante_cov <- str_flatten(sprintf("%.2f", range(filter(hx_diagnosands, family == "Ex ante")$coverage)), " to ")
+hx_fid_gap <- hx_fidelity |> filter(str_starts(model, "Copula|Forest|Constant")) |> summarize(max(abs(observed_mean - imputed_mean))) |> pull()
+hx_fid_ratio <- range(hx_fidelity$sd_ratio)
+# Lin's SD against the published regression's, for the four effects, under the ex ante models and the ex post models
+hx_lin_gain <-
+  hx_diagnosands |>
+  filter(inquiry %in% hx_effects, method %in% c("Additive", "Lin")) |>
+  select(design, inquiry, method, sd_estimate) |>
+  pivot_wider(names_from = method, values_from = sd_estimate) |>
+  mutate(gain = 100 * (1 - Lin / Additive))
+hx_lin_range <- range(hx_lin_gain$gain)
+# The first simulated size at which power passes 0.8 (NA when none does), the size simulated before it, and the power at the last size
+hx_plan <- function(model_name, inquiry_name, method_name = "Additive", share_value = 0.5, control_value = 0.25) {
+  grid <- hx_variations |>
+    filter(method == method_name, abs(share - share_value) < 1e-9, abs(control_share - control_value) < 1e-9, model == model_name, inquiry == inquiry_name) |>
+    arrange(n)
+  k <- which(grid$power > 0.8)[1]
+  list(n = grid$n[k], power = grid$power[k], prev_n = if (is.na(k) || k == 1) NA else grid$n[k - 1], prev_power = if (is.na(k) || k == 1) NA else grid$power[k - 1],
+    last_n = max(grid$n), last_power = grid$power[nrow(grid)])
+}
+hx_at <- function(model_name, inquiry_name, n_value, method_name = "Additive", share_value = 0.5, control_value = 0.25) {
+  out <- filter(hx_variations, model == model_name, inquiry == inquiry_name, method == method_name, n == n_value,
+    abs(share - share_value) < 1e-9, abs(control_share - control_value) < 1e-9)
+  stopifnot(nrow(out) == 1)
+  out
+}
+```
+
+```{r}
+# Spread of the alternatives' SDs against the published regression's, over the baseline allocation
+hx_sd_ratio <-
+  hx_variations |>
+  filter(abs(share - 0.5) < 1e-9, abs(control_share - 0.25) < 1e-9, inquiry %in% hx_effects) |>
+  select(model, n, inquiry, method, sd_estimate) |>
+  pivot_wider(names_from = method, values_from = sd_estimate)
+hx_lin_dev <- 100 * max(abs(1 - hx_sd_ratio$Lin / hx_sd_ratio$Additive))
+hx_sat_dev <- 100 * max(abs(1 - hx_sd_ratio$Saturated / hx_sd_ratio$Additive))
+hx_zero <- filter(hx_variations, model == "Sharp null", abs(share - 0.5) < 1e-9, abs(control_share - 0.25) < 1e-9, inquiry %in% hx_effects)
+hx_size_range <- str_flatten(sprintf("%.3f", range(hx_zero$power)), " to ")
+hx_size_cov <- str_flatten(sprintf("%.3f", range(hx_zero$coverage)), " to ")
+hx_recheck_zero <- filter(hx_recheck, abs(share - 0.5) < 1e-9, abs(control_share - 0.25) < 1e-9, inquiry %in% hx_effects)
+hx_recheck_text <- str_c("a rerun of the zero-effect model at ", comma(unique(hx_recheck$sims)), " simulations gives rejection of ",
+  str_flatten(sprintf("%.3f", range(hx_recheck_zero$power)), " to "), " and coverage of ", str_flatten(sprintf("%.3f", range(hx_recheck_zero$coverage)), " to "))
+hx_orig_size <- str_flatten(sprintf("%.3f", range(filter(hx_variations, model == "Ex ante, original effects", abs(share - 0.5) < 1e-9, abs(control_share - 0.25) < 1e-9, str_starts(inquiry, "diff_original"), method == "Additive")$power)), " to ")
+hx_mde <-
+  hx_variations |>
+  filter(method == "Additive", abs(share - 0.5) < 1e-9, abs(control_share - 0.25) < 1e-9, model == "Ex ante, both factors, effect = 0.05") |>
+  mutate(estimand = case_when(str_starts(inquiry, "diff") ~ "Difference from a benchmark", inquiry == "expert" ~ "Expert statement", .default = "Argument"), mde = 2.8 * sd_estimate)
+hx_mde_at <- function(kind) str_flatten(unique(sprintf("%.3f", range(hx_mde$mde[hx_mde$estimand == kind & hx_mde$n == 1811]))), " to ")
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry
+hx_n_for <- function(kind, effect) signif(mean((hx_mde$mde * sqrt(hx_mde$n))[hx_mde$estimand == kind])^2 / effect^2, 2)
+hx_check <- local({
+  row <- hx_at("Ex ante, both factors, effect = 0.05", "negative", 1811)
+  list(normal = pnorm(abs(row$mean_estimand) / row$sd_estimate - 1.96), simulated = row$power)
+})
+```
+
+**Abstract.** Coppock and McClellan (2019) replicated five survey experiments on a sample of 3,504 Lucid respondents. All five are declared here: the welfare wording experiment, the Asian disease framing experiment, the Kam and Simas risk framing experiment, the Hiscox free-trade experiment, and the Berinsky death-panel rumor correction experiment.
 
 The welfare wording experiment replicated the General Social Survey's on all 3,504 respondents, who read the spending question with "welfare", "assistance to the poor", or "caring for the poor", and compared the Lucid effects with the GSS's and MTurk's. The declaration formalizes the Lucid experiment as run, with the benchmarks held fixed at their published effects and the published regression as the answer strategy, and the declared estimator reproduces both published Lucid estimates and their standard errors. The diagnosis finds the estimator unbiased with standard errors that cover under every model. With the Lucid effect at its observed 0.613, the design detects the wording effect with power `r diagnosed_power("lucid_assistance")`, but it separates that effect from the 1984 GSS's (a gap of `r sprintf("%.3f", gap_of("diff_assistance_gss84")$gap)`) with power `r diagnosed_power("diff_assistance_gss84")` and from MTurk's (`r sprintf("%.3f", gap_of("diff_assistance_mturk")$gap)`) with `r diagnosed_power("diff_assistance_mturk")`. The redesign varies the number of respondents and the share given the control wording, and finds the allocation not worth changing. The lesson for the next experiment is that telling a convenience sample's effect from a benchmark's takes `r comma(plan("diff_assistance_gss84")$n)` respondents for the 1984 GSS and `r comma(plan("diff_assistance_mturk")$n)` for MTurk in the simulated grid, and that only if the benchmark is treated as known: with the benchmark's own sampling error, no Lucid sample separates gaps this small.
 
@@ -205,6 +294,8 @@ The Asian disease and Kam and Simas experiments split the same Lucid sample at r
 The Kam and Simas experiment (`r comma(ks_n)` respondents) asks whether that framing effect depends on risk acceptance, so the interaction is declared as an inquiry beside the average effect. The declared estimators reproduce the published average effect (`r sprintf("%.3f", ks_real$declared_estimate[ks_real$estimator == "ATE Base"])`, SE `r sprintf("%.3f", ks_real$declared_se[ks_real$estimator == "ATE Base"])`) and interaction (`r sprintf("%.3f", ks_observed_int)`, SE `r sprintf("%.3f", ks_real$declared_se[ks_real$estimator == "interaction Published"])`). The diagnosis finds the average effect easy to detect and the interaction, the experiment's purpose, hard: the standard deviation of its estimates is `r sprintf("%.1f", ks_sd_ratio)` times the average effect's. The redesign finds that a change of 0.2 in the framing effect across the risk acceptance scale first reaches power 0.8 at `r comma(ks_plan(ks_ex(-0.2), "interaction Published")$n)` respondents (`r sprintf("%.2f", ks_plan(ks_ex(-0.2), "interaction Published")$power)`), and a change of 0.1 at no simulated size up to `r comma(ks_plan(ks_ex(-0.1), "interaction Published")$last_n)`. The lesson is that an experiment built to test moderation should be sized for the interaction, which here costs about `r sprintf("%.0f", ks_sd_ratio^2)` times the respondents of an average effect of the same size.
 
 ## The welfare wording experiment
+
+The Hiscox experiment (`r comma(hx_n)` Lucid respondents, a 2 x 4 factorial of an expert statement and four arguments, the other `r comma(3504 - hx_n)` having answered Kam and Simas or neither) asks whether Lucid reproduces the effects found in the original, TESS, and MTurk samples. The declared estimator reproduces the four published coefficients and standard errors. The diagnosis finds the estimator unbiased with standard errors that cover, and a design that detects the expert statement (`r sprintf("%.3f", hx_est("expert"))`) and the negative argument (`r sprintf("%.3f", hx_est("negative"))`) but not the positive argument (`r sprintf("%.3f", hx_est("positive"))`): in the paper's pattern at an effect of 0.1, the positive argument's half-sized effect has power `r hx_power("Ex ante, both factors, effect = 0.1", "positive")`. The both-arguments effect sits `r sprintf("%.3f", hx_diff_both$estimate)` above the original study's, `r sprintf("%.1f", hx_diff_both$estimate / hx_diff_both$std.error)` standard errors with the benchmark held fixed. The redesign finds adjustment for five demographics worth under `r ceiling(hx_lin_dev)` percent in standard deviation, and recommends a valence control share of 0.366 and an expert probability of one half. The lesson is that the arguments, not the expert statement, set the sample size: an argument effect of 0.1 first passes power 0.8 at `r comma(hx_plan("Ex ante, both factors, effect = 0.1", "negative")$n)` respondents (`r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.1", "negative")$power)`) and one of 0.05 at `r comma(hx_plan("Ex ante, both factors, effect = 0.05", "negative")$n)` (`r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.05", "negative")$power)`).
 
 The Berinsky experiment (3,503 respondents, five conditions) asks whether a correction from a nonpartisan, Republican, or Democratic source reduces belief in the death-panel rumor. The declared estimator reproduces the four published effects against the control, all indistinguishable from zero (the largest, the Republican correction, is -0.077 with SE 0.043), where the original sample's corrections were about -0.18. The diagnosis finds the estimator unbiased with standard errors that cover, and a design that detects an effect of -0.15 with power 0.94 or more but an effect of -0.1 with only 0.62 to 0.68. The redesign finds covariate adjustment and allocation not worth changing. The lesson is that a null correction effect at this size is informative about large effects only: an effect of -0.1 first passes 0.8 at 7,000 respondents (power 0.89 to 0.92) and -0.05 at 28,000 (0.90 to 0.93).
 
@@ -850,6 +941,257 @@ design_source(ks_study, "split_check.R")
 </details>
 
 **Known issues.** The data are the maintained reproduction's `KamSimasReplicationStacked.RData` and `AsianDiseaseStacked.RData` (`~/git_projects/active_maintenance/coppock_mcclellan_2019/`; the Dataverse deposit is doi:10.7910/DVN/DDWWJW). The archive's README calls the OLS regressions Table 6, but the published article prints no such table (the estimates reach print in standardized form in Figure 2); its appendix Table 2 is the probit version, which is not declared, so the published numbers checked here are the maintained rewrite's. The paper's appendix gives the Lucid N as 1,629, the declared sample (1,689 answered the outcome). The inventory row gave the assignment as unknown; the sample was split at random between this experiment and the Asian disease experiment, and the assignment is recorded as independent draws. The row alignment of the two files is an inference (see the Asian disease section). `pfp1` is read as the choice in the first pair of programs, which the questionnaire's order and the variable's name suggest and the deposit does not document. The random split between the two experiments, the second pair of programs each respondent answered, the probit specifications, the MTurk and original samples, and the paper's standardized scale (Figure 2) are not declared.
+
+## The Hiscox free-trade experiment
+
+The paper's fourth experiment replicates Hiscox's (2006) test of how arguments and expert endorsement move support for free trade. Every respondent was independently assigned to read, or not, a statement from expert economists (`expert`) and, separately, to one of four conditions (`valence`): no argument (the control), a positive argument about free trade, a negative argument, or both. The 2 x 4 factorial has eight cells, the outcome is a binary free-trade question (1 = favorable), and the paper's regression of the answer on the two factors has four coefficients: the expert statement, and each argument against no argument. The Lucid replication has `r comma(hx_n)` respondents, the N the paper's appendix gives (section 2.4.2). The deposit also holds the original study (1,578 respondents who answered), TESS (2,084), and MTurk (2,972), which this page does not declare as experiments but uses as fixed benchmarks. The Lucid arm is reused in the [Coppock (2022)](coppock_2022.html) meta-study, which links here for the single-experiment declaration. The closest design sibling is Study 10 of [Coppock (2019a)](coppock_2019a.html), the same factorial with the same additive regression, but in three other samples (MTurk, GfK, and the original), weighted, and in the paper's standardized units; this declaration is on the Lucid data alone, in probability points, with no weights.
+
+### Declaration
+
+```{r}
+design_source(hx_study)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`, as the welfare declaration above does, and diagnosis swaps the model with `redesign(design, model = names(schedules))`.
+
+- **Model.** The `r comma(hx_n)` Lucid respondents who answered, each with eight potential outcomes: the free-trade answer (0 or 1) under each cell of the 2 x 4 factorial. The other `r comma(3504 - hx_n)` Lucid respondents did not answer this experiment (see Data strategy), so they are not units. The Hiscox rows have no covariate, but the Kam and Simas file holds five demographics (female, age, education, income, and ideology, with the deposit's imputed values for the 12 respondents missing one) for every Lucid respondent, in the same row order; the models condition on them. The outcome is binary, so every model draws 0 or 1: the copula from a probit, the forest from a probability forest, and the constant and ex ante models by rounding onto 0 and 1 at random, with the rounding balanced so each cell's average effect lands on the hypothesis. An effect on a binary outcome cannot move a respondent already at 1 upward, so a constant effect is heterogeneous in every model. The original, TESS, and MTurk respondents are not units in the model: the assignment of those samples is not documented in the deposit, so their effects enter as fixed numbers, the published estimates of the same regression (twelve values, the four coefficients in each of three samples).
+- **Inquiry.** The paper's four effects in the Lucid sample, in probability points: the expert statement's effect (averaged over the four valence conditions with equal weight), and each argument's effect against no argument (the positive, negative, and both-arguments conditions, each averaged over the two expert levels with equal weight). The paper's argument is that the Lucid effects match the effects in the other samples, so the declaration adds twelve differences: each Lucid effect minus the same coefficient in the original study, TESS, and MTurk. A difference subtracts a constant, so a difference of zero means the Lucid effect equals the other sample's published estimate, not that sample's population effect. The inquiries are unweighted, as the paper's are. The paper plots the effects in standardized units (Figures 2 and 4), which this page does not use.
+- **Data strategy.** The Lucid respondents were routed between two experiments: `r comma(hx_split[["Answered this experiment"]])` answered this one, `r comma(hx_split[["Answered Kam and Simas"]])` answered the Kam and Simas experiment, and `r hx_split[["Answered neither"]]` answered neither, and no respondent answered both, where unrelated row orders in the two files would have given about `r comma(round(hx_split[["Expected to answer both if the rows were unrelated"]]))` overlaps. The Asian disease experiment's answerers are the same respondents (its section above records the split as random, confirmed by Coppock, December 2026; the deposit does not document it). The routing is consistent with a random split: it does not depend on the five demographics or on the respondent's place in the file (a likelihood-ratio test of a logit on all six has chi-square `r sprintf("%.2f", hx_split[["LR chi-square, split on demographics and row order"]])` on `r hx_split[["df"]]` df, p = `r sprintf("%.2f", hx_split[["p, demographics and row order"]])`), and answering this experiment does not depend on the assigned arms (chi-square `r sprintf("%.2f", hx_split[["LR chi-square, answering on the assigned arms (all 3,504 rows)"]])` on `r hx_split[["df, answering on arms"]]` df, p = `r sprintf("%.2f", hx_split[["p, answering on arms"]])`, over all 3,504 rows, which carry an assignment whether or not the respondent saw the experiment). `r sprintf("%.3f", hx_split[["Share of answerers in this experiment"]])` of the answerers went to this experiment, which an even random split would produce with probability `r sprintf("%.3f", hx_split[["p, share equals one half (exact binomial)"]])` (exact binomial). The row alignment of the two files is an inference from the empty overlap and from age predicting the answer here (coefficient `r sprintf("%.3f", hx_split[["Age coefficient on the answer"]])`, p = `r sprintf("%.3f", hx_split[["p, age coefficient"]])`). The declared sample is the respondents who answered, because the assignment of someone who was not shown the question is not a treatment. The routing is declared as realized, not simulated. Assignment is independent draws: the expert statement with probability one half and the valence condition uniformly over the four. The deposit documents no procedure, and `assignment_procedure()` on the eight realized cell sizes at one eighth each returns simple: chi-square `r sprintf("%.2f", hx_assign["Eight cells, one eighth each", "chi2"])` on `r hx_assign["Eight cells, one eighth each", "df"]` df, lower tail `r sprintf("%.2f", hx_assign["Eight cells, one eighth each", "p_lower"])` (the expert statement alone, `r sprintf("%.2f", hx_assign["Expert statement, one half", "chi2"])` on `r hx_assign["Expert statement, one half", "df"]` df, lower tail `r sprintf("%.2f", hx_assign["Expert statement, one half", "p_lower"])`; the four valence conditions, `r sprintf("%.2f", hx_assign["Valence, one quarter each", "chi2"])` on `r hx_assign["Valence, one quarter each", "df"]` df, lower tail `r sprintf("%.2f", hx_assign["Valence, one quarter each", "p_lower"])`). The two factors are independent in the realized sample (chi-square `r sprintf("%.2f", hx_cross$chi2[1])` on `r hx_cross$df[1]` df, p = `r sprintf("%.2f", hx_cross$p[1])`). The answer is measured after assignment. A difference's outcome is the answer with the other sample's four coefficients taken off the regressors they belong to, built in `declare_measurement()`.
+- **Answer strategy.** The published estimator is the additive regression of the answer on the expert statement and the valence condition, with HC2 standard errors (`lm_robust`), whose four coefficients are the four effects (labeled Additive). The alternatives are the saturated estimator (each factor interacted with the other, centered, one fit per factor; Saturated) and Lin's estimator adding the five demographics (Lin). A difference from another sample is the same additive regression on the shifted outcome, so its estimate is the Lucid estimate minus the constant and its standard error is the Lucid regression's: it treats the other sample's published estimate as known and carries none of its sampling error (SEs of 0.015 to 0.033 across the twelve coefficients). Only the Additive estimator is declared for the differences. The paper reports no other specification of this experiment on Lucid.
+
+#### The real data
+
+On the real data the declared estimator returns the four coefficients, standard errors, and N in the maintained rewrite's Table 7 (the deposit's script 07: `lm()` with HC2 standard errors from `starprep()`), to machine precision. The paper prints these effects only in standardized form in its Figure 2.
+
+```{r}
+hx_real |>
+  mutate(inquiry = str_to_sentence(inquiry), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, `Published N` = published_n, `Declared N` = declared_n, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(c(`Published estimate`, `Declared estimate`, `Published SE`, `Declared SE`), decimals = 4) |>
+  fmt_integer(c(`Published N`, `Declared N`)) |>
+  tab_options(table.font.size = "small")
+```
+
+The differences are not in the paper. The Lucid expert effect (`r sprintf("%.3f", hx_est("expert"))`) matches the original study's, the Lucid effects of the positive and both-arguments conditions are above the original's (less negative), and the largest gap is the both-arguments condition: `r sprintf("%.3f", hx_extra$estimate[hx_extra$inquiry == "diff_original_both" & str_starts(hx_extra$estimator, "Additive")])` above the original's, `r sprintf("%.1f", hx_extra$estimate[hx_extra$inquiry == "diff_original_both" & str_starts(hx_extra$estimator, "Additive")] / hx_extra$std.error[hx_extra$inquiry == "diff_original_both" & str_starts(hx_extra$estimator, "Additive")])` standard errors from zero with the original's coefficient held fixed. The table adds the benchmark's own sampling error (the two samples are independent), which shrinks that ratio; the fixed-benchmark standard error is the declared one and it overstates the evidence of a difference.
+
+```{r}
+hx_extra |>
+  filter(str_starts(estimator, "Additive,")) |>
+  mutate(survey = str_extract(inquiry, "(?<=diff_)[a-z]+"), effect = str_extract(inquiry, "[a-z]+$")) |>
+  left_join(hx_bench |> select(survey, effect = inquiry, benchmark_se), by = c("survey", "effect")) |>
+  transmute(Sample = c(original = "Original", tess = "TESS", mturk = "MTurk")[survey], Effect = str_to_sentence(effect), Difference = estimate,
+    `SE, benchmark fixed` = std.error, `SE, benchmark sampled` = sqrt(std.error^2 + benchmark_se^2),
+    `Ratio, fixed` = estimate / std.error, `Ratio, sampled` = estimate / sqrt(std.error^2 + benchmark_se^2)) |>
+  gt() |>
+  fmt_number(c(Difference, `SE, benchmark fixed`, `SE, benchmark sampled`), decimals = 3) |>
+  fmt_number(c(`Ratio, fixed`, `Ratio, sampled`), decimals = 1) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The ex ante models give the four effects hypothesized sizes, in probability points, in three patterns, and trace out power: "expert" (only the expert statement moves the outcome), "valence" (the negative and both-arguments conditions lower it by the size, the positive argument does nothing), and "both factors" (the expert statement raises it by the size, and the positive, negative, and both-arguments conditions lower it by half the size, the size, and the size, the pattern the paper found). The three sizes are 0.05, 0.1, and 0.15, against observed effects of `r sprintf("%.3f", hx_est("expert"))` for the expert statement and `r sprintf("%.3f", hx_est("negative"))` for the negative argument. The four lines in each panel are three estimators of the one inquiry (Additive, the published regression, Saturated, and Lin), which sit on each other.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect each of the four effects in the Lucid sample, by the hypothesized size (the paper's pattern: the expert statement raises support by the size, and the positive, negative, and both-arguments conditions lower it by half the size, the size, and the size). One panel per inquiry; the lines are three estimators of that effect (Additive, the published regression; Saturated; and Lin, adding five demographics). Dotted lines mark 0.05 and 0.8."
+power_plot(hx_study, x = "size", x_label = "Hypothesized size of the expert effect (half of it for the positive argument)",
+  keep = slope == 0 & arm == "both factors", inquiries = hx_effects)
+```
+
+The design is sound. Under the sharp null the four published effects reject at `r hx_null_range` and cover at `r hx_null_cov` (the three estimators together), and under every model the largest bias is `r sprintf("%.4f", hx_max_bias)`. In the paper's pattern at size 0.1 the published estimator detects the expert statement with power `r hx_power("Ex ante, both factors, effect = 0.1", "expert")` and the negative and both-arguments conditions with `r hx_power("Ex ante, both factors, effect = 0.1", "negative")` and `r hx_power("Ex ante, both factors, effect = 0.1", "both")`, but the positive argument (a half-sized effect, 0.05) with only `r hx_power("Ex ante, both factors, effect = 0.1", "positive")`. At size 0.05 the powers are `r hx_power("Ex ante, both factors, effect = 0.05", "expert")` for the expert statement and `r hx_power("Ex ante, both factors, effect = 0.05", "negative")` for the negative argument. The observed effects of the expert statement (`r sprintf("%.0f", hx_est("expert") / hx_se("expert"))` standard errors from zero) and the negative argument (`r sprintf("%.0f", abs(hx_est("negative")) / hx_se("negative"))`) are well inside what the sample can detect, and the positive argument's (`r sprintf("%.3f", hx_est("positive"))`, `r sprintf("%.1f", hx_est("positive") / hx_se("positive"))` standard errors) is not distinguishable from zero, as in the paper. Adjusting for the five demographics buys almost nothing: Lin's standard deviation differs from the published regression's by at most `r sprintf("%.1f", max(abs(hx_lin_range)))` percent in any model, so blocking on them is not worth varying. Coverage is `r hx_post_cov` under the ex post models and `r hx_ante_cov` under the ex ante models, which is nominal up to simulation error at 500 simulations.
+
+The paper's argument rests on the differences from the other samples, and the ex ante models also trace out the power of those tests. Under the model whose effects are the original study's (the last model in the table below), each difference from the original's is zero, and the tests reject at `r str_flatten(sprintf("%.3f", range(filter(hx_diagnosands, design == "Ex ante, original effects", str_starts(inquiry, "diff_original"))$power)), " to ")`, which is their size. A difference has the Lucid effect's own precision, because the other sample's coefficient is held fixed, so the figure reads as the power curves above shifted by the benchmark.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect a difference between the Lucid effect and the original study's, by the true difference (the Lucid effect minus the original's published coefficient), under the paper's pattern at sizes 0.05, 0.1, and 0.15. One panel per inquiry; the lines are the Additive estimator. Dotted lines mark 0.05 and 0.8."
+power_plot(hx_study, x = "mean_estimand", x_label = "True difference from the original study's effect",
+  keep = slope == 0 & arm == "both factors", inquiries = str_c("diff_original_", hx_effects))
+```
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal, the answer in the other seven cells. The figures plot each respondent's answer under the control cell against the answer under the expert statement alone (`expert`) in each model (400 respondents); the dashed line is no effect. Points sit on 0 and 1, so they are jittered.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** The outcome is binary, so every model draws 0 or 1, and the ex ante effects are probability points. One model is study-specific: "Ex ante, original effects" gives each cell the sum of the original study's published expert and argument coefficients, so each Lucid effect equals the original's and each difference from the original's is zero. The table counts potential outcomes off 0 and 1 in every model.
+
+```{r}
+read_csv(file.path(hx_out, "support_check.csv"), show_col_types = FALSE) |>
+  summarize(`Models checked` = n(), `Off the support` = sum(off_support)) |>
+  gt() |>
+  fmt_integer(everything()) |>
+  tab_options(table.font.size = "small")
+```
+
+The models also reproduce each cell's observed distribution (`output/fidelity_check.csv`): the imputed mean of each cell under the ex post models differs from its observed mean by at most `r sprintf("%.3f", hx_fid_gap)`, and the standard deviation ratios run from `r sprintf("%.2f", hx_fid_ratio[1])` to `r sprintf("%.2f", hx_fid_ratio[2])`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(hx_study, control = "Y_Hiscox_Z_control", treated = "Y_Hiscox_Z_expert", axis_label = "Favors free trade", jitter = 0.08, ncol = 4)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 7
+ex_post_plot(hx_study, inquiries = hx_effects)
+```
+
+```{r}
+diagnosand_table(hx_study, c("Sharp null", "Constant", "Copula OLS", "Forest"), inquiries = hx_effects)
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(hx_study, c("Ex ante", "Ex ante, original effects"))
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(hx_study)
+```
+
+</details>
+
+### Redesign
+
+A follow-up would run the paper's own experiment on a new convenience sample and ask how many respondents it needs to detect the four effects and to tell them from the other samples'. The variations keep the four Lucid effects and the twelve differences from the fixed benchmarks. They hold five models fixed: the ex ante effects in the paper's pattern at 0.05 and 0.1, which trace out power; the zero-effect model, which traces out size; the original study's published effects, under which each difference from the original's is zero; and Copula OLS at rho = 0, a heterogeneous-effects ex post model that checks the standard errors (its Lucid effects are the observed ones, so its differences from the three samples are the real data's). The three compared estimators rely only on random assignment, so no ex post model is chosen to break an assumption. The variations change one thing at a time from the design as run (`r comma(hx_n)` respondents, the expert statement with probability 0.5, the valence control with probability one quarter): the number of respondents (500, 1,000, 1,811, 3,600, 7,200, 14,400, and 28,800), the probability of the expert statement (0.3 and 0.7), and the valence control's share (0.366, the variance-minimizing share for three arguments against one control, with the other three conditions splitting the rest). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement. The as-run assignment (independent draws) is defined for any N, so the baseline is the design as run. Untested: blocking on the five demographics (Lin's adjustment on them gains under 10 percent in SD, so blocking on them would gain no more), dropping an argument arm, a measure of the answer before the treatment (the question is asked once), and the Kam and Simas design, which has its own section.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Power to detect each of the four effects, by the number of respondents (log scale), in the paper's pattern at size 0.1 (solid) and 0.05 (dashed). One panel per inquiry; the lines in each panel are three estimators of that effect (Additive, Saturated, and Lin), which sit on each other. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  hx_variations |>
+  filter(abs(share - 0.5) < 1e-9, abs(control_share - 0.25) < 1e-9, inquiry %in% hx_effects, family == "Ex ante", arm == "both factors") |>
+  mutate(Size = if_else(effect == 0.1, "a, 0.1", "b, 0.05"))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", linetype = "Size", base_size = 10)
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power to separate the Lucid effect from the original study's, by the number of respondents (log scale), in the paper's pattern at size 0.1 (solid; the true differences are in the table below) and under Copula OLS, rho = 0 (dashed; the observed Lucid effects, heterogeneous). One panel per difference; the line is the Additive estimator. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  hx_variations |>
+  filter(abs(share - 0.5) < 1e-9, abs(control_share - 0.25) < 1e-9, str_starts(inquiry, "diff_original"),
+    model %in% c("Ex ante, both factors, effect = 0.1", "Copula OLS, rho = 0")) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), Model = if_else(family == "Ex ante", "a, ex ante 0.1", "b, copula"))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", linetype = "Model", base_size = 10)
+```
+
+```{r}
+hx_variations |>
+  filter(n == 1811, abs(share - 0.5) < 1e-9, abs(control_share - 0.25) < 1e-9, str_starts(inquiry, "diff_original"), method == "Additive",
+    model %in% c("Ex ante, both factors, effect = 0.1", "Copula OLS, rho = 0")) |>
+  transmute(Difference = str_to_sentence(str_replace_all(inquiry, "_", " ")), Model = model, `True difference` = mean_estimand, `SD of estimates` = sd_estimate, Power = power) |>
+  arrange(Difference, Model) |>
+  gt() |>
+  fmt_number(c(`True difference`, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(Power, decimals = 2) |>
+  tab_options(table.font.size = "small")
+```
+
+The effects the sample can detect depend on the effect. In the paper's pattern at size 0.1, the expert statement first passes power 0.8 at `r comma(hx_plan("Ex ante, both factors, effect = 0.1", "expert")$n)` respondents (`r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.1", "expert")$power)`), the negative and both-arguments conditions at `r comma(hx_plan("Ex ante, both factors, effect = 0.1", "negative")$n)` (`r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.1", "negative")$power)`) and `r comma(hx_plan("Ex ante, both factors, effect = 0.1", "both")$n)` (`r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.1", "both")$power)`), and the positive argument, whose effect is half the size, at `r comma(hx_plan("Ex ante, both factors, effect = 0.1", "positive")$n)` (`r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.1", "positive")$power)`, against `r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.1", "positive")$prev_power)` at `r comma(hx_plan("Ex ante, both factors, effect = 0.1", "positive")$prev_n)`). At size 0.05 the expert statement first passes at `r comma(hx_plan("Ex ante, both factors, effect = 0.05", "expert")$n)` (`r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.05", "expert")$power)`), the negative and both-arguments conditions at `r comma(hx_plan("Ex ante, both factors, effect = 0.05", "negative")$n)` and `r comma(hx_plan("Ex ante, both factors, effect = 0.05", "both")$n)`, and the positive argument (an effect of 0.025) at `r comma(hx_plan("Ex ante, both factors, effect = 0.05", "positive")$n)` (`r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.05", "positive")$power)`), the largest size simulated. Telling the Lucid effect from the original study's depends on the gap. Under the observed Lucid effects (Copula OLS), the gaps are `r sprintf("%.3f", hx_at("Copula OLS, rho = 0", "diff_original_both", 1811)$mean_estimand)` for the both-arguments condition, `r sprintf("%.3f", hx_at("Copula OLS, rho = 0", "diff_original_positive", 1811)$mean_estimand)` for the positive argument, `r sprintf("%.3f", hx_at("Copula OLS, rho = 0", "diff_original_negative", 1811)$mean_estimand)` for the negative argument, and `r sprintf("%.3f", hx_at("Copula OLS, rho = 0", "diff_original_expert", 1811)$mean_estimand)` for the expert statement. The both-arguments gap first passes 0.8 at `r comma(hx_plan("Copula OLS, rho = 0", "diff_original_both")$n)` respondents (`r sprintf("%.2f", hx_plan("Copula OLS, rho = 0", "diff_original_both")$power)`, against `r sprintf("%.2f", hx_plan("Copula OLS, rho = 0", "diff_original_both")$prev_power)` at `r comma(hx_plan("Copula OLS, rho = 0", "diff_original_both")$prev_n)`); the positive argument's gap first passes at `r comma(hx_plan("Copula OLS, rho = 0", "diff_original_positive")$n)` (`r sprintf("%.2f", hx_plan("Copula OLS, rho = 0", "diff_original_positive")$power)`), and the negative argument's at `r comma(hx_plan("Copula OLS, rho = 0", "diff_original_negative")$n)` (`r sprintf("%.2f", hx_plan("Copula OLS, rho = 0", "diff_original_negative")$power)`); the expert statement's, a gap of about zero, has power `r sprintf("%.2f", hx_plan("Copula OLS, rho = 0", "diff_original_expert")$last_power)` at the largest size.
+
+The estimators do not differ: Lin's standard deviation is within `r sprintf("%.1f", hx_lin_dev)` percent of the published regression's in every cell, and Saturated's within `r sprintf("%.1f", hx_sat_dev)` percent, so the published estimator is enough. Size holds: with no effect, the four effects reject at `r hx_size_range` across the seven sample sizes and the three estimators and cover at `r hx_size_cov` (`r hx_recheck_text`). Under the original study's effects the twelve differences' tests reject at `r hx_orig_size` where the true difference is zero.
+
+Allocation is worth changing in one direction only. Moving the valence control's share from one quarter to 0.366 lowers the standard deviation of the negative argument's estimate from `r sprintf("%.4f", hx_at("Ex ante, both factors, effect = 0.1", "negative", 1811)$sd_estimate)` to `r sprintf("%.4f", hx_at("Ex ante, both factors, effect = 0.1", "negative", 1811, control_value = 0.366)$sd_estimate)` and the positive argument's from `r sprintf("%.4f", hx_at("Ex ante, both factors, effect = 0.1", "positive", 1811)$sd_estimate)` to `r sprintf("%.4f", hx_at("Ex ante, both factors, effect = 0.1", "positive", 1811, control_value = 0.366)$sd_estimate)` (power for the positive argument `r sprintf("%.2f", hx_at("Ex ante, both factors, effect = 0.1", "positive", 1811)$power)` to `r sprintf("%.2f", hx_at("Ex ante, both factors, effect = 0.1", "positive", 1811, control_value = 0.366)$power)`), a gain of a few percent in SD. Moving the expert statement's probability off one half costs more than it gains: under Copula OLS, where the expert statement changes how much an argument moves the answer, all three estimators weight the expert statement's two levels by the realized share while the inquiry weights them equally, so at a probability of 0.3 or 0.7 the negative argument's estimate is off by `r sprintf("%.3f", abs(hx_at("Copula OLS, rho = 0", "negative", 1811, share_value = 0.3)$bias))` and `r sprintf("%.3f", abs(hx_at("Copula OLS, rho = 0", "negative", 1811, share_value = 0.7)$bias))` (coverage `r sprintf("%.2f", hx_at("Copula OLS, rho = 0", "negative", 1811, share_value = 0.3)$coverage)` and `r sprintf("%.2f", hx_at("Copula OLS, rho = 0", "negative", 1811, share_value = 0.7)$coverage)`, against `r sprintf("%.2f", hx_at("Copula OLS, rho = 0", "negative", 1811)$coverage)` at one half). A follow-up that wants an unequal share should declare the inquiry at the realized share or average cell means with equal weights.
+
+<details><summary>All variations</summary>
+
+```{r}
+hx_variations |>
+  filter(!str_starts(inquiry, "diff")) |>
+  arrange(inquiry, model, method, n, share, control_share) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, `Expert probability` = share, `Control share` = control_share, Estimator = method,
+    Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, `Expert probability`, `Control share`, Coverage), decimals = 3) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The Hiscox experiment is a large-effect design for two of its four effects: the expert statement (`r sprintf("%.3f", hx_est("expert"))`, `r sprintf("%.0f", hx_est("expert") / hx_se("expert"))` standard errors from zero) and the negative argument (`r sprintf("%.3f", hx_est("negative"))`) are found by 1,811 respondents, and the expert statement by 1,000. What the sample can say about a smaller effect, or about a difference from another sample, is in the figure. With the other samples' coefficients held fixed, a difference is as precise as the Lucid effect, so the two kinds of estimand share a minimum detectable effect: `r hx_mde_at("Expert statement")` for the expert statement and `r hx_mde_at("Argument")` for the three arguments, at 1,811 respondents, as probability points. Detecting an argument effect of 0.05 takes about `r comma(hx_n_for("Argument", 0.05))` respondents and one of 0.1 about `r comma(hx_n_for("Argument", 0.1))` on the normal approximation; the simulated grid gives `r comma(hx_plan("Ex ante, both factors, effect = 0.1", "negative")$n)` for the negative argument at 0.1 (power `r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.1", "negative")$power)`, against `r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.1", "negative")$prev_power)` at `r comma(hx_plan("Ex ante, both factors, effect = 0.1", "negative")$prev_n)`) and `r comma(hx_plan("Ex ante, both factors, effect = 0.05", "negative")$n)` at 0.05 (`r sprintf("%.2f", hx_plan("Ex ante, both factors, effect = 0.05", "negative")$power)`). Where the two give different sizes, the simulated power is the one to plan on.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in probability points, by number of respondents (log scale), under the ex ante model with the paper's pattern at size 0.05. One line per inquiry: the four Lucid effects and the twelve differences from a benchmark, which have the benchmark held fixed and so the same precision as the effects. The dotted line marks the design as run."
+gg_df <- hx_mde
+mde_plot(gg_df, as_run = 1811, y_label = "Minimum detectable effect (probability points)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the Additive estimates (the normal approximation for a two-sided test at 0.05) under that ex ante model. The normal approximation is close to the simulated power: the negative argument's normal-approximation power at its true effect of 0.05 and 1,811 respondents is `r sprintf("%.2f", hx_check$normal)`, against `r sprintf("%.2f", hx_check$simulated)` simulated. The recommendation to a follow-up is to size the arm that carries the argument contrasts, not the expert statement: `r comma(hx_plan("Ex ante, both factors, effect = 0.1", "negative")$n)` respondents who answer the experiment detect an argument effect of 0.1 and tell the Lucid effect from a benchmark that far away, and an effect of 0.05 needs `r comma(hx_plan("Ex ante, both factors, effect = 0.05", "negative")$n)`. Use the published regression, give the valence control more than a quarter of the respondents (0.366 is the variance-minimizing share), and keep the expert statement at one half. The recommendation depends on the ex ante pattern (the Copula OLS model, with the observed small positive effect, passes 0.8 for the positive argument at no simulated size) and on a sample that is shared with another experiment, as this one was with Kam and Simas, so the sample is the sum of the answerers of both.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(hx_study, "data.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(hx_study, "schedules.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(hx_study, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(hx_study, "variations.R")
+```
+
+</details>
+
+<details><summary>`split_check.R`</summary>
+
+```{r}
+design_source(hx_study, "split_check.R")
+```
+
+</details>
+
+**Known issues.** The data are the maintained reproduction's `HiscoxReplicationStacked.RData` and, for the demographics, `KamSimasReplicationStacked.RData` (`~/git_projects/active_maintenance/coppock_mcclellan_2019/`; the Dataverse deposit is doi:10.7910/DVN/DDWWJW). The archive's README calls this experiment's regressions Table 7, but the published article prints no such table (the estimates reach print in standardized form in Figure 2), so the published numbers checked here are the maintained rewrite's. The inventory row gave the Lucid N as 1,811 and the assignment as unknown; the N is the answered set (of 3,504 rows, each carrying an assignment), and the assignment is recorded as independent draws, decided from the cell sizes. The routing between this experiment and Kam and Simas, and the row alignment of the two files, are inferences (see Data strategy). The original, TESS, and MTurk samples as experiments, their assignments and standard errors in the differences, TESS's and the original's N differing from the deposit's row counts (2,084 of 2,123 and 1,578 of 1,610 answered), the paper's standardized scale (Figures 2 and 4), the conditional effects by education and by receipt of the expert statement (Figure 4, behind the paper's claim of no heterogeneous effects in the Hiscox experiment), and the second-wave samples the appendix lists for GfK and MTurk are not declared. The same Lucid arm appears in the Coppock (2022) meta-study and the Hiscox samples in Coppock (2019a, Studies 10 and 11) are different samples.
 
 ## The Berinsky death-panel rumor correction experiment
 

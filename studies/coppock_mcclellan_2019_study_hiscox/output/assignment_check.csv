@@ -1,0 +1,4 @@
+test,n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason
+"Eight cells, one eighth each",1,3.586416344561016,7,0.17401058904079103,FALSE,0.01,simple,sizes consistent with independent draws
+"Expert statement, one half",1,0.027056874654886803,1,0.1306543771801394,FALSE,0.01,simple,sizes consistent with independent draws
+"Valence, one quarter each",1,2.382661512976256,3,0.5031296627729579,FALSE,0.01,simple,sizes consistent with independent draws

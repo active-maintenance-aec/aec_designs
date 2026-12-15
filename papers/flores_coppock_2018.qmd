@@ -32,10 +32,137 @@ n_for <- function(kind, effect) signif(mean((mde$mde * sqrt(mde$n))[mde$estimand
 power_at <- function(size) str_flatten(sprintf("%.2f", range(variations$power[variations$model == "Ex ante, effect = 0.1, slope = 0" & variations$factorial & variations$n == size & str_starts(variations$inquiry, "ad_")])), " to ")
 ```
 
-**Abstract.** Flores and Coppock (2018) showed 1,862 bilingual respondents a Jeb Bush ad in English or in Spanish and, crossed with the ad, gave them the survey in English or in Spanish. The declared estimators reproduce every published estimate. The diagnosis completes the potential outcomes under a set of models and finds the estimators unbiased under all of them, with standard errors that cover, and power of `r power_at(1862)` for an ad effect of 0.1 control-cell standard deviations, about what the paper found. The redesign varies the number of respondents and drops the survey factor, which turns out to cost the ad contrast nothing. The lesson for the next experiment is that the answer depends on the estimand: an ad effect of 0.1 standard deviations first passes power 0.8 at 3,700 respondents (0.85 to 0.88 there), and no simulated size up to 7,400, twice as many, detects an interaction of that size.
+```{r}
+# Experiment 2 (study_2): every object carries a _2 suffix so Experiment 1's chunks are untouched.
+study_2 <- "flores_coppock_2018_study_2"
+out_2 <- file.path("studies", study_2, "output")
+diag_2 <- read_csv(file.path(out_2, "diagnosands.csv"), show_col_types = FALSE) |> mutate(family = str_extract(design, "^[A-Za-z ]+?(?=,|$)"))
+var_2 <- read_csv(file.path(out_2, "variations.csv"), show_col_types = FALSE)
+real_2 <- read_csv(file.path(out_2, "real_data_check.csv"), show_col_types = FALSE)
+screen_2 <- read_csv(file.path(out_2, "screen_check.csv"), show_col_types = FALSE)
+assign_2 <- read_csv(file.path(out_2, "assignment_check.csv"), show_col_types = FALSE)
+recheck_2 <- read_csv(file.path(out_2, "coverage_recheck.csv"), show_col_types = FALSE)
+f2 <- function(x, d = 2) sprintf(str_c("%.", d, "f"), x)
+rng_2 <- function(x, d = 2) str_flatten(unique(f2(range(x), d)), " to ")
+ad_or_survey_2 <- \(inq) str_detect(inq, "^(ad|survey)")
+ex_ante_01_2 <- diag_2 |> filter(design == "Ex ante, effect = 0.1, slope = 0", str_detect(estimator, "Additive"), ad_or_survey_2(inquiry))
+ex_ante_02_2 <- diag_2 |> filter(design == "Ex ante, effect = 0.2, slope = 0", str_detect(estimator, "Additive"), ad_or_survey_2(inquiry))
+ex_ante_null_2 <- diag_2 |> filter(design == "Ex ante, effect = 0, slope = 0")
+control_sd_2 <-
+  var_2 |>
+  filter(model == "Ex ante, effect = 0.1, slope = 0", factorial, method == "Additive", n == 1681, ad_or_survey_2(inquiry)) |>
+  transmute(key = str_remove(inquiry, "^(ad|survey)_"), control_sd = mean_estimand / 0.1)
+mde_2 <-
+  var_2 |>
+  filter(factorial, method == "Saturated" | inquiry == "survey_linked_fate" & method == "Additive") |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+  mutate(
+    key = str_remove(inquiry, "^(ad|interaction|survey)_"),
+    estimand = case_match(str_extract(inquiry, "^[a-z]+(_vela|_coffman)?"),
+      "ad_vela" ~ "Vela ad language", "ad_coffman" ~ "Coffman ad language", "survey" ~ "Survey language",
+      "interaction_vela" ~ "Vela ad by survey", "interaction_coffman" ~ "Coffman ad by survey")
+  ) |>
+  left_join(control_sd_2, by = "key") |>
+  mutate(mde = 2.8 * sd_estimate / control_sd)
+mde_range_2 <- function(kind, size) rng_2(mde_2$mde[str_detect(mde_2$estimand, kind) & mde_2$n == size], 2)
+first_pass_2 <-
+  var_2 |>
+  filter(model == "Ex ante, effect = 0.1, slope = 0", factorial, method == "Additive", ad_or_survey_2(inquiry)) |>
+  arrange(inquiry, n) |>
+  summarize(first = min(n[power > 0.8]), power = power[n == min(n[power > 0.8])], .by = inquiry)
+low_cells_2 <-
+  diag_2 |>
+  filter(coverage < 0.93) |>
+  select(design, estimator, coverage) |>
+  inner_join(select(recheck_2, design = model, estimator, coverage_recheck = coverage), by = c("design", "estimator"))
+gain_2 <-
+  var_2 |>
+  filter(model %in% c("Ex ante, effect = 0.1, slope = 0", "Copula OLS, rho = 1"), factorial, n == 1681) |>
+  select(model, inquiry, method, sd_estimate) |>
+  pivot_wider(names_from = method, values_from = sd_estimate) |>
+  mutate(gain = Lin / if_else(is.na(Saturated), Additive, Saturated) - 1)
+gain_2_lo <- min(gain_2$gain)
+gain_2_hi <- max(gain_2$gain)
+ratio_sd_2 <-
+  var_2 |>
+  filter(model == "Copula OLS, rho = 1", method == "Additive", str_starts(inquiry, "ad_")) |>
+  select(factorial, inquiry, n, sd_estimate) |>
+  pivot_wider(names_from = factorial, values_from = sd_estimate) |>
+  mutate(ratio = `TRUE` / `FALSE`) |>
+  pull(ratio)
+max_spread_2 <-
+  var_2 |>
+  filter(factorial, method == "Saturated" | inquiry == "survey_linked_fate" & method == "Additive") |>
+  summarize(spread = max(sd_estimate) / min(sd_estimate), .by = c(inquiry, n)) |>
+  pull(spread) |>
+  max()
+```
+
+```{r}
+# Experiment 3 (study_3): every object carries a _3 suffix.
+study_3 <- "flores_coppock_2018_study_3"
+out_3 <- file.path("studies", study_3, "output")
+diag_3 <- read_csv(file.path(out_3, "diagnosands.csv"), show_col_types = FALSE) |> mutate(family = str_extract(design, "^[A-Za-z ]+?(?=,|$)"))
+var_3 <- read_csv(file.path(out_3, "variations.csv"), show_col_types = FALSE)
+screen_3 <- read_csv(file.path(out_3, "screen_check.csv"), show_col_types = FALSE)
+assign_3 <- read_csv(file.path(out_3, "assignment_check.csv"), show_col_types = FALSE)
+recheck_3 <- read_csv(file.path(out_3, "coverage_recheck.csv"), show_col_types = FALSE)
+rng_3 <- function(x, d = 2) str_flatten(unique(f2(range(x), d)), " to ")
+control_sd_3 <-
+  var_3 |>
+  filter(model == "Ex ante, effect = -0.2, slope = 0", method == "Additive", n == 1344) |>
+  transmute(inquiry, control_sd = mean_estimand / -0.2)
+real_3 <-
+  read_csv(file.path(out_3, "real_data_check.csv"), show_col_types = FALSE) |>
+  left_join(control_sd_3, by = "inquiry") |>
+  mutate(effect_sd = published_estimate / control_sd)
+ex_ante_at_3 <- \(eff) diag_3 |> filter(design == str_c("Ex ante, effect = ", eff, ", slope = 0"), str_detect(estimator, "Additive"))
+ex_ante_01_3 <- ex_ante_at_3(-0.1)
+ex_ante_02_3 <- ex_ante_at_3(-0.2)
+ex_ante_03_3 <- ex_ante_at_3(-0.3)
+low_cells_3 <-
+  diag_3 |>
+  filter(coverage < 0.93) |>
+  select(design, estimator, coverage) |>
+  inner_join(select(recheck_3, design = model, estimator, coverage_recheck = coverage), by = c("design", "estimator"))
+gain_3 <-
+  var_3 |>
+  filter(model %in% c("Ex ante, effect = -0.2, slope = 0", "Copula OLS, rho = 1"), n == 1344) |>
+  select(model, inquiry, method, sd_estimate) |>
+  pivot_wider(names_from = method, values_from = sd_estimate) |>
+  mutate(gain = Lin / Saturated - 1)
+gain_3_lo <- min(gain_3$gain)
+gain_3_hi <- max(gain_3$gain)
+power_at_3 <- \(eff) var_3 |> filter(model == str_c("Ex ante, effect = ", eff, ", slope = 0"), method == "Additive") |> split(~n) |> map("power")
+power_02_n_3 <- power_at_3(-0.2)
+power_04_n_3 <- power_at_3(-0.4)
+first_pass_3 <-
+  var_3 |>
+  filter(model == "Ex ante, effect = -0.2, slope = 0", method == "Additive") |>
+  arrange(inquiry, n) |>
+  summarize(first = min(n[power > 0.8]), power = power[n == min(n[power > 0.8])], .by = inquiry)
+mde_3 <-
+  var_3 |>
+  filter(method == "Saturated") |>
+  summarize(sd_estimate = mean(sd_estimate), spread = max(sd_estimate) / min(sd_estimate), .by = c(inquiry, n)) |>
+  left_join(control_sd_3, by = "inquiry") |>
+  mutate(mde = 2.8 * sd_estimate / control_sd, estimand = if_else(str_detect(inquiry, "vela"), "Vela ad language", "Coffman ad language"))
+first_pass_1 <- variations |> filter(model == "Ex ante, effect = 0.1, slope = 0", factorial, method == "Additive", str_starts(inquiry, "ad_"), power > 0.8) |> summarize(first = min(n), .by = inquiry)
+mde_range_3 <- function(size) rng_3(mde_3$mde[mde_3$n == size], 2)
+# The SD of the estimates falls with the square root of N, so mde * sqrt(n) is constant for an inquiry.
+n_for_3 <- function(effect) signif(mean(mde_3$mde * sqrt(mde_3$n))^2 / effect^2, 2)
+max_spread_3 <-
+  var_3 |>
+  filter(method == "Saturated") |>
+  summarize(spread = max(sd_estimate) / min(sd_estimate), .by = c(inquiry, n)) |>
+  pull(spread) |>
+  max()
+```
+
+**Abstract.** Flores and Coppock (2018) showed Spanish-English bilingual respondents a Jeb Bush ad (Experiment 1, 1,862 respondents) and two congressional candidates' ads (Experiment 2, 1,681 respondents, a Latino Democrat and a white Republican), each in English or in Spanish, crossed with the survey's language, and showed monolinguals the two congressional ads (Experiment 3, 1,344 respondents). The declared estimators reproduce every published estimate in all three experiments. The diagnosis completes the potential outcomes under a set of models and finds the estimators unbiased under all of them, with standard errors that cover: an ad effect of 0.1 control-cell standard deviations has power of `r power_at(1862)` in Experiment 1 and `r rng_2(ex_ante_01_2$power, 2)` in Experiment 2, as the paper's null results among bilinguals suggest, and `r rng_3(ex_ante_01_3$power, 2)` among monolinguals, whose published effects reach `r f2(max(abs(real_3$effect_sd)))` standard deviations. The language quiz that defines the bilingual and monolingual samples follows the outcome questions, and passing it differs by survey language in Experiment 2 (p = `r f2(screen_2$p_value_spanish_survey[1], 3)`). The redesign varies the number of respondents (and, for bilinguals, whether the survey factor is kept, which costs the ad contrast nothing). The lesson for the next experiment is that the answer depends on the estimand: an ad effect of 0.1 standard deviations first passes power 0.8 at `r scales::label_comma()(max(first_pass_1$first))` respondents in Experiment 1 and at `r scales::label_comma()(min(first_pass_2$first[str_starts(first_pass_2$inquiry, "ad_")]))` in Experiment 2 (`r scales::label_comma()(max(first_pass_2$first))` for one outcome), no simulated size (up to `r scales::label_comma()(max(variations$n))` in Experiment 1 and `r scales::label_comma()(max(var_2$n))` in Experiment 2) detects an interaction of that size, and monolinguals' effects of 0.2 standard deviations are detected at the realized 1,344.
 
 
-The paper reports three experiments. Only Experiment 1, the Jeb Bush ad, is declared here. Experiment 2 (a Latino Democratic congressional candidate's ad and a white Republican congressional candidate's ad, both shown to the same bilingual respondents) and Experiment 3 (the same two ads shown to monolinguals) are not yet declared.
+Experiment 1, the Jeb Bush ad, Experiment 2, the Vela and Coffman ads shown to bilinguals, and Experiment 3, the same ads shown to monolinguals, are declared here.
 
 ## Study 1: the Jeb Bush ad, ad language by survey language
 
@@ -257,4 +384,449 @@ design_source(study, "variations.R")
 
 </details>
 
-**Known issues.** Experiments 2 and 3 are not yet declared.
+## Study 2: the Vela and Coffman ads, bilinguals
+
+### Declaration
+
+```{r}
+design_source(study_2)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The `r scales::label_comma()(1681)` bilingual respondents. Lucid supplied `r scales::label_comma()(screen_2$supplied |> sum())`; each took a language quiz, and the 1,681 who passed both the English and the Spanish quiz are the paper's sample. The quiz follows the outcome questions in the deposit, and the `r scales::label_comma()(sum(screen_2$supplied) - sum(screen_2$passed))` who failed it were assigned too (the deposit holds an ad and survey language for them), so the screen is applied after assignment. Passing was less common in the Spanish survey (`r f2(screen_2$share_passed[2], 3)` against `r f2(screen_2$share_passed[1], 3)`; log odds `r f2(screen_2$log_odds_spanish_survey[1], 3)`, p = `r f2(screen_2$p_value_spanish_survey[1], 3)`) and unrelated to either ad's language (p = `r f2(screen_2$p_value_vela_ad[1], 2)` and `r f2(screen_2$p_value_coffman_ad[1], 2)`). The declaration treats the 1,681 passers as the population, so the survey-language inquiry is the effect among the respondents who passed under the survey language they were assigned, and it does not say what the effect would be on everyone supplied. Each respondent saw both candidates' ads (Vela, a Latino Democratic congressional candidate, and Coffman, a white Republican congressional candidate), each in English or in Spanish, and took the survey in English or in Spanish, so each of nine outcomes has eight potential outcomes, one for each cell of the three languages. The outcomes are, for each candidate, support in the general election (0 or 1), liking (1 to 7), whether the candidate cares about people like the respondent (0 or 1), and confidence on immigration (0 to 3), and linked fate with other Latinos (0 to 3). Item nonresponse (at most 2 respondents on any outcome) is held fixed across cells. Seven pre-treatment covariates enter the models and the Lin estimator: age, female, household income (a 27-level code), seven-point party identification (2 missing, set to the mean), and three region indicators. The deposit's column order does not settle that party identification precedes assignment, but its coefficients on the two ad indicators are within 0.02 of zero. There are no weights. The ex ante models map effects onto cells through `targets`: every cell with the Spanish Vela ad carries an effect on Vela's four outcomes, every cell with the Spanish Coffman ad an effect on Coffman's four, and every cell with the Spanish survey an effect on linked fate. A cell with several Spanish factors gets each effect once, so every ex ante model has a zero interaction and no effect of one candidate's ad on the other's rating; the copula and forest models fit each cell separately and carry whatever the data show.
+- **Inquiries.** Three kinds, each an average over the 1,681 respondents with the other factors' levels weighted equally. The effect of a candidate's Spanish ad on that candidate's four outcomes (`ad_<candidate>_<outcome>`, Tables 5 to 8) averages four simple effects: the other ad in English or Spanish, and the survey in English or Spanish. The effect of the Spanish survey on linked fate (`survey_linked_fate`, Table 9) averages the four combinations of the two ads' languages. The interaction (`interaction_<candidate>_<outcome>`, Appendix Tables A.1 to A.4) is the candidate's Spanish-ad effect in the Spanish survey minus its effect in the English survey, averaged over the other ad's language. Seventeen inquiries in all. The paper's Tables 5 to 8 also report the Spanish survey's coefficient on the candidate outcomes; it is not an inquiry here, as in Experiment 1.
+- **Data strategy.** Each respondent's cell is one assignment variable, `Z`, with the English Vela ad, the English Coffman ad, and the English survey as control, drawn independently for each respondent. The assignment procedure is not documented. `assignment_procedure()` on the eight cell sizes (214, 241, 223, 201, 233, 188, 187, and 194) at equal shares returns chi-square `r f2(assign_2$chi2, 1)` on `r assign_2$df` degrees of freedom, lower tail `r f2(assign_2$p_lower, 3)`: the sizes are as dispersed as independent draws, so the declaration is simple assignment. The deposit also records which candidate's ad came first (`Z_candidate`) and the order of the language quiz (`Z_lang_test`), two further randomizations that no estimate uses; neither is declared.
+- **Answer strategy.** Three estimators, all with HC2 standard errors. *Additive* is the paper's: the least-squares fit of a candidate's outcome on indicators for that candidate's Spanish ad and the Spanish survey, with the ad coefficient for the ad inquiries and, for linked fate, the survey coefficient from a regression on the survey indicator alone (Table 9). The other candidate's ad is not in the regression. *Saturated* adds the product of the two indicators, centered, so its ad coefficient averages the two simple effects and its product coefficient is the interaction (Appendix Tables A.1 to A.4 report the product coefficient); linked fate has no Saturated estimator because the survey indicator alone is already saturated for it. *Lin* interacts the saturated indicators with the seven centered covariates. The 42 estimators are the 8 ad inquiries by the 3 estimators, the 8 interactions by Saturated and Lin, and linked fate by Additive and Lin.
+
+#### The real data
+
+On the real data the declared estimators reproduce all 17 estimates and standard errors the maintained replication reports for Experiment 2 (`reproduces` compares to eight decimals): the eight ad coefficients (Tables 5 to 8), the survey coefficient on linked fate (Table 9), and the eight interactions (Appendix Tables A.1 to A.4).
+
+```{r}
+real_2 |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, N = published_n, Reproduces = reproduces,
+    `Saturated estimate` = interacted_estimate, `Saturated SE` = interacted_se, `Lin estimate` = lin_estimate, `Lin SE` = lin_se) |>
+  gt() |>
+  fmt_number(where(is.numeric) & !N, decimals = 3) |>
+  fmt_integer(N) |>
+  tab_options(table.font.size = "small")
+```
+
+The published N differs by outcome because of item nonresponse. The declared estimate is Additive for the ad and survey inquiries and Saturated for the interactions. The Saturated ad estimates agree with the published ones to the printed digits: they center the survey indicator, so they average the two simple effects with equal weight, and the published coefficient weights them by the realized survey shares. Lin moves the estimates by up to `r f2(max(abs(real_2$lin_estimate - real_2$published_estimate) / real_2$published_se), 2)` standard errors and changes the standard errors by `r f2(100 * (min(real_2$lin_se / real_2$published_se) - 1), 0)` to `r f2(100 * (max(real_2$lin_se / real_2$published_se) - 1), 1)` percent: the covariates predict some of these outcomes.
+
+The sample, from supply to cells:
+
+```{r}
+read_csv(file.path(out_2, "arm_check.csv"), show_col_types = FALSE) |>
+  rename(Stage = stage, Respondents = n) |>
+  gt() |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's effects are mostly small next to their standard errors. The Spanish Vela ad raises general-election support for Vela by `r f2(100 * real_2$published_estimate[real_2$inquiry == "ad_vela_general"], 1)` points (SE `r f2(100 * real_2$published_se[real_2$inquiry == "ad_vela_general"], 1)`) and confidence in Vela on immigration by `r f2(real_2$published_estimate[real_2$inquiry == "ad_vela_confidence"], 2)` scale points (SE `r f2(real_2$published_se[real_2$inquiry == "ad_vela_confidence"], 3)`); the Spanish Coffman ad moves nothing by two standard errors; the Spanish survey raises linked fate by `r f2(real_2$published_estimate[real_2$inquiry == "survey_linked_fate"], 2)` (SE `r f2(real_2$published_se[real_2$inquiry == "survey_linked_fate"], 3)`); and no interaction is beyond two standard errors. The diagnosis asks what the design could detect and how well it estimates the 17 quantities.
+
+The ex ante models add a hypothesized effect, in control-cell standard deviations of each outcome, to the Spanish-ad cells on that candidate's four outcomes and to the Spanish-survey cells on linked fate, and round each result at random onto the outcome's own values, so the average effect holds in expectation. The figure shows power for the eight ad inquiries and linked fate, one panel each. The three lines in a panel are three estimators of that panel's average effect; Saturated is read at its ad coefficient, so it estimates the main effect, not the interaction. The interaction inquiries have no panel: every ex ante model sets the interaction to zero, so the rate at which their tests reject is the test's size (`r rng_2(diag_2$power[diag_2$family == "Ex ante" & diag_2$design == "Ex ante, effect = 0, slope = 0" & str_starts(diag_2$inquiry, "interaction")], 3)` under the zero-effect model).
+
+```{r}
+#| fig-width: 10
+#| fig-height: 7
+#| fig-cap: "Power by ex ante effect, in control-cell standard deviations of the outcome. One panel per inquiry; the lines are the estimators of that inquiry (Additive, Saturated, and Lin; linked fate has Additive and Lin). Dotted lines mark 0.05 and 0.8."
+power_plot(study_2, x = "effect", x_label = "Effect (control-cell SD)", keep = slope == 0,
+  inquiries = c("ad_vela_general", "ad_vela_like", "ad_vela_cares", "ad_vela_confidence", "ad_coffman_general", "ad_coffman_like", "ad_coffman_cares", "ad_coffman_confidence", "survey_linked_fate"))
+```
+
+Size holds: under the sharp null the rejection rate is `r rng_2(diag_2$power[diag_2$design == "Sharp null"], 3)` across all 42 estimators (the simulation standard error of a 0.05 rate in 500 simulations is 0.01), and coverage is `r rng_2(diag_2$coverage[diag_2$family == "Ex ante"], 3)` under the ex ante models. The lowest coverage, `r f2(min(diag_2$coverage), 3)`, was one of `r nrow(low_cells_2)` cells below 0.93 in the 500-simulation run; at 2,000 simulations those cells cover at `r rng_2(low_cells_2$coverage_recheck, 3)` (`coverage_recheck.csv`), so none is a failure. An effect of 0.1 standard deviation, about the size of the paper's largest estimates, is detected with power `r rng_2(ex_ante_01_2$power, 2)` for the ad inquiries and linked fate; 0.2 standard deviation reaches `r f2(min(ex_ante_02_2$power), 2)` or more on every one. Additive and Saturated are the same estimator for the ad and survey inquiries up to the centering. Lin buys little on most inquiries (its largest gain in power is for general-election support for Vela, `r f2(diag_2$power[diag_2$design == "Ex ante, effect = 0.1, slope = 0" & diag_2$estimator == "ad_vela_general Lin"], 2)` against `r f2(diag_2$power[diag_2$design == "Ex ante, effect = 0.1, slope = 0" & diag_2$estimator == "ad_vela_general Additive"], 2)` at 0.1 standard deviation): it changes the standard deviation of the estimates by between `r f2(100 * gain_2_lo, 0)` and `r f2(100 * gain_2_hi, 0)` percent against the unadjusted estimator under the ex ante effect of 0.1 and Copula OLS at rho = 1.
+
+Every estimator here relies only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. Here a respondent has eight potential outcomes per outcome, one revealed. The figure plots the English-ad outcome against the Spanish-ad outcome in the English survey, with the other ad in English, for liking Vela (400 respondents); the dashed line is no effect. Control is the English Vela ad and treated is the Spanish Vela ad.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** Every outcome is discrete: general-election support and caring are 0 or 1, liking runs from 1 to 7, and confidence and linked fate from 0 to 3. Imputed outcomes must take one of each outcome's observed values. Copula OLS fits a logit (for the binary outcomes) or an ordered logit on the covariates within each of the eight cells, and Forest a probability forest. The table counts potential outcomes off each outcome's support (summed over the nine outcomes and eight cells, out of `r scales::label_comma()(1681 * 72)` per model): there are none.
+
+```{r}
+read_csv(file.path(out_2, "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study_2, control = "vela_like_Z_ve_ce_se", treated = "vela_like_Z_vs_ce_se", axis_label = "Liking Vela (1 to 7)", jitter = 0.08, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centered on its tick is unbiased; its width is the true sampling variability. The figure shows the eight ad inquiries and linked fate; the interactions are in the table below.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 13
+ex_post_plot(study_2, inquiries = c("ad_vela_general", "ad_vela_like", "ad_vela_cares", "ad_vela_confidence", "ad_coffman_general", "ad_coffman_like", "ad_coffman_cares", "ad_coffman_confidence", "survey_linked_fate"), fig_width = 10)
+```
+
+No estimator is biased under any ex post model (the largest absolute bias is `r f2(max(abs(diag_2$bias[diag_2$family != "Ex ante"])), 3)`). Coverage is `r rng_2(diag_2$coverage[!diag_2$family %in% c("Ex ante", "Sharp null")], 2)` under the constant-effect, copula, and forest models, and `r rng_2(diag_2$coverage[diag_2$family == "Sharp null"], 2)` under the sharp null. The interaction's standard error is about twice the ad effect's, as the arithmetic of a difference of two simple effects predicts: the paper's interaction standard errors (`r rng_2(real_2$published_se[str_starts(real_2$inquiry, "interaction")], 2)`) cannot distinguish a zero interaction from an effect of the size of the ad's own.
+
+```{r}
+diagnosand_table(study_2, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study_2, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study_2)
+```
+
+</details>
+
+### Redesign
+
+A follow-up to the Vela and Coffman experiment needs to know what sample detects an ad effect of about a tenth of a standard deviation, and whether crossing the ads with the survey's language earns its place. The variations hold five models fixed: Spanish-ad effects of 0, 0.1, and 0.2 control-cell standard deviations on each candidate's four outcomes (and the same survey effect on linked fate), which trace out power, and Copula OLS at rho = 0 and 1, which gives effects that vary across respondents. Every estimator relies only on random assignment, so the copula models check the standard errors rather than an estimator's assumption. Two things vary from the design as run (1,681 respondents, eight cells by independent draws): the number of respondents (840 to 6,700) and whether the survey-language factor is kept. The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, the original N included. The as-run assignment is defined for any N, so the baseline is the design as run. The ad-only design gives every respondent the English survey and assigns only the two ads' languages (four cells). It answers the eight ad inquiries and nothing else: the survey-language and interaction inquiries exist only in the 2 x 2 x 2, so the comparison is on the ad inquiries alone. The ad-only design's ad effect is the effect in the English survey, while the 2 x 2 x 2's averages over survey languages; the two coincide under every ex ante model and differ by half the interaction under the copula models. The power comparison below is therefore made under the ex ante models. Untested: a nonzero ex ante interaction, an effect of one candidate's ad on the other's rating, an unequal allocation across cells, blocking, showing each respondent one ad instead of both (the schedule holds no outcome for it), and the order of the two ads.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-cap: "Power to detect a Spanish-ad effect of 0.1 control-cell standard deviations, by number of respondents (log scale), for the 2 x 2 x 2 and for an ad-only design (Additive estimator)."
+gg_df <-
+  var_2 |>
+  filter(model == "Ex ante, effect = 0.1, slope = 0", method == "Additive", str_starts(inquiry, "ad_")) |>
+  mutate(method = if_else(factorial, "2 x 2 x 2", "Ad only"), inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 9)
+```
+
+Dropping the survey factor costs nothing on the ad inquiries and the 2 x 2 x 2 buys the survey-language and interaction inquiries. Under Copula OLS at rho = 1 the ratio of the 2 x 2 x 2's standard deviation of the ad estimates to the ad-only design's is `r rng_2(ratio_sd_2, 2)` across outcomes and sizes (500 simulations leave about 3 percent of noise in each standard deviation), so the second factor does not dilute the ad contrast; it spends half the sample in each survey language. Power for the ad effect at 0.1 standard deviation is `r rng_2(var_2$power[var_2$model == "Ex ante, effect = 0.1, slope = 0" & var_2$factorial & var_2$method == "Additive" & var_2$n == 1681 & str_starts(var_2$inquiry, "ad_")], 2)` at 1,681 respondents in the 2 x 2 x 2 and `r rng_2(var_2$power[var_2$model == "Ex ante, effect = 0.1, slope = 0" & !var_2$factorial & var_2$method == "Additive" & var_2$n == 1681], 2)` in the ad-only design. The survey-language effect on linked fate, at 0.1 standard deviation, has power `r f2(var_2$power[var_2$model == "Ex ante, effect = 0.1, slope = 0" & var_2$factorial & var_2$method == "Additive" & var_2$n == 1681 & var_2$inquiry == "survey_linked_fate"], 2)` at 1,681 and `r f2(var_2$power[var_2$model == "Ex ante, effect = 0.1, slope = 0" & var_2$factorial & var_2$method == "Additive" & var_2$n == 3400 & var_2$inquiry == "survey_linked_fate"], 2)` at 3,400.
+
+The interaction is the demanding inquiry. Its standard deviation at the realized N is `r f2(min(mde_2$sd_estimate[str_starts(mde_2$inquiry, "interaction") & mde_2$n == 1681]), 3)` to `r f2(max(mde_2$sd_estimate[str_starts(mde_2$inquiry, "interaction") & mde_2$n == 1681]), 3)` (caring and liking being the extremes), about twice the ad effect's, and halving it takes four times the respondents. No simulated size up to 6,700 respondents detects an interaction as large as the ad's own effect: at 6,700 its minimum detectable effect is still `r mde_range_2("by survey", 6700)` standard deviations.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-cap: "SD of the estimates by number of respondents (log scale), 2 x 2 x 2 only, under Copula OLS at rho = 1; interaction inquiries (Saturated)."
+gg_df <-
+  var_2 |>
+  filter(model == "Copula OLS, rho = 1", factorial, method == "Saturated", str_starts(inquiry, "interaction")) |>
+  mutate(method = "Saturated", inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "sd_estimate", y_label = "SD of estimates", cols = "inquiry", x_label = "Respondents", base_size = 9)
+```
+
+Size holds under the no-effect ex ante model (rejection rates `r rng_2(var_2$power[str_starts(var_2$model, "Ex ante, effect = 0, ")], 3)`) and coverage is `r rng_2(var_2$coverage[var_2$family == "Ex ante"], 2)` under the ex ante models and `r rng_2(var_2$coverage[var_2$family == "Copula OLS"], 2)` under the copula models. The lower end is the 500-simulation noise of a coverage rate (one cell in 500 draws is 0.01), as in the diagnosis.
+
+<details><summary>All variations</summary>
+
+```{r}
+var_2 |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), factorial = if_else(factorial, "2 x 2 x 2", "ad only")) |>
+  arrange(inquiry, model, method, n, factorial) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, Design = factorial, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The size of the next experiment depends on the estimand. With its 1,681 respondents, the 2 x 2 x 2 detects an average effect of a candidate's ad language of `r mde_range_2("Vela ad language|Coffman ad language", 1681)` control-cell standard deviations with power 0.8, on every outcome. The interaction of ad language with survey language is another matter: its minimum detectable effect is `r mde_range_2("by survey", 1681)` standard deviations, twice as large. For an ad effect of 0.1 standard deviations, simulated power is `r rng_2(ex_ante_01_2$power, 2)` at the realized size, and the first simulated size at which power exceeds 0.8 is 3,400 respondents for `r sum(first_pass_2$first == 3400)` of the 9 inquiries (power `r rng_2(first_pass_2$power[first_pass_2$first == 3400], 3)`); general-election support for Coffman, at `r f2(var_2$power[var_2$model == "Ex ante, effect = 0.1, slope = 0" & var_2$factorial & var_2$method == "Additive" & var_2$n == 3400 & var_2$inquiry == "ad_coffman_general"], 3)` there, first passes at 6,700 (power `r f2(first_pass_2$power[first_pass_2$inquiry == "ad_coffman_general"], 3)`). No simulated size detects an interaction of 0.1: at 6,700 respondents, the largest, its minimum detectable effect is still `r mde_range_2("by survey", 6700)`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in control-cell standard deviations, by number of respondents (log scale). One line per inquiry: four outcomes for each candidate's ad language and for each candidate's interaction, and linked fate for the survey's language. The dotted line marks the design as run."
+gg_df <- mde_2
+mde_plot(gg_df, as_run = 1681, y_label = "Minimum detectable effect (control-cell SD)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the five models the variations hold fixed; the models' standard deviations differ by up to `r f2(100 * (max_spread_2 - 1), 0)` percent for the same inquiry and size, the copula models having the larger spread. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+The recommendation, from the ex ante models for power and the copula for standard errors: keep the three-language design if the survey language's effect or the interactions matter, since it costs nothing on the ad contrasts; plan on 3,400 respondents for an ad effect of 0.1 standard deviation on most outcomes (6,700 for Coffman's general-election support); and report Lin alongside Additive, since the covariates buy up to `r f2(-100 * gain_2_lo, 0)` percent in standard deviation on some outcomes.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study_2, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study_2, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study_2, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study_2, "variations.R")
+```
+
+</details>
+
+<details><summary>`recheck.R`</summary>
+
+```{r}
+design_source(study_2, "recheck.R")
+```
+
+</details>
+
+**Known issues (Experiment 2).** The deposit's `study_2.csv` holds all 2,233 supplied respondents, including the 552 who failed the quiz; the inventory's N of 1,681 is the passers, and the maintained `s2_bil` applies the same filter. The quiz follows the outcome questions in the deposit and passing differs by survey language (Declaration, Model), which the paper does not discuss. Not declared: the Spanish survey's effect on the candidate outcomes (reported in Tables 5 to 8), the order of the two ads, the order of the language quiz, and the heterogeneity analyses by party and the logit appendix tables.
+
+
+## Study 3: the Vela and Coffman ads, monolinguals
+
+Experiment 3 shows the same two ads as Experiment 2 to monolinguals, who took the survey in English only, so the design has two language factors and no survey-language factor. Sibling bullets below state every difference from Experiment 2.
+
+### Declaration
+
+```{r}
+design_source(study_3)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The `r scales::label_comma()(1344)` monolingual respondents. Lucid supplied `r scales::label_comma()(sum(screen_3$supplied))`; the 1,344 who failed the language quiz are the paper's monolinguals. As in Experiment 2, the quiz follows the outcome questions in the deposit and the `r scales::label_comma()(sum(screen_3$supplied) - sum(screen_3$failed))` who passed it were assigned too, so the screen is applied after assignment. Failing was unrelated to the Vela ad's language (p = `r f2(screen_3$p_value_vela_ad[1], 2)`) and less common when the Coffman ad was in Spanish (`r f2(sum(screen_3$failed[c(2, 4)]) / sum(screen_3$supplied[c(2, 4)]), 3)` against `r f2(sum(screen_3$failed[c(1, 3)]) / sum(screen_3$supplied[c(1, 3)]), 3)` when it was in English, p = `r f2(screen_3$p_value_coffman_ad[1], 3)`), so the monolingual sample is conditioned on a variable one of the ads may move; the declaration treats the 1,344 as the population. Each respondent saw both candidates' ads (Vela, a Latino Democratic congressional candidate, and Coffman, a white Republican congressional candidate), each in English or in Spanish, so each of eight outcomes has four potential outcomes, one for each cell of the two languages. The outcomes are, for each candidate, support in the general election (0 or 1), liking (1 to 7), whether the candidate cares about people like the respondent (0 or 1), and confidence on immigration (0 to 3). Linked fate is in the deposit but the paper reports it for bilinguals only (Table 9), so it is not declared. Item nonresponse (at most 8 respondents on any outcome) is held fixed across cells. The seven pre-treatment covariates are those of Experiment 2 (age, female, household income, party identification, and three region indicators); four respondents lack age, sex, income, and region, and take the sample mean. There are no weights. The ex ante models map effects onto cells through `targets`: a cell with the Spanish Vela ad carries an effect on Vela's four outcomes and a cell with the Spanish Coffman ad an effect on Coffman's four, once each in the cell with both, so every ex ante model has a zero interaction and no cross-effect. The ex ante effects are negative, because to a monolingual respondent the Spanish ad is in a language the respondent does not understand and every published estimate but one is far from zero on the negative side (Experiment 2's ex ante effects are positive).
+- **Inquiries.** One kind, the average over the 1,344 respondents: the effect of a candidate's Spanish ad on that candidate's four outcomes (`ad_<candidate>_<outcome>`, Tables 5 to 8, monolingual rows), the mean of two simple effects, with the other ad in English or in Spanish. Eight inquiries. There is no survey-language inquiry and no interaction in the paper for monolinguals, so none is declared; the ad by ad interaction is not published and is not declared.
+- **Data strategy.** The four cells are one assignment variable, `Z`, with the English Vela ad and the English Coffman ad as control, drawn independently for each respondent. The procedure is not documented. `assignment_procedure()` on the four cell sizes (365, 346, 310, and 323) at equal shares returns chi-square `r f2(assign_3$chi2, 1)` on `r assign_3$df` degrees of freedom, lower tail `r f2(assign_3$p_lower, 3)`, so the declaration is simple assignment. As in Experiment 2, the order of the two ads and of the quiz were randomized and are not declared.
+- **Answer strategy.** Three estimators, all with HC2 standard errors. *Additive* is the paper's: the least-squares fit of a candidate's outcome on an indicator for that candidate's Spanish ad alone, one regression per candidate and outcome. *Saturated* regresses the outcome on both ads' centered indicators and their product, and reads the candidate's ad coefficient, which averages the two simple effects with equal weight. *Lin* interacts the saturated indicators with the seven centered covariates. The 24 estimators are the 8 inquiries by the 3 estimators.
+
+#### The real data
+
+On the real data the declared Additive estimators reproduce all 8 estimates and standard errors the maintained replication reports for the monolingual rows of Tables 5 to 8 (`reproduces` compares to eight decimals).
+
+```{r}
+real_3 |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, N = published_n, Reproduces = reproduces,
+    `Saturated estimate` = interacted_estimate, `Saturated SE` = interacted_se, `Lin estimate` = lin_estimate, `Lin SE` = lin_se) |>
+  gt() |>
+  fmt_number(where(is.numeric) & !N, decimals = 3) |>
+  fmt_integer(N) |>
+  tab_options(table.font.size = "small")
+```
+
+The published N differs by outcome because of item nonresponse. The Saturated estimates agree with the published ones to within `r f2(max(abs(real_3$interacted_estimate - real_3$published_estimate)), 3)`: Saturated averages the two simple effects with equal weight and the published coefficient weights them by the realized shares of the other ad. Lin moves the estimates by up to `r f2(max(abs(real_3$lin_estimate - real_3$published_estimate) / real_3$published_se), 2)` standard errors and changes the standard errors by `r f2(100 * (min(real_3$lin_se / real_3$published_se) - 1), 0)` to `r f2(100 * (max(real_3$lin_se / real_3$published_se) - 1), 0)` percent.
+
+The sample, from supply to cells:
+
+```{r}
+read_csv(file.path(out_3, "arm_check.csv"), show_col_types = FALSE) |>
+  rename(Stage = stage, Respondents = n) |>
+  gt() |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+Unlike the bilinguals, the monolinguals respond to the language of the ad. The Spanish ad lowers every outcome for its candidate: the estimates are `r f2(min(real_3$published_estimate / real_3$published_se), 1)` to `r f2(max(real_3$published_estimate / real_3$published_se), 1)` standard errors from zero, and all but Vela's general-election support (`r f2(real_3$published_estimate[real_3$inquiry == "ad_vela_general"] / real_3$published_se[real_3$inquiry == "ad_vela_general"], 1)` standard errors) are beyond three. The diagnosis asks how well the design estimates effects this large and what smaller effects it could detect.
+
+The ex ante models add a hypothesized effect, in control-cell standard deviations of each outcome, to the Spanish-ad cells on that candidate's four outcomes, and round each result at random onto the outcome's own values, so the average effect holds in expectation. The effects run from 0 to -0.5, and the paper's estimates, in control-cell standard deviations, are `r rng_3(abs(real_3$effect_sd), 2)` in absolute value. The figure shows power for the eight inquiries, one panel each; the lines are three estimators of that panel's average effect.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 7
+#| fig-cap: "Power by ex ante effect, in control-cell standard deviations of the outcome (negative: the Spanish ad lowers the rating). One panel per inquiry; the lines are the three estimators (Additive, Saturated, and Lin). Dotted lines mark 0.05 and 0.8."
+power_plot(study_3, x = "effect", x_label = "Effect (control-cell SD)", keep = slope == 0)
+```
+
+Size holds: under the sharp null the rejection rate is `r rng_3(diag_3$power[diag_3$design == "Sharp null"], 3)` across all 24 estimators (the simulation standard error of a 0.05 rate in 500 simulations is 0.01), and coverage is `r rng_3(diag_3$coverage[diag_3$family == "Ex ante"], 3)` under the ex ante models. The lowest coverage was one of `r nrow(low_cells_3)` cells below 0.93 in the 500-simulation run; at 2,000 simulations those cells cover at `r rng_3(low_cells_3$coverage_recheck, 3)` (`coverage_recheck.csv`). An effect of 0.1 standard deviation is detected with power `r rng_3(ex_ante_01_3$power, 2)`, 0.2 standard deviation with `r rng_3(ex_ante_02_3$power, 2)`, and 0.3 with `r rng_3(ex_ante_03_3$power, 3)`, across the eight inquiries. Additive and Saturated are the same estimator up to the centering. Lin changes the standard deviation of the estimates by between `r f2(100 * gain_3_lo, 0)` and `r f2(100 * gain_3_hi, 0)` percent against the unadjusted estimator under the ex ante effect of -0.2 and Copula OLS at rho = 1.
+
+Every estimator here relies only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. Here a respondent has four potential outcomes per outcome, one revealed. The figure plots the English-ad outcome against the Spanish-ad outcome, with the other ad in English, for liking Vela (400 respondents); the dashed line is no effect. Control is the English Vela ad and treated is the Spanish Vela ad.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** Every outcome is discrete: general-election support and caring are 0 or 1, liking runs from 1 to 7, and confidence from 0 to 3. Imputed outcomes must take one of each outcome's observed values. Copula OLS fits a logit (for the binary outcomes) or an ordered logit on the covariates within each of the four cells, and Forest a probability forest. The table counts potential outcomes off each outcome's support (summed over the eight outcomes and four cells, out of `r scales::label_comma()(1344 * 32)` per model): there are none.
+
+```{r}
+read_csv(file.path(out_3, "support_check.csv"), show_col_types = FALSE) |>
+  filter(!str_detect(design, "^Ex ante")) |>
+  select(Model = design, `Off the support` = off_support) |>
+  gt() |>
+  fmt_integer(`Off the support`) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(study_3, control = "vela_like_Z_ve_ce", treated = "vela_like_Z_vs_ce", axis_label = "Liking Vela (1 to 7)", jitter = 0.08, ncol = 3)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centered on its tick is unbiased; its width is the true sampling variability.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 9
+ex_post_plot(study_3, fig_width = 10)
+```
+
+No estimator is biased under any ex post model (the largest absolute bias is `r f2(max(abs(diag_3$bias[diag_3$family != "Ex ante"])), 3)`). Coverage is `r rng_3(diag_3$coverage[!diag_3$family %in% c("Ex ante", "Sharp null")], 2)` under the constant-effect, copula, and forest models, and `r rng_3(diag_3$coverage[diag_3$family == "Sharp null"], 2)` under the sharp null.
+
+```{r}
+diagnosand_table(study_3, c("Sharp null", "Constant", "Copula OLS", "Forest"))
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(study_3, "Ex ante")
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(study_3)
+```
+
+</details>
+
+### Redesign
+
+A follow-up to the monolingual experiment needs to know what sample detects an ad effect smaller than the ones found here. The variations hold five models fixed: Spanish-ad effects of 0, -0.2, and -0.4 control-cell standard deviations on each candidate's four outcomes, which trace out power, and Copula OLS at rho = 0 and 1, which gives effects that vary across respondents. Every estimator relies only on random assignment, so the copula models check the standard errors rather than an estimator's assumption. One thing varies from the design as run (1,344 respondents, four cells by independent draws): the number of respondents (670 to 5,400). The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, the original N included. The as-run assignment is defined for any N, so the baseline is the design as run. Untested: an effect of -0.1 (it is a diagnosis model but not a held variation model; the minimum detectable effect below speaks to it), a nonzero ex ante interaction, an effect of one candidate's ad on the other's rating, an unequal allocation across cells, blocking, showing each respondent one ad instead of both (the schedule holds no outcome for it), and the order of the two ads.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-cap: "Power to detect a Spanish-ad effect of -0.2 control-cell standard deviations, by number of respondents (log scale), Additive estimator."
+gg_df <-
+  var_3 |>
+  filter(model == "Ex ante, effect = -0.2, slope = 0", method == "Additive") |>
+  mutate(method = "Additive", inquiry = str_replace_all(inquiry, "_", " "))
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", x_label = "Respondents", base_size = 9)
+```
+
+Power for an effect of -0.2 standard deviations is `r rng_3(power_02_n_3[["670"]], 2)` at 670 respondents and `r rng_3(power_02_n_3[["1344"]], 2)` at the realized 1,344; the first simulated size at which it exceeds 0.8 is `r str_flatten(unique(scales::label_comma()(first_pass_3$first)), " or ")` respondents (power `r rng_3(first_pass_3$power, 3)`). At -0.4 standard deviations power is `r rng_3(power_04_n_3[["670"]], 2)` already at 670. Size holds under the no-effect ex ante model (rejection rates `r rng_3(var_3$power[str_starts(var_3$model, "Ex ante, effect = 0, ")], 3)`) and coverage is `r rng_3(var_3$coverage[var_3$family == "Ex ante"], 2)` under the ex ante models and `r rng_3(var_3$coverage[var_3$family == "Copula OLS"], 2)` under the copula models.
+
+<details><summary>All variations</summary>
+
+```{r}
+var_3 |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " ")) |>
+  arrange(inquiry, model, method, n) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, Estimator = method, Estimand = mean_estimand,
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The effects here are large, so the monolingual experiment was well powered for what it found. With its 1,344 respondents the design detects an average effect of a candidate's ad language of `r mde_range_3(1344)` control-cell standard deviations with power 0.8, on every outcome. For an effect of -0.2 standard deviations, simulated power is `r rng_3(power_02_n_3[["1344"]], 2)` at the realized size and the first simulated size at which it exceeds 0.8 is `r str_flatten(unique(scales::label_comma()(first_pass_3$first)), " or ")` respondents. For an effect of -0.1 the diagnosis gives power `r rng_3(ex_ante_01_3$power, 2)` at 1,344, and the normal approximation puts the size at 0.8 near `r scales::label_comma()(n_for_3(0.1))` respondents (the largest simulated size is 5,400).
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in control-cell standard deviations, by number of respondents (log scale). One line per outcome: four for each candidate's ad language. The dotted line marks the design as run."
+gg_df <- mde_3
+mde_plot(gg_df, as_run = 1344, y_label = "Minimum detectable effect (control-cell SD)")
+```
+
+The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), averaged over the five models the variations hold fixed; the models' standard deviations differ by up to `r f2(100 * (max_spread_3 - 1), 0)` percent for the same inquiry and size. Where the approximation and the simulated power give different sizes, the simulated power is the one to plan on.
+
+The recommendation, from the ex ante models for power and the copula for standard errors: a follow-up that expects an effect of -0.2 standard deviations or larger needs the 1,344 respondents of the original (670 fall short), and one that wants to detect an effect of 0.1 standard deviation needs about `r scales::label_comma()(n_for_3(0.1))`; Lin changes the standard deviation by `r f2(100 * gain_3_lo, 0)` to `r f2(100 * gain_3_hi, 0)` percent and is worth reporting beside Additive.
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(study_3, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(study_3, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(study_3, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(study_3, "variations.R")
+```
+
+</details>
+
+<details><summary>`recheck.R`</summary>
+
+```{r}
+design_source(study_3, "recheck.R")
+```
+
+</details>
+
+**Known issues (Experiment 3).** The deposit's `study_3.csv` holds all 2,230 supplied respondents, including the 886 who passed the quiz; the inventory's N of 1,344 is the monolinguals (those who failed the quiz), and the maintained `s3_mono` applies the same filter. The quiz follows the outcome questions in the deposit and failing it differs by the Coffman ad's language (Declaration, Model), which the paper does not discuss. Not declared: linked fate for monolinguals, the order of the two ads, the order of the language quiz, and the heterogeneity analyses by party and the logit appendix tables.

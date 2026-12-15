@@ -54,78 +54,48 @@ cell_data <-
       arrange(paper, experiment, group)
   })
 
-# Drawing one cell: true effects, then errors, with whole papers resampled when k differs from the published set ----
+# Drawing one cell ----
+# Each paper draws a shared effect and shared errors for its experiments, and is redrawn whole until it passes selection:
+# it enters with probability equal to the mean over its estimates of 1 (significant) or `selection`. Effects are
+# correlated by `rho` across the subgroups of a paper, and of an experiment. Errors share a paper factor (the same survey)
+# within a subgroup, or across both subgroups in the race cell (the same respondents rated both candidate races).
 draw_cell <- local({
   cell_data <- cell_data
   published_pars <- published_pars
   function(data = NULL, cell, k, se_scale, mu, effect_mult, tau_mult, icc, rho, error_cor, selection, se_slope) {
-    cd <- cell_data[[cell]]
+    corpus <- cell_data[[cell]]
     pars <- published_pars[published_pars$cell == cell, ]
-    pars <- pars[match(levels(cd$group), pars$group), ]
-    ref_mu <- pars$mu[1]
-    mu_g <- mu + effect_mult * (pars$mu - ref_mu)
-    tau_g <- tau_mult * pars$tau
-    slope_g <- se_slope * pars$slope
-    n_g <- length(mu_g)
-    corr <- matrix(rho, n_g, n_g)
+    pars <- pars[match(levels(corpus$group), pars$group), ]
+    mu_group <- mu + effect_mult * (pars$mu - pars$mu[1])
+    tau_group <- tau_mult * pars$tau
+    slope_group <- se_slope * pars$slope
+    n_group <- length(mu_group)
+    corr <- matrix(rho, n_group, n_group)
     diag(corr) <- 1
-    chol_corr <- chol(corr)
-    papers <- unique(cd$paper)
-    drawn <- if (is.na(k) || k == length(papers)) papers else sample(papers, k, replace = TRUE)
-    rows <- purrr::imap(drawn, \(p, copy) {
-      x <- cd[cd$paper == p, ]
-      x$paper_key <- paste0("p", copy)
-      x$experiment_key <- paste0("p", copy, "_", x$experiment)
-      x
-    }) |>
-      dplyr::bind_rows()
-    rows$se <- rows$std.error * se_scale
-    g <- as.integer(rows$group)
-    paper_keys <- unique(rows$paper_key)
-    experiment_keys <- unique(rows$experiment_key)
-    # Correlated draws across the subgroups of a paper or experiment: one row per key, one column per subgroup
-    correlated <- function(keys) matrix(stats::rnorm(length(keys) * n_g), length(keys), n_g) %*% chol_corr
-    paper_effect <- correlated(paper_keys)
-    experiment_effect <- correlated(experiment_keys)
-    pe <- paper_effect[cbind(match(rows$paper_key, paper_keys), g)]
-    ee <- experiment_effect[cbind(match(rows$experiment_key, experiment_keys), g)]
-    se_centered <- rows$se / se_scale - stats::median(cd$std.error)
-    rows$theta <- mu_g[g] + slope_g[g] * se_centered + tau_g[g] * (sqrt(icc) * pe + sqrt(1 - icc) * ee)
-    # Sampling errors: independent unless error_cor > 0, then correlated within a paper
-    z <- stats::rnorm(nrow(rows))
-    if (error_cor > 0) {
-      z <- unlist(lapply(unname(split(seq_len(nrow(rows)), rows$paper_key)), \(i) {
-        same_experiment <- outer(rows$experiment_key[i], rows$experiment_key[i], "==")
-        same_group <- outer(g[i], g[i], "==")
-        shared <- if (cell == "race") matrix(TRUE, length(i), length(i)) else !same_experiment & same_group
-        r <- ifelse(shared, error_cor, 0)
-        diag(r) <- 1
-        stats::setNames(as.numeric(stats::rnorm(length(i)) %*% chol(r)), i)
-      }))
-      z <- z[order(as.integer(names(z)))]
-    }
-    rows$error <- rows$se * z
-    # Selection acts on the paper, not the estimate: each estimate has an entry probability (1 if significant at 0.05,
-    # `selection` if not), a paper is accepted with probability equal to the mean of its estimates' entry probabilities, and
-    # a rejected paper is redrawn entirely (its shared effect, its experiments' effects, and its errors). The same rule
-    # applies at every icc, so the between-paper variance is selected on too. Holding K at the published value.
-    if (selection < 1) {
-      stopifnot(cell == "all", error_cor == 0, se_slope == 0)
-      for (iter in 1:500) {
-        entry <- ifelse(abs(rows$theta + rows$error) / rows$se > stats::qnorm(0.975), 1, selection)
-        accept_prob <- tapply(entry, rows$paper_key, mean)
-        rejected <- names(accept_prob)[stats::runif(length(accept_prob)) >= accept_prob]
-        if (length(rejected) == 0) break
-        redraw <- rows$paper_key %in% rejected
-        new_pe <- stats::setNames(stats::rnorm(length(rejected)), rejected)
-        experiments <- unique(rows$experiment_key[redraw])
-        new_ee <- stats::setNames(stats::rnorm(length(experiments)), experiments)
-        rows$theta[redraw] <- mu_g[g[redraw]] + tau_g[g[redraw]] * (sqrt(icc) * new_pe[rows$paper_key[redraw]] + sqrt(1 - icc) * new_ee[rows$experiment_key[redraw]])
-        rows$error[redraw] <- rows$se[redraw] * stats::rnorm(sum(redraw))
+    correlated <- function(n) matrix(rnorm(n * n_group), n, n_group) %*% chol(corr)
+    stopifnot(selection == 1 || cell == "all")
+    draw_paper <- function(paper_id, copy) {
+      rows <- corpus |>
+        filter(paper == !!paper_id) |>
+        transmute(
+          paper = str_c("p", copy), experiment = str_c("p", copy, "_", experiment), g = as.integer(group), group = as.character(group),
+          se = std.error * se_scale, mean_effect = mu_group[g] + slope_group[g] * (std.error - median(corpus$std.error)))
+      experiments <- unique(rows$experiment)
+      repeat {
+        paper_effect <- correlated(1)
+        experiment_effect <- correlated(length(experiments))[match(rows$experiment, experiments), , drop = FALSE]
+        shared_error <- if (cell == "race") rnorm(1) else rnorm(n_group)[rows$g]
+        rows <- rows |>
+          mutate(
+            theta = mean_effect + tau_group[g] * (sqrt(icc) * paper_effect[g] + sqrt(1 - icc) * experiment_effect[cbind(row_number(), g)]),
+            error = se * (sqrt(error_cor) * shared_error + sqrt(1 - error_cor) * rnorm(n())))
+        entry <- if_else(abs(rows$theta + rows$error) / rows$se > qnorm(0.975), 1, selection)
+        if (runif(1) < mean(entry)) return(select(rows, paper, experiment, group, se, theta, error))
       }
     }
-    rows |>
-      dplyr::transmute(paper = paper_key, experiment = experiment_key, group = as.character(group), se, theta, error)
+    papers <- unique(corpus$paper)
+    if (!is.na(k) && k != length(papers)) papers <- sample(papers, k, replace = TRUE)
+    imap(papers, draw_paper) |> list_rbind()
   }
 })
 
@@ -167,41 +137,51 @@ paired_differences <- function(data, group_a, group_b) {
   data.frame(paper = m$paper, experiment = m$experiment, d = m$estimate_a - m$estimate_b, se = sqrt(m$se_a^2 + m$se_b^2))
 }
 
-pool_meta <- function(data, method, cell) {
-  contrasts <- list(all = character(0), gender = c(contrast = "Female respondents"), party = c(contrast = "Democratic respondents", contrast_2 = "Independent respondents"), race = c(contrast = "White candidate"))[[cell]]
-  reference <- c(all = "All experiments", gender = "Male respondents", party = "Republican respondents", race = "Black candidate")[[cell]]
-  inquiries <- if (cell == "all") c("mu", "tau") else names(contrasts)
-  if (cell == "all") {
-    if (method == "mean") {
-      by_paper <- split(data$estimate - mean(data$estimate), data$paper)
-      k <- length(by_paper)
-      se_mean <- sqrt(k / (k - 1) * sum(vapply(by_paper, sum, numeric(1))^2)) / nrow(data)
-      p <- 2 * stats::pt(-abs(mean(data$estimate) / se_mean), k - 1)
-      return(dplyr::bind_rows(
-        pool_rows("mu", mean(data$estimate), se_mean, p, k - 1),
-        tibble::tibble(term = "tau", inquiry = "tau", estimate = sqrt(max(0, stats::var(data$estimate) - mean(data$se^2))), std.error = NA_real_, p.value = NA_real_, conf.low = NA_real_, conf.high = NA_real_)))
-    }
-    if (method == "nested") {
-      fit <- tryCatch(metafor::rma.mv(yi = data$estimate, V = data$se^2, random = ~ 1 | paper / experiment, data = data), error = function(e) NULL)
-      if (is.null(fit)) return(na_rows(inquiries))
-      rob <- tryCatch(metafor::robust(fit, cluster = data$paper, clubSandwich = TRUE), error = function(e) NULL)
-      if (is.null(rob)) return(na_rows(inquiries))
-      return(dplyr::bind_rows(
-        tibble::tibble(term = "mu", inquiry = "mu", estimate = as.numeric(rob$beta), std.error = rob$se, p.value = rob$pval, conf.low = rob$ci.lb, conf.high = rob$ci.ub),
-        tibble::tibble(term = "tau", inquiry = "tau", estimate = sqrt(sum(fit$sigma2)), std.error = NA_real_, p.value = NA_real_, conf.low = NA_real_, conf.high = NA_real_)))
-    }
-    fit <- tryCatch(metafor::rma(yi = data$estimate, sei = data$se, method = method, control = list(stepadj = 0.5, maxiter = 1000)), error = function(e) NULL)
-    if (is.null(fit)) return(na_rows(inquiries))
-    return(dplyr::bind_rows(
-      pool_rows("mu", as.numeric(fit$b), fit$se, fit$pval),
-      tibble::tibble(term = "tau", inquiry = "tau", estimate = sqrt(fit$tau2), std.error = NA_real_, p.value = fit$QEp, conf.low = NA_real_, conf.high = NA_real_)))
+# A fit that fails in one simulation returns NULL, and its rows NA, rather than stopping the run
+try_fit <- function(expr) tryCatch(expr, error = \(e) NULL)
+fit_row <- function(inquiry, fit) {
+  tibble::tibble(term = inquiry, inquiry = inquiry, estimate = as.numeric(fit$beta), std.error = fit$se, p.value = fit$pval, conf.low = fit$ci.lb, conf.high = fit$ci.ub)
+}
+tau_row <- function(tau, p.value = NA_real_) {
+  tibble::tibble(term = "tau", inquiry = "tau", estimate = tau, std.error = NA_real_, p.value = p.value, conf.low = NA_real_, conf.high = NA_real_)
+}
+# The nested multilevel model (experiments within papers) with CR2 standard errors clustered on the paper
+nested_cr2 <- function(yi, se, data) {
+  fit <- try_fit(metafor::rma.mv(yi = yi, V = se^2, random = ~ 1 | paper / experiment, data = data))
+  robust <- if (!is.null(fit)) try_fit(metafor::robust(fit, cluster = data$paper, clubSandwich = TRUE))
+  if (!is.null(robust)) list(fit = fit, robust = robust)
+}
+
+# Pooling the all-experiments cell: the mean (mu) and tau ----
+pool_all <- function(data, method) {
+  if (method == "mean") {
+    # The plain mean, with its SE clustered on the paper and k - 1 degrees of freedom
+    k <- dplyr::n_distinct(data$paper)
+    m <- mean(data$estimate)
+    se <- sqrt(k / (k - 1) * sum(tapply(data$estimate - m, data$paper, sum)^2)) / nrow(data)
+    return(dplyr::bind_rows(pool_rows("mu", m, se, 2 * stats::pt(-abs(m / se), k - 1), k - 1), tau_row(sqrt(max(0, stats::var(data$estimate) - mean(data$se^2))))))
   }
-  # Contrast cells
+  if (method == "nested") {
+    nested <- nested_cr2(data$estimate, data$se, data)
+    if (is.null(nested)) return(na_rows(c("mu", "tau")))
+    return(dplyr::bind_rows(fit_row("mu", nested$robust), tau_row(sqrt(sum(nested$fit$sigma2)))))
+  }
+  fit <- try_fit(metafor::rma(yi = data$estimate, sei = data$se, method = method, control = list(stepadj = 0.5, maxiter = 1000)))
+  if (is.null(fit)) return(na_rows(c("mu", "tau")))
+  dplyr::bind_rows(fit_row("mu", fit), tau_row(sqrt(fit$tau2), fit$QEp))
+}
+
+# Pooling a contrast cell: each group's difference from the reference group ----
+pool_meta <- function(data, method, cell) {
+  if (cell == "all") return(pool_all(data, method))
+  contrasts <- list(gender = c(contrast = "Female respondents"), party = c(contrast = "Democratic respondents", contrast_2 = "Independent respondents"), race = c(contrast = "White candidate"))[[cell]]
+  reference <- c(gender = "Male respondents", party = "Republican respondents", race = "Black candidate")[[cell]]
+  # The paper's method: pool each group separately by DL and difference the two pooled means
   if (method == "paper") {
-    ref <- tryCatch(dl_pool(data$estimate[data$group == reference], data$se[data$group == reference]), error = function(e) NULL)
-    if (is.null(ref)) return(na_rows(inquiries))
+    ref <- try_fit(dl_pool(data$estimate[data$group == reference], data$se[data$group == reference]))
+    if (is.null(ref)) return(na_rows(names(contrasts)))
     return(purrr::imap(contrasts, \(g, name) {
-      other <- tryCatch(dl_pool(data$estimate[data$group == g], data$se[data$group == g]), error = function(e) NULL)
+      other <- try_fit(dl_pool(data$estimate[data$group == g], data$se[data$group == g]))
       if (is.null(other)) return(na_rows(name))
       d <- other$mean - ref$mean
       se <- sqrt(other$se^2 + ref$se^2)
@@ -209,19 +189,12 @@ pool_meta <- function(data, method, cell) {
     }) |>
       dplyr::bind_rows())
   }
+  # The alternatives pool the within-experiment differences, by DL or by the nested model
   purrr::imap(contrasts, \(g, name) {
     pd <- paired_differences(data, g, reference)
     if (nrow(pd) < 4) return(na_rows(name))
-    if (method == "paired_dl") {
-      fit <- tryCatch(metafor::rma(yi = pd$d, sei = pd$se, method = "DL"), error = function(e) NULL)
-      if (is.null(fit)) return(na_rows(name))
-      return(pool_rows(name, as.numeric(fit$b), fit$se, fit$pval))
-    }
-    fit <- tryCatch(metafor::rma.mv(yi = pd$d, V = pd$se^2, random = ~ 1 | paper / experiment, data = pd), error = function(e) NULL)
-    if (is.null(fit)) return(na_rows(name))
-    rob <- tryCatch(metafor::robust(fit, cluster = pd$paper, clubSandwich = TRUE), error = function(e) NULL)
-    if (is.null(rob)) return(na_rows(name))
-    tibble::tibble(term = name, inquiry = name, estimate = as.numeric(rob$beta), std.error = rob$se, p.value = rob$pval, conf.low = rob$ci.lb, conf.high = rob$ci.ub)
+    fit <- if (method == "paired_dl") try_fit(metafor::rma(yi = pd$d, sei = pd$se, method = "DL")) else nested_cr2(pd$d, pd$se, pd)$robust
+    if (is.null(fit)) na_rows(name) else fit_row(name, fit)
   }) |>
     dplyr::bind_rows()
 }

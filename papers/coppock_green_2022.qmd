@@ -28,6 +28,41 @@ s2_estimand <- function(inq, eff) s2_ex_ante$mean_estimand[s2_ex_ante$inquiry ==
 ```
 
 ```{r}
+s1 <- "coppock_green_2022_study_1"
+s1_models <- read_csv(file.path("studies", s1, "output", "models.csv"), show_col_types = FALSE)
+s1_diag <-
+  read_csv(file.path("studies", s1, "output", "diagnosands.csv"), show_col_types = FALSE) |>
+  left_join(s1_models, by = "design") |>
+  mutate(
+    method = str_extract(estimator, "[A-Za-z]+$"),
+    target = str_extract(inquiry, "^[a-z]+") == str_extract(str_remove(inquiry, "^[a-z]+_on_"), "^[a-z]+")
+  )
+s1_range <- function(x, digits = 2) str_flatten(unique(sprintf(str_c("%.", digits, "f"), range(x, na.rm = TRUE))), " to ")
+s1_real <-
+  read_csv(file.path("studies", s1, "output", "real_data_check.csv"), show_col_types = FALSE) |>
+  mutate(target = str_extract(inquiry, "^[a-z]+") == str_extract(str_remove(inquiry, "^[a-z]+_on_"), "^[a-z]+"))
+s1_extra <- read_csv(file.path("studies", s1, "output", "real_data_extra.csv"), show_col_types = FALSE)
+s1_arm <- read_csv(file.path("studies", s1, "output", "arm_check.csv"), show_col_types = FALSE)
+s1_assign <- read_csv(file.path("studies", s1, "output", "assignment_check.csv"), show_col_types = FALSE)
+s1_recheck <- read_csv(file.path("studies", s1, "output", "size_recheck.csv"), show_col_types = FALSE)
+s1_fid <- read_csv(file.path("studies", s1, "output", "fidelity_check.csv"), show_col_types = FALSE)
+s1_var <- read_csv(file.path("studies", s1, "output", "variations.csv"), show_col_types = FALSE) |> mutate(target = str_extract(inquiry, "^[a-z]+") == str_extract(str_remove(inquiry, "^[a-z]+_on_"), "^[a-z]+"))
+s1_ex_ante <- filter(s1_diag, family == "Ex ante", slope == 0, method == "DIM")
+s1_power <- function(eff, on = TRUE) s1_ex_ante$power[s1_ex_ante$effect == eff & s1_ex_ante$target == on]
+s1_control_sd <- s1_ex_ante |> filter(effect == 0.1, target) |> transmute(outcome = str_remove(inquiry, "^[a-z]+_on_"), control_sd = mean_estimand / 0.1)
+# Minimum detectable effect (control SD) of each inquiry at the realized allocation: 2.8 times the SD of the estimates, averaged over the three ex ante models.
+s1_mde <- function(on, size = 2976) {
+  s1_var |>
+    filter(allocation == "realized shares", family == "Ex ante", method == "DIM", target == on, n == size) |>
+    summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n)) |>
+    mutate(outcome = str_remove(inquiry, "^[a-z]+_on_")) |>
+    left_join(s1_control_sd, by = "outcome") |>
+    mutate(mde = 2.8 * sd_estimate / control_sd) |>
+    pull(mde)
+}
+```
+
+```{r}
 variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
 dim_rows <- filter(variations, share == 0.5, !screen_first, method == "DIM", str_starts(inquiry, "replication"))
 # The SD of the estimates differs a little across models, so the MDE rests on the three ex ante models that the power claims use.
@@ -55,13 +90,322 @@ diagnosands <- read_csv(file.path("studies", study, "output", "diagnosands.csv")
 diagnosis_power <- function(inquiry) str_flatten(unique(sprintf("%.2f", range(diagnosands$power[diagnosands$design == "Ex ante, effect = 0.1, slope = 0" & diagnosands$inquiry == inquiry]))), " to ")
 ```
 
-**Abstract.** Study 2 of Coppock and Green (2022) asked every respondent whether employers may refuse to hire gay men and lesbians, half of them in a wording that invokes religious conviction, in the original Lucid sample (1,087 respondents) and its replication (2,976), and then asked four church-state questions. The declaration formalizes the two samples as one design with the published difference in means as the answer strategy, and the declared estimators reproduce every estimate in Table 2. The diagnosis finds the estimators unbiased with standard errors that cover, and power of 0.77 for an effect of 0.1 control standard deviations on the target question in the replication (0.84 with covariate adjustment). The lesson for the next experiment is that the design finds the target effect easily but is weak at the null results the paper's argument needs: the replication can exclude a spillover onto a church-state item only if it is about half the target effect or larger.
+**Abstract.** Study 1 of Coppock and Green (2022) gave 2,976 Lucid respondents one of a control article or an op-ed on Amtrak, climate, the flat tax, veterans, or Wall Street, and asked four items on each of four issues; the MTurk and elite samples of the same study are Coppock, Ekins, and Kirby's (2018) and are declared on that paper's page. The declaration formalizes the replication as 64 inquiries (each of four op-eds on each of 16 items, 16 on-target and 48 across-domain), with the paper's regression among the five analysed arms as the answer strategy, and the declared estimators reproduce all `r sum(s1_real$reproduces)` estimates and standard errors in the paper's Figure 4. The diagnosis finds the estimators unbiased with standard errors that cover, and power of `r s1_range(s1_power(0.1))` for an effect of 0.1 control standard deviations on an op-ed's own items and `r s1_range(s1_power(0.2))` for 0.2. The lesson for the next experiment is that the on-target effects are easy to find while the across-domain null results the argument needs are not: the replication can exclude a spillover onto another issue's item only if it is about `r sprintf("%.2f", median(s1_mde(FALSE)))` control standard deviations or larger, and the climate arm's `r s1_arm$rows[s1_arm$Z == "climate"]` respondents contribute to no estimate.
+
+Study 2 of Coppock and Green (2022) asked every respondent whether employers may refuse to hire gay men and lesbians, half of them in a wording that invokes religious conviction, in the original Lucid sample (1,087 respondents) and its replication (2,976), and then asked four church-state questions. The declaration formalizes the two samples as one design with the published difference in means as the answer strategy, and the declared estimators reproduce every estimate in Table 2. The diagnosis finds the estimators unbiased with standard errors that cover, and power of 0.77 for an effect of 0.1 control standard deviations on the target question in the replication (0.84 with covariate adjustment). The lesson for the next experiment is that the design finds the target effect easily but is weak at the null results the paper's argument needs: the replication can exclude a spillover onto a church-state item only if it is about half the target effect or larger.
 
 Study 3 gave respondents information about income inequality in Trump and White's TESS/GfK survey (1,020 respondents, half given the information) and in a Lucid replication (1,187, with a pure control arm), and asked a manipulation check and the economic system justification index. The declaration formalizes the two samples as one design, with the published difference in means as the answer strategy, and the declared estimators reproduce every estimate in Table 3. The diagnosis finds the estimators unbiased with standard errors that cover, and power of 0.25 on the manipulation check and 0.29 on justification for an effect of 0.1 control standard deviations in the replication, against 0.98 and 1.00 for 0.3. The lesson for the next experiment is that the design finds the manipulation check easily (the observed effect is about twice the minimum detectable effect) but cannot see a justification effect of the size the paper reports (0.4 times its minimum detectable effect), and that dropping the pure control arm cuts the standard deviation by 20 percent.
 
 Study 4 screened respondents in two Lucid samples (1,087 in the original and 2,952 in the replication) for conflicting answers on the size of government and on education spending, and assigned each respondent with probability one half to a correction that pointed the conflict out. The declaration formalizes the two samples as one design, with the correction's effect defined within the screened small-government and large-government groups, and the declared estimator reproduces every estimate in the paper's Table 4. The diagnosis finds the estimators unbiased, with standard errors that cover, and power of `r diagnosis_power("replication_small")` for an effect of 0.1 in the replication's small-government group but `r diagnosis_power("replication_large")` in its large-government group, into which 3.8 percent of respondents screen. The redesign varies the number of respondents screened, the probability of the correction, and whether only the screened are assigned, and only the number of respondents matters. The lesson for the next experiment is that an effect of 0.1 in the small-government group is detected at the replication's size, while the large-government group needs about `r scales::label_comma()(first_pass("large", 0.1)$n)` respondents screened, or an oversample of that group.
 
 The welfare wording experiment, a second randomization in the same two Lucid surveys, asked every respondent whether the government spends too much or too little on 'aid to the poor' or on 'welfare', then two items asked identically in both arms. The declared estimators reproduce every estimate in Appendix Table C4. The diagnosis finds the estimators unbiased with standard errors that cover, and power of 0.78 for an effect of 0.1 control standard deviations on the target question in the replication (0.81 with covariate adjustment). The lesson for the next experiment is that the wording's effect (0.46 points, 6.4 times the minimum detectable effect) is easy to find while the two null items are not: the inequality item's minimum detectable effect is 0.46 of the target effect, and ruling out a tenth of it needs about 64,000 respondents.
+
+## Study 1: the op-eds, in the Lucid replication
+
+Study 1 asks whether a newspaper op-ed on one issue moves opinion on that issue, and, the paper's test of dynamic constraint, whether it also moves opinion on other issues. Respondents read one of five op-eds (Amtrak, climate, the flat tax, veterans, Wall Street) or a control article, then answered four questions on each issue. The paper runs the protocol in three samples. The MTurk and elite samples are Coppock, Ekins, and Kirby's (2018) subjects, so they are declared once, under that paper, and the page for it is [here](coppock_ekins_kirby_2018.qmd#study-mturk-op-eds-and-their-persistence-with-the-elite-replication); it declares each op-ed's effect on its own issue's scale at every wave. This section declares the third sample, a Lucid replication that is new data (2,976 respondents, wave 1 only), and asks the paper's own question of it: each op-ed's effect on each of the 16 items, 4 on its own issue and 12 on the others (Figure 4 of the paper).
+
+### Declaration
+
+```{r}
+design_source(s1)
+```
+
+The design reads one completed schedule of potential outcomes, `schedules[[model]]`. Diagnosis swaps the model with `redesign(design, model = names(schedules))` and holds everything else fixed.
+
+- **Model.** The 2,976 respondents of the Lucid survey, each with six potential outcomes on each of 16 outcomes: the answer under the control article and under each of the five op-eds. The outcomes are four items on each of four issues (Wall Street, Amtrak, veterans, and the flat tax), scaled to the MTurk control group's standard deviation and coded so that larger values agree with the op-ed's author. Ten are seven-point or eight-point items and every model keeps them on their observed values; six (the Wall Street thermometer and bankers items, the Amtrak waste item, the two Veterans Affairs thermometer and waste items, and the flat-tax rate) are percentages with about 100 values and every model keeps them inside their observed range. The covariates are party identification, sex, education, age, race, and liberal or conservative ideology, all asked before the op-ed. The climate items are in the deposit but not in the paper's analysis, so they are not declared; the climate arm is, since it was assigned. An item a respondent skipped (`r min(s1_arm |> select(starts_with("answered_")) |> summarise(across(everything(), \(x) sum(x))) |> unlist() |> (\(x) sum(s1_arm$rows) - x)())` to `r max(s1_arm |> select(starts_with("answered_")) |> summarise(across(everything(), \(x) sum(x))) |> unlist() |> (\(x) sum(s1_arm$rows) - x)())` respondents per item) is NA in every schedule column of that outcome, so each inquiry is the effect among the respondents who answered it, held fixed across arms.
+- **Inquiries.** Each op-ed's average effect on each of the 16 outcomes among the respondents who answered it, 64 inquiries named `<op-ed issue>_on_<outcome>` (`wall_on_wall_1`, ..., `flat_on_flat_4`): 16 are on-target (an op-ed on its own issue's four items) and 48 are across-domain (an op-ed on another issue's items, the paper's test of dynamic constraint). The climate op-ed has no inquiry, as in the paper. The outcomes are outcomes of the op-ed, not mediators of one another.
+- **Data strategy.** Each respondent reads one of six articles by independent draws at the realized shares (`r paste(s1_arm$rows, collapse = ", ")` respondents in the control, Amtrak, climate, flat tax, veterans, and Wall Street arms, in that order of the deposit's factor). The deposit does not document the procedure. Equal sixths would give 496 respondents an arm and the control arm has 581 (`assignment_procedure()` against equal sixths: chi-square `r sprintf("%.1f", s1_assign$chi2)` on `r s1_assign$df` df, lower tail `r sprintf("%.3f", s1_assign$p_lower)`, upper tail `r sprintf("%.4f", 1 - s1_assign$p_lower)`), so the shares were not equal, and nothing says what they were: the declaration assigns by independent draws at the realized shares, as Study 3 does for its replication. The op-ed is crossed with the survey's other randomized experiments (the exemption wording of Study 2, the correction of Study 4, the welfare wording, and two fillers), which are independent of it in the data (chi-square tests of the arm against each, p = 0.26 to 0.75) and not declared here. The covariates are measured before assignment and the outcomes after it.
+- **Answer strategy.** The published estimator is `lm_robust` (HC2) of each outcome on the arm among the control article and the four op-eds ("DIM"; the climate arm's respondents drop out, as in the paper's 2,524). The alternative is Lin's adjustment for the seven covariates ("Lin"), fit to the two arms an on-target inquiry compares. Not estimated: the climate op-ed, the paper's composite scales and its precision-weighted averages across issues, waves 2 and 3 (MTurk and elite only), and any pooling with the MTurk or elite samples.
+
+#### The real data
+
+On the real data the declared DIM estimators return every estimate, standard error, and degrees of freedom in Figure 4's Lucid column (`r nrow(s1_real)` rows: four op-eds by 16 outcomes), as the maintained reproduction computes them (`r sum(s1_real$reproduces)` of `r nrow(s1_real)` match to 1e-8). The on-target rows:
+
+```{r}
+s1_real |>
+  filter(target) |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+The op-eds move their own issues in the direction their authors argued, distinguishably from zero, on `r sum(abs(s1_real$declared_estimate[s1_real$target]) > 1.96 * s1_real$declared_se[s1_real$target] & s1_real$declared_estimate[s1_real$target] > 0)` of the 16 on-target items (estimates run from `r sprintf("%.2f", min(s1_real$declared_estimate[s1_real$target]))` to `r sprintf("%.2f", max(s1_real$declared_estimate[s1_real$target]))` in the items' scaled units, which are close to control standard deviations), and move `r sum(abs(s1_real$declared_estimate[!s1_real$target]) > 1.96 * s1_real$declared_se[!s1_real$target])` of the 48 across-domain items distinguishably from zero. The rows for the other 48 inquiries and Lin's estimates (not in the paper) are below.
+
+<details><summary>All 64 published estimates, and Lin's estimates for the 16 on-target inquiries</summary>
+
+```{r}
+s1_real |>
+  mutate(inquiry = str_replace_all(inquiry, "_", " "), reproduces = if_else(reproduces, "yes", "no")) |>
+  select(Inquiry = inquiry, `Published estimate` = published_estimate, `Declared estimate` = declared_estimate,
+    `Published SE` = published_se, `Declared SE` = declared_se, Reproduces = reproduces) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+```{r}
+s1_extra |>
+  transmute(Inquiry = str_replace_all(inquiry, "_", " "), Estimator = str_extract(estimator, "[A-Za-z]+$"), Estimate = estimate, SE = std.error) |>
+  gt() |>
+  fmt_number(where(is.numeric), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+The declared sample against the paper's counts (the arms, and the respondents who answered each outcome):
+
+```{r}
+s1_arm |>
+  rename_with(\(x) str_replace_all(str_remove(x, "answered_"), "_", " ")) |>
+  rename(Arm = Z, Respondents = rows) |>
+  gt() |>
+  tab_spanner("Answered", -c(Arm, Respondents)) |>
+  fmt_integer(where(is.numeric)) |>
+  tab_options(table.font.size = "small")
+```
+
+### Diagnosis
+
+The paper's claim is that op-eds move opinion on their own issue and, to a degree the paper reads as dynamic constraint, on others. The diagnosis asks what a design of this size can detect, and whether its estimators are unbiased with standard errors that cover. The ex ante models add a hypothesized effect, in control standard deviations of each item, to each op-ed's own four items and to nothing else, then round each result at random onto the item's observed values where it is discrete. A hypothesized 0.1 standard deviation is an average effect of `r sprintf("%.2f", min(s1_ex_ante$mean_estimand[s1_ex_ante$effect == 0.1 & s1_ex_ante$target]))` to `r sprintf("%.2f", max(s1_ex_ante$mean_estimand[s1_ex_ante$effect == 0.1 & s1_ex_ante$target]))` scaled units, against observed effects of up to `r sprintf("%.2f", max(s1_real$declared_estimate[s1_real$target]))`.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power to detect each op-ed's effect on each of its own four items, by the hypothesized effect (control standard deviations of the item), published estimator. One panel per op-ed; one line per item. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s1_ex_ante |>
+  filter(target) |>
+  mutate(op_ed = str_to_sentence(str_replace_all(str_extract(inquiry, "^[a-z]+"), c(wall = "Wall Street", vets = "Veterans", flat = "Flat tax", amtrak = "Amtrak"))), item = str_extract(inquiry, "[0-9]$"))
+ggplot(gg_df, aes(effect, power, group = item)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.5, color = method_colors[1]) +
+  geom_text(data = filter(gg_df, effect == 0.2), aes(label = item), vjust = -0.6, size = 3, color = method_colors[1]) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  facet_wrap(~op_ed) +
+  labs(x = "Effect (control SD of the item)", y = "Power") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank())
+```
+
+At a hypothesized effect of 0.1 standard deviation the published estimator detects an on-target effect with power `r s1_range(s1_power(0.1))` across the 16 items, at 0.2 with `r s1_range(s1_power(0.2))`, and at 0.3 with `r s1_range(s1_power(0.3))`. The ex ante family moves no across-domain item, so power on those 48 inquiries under it is their size (`r s1_range(s1_power(0.1, FALSE), 3)` at an effect of 0.1 on the on-target items). What the design can rule out for an across-domain item is read from the standard error of its estimate, and the lessons below give the minimum detectable effect. Both estimators rely only on random assignment, so the ex post models cannot catch an estimator out: they confirm unbiasedness and check the standard errors. The figures and tables are folded below.
+
+<details><summary>The models, and the estimators under the ex post models</summary>
+
+#### The models
+
+Each model fills in the potential outcomes the experiment did not reveal. The figure plots each respondent's answer to the Wall Street thermometer under the control article against the answer under the Wall Street op-ed in each model (400 respondents, evenly spaced over all 2,976); the dashed line is no effect.
+
+```{r}
+#| results: asis
+iwalk(model_descriptions, \(text, family) print(htmltools::tags$p(htmltools::tags$strong(family), ". ", text)))
+```
+
+**In this study.** Ten outcomes are discrete, so the copula fits an ordered logit on the covariates within each arm, the forest a probability forest, and the constant and ex ante shifts round at random onto the observed values with the rounding balanced so each average effect lands on the hypothesis; the six percentage outcomes are drawn as continuous within their observed range. The table counts potential outcomes off each outcome's support in every model.
+
+```{r}
+read_csv(file.path("studies", s1, "output", "support_check.csv"), show_col_types = FALSE) |>
+  summarize(`Models checked` = n(), `Off the support` = sum(off_support)) |>
+  gt() |>
+  fmt_integer(everything()) |>
+  tab_options(table.font.size = "small")
+```
+
+The models reproduce each arm's observed distribution (`output/fidelity_check.csv`): across the three ex post models checked, the SD of the imputed outcomes is `r s1_range(s1_fid$sd_ratio[str_starts(s1_fid$model, "Copula|Forest|Constant")])` of the observed one (`r s1_range(s1_fid$sd_ratio[str_starts(s1_fid$model, "Constant")])` under the constant effect), and the largest gap between an arm's imputed and observed mean is `r sprintf("%.2f", max(abs(s1_fid$imputed_mean - s1_fid$observed_mean)))` scaled units.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6.5
+po_plot(s1, control = "wall_1_Z_control", treated = "wall_1_Z_wallstreet", axis_label = "Wall Street thermometer (scaled)", jitter = 0, ncol = 4)
+```
+
+#### Under the ex post models
+
+Bars span the middle 95 percent of 500 simulated estimates, dots mark their mean, and black ticks mark the estimand. A bar centred on its tick is unbiased; its width is the true sampling variability. The 16 on-target inquiries are shown.
+
+```{r}
+#| fig-width: 10
+#| fig-height: 14
+ex_post_plot(s1, inquiries = filter(s1_real, target)$inquiry, fig_width = 10)
+```
+
+```{r}
+s1_null <- filter(s1_diag, design == "Sharp null")
+s1_re <- filter(s1_recheck, design == "Sharp null")
+s1_low <- filter(s1_diag, coverage < 0.93)
+```
+
+Size holds: under the sharp null every estimator rejects at `r s1_range(s1_null$power, 3)` and covers at `r s1_range(s1_null$coverage, 3)` in 500 simulations (the simulation standard error of a 0.05 rate is 0.01; 80 estimators were checked). `r nrow(s1_low)` of the 880 estimator-by-model cells covered below 0.93, spread over eight of the 11 models and no inquiry more than twice, which is what 0.95 coverage and 500 simulations give, so the three models holding the most of them (the sharp null, the constant effect, and Copula OLS at rho = 1) were rerun with 2,000 simulations (`output/size_recheck.csv`): rejection under the sharp null is `r s1_range(s1_re$power, 3)` and coverage across all `r nrow(s1_recheck)` rows of the recheck is `r s1_range(s1_recheck$coverage, 3)`. Under the ex post models coverage is `r s1_range(s1_diag$coverage[s1_diag$family == "Constant"], 2)` for the constant effect, `r s1_range(s1_diag$coverage[s1_diag$family %in% c("Copula OLS", "Forest") & s1_diag$rho == 1], 2)` at rho = 1, and `r s1_range(s1_diag$coverage[s1_diag$family %in% c("Copula OLS", "Forest") & s1_diag$rho == 0], 2)` at rho = 0, where the effect varies across respondents and the Neyman standard error is conservative. The largest bias is `r sprintf("%.3f", max(abs(s1_diag$bias)))`. Lin's adjustment has a standard deviation of `r s1_range(s1_diag |> select(design, inquiry, method, sd_estimate) |> pivot_wider(names_from = method, values_from = sd_estimate) |> filter(!is.na(Lin)) |> mutate(r = Lin / DIM) |> pull(r), 2)` of the difference in means across every model and on-target inquiry.
+
+```{r}
+diagnosand_table(s1, c("Sharp null", "Constant", "Copula OLS", "Forest"), inquiries = filter(s1_real, target)$inquiry)
+```
+
+</details>
+
+<details><summary>All ex ante models</summary>
+
+```{r}
+diagnosand_table(s1, "Ex ante", inquiries = filter(s1_real, target)$inquiry)
+```
+
+</details>
+
+<details><summary>Model set</summary>
+
+```{r}
+model_set_table(s1)
+```
+
+</details>
+
+### Redesign
+
+A follow-up would run the op-ed protocol on one new Lucid sample, so the variations keep the 2,976 respondents and the 64 inquiries of the design as run. They hold five models fixed: ex ante effects of 0.1, 0.2, and 0.3 control standard deviations on each op-ed's own four items, which trace out power (the family moves no other outcome, so power on the across-domain inquiries under it is their size); the constant effect at the observed difference on every outcome; and Copula OLS at rho = 0, a heterogeneous-effects model that checks the standard errors. Both estimators rely only on random assignment, so no ex post model is chosen to break an assumption.
+
+The variations change one thing at a time from the design as run (2,976 respondents, independent draws at the realized shares): the number of respondents (500, 1,000, 2,000, 2,976, 6,000, 12,000, and 24,000) and the allocation over the arms, in three settings besides the realized shares: equal sixths, and the realized and equal allocations without the climate arm, whose respondents the paper drops from every estimate. The realized respondents are a finite population, so each variation resamples respondents from the completed schedule with replacement, and the respondents with no answer to an item come along. Untested: blocking on party (Lin's adjustment, which uses the same seven covariates, shows what they buy), fewer items per issue, and the survey's other crossed experiments.
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| fig-cap: "Power to detect an op-ed's effect on its own issue's items in a new sample, by the number of respondents (log scale), averaged over the issue's four items, under the realized allocation. One panel per op-ed; the two colors are the two estimators (DIM and Lin). Solid lines: a hypothesized effect of 0.2 control standard deviations; dashed: 0.1. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  s1_var |>
+  filter(allocation == "realized shares", family == "Ex ante", effect %in% c(0.1, 0.2), target) |>
+  mutate(op_ed = str_to_sentence(str_replace_all(str_extract(inquiry, "^[a-z]+"), c(wall = "Wall Street", vets = "Veterans", flat = "Flat tax", amtrak = "Amtrak")))) |>
+  summarize(power = mean(power), .by = c(op_ed, n, method, effect)) |>
+  mutate(`Hypothesized effect` = if_else(effect == 0.2, "a, 0.2 SD", "b, 0.1 SD"), inquiry = op_ed)
+variations_plot(gg_df, y = "power", y_label = "Power", cols = "inquiry", linetype = "Hypothesized effect", x_label = "Respondents", base_size = 10)
+```
+
+```{r}
+s1_asrun <- filter(s1_var, allocation == "realized shares")
+s1_first <- function(eff, meth = "DIM") {
+  s1_asrun |>
+    filter(family == "Ex ante", effect == eff, method == meth, target) |>
+    summarize(min_power = min(power), .by = n) |>
+    filter(min_power > 0.8) |>
+    slice_min(n)
+}
+s1_on_power <- function(eff, size, meth = "DIM") s1_asrun |> filter(family == "Ex ante", effect == eff, method == meth, target, n == size) |> pull(power)
+s1_sd_ratio <- function(alloc, ref = "realized shares", inq_target = TRUE) {
+  s1_var |>
+    filter(model == "Ex ante, effect = 0.2, slope = 0", method == "DIM", n == 2976, target == inq_target, allocation %in% c(alloc, ref)) |>
+    summarize(sd_estimate = mean(sd_estimate), .by = allocation) |>
+    pivot_wider(names_from = allocation, values_from = sd_estimate) |>
+    mutate(ratio = .data[[alloc]] / .data[[ref]]) |>
+    pull(ratio)
+}
+```
+
+The lines are the two estimators at each hypothesized effect. For an effect of 0.1 standard deviation the published estimator's power at the replication's size is `r s1_range(s1_on_power(0.1, 2976))` across the 16 on-target items, and the first simulated size at which every one passes 0.8 is `r scales::label_comma()(s1_first(0.1)$n)` respondents (lowest power `r sprintf("%.3f", s1_first(0.1)$min_power)`). For an effect of 0.2 the first such size is `r scales::label_comma()(s1_first(0.2)$n)` (lowest power `r sprintf("%.3f", s1_first(0.2)$min_power)`; `r s1_range(s1_on_power(0.2, 2976))` at the replication's size). Lin's adjustment has a standard deviation of `r s1_range(s1_var |> filter(model == "Ex ante, effect = 0.2, slope = 0", n == 2976, allocation == "realized shares", target) |> select(inquiry, method, sd_estimate) |> pivot_wider(names_from = method, values_from = sd_estimate) |> mutate(r = Lin / DIM) |> pull(r), 2)` of the difference in means on the 16 on-target items, so the seven covariates buy at most about `r sprintf("%.0f", 100 * (1 - min(s1_var |> filter(model == "Ex ante, effect = 0.2, slope = 0", n == 2976, allocation == "realized shares", target) |> select(inquiry, method, sd_estimate) |> pivot_wider(names_from = method, values_from = sd_estimate) |> mutate(r = Lin / DIM) |> pull(r))))` percent. The climate arm costs precision: dropping it, with the other arms at their realized shares, changes the standard deviation of the published estimator by a factor of `r sprintf("%.2f", s1_sd_ratio("realized shares, no climate"))` on the on-target items, and equal fifths without the climate arm by `r sprintf("%.2f", s1_sd_ratio("equal fifths, no climate"))`; equal sixths with the climate arm change it by `r sprintf("%.2f", s1_sd_ratio("equal sixths"))`. The control article is the shared reference of every contrast, so allocating it more than an op-ed arm helps.
+
+```{r}
+s1_var |>
+  filter(model == "Ex ante, effect = 0.2, slope = 0", n == 2976, method == "DIM", target) |>
+  summarize(`SD of estimates` = mean(sd_estimate), Power = mean(power), Coverage = mean(coverage), .by = allocation) |>
+  rename(Allocation = allocation) |>
+  gt() |>
+  fmt_number(`SD of estimates`, n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 3) |>
+  tab_options(table.font.size = "small")
+```
+
+<details><summary>All variations</summary>
+
+```{r}
+s1_var |>
+  arrange(inquiry, model, method, n, allocation) |>
+  select(Inquiry = inquiry, Model = model, Respondents = n, Allocation = allocation, Estimator = method,
+    Estimand = mean_estimand, Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Power = power, Coverage = coverage) |>
+  mutate(Inquiry = str_replace_all(Inquiry, "_", " ")) |>
+  gt() |>
+  fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  fmt_integer(Respondents) |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+### Lessons for the next experiment
+
+The on-target effects are large and easy to see, and the across-domain effects are what the design cannot speak to at small sizes. The figure gives the effect each estimate detects with power 0.8 (2.8 times the standard deviation of the estimates, a normal approximation, averaged over the three ex ante models), in control standard deviations of the item, by the number of respondents, one line per inquiry.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "The smallest effect detected with power 0.8, in control standard deviations of the item, by number of respondents (log scale), at the realized allocation. One line per inquiry: the 16 on-target and the 48 across-domain effects, published estimator. The dotted line marks the design as run."
+gg_df <-
+  s1_asrun |>
+  filter(family == "Ex ante", method == "DIM") |>
+  summarize(sd_estimate = mean(sd_estimate), .by = c(inquiry, n, target)) |>
+  mutate(outcome = str_remove(inquiry, "^[a-z]+_on_")) |>
+  left_join(s1_control_sd, by = "outcome") |>
+  mutate(mde = 2.8 * sd_estimate / control_sd, estimand = if_else(target, "On-target", "Across-domain"))
+mde_plot(gg_df, as_run = 2976, y_label = "Minimum detectable effect (control SD)")
+```
+
+```{r}
+s1_above <- s1_real |>
+  filter(target) |>
+  mutate(outcome = str_remove(inquiry, "^[a-z]+_on_")) |>
+  left_join(s1_control_sd, by = "outcome") |>
+  left_join(filter(gg_df, n == 2976), by = "inquiry") |>
+  summarize(above = sum(declared_estimate / control_sd.x >= mde)) |>
+  pull(above)
+s1_across_n <- gg_df |> filter(!target) |> summarize(worst = max(mde), .by = n) |> filter(worst < 0.1) |> slice_min(n)
+s1_across <- if (nrow(s1_across_n) == 0) str_c("is not reached by any simulated size up to ", scales::label_comma()(max(gg_df$n)), " (the worst item's minimum detectable effect is ", sprintf("%.2f", max(gg_df$mde[gg_df$n == max(gg_df$n) & !gg_df$target])), " there)") else str_c("first passes at ", scales::label_comma()(s1_across_n$n), " respondents (the worst item's minimum detectable effect is ", sprintf("%.2f", s1_across_n$worst), ")")
+```
+
+At the replication's size the minimum detectable effect is `r s1_range(s1_mde(TRUE))` control standard deviations on the on-target items and `r s1_range(s1_mde(FALSE))` on the across-domain items. The observed on-target effects run from `r sprintf("%.2f", min(s1_real$declared_estimate[s1_real$target]))` to `r sprintf("%.2f", max(s1_real$declared_estimate[s1_real$target]))` scaled units, so `r s1_above` of the 16 sit at or above their item's minimum detectable effect and the paper's larger on-target findings are well powered, while the items the op-eds move least are not. The paper's across-domain null results are claims of absence: an across-domain effect smaller than about `r sprintf("%.2f", median(s1_mde(FALSE)))` standard deviations (the median item) is invisible at this size, and halving that needs four times the respondents (`r sprintf("%.2f", median(gg_df$mde[!gg_df$target & gg_df$n == 12000]))` at 12,000). A follow-up that wants to show an op-ed does not move other issues should say what size of spillover it means to exclude and size on that: ruling out 0.1 standard deviations on every across-domain item `r s1_across`. The recommendation for on-target effects: `r scales::label_comma()(s1_first(0.1)$n)` respondents detect an effect of 0.1 standard deviation on all 16 items (lowest power `r sprintf("%.3f", s1_first(0.1)$min_power)`), and the replication's 2,976 detect 0.2 on every item (`r s1_range(s1_on_power(0.2, 2976))`). Drop the climate arm if the paper's own analysis is the model: its respondents contribute to no declared estimate.
+
+The recommendation rests on the ex ante models and on the standard deviations of the estimates, which are close across the five models held fixed (the constant model and the copula give `r s1_range(s1_var$sd_estimate[s1_var$model %in% c("Constant, observed DIM", "Copula OLS, rho = 0") & s1_var$n == 2976 & s1_var$allocation == "realized shares" & s1_var$method == "DIM" & s1_var$target], 3)` at the replication's size for the on-target items, against `r s1_range(s1_var$sd_estimate[s1_var$family == "Ex ante" & s1_var$n == 2976 & s1_var$allocation == "realized shares" & s1_var$method == "DIM" & s1_var$target], 3)` under the ex ante models).
+
+<details><summary>`data.R`</summary>
+
+```{r}
+design_source(s1, "data.R")
+```
+
+</details>
+
+<details><summary>`diagnose.R`</summary>
+
+```{r}
+design_source(s1, "diagnose.R")
+```
+
+</details>
+
+<details><summary>`schedules.R`</summary>
+
+```{r}
+design_source(s1, "schedules.R")
+```
+
+</details>
+
+<details><summary>`variations.R`</summary>
+
+```{r}
+design_source(s1, "variations.R")
+```
+
+</details>
+
+<details><summary>`recheck.R`</summary>
+
+```{r}
+design_source(s1, "recheck.R")
+```
+
+</details>
+
+**Known issues.** Provenance: the 2,976-respondent file is Coppock and Green's own Lucid run (`studies_1_2_replications_lucid_cleaned.rds`, the same survey as Study 2's replication and Study 4's second sample, fielded with their wording and correction experiments, a welfare wording, and two fillers); the MTurk and elite samples of Study 1 are Coppock, Ekins, and Kirby's (2018) subjects and are declared once there. The inventory's count of 2,524 described respondents is the file without its climate arm (2,976 minus 452); the paper's Figure 4 estimates use those 2,524. The deposit's `dv_*_s_w1` columns divide each raw item by the MTurk control group's standard deviation, so the Lucid control group's own standard deviations run from 0.83 to 1.93 rather than 1. The Amtrak spending item is missing for 576 respondents (20 percent, 15 to 24 percent by arm), against 23 to 28 for every other item; the data do not say why, and the declaration holds it fixed across arms. The assignment procedure and its shares are not documented: they are decided from the arm sizes and the realized shares are declared. The climate items (five per respondent, in the deposit) and the climate op-ed's effects are not declared because the paper sets them aside. Not declared: the MTurk and elite samples and the waves 2 and 3 recontacts (Coppock, Ekins, and Kirby's page), the paper's composite scales, its precision-weighted averages and pooled ratio across studies, and the survey's other randomizations. The maintained reproduction's Figure 4 is the real-data check; the deposit's figure code differs only in plotting.
 
 ## Study 2: the religious exemption prime, in two samples
 

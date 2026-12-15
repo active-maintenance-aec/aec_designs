@@ -22,39 +22,21 @@ The following object is masked from ‘package:ggplot2’:
 
     vars
 
-11:18:51 gate: field_1_grid_b0_g0_tau3.55_icc0 done
-11:27:44 gate: field_2_grid_b8.15_g0_tau3.55_icc0 done
-11:29:18 models: ethnicity_1_grid_b0_g0_tau2.54_icc0 done
-11:30:22 models: ethnicity_2_grid_b0_g0_tau2.54_icc0.59 done
-11:31:31 models: ethnicity_3_selection_b0_g0_tau2.54_icc0.59 done
-11:32:49 models: ethnicity_4_error correlation_b0_g0_tau2.54_icc0.59 done
-11:34:19 models: ethnicity_5_grid_b9.11_g-3.42_tau2.54_icc0 done
-11:35:24 models: ethnicity_6_grid_b9.11_g-3.42_tau2.54_icc0.59 done
-11:36:32 models: ethnicity_7_selection_b9.11_g-3.42_tau2.54_icc0.59 done
-11:37:51 models: ethnicity_8_error correlation_b9.11_g-3.42_tau2.54_icc0.59 done
-11:39:20 models: ethnicity_9_grid_b9.11_g0_tau2.54_icc0 done
-11:40:26 models: ethnicity_10_grid_b9.11_g0_tau2.54_icc0.59 done
-11:45:05 models: field_1_grid_b0_g0_tau0_icc0 done
-11:48:35 models: field_2_grid_b0_g0_tau3.55_icc0 done
-11:50:57 models: field_3_grid_b0_g0_tau3.55_icc0.32 done
-11:54:18 models: field_4_grid_b0_g0_tau7.09_icc0 done
-11:56:32 models: field_5_grid_b0_g0_tau7.09_icc0.32 done
-11:59:01 models: field_6_selection_b0_g0_tau3.55_icc0.32 done
-12:01:32 models: field_7_error correlation_b0_g0_tau3.55_icc0.32 done
-12:05:06 models: field_8_grid_b8.15_g0_tau3.55_icc0 done
-12:07:31 models: field_9_grid_b8.15_g0_tau3.55_icc0.32 done
-12:10:02 models: field_10_selection_b8.15_g0_tau3.55_icc0.32 done
-12:12:38 models: field_11_error correlation_b8.15_g0_tau3.55_icc0.32 done
-12:12:46 models: survey_1_grid_b0_g0_tau0_icc0 done
-12:12:54 models: survey_2_grid_b0_g0_tau3.65_icc0 done
-12:13:00 models: survey_3_grid_b0_g0_tau3.65_icc0.5 done
-12:13:07 models: survey_4_grid_b0_g0_tau7.3_icc0 done
-12:13:13 models: survey_5_grid_b0_g0_tau7.3_icc0.5 done
-12:13:19 models: survey_6_selection_b0_g0_tau3.65_icc0.5 done
-12:13:26 models: survey_7_error correlation_b0_g0_tau3.65_icc0.5 done
-12:13:32 models: survey_8_funnel_b0_g0_tau3.65_icc0.5 done
-12:13:39 models: survey_9_grid_b9.58_g0_tau3.65_icc0 done
-12:13:45 models: survey_10_grid_b9.58_g0_tau3.65_icc0.5 done
-12:13:52 models: survey_11_selection_b9.58_g0_tau3.65_icc0.5 done
-12:13:58 models: survey_12_error correlation_b9.58_g0_tau3.65_icc0.5 done
-12:14:05 models: survey_13_funnel_b9.58_g0_tau3.65_icc0.5 done
+Loading required package: Matrix
+
+Attaching package: ‘Matrix’
+
+The following objects are masked from ‘package:tidyr’:
+
+    expand, pack, unpack
+
+Loading required package: metadat
+Loading required package: numDeriv
+
+Loading the 'metafor' package (version 5.0-1). For an
+introduction to the package please type: help(metafor)
+
+15:46:09 gate: field_1_grid_b0_g0_tau3.55_icc0 done
+15:55:07 gate: field_2_grid_b8.15_g0_tau3.55_icc0 done
+15:58:12 models: ethnicity_1_grid_b0_g0_tau2.54_icc0 done
+16:00:23 models: ethnicity_2_grid_b0_g0_tau2.54_icc0.59 done

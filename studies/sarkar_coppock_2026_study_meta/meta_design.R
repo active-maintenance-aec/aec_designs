@@ -80,43 +80,34 @@ draw_estimates <- local({
 
 # Pooling one cell's estimates; one row for mu and one for tau ----
 # The paper's fit uses metafor's default optimizer settings (the step-halving control used for the others moves a REML tau near zero by a few thousandths). Failure to fit returns NA rows, so the share of failed fits is a diagnosand.
+# Pooling: every method returns the mean (mu) with its SE, p value, and interval, and tau ----
+meta_rows <- function(mu = NA_real_, se = NA_real_, p = NA_real_, lo = NA_real_, hi = NA_real_, tau = NA_real_, p_tau = NA_real_, tau_ci = c(NA_real_, NA_real_)) {
+  tibble::tibble(term = c("mu", "tau"), inquiry = term, estimate = c(mu, tau), std.error = c(se, NA), p.value = c(p, p_tau), conf.low = c(lo, tau_ci[[1]]), conf.high = c(hi, tau_ci[[2]]))
+}
+
 pool_meta <- function(data, method) {
-  na_rows <- tibble::tibble(term = c("mu", "tau"), inquiry = c("mu", "tau"), estimate = NA_real_, std.error = NA_real_, p.value = NA_real_, conf.low = NA_real_, conf.high = NA_real_)
+  # A fit that fails in one simulation returns NA rather than stopping the run
   if (method == "mean") {
-    centred <- split(data$estimate - mean(data$estimate), data$paper_key)
-    k <- length(centred)
-    se_mean <- sqrt(k / (k - 1) * sum(purrr::map_dbl(centred, sum)^2)) / nrow(data)
-    return(tibble::tibble(
-      term = c("mu", "tau"), inquiry = c("mu", "tau"),
-      estimate = c(mean(data$estimate), sqrt(max(0, stats::var(data$estimate) - mean(data$se^2)))),
-      std.error = c(se_mean, NA_real_),
-      p.value = c(2 * stats::pt(-abs(mean(data$estimate) / se_mean), k - 1), NA_real_),
-      conf.low = c(mean(data$estimate) - stats::qt(0.975, k - 1) * se_mean, NA_real_),
-      conf.high = c(mean(data$estimate) + stats::qt(0.975, k - 1) * se_mean, NA_real_)))
+    # The plain mean, with its SE clustered on the paper and k - 1 degrees of freedom
+    k <- dplyr::n_distinct(data$paper_key)
+    m <- mean(data$estimate)
+    se <- sqrt(k / (k - 1) * sum(tapply(data$estimate - m, data$paper_key, sum)^2)) / nrow(data)
+    return(meta_rows(m, se, 2 * stats::pt(-abs(m / se), k - 1), m - stats::qt(0.975, k - 1) * se, m + stats::qt(0.975, k - 1) * se, sqrt(max(0, stats::var(data$estimate) - mean(data$se^2)))))
   }
   if (method == "MV") {
-    fit <- tryCatch(
-      metafor::rma.mv(yi = data$estimate, V = data$se^2, random = ~ 1 | paper_key / study_key, data = data, method = "REML") |>
-        metafor::robust(cluster = data$paper_key, clubSandwich = TRUE),
-      error = \(e) NULL)
-    if (is.null(fit) || !is.finite(fit$se)) return(na_rows)
-    return(tibble::tibble(
-      term = c("mu", "tau"), inquiry = c("mu", "tau"),
-      estimate = c(as.numeric(fit$beta), sqrt(sum(fit$sigma2))),
-      std.error = c(fit$se, NA_real_), p.value = c(fit$pval, NA_real_),
-      conf.low = c(fit$ci.lb, NA_real_), conf.high = c(fit$ci.ub, NA_real_)))
+    # Studies nested in papers, CR2 standard errors clustered on the paper
+    fit <- tryCatch(metafor::rma.mv(yi = data$estimate, V = data$se^2, random = ~ 1 | paper_key / study_key, data = data, method = "REML") |> metafor::robust(cluster = data$paper_key, clubSandwich = TRUE), error = \(e) NULL)
+    if (is.null(fit) || !is.finite(fit$se)) return(meta_rows())
+    return(meta_rows(as.numeric(fit$beta), fit$se, fit$pval, fit$ci.lb, fit$ci.ub, sqrt(sum(fit$sigma2))))
   }
-  fit <- tryCatch(metafor::rma(yi = data$estimate, sei = data$se, method = if (method == "paper") "REML" else method, control = if (method == "paper") list() else list(stepadj = 0.5, maxiter = 1000)), error = \(e) NULL)
-  if (is.null(fit)) return(na_rows)
-  if (method == "paper") {
-    fit <- tryCatch(metafor::robust(fit, cluster = data$study_key, clubSandwich = TRUE), error = \(e) NULL)
-    if (is.null(fit)) return(na_rows)
+  # The paper's estimator is REML with CR2 standard errors clustered on the study
+  fit <- if (method == "paper") {
+    tryCatch(metafor::rma(yi = data$estimate, sei = data$se, method = "REML") |> metafor::robust(cluster = data$study_key, clubSandwich = TRUE), error = \(e) NULL)
+  } else {
+    tryCatch(metafor::rma(yi = data$estimate, sei = data$se, method = method, control = list(stepadj = 0.5, maxiter = 1000)), error = \(e) NULL)
   }
-  tibble::tibble(
-    term = c("mu", "tau"), inquiry = c("mu", "tau"),
-    estimate = c(as.numeric(fit$beta), sqrt(fit$tau2)),
-    std.error = c(fit$se, NA_real_), p.value = c(fit$pval, fit$QEp),
-    conf.low = c(fit$ci.lb, NA_real_), conf.high = c(fit$ci.ub, NA_real_))
+  if (is.null(fit)) return(meta_rows())
+  meta_rows(as.numeric(fit$beta), fit$se, fit$pval, fit$ci.lb, fit$ci.ub, sqrt(fit$tau2), fit$QEp)
 }
 
 # Diagnosands: failures are counted, not dropped silently ----

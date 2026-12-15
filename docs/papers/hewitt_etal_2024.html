@@ -258,70 +258,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Only the multilevel model and DL carry an interval for tau (the REML-on-SEs fit differs from DL little and its</span></span>
 <span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="co"># profile is slow). The others use the SEs alone; the plain mean's SE clusters on the study copy, and its tau is</span></span>
 <span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="co"># the moment estimate sqrt(max(0, var(estimates) - mean(se^2))).</span></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>pool_meta <span class="ot">&lt;-</span> <span class="cf">function</span>(data, method) {</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  profile <span class="ot">&lt;-</span> <span class="fu">is.null</span>(data<span class="sc">$</span>profile) <span class="sc">||</span> <span class="fu">isTRUE</span>(data<span class="sc">$</span>profile[[<span class="dv">1</span>]])</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  na_rows <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">term =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"tau"</span>), <span class="at">inquiry =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"tau"</span>), <span class="at">estimate =</span> <span class="cn">NA_real_</span>, <span class="at">std.error =</span> <span class="cn">NA_real_</span>, <span class="at">p.value =</span> <span class="cn">NA_real_</span>, <span class="at">conf.low =</span> <span class="cn">NA_real_</span>, <span class="at">conf.high =</span> <span class="cn">NA_real_</span>)</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (method <span class="sc">==</span> <span class="st">"mean"</span>) {</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    studies <span class="ot">&lt;-</span> <span class="fu">split</span>(data<span class="sc">$</span>estimate <span class="sc">-</span> <span class="fu">mean</span>(data<span class="sc">$</span>estimate), data<span class="sc">$</span>study_key)</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>    k <span class="ot">&lt;-</span> <span class="fu">length</span>(studies)</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    se_mean <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(k <span class="sc">/</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">sum</span>(purrr<span class="sc">::</span><span class="fu">map_dbl</span>(studies, sum)<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">/</span> <span class="fu">nrow</span>(data)</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>      <span class="at">term =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"tau"</span>), <span class="at">inquiry =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"tau"</span>),</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>      <span class="at">estimate =</span> <span class="fu">c</span>(<span class="fu">mean</span>(data<span class="sc">$</span>estimate), <span class="fu">sqrt</span>(<span class="fu">max</span>(<span class="dv">0</span>, stats<span class="sc">::</span><span class="fu">var</span>(data<span class="sc">$</span>estimate) <span class="sc">-</span> <span class="fu">mean</span>(data<span class="sc">$</span>se<span class="sc">^</span><span class="dv">2</span>)))),</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>      <span class="at">std.error =</span> <span class="fu">c</span>(se_mean, <span class="cn">NA_real_</span>),</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>      <span class="at">p.value =</span> <span class="fu">c</span>(<span class="dv">2</span> <span class="sc">*</span> stats<span class="sc">::</span><span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(<span class="fu">mean</span>(data<span class="sc">$</span>estimate) <span class="sc">/</span> se_mean), k <span class="sc">-</span> <span class="dv">1</span>), <span class="cn">NA_real_</span>),</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>      <span class="at">conf.low =</span> <span class="fu">c</span>(<span class="fu">mean</span>(data<span class="sc">$</span>estimate) <span class="sc">-</span> stats<span class="sc">::</span><span class="fu">qt</span>(<span class="fl">0.975</span>, k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se_mean, <span class="cn">NA_real_</span>),</span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>      <span class="at">conf.high =</span> <span class="fu">c</span>(<span class="fu">mean</span>(data<span class="sc">$</span>estimate) <span class="sc">+</span> stats<span class="sc">::</span><span class="fu">qt</span>(<span class="fl">0.975</span>, k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se_mean, <span class="cn">NA_real_</span>)))</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (method <span class="sc">==</span> <span class="st">"MV"</span>) {</span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> Matrix<span class="sc">::</span><span class="fu">bdiag</span>(purrr<span class="sc">::</span><span class="fu">map</span>(<span class="fu">split</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(data)), <span class="fu">factor</span>(data<span class="sc">$</span>study_key, <span class="at">levels =</span> <span class="fu">unique</span>(data<span class="sc">$</span>study_key))), \(i) {</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>      <span class="fu">do.call</span>(rbind, data<span class="sc">$</span>cov_row[i])</span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>    })) <span class="sc">|&gt;</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="co"># Pooling one family: every method returns the mean (mu) with its SE, p value, and interval, and tau ----</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>meta_rows <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">mu =</span> <span class="cn">NA_real_</span>, <span class="at">se =</span> <span class="cn">NA_real_</span>, <span class="at">p =</span> <span class="cn">NA_real_</span>, <span class="at">lo =</span> <span class="cn">NA_real_</span>, <span class="at">hi =</span> <span class="cn">NA_real_</span>, <span class="at">tau =</span> <span class="cn">NA_real_</span>, <span class="at">p_tau =</span> <span class="cn">NA_real_</span>, <span class="at">tau_ci =</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="cn">NA_real_</span>)) {</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">term =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"tau"</span>), <span class="at">inquiry =</span> term, <span class="at">estimate =</span> <span class="fu">c</span>(mu, tau), <span class="at">std.error =</span> <span class="fu">c</span>(se, <span class="cn">NA</span>), <span class="at">p.value =</span> <span class="fu">c</span>(p, p_tau), <span class="at">conf.low =</span> <span class="fu">c</span>(lo, tau_ci[[<span class="dv">1</span>]]), <span class="at">conf.high =</span> <span class="fu">c</span>(hi, tau_ci[[<span class="dv">2</span>]]))</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>pool_meta <span class="ot">&lt;-</span> <span class="cf">function</span>(data, method) {</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>  <span class="co"># The profile-likelihood interval for tau is slow, so simulations can switch it off with a `profile` column</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>  profile <span class="ot">&lt;-</span> <span class="fu">is.null</span>(data<span class="sc">$</span>profile) <span class="sc">||</span> <span class="fu">isTRUE</span>(data<span class="sc">$</span>profile[[<span class="dv">1</span>]])</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>  tau_interval <span class="ot">&lt;-</span> \(fit, name) <span class="cf">if</span> (profile) <span class="fu">tryCatch</span>(stats<span class="sc">::</span><span class="fu">confint</span>(fit)<span class="sc">$</span>random[name, <span class="fu">c</span>(<span class="st">"ci.lb"</span>, <span class="st">"ci.ub"</span>)], <span class="at">error =</span> \(e) <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="cn">NA_real_</span>)) <span class="cf">else</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="cn">NA_real_</span>)</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (method <span class="sc">==</span> <span class="st">"mean"</span>) {</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The plain mean, with its SE clustered on the study and k - 1 degrees of freedom</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    k <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">n_distinct</span>(data<span class="sc">$</span>study_key)</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>    m <span class="ot">&lt;-</span> <span class="fu">mean</span>(data<span class="sc">$</span>estimate)</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>    se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(k <span class="sc">/</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">sum</span>(<span class="fu">tapply</span>(data<span class="sc">$</span>estimate <span class="sc">-</span> m, data<span class="sc">$</span>study_key, sum)<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">/</span> <span class="fu">nrow</span>(data)</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">meta_rows</span>(m, se, <span class="dv">2</span> <span class="sc">*</span> stats<span class="sc">::</span><span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(m <span class="sc">/</span> se), k <span class="sc">-</span> <span class="dv">1</span>), m <span class="sc">-</span> stats<span class="sc">::</span><span class="fu">qt</span>(<span class="fl">0.975</span>, k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se, m <span class="sc">+</span> stats<span class="sc">::</span><span class="fu">qt</span>(<span class="fl">0.975</span>, k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se, <span class="fu">sqrt</span>(<span class="fu">max</span>(<span class="dv">0</span>, stats<span class="sc">::</span><span class="fu">var</span>(data<span class="sc">$</span>estimate) <span class="sc">-</span> <span class="fu">mean</span>(data<span class="sc">$</span>se<span class="sc">^</span><span class="dv">2</span>)))))</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (method <span class="sc">==</span> <span class="st">"MV"</span>) {</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Estimates that share a control group within a study are correlated: V is block diagonal by study</span></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> Matrix<span class="sc">::</span><span class="fu">bdiag</span>(purrr<span class="sc">::</span><span class="fu">map</span>(<span class="fu">split</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(data)), <span class="fu">factor</span>(data<span class="sc">$</span>study_key, <span class="at">levels =</span> <span class="fu">unique</span>(data<span class="sc">$</span>study_key))), \(i) <span class="fu">do.call</span>(rbind, data<span class="sc">$</span>cov_row[i]))) <span class="sc">|&gt;</span></span>
 <span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.matrix</span>()</span>
 <span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> (v <span class="sc">+</span> <span class="fu">t</span>(v)) <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>    fit <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(</span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>      metafor<span class="sc">::</span><span class="fu">rma.mv</span>(<span class="at">yi =</span> data<span class="sc">$</span>estimate, <span class="at">V =</span> v, <span class="at">random =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> ad_key, <span class="at">data =</span> data, <span class="at">test =</span> <span class="st">"t"</span>, <span class="at">sparse =</span> <span class="cn">TRUE</span>, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">rel.tol =</span> <span class="fl">1e-8</span>)),</span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>      <span class="at">error =</span> \(e) <span class="cn">NULL</span>)</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(fit)) <span class="fu">return</span>(na_rows)</span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>    tau_ci <span class="ot">&lt;-</span> <span class="cf">if</span> (profile) <span class="fu">tryCatch</span>(stats<span class="sc">::</span><span class="fu">confint</span>(fit)<span class="sc">$</span>random[<span class="st">"sigma"</span>, <span class="fu">c</span>(<span class="st">"ci.lb"</span>, <span class="st">"ci.ub"</span>)], <span class="at">error =</span> \(e) <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="cn">NA_real_</span>)) <span class="cf">else</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="cn">NA_real_</span>)</span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>      <span class="at">term =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"tau"</span>), <span class="at">inquiry =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"tau"</span>),</span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>      <span class="at">estimate =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(fit<span class="sc">$</span>beta), <span class="fu">sqrt</span>(fit<span class="sc">$</span>sigma2)),</span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>      <span class="at">std.error =</span> <span class="fu">c</span>(fit<span class="sc">$</span>se, <span class="cn">NA_real_</span>),</span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>      <span class="at">p.value =</span> <span class="fu">c</span>(fit<span class="sc">$</span>pval, fit<span class="sc">$</span>QEp),</span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>      <span class="at">conf.low =</span> <span class="fu">c</span>(fit<span class="sc">$</span>ci.lb, tau_ci[[<span class="dv">1</span>]]),</span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>      <span class="at">conf.high =</span> <span class="fu">c</span>(fit<span class="sc">$</span>ci.ub, tau_ci[[<span class="dv">2</span>]])))</span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(</span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>    metafor<span class="sc">::</span><span class="fu">rma</span>(<span class="at">yi =</span> data<span class="sc">$</span>estimate, <span class="at">sei =</span> data<span class="sc">$</span>se, <span class="at">method =</span> method, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">stepadj =</span> <span class="fl">0.5</span>, <span class="at">maxiter =</span> <span class="dv">1000</span>)),</span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>    <span class="at">error =</span> \(e) <span class="cn">NULL</span>)</span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">is.null</span>(fit)) <span class="fu">return</span>(na_rows)</span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>  tau_ci <span class="ot">&lt;-</span> <span class="cf">if</span> (profile <span class="sc">&amp;&amp;</span> method <span class="sc">==</span> <span class="st">"DL"</span>) <span class="fu">tryCatch</span>(stats<span class="sc">::</span><span class="fu">confint</span>(fit)<span class="sc">$</span>random[<span class="st">"tau"</span>, <span class="fu">c</span>(<span class="st">"ci.lb"</span>, <span class="st">"ci.ub"</span>)], <span class="at">error =</span> \(e) <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="cn">NA_real_</span>)) <span class="cf">else</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="cn">NA_real_</span>)</span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"tau"</span>), <span class="at">inquiry =</span> <span class="fu">c</span>(<span class="st">"mu"</span>, <span class="st">"tau"</span>),</span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(fit<span class="sc">$</span>beta), <span class="fu">sqrt</span>(fit<span class="sc">$</span>tau2)),</span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>    <span class="at">std.error =</span> <span class="fu">c</span>(fit<span class="sc">$</span>se, <span class="cn">NA_real_</span>),</span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>    <span class="at">p.value =</span> <span class="fu">c</span>(fit<span class="sc">$</span>pval, fit<span class="sc">$</span>QEp),</span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>    <span class="at">conf.low =</span> <span class="fu">c</span>(fit<span class="sc">$</span>ci.lb, tau_ci[[<span class="dv">1</span>]]),</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>    <span class="at">conf.high =</span> <span class="fu">c</span>(fit<span class="sc">$</span>ci.ub, tau_ci[[<span class="dv">2</span>]]))</span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameters: a cell, the published mu and tau (pp) of its multilevel model, the cell's own studies ----</span></span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>cell <span class="ot">&lt;-</span> <span class="st">"votechoice | 2020 Presidential"</span></span>
-<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fl">0.847</span></span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>tau <span class="ot">&lt;-</span> <span class="fl">0.343</span></span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>k_studies <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
-<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>se_scale <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>profile_tau <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>meta_design <span class="ot">&lt;-</span></span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_model</span>(<span class="at">handler =</span> draw_ads, <span class="at">cell =</span> cell, <span class="at">k_studies =</span> k_studies, <span class="at">se_scale =</span> se_scale, <span class="at">mu =</span> mu, <span class="at">tau =</span> tau, <span class="at">profile =</span> profile_tau) <span class="sc">+</span></span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_inquiry</span>(<span class="at">mu =</span> mu, <span class="at">tau =</span> tau) <span class="sc">+</span></span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_measurement</span>(<span class="at">estimate =</span> theta <span class="sc">+</span> error) <span class="sc">+</span></span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_estimator</span>(<span class="at">handler =</span> <span class="fu">label_estimator</span>(pool_meta), <span class="at">method =</span> <span class="st">"MV"</span>,  <span class="at">label =</span> <span class="st">"Multilevel REML"</span>) <span class="sc">+</span></span>
-<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_estimator</span>(<span class="at">handler =</span> <span class="fu">label_estimator</span>(pool_meta), <span class="at">method =</span> <span class="st">"REML"</span>,  <span class="at">label =</span> <span class="st">"REML, SEs only"</span>) <span class="sc">+</span></span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_estimator</span>(<span class="at">handler =</span> <span class="fu">label_estimator</span>(pool_meta), <span class="at">method =</span> <span class="st">"DL"</span>,  <span class="at">label =</span> <span class="st">"DL, SEs only"</span>) <span class="sc">+</span></span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_estimator</span>(<span class="at">handler =</span> <span class="fu">label_estimator</span>(pool_meta), <span class="at">method =</span> <span class="st">"mean"</span>, <span class="at">label =</span> <span class="st">"Plain mean"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>    fit <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(metafor<span class="sc">::</span><span class="fu">rma.mv</span>(<span class="at">yi =</span> data<span class="sc">$</span>estimate, <span class="at">V =</span> v, <span class="at">random =</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> ad_key, <span class="at">data =</span> data, <span class="at">test =</span> <span class="st">"t"</span>, <span class="at">sparse =</span> <span class="cn">TRUE</span>, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">rel.tol =</span> <span class="fl">1e-8</span>)), <span class="at">error =</span> \(e) <span class="cn">NULL</span>)</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(fit)) <span class="fu">return</span>(<span class="fu">meta_rows</span>())</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">meta_rows</span>(<span class="fu">as.numeric</span>(fit<span class="sc">$</span>beta), fit<span class="sc">$</span>se, fit<span class="sc">$</span>pval, fit<span class="sc">$</span>ci.lb, fit<span class="sc">$</span>ci.ub, <span class="fu">sqrt</span>(fit<span class="sc">$</span>sigma2), fit<span class="sc">$</span>QEp, <span class="fu">tau_interval</span>(fit, <span class="st">"sigma"</span>)))</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(metafor<span class="sc">::</span><span class="fu">rma</span>(<span class="at">yi =</span> data<span class="sc">$</span>estimate, <span class="at">sei =</span> data<span class="sc">$</span>se, <span class="at">method =</span> method, <span class="at">control =</span> <span class="fu">list</span>(<span class="at">stepadj =</span> <span class="fl">0.5</span>, <span class="at">maxiter =</span> <span class="dv">1000</span>)), <span class="at">error =</span> \(e) <span class="cn">NULL</span>)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">is.null</span>(fit)) <span class="fu">return</span>(<span class="fu">meta_rows</span>())</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">meta_rows</span>(<span class="fu">as.numeric</span>(fit<span class="sc">$</span>beta), fit<span class="sc">$</span>se, fit<span class="sc">$</span>pval, fit<span class="sc">$</span>ci.lb, fit<span class="sc">$</span>ci.ub, <span class="fu">sqrt</span>(fit<span class="sc">$</span>tau2), fit<span class="sc">$</span>QEp, <span class="cf">if</span> (method <span class="sc">==</span> <span class="st">"DL"</span>) <span class="fu">tau_interval</span>(fit, <span class="st">"tau"</span>) <span class="cf">else</span> <span class="fu">c</span>(<span class="cn">NA_real_</span>, <span class="cn">NA_real_</span>))</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameters: a cell, the published mu and tau (pp) of its multilevel model, the cell's own studies ----</span></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>cell <span class="ot">&lt;-</span> <span class="st">"votechoice | 2020 Presidential"</span></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fl">0.847</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>tau <span class="ot">&lt;-</span> <span class="fl">0.343</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>k_studies <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>se_scale <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>profile_tau <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>meta_design <span class="ot">&lt;-</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_model</span>(<span class="at">handler =</span> draw_ads, <span class="at">cell =</span> cell, <span class="at">k_studies =</span> k_studies, <span class="at">se_scale =</span> se_scale, <span class="at">mu =</span> mu, <span class="at">tau =</span> tau, <span class="at">profile =</span> profile_tau) <span class="sc">+</span></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_inquiry</span>(<span class="at">mu =</span> mu, <span class="at">tau =</span> tau) <span class="sc">+</span></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_measurement</span>(<span class="at">estimate =</span> theta <span class="sc">+</span> error) <span class="sc">+</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_estimator</span>(<span class="at">handler =</span> <span class="fu">label_estimator</span>(pool_meta), <span class="at">method =</span> <span class="st">"MV"</span>,  <span class="at">label =</span> <span class="st">"Multilevel REML"</span>) <span class="sc">+</span></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_estimator</span>(<span class="at">handler =</span> <span class="fu">label_estimator</span>(pool_meta), <span class="at">method =</span> <span class="st">"REML"</span>,  <span class="at">label =</span> <span class="st">"REML, SEs only"</span>) <span class="sc">+</span></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_estimator</span>(<span class="at">handler =</span> <span class="fu">label_estimator</span>(pool_meta), <span class="at">method =</span> <span class="st">"DL"</span>,  <span class="at">label =</span> <span class="st">"DL, SEs only"</span>) <span class="sc">+</span></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>  <span class="fu">declare_estimator</span>(<span class="at">handler =</span> <span class="fu">label_estimator</span>(pool_meta), <span class="at">method =</span> <span class="st">"mean"</span>, <span class="at">label =</span> <span class="st">"Plain mean"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <ul>
@@ -335,23 +317,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>On the real data the declared multilevel model reproduces the paper’s pooled mean, its SE, tau, and the Q test’s p-value in all six cells, and the dichotomized vote choice cells too (Table 2 and the maintained reproduction). The published mean and tau are the model parameters below.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="znwxlskmmv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#znwxlskmmv table {
+<div id="vomwfyyjqb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vomwfyyjqb table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#znwxlskmmv thead, #znwxlskmmv tbody, #znwxlskmmv tfoot, #znwxlskmmv tr, #znwxlskmmv td, #znwxlskmmv th {
+#vomwfyyjqb thead, #vomwfyyjqb tbody, #vomwfyyjqb tfoot, #vomwfyyjqb tr, #vomwfyyjqb td, #vomwfyyjqb th {
   border-style: none;
 }
 
-#znwxlskmmv p {
+#vomwfyyjqb p {
   margin: 0;
   padding: 0;
 }
 
-#znwxlskmmv .gt_table {
+#vomwfyyjqb .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -377,12 +359,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_caption {
+#vomwfyyjqb .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#znwxlskmmv .gt_title {
+#vomwfyyjqb .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -394,7 +376,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#znwxlskmmv .gt_subtitle {
+#vomwfyyjqb .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -406,7 +388,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#znwxlskmmv .gt_heading {
+#vomwfyyjqb .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -418,13 +400,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_bottom_border {
+#vomwfyyjqb .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_col_headings {
+#vomwfyyjqb .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -439,7 +421,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_col_heading {
+#vomwfyyjqb .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -459,7 +441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#znwxlskmmv .gt_column_spanner_outer {
+#vomwfyyjqb .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -471,15 +453,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#znwxlskmmv .gt_column_spanner_outer:first-child {
+#vomwfyyjqb .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#znwxlskmmv .gt_column_spanner_outer:last-child {
+#vomwfyyjqb .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#znwxlskmmv .gt_column_spanner {
+#vomwfyyjqb .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -491,11 +473,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#znwxlskmmv .gt_spanner_row {
+#vomwfyyjqb .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#znwxlskmmv .gt_group_heading {
+#vomwfyyjqb .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -521,7 +503,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#znwxlskmmv .gt_empty_group_heading {
+#vomwfyyjqb .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -536,15 +518,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#znwxlskmmv .gt_from_md > :first-child {
+#vomwfyyjqb .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#znwxlskmmv .gt_from_md > :last-child {
+#vomwfyyjqb .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#znwxlskmmv .gt_row {
+#vomwfyyjqb .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -563,7 +545,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#znwxlskmmv .gt_stub {
+#vomwfyyjqb .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -576,7 +558,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#znwxlskmmv .gt_stub_row_group {
+#vomwfyyjqb .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -590,15 +572,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#znwxlskmmv .gt_row_group_first td {
+#vomwfyyjqb .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#znwxlskmmv .gt_row_group_first th {
+#vomwfyyjqb .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#znwxlskmmv .gt_summary_row {
+#vomwfyyjqb .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -608,16 +590,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#znwxlskmmv .gt_first_summary_row {
+#vomwfyyjqb .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_first_summary_row.thick {
+#vomwfyyjqb .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#znwxlskmmv .gt_last_summary_row {
+#vomwfyyjqb .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -627,7 +609,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_grand_summary_row {
+#vomwfyyjqb .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -637,7 +619,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#znwxlskmmv .gt_first_grand_summary_row {
+#vomwfyyjqb .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -647,7 +629,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_last_grand_summary_row_top {
+#vomwfyyjqb .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -657,11 +639,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_striped {
+#vomwfyyjqb .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#znwxlskmmv .gt_table_body {
+#vomwfyyjqb .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -670,7 +652,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_footnotes {
+#vomwfyyjqb .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -684,7 +666,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_footnote {
+#vomwfyyjqb .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -693,7 +675,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#znwxlskmmv .gt_sourcenotes {
+#vomwfyyjqb .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -707,7 +689,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#znwxlskmmv .gt_sourcenote {
+#vomwfyyjqb .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -715,72 +697,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#znwxlskmmv .gt_left {
+#vomwfyyjqb .gt_left {
   text-align: left;
 }
 
-#znwxlskmmv .gt_center {
+#vomwfyyjqb .gt_center {
   text-align: center;
 }
 
-#znwxlskmmv .gt_right {
+#vomwfyyjqb .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#znwxlskmmv .gt_font_normal {
+#vomwfyyjqb .gt_font_normal {
   font-weight: normal;
 }
 
-#znwxlskmmv .gt_font_bold {
+#vomwfyyjqb .gt_font_bold {
   font-weight: bold;
 }
 
-#znwxlskmmv .gt_font_italic {
+#vomwfyyjqb .gt_font_italic {
   font-style: italic;
 }
 
-#znwxlskmmv .gt_super {
+#vomwfyyjqb .gt_super {
   font-size: 65%;
 }
 
-#znwxlskmmv .gt_footnote_marks {
+#vomwfyyjqb .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#znwxlskmmv .gt_asterisk {
+#vomwfyyjqb .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#znwxlskmmv .gt_indent_1 {
+#vomwfyyjqb .gt_indent_1 {
   text-indent: 5px;
 }
 
-#znwxlskmmv .gt_indent_2 {
+#vomwfyyjqb .gt_indent_2 {
   text-indent: 10px;
 }
 
-#znwxlskmmv .gt_indent_3 {
+#vomwfyyjqb .gt_indent_3 {
   text-indent: 15px;
 }
 
-#znwxlskmmv .gt_indent_4 {
+#vomwfyyjqb .gt_indent_4 {
   text-indent: 20px;
 }
 
-#znwxlskmmv .gt_indent_5 {
+#vomwfyyjqb .gt_indent_5 {
   text-indent: 25px;
 }
 
-#znwxlskmmv .katex-display {
+#vomwfyyjqb .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#znwxlskmmv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#vomwfyyjqb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -896,23 +878,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The 617 advertisement-by-outcome estimates and SEs are the maintained reproduction’s (<code>ate_fits.rds</code>); the largest gap from its <code>ate_estimates.csv</code> is 3.6e-15. Applied to the real data, the three alternatives disagree with the paper’s model in the way the diagnosis predicts: their SEs for mu are smaller (the plain mean’s is larger) and their tau is larger, because they treat the shared placebo noise within a study as variation in true effects.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="nnifwvbqrq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#nnifwvbqrq table {
+<div id="dnmslckwqj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dnmslckwqj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#nnifwvbqrq thead, #nnifwvbqrq tbody, #nnifwvbqrq tfoot, #nnifwvbqrq tr, #nnifwvbqrq td, #nnifwvbqrq th {
+#dnmslckwqj thead, #dnmslckwqj tbody, #dnmslckwqj tfoot, #dnmslckwqj tr, #dnmslckwqj td, #dnmslckwqj th {
   border-style: none;
 }
 
-#nnifwvbqrq p {
+#dnmslckwqj p {
   margin: 0;
   padding: 0;
 }
 
-#nnifwvbqrq .gt_table {
+#dnmslckwqj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -938,12 +920,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_caption {
+#dnmslckwqj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#nnifwvbqrq .gt_title {
+#dnmslckwqj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -955,7 +937,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#nnifwvbqrq .gt_subtitle {
+#dnmslckwqj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -967,7 +949,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#nnifwvbqrq .gt_heading {
+#dnmslckwqj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -979,13 +961,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_bottom_border {
+#dnmslckwqj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_col_headings {
+#dnmslckwqj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1000,7 +982,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_col_heading {
+#dnmslckwqj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1020,7 +1002,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#nnifwvbqrq .gt_column_spanner_outer {
+#dnmslckwqj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1032,15 +1014,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#nnifwvbqrq .gt_column_spanner_outer:first-child {
+#dnmslckwqj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#nnifwvbqrq .gt_column_spanner_outer:last-child {
+#dnmslckwqj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#nnifwvbqrq .gt_column_spanner {
+#dnmslckwqj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1052,11 +1034,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#nnifwvbqrq .gt_spanner_row {
+#dnmslckwqj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#nnifwvbqrq .gt_group_heading {
+#dnmslckwqj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1082,7 +1064,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#nnifwvbqrq .gt_empty_group_heading {
+#dnmslckwqj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1097,15 +1079,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#nnifwvbqrq .gt_from_md > :first-child {
+#dnmslckwqj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#nnifwvbqrq .gt_from_md > :last-child {
+#dnmslckwqj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#nnifwvbqrq .gt_row {
+#dnmslckwqj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1124,7 +1106,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#nnifwvbqrq .gt_stub {
+#dnmslckwqj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1137,7 +1119,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#nnifwvbqrq .gt_stub_row_group {
+#dnmslckwqj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1151,15 +1133,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#nnifwvbqrq .gt_row_group_first td {
+#dnmslckwqj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#nnifwvbqrq .gt_row_group_first th {
+#dnmslckwqj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#nnifwvbqrq .gt_summary_row {
+#dnmslckwqj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1169,16 +1151,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#nnifwvbqrq .gt_first_summary_row {
+#dnmslckwqj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_first_summary_row.thick {
+#dnmslckwqj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#nnifwvbqrq .gt_last_summary_row {
+#dnmslckwqj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1188,7 +1170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_grand_summary_row {
+#dnmslckwqj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1198,7 +1180,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#nnifwvbqrq .gt_first_grand_summary_row {
+#dnmslckwqj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1208,7 +1190,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_last_grand_summary_row_top {
+#dnmslckwqj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1218,11 +1200,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_striped {
+#dnmslckwqj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#nnifwvbqrq .gt_table_body {
+#dnmslckwqj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1231,7 +1213,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_footnotes {
+#dnmslckwqj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1245,7 +1227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_footnote {
+#dnmslckwqj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1254,7 +1236,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#nnifwvbqrq .gt_sourcenotes {
+#dnmslckwqj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1268,7 +1250,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#nnifwvbqrq .gt_sourcenote {
+#dnmslckwqj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1276,72 +1258,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#nnifwvbqrq .gt_left {
+#dnmslckwqj .gt_left {
   text-align: left;
 }
 
-#nnifwvbqrq .gt_center {
+#dnmslckwqj .gt_center {
   text-align: center;
 }
 
-#nnifwvbqrq .gt_right {
+#dnmslckwqj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#nnifwvbqrq .gt_font_normal {
+#dnmslckwqj .gt_font_normal {
   font-weight: normal;
 }
 
-#nnifwvbqrq .gt_font_bold {
+#dnmslckwqj .gt_font_bold {
   font-weight: bold;
 }
 
-#nnifwvbqrq .gt_font_italic {
+#dnmslckwqj .gt_font_italic {
   font-style: italic;
 }
 
-#nnifwvbqrq .gt_super {
+#dnmslckwqj .gt_super {
   font-size: 65%;
 }
 
-#nnifwvbqrq .gt_footnote_marks {
+#dnmslckwqj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#nnifwvbqrq .gt_asterisk {
+#dnmslckwqj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#nnifwvbqrq .gt_indent_1 {
+#dnmslckwqj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#nnifwvbqrq .gt_indent_2 {
+#dnmslckwqj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#nnifwvbqrq .gt_indent_3 {
+#dnmslckwqj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#nnifwvbqrq .gt_indent_4 {
+#dnmslckwqj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#nnifwvbqrq .gt_indent_5 {
+#dnmslckwqj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#nnifwvbqrq .katex-display {
+#dnmslckwqj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#nnifwvbqrq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#dnmslckwqj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1488,23 +1470,23 @@ SE of mu
 <p>The multilevel model and the plain mean (with its study-clustered SE) cover mu at 0.94 to 0.97 in every cell under every tau. The SE-only alternatives (DL and REML, which are nearly identical) cover at only 0.78 to 0.92, because they treat a study’s advertisements as independent when they share a placebo group: their SEs for mu are too small. All four estimators are unbiased for mu (the largest bias is 0.01 points for the first three and 0.02 for the plain mean). The size of the test of mu = 0 is 0.04 to 0.06 for the multilevel model and the plain mean and 0.09 to 0.21 for the SE-only estimators. At the published mu every cell rejects mu = 0 with power at least 0.98.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="xrlefweqob" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xrlefweqob table {
+<div id="douqhpuuhm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#douqhpuuhm table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xrlefweqob thead, #xrlefweqob tbody, #xrlefweqob tfoot, #xrlefweqob tr, #xrlefweqob td, #xrlefweqob th {
+#douqhpuuhm thead, #douqhpuuhm tbody, #douqhpuuhm tfoot, #douqhpuuhm tr, #douqhpuuhm td, #douqhpuuhm th {
   border-style: none;
 }
 
-#xrlefweqob p {
+#douqhpuuhm p {
   margin: 0;
   padding: 0;
 }
 
-#xrlefweqob .gt_table {
+#douqhpuuhm .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1530,12 +1512,12 @@ SE of mu
   border-left-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_caption {
+#douqhpuuhm .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xrlefweqob .gt_title {
+#douqhpuuhm .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1547,7 +1529,7 @@ SE of mu
   border-bottom-width: 0;
 }
 
-#xrlefweqob .gt_subtitle {
+#douqhpuuhm .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1559,7 +1541,7 @@ SE of mu
   border-top-width: 0;
 }
 
-#xrlefweqob .gt_heading {
+#douqhpuuhm .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1571,13 +1553,13 @@ SE of mu
   border-right-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_bottom_border {
+#douqhpuuhm .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_col_headings {
+#douqhpuuhm .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1592,7 +1574,7 @@ SE of mu
   border-right-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_col_heading {
+#douqhpuuhm .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1612,7 +1594,7 @@ SE of mu
   overflow-x: hidden;
 }
 
-#xrlefweqob .gt_column_spanner_outer {
+#douqhpuuhm .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1624,15 +1606,15 @@ SE of mu
   padding-right: 4px;
 }
 
-#xrlefweqob .gt_column_spanner_outer:first-child {
+#douqhpuuhm .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xrlefweqob .gt_column_spanner_outer:last-child {
+#douqhpuuhm .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xrlefweqob .gt_column_spanner {
+#douqhpuuhm .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1644,11 +1626,11 @@ SE of mu
   width: 100%;
 }
 
-#xrlefweqob .gt_spanner_row {
+#douqhpuuhm .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xrlefweqob .gt_group_heading {
+#douqhpuuhm .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1674,7 +1656,7 @@ SE of mu
   text-align: left;
 }
 
-#xrlefweqob .gt_empty_group_heading {
+#douqhpuuhm .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1689,15 +1671,15 @@ SE of mu
   vertical-align: middle;
 }
 
-#xrlefweqob .gt_from_md > :first-child {
+#douqhpuuhm .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xrlefweqob .gt_from_md > :last-child {
+#douqhpuuhm .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xrlefweqob .gt_row {
+#douqhpuuhm .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1716,7 +1698,7 @@ SE of mu
   overflow-x: hidden;
 }
 
-#xrlefweqob .gt_stub {
+#douqhpuuhm .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1729,7 +1711,7 @@ SE of mu
   padding-right: 5px;
 }
 
-#xrlefweqob .gt_stub_row_group {
+#douqhpuuhm .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1743,15 +1725,15 @@ SE of mu
   vertical-align: top;
 }
 
-#xrlefweqob .gt_row_group_first td {
+#douqhpuuhm .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xrlefweqob .gt_row_group_first th {
+#douqhpuuhm .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xrlefweqob .gt_summary_row {
+#douqhpuuhm .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1761,16 +1743,16 @@ SE of mu
   padding-right: 5px;
 }
 
-#xrlefweqob .gt_first_summary_row {
+#douqhpuuhm .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_first_summary_row.thick {
+#douqhpuuhm .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xrlefweqob .gt_last_summary_row {
+#douqhpuuhm .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1780,7 +1762,7 @@ SE of mu
   border-bottom-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_grand_summary_row {
+#douqhpuuhm .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1790,7 +1772,7 @@ SE of mu
   padding-right: 5px;
 }
 
-#xrlefweqob .gt_first_grand_summary_row {
+#douqhpuuhm .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1800,7 +1782,7 @@ SE of mu
   border-top-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_last_grand_summary_row_top {
+#douqhpuuhm .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1810,11 +1792,11 @@ SE of mu
   border-bottom-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_striped {
+#douqhpuuhm .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xrlefweqob .gt_table_body {
+#douqhpuuhm .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1823,7 +1805,7 @@ SE of mu
   border-bottom-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_footnotes {
+#douqhpuuhm .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1837,7 +1819,7 @@ SE of mu
   border-right-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_footnote {
+#douqhpuuhm .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1846,7 +1828,7 @@ SE of mu
   padding-right: 5px;
 }
 
-#xrlefweqob .gt_sourcenotes {
+#douqhpuuhm .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1860,7 +1842,7 @@ SE of mu
   border-right-color: #D3D3D3;
 }
 
-#xrlefweqob .gt_sourcenote {
+#douqhpuuhm .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1868,72 +1850,72 @@ SE of mu
   padding-right: 5px;
 }
 
-#xrlefweqob .gt_left {
+#douqhpuuhm .gt_left {
   text-align: left;
 }
 
-#xrlefweqob .gt_center {
+#douqhpuuhm .gt_center {
   text-align: center;
 }
 
-#xrlefweqob .gt_right {
+#douqhpuuhm .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xrlefweqob .gt_font_normal {
+#douqhpuuhm .gt_font_normal {
   font-weight: normal;
 }
 
-#xrlefweqob .gt_font_bold {
+#douqhpuuhm .gt_font_bold {
   font-weight: bold;
 }
 
-#xrlefweqob .gt_font_italic {
+#douqhpuuhm .gt_font_italic {
   font-style: italic;
 }
 
-#xrlefweqob .gt_super {
+#douqhpuuhm .gt_super {
   font-size: 65%;
 }
 
-#xrlefweqob .gt_footnote_marks {
+#douqhpuuhm .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xrlefweqob .gt_asterisk {
+#douqhpuuhm .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xrlefweqob .gt_indent_1 {
+#douqhpuuhm .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xrlefweqob .gt_indent_2 {
+#douqhpuuhm .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xrlefweqob .gt_indent_3 {
+#douqhpuuhm .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xrlefweqob .gt_indent_4 {
+#douqhpuuhm .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xrlefweqob .gt_indent_5 {
+#douqhpuuhm .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xrlefweqob .katex-display {
+#douqhpuuhm .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xrlefweqob div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#douqhpuuhm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2172,23 +2154,23 @@ SE of mu
 <p>Coverage of the interval for tau (profile likelihood, 500 simulations per model at the published mu):</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="gvhucbvaru" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gvhucbvaru table {
+<div id="bixebytjco" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bixebytjco table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gvhucbvaru thead, #gvhucbvaru tbody, #gvhucbvaru tfoot, #gvhucbvaru tr, #gvhucbvaru td, #gvhucbvaru th {
+#bixebytjco thead, #bixebytjco tbody, #bixebytjco tfoot, #bixebytjco tr, #bixebytjco td, #bixebytjco th {
   border-style: none;
 }
 
-#gvhucbvaru p {
+#bixebytjco p {
   margin: 0;
   padding: 0;
 }
 
-#gvhucbvaru .gt_table {
+#bixebytjco .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2214,12 +2196,12 @@ SE of mu
   border-left-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_caption {
+#bixebytjco .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gvhucbvaru .gt_title {
+#bixebytjco .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2231,7 +2213,7 @@ SE of mu
   border-bottom-width: 0;
 }
 
-#gvhucbvaru .gt_subtitle {
+#bixebytjco .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2243,7 +2225,7 @@ SE of mu
   border-top-width: 0;
 }
 
-#gvhucbvaru .gt_heading {
+#bixebytjco .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2255,13 +2237,13 @@ SE of mu
   border-right-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_bottom_border {
+#bixebytjco .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_col_headings {
+#bixebytjco .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2276,7 +2258,7 @@ SE of mu
   border-right-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_col_heading {
+#bixebytjco .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2296,7 +2278,7 @@ SE of mu
   overflow-x: hidden;
 }
 
-#gvhucbvaru .gt_column_spanner_outer {
+#bixebytjco .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2308,15 +2290,15 @@ SE of mu
   padding-right: 4px;
 }
 
-#gvhucbvaru .gt_column_spanner_outer:first-child {
+#bixebytjco .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gvhucbvaru .gt_column_spanner_outer:last-child {
+#bixebytjco .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gvhucbvaru .gt_column_spanner {
+#bixebytjco .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2328,11 +2310,11 @@ SE of mu
   width: 100%;
 }
 
-#gvhucbvaru .gt_spanner_row {
+#bixebytjco .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gvhucbvaru .gt_group_heading {
+#bixebytjco .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2358,7 +2340,7 @@ SE of mu
   text-align: left;
 }
 
-#gvhucbvaru .gt_empty_group_heading {
+#bixebytjco .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2373,15 +2355,15 @@ SE of mu
   vertical-align: middle;
 }
 
-#gvhucbvaru .gt_from_md > :first-child {
+#bixebytjco .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gvhucbvaru .gt_from_md > :last-child {
+#bixebytjco .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gvhucbvaru .gt_row {
+#bixebytjco .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2400,7 +2382,7 @@ SE of mu
   overflow-x: hidden;
 }
 
-#gvhucbvaru .gt_stub {
+#bixebytjco .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2413,7 +2395,7 @@ SE of mu
   padding-right: 5px;
 }
 
-#gvhucbvaru .gt_stub_row_group {
+#bixebytjco .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2427,15 +2409,15 @@ SE of mu
   vertical-align: top;
 }
 
-#gvhucbvaru .gt_row_group_first td {
+#bixebytjco .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gvhucbvaru .gt_row_group_first th {
+#bixebytjco .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gvhucbvaru .gt_summary_row {
+#bixebytjco .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2445,16 +2427,16 @@ SE of mu
   padding-right: 5px;
 }
 
-#gvhucbvaru .gt_first_summary_row {
+#bixebytjco .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_first_summary_row.thick {
+#bixebytjco .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gvhucbvaru .gt_last_summary_row {
+#bixebytjco .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2464,7 +2446,7 @@ SE of mu
   border-bottom-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_grand_summary_row {
+#bixebytjco .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2474,7 +2456,7 @@ SE of mu
   padding-right: 5px;
 }
 
-#gvhucbvaru .gt_first_grand_summary_row {
+#bixebytjco .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2484,7 +2466,7 @@ SE of mu
   border-top-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_last_grand_summary_row_top {
+#bixebytjco .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2494,11 +2476,11 @@ SE of mu
   border-bottom-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_striped {
+#bixebytjco .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gvhucbvaru .gt_table_body {
+#bixebytjco .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2507,7 +2489,7 @@ SE of mu
   border-bottom-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_footnotes {
+#bixebytjco .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2521,7 +2503,7 @@ SE of mu
   border-right-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_footnote {
+#bixebytjco .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2530,7 +2512,7 @@ SE of mu
   padding-right: 5px;
 }
 
-#gvhucbvaru .gt_sourcenotes {
+#bixebytjco .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2544,7 +2526,7 @@ SE of mu
   border-right-color: #D3D3D3;
 }
 
-#gvhucbvaru .gt_sourcenote {
+#bixebytjco .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2552,72 +2534,72 @@ SE of mu
   padding-right: 5px;
 }
 
-#gvhucbvaru .gt_left {
+#bixebytjco .gt_left {
   text-align: left;
 }
 
-#gvhucbvaru .gt_center {
+#bixebytjco .gt_center {
   text-align: center;
 }
 
-#gvhucbvaru .gt_right {
+#bixebytjco .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gvhucbvaru .gt_font_normal {
+#bixebytjco .gt_font_normal {
   font-weight: normal;
 }
 
-#gvhucbvaru .gt_font_bold {
+#bixebytjco .gt_font_bold {
   font-weight: bold;
 }
 
-#gvhucbvaru .gt_font_italic {
+#bixebytjco .gt_font_italic {
   font-style: italic;
 }
 
-#gvhucbvaru .gt_super {
+#bixebytjco .gt_super {
   font-size: 65%;
 }
 
-#gvhucbvaru .gt_footnote_marks {
+#bixebytjco .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gvhucbvaru .gt_asterisk {
+#bixebytjco .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gvhucbvaru .gt_indent_1 {
+#bixebytjco .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gvhucbvaru .gt_indent_2 {
+#bixebytjco .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gvhucbvaru .gt_indent_3 {
+#bixebytjco .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gvhucbvaru .gt_indent_4 {
+#bixebytjco .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gvhucbvaru .gt_indent_5 {
+#bixebytjco .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gvhucbvaru .katex-display {
+#bixebytjco .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gvhucbvaru div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#bixebytjco div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2753,23 +2735,23 @@ All models
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="xhtzycutdf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xhtzycutdf table {
+<div id="yvbsbzcyas" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yvbsbzcyas table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xhtzycutdf thead, #xhtzycutdf tbody, #xhtzycutdf tfoot, #xhtzycutdf tr, #xhtzycutdf td, #xhtzycutdf th {
+#yvbsbzcyas thead, #yvbsbzcyas tbody, #yvbsbzcyas tfoot, #yvbsbzcyas tr, #yvbsbzcyas td, #yvbsbzcyas th {
   border-style: none;
 }
 
-#xhtzycutdf p {
+#yvbsbzcyas p {
   margin: 0;
   padding: 0;
 }
 
-#xhtzycutdf .gt_table {
+#yvbsbzcyas .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2795,12 +2777,12 @@ All models
   border-left-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_caption {
+#yvbsbzcyas .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xhtzycutdf .gt_title {
+#yvbsbzcyas .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2812,7 +2794,7 @@ All models
   border-bottom-width: 0;
 }
 
-#xhtzycutdf .gt_subtitle {
+#yvbsbzcyas .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2824,7 +2806,7 @@ All models
   border-top-width: 0;
 }
 
-#xhtzycutdf .gt_heading {
+#yvbsbzcyas .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2836,13 +2818,13 @@ All models
   border-right-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_bottom_border {
+#yvbsbzcyas .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_col_headings {
+#yvbsbzcyas .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2857,7 +2839,7 @@ All models
   border-right-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_col_heading {
+#yvbsbzcyas .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2877,7 +2859,7 @@ All models
   overflow-x: hidden;
 }
 
-#xhtzycutdf .gt_column_spanner_outer {
+#yvbsbzcyas .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2889,15 +2871,15 @@ All models
   padding-right: 4px;
 }
 
-#xhtzycutdf .gt_column_spanner_outer:first-child {
+#yvbsbzcyas .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xhtzycutdf .gt_column_spanner_outer:last-child {
+#yvbsbzcyas .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xhtzycutdf .gt_column_spanner {
+#yvbsbzcyas .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2909,11 +2891,11 @@ All models
   width: 100%;
 }
 
-#xhtzycutdf .gt_spanner_row {
+#yvbsbzcyas .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xhtzycutdf .gt_group_heading {
+#yvbsbzcyas .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2939,7 +2921,7 @@ All models
   text-align: left;
 }
 
-#xhtzycutdf .gt_empty_group_heading {
+#yvbsbzcyas .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2954,15 +2936,15 @@ All models
   vertical-align: middle;
 }
 
-#xhtzycutdf .gt_from_md > :first-child {
+#yvbsbzcyas .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xhtzycutdf .gt_from_md > :last-child {
+#yvbsbzcyas .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xhtzycutdf .gt_row {
+#yvbsbzcyas .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2981,7 +2963,7 @@ All models
   overflow-x: hidden;
 }
 
-#xhtzycutdf .gt_stub {
+#yvbsbzcyas .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2994,7 +2976,7 @@ All models
   padding-right: 5px;
 }
 
-#xhtzycutdf .gt_stub_row_group {
+#yvbsbzcyas .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3008,15 +2990,15 @@ All models
   vertical-align: top;
 }
 
-#xhtzycutdf .gt_row_group_first td {
+#yvbsbzcyas .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xhtzycutdf .gt_row_group_first th {
+#yvbsbzcyas .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xhtzycutdf .gt_summary_row {
+#yvbsbzcyas .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3026,16 +3008,16 @@ All models
   padding-right: 5px;
 }
 
-#xhtzycutdf .gt_first_summary_row {
+#yvbsbzcyas .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_first_summary_row.thick {
+#yvbsbzcyas .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xhtzycutdf .gt_last_summary_row {
+#yvbsbzcyas .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3045,7 +3027,7 @@ All models
   border-bottom-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_grand_summary_row {
+#yvbsbzcyas .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3055,7 +3037,7 @@ All models
   padding-right: 5px;
 }
 
-#xhtzycutdf .gt_first_grand_summary_row {
+#yvbsbzcyas .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3065,7 +3047,7 @@ All models
   border-top-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_last_grand_summary_row_top {
+#yvbsbzcyas .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3075,11 +3057,11 @@ All models
   border-bottom-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_striped {
+#yvbsbzcyas .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xhtzycutdf .gt_table_body {
+#yvbsbzcyas .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3088,7 +3070,7 @@ All models
   border-bottom-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_footnotes {
+#yvbsbzcyas .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3102,7 +3084,7 @@ All models
   border-right-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_footnote {
+#yvbsbzcyas .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3111,7 +3093,7 @@ All models
   padding-right: 5px;
 }
 
-#xhtzycutdf .gt_sourcenotes {
+#yvbsbzcyas .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3125,7 +3107,7 @@ All models
   border-right-color: #D3D3D3;
 }
 
-#xhtzycutdf .gt_sourcenote {
+#yvbsbzcyas .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3133,72 +3115,72 @@ All models
   padding-right: 5px;
 }
 
-#xhtzycutdf .gt_left {
+#yvbsbzcyas .gt_left {
   text-align: left;
 }
 
-#xhtzycutdf .gt_center {
+#yvbsbzcyas .gt_center {
   text-align: center;
 }
 
-#xhtzycutdf .gt_right {
+#yvbsbzcyas .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xhtzycutdf .gt_font_normal {
+#yvbsbzcyas .gt_font_normal {
   font-weight: normal;
 }
 
-#xhtzycutdf .gt_font_bold {
+#yvbsbzcyas .gt_font_bold {
   font-weight: bold;
 }
 
-#xhtzycutdf .gt_font_italic {
+#yvbsbzcyas .gt_font_italic {
   font-style: italic;
 }
 
-#xhtzycutdf .gt_super {
+#yvbsbzcyas .gt_super {
   font-size: 65%;
 }
 
-#xhtzycutdf .gt_footnote_marks {
+#yvbsbzcyas .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xhtzycutdf .gt_asterisk {
+#yvbsbzcyas .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xhtzycutdf .gt_indent_1 {
+#yvbsbzcyas .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xhtzycutdf .gt_indent_2 {
+#yvbsbzcyas .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xhtzycutdf .gt_indent_3 {
+#yvbsbzcyas .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xhtzycutdf .gt_indent_4 {
+#yvbsbzcyas .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xhtzycutdf .gt_indent_5 {
+#yvbsbzcyas .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xhtzycutdf .katex-display {
+#yvbsbzcyas .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xhtzycutdf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yvbsbzcyas div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -6688,23 +6670,23 @@ All models
 <p>The design draws each advertisement’s estimate from a normal distribution at the published SE. The check re-randomizes advertisements within four real studies (775, 1,585, 1,642, and 4,860 respondents; 3 to 5 advertisements each; one is a 2018 study whose treatments were assigned to clusters, re-randomized by cluster), refits the paper’s regression for each outcome, and compares the SD of an advertisement’s estimates across 500 simulations with the published SE. Two models: the sharp null, and a constant effect of 2 points (each respondent’s treated outcome is the observed outcome plus 2, capped at the top of the scale, so the true effect is slightly under 2 and the same for every advertisement). Refitting on the real labels reproduces the published estimates and SEs to machine precision (largest gap 8.9e-16).</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="asdzzthpau" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#asdzzthpau table {
+<div id="iloumqykrs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#iloumqykrs table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#asdzzthpau thead, #asdzzthpau tbody, #asdzzthpau tfoot, #asdzzthpau tr, #asdzzthpau td, #asdzzthpau th {
+#iloumqykrs thead, #iloumqykrs tbody, #iloumqykrs tfoot, #iloumqykrs tr, #iloumqykrs td, #iloumqykrs th {
   border-style: none;
 }
 
-#asdzzthpau p {
+#iloumqykrs p {
   margin: 0;
   padding: 0;
 }
 
-#asdzzthpau .gt_table {
+#iloumqykrs .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -6730,12 +6712,12 @@ All models
   border-left-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_caption {
+#iloumqykrs .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#asdzzthpau .gt_title {
+#iloumqykrs .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -6747,7 +6729,7 @@ All models
   border-bottom-width: 0;
 }
 
-#asdzzthpau .gt_subtitle {
+#iloumqykrs .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -6759,7 +6741,7 @@ All models
   border-top-width: 0;
 }
 
-#asdzzthpau .gt_heading {
+#iloumqykrs .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -6771,13 +6753,13 @@ All models
   border-right-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_bottom_border {
+#iloumqykrs .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_col_headings {
+#iloumqykrs .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -6792,7 +6774,7 @@ All models
   border-right-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_col_heading {
+#iloumqykrs .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6812,7 +6794,7 @@ All models
   overflow-x: hidden;
 }
 
-#asdzzthpau .gt_column_spanner_outer {
+#iloumqykrs .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6824,15 +6806,15 @@ All models
   padding-right: 4px;
 }
 
-#asdzzthpau .gt_column_spanner_outer:first-child {
+#iloumqykrs .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#asdzzthpau .gt_column_spanner_outer:last-child {
+#iloumqykrs .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#asdzzthpau .gt_column_spanner {
+#iloumqykrs .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -6844,11 +6826,11 @@ All models
   width: 100%;
 }
 
-#asdzzthpau .gt_spanner_row {
+#iloumqykrs .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#asdzzthpau .gt_group_heading {
+#iloumqykrs .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6874,7 +6856,7 @@ All models
   text-align: left;
 }
 
-#asdzzthpau .gt_empty_group_heading {
+#iloumqykrs .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -6889,15 +6871,15 @@ All models
   vertical-align: middle;
 }
 
-#asdzzthpau .gt_from_md > :first-child {
+#iloumqykrs .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#asdzzthpau .gt_from_md > :last-child {
+#iloumqykrs .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#asdzzthpau .gt_row {
+#iloumqykrs .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6916,7 +6898,7 @@ All models
   overflow-x: hidden;
 }
 
-#asdzzthpau .gt_stub {
+#iloumqykrs .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6929,7 +6911,7 @@ All models
   padding-right: 5px;
 }
 
-#asdzzthpau .gt_stub_row_group {
+#iloumqykrs .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -6943,15 +6925,15 @@ All models
   vertical-align: top;
 }
 
-#asdzzthpau .gt_row_group_first td {
+#iloumqykrs .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#asdzzthpau .gt_row_group_first th {
+#iloumqykrs .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#asdzzthpau .gt_summary_row {
+#iloumqykrs .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -6961,16 +6943,16 @@ All models
   padding-right: 5px;
 }
 
-#asdzzthpau .gt_first_summary_row {
+#iloumqykrs .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_first_summary_row.thick {
+#iloumqykrs .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#asdzzthpau .gt_last_summary_row {
+#iloumqykrs .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -6980,7 +6962,7 @@ All models
   border-bottom-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_grand_summary_row {
+#iloumqykrs .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -6990,7 +6972,7 @@ All models
   padding-right: 5px;
 }
 
-#asdzzthpau .gt_first_grand_summary_row {
+#iloumqykrs .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7000,7 +6982,7 @@ All models
   border-top-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_last_grand_summary_row_top {
+#iloumqykrs .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7010,11 +6992,11 @@ All models
   border-bottom-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_striped {
+#iloumqykrs .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#asdzzthpau .gt_table_body {
+#iloumqykrs .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -7023,7 +7005,7 @@ All models
   border-bottom-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_footnotes {
+#iloumqykrs .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7037,7 +7019,7 @@ All models
   border-right-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_footnote {
+#iloumqykrs .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -7046,7 +7028,7 @@ All models
   padding-right: 5px;
 }
 
-#asdzzthpau .gt_sourcenotes {
+#iloumqykrs .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7060,7 +7042,7 @@ All models
   border-right-color: #D3D3D3;
 }
 
-#asdzzthpau .gt_sourcenote {
+#iloumqykrs .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -7068,72 +7050,72 @@ All models
   padding-right: 5px;
 }
 
-#asdzzthpau .gt_left {
+#iloumqykrs .gt_left {
   text-align: left;
 }
 
-#asdzzthpau .gt_center {
+#iloumqykrs .gt_center {
   text-align: center;
 }
 
-#asdzzthpau .gt_right {
+#iloumqykrs .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#asdzzthpau .gt_font_normal {
+#iloumqykrs .gt_font_normal {
   font-weight: normal;
 }
 
-#asdzzthpau .gt_font_bold {
+#iloumqykrs .gt_font_bold {
   font-weight: bold;
 }
 
-#asdzzthpau .gt_font_italic {
+#iloumqykrs .gt_font_italic {
   font-style: italic;
 }
 
-#asdzzthpau .gt_super {
+#iloumqykrs .gt_super {
   font-size: 65%;
 }
 
-#asdzzthpau .gt_footnote_marks {
+#iloumqykrs .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#asdzzthpau .gt_asterisk {
+#iloumqykrs .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#asdzzthpau .gt_indent_1 {
+#iloumqykrs .gt_indent_1 {
   text-indent: 5px;
 }
 
-#asdzzthpau .gt_indent_2 {
+#iloumqykrs .gt_indent_2 {
   text-indent: 10px;
 }
 
-#asdzzthpau .gt_indent_3 {
+#iloumqykrs .gt_indent_3 {
   text-indent: 15px;
 }
 
-#asdzzthpau .gt_indent_4 {
+#iloumqykrs .gt_indent_4 {
   text-indent: 20px;
 }
 
-#asdzzthpau .gt_indent_5 {
+#iloumqykrs .gt_indent_5 {
   text-indent: 25px;
 }
 
-#asdzzthpau .katex-display {
+#iloumqykrs .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#asdzzthpau div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#iloumqykrs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -7216,23 +7198,23 @@ All variations
 </summary>
 <div class="cell">
 <div class="cell-output-display">
-<div id="ejosmewjcv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ejosmewjcv table {
+<div id="wrpsbgmhqw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wrpsbgmhqw table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ejosmewjcv thead, #ejosmewjcv tbody, #ejosmewjcv tfoot, #ejosmewjcv tr, #ejosmewjcv td, #ejosmewjcv th {
+#wrpsbgmhqw thead, #wrpsbgmhqw tbody, #wrpsbgmhqw tfoot, #wrpsbgmhqw tr, #wrpsbgmhqw td, #wrpsbgmhqw th {
   border-style: none;
 }
 
-#ejosmewjcv p {
+#wrpsbgmhqw p {
   margin: 0;
   padding: 0;
 }
 
-#ejosmewjcv .gt_table {
+#wrpsbgmhqw .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -7258,12 +7240,12 @@ All variations
   border-left-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_caption {
+#wrpsbgmhqw .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ejosmewjcv .gt_title {
+#wrpsbgmhqw .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -7275,7 +7257,7 @@ All variations
   border-bottom-width: 0;
 }
 
-#ejosmewjcv .gt_subtitle {
+#wrpsbgmhqw .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -7287,7 +7269,7 @@ All variations
   border-top-width: 0;
 }
 
-#ejosmewjcv .gt_heading {
+#wrpsbgmhqw .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -7299,13 +7281,13 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_bottom_border {
+#wrpsbgmhqw .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_col_headings {
+#wrpsbgmhqw .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -7320,7 +7302,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_col_heading {
+#wrpsbgmhqw .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7340,7 +7322,7 @@ All variations
   overflow-x: hidden;
 }
 
-#ejosmewjcv .gt_column_spanner_outer {
+#wrpsbgmhqw .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7352,15 +7334,15 @@ All variations
   padding-right: 4px;
 }
 
-#ejosmewjcv .gt_column_spanner_outer:first-child {
+#wrpsbgmhqw .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ejosmewjcv .gt_column_spanner_outer:last-child {
+#wrpsbgmhqw .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ejosmewjcv .gt_column_spanner {
+#wrpsbgmhqw .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -7372,11 +7354,11 @@ All variations
   width: 100%;
 }
 
-#ejosmewjcv .gt_spanner_row {
+#wrpsbgmhqw .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ejosmewjcv .gt_group_heading {
+#wrpsbgmhqw .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7402,7 +7384,7 @@ All variations
   text-align: left;
 }
 
-#ejosmewjcv .gt_empty_group_heading {
+#wrpsbgmhqw .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -7417,15 +7399,15 @@ All variations
   vertical-align: middle;
 }
 
-#ejosmewjcv .gt_from_md > :first-child {
+#wrpsbgmhqw .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ejosmewjcv .gt_from_md > :last-child {
+#wrpsbgmhqw .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ejosmewjcv .gt_row {
+#wrpsbgmhqw .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7444,7 +7426,7 @@ All variations
   overflow-x: hidden;
 }
 
-#ejosmewjcv .gt_stub {
+#wrpsbgmhqw .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7457,7 +7439,7 @@ All variations
   padding-right: 5px;
 }
 
-#ejosmewjcv .gt_stub_row_group {
+#wrpsbgmhqw .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -7471,15 +7453,15 @@ All variations
   vertical-align: top;
 }
 
-#ejosmewjcv .gt_row_group_first td {
+#wrpsbgmhqw .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ejosmewjcv .gt_row_group_first th {
+#wrpsbgmhqw .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ejosmewjcv .gt_summary_row {
+#wrpsbgmhqw .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -7489,16 +7471,16 @@ All variations
   padding-right: 5px;
 }
 
-#ejosmewjcv .gt_first_summary_row {
+#wrpsbgmhqw .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_first_summary_row.thick {
+#wrpsbgmhqw .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ejosmewjcv .gt_last_summary_row {
+#wrpsbgmhqw .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7508,7 +7490,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_grand_summary_row {
+#wrpsbgmhqw .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -7518,7 +7500,7 @@ All variations
   padding-right: 5px;
 }
 
-#ejosmewjcv .gt_first_grand_summary_row {
+#wrpsbgmhqw .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7528,7 +7510,7 @@ All variations
   border-top-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_last_grand_summary_row_top {
+#wrpsbgmhqw .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -7538,11 +7520,11 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_striped {
+#wrpsbgmhqw .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ejosmewjcv .gt_table_body {
+#wrpsbgmhqw .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -7551,7 +7533,7 @@ All variations
   border-bottom-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_footnotes {
+#wrpsbgmhqw .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7565,7 +7547,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_footnote {
+#wrpsbgmhqw .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -7574,7 +7556,7 @@ All variations
   padding-right: 5px;
 }
 
-#ejosmewjcv .gt_sourcenotes {
+#wrpsbgmhqw .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -7588,7 +7570,7 @@ All variations
   border-right-color: #D3D3D3;
 }
 
-#ejosmewjcv .gt_sourcenote {
+#wrpsbgmhqw .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -7596,72 +7578,72 @@ All variations
   padding-right: 5px;
 }
 
-#ejosmewjcv .gt_left {
+#wrpsbgmhqw .gt_left {
   text-align: left;
 }
 
-#ejosmewjcv .gt_center {
+#wrpsbgmhqw .gt_center {
   text-align: center;
 }
 
-#ejosmewjcv .gt_right {
+#wrpsbgmhqw .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ejosmewjcv .gt_font_normal {
+#wrpsbgmhqw .gt_font_normal {
   font-weight: normal;
 }
 
-#ejosmewjcv .gt_font_bold {
+#wrpsbgmhqw .gt_font_bold {
   font-weight: bold;
 }
 
-#ejosmewjcv .gt_font_italic {
+#wrpsbgmhqw .gt_font_italic {
   font-style: italic;
 }
 
-#ejosmewjcv .gt_super {
+#wrpsbgmhqw .gt_super {
   font-size: 65%;
 }
 
-#ejosmewjcv .gt_footnote_marks {
+#wrpsbgmhqw .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ejosmewjcv .gt_asterisk {
+#wrpsbgmhqw .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ejosmewjcv .gt_indent_1 {
+#wrpsbgmhqw .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ejosmewjcv .gt_indent_2 {
+#wrpsbgmhqw .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ejosmewjcv .gt_indent_3 {
+#wrpsbgmhqw .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ejosmewjcv .gt_indent_4 {
+#wrpsbgmhqw .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ejosmewjcv .gt_indent_5 {
+#wrpsbgmhqw .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ejosmewjcv .katex-display {
+#wrpsbgmhqw .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ejosmewjcv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wrpsbgmhqw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>

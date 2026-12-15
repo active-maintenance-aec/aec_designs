@@ -63,40 +63,33 @@ published_pars <- list(
   sd_within = sqrt(max(0, pairs |> mutate(x = estimate_mt - mean(estimate_mt), .by = study) |> summarize(v = var(x) - mean(se_mt^2)) |> pull(v))))
 
 # Drawing the pairs ----
+# Each study is drawn whole, as its own copy, so a resampled study is a new cluster. Within a copy the true MTurk effects are
+# a study effect plus an effect-level departure, each true original effect is a + b * (true MTurk effect) + delta (delta partly
+# shared by the study), and each estimate adds the sampling error: the measured overlap correlations among the study's estimates
+# in that sample, weighted by error_cor, plus independent noise, all times the published SE (times se_scale).
 draw_pairs <- local({
   pairs <- pairs
   error_roots <- error_roots
   function(data = NULL, k, se_scale, se_scale_original = 1, m, b, a, sigma_delta, delta_study_share, sd_study, sd_within, error_cor) {
     studies <- unique(pairs$study)
-    drawn <- if (is.na(k) || k == length(studies)) studies else sample(studies, k, replace = TRUE)
-    rows <- purrr::imap(drawn, \(s, copy) {
-      x <- pairs[pairs$study == s, ]
-      x$study_key <- paste0("s", copy)
-      x$source_study <- s
-      x
-    }) |>
-      dplyr::bind_rows()
-    keys <- unique(rows$study_key)
-    j <- match(rows$study_key, keys)
-    n <- nrow(rows)
-    rows$tau_mt <- m + sd_study * stats::rnorm(length(keys))[j] + sd_within * stats::rnorm(n)
-    rows$delta <- sigma_delta * (sqrt(delta_study_share) * stats::rnorm(length(keys))[j] + sqrt(1 - delta_study_share) * stats::rnorm(n))
-    rows$tau_original <- a + b * rows$tau_mt + rows$delta
-    rows$se_mt <- rows$se_mt * se_scale
-    rows$se_original <- rows$se_original * se_scale * se_scale_original
-    # Sampling errors: error_cor times the measured overlap correlations within a study and sample
-    draw_z <- function(sample) {
-      z <- stats::rnorm(n)
-      if (error_cor == 0) return(z)
-      for (i in split(seq_len(n), rows$study_key)) {
-        root <- error_roots[[rows$source_study[i[1]]]][[sample]]
-        z[i] <- sqrt(error_cor) * as.numeric(root %*% stats::rnorm(length(i))) + sqrt(1 - error_cor) * z[i]
-      }
-      z
+    if (!is.na(k) && k != length(studies)) studies <- sample(studies, k, replace = TRUE)
+    draw_study <- function(from, copy) {
+      x <- pairs[pairs$study == from, ]
+      n <- nrow(x)
+      sampling_error <- function(root) sqrt(error_cor) * as.numeric(root %*% rnorm(n)) + sqrt(1 - error_cor) * rnorm(n)
+      x |>
+        mutate(
+          study = str_c("s", copy),
+          tau_mt = m + sd_study * rnorm(1) + sd_within * rnorm(n),
+          delta = sigma_delta * (sqrt(delta_study_share) * rnorm(1) + sqrt(1 - delta_study_share) * rnorm(n)),
+          tau_original = a + b * tau_mt + delta,
+          se_mt = se_mt * se_scale,
+          se_original = se_original * se_scale * se_scale_original,
+          estimate_mt = tau_mt + se_mt * sampling_error(error_roots[[from]]$mt),
+          estimate_original = tau_original + se_original * sampling_error(error_roots[[from]]$original)) |>
+        select(study, group, covariate, tau_mt, tau_original, estimate_mt, se_mt, estimate_original, se_original)
     }
-    rows$estimate_mt <- rows$tau_mt + rows$se_mt * draw_z("mt")
-    rows$estimate_original <- rows$tau_original + rows$se_original * draw_z("original")
-    rows |> dplyr::select(study = study_key, group, covariate, tau_mt, tau_original, estimate_mt, se_mt, estimate_original, se_original)
+    imap(studies, draw_study) |> list_rbind()
   }
 })
 

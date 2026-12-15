@@ -1,0 +1,127 @@
+model,inquiry,estimator,mean_estimand,bias,sd_estimate,power,coverage,sims
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_cares,ad_coffman_cares Additive,0.06607142857142857,7.390488441749227e-5,0.02076914068365519,0.884,0.949,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_cares,ad_coffman_cares Lin,0.06607142857142857,4.270025687867973e-5,0.020417044050290645,0.8995,0.948,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_cares,ad_coffman_cares Saturated,0.06607142857142857,7.461678308506464e-5,0.020769072079607015,0.8845,0.949,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_confidence,ad_coffman_confidence Additive,0.12552114353782012,-8.409808967815835e-4,0.040546996913982614,0.8595,0.9595,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_confidence,ad_coffman_confidence Lin,0.12552114353782012,-6.495308528584173e-4,0.038455068813291124,0.8945,0.9535,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_confidence,ad_coffman_confidence Saturated,0.12552114353782012,-8.399131513123034e-4,0.04054676739342974,0.8595,0.96,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_general,ad_coffman_general Additive,0.0725758477096966,-3.8448060496437675e-4,0.023838392641827588,0.85,0.951,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_general,ad_coffman_general Lin,0.0725758477096966,-2.1101372769197747e-4,0.021991150842987434,0.9035,0.959,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_general,ad_coffman_general Saturated,0.0725758477096966,-3.8401231390334525e-4,0.023838157350101762,0.8505,0.951,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_like,ad_coffman_like Additive,0.24732142857142858,6.740597749355936e-4,0.08004159796293682,0.8765,0.95,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_like,ad_coffman_like Lin,0.24732142857142858,0.001454920793849217,0.07716006403463221,0.898,0.9455,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_coffman_like,ad_coffman_like Saturated,0.24732142857142858,6.783775561915407e-4,0.08004058479086046,0.876,0.9495,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_cares,ad_vela_cares Additive,0.052976190476190475,-3.5661410762056296e-4,0.015917802082185756,0.9045,0.9495,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_cares,ad_vela_cares Lin,0.052976190476190475,-3.693966732923295e-4,0.015433472699697358,0.9125,0.9505,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_cares,ad_vela_cares Saturated,0.052976190476190475,-3.5678816560974133e-4,0.01591696508665605,0.9045,0.9495,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_confidence,ad_vela_confidence Additive,0.11696428571428572,9.676417278416655e-4,0.03808045043638564,0.861,0.9545,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_confidence,ad_vela_confidence Lin,0.11696428571428572,0.0010640939135659543,0.036563555570347454,0.887,0.955,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_confidence,ad_vela_confidence Saturated,0.11696428571428572,9.675582018630542e-4,0.03808096893581185,0.861,0.9545,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_general,ad_vela_general Additive,0.075,-0.0012052636167758685,0.023940019893794462,0.8675,0.9505,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_general,ad_vela_general Lin,0.075,-0.0011470593366477181,0.021262429063089852,0.9325,0.948,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_general,ad_vela_general Saturated,0.075,-0.0012039077964388213,0.023938726478272256,0.867,0.95,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_like,ad_vela_like Additive,0.19732142857142856,-5.760717046325144e-4,0.06454866552861026,0.864,0.95,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_like,ad_vela_like Lin,0.19732142857142856,-6.300393097571195e-4,0.06235063751672896,0.8825,0.9495,2000
+"Ex ante, effect = 0.15, slope = 0.05",ad_vela_like,ad_vela_like Saturated,0.19732142857142856,-5.753873483625448e-4,0.06454972829031916,0.8635,0.95,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_coffman_cares,interaction_coffman_cares Lin,0,2.501761132754019e-4,0.041635468400667945,0.0555,0.9445,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_coffman_cares,interaction_coffman_cares Saturated,0,8.929148752609028e-4,0.04259839123132972,0.0605,0.9395,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_coffman_confidence,interaction_coffman_confidence Lin,-2.977963073257891e-4,0.0013855405150027195,0.07723589461062808,0.048,0.952,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_coffman_confidence,interaction_coffman_confidence Saturated,-2.977963073257891e-4,0.003044816067667909,0.08144095134814769,0.043,0.9575,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_coffman_general,interaction_coffman_general Lin,0,-1.0228111861663315e-4,0.04479034768826931,0.0525,0.9475,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_coffman_general,interaction_coffman_general Saturated,0,0.0010387759410799403,0.0487881966695889,0.055,0.945,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_coffman_like,interaction_coffman_like Lin,0,-0.0026490573943050402,0.15255527512310638,0.0505,0.9495,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_coffman_like,interaction_coffman_like Saturated,0,-0.0011618664040561357,0.15970226443624894,0.0555,0.9445,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_vela_cares,interaction_vela_cares Lin,0,-9.412655543214739e-4,0.03149709027642379,0.0495,0.9505,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_vela_cares,interaction_vela_cares Saturated,0,-0.0014427315015041197,0.032093894580435614,0.0475,0.9525,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_vela_confidence,interaction_vela_confidence Lin,0,-6.997384925026671e-4,0.07553146785058298,0.0475,0.9525,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_vela_confidence,interaction_vela_confidence Saturated,0,-0.0017623865692536955,0.07747564443511888,0.0465,0.9535,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_vela_general,interaction_vela_general Lin,0,1.4321924656987258e-4,0.041831063741372514,0.042,0.958,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_vela_general,interaction_vela_general Saturated,0,-7.236195419966924e-4,0.04782904618974908,0.0515,0.9485,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_vela_like,interaction_vela_like Lin,0,-0.001275509483766918,0.12278108856456788,0.048,0.952,2000
+"Ex ante, effect = 0.15, slope = 0.05",interaction_vela_like,interaction_vela_like Saturated,0,-0.002215315144394647,0.13104187008718512,0.0515,0.9485,2000
+"Ex ante, effect = 0.15, slope = 0.05",survey_linked_fate,survey_linked_fate Additive,0.1292385484830458,-0.00136827602956541,0.042329957354449346,0.854,0.9485,2000
+"Ex ante, effect = 0.15, slope = 0.05",survey_linked_fate,survey_linked_fate Lin,0.1292385484830458,-0.0014715448012203706,0.039432733502919655,0.904,0.95,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_cares,ad_coffman_cares Additive,0.06607142857142857,-6.313101276390657e-4,0.020305185539324613,0.8895,0.9455,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_cares,ad_coffman_cares Lin,0.06607142857142857,-7.807643932710344e-4,0.01991831565868326,0.9065,0.943,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_cares,ad_coffman_cares Saturated,0.06607142857142857,-6.316754709678995e-4,0.020305581186904686,0.8895,0.9455,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_confidence,ad_coffman_confidence Additive,0.12567004169148302,9.413084074463089e-4,0.041297778444522086,0.87,0.9495,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_confidence,ad_coffman_confidence Lin,0.12567004169148302,7.35760063365372e-4,0.03816095571680579,0.904,0.954,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_confidence,ad_coffman_confidence Saturated,0.12567004169148302,9.414237094251538e-4,0.04129576703564138,0.87,0.9495,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_general,ad_coffman_general Additive,0.0725758477096966,7.431180474065231e-4,0.023147080262973095,0.878,0.952,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_general,ad_coffman_general Lin,0.0725758477096966,5.603877883345559e-4,0.021584057976332376,0.9265,0.9495,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_general,ad_coffman_general Saturated,0.0725758477096966,7.434874991525987e-4,0.023146421528125415,0.878,0.9515,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_like,ad_coffman_like Additive,0.24732142857142858,0.0012062598790672158,0.08003641895576069,0.8675,0.9565,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_like,ad_coffman_like Lin,0.24732142857142858,6.289443198350476e-4,0.07775403297695643,0.8825,0.954,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_coffman_like,ad_coffman_like Saturated,0.24732142857142858,0.0012048189339632321,0.08003670227633096,0.868,0.9565,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_cares,ad_vela_cares Additive,0.05282738095238095,-2.588051019604444e-4,0.016100587002990815,0.8865,0.958,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_cares,ad_vela_cares Lin,0.05282738095238095,-2.80501187142229e-4,0.015644073963893633,0.907,0.958,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_cares,ad_vela_cares Saturated,0.05282738095238095,-2.589333521178429e-4,0.01610045789415097,0.8865,0.958,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_confidence,ad_vela_confidence Additive,0.11666666666666667,-9.287943525258665e-4,0.03915665994264696,0.829,0.949,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_confidence,ad_vela_confidence Lin,0.11666666666666667,-0.0012200289675729755,0.03730722980132898,0.865,0.952,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_confidence,ad_vela_confidence Saturated,0.11666666666666667,-9.277043631490824e-4,0.03915721680194084,0.829,0.949,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_general,ad_vela_general Additive,0.07544642857142857,-3.331927533587353e-4,0.023040508086734426,0.8825,0.961,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_general,ad_vela_general Lin,0.07544642857142857,-2.4409088713457685e-4,0.019930256962735968,0.9605,0.956,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_general,ad_vela_general Saturated,0.07544642857142857,-3.3220089385018863e-4,0.023040364541788486,0.883,0.961,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_like,ad_vela_like Additive,0.19732142857142856,0.0017207685769154058,0.06579987758700923,0.8555,0.9475,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_like,ad_vela_like Lin,0.19732142857142856,0.001604266977237565,0.06337495712423796,0.8785,0.953,2000
+"Ex ante, effect = 0.15, slope = 0.1",ad_vela_like,ad_vela_like Saturated,0.19732142857142856,0.0017222079974094206,0.06579934615930576,0.8555,0.948,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_coffman_cares,interaction_coffman_cares Lin,0,-0.0011786168486202042,0.040106177685582466,0.053,0.947,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_coffman_cares,interaction_coffman_cares Saturated,0,-0.0012494153445955975,0.041040001343351354,0.0475,0.9525,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_coffman_confidence,interaction_coffman_confidence Lin,0,0.0026252322541906563,0.07657550529996851,0.0525,0.9475,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_coffman_confidence,interaction_coffman_confidence Saturated,0,0.0023201568410311678,0.08263133797866175,0.0495,0.9505,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_coffman_general,interaction_coffman_general Lin,0,-5.696430702957256e-4,0.04396981816534847,0.0565,0.9435,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_coffman_general,interaction_coffman_general Saturated,0,-8.234453344531264e-4,0.04794571400527116,0.048,0.952,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_coffman_like,interaction_coffman_like Lin,0,0.0012155462969686802,0.1577160531454454,0.053,0.947,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_coffman_like,interaction_coffman_like Saturated,0,-1.5885471749700654e-4,0.16386028397878674,0.053,0.947,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_vela_cares,interaction_vela_cares Lin,-2.9761904761904765e-4,3.361778899225991e-4,0.032150106808159884,0.0465,0.953,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_vela_cares,interaction_vela_cares Saturated,-2.9761904761904765e-4,4.4821024083938597e-4,0.03291831543096917,0.048,0.952,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_vela_confidence,interaction_vela_confidence Lin,0,0.005016367538527463,0.07721000053566106,0.0555,0.9445,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_vela_confidence,interaction_vela_confidence Saturated,0,0.0053427307100566606,0.08074522200873226,0.059,0.941,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_vela_general,interaction_vela_general Lin,-2.9761904761904775e-4,8.917600910293546e-4,0.04212091086645643,0.0495,0.9505,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_vela_general,interaction_vela_general Saturated,-2.9761904761904775e-4,0.001288629074790896,0.04954812136323399,0.0565,0.943,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_vela_like,interaction_vela_like Lin,0,-0.001353423449439205,0.12730365255952836,0.0525,0.9475,2000
+"Ex ante, effect = 0.15, slope = 0.1",interaction_vela_like,interaction_vela_like Saturated,0,-2.363531074147955e-4,0.13375311609922186,0.0625,0.9375,2000
+"Ex ante, effect = 0.15, slope = 0.1",survey_linked_fate,survey_linked_fate Additive,0.1292385484830458,3.184511839589304e-4,0.04043904483714885,0.886,0.9535,2000
+"Ex ante, effect = 0.15, slope = 0.1",survey_linked_fate,survey_linked_fate Lin,0.1292385484830458,3.4422026914158495e-4,0.03827090389772003,0.9235,0.949,2000
+Sharp null,ad_coffman_cares,ad_coffman_cares Additive,0,3.315166793354272e-4,0.020934060469468475,0.0435,0.9565,2000
+Sharp null,ad_coffman_cares,ad_coffman_cares Lin,0,3.7186722900436463e-4,0.020996795689976807,0.05,0.95,2000
+Sharp null,ad_coffman_cares,ad_coffman_cares Saturated,0,3.318237408948946e-4,0.020932880734173702,0.0435,0.9565,2000
+Sharp null,ad_coffman_confidence,ad_coffman_confidence Additive,0,0.0021634656182691623,0.040905967738620035,0.0515,0.9485,2000
+Sharp null,ad_coffman_confidence,ad_coffman_confidence Lin,0,0.0022534523176344677,0.040800377290390245,0.0525,0.9475,2000
+Sharp null,ad_coffman_confidence,ad_coffman_confidence Saturated,0,0.0021638564696893946,0.040905473667108214,0.0515,0.9485,2000
+Sharp null,ad_coffman_general,ad_coffman_general Additive,0,8.129470182132424e-4,0.023832158353395787,0.052,0.948,2000
+Sharp null,ad_coffman_general,ad_coffman_general Lin,0,9.563535656451071e-4,0.022093863359642824,0.0555,0.9445,2000
+Sharp null,ad_coffman_general,ad_coffman_general Saturated,0,8.127789825969943e-4,0.023832208424025888,0.0515,0.9485,2000
+Sharp null,ad_coffman_like,ad_coffman_like Additive,0,0.0034718896908743444,0.07775919204443928,0.0475,0.9525,2000
+Sharp null,ad_coffman_like,ad_coffman_like Lin,0,0.0035262807268401706,0.07729360593844889,0.051,0.949,2000
+Sharp null,ad_coffman_like,ad_coffman_like Saturated,0,0.0034762174590668767,0.07776085060930973,0.0475,0.9525,2000
+Sharp null,ad_vela_cares,ad_vela_cares Additive,0,6.639992795818409e-5,0.016859394476801525,0.054,0.946,2000
+Sharp null,ad_vela_cares,ad_vela_cares Lin,0,1.0845164634106659e-4,0.016578245522945255,0.0495,0.9505,2000
+Sharp null,ad_vela_cares,ad_vela_cares Saturated,0,6.627242366542993e-5,0.016859731543853198,0.054,0.946,2000
+Sharp null,ad_vela_confidence,ad_vela_confidence Additive,0,-0.0010651288320839265,0.0381652609656592,0.0535,0.9465,2000
+Sharp null,ad_vela_confidence,ad_vela_confidence Lin,0,-8.277164686988128e-4,0.036844049321608945,0.0515,0.9485,2000
+Sharp null,ad_vela_confidence,ad_vela_confidence Saturated,0,-0.0010653708481161205,0.038165251195909536,0.0525,0.9475,2000
+Sharp null,ad_vela_general,ad_vela_general Additive,0,-5.959766668749488e-4,0.024192501984015152,0.0505,0.9495,2000
+Sharp null,ad_vela_general,ad_vela_general Lin,0,-4.0728859653299857e-4,0.02132402432671863,0.049,0.951,2000
+Sharp null,ad_vela_general,ad_vela_general Saturated,0,-5.967183256930837e-4,0.02419190143902467,0.0505,0.9495,2000
+Sharp null,ad_vela_like,ad_vela_like Additive,0,-3.885218143303902e-4,0.06801916344512246,0.0505,0.9495,2000
+Sharp null,ad_vela_like,ad_vela_like Lin,0,-1.2750653948956017e-4,0.06576677160833279,0.0495,0.9505,2000
+Sharp null,ad_vela_like,ad_vela_like Saturated,0,-3.8943635139714603e-4,0.06801758312162039,0.0505,0.9495,2000
+Sharp null,interaction_coffman_cares,interaction_coffman_cares Lin,0,0.0017137587439108501,0.04231153881653524,0.0505,0.9495,2000
+Sharp null,interaction_coffman_cares,interaction_coffman_cares Saturated,0,0.0014344746767124882,0.04234523997772359,0.0525,0.9475,2000
+Sharp null,interaction_coffman_confidence,interaction_coffman_confidence Lin,0,0.004696567844957557,0.08179192413339623,0.0535,0.9465,2000
+Sharp null,interaction_coffman_confidence,interaction_coffman_confidence Saturated,0,0.004385594328490454,0.0827484188336215,0.051,0.949,2000
+Sharp null,interaction_coffman_general,interaction_coffman_general Lin,0,0.0017922684646758886,0.04288416134988904,0.0475,0.9525,2000
+Sharp null,interaction_coffman_general,interaction_coffman_general Saturated,0,0.00137727751096508,0.04730500104811523,0.0505,0.9495,2000
+Sharp null,interaction_coffman_like,interaction_coffman_like Lin,0,0.0020719927689181105,0.15495972661634433,0.0515,0.9485,2000
+Sharp null,interaction_coffman_like,interaction_coffman_like Saturated,0,0.002039450780071112,0.15639280617457926,0.0545,0.9455,2000
+Sharp null,interaction_vela_cares,interaction_vela_cares Lin,0,-4.1342553073594194e-4,0.03344465712620614,0.0515,0.9485,2000
+Sharp null,interaction_vela_cares,interaction_vela_cares Saturated,0,-3.4338585027993997e-4,0.03376754032870185,0.051,0.949,2000
+Sharp null,interaction_vela_confidence,interaction_vela_confidence Lin,0,-7.461874356448045e-5,0.07329222048650028,0.0465,0.9535,2000
+Sharp null,interaction_vela_confidence,interaction_vela_confidence Saturated,0,1.413020259755274e-4,0.07540257648622463,0.049,0.951,2000
+Sharp null,interaction_vela_general,interaction_vela_general Lin,0,-4.0090219001026443e-4,0.04404165066147634,0.056,0.944,2000
+Sharp null,interaction_vela_general,interaction_vela_general Saturated,0,7.625031008049944e-5,0.04862846506986715,0.0565,0.9435,2000
+Sharp null,interaction_vela_like,interaction_vela_like Lin,0,-1.813207485928853e-4,0.1348515847374889,0.0555,0.9445,2000
+Sharp null,interaction_vela_like,interaction_vela_like Saturated,0,5.086572971869374e-4,0.13666966860548208,0.052,0.948,2000
+Sharp null,survey_linked_fate,survey_linked_fate Additive,0,-5.630429535028278e-4,0.04191583177358348,0.054,0.946,2000
+Sharp null,survey_linked_fate,survey_linked_fate Lin,0,-3.6374009771991895e-4,0.04005951823133226,0.0535,0.9465,2000

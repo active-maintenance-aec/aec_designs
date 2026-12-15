@@ -1,0 +1,4 @@
+block,outcome,formats,respondents,asked,missing,donors
+level,Y,"cf_treatment, cf_control",208,1664,32,209
+level,tau,"cf_treatment, cf_control",208,1664,34,209
+format,YC,"change, change_level",209,1672,31,208

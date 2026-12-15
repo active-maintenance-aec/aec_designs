@@ -1,0 +1,2 @@
+n_blocks,chi2,df,p_lower,exact,alpha,procedure,reason
+1,0.026378896882494007,3,0.0011304971727239491,FALSE,0.01,complete,sizes less dispersed than independent draws

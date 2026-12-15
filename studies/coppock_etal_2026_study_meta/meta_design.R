@@ -27,56 +27,29 @@ library(DeclareDesign)
 conjoint <- read_csv("studies/coppock_etal_2026_study_meta/output/conjoint_estimates.csv", show_col_types = FALSE)
 cell_data <- conjoint |> select(cell, paper, estimate, se) |> split(conjoint$cell)
 
-# Drawing one cell's estimates: true effects, (possibly selected) sampling errors ----
-# Every row carries its paper copy (`paper_key`), its own key (`est_key`), and its SE after `se_scale` (`se`), so the
-# estimators need nothing outside their data argument.
+# Drawing one cell's estimates ----
+# Each paper (or copy of a paper) draws a shared effect for its estimates and a shared error component, and is redrawn
+# whole until it passes selection: it enters with probability equal to the mean over its estimates of 1 (significant
+# against 0.5) or `selection`. Every row carries its paper copy (`paper_key`), its own key (`est_key`), and its SE
+# after `se_scale` (`se`), so the estimators need nothing outside their data argument.
 draw_conjoint <- local({
   cell_data <- cell_data
   function(data = NULL, cell, k, se_scale, mu, tau, icc, error_cor, selection, se_slope) {
-    cd <- cell_data[[cell]]
-    papers <- unique(cd$paper)
-    drawn <- if (is.na(k) || k == length(papers)) papers else sample(papers, k, replace = TRUE)
-    rows <- purrr::imap(drawn, \(p, copy) {
-      x <- cd[cd$paper == p, ]
-      tibble::tibble(paper_key = paste0("paper", copy), est_key = paste0("paper", copy, "_", seq_len(nrow(x))), se_published = x$se, se = x$se * se_scale)
-    }) |>
-      dplyr::bind_rows()
-    n <- nrow(rows)
-    paper_effect <- stats::rnorm(length(drawn), 0, sqrt(icc) * tau)[match(rows$paper_key, paste0("paper", seq_along(drawn)))]
-    mean_se <- mean(cd$se)
-    draw_theta <- function(i) mu + se_slope * (rows$se_published[i] - mean_se) + paper_effect[i] + stats::rnorm(length(i), 0, sqrt(1 - icc) * tau)
-    if (error_cor == 0) {
-      theta <- draw_theta(seq_len(n))
-      error <- stats::rnorm(n, 0, rows$se)
-      # Selection acts on the paper: each estimate has an entry probability (1 if significant against 0.5, `selection`
-      # if not), a paper is accepted with the mean of its estimates' probabilities, and a rejected paper is redrawn
-      # whole, its shared effect included. Papers are drawn one at a time.
-      if (selection < 1) {
-        for (p in unique(rows$paper_key)) {
-          i <- which(rows$paper_key == p)
-          repeat {
-            u <- stats::rnorm(1, 0, sqrt(icc) * tau)
-            th <- mu + se_slope * (rows$se_published[i] - mean_se) + u + stats::rnorm(length(i), 0, sqrt(1 - icc) * tau)
-            er <- stats::rnorm(length(i), 0, rows$se[i])
-            entry <- ifelse(abs(th + er - 0.5) / rows$se[i] > stats::qnorm(0.975), 1, selection)
-            if (stats::runif(1) < mean(entry)) break
-          }
-          theta[i] <- th
-          error[i] <- er
-        }
-      }
-    } else {
-      stopifnot(selection == 1)
-      theta <- draw_theta(seq_len(n))
-      error <- numeric(n)
-      for (p in unique(rows$paper_key)) {
-        i <- which(rows$paper_key == p)
-        s <- rows$se[i]
-        block <- error_cor * outer(s, s) + (1 - error_cor) * diag(s^2, length(s))
-        error[i] <- as.numeric(t(chol(block)) %*% stats::rnorm(length(i)))
+    corpus <- cell_data[[cell]]
+    papers <- unique(corpus$paper)
+    if (!is.na(k) && k != length(papers)) papers <- sample(papers, k, replace = TRUE)
+    stopifnot(selection == 1 || error_cor == 0)
+    draw_paper <- function(paper, copy) {
+      rows <- corpus[corpus$paper == paper, ]
+      rows <- tibble::tibble(paper_key = paste0("paper", copy), est_key = paste0("paper", copy, "_", seq_len(nrow(rows))), se_published = rows$se, se = rows$se * se_scale)
+      repeat {
+        rows$theta <- mu + se_slope * (rows$se_published - mean(corpus$se)) + tau * (sqrt(icc) * rnorm(1) + sqrt(1 - icc) * rnorm(nrow(rows)))
+        rows$error <- rows$se * (sqrt(error_cor) * rnorm(1) + sqrt(1 - error_cor) * rnorm(nrow(rows)))
+        entry <- ifelse(abs(rows$theta + rows$error - 0.5) / rows$se > qnorm(0.975), 1, selection)
+        if (selection == 1 || runif(1) < mean(entry)) return(rows)
       }
     }
-    dplyr::mutate(rows, theta = theta, error = error)
+    dplyr::bind_rows(purrr::imap(papers, draw_paper))
   }
 })
 
@@ -87,49 +60,30 @@ draw_conjoint <- local({
 # clustered on the paper (t, papers - 1 df) and the moment estimate of tau. "MV" is the nested multilevel model with
 # CR2 inference clustered on the paper (Satterthwaite df); its tau is the root of the summed variance components.
 # Every p-value tests mu = 0.5.
+meta_rows <- function(mu = NA_real_, se = NA_real_, p = NA_real_, lo = NA_real_, hi = NA_real_, tau = NA_real_, p_tau = NA_real_, tau_ci = c(NA_real_, NA_real_)) {
+  tibble::tibble(term = c("mu", "tau"), inquiry = term, estimate = c(mu, tau), std.error = c(se, NA), p.value = c(p, p_tau), conf.low = c(lo, tau_ci[[1]]), conf.high = c(hi, tau_ci[[2]]))
+}
+
 pool_conjoint <- function(data, method) {
-  na_rows <- tibble::tibble(term = c("mu", "tau"), inquiry = c("mu", "tau"), estimate = NA_real_, std.error = NA_real_, p.value = NA_real_, conf.low = NA_real_, conf.high = NA_real_)
   null <- 0.5
   if (method == "mean") {
-    papers <- split(data$estimate - mean(data$estimate), data$paper_key)
-    k <- length(papers)
-    se_mean <- sqrt(k / (k - 1) * sum(purrr::map_dbl(papers, sum)^2)) / nrow(data)
-    return(tibble::tibble(
-      term = c("mu", "tau"), inquiry = c("mu", "tau"),
-      estimate = c(mean(data$estimate), sqrt(max(0, stats::var(data$estimate) - mean(data$se^2)))),
-      std.error = c(se_mean, NA_real_),
-      p.value = c(2 * stats::pt(-abs(mean(data$estimate) - null) / se_mean, k - 1), NA_real_),
-      conf.low = c(mean(data$estimate) - stats::qt(0.975, k - 1) * se_mean, NA_real_),
-      conf.high = c(mean(data$estimate) + stats::qt(0.975, k - 1) * se_mean, NA_real_)))
+    # The plain mean, with its SE clustered on the paper and papers - 1 degrees of freedom
+    k <- dplyr::n_distinct(data$paper_key)
+    m <- mean(data$estimate)
+    se <- sqrt(k / (k - 1) * sum(tapply(data$estimate - m, data$paper_key, sum)^2)) / nrow(data)
+    return(meta_rows(m, se, 2 * stats::pt(-abs(m - null) / se, k - 1), m - stats::qt(0.975, k - 1) * se, m + stats::qt(0.975, k - 1) * se, sqrt(max(0, stats::var(data$estimate) - mean(data$se^2)))))
   }
   if (method == "MV") {
-    fit <- tryCatch(
-      suppressWarnings(metafor::rma.mv(yi = data$estimate, V = data$se^2, random = ~ 1 | paper_key / est_key, data = data, sparse = TRUE)),
-      error = \(e) NULL)
-    if (is.null(fit)) return(na_rows)
-    fit <- tryCatch(suppressWarnings(metafor::robust(fit, cluster = data$paper_key, clubSandwich = TRUE)), error = \(e) NULL)
-    if (is.null(fit)) return(na_rows)
-    return(tibble::tibble(
-      term = c("mu", "tau"), inquiry = c("mu", "tau"),
-      estimate = c(as.numeric(fit$beta), sqrt(sum(fit$sigma2))),
-      std.error = c(fit$se, NA_real_),
-      p.value = c(2 * stats::pt(-abs(as.numeric(fit$beta) - null) / fit$se, fit$dfs), NA_real_),
-      conf.low = c(fit$ci.lb, NA_real_), conf.high = c(fit$ci.ub, NA_real_)))
+    # Estimates nested in papers, CR2 standard errors clustered on the paper
+    fit <- tryCatch(suppressWarnings(metafor::rma.mv(yi = data$estimate, V = data$se^2, random = ~ 1 | paper_key / est_key, data = data, sparse = TRUE) |> metafor::robust(cluster = data$paper_key, clubSandwich = TRUE)), error = \(e) NULL)
+    if (is.null(fit)) return(meta_rows())
+    return(meta_rows(as.numeric(fit$beta), fit$se, 2 * stats::pt(-abs(as.numeric(fit$beta) - null) / fit$se, fit$dfs), fit$ci.lb, fit$ci.ub, sqrt(sum(fit$sigma2))))
   }
-  fit <- tryCatch(
-    suppressWarnings(metafor::rma.uni(yi = data$estimate, sei = data$se, method = method, control = list(maxiter = 1000))),
-    error = \(e) NULL)
-  if (is.null(fit)) return(na_rows)
-  tau_ci <- c(
-    if (fit$tau2 + stats::qnorm(0.025) * fit$se.tau2 > 0) sqrt(max(0, fit$tau2 + stats::qnorm(0.025) * fit$se.tau2)) else 0,
-    sqrt(max(0, fit$tau2 + stats::qnorm(0.975) * fit$se.tau2)))
-  tibble::tibble(
-    term = c("mu", "tau"), inquiry = c("mu", "tau"),
-    estimate = c(as.numeric(fit$beta), sqrt(fit$tau2)),
-    std.error = c(fit$se, NA_real_),
-    p.value = c(2 * stats::pnorm(-abs(as.numeric(fit$beta) - null) / fit$se), fit$QEp),
-    conf.low = c(fit$ci.lb, tau_ci[[1]]),
-    conf.high = c(fit$ci.ub, tau_ci[[2]]))
+  # A fit that fails in one simulation returns NA rather than stopping the run; tau's interval is Wald on tau^2
+  fit <- tryCatch(suppressWarnings(metafor::rma.uni(yi = data$estimate, sei = data$se, method = method, control = list(maxiter = 1000))), error = \(e) NULL)
+  if (is.null(fit)) return(meta_rows())
+  tau_ci <- sqrt(pmax(0, fit$tau2 + stats::qnorm(c(0.025, 0.975)) * fit$se.tau2))
+  meta_rows(as.numeric(fit$beta), fit$se, 2 * stats::pnorm(-abs(as.numeric(fit$beta) - null) / fit$se), fit$ci.lb, fit$ci.ub, sqrt(fit$tau2), fit$QEp, tau_ci)
 }
 
 # The real data as the design's data frame (used by real_data_check.R) ----

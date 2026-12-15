@@ -43,32 +43,24 @@ draw_errors <- function(cell, k, scale) {
 # Pooling the K estimates; returns one row for mu and one for tau ----
 # DL and REML confidence intervals for tau are metafor's Q-profile intervals. The plain mean's SE is
 # sd(estimates) / sqrt(K), which is the SE of the mean for mu when effects vary; it has no interval for tau.
+# Pooling: every method returns the mean (mu) with its SE, p value, and interval, and tau ----
+meta_rows <- function(mu = NA_real_, se = NA_real_, p = NA_real_, lo = NA_real_, hi = NA_real_, tau = NA_real_, p_tau = NA_real_, tau_ci = c(NA_real_, NA_real_)) {
+  tibble::tibble(term = c("mu", "tau"), inquiry = term, estimate = c(mu, tau), std.error = c(se, NA), p.value = c(p, p_tau), conf.low = c(lo, tau_ci[[1]]), conf.high = c(hi, tau_ci[[2]]))
+}
+
 pool_meta <- function(data, method) {
   if (method == "mean") {
+    # The plain mean, with the SD of the estimates over sqrt(k) as its SE
     k <- nrow(data)
-    se_mean <- stats::sd(data$estimate) / sqrt(k)
-    return(tibble::tibble(
-      term = c("mu", "tau"), inquiry = c("mu", "tau"),
-      estimate = c(mean(data$estimate), sqrt(max(0, stats::var(data$estimate) - mean(data$se^2)))),
-      std.error = c(se_mean, NA_real_),
-      p.value = c(2 * stats::pt(-abs(mean(data$estimate) / se_mean), k - 1), NA_real_),
-      conf.low = c(mean(data$estimate) - stats::qt(0.975, k - 1) * se_mean, NA_real_),
-      conf.high = c(mean(data$estimate) + stats::qt(0.975, k - 1) * se_mean, NA_real_)))
+    m <- mean(data$estimate)
+    se <- stats::sd(data$estimate) / sqrt(k)
+    return(meta_rows(m, se, 2 * stats::pt(-abs(m / se), k - 1), m - stats::qt(0.975, k - 1) * se, m + stats::qt(0.975, k - 1) * se, sqrt(max(0, stats::var(data$estimate) - mean(data$se^2)))))
   }
-  fit <- tryCatch(
-    metafor::rma(yi = data$estimate, sei = data$se, method = method, control = list(stepadj = 0.5, maxiter = 1000)),
-    error = \(e) NULL)
-  if (is.null(fit)) {
-    return(tibble::tibble(term = c("mu", "tau"), inquiry = c("mu", "tau"), estimate = NA_real_, std.error = NA_real_, p.value = NA_real_, conf.low = NA_real_, conf.high = NA_real_))
-  }
+  # A fit that fails in one simulation returns NA rather than stopping the run
+  fit <- tryCatch(metafor::rma(yi = data$estimate, sei = data$se, method = method, control = list(stepadj = 0.5, maxiter = 1000)), error = \(e) NULL)
+  if (is.null(fit)) return(meta_rows())
   tau_ci <- tryCatch(stats::confint(fit)$random["tau", c("ci.lb", "ci.ub")], error = \(e) c(NA_real_, NA_real_))
-  tibble::tibble(
-    term = c("mu", "tau"), inquiry = c("mu", "tau"),
-    estimate = c(as.numeric(fit$beta), sqrt(fit$tau2)),
-    std.error = c(fit$se, NA_real_),
-    p.value = c(fit$pval, fit$QEp),
-    conf.low = c(fit$ci.lb, tau_ci[[1]]),
-    conf.high = c(fit$ci.ub, tau_ci[[2]]))
+  meta_rows(as.numeric(fit$beta), fit$se, fit$pval, fit$ci.lb, fit$ci.ub, sqrt(fit$tau2), fit$QEp, tau_ci)
 }
 
 # Parameters: the cell, the published DL estimates of mu and tau, the experiments, the published SEs ----

@@ -60,40 +60,36 @@ published_pars <- pairs |>
   as.list()
 
 # Drawing the pairs ----
+# Each cell is drawn whole, as its own copy, so a resampled cell is a new cluster. Within a copy each effect's true
+# wave-2 effect is its persistence ratio rho (its group's mean plus sigma_rho noise) times its true wave-1 effect, and
+# each estimate adds the sampling error: the bootstrap correlations among the cell's wave-1 and wave-2 estimates,
+# weighted by error_cor, plus independent noise, all times the published SE (times se_scale). r12 is the correlation
+# of an effect's two errors, which the estimators use.
 draw_pairs <- local({
   pairs <- pairs
   error_roots <- error_roots
   function(data = NULL, k, se_scale, tau1_scale, rho_stronger, rho_weaker, sigma_rho, error_cor) {
     cells <- unique(pairs$cell)
-    drawn <- if (is.na(k) || k == length(cells)) cells else sample(cells, k, replace = TRUE)
-    rows <- purrr::imap(drawn, \(cl, copy) {
-      x <- pairs[pairs$cell == cl, ]
-      x$cell_key <- paste0("c", copy)
-      x$source_cell <- cl
-      x
-    }) |>
-      dplyr::bind_rows()
-    n <- nrow(rows)
-    rows$rho <- ifelse(rows$group == "stronger", rho_stronger, rho_weaker) + sigma_rho * stats::rnorm(n)
-    rows$tau1 <- tau1_scale * rows$tau1_eb
-    rows$tau2 <- rows$rho * rows$tau1
-    rows$se_w1 <- rows$se_w1 * se_scale
-    rows$se_w2 <- rows$se_w2 * se_scale
-    # Errors: within each cell copy, error_cor times the bootstrap correlation plus independent noise
-    z1 <- stats::rnorm(n)
-    z2 <- stats::rnorm(n)
-    if (error_cor > 0) {
-      for (i in split(seq_len(n), rows$cell_key)) {
-        u <- as.numeric(error_roots[[rows$source_cell[i[1]]]] %*% stats::rnorm(2 * length(i)))
-        z1[i] <- sqrt(error_cor) * u[seq_along(i)] + sqrt(1 - error_cor) * z1[i]
-        z2[i] <- sqrt(error_cor) * u[length(i) + seq_along(i)] + sqrt(1 - error_cor) * z2[i]
-      }
+    if (!is.na(k) && k != length(cells)) cells <- sample(cells, k, replace = TRUE)
+    draw_cell <- function(from, copy) {
+      x <- pairs[pairs$cell == from, ]
+      n <- nrow(x)
+      # One draw of the 2n correlated errors: wave 1 first, then wave 2
+      u <- as.numeric(error_roots[[from]] %*% rnorm(2 * n))
+      x |>
+        mutate(
+          cell = str_c("c", copy),
+          rho = if_else(group == "stronger", rho_stronger, rho_weaker) + sigma_rho * rnorm(n),
+          tau1 = tau1_scale * tau1_eb,
+          tau2 = rho * tau1,
+          se_w1 = se_w1 * se_scale,
+          se_w2 = se_w2 * se_scale,
+          estimate_w1 = tau1 + se_w1 * (sqrt(error_cor) * u[1:n] + sqrt(1 - error_cor) * rnorm(n)),
+          estimate_w2 = tau2 + se_w2 * (sqrt(error_cor) * u[n + 1:n] + sqrt(1 - error_cor) * rnorm(n)),
+          r12 = error_cor * error_cor_w1w2) |>
+        select(cell, group, effect, rho, tau1, tau2, estimate_w1, se_w1, estimate_w2, se_w2, r12)
     }
-    rows$r12 <- error_cor * rows$error_cor_w1w2
-    rows$estimate_w1 <- rows$tau1 + rows$se_w1 * z1
-    rows$estimate_w2 <- rows$tau2 + rows$se_w2 * z2
-    rows[, c("cell_key", "group", "effect", "rho", "tau1", "tau2", "estimate_w1", "se_w1", "estimate_w2", "se_w2", "r12")] |>
-      dplyr::rename(cell = cell_key)
+    imap(cells, draw_cell) |> list_rbind()
   }
 })
 

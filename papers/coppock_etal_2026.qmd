@@ -18,7 +18,7 @@ new_experiment <- read_csv(file.path(output, "new_experiment.csv"), show_col_typ
 new_check <- read_csv(file.path(output, "new_experiment_check.csv"), show_col_types = FALSE)
 meaningful <- read_csv(file.path(output, "meaningful_mu.csv"), show_col_types = FALSE)
 negative <- read_csv(file.path(output, "real_data_negative_control.csv"), show_col_types = FALSE)
-fmt <- function(x, d = 2) sprintf(str_c("%.", d, "f"), x)
+fmt <- function(x, d = 2) sub("^-(0\\.0*)$", "\\1", sprintf(str_c("%.", d, "f"), x))
 
 ```{r}
 # Helpers: one diagnosand from the diagnosis, by cell, estimator, mean (null or published), scenario, and inquiry
@@ -128,7 +128,7 @@ real_all |>
 
 The paper's argument rests on the pooled mu in each matchup and on tau as the measure of how far a new study's estimate can stray. Diagnosis therefore asks whether the paper's REML holds its size and coverage for mu, and what it does to tau's interval, under the model it assumes and under the three departures a reader of a literature should worry about: effects shared within a paper, a literature that favors significant results, and sampling errors correlated within a paper. Four cells carry the figures: in-party against out-party (79 estimates, tau 0.081), young against middle-aged (133, 0.027), college degree against none (55, 0.057), and military against professional (14, 0.018, where estimates and SEs correlate at 0.63). Each runs 1,000 simulations per model (the other 22 cells run 300, in the folded table). The models cross mu (0.5, and the published value) with tau (0, published, twice published) and icc (0, and the nested model's estimate), then add selection, error correlation, and, for military against professional, effects that vary with the SE. Where tau is 0 icc has no meaning, and the model runs once.
 
-**Under the paper's own model** (independent effects, no selection), the REML holds in the three cells with 55 or more estimates: at mu = 0.5 and the published tau its rejection rate is `r rng(dx_ind$size[-4])` and at the published mu its interval covers mu `r rng(dx_ind$cov[-4])` of the time (`r fmt(dx_ind$size[4])` and `r fmt(dx_ind$cov[4])` with 14 estimates). With about ten estimates the normal-quantile interval undercovers by design, and military against professional shows it (`r fmt(dx("military_vs_prof", paper_reml, "published", "independent", "coverage"))`); the page reports that as a finding and keeps the paper's estimator.
+**Under the paper's own model** (independent effects, no selection), the REML holds in the three cells with 55 or more estimates: at mu = 0.5 and the published tau its rejection rate is `r rng(dx_ind$size[-4])` and at the published mu its interval covers mu `r rng(dx_ind$cov[-4])` of the time (`r fmt(dx_ind$size[4])` and `r fmt(dx_ind$cov[4])` with 14 estimates). With about ten estimates the normal-quantile interval undercovers by design, and military against professional shows it in the size of the test (`r fmt(dx_ind$size[4])`) and in coverage at mu = 0.5 (`r fmt(dx("military_vs_prof", paper_reml, "null", "independent", "coverage"))`), though at the published mu it covers at `r fmt(dx_ind$cov[4])`; the page reports that as a finding and keeps the paper's estimator.
 
 ```{r}
 #| fig-width: 10

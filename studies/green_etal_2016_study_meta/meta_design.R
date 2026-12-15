@@ -35,28 +35,23 @@ draw_experiments <- local({
 # "FE" is the paper's estimator: inverse-variance weights, a z interval, and no tau (its tau row is NA). "DL" and "REML"
 # are random-effects fits on the SEs, with z intervals for mu and the Q test's p-value for tau. "mean" is the plain mean
 # with the t interval on k - 1 degrees of freedom and the moment estimate of tau, sqrt(max(0, var(estimates) - mean(se^2))).
+# Pooling: every method returns the mean (mu) with its SE, p value, and interval, and tau ----
+meta_rows <- function(mu = NA_real_, se = NA_real_, p = NA_real_, lo = NA_real_, hi = NA_real_, tau = NA_real_, p_tau = NA_real_, tau_ci = c(NA_real_, NA_real_)) {
+  tibble::tibble(term = c("mu", "tau"), inquiry = term, estimate = c(mu, tau), std.error = c(se, NA), p.value = c(p, p_tau), conf.low = c(lo, tau_ci[[1]]), conf.high = c(hi, tau_ci[[2]]))
+}
+
 pool_meta <- function(data, method) {
-  na_rows <- tibble::tibble(term = c("mu", "tau"), inquiry = c("mu", "tau"), estimate = NA_real_, std.error = NA_real_, p.value = NA_real_, conf.low = NA_real_, conf.high = NA_real_)
   if (method == "mean") {
+    # The plain mean, with the SD of the estimates over sqrt(k) as its SE
     k <- nrow(data)
-    se_mean <- stats::sd(data$estimate) / sqrt(k)
-    return(tibble::tibble(
-      term = c("mu", "tau"), inquiry = c("mu", "tau"),
-      estimate = c(mean(data$estimate), sqrt(max(0, stats::var(data$estimate) - mean(data$se^2)))),
-      std.error = c(se_mean, NA_real_),
-      p.value = c(2 * stats::pt(-abs(mean(data$estimate) / se_mean), k - 1), NA_real_),
-      conf.low = c(mean(data$estimate) - stats::qt(0.975, k - 1) * se_mean, NA_real_),
-      conf.high = c(mean(data$estimate) + stats::qt(0.975, k - 1) * se_mean, NA_real_)))
+    m <- mean(data$estimate)
+    se <- stats::sd(data$estimate) / sqrt(k)
+    return(meta_rows(m, se, 2 * stats::pt(-abs(m / se), k - 1), m - stats::qt(0.975, k - 1) * se, m + stats::qt(0.975, k - 1) * se, sqrt(max(0, stats::var(data$estimate) - mean(data$se^2)))))
   }
+  # A fit that fails in one simulation returns NA rather than stopping the run; fixed effects has no tau
   fit <- tryCatch(metafor::rma(yi = data$estimate, sei = data$se, method = method), error = \(e) NULL)
-  if (is.null(fit)) return(na_rows)
-  tibble::tibble(
-    term = c("mu", "tau"), inquiry = c("mu", "tau"),
-    estimate = c(as.numeric(fit$beta), if (method == "FE") NA_real_ else sqrt(fit$tau2)),
-    std.error = c(fit$se, NA_real_),
-    p.value = c(fit$pval, fit$QEp),
-    conf.low = c(fit$ci.lb, NA_real_),
-    conf.high = c(fit$ci.ub, NA_real_))
+  if (is.null(fit)) return(meta_rows())
+  meta_rows(as.numeric(fit$beta), fit$se, fit$pval, fit$ci.lb, fit$ci.ub, if (method == "FE") NA_real_ else sqrt(fit$tau2), fit$QEp)
 }
 
 # Parameters: a cell, the published fixed-effects mean, and a tau ----
