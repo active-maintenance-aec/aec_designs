@@ -136,7 +136,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="ai-disclosure" style="border-left: 3px solid #999; padding: 0.5em 1em; margin-bottom: 1.5em; font-size: 0.9em; color: #555;">
 <p><strong>AI disclosure.</strong> This page was written by Claude, an AI model made by Anthropic, under Alex Coppock’s direction: the declaration, the simulation code, the figures, and the prose. The declared estimators are checked against the published estimates on the real data. Alex has not checked every other number by hand.</p>
 </div>
-<p>Each page covers one paper and declares each of its experiments as a design: the model (a full schedule of potential outcomes for the realized sample), the inquiry, the data strategy (the assignment procedure actually used, re-run on the realized sample), and the answer strategy (the published estimators). The data and answer strategies are held fixed. Only the model changes, so the diagnosis says how the design performs under each account of the potential outcomes.</p>
+<p>Each page covers one paper and declares each of its experiments as a design: the model (a full schedule of potential outcomes for the realized sample), the inquiry, the data strategy (the assignment procedure actually used, re-run on the realized sample), and the answer strategy (the published estimators). Each study is then examined twice. The Diagnosis holds the inquiry, the data strategy, and the answer strategy fixed and changes the model, so it says how the design as run performs under each account of the potential outcomes. The Redesign holds the inquiry, the answer strategy, and a few of those models fixed and changes the data strategy, so it says what a different sample, allocation, or assignment procedure would buy the next experiment.</p>
 <section id="how-the-models-are-built" class="level2">
 <h2 class="anchored" data-anchor-id="how-the-models-are-built">How the models are built</h2>
 <p>An experiment reveals one potential outcome per unit, so every model fills in the rest. Every study is diagnosed under the same set:</p>
@@ -148,6 +148,17 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Ex ante.</strong> Hypothesized effects layered on control outcomes alone (the rho = 0 copula’s control column), so no treated outcome enters. These models trace out power. Rate and count outcomes take proportional (multiplicative) effects, so a unit at zero stays at zero.</li>
 </ul>
 <p>The imputation functions are in <a href="https://github.com/DeclareDesign/DeclareDesignTools">DeclareDesignTools</a>.</p>
+</section>
+<section id="how-the-data-strategies-are-varied" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-data-strategies-are-varied">How the data strategies are varied</h2>
+<p>A redesign is a second declaration of the study with parts of its data strategy as parameters. Each parameter is varied from the design as run, usually one at a time, under the ex ante models that trace out power and an ex post model with effects that vary across units, which checks the standard errors. When a new data strategy calls for its own estimator (block fixed effects under blocked assignment), that estimator is shown beside the published one.</p>
+<ul>
+<li><strong>Sample size.</strong> Respondents, households, blocks, ZIP codes, or precincts, resampled from the completed schedule. Designs assigned on a map repeat the realized map in disjoint copies.</li>
+<li><strong>Allocation.</strong> The share of units in each arm: the control share, the holdout rate, the split across doses.</li>
+<li><strong>Assignment procedure.</strong> Blocked against unblocked, adaptive against static, a factorial against the same study without its second factor.</li>
+<li><strong>Measurement.</strong> Follow-up attempts among nonrespondents, tasks per conjoint respondent, screening before assignment or after.</li>
+<li><strong>Experiments against respondents.</strong> In families of experiments and meta-analyses, the number of experiments and the size of each.</li>
+</ul>
 </section>
 <section id="papers" class="level2">
 <h2 class="anchored" data-anchor-id="papers">Papers</h2>

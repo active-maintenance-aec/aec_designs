@@ -4,7 +4,7 @@ subtitle: "Every experiment Alex Coppock has run, declared and diagnosed in Decl
 toc: false
 ---
 
-Each page covers one paper and declares each of its experiments as a design: the model (a full schedule of potential outcomes for the realized sample), the inquiry, the data strategy (the assignment procedure actually used, re-run on the realized sample), and the answer strategy (the published estimators). The data and answer strategies are held fixed. Only the model changes, so the diagnosis says how the design performs under each account of the potential outcomes.
+Each page covers one paper and declares each of its experiments as a design: the model (a full schedule of potential outcomes for the realized sample), the inquiry, the data strategy (the assignment procedure actually used, re-run on the realized sample), and the answer strategy (the published estimators). Each study is then examined twice. The Diagnosis holds the inquiry, the data strategy, and the answer strategy fixed and changes the model, so it says how the design as run performs under each account of the potential outcomes. The Redesign holds the inquiry, the answer strategy, and a few of those models fixed and changes the data strategy, so it says what a different sample, allocation, or assignment procedure would buy the next experiment.
 
 ## How the models are built
 
@@ -17,6 +17,16 @@ An experiment reveals one potential outcome per unit, so every model fills in th
 - **Ex ante.** Hypothesized effects layered on control outcomes alone (the rho = 0 copula's control column), so no treated outcome enters. These models trace out power. Rate and count outcomes take proportional (multiplicative) effects, so a unit at zero stays at zero.
 
 The imputation functions are in [DeclareDesignTools](https://github.com/DeclareDesign/DeclareDesignTools).
+
+## How the data strategies are varied
+
+A redesign is a second declaration of the study with parts of its data strategy as parameters. Each parameter is varied from the design as run, usually one at a time, under the ex ante models that trace out power and an ex post model with effects that vary across units, which checks the standard errors. When a new data strategy calls for its own estimator (block fixed effects under blocked assignment), that estimator is shown beside the published one.
+
+- **Sample size.** Respondents, households, blocks, ZIP codes, or precincts, resampled from the completed schedule. Designs assigned on a map repeat the realized map in disjoint copies.
+- **Allocation.** The share of units in each arm: the control share, the holdout rate, the split across doses.
+- **Assignment procedure.** Blocked against unblocked, adaptive against static, a factorial against the same study without its second factor.
+- **Measurement.** Follow-up attempts among nonrespondents, tasks per conjoint respondent, screening before assignment or after.
+- **Experiments against respondents.** In families of experiments and meta-analyses, the number of experiments and the size of each.
 
 ## Papers
 

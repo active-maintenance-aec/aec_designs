@@ -26,6 +26,43 @@ real_all <-
   transmute(dv, index, published_slope = estimate_published, ols_slope = estimate_OLS, published_se = std.error_published, model_se = std.error_model, ols_se = std.error_OLS)
 avg_cate <- read_csv(file.path(output, "cate_estimates.csv"), show_col_types = FALSE) |> summarize(mean = mean(estimate), precision_weighted = weighted.mean(estimate, 1 / std.error^2), .by = dv)
 headline_cells <- check |> filter(dv %in% c("Favorability", "Vote Choice")) |> mutate(cell = str_c(dv, " | ", index))
+# The randomized-versions design and the as-run design under the confounded model ----
+versions_models <- read_csv(file.path(output, "versions_diagnosands.csv"), show_col_types = FALSE)
+versions_variations <- read_csv(file.path(output, "versions_variations.csv"), show_col_types = FALSE)
+confounded <- read_csv(file.path(output, "confounded_diagnosands.csv"), show_col_types = FALSE)
+versions_test <- versions_models |> filter(inquiry == "delta", estimator == "rma.mv, CR2 by week")
+versions_range <- function(dv_name, points, column = "power") {
+  x <- versions_test[[column]][versions_test$dv == dv_name & versions_test$delta == points / 100]
+  str_flatten(unique(sprintf("%.2f", range(x))), " to ")
+}
+# The share of the rating's 5th to 95th percentile range an edit must move for the versions test to match the as-run slope test: the SD of the version effect estimate over the SD of the slope estimate in points across the range, both at the larger tau
+break_even <-
+  models |>
+  filter(inquiry == "slope", estimator == "rma.mv, CR2 by week", slope_model == "meaningful", dv %in% c("Favorability", "Vote Choice")) |>
+  slice_max(tau, by = c(dv, index)) |>
+  left_join(check |> select(dv, index, rating_p5, rating_p95), by = c("dv", "index")) |>
+  transmute(dv, index, as_run_power = power, as_run_sd_points = sd_estimate * (rating_p95 - rating_p5)) |>
+  left_join(versions_test |> filter(delta == 0.02) |> slice_max(tau_diff, by = dv) |> select(dv, versions_sd = sd_estimate, versions_power = power), by = "dv") |>
+  mutate(share = versions_sd / as_run_sd_points)
+share_range <- function(dv_name) str_flatten(sprintf("%.2f", range(break_even$share[break_even$dv == dv_name])), " to ")
+# The unweighted mean difference's SD over the meta-analysis's, model by model, as a percentage excess
+sd_ratio <-
+  versions_models |>
+  filter(inquiry == "delta", estimator != "rma.mv, model-based") |>
+  select(dv, delta, tau_diff, estimator, sd_estimate) |>
+  pivot_wider(names_from = estimator, values_from = sd_estimate) |>
+  mutate(excess = 100 * (`Mean difference, CR2 by week` / `rma.mv, CR2 by week` - 1))
+sd_ratio_range <- function(dv_name) str_flatten(sprintf("%.0f", range(sd_ratio$excess[sd_ratio$dv == dv_name])), " to ")
+confounded_range <- function(dv_name, column) str_flatten(sprintf("%.2f", range(confounded[[column]][confounded$dv == dv_name])), " to ")
+versions_weeks <-
+  versions_variations |>
+  filter(estimator == "rma.mv, CR2 by week", n_multiplier == 1, delta > 0) |>
+  arrange(dv, delta, k_weeks) |>
+  summarize(first_k = k_weeks[power > 0.8][1], first_power = power[power > 0.8][1], max_k = max(k_weeks), max_power = power[which.max(k_weeks)], .by = c(dv, delta))
+versions_weeks_text <- function(dv_name, points) {
+  g <- versions_weeks |> filter(dv == dv_name, delta == points / 100)
+  if (is.na(g$first_k)) str_c("no simulated number of weeks up to ", g$max_k, " passes (power ", sprintf("%.2f", g$max_power), " there)") else str_c(g$first_k, " weeks (power ", sprintf("%.2f", g$first_power), ")")
+}
 
 # The minimum detectable slope: the smallest true slope at which the published estimator rejects at least 80 percent of the time, by linear interpolation of the power curve ----
 detectable <-
@@ -74,7 +111,7 @@ abstract_range <- function(dv_name) str_flatten(sprintf("%.2f", range(abstract_p
 vote_grid <- variations |> filter(estimator == "rma.mv, CR2 by week", b > 0, dv == "Vote Choice") |> summarize(reaches = any(power > 0.8), .by = cell)
 ```
 
-**Abstract.** Murphy, Coppock, Hill, and Vavreck (2026) ran 29 weekly YouGov ad experiments (28,679 respondents, 48 ads) and regressed 480 conditional average treatment effects (CATEs), one per ad, outcome, week, and party, on the ads' rated emotional content, finding slopes near zero. The declaration formalizes the family as a meta-analysis: true CATEs drawn around a line in the rating, estimates drawn at the published covariance, the slope as the inquiry, and the paper's robust meta-regression as the answer strategy. The declared estimator reproduces the published slope, standard error, and p value in all 12 cells. The diagnosis finds the slope estimator unbiased, with intervals that cover, but power at a meaningful slope (2 points across the rating's 5th to 95th percentiles) of only `r abstract_range("Favorability")` in favorability and `r abstract_range("Vote Choice")` in vote choice, so the paper's null does not rule out a slope of that size. The redesign varies the number of weeks and the respondents per experiment and finds the two routes to precision nearly interchangeable in favorability, while in vote choice more weeks help more than more respondents. The lesson for the next experiment is that the family as run detects a change of `r mde_range("Favorability")` points in favorability and `r mde_range("Vote Choice")` points in vote choice with power 0.8 (the simulated power curve's crossing), and that `r sum(!vote_grid$reaches)` of the `r nrow(vote_grid)` vote choice cells never reach 0.8 at 2 points in the simulated grid, which runs to twice the weeks and four times the respondents.
+**Abstract.** Murphy, Coppock, Hill, and Vavreck (2026) ran 29 weekly YouGov ad experiments (28,679 respondents, 48 ads) and regressed 480 conditional average treatment effects (CATEs), one per ad, outcome, week, and party, on the ads' rated emotional content, finding slopes near zero. The declaration formalizes the family as a meta-analysis: true CATEs drawn around a line in the rating, estimates drawn at the published covariance, the slope as the inquiry, and the paper's robust meta-regression as the answer strategy. The declared estimator reproduces the published slope, standard error, and p value in all 12 cells. The diagnosis finds the slope estimator unbiased, with intervals that cover, but power at a meaningful slope (2 points across the rating's 5th to 95th percentiles) of only `r abstract_range("Favorability")` in favorability and `r abstract_range("Vote Choice")` in vote choice, so the paper's null does not rule out a slope of that size. The redesign varies the number of weeks and the respondents per experiment and finds the two routes to precision nearly interchangeable in favorability, while in vote choice more weeks help more than more respondents. The lesson for the next experiment is that the family as run detects a change of `r mde_range("Favorability")` points in favorability and `r mde_range("Vote Choice")` points in vote choice with power 0.8 (the simulated power curve's crossing), and that `r sum(!vote_grid$reaches)` of the `r nrow(vote_grid)` vote choice cells never reach 0.8 at 2 points in the simulated grid, which runs to twice the weeks and four times the respondents. A second declaration randomizes the emotion itself: each week fields a high-emotion and a low-emotion version of one ad, and the inquiry is the version effect in points. With the same weeks and respondents, that design detects a 2-point version effect with power `r versions_range("Favorability", 2)` in favorability and `r versions_range("Vote Choice", 2)` in vote choice, and it beats the as-run slope test whenever an edit moves the rating more than `r share_range("Favorability")` (favorability) or `r share_range("Vote Choice")` (vote choice) of the range over which ads differ naturally.
 
 ## The family of 29 weekly YouGov ad experiments
 
@@ -321,6 +358,85 @@ variations |>
 
 </details>
 
+### Randomized ad versions
+
+The as-run family compares ads that differ in rated emotion, and ads that differ in rated emotion differ in other ways too: the candidate, the issue, the sponsor, the production. The slope of the CATE on the rating describes how persuasion varies with emotional content across the ads that campaigns happened to make. It is the effect of emotion only if nothing else about an ad moves with its rating. The redesigns above hold the model, the inquiry, and the answer strategy fixed. The declaration in this section changes the data strategy and, with it, the inquiry: emotion is assigned.
+
+```{r}
+design_source(study, "versions_design.R")
+```
+
+- **Model.** Each week fields two versions of one base ad, edited to be high and low in emotion, in place of two distinct ads. The unit is the pair: the two versions' CATEs on one outcome in one week among one party's respondents. Pair `j` has version effect `theta_high - theta_low = delta + u_j` with `u_j ~ N(0, tau_diff)`. The base ad's own effect cancels in the difference, so the model holds it at a constant. The grid crosses `delta` (0, 0.5, 1, and 2 points) with `tau_diff` (0, and the square root of 2 times the outcome's largest published `tau`: the SD of the difference of two CATEs whose residual effects are independent, which two versions of one ad are unlikely to be, so the larger value is pessimistic).
+- **Inquiry.** The version effect `delta`, the average over pairs of the high version's CATE minus the low version's, in points. The inquiry is not a slope on the rating. Dividing `delta` by the gap in rated emotion between the versions would treat the rating as the only channel from the edit to persuasion, which no design guarantees; the rating gap is a manipulation check. The link to the as-run page is arithmetic only: under the as-run model with the meaningful slope, an edit that moves the rating a share `s` of its 5th to 95th percentile range has `delta` of `0.02 * s`, so 2 points is an edit that carries an ad across the whole range.
+- **Data strategy.** The same respondents, parties, and placebo group as the family as run. The sampling errors come from the published covariance blocks that hold two CATEs: two ads on one outcome in one week among one party, sharing a placebo group, which is the structure a versions week would have. Those blocks arrive in whole weeks (10 of the 29 favorability weeks and 6 of the 17 vote choice weeks, three parties each), and a week of the versions design is one of them drawn with replacement. The covariance is unsigned, because the published blocks sign each CATE by its ad's valence and two versions of one ad share a valence. The favorability CATEs in those 10 weeks are noisier than in the other 19 (median SE 0.068 against 0.057), so the favorability results below are, if anything, pessimistic about a versions family fielded in every week; in vote choice the two sets of weeks are alike (0.064 against 0.063).
+- **Answer strategy.** A random-effects meta-analysis of the pair differences, each with variance `V11 + V22 - 2 V12`, followed by `robust(cluster = week, clubSandwich = TRUE)`: the paper's estimator with the moderator removed. Two alternatives: the same fit with its model-based test, and the unweighted mean difference with CR2 standard errors by week.
+
+At the weeks and respondents as run, the versions test is unbiased with intervals that cover (`r versions_range("Favorability", 0, "coverage")` in favorability and `r versions_range("Vote Choice", 0, "coverage")` in vote choice at a version effect of zero, 1,000 simulations per model). Its power at a 2-point version effect is `r versions_range("Favorability", 2)` in favorability and `r versions_range("Vote Choice", 2)` in vote choice, against `r abstract_range("Favorability")` and `r abstract_range("Vote Choice")` for the as-run slope test at 2 points across the range. At 1 point it is `r versions_range("Favorability", 1)` and `r versions_range("Vote Choice", 1)`, and at half a point `r versions_range("Favorability", 0.5)` and `r versions_range("Vote Choice", 0.5)`. The unweighted mean difference is much weaker (its SD is `r sd_ratio_range("Favorability")` percent larger in favorability and `r sd_ratio_range("Vote Choice")` percent larger in vote choice), because the pairs' precisions differ widely.
+
+The comparison of the two designs turns on how far an edit can move the rating. Every pair in the versions design sits at the two ends of whatever gap the edit opens, and the shared placebo's error cancels in the difference, while the as-run ads mostly sit in the middle of the rating's range. Under the as-run model, the versions test has the smaller SD whenever the edit moves the rating more than `r share_range("Favorability")` of the 5th to 95th percentile range in the favorability cells and `r share_range("Vote Choice")` in the vote choice cells. An edit that moves the rating less far than that buys identification at the cost of power.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: "Power of the versions test (meta-analysis of pair differences, CR2 by week) by the true version effect in points and the number of weeks K (half, as run, double), at the published respondents per experiment and the larger tau_diff. Dotted lines mark 0.05 and 0.8."
+gg_df <-
+  versions_variations |>
+  filter(estimator == "rma.mv, CR2 by week", n_multiplier == 1) |>
+  mutate(k_group = factor(dense_rank(k_weeks), labels = c("half the weeks", "weeks as run", "double the weeks")), .by = dv) |>
+  mutate(dv = dv_label[dv])
+ggplot(gg_df, aes(100 * delta, power, color = k_group, group = k_group)) +
+  geom_hline(yintercept = c(0.05, 0.8), linetype = "dotted", color = "grey60") +
+  geom_line(linewidth = 0.6) +
+  geom_point(size = 1.8) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0.05, 0.25, 0.5, 0.8, 1)) +
+  scale_color_manual(values = method_colors[c(2, 1, 3)], name = NULL) +
+  facet_wrap(~dv) +
+  labs(x = "Version effect (points)", y = "Power") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank())
+```
+
+The variations cross the four version effects with the number of weeks (half, as run, and double) and the respondents per experiment (0.5, 1, 2, and 4 times as many), at the larger `tau_diff`, with 500 simulations per model. At the published respondents, the first simulated number of weeks at which power passes 0.8 for a 2-point version effect is, for favorability, `r versions_weeks_text("Favorability", 2)` and, for vote choice, `r versions_weeks_text("Vote Choice", 2)`. For a 1-point version effect: favorability, `r versions_weeks_text("Favorability", 1)`; vote choice, `r versions_weeks_text("Vote Choice", 1)`.
+
+The as-run design's exposure to confounding can be diagnosed too. In one further model the CATE moves with the rating at the meaningful slope, 2 points across the range, and none of that movement is the effect of emotion: the causal slope is zero. The paper's estimator then recovers the 2 points as bias, and its test rejects the true causal slope of zero at rates of `r confounded_range("Favorability", "power")` in favorability and `r confounded_range("Vote Choice", "power")` in vote choice, with coverage of `r confounded_range("Favorability", "coverage")` and `r confounded_range("Vote Choice", "coverage")` (1,000 simulations per cell). Those rejection rates are the as-run design's power read the other way: the design cannot tell a 2-point effect of emotion from 2 points of whatever else travels with it. The paper's finding is a null, and the same reasoning applies to it in reverse, since a real effect of emotion could be offset by a confounder of the opposite sign.
+
+<details><summary>The versions models and variations</summary>
+
+```{r}
+versions_models |>
+  filter(inquiry == "delta") |>
+  mutate(Outcome = dv_label[dv], `Version effect (points)` = 100 * delta, tau_diff = round(tau_diff, 4)) |>
+  arrange(Outcome, delta, tau_diff, estimator) |>
+  select(Outcome, `Version effect (points)`, tau_diff, Estimator = estimator, `SD of estimates` = sd_estimate, Bias = bias, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(`SD of estimates`, Bias), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+```{r}
+versions_variations |>
+  mutate(Outcome = dv_label[dv], `Version effect (points)` = 100 * delta) |>
+  arrange(Outcome, delta, estimator, k_weeks, n_multiplier) |>
+  select(Outcome, `Version effect (points)`, Weeks = k_weeks, `Respondent multiple` = n_multiplier, Estimator = estimator, `SD of estimates` = sd_estimate, Bias = bias, Power = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(`SD of estimates`, Bias), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+```{r}
+confounded |>
+  mutate(Cell = cell_label(dv, index)) |>
+  select(Cell, `Confounding slope` = g, tau, `Mean estimate` = mean_estimate, Bias = bias, `SD of estimates` = sd_estimate, `Rejection rate` = power, Coverage = coverage) |>
+  gt() |>
+  fmt_number(c(`Confounding slope`, tau, `Mean estimate`, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(`Rejection rate`, Coverage), decimals = 2) |>
+  tab_options(table.font.size = "x-small")
+```
+
+</details>
+
 ### Lessons for the next experiment
 
 The paper's inquiry is a slope, and the experiment-level size is the number of weeks K. As run, the family detects a change in the CATE across the rating's 5th to 95th percentiles of `r mde_range("Favorability")` points in favorability and `r mde_range("Vote Choice")` points in vote choice, with power 0.8 (the simulated power curve above), against a meaningful change of 2 points. In the simulated grid at the published respondents per experiment, the first number of weeks that reaches power 0.8 at 2 points is, for favorability (the family ran 29), `r weeks_text("Favorability")`; for vote choice (the family ran 17), `r weeks_text("Vote Choice")`.
@@ -336,6 +452,8 @@ mde_plot(gg_df, as_run = 1, x_label = "Number of weeks (multiple of the number r
 
 The figure is a normal approximation: 2.8 times the SD of the paper's estimator of the slope (a two-sided test at 0.05), averaged over the zero and meaningful slopes the variations hold fixed, which agree on it to within simulation error, and multiplied by the rating's 5th to 95th percentile range to put it in points. The simulated power curve above needs 3.0 to 3.2 SDs for the clustered test, so the approximation runs 8 to 20 percent low, and the figure's curves are the approximation, not the simulated crossing. As a check, in `r str_to_lower(cell_label(closest$dv, closest$index))` with `r closest$k_weeks` weeks at the published respondents per experiment, the approximation puts the minimum detectable change at `r sprintf("%.2f", closest$mde)` points, and a true change of 2 points is detected with power `r sprintf("%.2f", closest$meaningful_power)` (the clustered test has few degrees of freedom, so it runs under 0.8 where the normal approximation says 0.8).
 
+
+A follow-up that wants the effect of emotion, not the slope across ads as made, should randomize versions. With the family's weeks and respondents it has power `r versions_range("Favorability", 2)` in favorability and `r versions_range("Vote Choice", 2)` in vote choice for a 2-point version effect, and what it needs before fielding is a pretest of how far an edit moves the rating: below `r share_range("Favorability")` of the natural range in favorability, or `r share_range("Vote Choice")` in vote choice, the versions test is the less powerful of the two under the as-run model.
 
 <details><summary>`data.R`</summary>
 
@@ -357,6 +475,14 @@ design_source(study, "real_data_check.R")
 
 ```{r}
 design_source(study, "meta_diagnose.R")
+```
+
+</details>
+
+<details><summary>`versions_diagnose.R`</summary>
+
+```{r}
+design_source(study, "versions_diagnose.R")
 ```
 
 </details>
