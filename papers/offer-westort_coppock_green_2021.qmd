@@ -671,6 +671,98 @@ s2_v |>
 
 </details>
 
+### A best encouragement that changes
+
+The control-augmented sampler pools every earlier batch into one posterior for each arm, as Study 1's bandit does, and its top-up protects only the control. The declaration in this section changes the model as the Study 1 section "A best wording that changes" does: within each party the leading encouragement switches partway through the arrivals, and the sampler is compared with static assignment under that switch.
+
+```{r}
+s2_drift <-
+  read_csv(file.path(s2_out, "drift_diagnosands.csv"), show_col_types = FALSE) |>
+  mutate(party = if_else(party == "democrat", "Democrats", "Republicans"))
+s2_drift_sims <- unique(s2_drift$n_sims)
+# One diagnosand of one cell: the quantity, the column, the party, the changepoint, the allocation rule, and the size (advantage 0.1 unless said)
+s2_drift_value <- function(quantity_name, column, party_name, share, design, size = 2657, advantage = 0.1, digits = 2) {
+  cell <- filter(s2_drift, quantity == quantity_name, party == party_name, changepoint == share, adaptive == design, n == size, effect == advantage)
+  stopifnot(nrow(cell) == 1)
+  sprintf(str_c("%.", digits, "f"), cell[[column]])
+}
+# The range of one diagnosand over the three changepoints with a switch (0.3, 0.5, and 0.7)
+s2_drift_range <- function(quantity_name, column, party_name, design, size = 2657, advantage = 0.1, digits = 2) {
+  cells <- filter(s2_drift, quantity == quantity_name, party == party_name, changepoint < 1, adaptive == design, n == size, effect == advantage)
+  stopifnot(nrow(cells) == 3)
+  str_flatten(sprintf(str_c("%.", digits, "f"), range(cells[[column]])), " to ")
+}
+design_source(study2, "drift_design.R")
+```
+
+- **Model.** Every arm starts at the party's weighted control mean on each of the three items. Before the changepoint the lottery (the encouragement the ex ante models raise) is higher by an advantage of 0.05 or 0.1 on every item. After it the lottery is back at the control level and the accuracy encouragement is higher by the same advantage. The other three encouragements have no effect. The changepoint is the share of a party's arrivals before the switch: 0.3, 0.5, 0.7, or 1, which is no switch and so the ex ante lottery model above.
+- **Inquiry.** The early (lottery) and the late (accuracy) encouragement's average effect against the control on the mean of the three items, by party, over all respondents and over the respondents in the second half of the batches. Three further quantities have no estimand and are reported as rates over the simulated runs: which encouragement the study carries forward, and the shares of the last batch assigned to the early encouragement, the late encouragement, and the control.
+- **Data strategy.** As in the redesign: 2,657 or 5,314 respondents resampled within party and kept in arrival order, in 10 equal batches per party, under the control-augmented sampler or static uniform assignment.
+- **Answer strategy.** The paper's stacked weighted regression without covariates, over all batches and over the second half alone. The encouragement carried forward is the one with the highest posterior probability of being best after the last batch, by the sampler's own rule (Beta(1, 1) priors, successes and trials pooled over batches), applied to the static design's data too.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+#| fig-cap: "Share of simulated runs in which the encouragement carried forward is the late encouragement (the best one when the study ends), by the share of arrivals before the switch (log scale), for a 0.1 advantage, by party and number of respondents."
+gg_df <-
+  s2_drift |>
+  filter(quantity == "chosen_late", effect == 0.1, changepoint < 1) |>
+  mutate(method = if_else(adaptive, "Thompson sampling", "Static"), size = str_c(scales::label_comma()(n), " respondents"), n = changepoint)
+variations_plot(gg_df, y = "mean_estimate", y_label = "Late encouragement carried forward", cols = "party", rows = "size", x_label = "Share of arrivals before the switch")
+```
+
+With a 0.1 advantage and 2,657 respondents, static assignment finds the new best encouragement more often than the sampler does at every changepoint, and neither finds it once the switch comes late. A switch after 0.3 of the arrivals leaves the late encouragement carried forward in `r s2_drift_value("chosen_late", "mean_estimate", "Democrats", 0.3, TRUE)` of runs under the sampler among Democrats (`r s2_drift_value("chosen_late", "mean_estimate", "Republicans", 0.3, TRUE)` among Republicans), against `r s2_drift_value("chosen_late", "mean_estimate", "Democrats", 0.3, FALSE)` (`r s2_drift_value("chosen_late", "mean_estimate", "Republicans", 0.3, FALSE)`) under static assignment. A switch at 0.5 cuts those rates to `r s2_drift_value("chosen_late", "mean_estimate", "Democrats", 0.5, TRUE)` (`r s2_drift_value("chosen_late", "mean_estimate", "Republicans", 0.5, TRUE)`) and `r s2_drift_value("chosen_late", "mean_estimate", "Democrats", 0.5, FALSE)` (`r s2_drift_value("chosen_late", "mean_estimate", "Republicans", 0.5, FALSE)`), and a switch at 0.7 to `r s2_drift_value("chosen_late", "mean_estimate", "Democrats", 0.7, TRUE)` (`r s2_drift_value("chosen_late", "mean_estimate", "Republicans", 0.7, TRUE)`) and `r s2_drift_value("chosen_late", "mean_estimate", "Democrats", 0.7, FALSE)` (`r s2_drift_value("chosen_late", "mean_estimate", "Republicans", 0.7, FALSE)`). Doubling the sample makes a late switch worse: at 5,314 respondents and a switch at 0.7 the sampler carries the late encouragement forward in `r s2_drift_value("chosen_late", "mean_estimate", "Democrats", 0.7, TRUE, 5314, digits = 3)` (`r s2_drift_value("chosen_late", "mean_estimate", "Republicans", 0.7, TRUE, 5314, digits = 3)`) of runs and static assignment in `r s2_drift_value("chosen_late", "mean_estimate", "Democrats", 0.7, FALSE, 5314, digits = 3)` (`r s2_drift_value("chosen_late", "mean_estimate", "Republicans", 0.7, FALSE, 5314, digits = 3)`), because a larger sample makes the pooled lead of the early encouragement more certain. The control top-up does what it was built for and nothing more. After a switch at 0.7 the sampler assigns `r s2_drift_value("last_batch_control", "mean_estimate", "Democrats", 0.7, TRUE)` (`r s2_drift_value("last_batch_control", "mean_estimate", "Republicans", 0.7, TRUE)`) of its last batch to the control, `r s2_drift_value("last_batch_early", "mean_estimate", "Democrats", 0.7, TRUE)` (`r s2_drift_value("last_batch_early", "mean_estimate", "Republicans", 0.7, TRUE)`) to the early encouragement, which no longer has any effect, and `r s2_drift_value("last_batch_late", "mean_estimate", "Democrats", 0.7, TRUE)` (`r s2_drift_value("last_batch_late", "mean_estimate", "Republicans", 0.7, TRUE)`) to the late encouragement. The control stays observed while the arm that now works starves.
+
+The static design can still measure what the sampler cannot. Its estimate of the late encouragement's effect among the second half of the batches is unbiased at every changepoint, with a standard deviation of about `r s2_drift_value("late_second_half", "sd_estimate", "Democrats", 0.3, FALSE, digits = 3)` among Democrats, coverage of `r s2_drift_range("late_second_half", "coverage", "Democrats", FALSE)`, and power of `r s2_drift_value("late_second_half", "power", "Democrats", 0.3, FALSE)` (`r s2_drift_value("late_second_half", "power", "Republicans", 0.3, FALSE)` among Republicans) after a switch at 0.3. Under the sampler the same estimate has a standard deviation of `r s2_drift_range("late_second_half", "sd_estimate", "Democrats", TRUE, digits = 3)`, covers at `r s2_drift_range("late_second_half", "coverage", "Democrats", TRUE)`, has power `r s2_drift_value("late_second_half", "power", "Democrats", 0.3, TRUE)` (`r s2_drift_value("late_second_half", "power", "Republicans", 0.3, TRUE)`) after a switch at 0.3, and does not exist in `r s2_drift_range("late_second_half", "share_no_estimate", "Democrats", TRUE)` of runs, because no Democrat in the second half received the late encouragement. Over all batches the sampler's estimate of the late encouragement's effect is biased by `r s2_drift_range("late_all", "bias", "Democrats", TRUE, digits = 3)` and covers at `r s2_drift_range("late_all", "coverage", "Democrats", TRUE)`. The sampler keeps one advantage, in both parties: when the switch comes at 0.5 or later it measures the early encouragement's effect over all batches more precisely than static assignment does (`r s2_drift_value("early_all", "sd_estimate", "Democrats", 0.7, TRUE, digits = 3)` against `r s2_drift_value("early_all", "sd_estimate", "Democrats", 0.7, FALSE, digits = 3)` among Democrats at 0.7, and `r s2_drift_value("early_all", "sd_estimate", "Republicans", 0.7, TRUE, digits = 3)` against `r s2_drift_value("early_all", "sd_estimate", "Republicans", 0.7, FALSE, digits = 3)` among Republicans), a precise answer about an encouragement whose lead has ended. After a switch at 0.3 it is the less precise design even for that effect (`r s2_drift_value("early_all", "sd_estimate", "Democrats", 0.3, TRUE, digits = 3)` against `r s2_drift_value("early_all", "sd_estimate", "Democrats", 0.3, FALSE, digits = 3)`).
+
+```{r}
+# drift_counts.R: the no-switch cell at 2,657 respondents under the sampler, one row per run and party
+s2_counts <- read_csv(file.path(s2_out, "drift_counts.csv"), show_col_types = FALSE) |> filter(effect == 0.1)
+s2_counts_tested <- filter(s2_counts, !is.na(accuracy_second_half_estimate))
+s2_counts_reject <- function(few) {
+  cell <- filter(s2_counts_tested, (n_accuracy_second_half <= 2) == few)
+  sprintf("%.2f", mean(cell$accuracy_second_half_p <= 0.05))
+}
+```
+
+Estimating by period on the sampler's data fails even when nothing changes. With no switch, the accuracy encouragement has no effect, and the sampler's second-half test of it rejects at the 0.05 level in `r s2_drift_value("late_second_half", "power", "Democrats", 1, TRUE)` of the runs that have an estimate among Democrats (`r s2_drift_value("late_second_half", "power", "Republicans", 1, TRUE)` among Republicans), with coverage of `r s2_drift_value("late_second_half", "coverage", "Democrats", 1, TRUE)` (`r s2_drift_value("late_second_half", "coverage", "Republicans", 1, TRUE)`); `r s2_drift_value("late_second_half", "share_no_estimate", "Democrats", 1, TRUE)` (`r s2_drift_value("late_second_half", "share_no_estimate", "Republicans", 1, TRUE)`) of runs have no estimate. The sampler sends `r s2_drift_value("last_batch_late", "mean_estimate", "Democrats", 1, TRUE, digits = 3)` (`r s2_drift_value("last_batch_late", "mean_estimate", "Republicans", 1, TRUE, digits = 3)`) of its last batch to that arm. A separate set of `r scales::label_comma()(n_distinct(s2_counts$run))` runs of this cell (`drift_counts.R`) counts the respondents behind the estimate: a party's median number of respondents on the accuracy encouragement in the second half of its batches is `r median(s2_counts$n_accuracy_second_half)`, and `r sprintf("%.2f", mean(s2_counts_tested$n_accuracy_second_half <= 2))` of the estimates that exist rest on one or two. The over-rejection sits there. With one or two respondents on the arm the test rejects in `r s2_counts_reject(TRUE)` of runs, because a clustered standard error from one or two clusters is close to no standard error at all; with three or more it rejects in `r s2_counts_reject(FALSE)`. The static design's rejection rate for the same test is `r s2_drift_value("late_second_half", "power", "Democrats", 1, FALSE, digits = 3)` (`r s2_drift_value("late_second_half", "power", "Republicans", 1, FALSE, digits = 3)`).
+
+A follow-up that expects the encouragements' effects to move while the study is in the field should assign statically and estimate the effects by period, as in Study 1. Untested: samplers that discount or drop earlier batches, a top-up that protects more arms than the control, a gradual drift, more than one switch, a late encouragement other than accuracy, and advantages other than 0.05 and 0.1. Each cell has `r scales::label_comma()(s2_drift_sims)` simulations.
+
+<details><summary>All changing-encouragement cells</summary>
+
+```{r}
+s2_drift |>
+  mutate(Design = if_else(adaptive, "Control-augmented Thompson", "Static")) |>
+  arrange(party, quantity, effect, n, changepoint, adaptive) |>
+  select(Party = party, Quantity = quantity, Advantage = effect, Changepoint = changepoint, Respondents = n, Design, Estimand = mean_estimand,
+    `Mean estimate` = mean_estimate, Bias = bias, `SD of estimates` = sd_estimate, Power = power, Coverage = coverage, `No estimate` = share_no_estimate) |>
+  gt() |>
+  fmt_number(c(Estimand, `Mean estimate`, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Power, Coverage, `No estimate`), decimals = 3) |>
+  fmt_integer(Respondents) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+<details><summary>`drift_diagnose.R`</summary>
+
+```{r}
+design_source(study2, "drift_diagnose.R")
+```
+
+</details>
+
+<details><summary>`drift_counts.R`</summary>
+
+```{r}
+design_source(study2, "drift_counts.R")
+```
+
+</details>
+
 ### Lessons for the next experiment
 
 The first simulated size at which the weighted estimator's power for the lottery's effect passes 0.8 depends on the party, the model, and the allocation rule.
