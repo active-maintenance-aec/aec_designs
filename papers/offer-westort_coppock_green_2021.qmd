@@ -324,6 +324,27 @@ Neither design finds the new best wording once the switch comes late, and the ba
 
 The static design can still measure what the bandit cannot. Its weighted mean of the late wording among the second half of the batches is unbiased at every changepoint, with a standard deviation of `r drift_range("late_second_half", "sd_estimate", "minimum wage", FALSE, digits = 3)` for the minimum wage and coverage of `r drift_range("late_second_half", "coverage", "minimum wage", FALSE)`. Under Thompson sampling the same estimate has a standard deviation of `r drift_range("late_second_half", "sd_estimate", "minimum wage", TRUE, digits = 3)`, covers at `r drift_range("late_second_half", "coverage", "minimum wage", TRUE)`, and does not exist in `r drift_range("late_second_half", "share_no_estimate", "minimum wage", TRUE)` of runs, because no respondent in the second half saw the late wording. Over all batches the bandit's weighted mean of the late wording is biased by `r drift_range("late_all", "bias", "minimum wage", TRUE, digits = 3)` and covers at `r drift_range("late_all", "coverage", "minimum wage", TRUE)`. The bandit keeps one advantage, and only for the minimum wage: when the switch comes at 0.5 or later it measures the early wording's mean over all batches more precisely than static assignment does (`r drift_value("early_all", "sd_estimate", "minimum wage", 0.7, TRUE, digits = 3)` against `r drift_value("early_all", "sd_estimate", "minimum wage", 0.7, FALSE, digits = 3)` at 0.7), a precise answer about a wording whose lead has ended. For right-to-work it is no more precise (`r drift_value("early_all", "sd_estimate", "right-to-work", 0.7, TRUE, digits = 3)` against `r drift_value("early_all", "sd_estimate", "right-to-work", 0.7, FALSE, digits = 3)`), and the right-to-work estimates of the late wording follow the minimum wage pattern with a smaller bias (the table below has every cell).
 
+```{r}
+# drift_counts.R: the no-switch cell at 1,000 respondents under Thompson sampling, one row per run and topic
+s1_counts_runs <-
+  read_csv(file.path("studies", study, "output", "drift_counts.csv"), show_col_types = FALSE) |>
+  filter(effect == 0.1, topic == "mw")
+s1_counts <-
+  s1_counts_runs |>
+  filter(!is.na(late_second_half_estimate)) |>
+  mutate(
+    many = n_late_second_half > 20,
+    covered = late_second_half_estimand >= late_second_half_low & late_second_half_estimand <= late_second_half_high,
+    too_high = late_second_half_low > late_second_half_estimand,
+    error = late_second_half_estimate - late_second_half_estimand
+  )
+s1_counts_value <- function(column, over_20, digits = 2) {
+  sprintf(str_c("%.", digits, "f"), mean(s1_counts[[column]][s1_counts$many == over_20], na.rm = TRUE))
+}
+```
+
+The bandit's period estimate also misleads when nothing changes, and for a different reason than in Study 2. With no switch the late wording never leads, and a separate set of `r scales::label_comma()(nrow(s1_counts_runs))` runs of that cell (`drift_counts.R`) counts the respondents behind its second-half mean for the minimum wage: the median is `r median(s1_counts_runs$n_late_second_half)`, and `r sprintf("%.2f", mean(!s1_counts$many))` of the estimates that exist rest on 20 respondents or fewer. The interval is not at its worst on those thin estimates. Among them `r sprintf("%.2f", mean(is.na(s1_counts$late_second_half_se[!s1_counts$many])))` have no standard error at all, because every respondent gave the same answer, and the rest cover at `r s1_counts_value("covered", FALSE)`. With more than 20 respondents the interval covers at `r s1_counts_value("covered", TRUE)`, and nearly every miss is an interval that sits above the truth (`r s1_counts_value("too_high", TRUE)` of runs). The estimate runs `r s1_counts_value("error", TRUE, 3)` high there and `r sprintf("%.3f", abs(mean(s1_counts$error[!s1_counts$many])))` low in the thin runs: the bandit keeps assigning a trailing wording only while that wording keeps drawing supporters, so the number of respondents behind the estimate depends on the answers it averages.
+
 A follow-up that expects support to move while the study is in the field should assign statically and estimate the wording means by period, since only the static design keeps observing every wording after the switch. Untested: samplers that discount or drop earlier batches, a gradual drift, more than one switch, and advantages other than 0.05 and 0.1. Each cell has `r scales::label_comma()(drift_sims)` simulations.
 
 <details><summary>All changing-wording cells</summary>
@@ -348,6 +369,14 @@ drift |>
 
 ```{r}
 design_source(study, "drift_diagnose.R")
+```
+
+</details>
+
+<details><summary>`drift_counts.R`</summary>
+
+```{r}
+design_source(study, "drift_counts.R")
 ```
 
 </details>
