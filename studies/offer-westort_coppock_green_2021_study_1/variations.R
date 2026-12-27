@@ -12,12 +12,13 @@
 # respondents are a finite population, so every variation (N = 1,000 included) resamples
 # respondents from the completed schedule with replacement and then splits them into batches of
 # equal size. The as-run batches are 99 to 101 respondents; the baseline here is exactly 100.
-# Writes output/variations.csv.
+# Writes output/variations.csv. variations_recheck.R sources this file with OWG1_RECHECK set: the
+# adaptive cells only, at more simulations, written to output/variations_recheck.csv.
 
 source("studies/offer-westort_coppock_green_2021_study_1/data.R")
 
 library(future)
-plan(multisession, workers = 4)
+plan(multisession, workers = as.numeric(Sys.getenv("OWG1_WORKERS", "4")))
 
 source("studies/offer-westort_coppock_green_2021_study_1/schedules.R")
 print(check_schedules(schedules, output_dir, "^Y_(mw|rtw)_Z_"))
@@ -110,7 +111,8 @@ variation <-
 
 # Diagnosis ----
 sims <- as.numeric(Sys.getenv("OWG1_SIMS", "500"))
-by_n <- redesign(variation, model = variation_models, n = c(500, 1000, 2000), adaptive = c(TRUE, FALSE))
+recheck <- Sys.getenv("OWG1_RECHECK") == "true"
+by_n <- redesign(variation, model = variation_models, n = c(500, 1000, 2000), adaptive = if (recheck) TRUE else c(TRUE, FALSE))
 by_batches <- redesign(variation, model = variation_models, batches = c(2, 5, 20))
 
 models <- read_csv(file.path(output_dir, "models.csv"), show_col_types = FALSE)
@@ -136,6 +138,7 @@ variations <-
   variations |>
   left_join(undefined, by = c("model", "n", "batches", "adaptive", "inquiry", "estimator")) |>
   left_join(select(models, model = design, family, rho, effect, slope), by = "model") |>
-  select(model, family, rho, effect, slope, n, batches, adaptive, inquiry, method, mean_estimand, bias, sd_estimate, rmse, power, coverage, share_undefined)
-write_csv(variations, file.path(output_dir, "variations.csv"))
+  select(model, family, rho, effect, slope, n, batches, adaptive, inquiry, method, mean_estimand, bias, sd_estimate, rmse, power, coverage, share_undefined, n_sims)
+if (!recheck) variations <- select(variations, -n_sims)
+write_csv(variations, file.path(output_dir, if (recheck) "variations_recheck.csv" else "variations.csv"))
 print(variations, n = Inf, width = Inf)

@@ -16,7 +16,8 @@ set.seed(343)
 # probabilities, so the observed arm means that the constant model reproduces are the published
 # IPW means (the paper's own simulations treat them as the truth). The ex ante family starts from
 # the first wording (the reference arm) and raises one wording's support by `effect`, the
-# observed best wording of each topic, leaving the others at the reference arm's level. The
+# wording of each topic with the highest unweighted mean (p3_N and p4_BM; by the weighted means
+# p3_Y and p4_CA lead), leaving the others at the reference arm's level. The
 # hypothesized effect is on the IPW-weighted mean; the inquiries average over respondents, so
 # the estimand differs from `effect` by a few tenths of a point, and diagnosands carry the exact
 # estimand. Ex ante slopes are zero: the batch is no prognostic score. Nonresponse: none.

@@ -11,9 +11,18 @@ study <- "offer-westort_coppock_green_2021_study_1"
 ```
 
 ```{r}
-variations <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+# The adaptive cells were rerun at more simulations (variations_recheck.R); those rows replace the 500-simulation rows.
+variations_500 <- read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE)
+variations_recheck <- read_csv(file.path("studies", study, "output", "variations_recheck.csv"), show_col_types = FALSE)
+recheck_sims <- unique(variations_recheck$n_sims)
+variations_all <-
+  bind_rows(
+    variations_recheck,
+    anti_join(variations_500, variations_recheck, by = c("model", "n", "batches", "adaptive", "inquiry", "method")) |> mutate(n_sims = 500)
+  )
+stopifnot(nrow(variations_all) == nrow(variations_500), length(recheck_sims) == 1, all(variations_recheck$adaptive), !any(variations_all$adaptive & variations_all$n_sims == 500))
 mde <-
-  variations |>
+  variations_all |>
   filter(model == "Constant, observed DIM", batches == 10, method == "IPW") |>
   mutate(
     estimand = if_else(str_starts(inquiry, "best"), "Best wording's mean", "A wording's mean"),
@@ -24,7 +33,7 @@ mde_range <- function(kind, size, design) {
   str_flatten(unique(sprintf("%.0f", range(values))), " to ")
 }
 best_by_model <-
-  variations |>
+  variations_all |>
   filter(inquiry == "best_mw", n == 1000, batches == 10, adaptive, method == "IPW") |>
   pull(sd_estimate) |>
   range()
@@ -227,7 +236,7 @@ The variations change one thing at a time from the design as run (1,000 responde
 #| fig-height: 9
 #| fig-cap: "SD of the estimates of the best wording's mean and of the average wording's mean, by number of respondents (log scale), under four models."
 variations <-
-  read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+  variations_all |>
   mutate(
     method = case_when(!adaptive ~ "Static", method == "IPW" ~ "Adaptive, weighted", .default = "Adaptive, plain"),
     topic = if_else(str_detect(inquiry, "mw"), "minimum wage", "right-to-work"),
@@ -260,21 +269,57 @@ gg_batches <-
 variations_plot(gg_batches, y = "sd_estimate", y_label = "SD of estimates", cols = "panel", rows = "model", x_label = "Batches", base_size = 10)
 ```
 
-The adaptive design costs precision for every inquiry at these sample sizes, and a clear leader is the only condition under which it pays. At N = 1,000 the standard deviation of the average wording's weighted mean is 0.11 to 0.15 under Thompson sampling against 0.04 under static assignment, and its coverage is 0.83 to 0.88 against 0.95 to 0.96. The weighted means are biased by -0.01 to -0.03 on average. The plain means have a smaller standard deviation (0.08) but a larger bias (-0.03 to -0.04), and they cover at 0.96 to 0.97 because their standard errors are wide, not because they are centered. For the best wording's mean the weighted estimator is almost unbiased (the largest bias is 0.026 at N = 500), and its coverage is 0.90 to 0.99, but it is less precise than static assignment at 500 and 1,000 respondents in every model: for the minimum wage the standard deviation is 0.074 against 0.033 under the constant model, and 0.045 against 0.033 under a 0.05 advantage. A clear leader reverses the order only at 2,000 respondents (a 0.1 advantage: 0.010 against 0.020 for the minimum wage, and 0.019 against 0.026 for right-to-work). Fewer batches help. Under the constant model the best minimum wage wording's standard deviation rises from 0.046 at 2 batches to 0.094 at 20, and under the copula from 0.054 to 0.093. With a 0.1 leader the minimum wage standard deviation is 0.021 at 2 and 5 batches, against 0.028 for static assignment at the same N, but 0.047 at 10 batches (the 10 and 20 batch values are noisy because the weights depend on a few early draws). The average wording's standard deviation rises with the batches under every model, from 0.06 to 0.08 at 2 batches to 0.14 to 0.22 at 20 under the constant model and the copula, because more updates starve more wordings.
+```{r}
+# Every number in the paragraph below, from the merged variations (adaptive cells at `recheck_sims` simulations).
+ea_05 <- "Ex ante, effect = 0.05, slope = 0"
+ea_10 <- "Ex ante, effect = 0.1, slope = 0"
+flat <- c("Constant, observed DIM", "Copula OLS, rho = 0")
+# One row per model, topic, quantity, size, batches, and method: wording means are averaged over the wordings
+redesign_cells <-
+  variations |>
+  summarize(sd_estimate = mean(sd_estimate), bias = mean(bias), coverage = mean(coverage), .by = c(model, n, batches, method, topic, quantity))
+rd_range <- function(column, quantity_name, method_name, size = 1000, batch_count = 10, models = unique(redesign_cells$model), digits = 2) {
+  cells <- filter(redesign_cells, quantity == quantity_name, method == method_name, n == size, batches == batch_count, model %in% models)
+  stopifnot(nrow(cells) == 2 * length(models))
+  values <- range(cells[[column]])
+  str_flatten(unique(sprintf(str_c("%.", digits, "f"), values[order(abs(values))])), " to ")
+}
+rd_sd <- function(model_name, topic_name, method_name, size = 1000, batch_count = 10) {
+  cell <- filter(redesign_cells, quantity == "best wording", model == model_name, topic == topic_name, method == method_name, n == size, batches == batch_count)
+  stopifnot(nrow(cell) == 1)
+  sprintf("%.3f", cell$sd_estimate)
+}
+first_pass_sd <- filter(variations_500, model == ea_10, inquiry == "best_mw", method == "IPW", n == 1000, batches == 10, adaptive)$sd_estimate
+stopifnot(length(first_pass_sd) == 1)
+best_weighted <- filter(variations, quantity == "best wording", method == "Adaptive, weighted", batches == 10)
+best_worst_bias <- slice_max(best_weighted, abs(bias), n = 1)
+# The bandit against static assignment for the best wording's mean, by model, topic, and size
+best_against_static <-
+  redesign_cells |>
+  filter(quantity == "best wording", batches == 10, method != "Adaptive, plain") |>
+  pivot_wider(id_cols = c(model, n, topic), names_from = method, values_from = sd_estimate) |>
+  mutate(bandit_ahead = `Adaptive, weighted` < Static)
+stopifnot(
+  !any(best_against_static$bandit_ahead[best_against_static$n < 2000]),
+  all(best_against_static$bandit_ahead[best_against_static$n == 2000 & best_against_static$model == ea_10])
+)
+```
+
+The adaptive design costs precision for every inquiry at these sample sizes, and a clear leader is the only condition under which it pays. (The adaptive cells are diagnosed with `r scales::label_comma()(recheck_sims)` simulations and the static cells with 500: under Thompson sampling a few runs in which early draws starve a wording set the standard deviation, and 500 simulations put the best minimum wage wording's under a 0.1 advantage at `r sprintf("%.3f", first_pass_sd)` where `r scales::label_comma()(recheck_sims)` put it at `r rd_sd(ea_10, "minimum wage", "Adaptive, weighted")`.) At N = 1,000 the standard deviation of the average wording's weighted mean is `r rd_range("sd_estimate", "wording means", "Adaptive, weighted")` under Thompson sampling against `r rd_range("sd_estimate", "wording means", "Static")` under static assignment, and its coverage is `r rd_range("coverage", "wording means", "Adaptive, weighted")` against `r rd_range("coverage", "wording means", "Static")`. The weighted means are biased by `r rd_range("bias", "wording means", "Adaptive, weighted")` on average. The plain means have a smaller standard deviation (`r rd_range("sd_estimate", "wording means", "Adaptive, plain")`) but a larger bias (`r rd_range("bias", "wording means", "Adaptive, plain")`), and they cover at `r rd_range("coverage", "wording means", "Adaptive, plain")` because their standard errors are wide, not because they are centered. For the best wording's mean the weighted estimator is almost unbiased (the largest bias is `r sprintf("%.3f", abs(best_worst_bias$bias))` at N = `r best_worst_bias$n`), and its coverage is `r sprintf("%.2f", min(best_weighted$coverage))` to `r sprintf("%.2f", max(best_weighted$coverage))`, but it is no more precise than static assignment at 500 or 1,000 respondents in any model: for the minimum wage the standard deviation is `r rd_sd("Constant, observed DIM", "minimum wage", "Adaptive, weighted")` against `r rd_sd("Constant, observed DIM", "minimum wage", "Static")` under the constant model, `r rd_sd(ea_05, "minimum wage", "Adaptive, weighted")` against `r rd_sd(ea_05, "minimum wage", "Static")` under a 0.05 advantage, and `r rd_sd(ea_10, "minimum wage", "Adaptive, weighted")` against `r rd_sd(ea_10, "minimum wage", "Static")` under a 0.1 advantage, where the two designs draw level. A clear leader reverses the order only at 2,000 respondents (a 0.1 advantage: `r rd_sd(ea_10, "minimum wage", "Adaptive, weighted", 2000)` against `r rd_sd(ea_10, "minimum wage", "Static", 2000)` for the minimum wage, and `r rd_sd(ea_10, "right-to-work", "Adaptive, weighted", 2000)` against `r rd_sd(ea_10, "right-to-work", "Static", 2000)` for right-to-work). Fewer batches help. Under the constant model the best minimum wage wording's standard deviation rises from `r rd_sd("Constant, observed DIM", "minimum wage", "Adaptive, weighted", batch_count = 2)` at 2 batches to `r rd_sd("Constant, observed DIM", "minimum wage", "Adaptive, weighted", batch_count = 20)` at 20, and under the copula from `r rd_sd("Copula OLS, rho = 0", "minimum wage", "Adaptive, weighted", batch_count = 2)` to `r rd_sd("Copula OLS, rho = 0", "minimum wage", "Adaptive, weighted", batch_count = 20)`. With a 0.1 leader it is `r rd_sd(ea_10, "minimum wage", "Adaptive, weighted", batch_count = 2)` at 2 batches, `r rd_sd(ea_10, "minimum wage", "Adaptive, weighted", batch_count = 5)` at 5, `r rd_sd(ea_10, "minimum wage", "Adaptive, weighted", batch_count = 10)` at 10, and `r rd_sd(ea_10, "minimum wage", "Adaptive, weighted", batch_count = 20)` at 20, against `r rd_sd(ea_10, "minimum wage", "Static")` for static assignment at the same N, so only the bandit that updates once is ahead of the static design, and by little. The average wording's standard deviation rises with the batches under every model, from `r rd_range("sd_estimate", "wording means", "Adaptive, weighted", batch_count = 2, models = flat)` at 2 batches to `r rd_range("sd_estimate", "wording means", "Adaptive, weighted", batch_count = 20, models = flat)` at 20 under the constant model and the copula, because more updates starve more wordings.
 
 <details><summary>All variations</summary>
 
 ```{r}
-read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types = FALSE) |>
+variations_all |>
   filter(!(!adaptive & method == "Plain")) |>
   mutate(Design = if_else(adaptive, "Adaptive", "Static")) |>
   arrange(inquiry, model, method, n, batches, adaptive) |>
   select(Inquiry = inquiry, Model = model, Respondents = n, Batches = batches, Design, Estimator = method, Estimand = mean_estimand,
-    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Coverage = coverage, `Undefined SE` = share_undefined) |>
+    Bias = bias, `SD of estimates` = sd_estimate, RMSE = rmse, Coverage = coverage, `Undefined SE` = share_undefined, Simulations = n_sims) |>
   gt() |>
   fmt_number(c(Estimand, Bias, `SD of estimates`, RMSE), n_sigfig = 3) |>
   fmt_number(c(Coverage, `Undefined SE`), decimals = 3) |>
-  fmt_integer(c(Respondents, Batches)) |>
+  fmt_integer(c(Respondents, Batches, Simulations)) |>
   tab_options(table.font.size = "small")
 ```
 
@@ -395,7 +440,7 @@ mde_plot(gg_df, as_run = 1000, y_label = "Minimum detectable effect (points)")
 
 The minimum detectable effect is 2.8 times the standard deviation of the estimates (the normal approximation for a two-sided test at 0.05), for the inverse-probability-weighted means under the constant model, which reproduces the paper's own weighted means. The models do not agree on the standard deviation of the best wording's mean: for the minimum wage at 1,000 respondents it runs from `r sprintf("%.0f", 2.8 * 100 * best_by_model[1])` to `r sprintf("%.0f", 2.8 * 100 * best_by_model[2])` points across the four, so the numbers above move with the model. The simulated power agrees where a wording's mean sits near its minimum detectable effect: `r check$wording` at `r scales::label_comma()(check$n)` respondents has a mean of `r sprintf("%.0f", 100 * check$mean_estimand)` points against a minimum detectable effect of `r sprintf("%.0f", check$mde)`, and a simulated power against zero of `r sprintf("%.2f", check$power)`.
 
-A future study that wants each wording's mean estimated, or wants the best wording's mean to a tolerance of a few points at about 1,000 respondents, should use static assignment, because the weighted means' standard errors are too small for the starved wordings and their standard deviation is 3 to 4 times larger. A bandit earns its place when the goal is to identify one clearly better wording among many and the study reports only the best wording's mean, with either 2,000 or more respondents or a small number of batches (2 to 5) at 1,000. The first recommendation holds under every model; the second depends on the 0.1 ex ante model, in which the leader is far enough ahead for the bandit to concentrate quickly. How often the bandit picks the right wording, the paper's advantage claim, is not diagnosed here.
+A future study that wants each wording's mean estimated, or wants the best wording's mean to a tolerance of a few points at about 1,000 respondents, should use static assignment, because the weighted means' standard errors are too small for the starved wordings and their standard deviation is 3 to 4 times larger. A bandit earns its place when the goal is to identify one clearly better wording among many and the study reports only the best wording's mean, with 2,000 or more respondents; at 1,000 respondents the bandit at best matches static assignment, and only in 10 or fewer batches. The first recommendation holds under every model; the second depends on the 0.1 ex ante model, in which the leader is far enough ahead for the bandit to concentrate quickly. How often the bandit picks the right wording, the paper's advantage claim, is not diagnosed here.
 
 <details><summary>`data.R`</summary>
 
@@ -425,6 +470,14 @@ design_source(study, "schedules.R")
 
 ```{r}
 design_source(study, "variations.R")
+```
+
+</details>
+
+<details><summary>`variations_recheck.R`</summary>
+
+```{r}
+design_source(study, "variations_recheck.R")
 ```
 
 </details>
