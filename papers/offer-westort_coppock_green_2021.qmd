@@ -280,6 +280,78 @@ read_csv(file.path("studies", study, "output", "variations.csv"), show_col_types
 
 </details>
 
+### A best wording that changes
+
+Thompson sampling pools every earlier batch into one posterior for each wording, so it treats a respondent in batch 2 and a respondent in batch 9 as draws from one population. The redesigns above hold the model fixed and vary the data strategy. The declaration in this section changes the model: the best wording switches partway through the arrivals, and the bandit is compared with static assignment under that switch.
+
+```{r}
+drift <-
+  read_csv(file.path("studies", study, "output", "drift_diagnosands.csv"), show_col_types = FALSE) |>
+  mutate(topic = if_else(topic == "mw", "minimum wage", "right-to-work"))
+drift_sims <- unique(drift$n_sims)
+# One diagnosand of one cell: the quantity, the column, the topic, the changepoint, the allocation rule, and the size (advantage 0.1 unless said)
+drift_value <- function(quantity_name, column, topic_name, share, design, size = 1000, advantage = 0.1, digits = 2) {
+  cell <- filter(drift, quantity == quantity_name, topic == topic_name, changepoint == share, adaptive == design, n == size, effect == advantage)
+  stopifnot(nrow(cell) == 1)
+  sprintf(str_c("%.", digits, "f"), cell[[column]])
+}
+# The range of one diagnosand over the three changepoints with a switch (0.3, 0.5, and 0.7)
+drift_range <- function(quantity_name, column, topic_name, design, size = 1000, advantage = 0.1, digits = 2) {
+  cells <- filter(drift, quantity == quantity_name, topic == topic_name, changepoint < 1, adaptive == design, n == size, effect == advantage)
+  stopifnot(nrow(cells) == 3)
+  str_flatten(sprintf(str_c("%.", digits, "f"), range(cells[[column]])), " to ")
+}
+design_source(study, "drift_design.R")
+```
+
+- **Model.** Every wording starts at the reference wording's weighted mean (`r drift_value("late_all", "mean_estimand", "minimum wage", 1, FALSE)` for the minimum wage and `r drift_value("late_all", "mean_estimand", "right-to-work", 1, FALSE)` for right-to-work). Before the changepoint the early wording (the one the ex ante models raise) is higher by an advantage of 0.05 or 0.1. After it the early wording is back at the reference level and the late wording is higher by the same advantage. The changepoint is the share of arrivals before the switch: 0.3, 0.5, 0.7, or 1, which is no switch and so the ex ante model above.
+- **Inquiry.** The early and the late wording's mean support over all respondents, and over the respondents in the second half of the batches, who are nearer to the people a campaign would face after the study. Two further quantities have no estimand and are reported as rates over the simulated runs: which wording the study carries forward, and where the last batch is assigned.
+- **Data strategy.** As in the redesign: 1,000 or 2,000 respondents resampled from the schedule and kept in arrival order, in 10 equal batches, under Thompson sampling or static uniform assignment.
+- **Answer strategy.** The paper's weighted means, over all batches and over the second half alone. The wording carried forward is the one with the highest posterior probability of being best after the last batch, by the bandit's own rule (Beta(1, 1) priors, successes and trials pooled over batches), applied to the static design's data too.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 6
+#| fig-cap: "Share of simulated runs in which the wording carried forward is the late wording (the best wording when the study ends), by the share of arrivals before the switch (log scale), for a 0.1 advantage, by topic and number of respondents."
+gg_df <-
+  drift |>
+  filter(quantity == "chosen_late", effect == 0.1, changepoint < 1) |>
+  mutate(method = if_else(adaptive, "Thompson sampling", "Static"), size = str_c(scales::label_comma()(n), " respondents"), n = changepoint)
+variations_plot(gg_df, y = "mean_estimate", y_label = "Late wording carried forward", cols = "topic", rows = "size", x_label = "Share of arrivals before the switch")
+```
+
+Neither design finds the new best wording once the switch comes late, and the bandit spends its last batch on the wording that used to be best. With a 0.1 advantage and 1,000 respondents, a switch after 0.3 of the arrivals leaves the late wording carried forward in `r drift_value("chosen_late", "mean_estimate", "minimum wage", 0.3, TRUE)` of runs under Thompson sampling for the minimum wage (`r drift_value("chosen_late", "mean_estimate", "right-to-work", 0.3, TRUE)` for right-to-work), against `r drift_value("chosen_late", "mean_estimate", "minimum wage", 0.3, FALSE)` (`r drift_value("chosen_late", "mean_estimate", "right-to-work", 0.3, FALSE)`) under static assignment. A switch at 0.5 cuts those rates to `r drift_value("chosen_late", "mean_estimate", "minimum wage", 0.5, TRUE)` (`r drift_value("chosen_late", "mean_estimate", "right-to-work", 0.5, TRUE)`) and `r drift_value("chosen_late", "mean_estimate", "minimum wage", 0.5, FALSE)` (`r drift_value("chosen_late", "mean_estimate", "right-to-work", 0.5, FALSE)`), and a switch at 0.7 to `r drift_value("chosen_late", "mean_estimate", "minimum wage", 0.7, TRUE)` (`r drift_value("chosen_late", "mean_estimate", "right-to-work", 0.7, TRUE)`) and `r drift_value("chosen_late", "mean_estimate", "minimum wage", 0.7, FALSE)` (`r drift_value("chosen_late", "mean_estimate", "right-to-work", 0.7, FALSE)`). Doubling the sample does not repair a late switch: at 2,000 respondents and a switch at 0.7 the bandit carries the late wording forward in `r drift_value("chosen_late", "mean_estimate", "minimum wage", 0.7, TRUE, 2000)` (`r drift_value("chosen_late", "mean_estimate", "right-to-work", 0.7, TRUE, 2000)`) of runs. The fault lies in the pooled posterior, not in the sample size, and the static design shares it because the rule that picks the wording pools too. The designs part ways in where they send respondents. After a switch at 0.7 the bandit assigns `r drift_value("last_batch_early", "mean_estimate", "minimum wage", 0.7, TRUE)` (`r drift_value("last_batch_early", "mean_estimate", "right-to-work", 0.7, TRUE)`) of its last batch to the early wording, which is no longer best, and `r drift_value("last_batch_late", "mean_estimate", "minimum wage", 0.7, TRUE)` (`r drift_value("last_batch_late", "mean_estimate", "right-to-work", 0.7, TRUE)`) to the late wording, about what uniform assignment gives every wording.
+
+The static design can still measure what the bandit cannot. Its weighted mean of the late wording among the second half of the batches is unbiased at every changepoint, with a standard deviation of `r drift_range("late_second_half", "sd_estimate", "minimum wage", FALSE, digits = 3)` for the minimum wage and coverage of `r drift_range("late_second_half", "coverage", "minimum wage", FALSE)`. Under Thompson sampling the same estimate has a standard deviation of `r drift_range("late_second_half", "sd_estimate", "minimum wage", TRUE, digits = 3)`, covers at `r drift_range("late_second_half", "coverage", "minimum wage", TRUE)`, and does not exist in `r drift_range("late_second_half", "share_no_estimate", "minimum wage", TRUE)` of runs, because no respondent in the second half saw the late wording. Over all batches the bandit's weighted mean of the late wording is biased by `r drift_range("late_all", "bias", "minimum wage", TRUE, digits = 3)` and covers at `r drift_range("late_all", "coverage", "minimum wage", TRUE)`. The bandit keeps one advantage, and only for the minimum wage: when the switch comes at 0.5 or later it measures the early wording's mean over all batches more precisely than static assignment does (`r drift_value("early_all", "sd_estimate", "minimum wage", 0.7, TRUE, digits = 3)` against `r drift_value("early_all", "sd_estimate", "minimum wage", 0.7, FALSE, digits = 3)` at 0.7), a precise answer about a wording whose lead has ended. For right-to-work it is no more precise (`r drift_value("early_all", "sd_estimate", "right-to-work", 0.7, TRUE, digits = 3)` against `r drift_value("early_all", "sd_estimate", "right-to-work", 0.7, FALSE, digits = 3)`), and the right-to-work estimates of the late wording follow the minimum wage pattern with a smaller bias (the table below has every cell).
+
+A follow-up that expects support to move while the study is in the field should assign statically and estimate the wording means by period, since only the static design keeps observing every wording after the switch. Untested: samplers that discount or drop earlier batches, a gradual drift, more than one switch, and advantages other than 0.05 and 0.1. Each cell has `r scales::label_comma()(drift_sims)` simulations.
+
+<details><summary>All changing-wording cells</summary>
+
+```{r}
+drift |>
+  mutate(Design = if_else(adaptive, "Thompson sampling", "Static")) |>
+  arrange(topic, quantity, effect, n, changepoint, adaptive) |>
+  select(Topic = topic, Quantity = quantity, Advantage = effect, Changepoint = changepoint, Respondents = n, Design, Estimand = mean_estimand,
+    `Mean estimate` = mean_estimate, Bias = bias, `SD of estimates` = sd_estimate, Coverage = coverage, `No estimate` = share_no_estimate) |>
+  gt() |>
+  fmt_number(c(Estimand, `Mean estimate`, Bias, `SD of estimates`), n_sigfig = 3) |>
+  fmt_number(c(Coverage, `No estimate`), decimals = 3) |>
+  fmt_integer(Respondents) |>
+  sub_missing(missing_text = "") |>
+  tab_options(table.font.size = "small")
+```
+
+</details>
+
+<details><summary>`drift_diagnose.R`</summary>
+
+```{r}
+design_source(study, "drift_diagnose.R")
+```
+
+</details>
+
 ### Lessons for the next experiment
 
 The bandit experiment says what adaptive assignment costs a future study in precision, and the cost depends on the estimand. The estimand here is a mean, so the minimum detectable effect is the smallest departure of a mean from a hypothesized value that the design detects with power 0.8, in percentage points of support. Under the constant model, with 1,000 respondents in 10 batches, the best wording's mean has a minimum detectable effect of `r mde_range("Best wording's mean", 1000, TRUE)` points under Thompson sampling, against `r mde_range("Best wording's mean", 1000, FALSE)` under static assignment of the same size. A single wording's mean is far less precise, `r mde_range("A wording's mean", 1000, TRUE)` points against `r mde_range("A wording's mean", 1000, FALSE)`, because the bandit starves the wordings it abandons. At 2,000 respondents the best wording's mean reaches `r mde_range("Best wording's mean", 2000, TRUE)` points under the bandit and `r mde_range("Best wording's mean", 2000, FALSE)` under static assignment.
