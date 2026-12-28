@@ -8,7 +8,7 @@
 # column carries each schedule's name, which becomes `design` to match models.csv. When the
 # schedules are large, pass `design_file` (and `designs = NULL`) instead: see diagnose_each().
 # Writes diagnosis.rds and four CSVs: models, diagnosands, estimate quantiles over the
-# simulations, and the potential outcomes (columns matching `po_pattern`) of an evenly
+# simulations (both with the number of simulations as `sims`), and the potential outcomes (columns matching `po_pattern`) of an evenly
 # spaced sample of units under every model. The sample uses no random draws.
 diagnose_model_set <- function(designs, schedules, models, output_dir, sims, po_pattern, n_units = 400, design_file = NULL) {
   write_csv(models, file.path(output_dir, "models.csv"))
@@ -21,7 +21,7 @@ diagnose_model_set <- function(designs, schedules, models, output_dir, sims, po_
 
   diagnosands <-
     as_tibble(diagnosis$diagnosands_df) |>
-    mutate(design = model) |>
+    mutate(design = model, sims = .env$sims) |>
     select(-model)
   # A smoke run diagnoses a subset of the schedules against the full models table.
   stopifnot(all(diagnosands$design %in% models$design))
@@ -34,7 +34,8 @@ diagnose_model_set <- function(designs, schedules, models, output_dir, sims, po_
       estimand = mean(estimand), mean_estimate = mean(estimate),
       q025 = quantile(estimate, 0.025, na.rm = TRUE), q975 = quantile(estimate, 0.975, na.rm = TRUE),
       .by = c(design, inquiry, estimator)
-    )
+    ) |>
+    mutate(sims = .env$sims)
   write_csv(estimate_quantiles, file.path(output_dir, "estimate_quantiles.csv"))
 
   rows <- unique(round(seq(1, nrow(schedules[[1]]), length.out = n_units)))
